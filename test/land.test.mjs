@@ -32,6 +32,13 @@ assert(L.cleanName('GÃ¶teborg') === 'Göteborg' && L.cleanName('TARGU MURES') 
   assert(doc.features.length === 2 && paris?.geometry.type === 'MultiPolygon' && /^9\d{7}$/.test(paris.properties.ags) && reg.regions[paris.properties.state] === 'Île-de-France' && hit?.name === 'Paris' && doc.attribution === 'Test',
     'Grenzen: Arrondissements zu einer Stadt, Region per Mittelpunkt, Punkt-in-Fläche');
 }
+{ // Tokio: 23 Bezirke in der Region Tokio → eine Stadt; Kita außerhalb der Region (Hokkaidō) und Hachiōji (Tama) bleiben eigene Gemeinden
+  const box = (n, x0, y0, d = 0.02) => ({ type: 'Feature', properties: { shapeName: n }, geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x0 + d, y0], [x0 + d, y0 + d], [x0, y0 + d], [x0, y0]]] } });
+  const reg = {}, doc = L.boundariesFrom({ features: [box('Chiyoda', 139.74, 35.68), box('Shinjuku', 139.69, 35.69), box('Kita', 139.72, 35.75), box('Hachioji', 139.3, 35.65), box('Kita', 141.3, 43.06)] },
+    { features: [box('Tokyo', 139.0, 35.4, 1), box('Hokkaido', 140.5, 42.5, 2)] }, reg, { cc: 'JP' });
+  const names = doc.features.map(f => f.properties.name).sort(), tokyo = doc.features.find(f => f.properties.name === 'Tokyo');
+  assert(names.join() === 'Hachioji,Kita,Tokyo' && tokyo?.geometry.coordinates.length === 3 && L.inside(doc, 35.69, 139.75)?.name === 'Tokyo', 'Tokio: 23 Bezirke als eine Stadt, Namensgleiche außerhalb und Tama-Städte bleiben');
+}
 {
   const cal = L.calendarDoc(['2026-12-25', '2027-01-01', '2030-01-01'], { from: '2026-01-01', to: '2027-12-31', at: 0, source: 't' });
   assert(Object.keys(cal.states).length === 16 && cal.states.BW['2026-12-25'] === 'H' && !cal.states.BW['2030-01-01'] && dayType('2026-12-25', null, cal) === 'H' && dayType('2026-12-23', null, cal) === 'W',
