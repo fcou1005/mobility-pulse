@@ -58,7 +58,7 @@ if (process.env.LAND_HOLIDAYS !== '0' && await ageMs(CAL) > 20 * 3600e3) {
 
 // 3. Gemeindegrenzen (geoBoundaries gbOpen): alle refreshDays neu, vorzeitig bei vielen Fahrzeugen ohne Gemeinde (höchstens einmal je Tag)
 const GRENZEN = path.join(TRACK, 'grenzen.json.gz'), REG = path.join(DATA, 'schluessel.json'), gb = process.env.LAND_GB ?? L.LAND.gbApi;
-const tried = meta.boundaries?.triedAt || 0, gAge = await ageMs(GRENZEN), share = L.unassignedShare(prevLatest), pickOld = (meta.boundaries?.pick || 1) !== L.LAND.pickVersion;
+const tried = meta.boundaries?.triedAt || 0, gAge = await ageMs(GRENZEN), share = L.unassignedShare(prevLatest), pickOld = (meta.boundaries?.pick || 1) < L.LAND.pickVersion || (!!L.LEVEL[/** @type {keyof typeof L.LEVEL} */ (cc)] && !!meta.boundaries?.level && meta.boundaries.level !== L.LEVEL[/** @type {keyof typeof L.LEVEL} */ (cc)]);
 if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN)) || (share > L.LAND.unassignedRefresh && now - tried > 86400e3 && gAge > 86400e3)) && (!existsSync(GRENZEN) || (pickOld && !meta.boundaries?.error) || now - tried > 6 * 3600e3)) {
   meta.boundaries = { ...(meta.boundaries || {}), triedAt: now };
   try {
