@@ -50,8 +50,11 @@ export async function run(ctx) {
       const keepIx = keep && Array.isArray(ix?.kept) ? new Set([...keep, ...ix.kept]) : keep; // Index für bisherige und neue Gemeinden (fällt eine weg, bleiben ihre Stationen)
       const stale = rebuild || !(now - Date.parse(ix.checkedAt || 0) < OE.OEPNV.checkEveryH * 3600e3);
       if (stale) {
-        const url = process.env.OEPNV_STATIC_URL || OE.OEPNV.staticUrl, { r: h } = await getBuf(url, { method: 'HEAD', ms: 30e3 });
-        const len = +h.headers.get('content-length'), stand = { lastModified: h.headers.get('last-modified'), etag: h.headers.get('etag') };
+        const url = process.env.OEPNV_STATIC_URL || OE.OEPNV.staticUrl;
+        let { r: h } = await getBuf(url, { method: 'HEAD', ms: 30e3 }), len = +h.headers.get('content-length');
+        // HEAD ohne Länge (Roma Mobilità, 28.11.2026): Größe aus dem Teilabruf des ersten Bytes (Content-Range …/Gesamt)
+        if (h.ok && !(len > 0)) { const g = await fetch(url, { headers: { 'user-agent': UA, range: 'bytes=0-0' }, signal: AbortSignal.timeout(30e3) }); await g.body?.cancel().catch(() => {}); const m = /\/(\d+)$/.exec(g.headers.get('content-range') || ''); if (g.status === 206 && m) { h = g; len = +m[1]; } }
+        const stand = { lastModified: h.headers.get('last-modified'), etag: h.headers.get('etag') };
         if (!h.ok || !(len > 0)) throw new Error(`statischer Feed: HTTP ${h.status}`);
         if (!rebuild && ix.etag === stand.etag && ix.lastModified === stand.lastModified) ix.checkedAt = new Date(now).toISOString();
         else {
