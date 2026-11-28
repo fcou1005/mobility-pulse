@@ -204,8 +204,17 @@ if (DE) {
         url: `https://api.citybik.es/v2/networks/${n.id}`, gbfsHref: n.gbfs_href || null, company: n.company || [],
         directories: ['citybikes'], priority: 3, lat: n.location?.latitude, lon: n.location?.longitude,
       };
-      s.operator = operatorFor(`${n.name} ${(n.company || []).join(' ')}`, n.id);
+      const withCo = `${n.name} ${(n.company || []).join(' ')}`.trim(), knownCo = operatorName(withCo, '');
+      s.operator = DE ? operatorFor(withCo, n.id) : knownCo !== withCo ? knownCo : countryOperator({ ...s, name: n.name });
       if (isExcluded(s)) continue;
+      // Länder: CityBikes-Netze, die ein GBFS-System des Katalogs noch einmal zeigen (gleicher gbfs_href, oder Anbieter mit landesweitem System –
+      // Japan: HELLO CYCLING und docomo je Präfektur bei CityBikes, landesweit im Verzeichnis), zählen sonst doppelt (29.11.2026: Japan 124.591 statt ≈ 74.000)
+      if (!DE) {
+        const others = [...sources.values()].filter(x => x.api !== 'citybikes');
+        if (s.gbfsHref && others.some(x => normUrl(x.url) === normUrl(s.gbfsHref))) continue;
+        const national = new Set(others.filter(x => /^(japan|switzerland|schweiz|suisse|norway|sweden|denmark|finland|netherlands|belgium|france|spain|italy|austria|poland|portugal)$/i.test(String(x.location).trim())).map(x => x.operator));
+        if (national.has(s.operator)) continue;
+      }
       add(s);
     }
   } catch (e) { log('CityBikes nicht erreichbar:', e.message); }

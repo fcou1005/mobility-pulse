@@ -36,7 +36,8 @@ const errors = [];
 
 // 1. Quellenkatalog (alle 6 Stunden neu; fällt ein Verzeichnis aus, hält build-catalog die Quellen aus dem Vorlauf)
 const SOURCES = path.join(TRACK, 'sources.json');
-if (await ageMs(SOURCES) > 6 * 3600e3) {
+const CATALOG_RULES_AT = Date.parse('2026-11-28T19:45:00Z'); // Katalog-Regeln geändert (CityBikes-Doppel): älteren Katalog sofort neu bauen
+if (await ageMs(SOURCES) > 6 * 3600e3 || now - (await ageMs(SOURCES)) < CATALOG_RULES_AT) {
   const env = { ...process.env, CATALOG_COUNTRY: cc, CATALOG_OUT: SOURCES, CATALOG_CACHE: path.join(TRACK, 'cache'), CATALOG_PREV: existsSync(SOURCES) ? SOURCES : '', CATALOG_SYSTEMS_CSV: process.env.LAND_CSV || path.join(ROOT, 'data', 'cache', 'systems.csv') };
   const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'build-catalog.mjs')], { env, encoding: 'utf8', timeout: 240e3 }); // einmal je Woche mit Probe der Direktfeeds
   if (r.status !== 0) { errors.push(`Katalog: ${(r.stderr || '').trim().split('\n').pop() || r.status}`); log('Katalog fehlgeschlagen', r.stderr?.slice(-400)); }

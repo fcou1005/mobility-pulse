@@ -64,12 +64,13 @@ export async function run(ctx) {
       const num = (x, lo, hi, d = 1) => (typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi ? Math.round(x * 10 ** d) / 10 ** d : null);
       try {
         await mkdir(dir, { recursive: true });
-        const keys = [...cells.keys()], res = {}; let fails = 0;
+        const keys = [...cells.keys()], res = {}; let fails = 0, failWhy = '';
         for (let i = 0; i < keys.length; i += 4) await Promise.all(keys.slice(i, i + 4).map(async (k) => {
           const [lat, lon] = cells.get(k).map(x => Math.round(x * 100) / 100); // Abfrage am Schwerpunkt der ersten Gemeinde der Zelle (Zelle nur zum Zusammenfassen)
           if (om) { // Open-Meteo → Zeilen wie Bright Sky (timestamp, temperature °C, precipitation mm, wind_speed km/h, sunshine min)
             const r = await fetchJson(`${base}/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation,wind_speed_10m,sunshine_duration&start_date=${back[0] ?? days[0]}&end_date=${utcDay(now + 2 * 86400e3)}&timezone=UTC`, { retry: 0 });
             const hh = r.ok ? r.json?.hourly : null;
+            if (!hh) failWhy = r.ok ? 'ohne hourly' : r.error || `HTTP ${r.status}`;
             if (hh && Array.isArray(hh.time)) res[k] = hh.time.map((/** @type {string} */ ts, /** @type {number} */ i) => ({ timestamp: `${ts}:00Z`, temperature: hh.temperature_2m?.[i], precipitation: hh.precipitation?.[i], wind_speed: hh.wind_speed_10m?.[i], sunshine: hh.sunshine_duration?.[i] == null ? null : hh.sunshine_duration[i] / 60 }));
             else fails++;
             return;
@@ -90,7 +91,7 @@ export async function run(ctx) {
           if (Object.keys(out).length && d <= utcDay(now) && existsSync(fileOf(d))) { try { const old = JSON.parse(await readFile(fileOf(d), 'utf8')), ff = path.join(DATA, 'weather-fc', `${d}.json`); if (TR.isForecastDoc(old) && !existsSync(ff)) { await mkdir(path.dirname(ff), { recursive: true }); await writeFile(ff, JSON.stringify(old)); } } catch {} }
           if (Object.keys(out).length) { await writeFile(fileOf(d), JSON.stringify({ version: 1, day: d, generatedAt: new Date(now).toISOString(), source: om ? 'Open-Meteo (CC BY 4.0, open-meteo.com)' : 'DWD Open Data via Bright Sky', units: { t: '°C', p: 'mm/h', w: 'km/h', s: 'min/h' }, hours, cells: out, ags: agsCell })); wrote++; }
         }
-        log(`Wetter: ${keys.length} Rasterzellen, ${wrote} Tagesdatei(en)${back.length ? ` (nachgeholt: ${back.join(', ')})` : ''}${fails ? `, ${fails} Abrufe ohne Antwort` : ''}`);
+        log(`Wetter: ${keys.length} Rasterzellen, ${wrote} Tagesdatei(en)${back.length ? ` (nachgeholt: ${back.join(', ')})` : ''}${fails ? `, ${fails} Abrufe ohne Antwort${failWhy ? ` (zuletzt: ${failWhy})` : ''}` : ''}`);
         // DWD-Warnungen je Zelle (Beginn/Ende → Ortsstunden, auch die kommenden); Fehler lassen die Dateien unverändert
         const alerts = {}; let afails = 0; const aUntil = om ? 0 : Date.now() + 45e3; // höchstens 45 s, danach mit dem Stand weiter (Open-Meteo: keine Warnungen)
         for (let i = 0; i < keys.length && Date.now() < aUntil; i += 4) await Promise.all(keys.slice(i, i + 4).map(async (k) => {
