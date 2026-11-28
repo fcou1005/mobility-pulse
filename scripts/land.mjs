@@ -38,7 +38,7 @@ const errors = [];
 const SOURCES = path.join(TRACK, 'sources.json');
 if (await ageMs(SOURCES) > 6 * 3600e3) {
   const env = { ...process.env, CATALOG_COUNTRY: cc, CATALOG_OUT: SOURCES, CATALOG_CACHE: path.join(TRACK, 'cache'), CATALOG_PREV: existsSync(SOURCES) ? SOURCES : '', CATALOG_SYSTEMS_CSV: process.env.LAND_CSV || path.join(ROOT, 'data', 'cache', 'systems.csv') };
-  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'build-catalog.mjs')], { env, encoding: 'utf8', timeout: 120e3 });
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'build-catalog.mjs')], { env, encoding: 'utf8', timeout: 240e3 }); // einmal je Woche mit Probe der Direktfeeds
   if (r.status !== 0) { errors.push(`Katalog: ${(r.stderr || '').trim().split('\n').pop() || r.status}`); log('Katalog fehlgeschlagen', r.stderr?.slice(-400)); }
 }
 if (!existsSync(SOURCES)) { log('kein Quellenkatalog – Abbruch'); console.log(JSON.stringify({ land: cc, ok: false, error: errors.join('; ') || 'kein Quellenkatalog' })); process.exit(1); }
@@ -83,7 +83,8 @@ const env = {
   // Wetter: Open-Meteo (CC BY 4.0, ohne Schlüssel) in 1°-Zellen höchstens alle 3 Stunden; LAND_WEATHER leer = aus
   WEATHER_URL: process.env.LAND_WEATHER ?? 'https://api.open-meteo.com', WEATHER_API: 'openmeteo', WEATHER_EVERY_MIN: '180', WEATHER_CELL: '1',
   DATA_DIR: DATA, TRACK_DIR: TRACK, SOURCES_FILE: SOURCES, BOUNDARIES: existsSync(GRENZEN) ? GRENZEN : path.join(TRACK, 'keine-grenzen.json'), MP_LAND: cc,
-  HISTORY_DAYS: String(L.LAND.historyDays), CONCURRENCY: process.env.LAND_CONCURRENCY || '6',
+  HISTORY_DAYS: String(L.LAND.historyDays), CONCURRENCY: process.env.LAND_CONCURRENCY || '6', SPLIT_MIN_FLEET: '50', FEED_MIN_FLEET: '50',
+  SKIP_CONTEXT: '1', // Umgebung aus OpenStreetMap (Overpass) nur für Deutschland: 32 Länder je Lauf wären zu viele Abfragen
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
   // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist)
   ...(L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_PLAN: '0' } : { OEPNV: '0' }),
@@ -101,6 +102,8 @@ const code = await new Promise((resolve) => {
   p.on('close', (c) => { clearTimeout(tm); resolve(killed ? 'Frist' : c); });
 });
 await logFile.close();
+// letzte Zeilen des Sammler-Protokolls (nur Zählwerte, keine Zugangsdaten: der Länder-Lauf bekommt keine Secrets) für land.json → log
+let logTail = []; try { logTail = (await readFile(path.join(TRACK, 'sammler.log'), 'utf8')).trim().split('\n').filter(l => /^\[collect\]/.test(l)).slice(-40).map(l => l.slice(10, 250)); } catch { logTail = []; }
 if (code !== 0) { let tail = ''; try { tail = (await readFile(path.join(TRACK, 'sammler.log'), 'utf8')).trim().split('\n').slice(-3).join(' | ').slice(-300); } catch { /* ohne Protokoll */ } errors.push(`Sammler: ${code === 'Frist' ? 'nach Frist beendet' : `Exit ${code}`}${tail ? ` (${tail})` : ''}`); }
 
 // 5. Alte Tagesdateien und -ordner weg (Langzeitreihen in train/, archive/, markt/ bleiben)
@@ -121,7 +124,7 @@ const munis = Object.values(latest?.municipalities || {}).filter((/** @type {any
 const ops = new Set(munis.flatMap((/** @type {any} */ m) => Object.keys(m.operators || {})));
 const types = Object.fromEntries(Object.entries(latest?.totals || {}).map(([k, v]) => [k, +(/** @type {any} */ (v)?.available) || 0]).filter(([, v]) => +v > 0));
 const byStatus = latest?.counts?.byStatus || {};
-await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, boundaries: meta.boundaries || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays }));
+await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, boundaries: meta.boundaries || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays, ms: Date.now() - t0, errors, log: logTail }));
 const summary = { land: cc, ok: !!fresh, at: latest?.at || null, ms: Date.now() - t0, listed: latest?.counts?.sources ?? null, live: (byStatus.live || 0) + (byStatus.delayed || 0), failed: (byStatus.error || 0) + (byStatus.gone || 0),
   avail: sum('available'), stations: +(latest?.counts?.stations ?? 0), cities: munis.length, ops: ops.size, types, pruned, grenzen: meta.boundaries ? { level: meta.boundaries.level || null, units: meta.boundaries.features || null, error: meta.boundaries.error || null } : null,
   error: errors.length ? errors.join('; ').slice(0, 500) : null };

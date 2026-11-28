@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/land.schema.json",
  "title": "Länder-Datenstand – Beschreibung und Gemeindeschlüssel (28.11.2026)",
  "description": "laender/<CC>/land.json und laender/<CC>/schluessel.json: Jedes Land außerhalb Deutschlands hat unter laender/<CC>/ einen vollen Datenstand mit denselben Dateien wie die Wurzel (scripts/land.mjs). land.json beschreibt ihn (Zeitzone, Regionen, Herkunft der Gemeindegrenzen, Feiertage); schluessel.json hält die achtstelligen Schlüssel der Gemeinden ('9' + 7 Ziffern statt AGS) und die zweistelligen Kürzel der Regionen.",
- "x-version": "1.0",
+ "x-version": "1.1",
  "$defs": {
   "meta": {
    "type": "object",
@@ -60,6 +60,24 @@
     "keepDays": {
      "type": "integer",
      "description": "Tage, die Tagesdateien in diesem Datenstand bleiben"
+    },
+    "ms": {
+     "type": "number",
+     "description": "Dauer des Länder-Laufs (ms), ab 1.1"
+    },
+    "errors": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Fehler des letzten Laufs (Katalog, Feiertage, Grenzen, Sammler), ab 1.1"
+    },
+    "log": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "letzte Zeilen des Sammler-Protokolls (nur Zählwerte), ab 1.1"
     }
    },
    "additionalProperties": false

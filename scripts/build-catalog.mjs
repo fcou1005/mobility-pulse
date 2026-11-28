@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fetchLimited } from '../lib/pulse-core.js';
 import { SCHEMA } from '../lib/pulse-schema.js';
 import { AGGREGATORS, operatorName } from '../lib/pulse-welt.js';
+import { DIRECT, citySlugs } from '../lib/pulse-land.js';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CACHE = process.env.CATALOG_CACHE || path.join(ROOT, 'data', 'cache');
@@ -208,6 +209,31 @@ if (DE) {
       add(s);
     }
   } catch (e) { log('CityBikes nicht erreichbar:', e.message); }
+}
+
+// 4b) Länder: Betreiber-Direktfeeds (Dott, Lime, Bird) je Stadt probieren – höchstens einmal je Woche (Ergebnis im Zwischenspeicher), nur Adressen
+// mit gültigem gbfs.json kommen in den Katalog (lib/pulse-land.js DIRECT, CITY_SLUGS); CATALOG_PROBE=0 schaltet ab
+if (!DE && process.env.CATALOG_PROBE !== '0') {
+  const pf = path.join(CACHE, 'direkt-probe.json'); let probe = null; try { probe = JSON.parse(await readFile(pf, 'utf8')); } catch { probe = null; }
+  const slugs = citySlugs(COUNTRY, [...new Set([...sources.values()].map(s => s.location).filter(Boolean))]), key = slugs.join(',');
+  let hits = probe?.at && Date.now() - probe.at < 7 * 86400e3 && probe.slugs === key && Array.isArray(probe.hits) ? probe.hits : null;
+  if (!hits) {
+    const known = (url) => [...sources.values()].some(s => normUrl(s.url) === normUrl(url) || (s.altUrls || []).some(u => normUrl(u) === normUrl(url)));
+    const todo = Object.entries(DIRECT).flatMap(([k, d]) => slugs.map(c => ({ k, c, url: d.url.replace('{city}', c) }))).filter(x => !known(x.url));
+    hits = []; let i = 0;
+    await Promise.all(Array.from({ length: 12 }, async () => {
+      for (let x = todo[i++]; x; x = todo[i++]) {
+        try {
+          const d = JSON.parse(await fetchLimited(x.url, { timeout: 6000, max: 300e3, headers: { 'user-agent': 'mobility-pulse/1.0 (+github.com/fcou1005/mobility-pulse)' } }))?.data;
+          const feeds = Array.isArray(d?.feeds) ? d.feeds : Object.values(d || {}).find(v => Array.isArray(v?.feeds))?.feeds;
+          if (feeds?.length) hits.push({ k: x.k, c: x.c, url: x.url });
+        } catch { /* kein Feed in dieser Stadt */ }
+      }
+    }));
+    await mkdir(CACHE, { recursive: true }); await writeFile(pf, JSON.stringify({ at: Date.now(), slugs: key, tried: todo.length, hits }));
+    log(`Direktfeeds ${COUNTRY}: ${hits.length} von ${todo.length} Kandidaten mit gbfs.json`);
+  }
+  for (const h of hits) if (DIRECT[h.k]) add({ id: `${h.k}-${COUNTRY.toLowerCase()}-${h.c}`, name: `${DIRECT[h.k].operator} ${h.c}`, operator: DIRECT[h.k].operator, location: h.c, api: 'gbfs', url: h.url, versions: ['2.3'], auth: null, directories: [`${h.k}_direct`] });
 }
 
 // 5) Betreiber-Direktfeeds nach Stadt (Dott, Lime, Zeus, Bird) — Kandidaten, der Sammler bestätigt sie

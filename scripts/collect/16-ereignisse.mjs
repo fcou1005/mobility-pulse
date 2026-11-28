@@ -17,6 +17,11 @@ import { gzipSync } from 'node:zlib';
 
 export async function run(ctx) {
   const { DATA, HISTORY_DAYS, ROOT, RULE, TRACK_DIR, UA, ds, dv, hist, incidentDir, latest, log, muniOut, now, readState, sourceOut, stateFile, tr, vkey } = ctx;
+  // Dateien je Gemeinde (ops-input/…) nur ab SPLIT_MIN_FLEET Fahrzeugen (Länder-Datenstände: 50, sonst Tausende Dateien für Kleinstorte;
+  // Deutschland 0 = alle wie bisher). Darunter nimmt die Disposition die Landesdateien.
+  const MIN_FLEET = +process.env.SPLIT_MIN_FLEET || 0, fleetOf = new Map();
+  if (MIN_FLEET) for (const [k, g] of Object.entries(latest?.groups || {})) { const a = k.split('|')[0]; fleetOf.set(a, (fleetOf.get(a) || 0) + (g.total || 0)); }
+  const splitOk = (/** @type {string} */ ags) => !MIN_FLEET || (fleetOf.get(ags) || 0) >= MIN_FLEET;
   // ---------- Fahrzeug-Verfolgung (Fahrten, Standzeiten, Tausch, Umsetzungen, Sperren, Zellen, Stationsquote, Zuverlässigkeit) ----------
   {
     await mkdir(path.join(DATA, 'events'), { recursive: true });
@@ -276,7 +281,7 @@ export async function run(ctx) {
         const list = []; let fbytes = 0;
         for (const [st, o] of byState) {
           const head = JSON.parse(stateDocs.get(st));
-          for (const ags of o.munis) { const sl = SP.opsSlice(head, ags, { bbox: bb.get(ags) || null }); if (!sl) continue; const str = JSON.stringify(sl); fbytes += str.length; list.push(ags); await writeFile(path.join(fdir, `${ags}.json`), str); }
+          for (const ags of o.munis) { if (!splitOk(ags)) continue; const sl = SP.opsSlice(head, ags, { bbox: bb.get(ags) || null }); if (!sl) continue; const str = JSON.stringify(sl); fbytes += str.length; list.push(ags); await writeFile(path.join(fdir, `${ags}.json`), str); }
         }
         const keep = new Set(list); for (const f of (await readdir(fdir)).filter(f => /^\d{8}\.json$/.test(f) && !keep.has(f.slice(0, 8)))) await rm(path.join(fdir, f));
         await writeFile(path.join(fdir, 'index.json'), JSON.stringify({ schemaVersion: SV.SCHEMA.ops, version: SP.SPLIT_VERSION, at: now, ags: list.sort() }));
@@ -392,7 +397,7 @@ export async function run(ctx) {
       const byDay = []; // je Zellen-Tag: Land → Landesdatei
       for (const d of days) { const m = new Map(); for (const f of (await readdir(path.join(cellsDir, d))).filter(f => /^[A-Z]{2}\.json$/.test(f))) m.set(f.slice(0, 2), JSON.parse(await readFile(path.join(cellsDir, d, f), 'utf8'))); byDay.push(m); }
       const byAgs = new Map(); // ags → Land (Gemeinden mit Zellen an mindestens einem der Tage)
-      for (const m of byDay) for (const [st, doc] of m) for (const ags of Object.keys(doc.munis || {})) if (!byAgs.has(ags)) byAgs.set(ags, st);
+      for (const m of byDay) for (const [st, doc] of m) for (const ags of Object.keys(doc.munis || {})) if (!byAgs.has(ags) && splitOk(ags)) byAgs.set(ags, st);
       const bbox = new Map(); for (const ft of ctx.boundaries?.features || []) if (ft.properties?.ags) bbox.set(ft.properties.ags, C.geomBounds(ft.geometry));
       await mkdir(dir, { recursive: true });
       for (const f of (await readdir(dir)).filter(f => /^\d{8}\.json$/.test(f) && !byAgs.has(f.slice(0, 8)))) await rm(path.join(dir, f));

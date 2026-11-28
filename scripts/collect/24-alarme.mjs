@@ -36,7 +36,8 @@ export async function run(ctx) {
     // Feeds für Gemeinden mit mindestens 20 Fahrzeugen, amtlicher Obergrenze oder einem Alarm im Protokoll (sonst > 7.000 Dateien für Kleinstorte)
     const fleet = {}; for (const [k, g] of Object.entries(latest?.groups || {})) { const a = k.split('|')[0]; fleet[a] = (fleet[a] || 0) + (g.total || 0); }
     const capped = new Set((ctx.caps || []).map(c => c.ags)), alarmed = new Set(doc.items.map(x => x.ags));
-    const agsList = Object.keys(munis).filter(a => /^\d{8}$/.test(a) && ((fleet[a] || 0) >= 20 || capped.has(a) || alarmed.has(a))).sort();
+    const minFeed = +process.env.FEED_MIN_FLEET || 20; // Länder-Datenstände: 50
+    const agsList = Object.keys(munis).filter(a => /^\d{8}$/.test(a) && ((fleet[a] || 0) >= minFeed || capped.has(a) || alarmed.has(a))).sort();
     let written = 0;
     for (const ags of agsList) for (const kind of [null, ...AL.KINDS]) {
       const f = path.join(DATA, 'feeds', `${ags}${kind ? `-${kind}` : ''}.xml`);

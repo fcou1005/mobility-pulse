@@ -24,7 +24,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [oepnv](#oepnv) | 1.11 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.3 | `welt/index.json` |
-| [land](#land) | 1.0 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
+| [land](#land) | 1.1 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
 
 ## status
 
@@ -938,7 +938,7 @@ Version 1.3 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
 
 Länder-Datenstand – Beschreibung und Gemeindeschlüssel (28.11.2026). laender/&lt;CC&gt;/land.json und laender/&lt;CC&gt;/schluessel.json: Jedes Land außerhalb Deutschlands hat unter laender/&lt;CC&gt;/ einen vollen Datenstand mit denselben Dateien wie die Wurzel (scripts/land.mjs). land.json beschreibt ihn (Zeitzone, Regionen, Herkunft der Gemeindegrenzen, Feiertage); schluessel.json hält die achtstelligen Schlüssel der Gemeinden ('9' + 7 Ziffern statt AGS) und die zweistelligen Kürzel der Regionen.
 
-Version 1.0 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
+Version 1.1 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 
 ### land · meta
 
@@ -953,6 +953,9 @@ Version 1.0 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 | `boundaries` |  | object / null – Herkunft der Gemeindegrenzen (geoBoundaries gbOpen: Ebene, Lizenz, Quelle, Zahl der Flächen, letzter Fehler) |
 | `holidays` |  | string / null – Quelle der Feiertage in calendar.json |
 | `keepDays` |  | integer – Tage, die Tagesdateien in diesem Datenstand bleiben |
+| `ms` |  | number – Dauer des Länder-Laufs (ms), ab 1.1 |
+| `errors` |  | array von string – Fehler des letzten Laufs (Katalog, Feiertage, Grenzen, Sammler), ab 1.1 |
+| `log` |  | array von string – letzte Zeilen des Sammler-Protokolls (nur Zählwerte), ab 1.1 |
 
 ### land · schluessel
 
