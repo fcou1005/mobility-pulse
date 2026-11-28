@@ -52,7 +52,8 @@ export async function start(ctx) {
 export async function run(ctx) {
   const job = ctx.weltJob; if (!job) return;
   const { DATA, log } = ctx;
-  let tm = null; await Promise.race([job.done, new Promise(r => { tm = setTimeout(r, Math.max(0, job.deadline - Date.now() + 45e3)); })]); clearTimeout(tm); // Zeitgeber weg, sonst wartet der Prozess bis zur Frist
+  const w0 = Date.now(); let tm = null; await Promise.race([job.done, new Promise(r => { tm = setTimeout(r, Math.max(0, job.deadline - Date.now() + 45e3)); })]); clearTimeout(tm); // Zeitgeber weg, sonst wartet der Prozess bis zur Frist
+  ctx.weltWaitMs = Date.now() - w0; // Warten auf die Länder zählt nicht zur Laufzeit des deutschen Sammlers (runs.json, status.json, Issue „laufzeit“)
   try {
     const dir = path.join(DATA, 'welt'); await mkdir(dir, { recursive: true });
     // Stufe 1 (bis 28.11.2026) schrieb welt/<CC>/…; die Länder haben jetzt einen vollen Datenstand unter laender/<CC>/

@@ -85,7 +85,7 @@ export async function run(ctx) {
     doc.fields = ['at', 'dauer_ms', 'quellen', 'aktuell', 'verzoegert', 'veraltet', 'fehler', 'fahrzeuge', 'stationen', 'fahrten', 'fahrtenden', 'kennungswechsel', 'ausloeser', 'zaehlt', 'regelstand'];
     const st = statusCounts;
     // zaehlt: 1 = Lauf zählt Ereignisse, 0 = Lauf nach Lücke bzw. Umzugslauf (ohne Zählung); regelstand wie events/<Tag>.json → runs[k][3]
-    doc.runs.push([now, Date.now() - now, sourceOut.length, st.live || 0, st.delayed || 0, st.stale || 0, failing, dv.vehicles.length, ds.stations.length, ctx.runEv?.start ?? null, ctx.runEv?.end ?? null, ctx.runEv?.rot ?? null, process.env.GITHUB_EVENT_NAME || 'lokal', tr.gap ? 0 : 1, RULE]);
+    doc.runs.push([now, Date.now() - now - (ctx.weltWaitMs || 0), sourceOut.length, st.live || 0, st.delayed || 0, st.stale || 0, failing, dv.vehicles.length, ds.stations.length, ctx.runEv?.start ?? null, ctx.runEv?.end ?? null, ctx.runEv?.rot ?? null, process.env.GITHUB_EVENT_NAME || 'lokal', tr.gap ? 0 : 1, RULE]);
     doc.runs = doc.runs.filter(r => now - r[0] <= 7 * 86400e3).slice(-600);
     await writeFile(f, JSON.stringify(doc));
     // Ausfall-Wächter (HEALTH_FILE, z. B. für Healthchecks.io im Workflow): Zeile 1 „ok“ oder „fail“, Zeile 2 Grund. „fail“, wenn weniger als
@@ -102,7 +102,7 @@ export async function run(ctx) {
   // status.json v2 (S3.2): Laufzeit, Zeit je Phase, Budget und Trend aus runs.json; RUNTIME_FILE für den Workflow (Issue „laufzeit“)
   {
     const runsDoc = existsSync(path.join(DATA, 'runs.json')) ? JSON.parse(await readFile(path.join(DATA, 'runs.json'), 'utf8')) : null;
-    const sd = SS.statusDoc({ at: now, generatedAt: new Date(now).toISOString(), runMs: Date.now() - now, phases: PH.list(true), counts: latest.counts, byStatus: statusCounts, runs: runsDoc?.runs || null });
+    const sd = SS.statusDoc({ at: now, generatedAt: new Date(now).toISOString(), runMs: Date.now() - now - (ctx.weltWaitMs || 0), phases: PH.list(true), counts: latest.counts, byStatus: statusCounts, runs: runsDoc?.runs || null });
     await writeFile(path.join(DATA, 'status.json'), JSON.stringify(sd));
     if (process.env.RUNTIME_FILE) await writeFile(process.env.RUNTIME_FILE, SS.runtimeLine(sd));
     log(`Laufzeit ${(sd.runMs / 1000).toFixed(0)} s (${sd.level}) · längste Phasen: ${sd.phases.slice().sort((x, y) => y[1] - x[1]).slice(0, 4).map(([n, ms]) => `${n} ${(ms / 1000).toFixed(1)} s`).join(', ')}${sd.trend?.ratio != null ? ` · Trend ${sd.trend.ratio}×` : ''}`);
