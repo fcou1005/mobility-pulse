@@ -43,7 +43,7 @@ export async function renderMarkt(el, ctx) {
       kpis: [{ label: t('mk.kTrips'), value: ctx.fmt(r.tripsDay), n: r.tripsDay, cmp: r.change?.trips != null ? t('mk.kVsPrev', { v: pctTxt(ctx, r.change.trips) }) : t('mk.kNoPrev'), eq: row ? `#mk-idx tr[data-ags="${ags}"] td.mk-trips` : '' },
         { label: t('mk.kFleet'), value: ctx.fmt(r.fleet), cmp: r.change?.fleet != null ? t('mk.kVsPrev', { v: pctTxt(ctx, r.change.fleet) }) : t('mk.kFleetCmp') },
         { label: t('mk.kTvd'), value: ctx.fmt(r.tvd ?? 0, 2), cmp: de && row ? t('mk.kTvdDe', { v: ctx.fmt(de.tvd ?? 0, 2) }) : t('mk.kTvdCmp') }], how: t('mk.how'), asOf: index.lastDay ? dayTxt(index.lastDay) : '' });
-  } else putAnswer(el, { id: 'markt', sentence: index ? t('mk.answerNoCity', { name: ctx.esc(ctx.muniName(ags)), month: mTxt }) : t('mk.answerNone'), kpis: [], how: t('mk.how') });
+  } else putAnswer(el, { id: 'markt', sentence: index ? t('mk.answerNoCity', { name: ctx.esc(ags === 'DE' ? t('mk.germany') : ctx.muniName(ags)), month: mTxt }) : t('mk.answerNone'), kpis: [], how: t('mk.how') });
 
   const top = index ? index.rows.filter(r => r.type === type).slice(0, 30) : [];
   const pk = (oList?.packages || []).find(p => p.month === index?.month);

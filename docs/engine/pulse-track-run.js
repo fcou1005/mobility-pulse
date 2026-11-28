@@ -51,7 +51,7 @@ import { ZONE } from './pulse-zone.js';
 //       an der eigenen Station wird bis stationExactM (1,5 m, Auflösung des Zustands) gepaart. Die reine Bilanz (gleich viele Ab- und Zugänge = Wechsel) kostete im
 //       Prüfstand 24 % echter Fahrten (Ausleihe und Rückgabe an derselben Station im selben Lauf) und bleibt verworfen.
 const F_NOSTART = 32; // nur Kandidaten-Regeln: verschwunden ohne gezählten Fahrtbeginn (Abholung/Ausblendung/gesperrt)
-export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE, hmac = null, noEvents = false, trace = null, next = null }) {
+export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE, hmac = null, noEvents = false, trace = null, next = null, stationTrips = false }) {
   const NX = next || null;
   const state = prev && prev.version === TRACK_VERSION ? prev : emptyState(now);
   if (hmac) state.salted = true;
@@ -440,6 +440,19 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
       if (dtMin) { const hh = H(s.operator, s.ags, 'car'); hh.vmin[hour] += nb * dtMin; hh.vminTot[hour] += all * dtMin; }
       if (!first && e.cb != null && e.cbAt === state.at && nb !== e.cb) stDel.push({ s, d: nb - e.cb, prev: e.cb });
       e.cb = nb; e.cbAt = now;
+    } else if (stationTrips && !s.hasVehicleList && s.isVirtual !== true) {
+      // Leihräder an Stationen ohne Fahrzeugliste (Länder, STATION_TRIPS=1; z. B. HELLO CYCLING, docomo, Vélib): Fahrten aus der Bestandsänderung je Station
+      // zwischen zwei Läufen – Untergrenze wie Tokio (Ausleihe und Rückgabe dazwischen heben sich auf); Bestand in den Zellen (Disposition)
+      const nb = open ? Math.max(0, s.bookable ?? 0) : 0, all = Math.max(nb, s.physicalAvailable ?? 0), multi = !!pt && pt.length > 1;
+      const tot = multi ? pt.reduce((a, t) => a + (s.perType[t] || 0), 0) : 0, cell = cellOf(s.lat, s.lon), was = e.cbAt === state.at ? e.cbT : null, T = {};
+      for (const ty of pt?.length ? pt : [s.typeHint || 'bike']) {
+        if (ty === 'car') continue;
+        const v = multi ? (tot > 0 ? Math.round(nb * (s.perType[ty] || 0) / tot) : 0) : nb; T[ty] = v;
+        if (dtMin) { const hh = H(s.operator, s.ags, ty); hh.vmin[hour] += v * dtMin; hh.vminTot[hour] += (multi ? s.perType[ty] || 0 : all) * dtMin; }
+        if (v) { const c = CELL(s.ags, cell, ty); c[2] += v; c[10 + band] += v; }
+        if (!first && was?.[ty] != null && v !== was[ty]) stDel.push({ s, d: v - was[ty], prev: was[ty], ty, cell });
+      }
+      e.cbT = T; e.cbAt = now;
     }
     state.s[key] = e;
   }
@@ -448,7 +461,8 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
     for (const s of stations) if (s.sourceId && agg[CS(s.sourceId)] && !s.hasVehicleList) agg[CS(s.sourceId)].prev += Math.max(0, s.bookable ?? 0);
     for (const x of stDel) {
       const a = agg[CS(x.s.sourceId)], n = x.d < 0 ? a.neg : a.pos; if (n >= MASS_MIN && n > MASS_SHARE * Math.max(a.prev, 1)) continue;
-      const hh = H(x.s.operator, x.s.ags, 'car'); if (x.d < 0) hh.start[hour] -= x.d; else hh.end[hour] += x.d;
+      const ty = x.ty || 'car', hh = H(x.s.operator, x.s.ags, ty); if (x.d < 0) hh.start[hour] -= x.d; else hh.end[hour] += x.d;
+      if (x.cell != null) { const c = CELL(x.s.ags, x.cell, ty); if (x.d < 0) { c[0] -= x.d; c[4 + band] -= x.d; } else { c[1] += x.d; c[16 + band] += x.d; } }
       S(x.s.sourceId).stc = (S(x.s.sourceId).stc || 0) + Math.abs(x.d);
     }
   }

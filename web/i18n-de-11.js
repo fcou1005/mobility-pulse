@@ -143,4 +143,11 @@ export default {
   "wl.goLive": "Heute",
   "wl.goForecast": "Prognose",
   "wl.goCities": "Städte",
+  "wl.colPt": "ÖPNV",
+  "wl.ptCities": "{n} Städte",
+  "wl.ptNone": "Feed eingebunden, noch ohne Halte",
+  "fv.learnPhase": "Die Prognose lernt noch.",
+  "fv.learnEta": "Sie braucht {need} abgeschlossene Tage mit Fahrten, bisher {have}. Der erste Plan kommt voraussichtlich am {date}; welches Modell am besten trifft, entscheidet sie nach {eval} geprüften Tagen.",
+  "pt.answerNoFeed": "Für {name} ist noch kein ÖPNV-Echtzeitfeed eingebunden: es gibt keinen landesweiten offenen Feed ohne Anmeldung. Welche Länder ÖPNV haben, steht in der Länder-Übersicht.",
+  "geo.answerLand": "Das Umfeld (Versorgung der Einwohner, Unfälle, Zubringer, Umwege) wird bisher nur für deutsche Gemeinden berechnet: es braucht den Zensus, den Unfallatlas und den Geo-Lauf über OpenStreetMap.",
 };

@@ -1,6 +1,7 @@
 // Sammler, Phase „start“ (S3.9: aus scripts/collect.mjs geschnitten; Ablauf und Zeitmessung in scripts/collect.mjs).
 // ctx trägt, was Phasen voneinander brauchen; let-Werte stehen nur in ctx, Konstanten und Funktionen werden hier ausgepackt.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { HOST_HEADERS } from '../../lib/pulse-land.js';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import * as C from '../../lib/pulse-core.js';
@@ -83,7 +84,7 @@ export async function run(ctx) {
         let target = url, r;
         for (let hop = 0; ; hop++) {
           const auth = authFor(target);
-          const headers = { 'user-agent': UA, accept: 'application/json', ...(auth || {}) };
+          const headers = { 'user-agent': UA, accept: 'application/json', ...(HOST_HEADERS[new URL(target).host] || {}), ...(auth || {}) };
           // mit Zugangsdaten Weiterleitungen selbst prüfen: nur zum selben Host folgen
           r = await fetch(target, { signal: ctrl.signal, headers, redirect: auth ? 'manual' : 'follow' });
           if (!auth || r.status < 300 || r.status >= 400) break;

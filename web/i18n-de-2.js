@@ -206,7 +206,7 @@ export default {
   "app.municipalities": "Gemeinden",
   "app.withAvailableVehicles": "mit verfügbarem Angebot",
   "app.unassigned": "Ohne Zuordnung",
-  "app.sourcesOutsideGermanyOr": "Quellen außerhalb DE oder ohne Bestand",
+  "app.sourcesOutsideGermanyOr": "Quellen außerhalb Deutschlands oder ohne Bestand",
   "app.rows": "{length} Zeilen, {v1} {v2}",
   "app.openPlace2": "Ort öffnen ↗",
   "app.noMatches": "Keine Treffer.",

@@ -101,6 +101,8 @@ export async function readGbfsSystem(source, fetchJson, { now = Date.now(), maxV
       perType: Object.keys(perType).length ? perType : null, typeHint: fallbackType, reportedAt, feedAgeMs: stAge });
   }
   res.stations = [...stMap.values()];
+  // station_status ohne gültiges last_updated (Vélib' Paris, 28.11.2026: Status „unknown“, Verfügbarkeit 0 %): Frische aus der jüngsten Meldung einer Station
+  if (stStatus && res.feedAges.station_status == null) { let newest = null; for (const s of stStatus.data?.stations || []) { const r = toMs(s.last_reported); if (r != null && r <= now + 2 * 60e3 && (newest == null || r > newest)) newest = r; } if (newest != null) { res.feedAges.station_status = now - newest; res.feedAgeFromStations = true; } }
 
   // Fahrzeuge
   const vehAge = res.feedAges[vehicleFeedName];

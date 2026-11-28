@@ -11,11 +11,11 @@ import * as GB from './pulse-oepnv-gebiet.js';
 import * as PL from './pulse-geo-plan.js';
 import * as Z from './pulse-zones.js';
 import { decodeFleet, ptCorrectionOf } from './pulse-ops.js';
-import { t, dateFmt } from './i18n.js';
+import { t, dateFmt, landName } from './i18n.js';
 import { putAnswer } from './answer.js';
 import { linesPanel, profilePanel, nowPanel, lastMilePanel, bindMehr, atStopsPanel, progPanel } from './oepnv-mehr.js';
 import { M, KARTE_CSS, mapPanel as mapPanelHtml, setupMap, stopTimer } from './oepnv-karte.js';
-import { ZONE } from './pulse-zone.js';
+import { LAND, ZONE } from './pulse-zone.js';
 
 const cache = new Map(), S = { run: 0, fleet: null, hub: null, rows: null };
 const load = (ctx, url, fresh = false) => { if (fresh || !cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
@@ -65,7 +65,7 @@ export async function renderOepnv(el, ctx) {
     const all = Object.values(idx.cities), n = sum(all.map(r => r[1])), bad = sum(all.map(r => r[2] + r[3]));
     putAnswer(el, { id: 'oepnv', sentence: t('pt.answerDe', { cities: f(all.length), p: `<strong>${pct(ctx, n ? (n - bad) / n : null)}</strong>`, n: f(n) }),
       kpis: [{ label: t('pt.kOk'), value: pct(ctx, n ? (n - bad) / n : null), cmp: t('pt.kCities', { n: f(all.length) }) }, { label: t('pt.kSkip'), value: pct(ctx, n ? sum(all.map(r => r[2])) / n : null, 1), cmp: t('pt.kLateCmp', { p: pct(ctx, n ? sum(all.map(r => r[3])) / n : null, 1) }) }, { label: t('pt.kLive'), value: f(idx.trips || 0), cmp: t('pt.kLiveCmp') }], how: t('pt.how'), asOf: timeTxt(idx.at) });
-  } else putAnswer(el, { id: 'oepnv', sentence: t('pt.answerNone', { name }), kpis: [{ label: t('pt.kOk'), value: '–' }, { label: t('pt.kSkip'), value: '–' }, { label: t('pt.kLive'), value: '–' }], how: t('pt.how') });
+  } else putAnswer(el, { id: 'oepnv', sentence: LAND !== 'DE' && !idx ? t('pt.answerNoFeed', { name: landName() }) : t('pt.answerNone', { name }), kpis: [{ label: t('pt.kOk'), value: '–' }, { label: t('pt.kSkip'), value: '–' }, { label: t('pt.kLive'), value: '–' }], how: t('pt.how') });
 
   // ---------- Live-Karte ----------
   const mapPanel = city ? mapPanelHtml(ctx, name, live, doc?.lines?.rows || []) : '';

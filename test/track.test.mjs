@@ -887,3 +887,14 @@ const cnt = (o) => Object.values(o).reduce((a, m) => a + Object.values(m).reduce
     for (const h of a.hourly.values()) durA += h.tripDurN; for (const h of b.hourly.values()) durB += h.tripDurN; });
   assert(a.srcModes.rot !== 'stable' && b.srcModes.rot !== 'stable' && durA === 1 && durB === 0, `S1.9: Quelle mit wechselnden Kennungen (${b.srcModes.rot}) – Rückkehr nach 18 Min. 556 m weiter: geltend ${durA} gemessene Dauer, Kandidat ${durB}`);
 }
+{ // Länder (28.11.2026, STATION_TRIPS=1): Leihräder an Stationen ohne Fahrzeugliste – Fahrten aus der Bestandsänderung je Station, Bestand in den Zellen
+  const t0 = Date.parse('2026-11-28T23:00:00Z'), step = 20 * 60e3, recs = [{ id: 'hc', status: 'live', latencyMs: 0 }];
+  const ST = (id, n, ex = {}) => ({ id, operator: 'HELLO CYCLING', ags: '96963134', lat: 35.68 + Number(id.slice(1)) * 0.01, lon: 139.76, bookable: n, physicalAvailable: n, docksAvailable: 10, installed: true, renting: true, returning: true, hasVehicleList: false, perType: { ebike: n }, typeHint: 'ebike', sourceId: 'hc', ...ex });
+  const run = (st, k, a, b, on = true) => T.trackRun(st, { vehicles: [], stations: [ST('p1', a), ST('p2', b), ST('p3', 2, { isVirtual: true })], sourceRecs: recs, now: t0 + k * step, stationTrips: on });
+  let r = run(null, 0, 10, 4); r = run(r.state, 1, 7, 6); // p1: 3 weg, p2: 2 dazu
+  const h = r.hourly.get('96963134|HELLO CYCLING|ebike'), hr = T.hourOf(t0 + step), cs = [...r.cells.get('96963134').values()];
+  assert(h && h.start[hr] === 3 && h.end[hr] === 2 && h.vmin[hr] === (7 + 6) * 20, `Stationsbilanz: 3 Abgänge, 2 Zugänge, Fahrzeugminuten 13 × 20 (${h ? `${h.start[hr]}/${h.end[hr]}/${h.vmin[hr]}` : 'keine Gruppe'})`);
+  assert(cs.reduce((a, c) => a + c[0], 0) === 3 && cs.reduce((a, c) => a + c[1], 0) === 2 && cs.reduce((a, c) => a + c[2], 0) === 13, 'Zellen: Abgänge, Zugänge und Bestand an den Stationen (virtuelle Station zählt nicht)');
+  let o = run(null, 0, 10, 4, false); o = run(o.state, 1, 7, 6, false);
+  assert(!o.hourly.has('96963134|HELLO CYCLING|ebike'), 'ohne STATION_TRIPS (Deutschland) unverändert: keine Gruppe aus Stationen');
+}

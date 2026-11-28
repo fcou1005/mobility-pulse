@@ -31,7 +31,7 @@ export async function run(ctx) {
   // Umzugslauf zählt nichts: verworfene alte Einträge (ohne aktuelle Kennung nicht umschlüsselbar) würden sonst Fahrtenden ohne Beginn erzeugen
   // S6.5: Stand vor diesem Lauf für die Akku-Prognose (Phase „akku“), bevor trackRun den Zustand fortschreibt
   ctx.akkuPrev = prevState?.v ? { snap: AL.snapFromTrack(prevState), at: prevState.at ?? null } : null;
-  const tr = T.trackRun(prevState, { vehicles: dv.vehicles, stations: ds.stations, sourceRecs: sourceOut.map(r => ({ id: r.id, status: r.status, feedStatus: r.feedStatus || null, latencyMs: r.latencyMs, batteryFloor: r.batteryFloor?.hides ? r.batteryFloor.p005 : null })), now, hmac: ctx.hmac, noEvents: migrated });
+  const tr = T.trackRun(prevState, { vehicles: dv.vehicles, stations: ds.stations, sourceRecs: sourceOut.map(r => ({ id: r.id, status: r.status, feedStatus: r.feedStatus || null, latencyMs: r.latencyMs, batteryFloor: r.batteryFloor?.hides ? r.batteryFloor.p005 : null })), now, hmac: ctx.hmac, noEvents: migrated, stationTrips: process.env.STATION_TRIPS === '1' });
   ctx.tr = tr;
   if (ctx.keyId) tr.state.keyId = ctx.keyId;
   // Goldene Tage (Sprint 1, P3): Rohstände je Lauf für wenige Gruppen privat im Cache (TRACK_DIR/golden/<Tag>.jsonl.gz), Kennungen gesalzen
@@ -58,7 +58,7 @@ export async function run(ctx) {
       const sf = path.join(TRACK_DIR, 'shadow-state.json.gz');
       let sp = await readState(sf); if (sp && (!sp.salted || sp.keyId !== ctx.keyId)) sp = null;
       if (sp?.v) for (const k of ghostKeys) delete sp.v[k];
-      const trN = TN.trackRun(sp, { vehicles: dv.vehicles, stations: ds.stations, sourceRecs: sourceOut.map(r => ({ id: r.id, status: r.status, feedStatus: r.feedStatus || null, latencyMs: r.latencyMs, batteryFloor: r.batteryFloor?.hides ? r.batteryFloor.p005 : null })), now, hmac: ctx.hmac, noEvents: migrated });
+      const trN = TN.trackRun(sp, { vehicles: dv.vehicles, stations: ds.stations, sourceRecs: sourceOut.map(r => ({ id: r.id, status: r.status, feedStatus: r.feedStatus || null, latencyMs: r.latencyMs, batteryFloor: r.batteryFloor?.hides ? r.batteryFloor.p005 : null })), now, hmac: ctx.hmac, noEvents: migrated, stationTrips: process.env.STATION_TRIPS === '1' });
       if (ctx.keyId) trN.state.keyId = ctx.keyId;
       await writeFile(sf, gzipSync(JSON.stringify(trN.state)));
       const SF = ['start', 'end', 'reloc', 'swap', 'pickup', 'hide', 'rot', 'slow', 'fast'], dir = path.join(DATA, 'shadow'), f = path.join(dir, `diff-${tr.day}.json`);

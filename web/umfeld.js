@@ -5,6 +5,7 @@
 import * as PL from './pulse-geo-plan.js';
 import * as Z from './pulse-zones.js';
 import { t, dateFmt } from './i18n.js';
+import { LAND } from './pulse-zone.js';
 import { putAnswer } from './answer.js';
 
 const cache = new Map(), S = { run: 0, plan: null, planFor: null };
@@ -37,7 +38,7 @@ export async function renderUmfeld(el, ctx) {
         { label: t('geo.kGini'), value: cur.gini == null ? '–' : f(cur.gini, 2), cmp: t('geo.kGiniCmp') }], how: t('geo.how'), asOf: last ? dayTxt(last.day) : t('geo.provisional') });
   } else if (!city && Object.keys(vi).length) {
     putAnswer(el, { id: 'umfeld', sentence: t('geo.answerDe', { n: f(Object.keys(vi).length), p: `<strong>${pct(ctx, med200)}</strong>` }), kpis: [{ label: t('geo.k200Median'), value: pct(ctx, med200), cmp: t('geo.kCities', { n: f(Object.keys(vi).length) }) }], how: t('geo.how') });
-  } else putAnswer(el, { id: 'umfeld', sentence: t('geo.answerNone', { name }), kpis: [{ label: t('geo.k200'), value: '–' }, { label: t('geo.kTime50'), value: '–' }, { label: t('geo.kGini'), value: '–' }], how: t('geo.how') });
+  } else putAnswer(el, { id: 'umfeld', sentence: LAND !== 'DE' ? t('geo.answerLand') : t('geo.answerNone', { name }), kpis: [{ label: t('geo.k200'), value: '–' }, { label: t('geo.kTime50'), value: '–' }, { label: t('geo.kGini'), value: '–' }], how: t('geo.how') });
 
   // ---------- Versorgung ----------
   const radii = ver?.radii || [150, 200, 300];

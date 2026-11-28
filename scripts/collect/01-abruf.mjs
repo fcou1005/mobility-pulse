@@ -47,7 +47,9 @@ export async function run(ctx) {
   const results = new Array(expanded.length);
   ctx.results = results;
   {
-    const ix = expanded.map((s, i) => i), cbIx = ix.filter(i => expanded[i].api === 'citybikes'), mainIx = ix.filter(i => expanded[i].api !== 'citybikes');
+    // CityBikes in der Reihenfolge des letzten guten Abrufs (ohne Stand zuerst): bei 429 am Ende der Reihe (Italien 28.11.2026: 36 von 126 Netzen)
+    // trifft es im nächsten Lauf andere Netze, der Zwischenstand (CB_CACHE_MS) deckt die übrigen
+    const ix = expanded.map((s, i) => i), cbIx = ix.filter(i => expanded[i].api === 'citybikes').sort((a, b) => (cbCache[expanded[a].id]?.at ?? 0) - (cbCache[expanded[b].id]?.at ?? 0)), mainIx = ix.filter(i => expanded[i].api !== 'citybikes');
     await Promise.all([
       pool(mainIx, async (i) => { results[i] = await fetchSource(expanded[i]); }),
       pool(cbIx, async (i, k) => { if (k && CB_GAP_MS > 0) await new Promise(r => setTimeout(r, CB_GAP_MS)); results[i] = await fetchSource(expanded[i]); }, 1),

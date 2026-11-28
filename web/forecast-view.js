@@ -106,7 +106,10 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   const pkTile = (pk, lbl) => tile(lbl, pk ? t('fv.kPeakV', { h: String(pk.h).padStart(2, '0'), h2: String((pk.h + 1) % 24).padStart(2, '0') }) : '–', pk ? t(pk.src === 'a' ? 'fv.kPeakSubA' : 'fv.kPeakSubF', { v: n0(pk.v), u: norm ? t('fv.perFullHour') : '' }) : t('fv.kNoPlan'));
   // S4.1: Antwort oben – Erwartung bis Tagesende, Ist gegen Plan, Abweichung; das Urteil kommt nur aus gradeOf (S4.2, ein Urteil je Bildschirm)
   const g = gradeOf(S0, sel, G, L), gIco = g.lvl === 'ok' ? '✓' : g.lvl === 'near' ? '!' : g.lvl === 'bad' ? '✗' : '–';
-  const answer = noSeries ? putAnswer(el, { id: 'prognose', sentence: `<b>${esc(t('fv.noScope'))}</b> ${esc(t('fv.noScopeHint'))}`, kpis: [] }) : putAnswer(el, { id: 'prognose',
+  // Lernphase (neues Land, 28.11.2026): statt „Auswahl zu klein“ sagen, wann der erste Plan kommt (Tage vor heute zählen, GATES.minTrainDays)
+  const learn = noSeries && L?.status === 'insufficient' ? { title: t('fv.learnPhase'), txt: t('fv.learnEta', { have: L.trainDays ?? 0, need: L.gates?.minTrainDays ?? 2, eval: L.gates?.minEvalDays ?? 3, date: dayTxt(addDays(S0.today || T, Math.max(1, (L.gates?.minTrainDays ?? 2) - (L.trainDays ?? 0)))) }) } : null;
+  const noTitle = learn ? learn.title : t('fv.noScope'), noHint = learn ? learn.txt : t('fv.noScopeHint');
+  const answer = noSeries ? putAnswer(el, { id: 'prognose', sentence: `<b>${esc(noTitle)}</b> ${esc(noHint)}`, kpis: [] }) : putAnswer(el, { id: 'prognose',
     sentence: `${t('ans.fc', { n: `<strong>${n0(expectDay)}</strong>`, scope: `<b>${esc(scopeLabel(ctx, sel, true))}</b>` })} <span class="fv-verdict-in ${g.lvl}"><i aria-hidden="true">${gIco}</i> ${esc(verdictMain(g))}</span> <a href="#fv-grade" class="fv-gdet">${t('fv.gDetails')}</a>`,
     kpis: [
       { label: t('fv.kSoFar'), value: n0(doneIst), n: Math.round(doneIst), cmp: stT ? t('ans.kPlanSame', { plan: n0(stT.plan), d: sg(stT.bias, 1) }) : t('fv.kNoPlan') },
@@ -117,7 +120,7 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   const tiles = noSeries ? '' : '<div class="tiles">'
     + `${tile(t('fv.kTomorrow'), totalM == null ? '–' : n0(totalM), totalM != null && expectDay > 0 ? t('fv.kTomorrowSub', { d: sg(totalM / expectDay - 1, 0) }) : t('fv.kNoPlan'))}`
     + (view === 'ahead' ? `${pkTile(peaks[0], stale ? t('fv.kPeakD', { d: dayTxt(T) }) : t('fv.kPeakToday'))}${pkTile(peaks[1], stale ? t('fv.kPeakD', { d: dayTxt(TM) }) : t('fv.kPeakTomorrow'))}` : pkTile(peaks[0], t('fv.kPeakD', { d: dayTxt(view) }))) + '</div>';
-  const lead = noSeries ? `<div class="empty"><b>${t('fv.noScope')}</b>${esc(t('fv.noScopeHint'))}</div>` : '';
+  const lead = noSeries ? `<div class="empty"><b>${esc(noTitle)}</b>${esc(noHint)}</div>` : '';
   const dataTable = noSeries ? '' : `<details class="fv-data"><summary>${t('fv.tableToggle')}</summary><div class="tbl" tabindex="0" role="region" aria-label="${esc(t('fv.tableToggle'))}"><table><thead><tr><th>${t('fv.colDay')}</th><th class="n">${t('fv.colHour')}</th><th class="n">${t('fv.colIst')}</th><th class="n">${t('fv.colPlan')}</th><th class="n">${t('fv.colLive')}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(dayTxt(r.day))}</td><td class="n">${String(r.h).padStart(2, '0')}:00</td><td class="n">${n0(r.a)}</td><td class="n">${n0(r.p)}</td><td class="n">${n0(r.l)}</td></tr>`).join('')}</tbody></table></div></details>`;
   const notes = [sel.partial ? t('fv.nPartial') : '', sel.ignored ? t('fv.nIgnored') : '', corrNote(ctx, L, sel), S0.generatedAt ? t('fv.asOf', { time: dateFmt({ dateStyle: 'short', timeStyle: 'short', timeZone: TZ }).format(new Date(S0.generatedAt)) }) : ''].filter(Boolean).join(' ');
   const accRowsNow = accRows(S0, sel, G);

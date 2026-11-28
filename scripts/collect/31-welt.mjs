@@ -66,7 +66,7 @@ export async function run(ctx) {
       const r = job.results.find((/** @type {any} */ x) => x.land === cc), p = prev.get(cc);
       if (!r || r.skipped || !r.at) { countries.push(p ? { ...p, ranNow: false, ...(r && !r.skipped && r.error ? { error: r.error } : {}) } : { land: cc, region: W.regionOf(cc), tz: W.COUNTRIES[cc], listed: job.cat[cc].length, at: null, ranNow: false, ...(r?.error ? { error: r.error } : {}) }); continue; }
       countries.push({ land: cc, region: W.regionOf(cc), tz: W.COUNTRIES[cc], listed: r.listed ?? job.cat[cc].length, ok: r.live, failed: r.failed, at: r.at, ms: r.ms,
-        avail: r.avail, stations: r.stations, cities: r.cities, ops: r.ops, types: r.types || {}, ...(r.grenzen ? { grenzen: r.grenzen } : {}), error: r.error || null, ranNow: true });
+        avail: r.avail, stations: r.stations, cities: r.cities, ops: r.ops, types: r.types || {}, ...(r.grenzen ? { grenzen: r.grenzen } : {}), pt: r.pt ?? null, error: r.error || null, ranNow: true });
     }
     // Deutschland (dieser Lauf, latest.json der Wurzel) für den Überblick
     try {
@@ -74,10 +74,15 @@ export async function run(ctx) {
       const munis = Object.values(de.municipalities || {}).filter((/** @type {any} */ m) => Object.keys(m.operators || {}).length), ops = new Set(munis.flatMap((/** @type {any} */ m) => Object.keys(m.operators || {})));
       countries.unshift({ land: 'DE', region: 'eu', tz: 'Europe/Berlin', listed: de.counts?.sources ?? 0, ok: (bs.live || 0) + (bs.delayed || 0), failed: (bs.error || 0) + (bs.gone || 0), at: de.at, ms: de.runMs ?? 0,
         avail: tot.reduce((a, [, v]) => a + (+(/** @type {any} */ (v)?.available) || 0), 0), stations: +(de.counts?.stations ?? 0), cities: munis.length, ops: ops.size,
-        types: Object.fromEntries(tot.map(([k, v]) => [k, +(/** @type {any} */ (v)?.available) || 0]).filter(([, n]) => +n > 0)), error: null, ranNow: true });
+        types: Object.fromEntries(tot.map(([k, v]) => [k, +(/** @type {any} */ (v)?.available) || 0]).filter(([, n]) => +n > 0)), pt: await ptDe(DATA), error: null, ranNow: true });
     } catch { /* ohne deutschen Stand: Überblick ohne Deutschland */ }
     const ran = job.results.filter((/** @type {any} */ x) => !x.skipped), errs = ran.filter((/** @type {any} */ x) => x.code !== 0);
     await writeFile(path.join(dir, 'index.json'), JSON.stringify(SV.withSchema('welt', { version: W.WELT.version, at: Date.now(), source: W.WELT.csvUrl, ms: Date.now() - job.t0, ran: ran.length, failedProcs: errs.length, countries })));
     log(`Länder: ${ran.length} von ${Object.keys(job.cat).length} gelaufen${errs.length ? `, ${errs.length} mit Fehler (${errs.map((/** @type {any} */ x) => x.land).join(', ')})` : ''}, ${countries.reduce((a, c) => a + (c.avail || 0), 0)} Fahrzeuge verfügbar`);
   } catch (e) { log('Länder: Index nicht geschrieben:', e.message); }
+}
+
+/** ÖPNV Deutschland für den Überblick: Städte mit Halten heute aus oepnv/index.json der Wurzel */
+async function ptDe(/** @type {string} */ DATA) {
+  try { const ix = JSON.parse(await readFile(path.join(DATA, 'oepnv', 'index.json'), 'utf8')); return { source: 'gtfs.de (DELFI e. V., CC BY-SA 4.0)', cities: Object.values(ix.cities || {}).filter((/** @type {any} */ r) => (r?.[1] || 0) > 0).length, at: ix.at ?? null }; } catch { return null; }
 }

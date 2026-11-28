@@ -23,7 +23,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [geo](#geo) | 1.3 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
 | [oepnv](#oepnv) | 1.11 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
-| [welt](#welt) | 1.3 | `welt/index.json` |
+| [welt](#welt) | 1.4 | `welt/index.json` |
 | [land](#land) | 1.1 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
 
 ## status
@@ -869,7 +869,7 @@ Version 1.0 · Schema: [schemas/tokio.schema.json](../schemas/tokio.schema.json)
 
 Länder außerhalb Deutschlands (Reiter Länder, Stufe 1, 28.11.2026). welt/index.json, welt/&lt;Land&gt;/latest.json, welt/&lt;Land&gt;/&lt;Tag&gt;.json und welt/&lt;Land&gt;/punkte.json: Sharing-Bestand je Land, Stadt und System aus den offenen GBFS-Feeds des MobilityData-Verzeichnisses (systems.csv, ohne Systeme mit Zugangsdaten; Japan über die ODPT). Ein Prozess je Land (scripts/welt.mjs). Lizenz je System laut system_information. Abgänge/Zugänge geschätzt (Position bzw. Station, Umsetzungen zählen mit). Ab 1.3 (28.11.2026): jedes Land hat einen vollen Datenstand unter laender/&lt;CC&gt;/ (gleiche Dateien wie die Wurzel); welt/index.json ist der Überblick, welt/&lt;Land&gt;/… wird nicht mehr geschrieben.
 
-Version 1.3 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
+Version 1.4 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
 
 ### welt · index
 

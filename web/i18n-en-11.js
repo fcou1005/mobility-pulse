@@ -143,4 +143,11 @@ export default {
   "wl.goLive": "Today",
   "wl.goForecast": "Forecast",
   "wl.goCities": "Cities",
+  "wl.colPt": "Transit",
+  "wl.ptCities": "{n} cities",
+  "wl.ptNone": "feed connected, no stops yet",
+  "fv.learnPhase": "The forecast is still learning.",
+  "fv.learnEta": "It needs {need} completed days with trips, {have} so far. The first plan is expected on {date}; which model fits best is decided after {eval} checked days.",
+  "pt.answerNoFeed": "No public transport realtime feed is connected for {name} yet: there is no nationwide open feed without registration. The countries overview shows which countries have public transport.",
+  "geo.answerLand": "The surroundings (coverage of residents, accidents, feeder trips, detours) are so far computed only for German municipalities: they need the census, the accident atlas and the geo run on OpenStreetMap.",
 };

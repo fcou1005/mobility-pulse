@@ -86,11 +86,11 @@ const env = {
   // Wetter: Open-Meteo (CC BY 4.0, ohne Schlüssel) in 1°-Zellen höchstens alle 3 Stunden; LAND_WEATHER leer = aus
   WEATHER_URL: process.env.LAND_WEATHER ?? 'https://api.open-meteo.com', WEATHER_API: 'openmeteo', WEATHER_EVERY_MIN: '180', WEATHER_CELL: '1',
   DATA_DIR: DATA, TRACK_DIR: TRACK, SOURCES_FILE: SOURCES, BOUNDARIES: existsSync(GRENZEN) ? GRENZEN : path.join(TRACK, 'keine-grenzen.json'), MP_LAND: cc,
-  HISTORY_DAYS: String(L.LAND.historyDays), CONCURRENCY: process.env.LAND_CONCURRENCY || '6', SPLIT_MIN_FLEET: '50', FEED_MIN_FLEET: '50',
+  HISTORY_DAYS: String(L.LAND.historyDays), CONCURRENCY: process.env.LAND_CONCURRENCY || '6', SPLIT_MIN_FLEET: '50', FEED_MIN_FLEET: '50', STATION_TRIPS: '1', // Leihräder an Stationen ohne Fahrzeugliste: Fahrten aus der Stationsbilanz (lib/pulse-track-run.js)
   SKIP_CONTEXT: '1', // Umgebung aus OpenStreetMap (Overpass) nur für Deutschland: 32 Länder je Lauf wären zu viele Abfragen
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
   // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist)
-  ...(L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_PLAN: '0' } : { OEPNV: '0' }),
+  ...(L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_LICENSE: L.OEPNV_LAND[cc].license || '', OEPNV_PLAN: '0' } : { OEPNV: '0' }),
   CALENDAR_URL: '', AUTOBAHN_URL: '', WORKS: '0', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '', TSFM_URL: '',
   GEO: '0', TOKIO_URL: '', WELT: '0', GOLDEN: '', SHADOW: '0', ZONES_FILE: '', ZONE_WATCH: '', REFERENCE_FILE: path.join(TRACK, 'keine-referenz.json'), OPERATOR_CITIES_FILE: path.join(TRACK, 'keine-abdeckung.json'),
   ...(process.env.LAND_FETCH_TIMEOUT ? { FETCH_TIMEOUT: process.env.LAND_FETCH_TIMEOUT } : {}),
@@ -128,8 +128,14 @@ const ops = new Set(munis.flatMap((/** @type {any} */ m) => Object.keys(m.operat
 const types = Object.fromEntries(Object.entries(latest?.totals || {}).map(([k, v]) => [k, +(/** @type {any} */ (v)?.available) || 0]).filter(([, v]) => +v > 0));
 const byStatus = latest?.counts?.byStatus || {};
 await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, boundaries: meta.boundaries || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays, ms: Date.now() - t0, errors, log: logTail }));
+/** ÖPNV im Länder-Überblick: Quelle und Städte mit Halten heute (oepnv/index.json), null ohne Feed */
+async function ptSummary() {
+  const f = L.OEPNV_LAND[cc]; if (!f || process.env.LAND_OEPNV === '0') return null;
+  const ix = await rdJson(path.join(DATA, 'oepnv', 'index.json'));
+  return { source: f.source, cities: Object.values(ix?.cities || {}).filter((/** @type {any} */ r) => (r?.[1] || 0) > 0).length, at: ix?.at ?? null };
+}
 const summary = { land: cc, ok: !!fresh, at: latest?.at || null, ms: Date.now() - t0, listed: latest?.counts?.sources ?? null, live: (byStatus.live || 0) + (byStatus.delayed || 0), failed: (byStatus.error || 0) + (byStatus.gone || 0),
-  avail: sum('available'), stations: +(latest?.counts?.stations ?? 0), cities: munis.length, ops: ops.size, types, pruned, grenzen: meta.boundaries ? { level: meta.boundaries.level || null, units: meta.boundaries.features || null, error: meta.boundaries.error || null } : null,
+  avail: sum('available'), stations: +(latest?.counts?.stations ?? 0), cities: munis.length, ops: ops.size, types, pruned, pt: await ptSummary(), grenzen: meta.boundaries ? { level: meta.boundaries.level || null, units: meta.boundaries.features || null, error: meta.boundaries.error || null } : null,
   error: errors.length ? errors.join('; ').slice(0, 500) : null };
 log(`fertig in ${Math.round(summary.ms / 1000)} s: ${summary.avail} Fahrzeuge, ${summary.cities} Gemeinden, ${summary.ops} Anbieter${errors.length ? ` – ${errors.join('; ').slice(0, 300)}` : ''}`);
 console.log(JSON.stringify(summary));
