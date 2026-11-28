@@ -58,12 +58,12 @@ if (process.env.LAND_HOLIDAYS !== '0' && await ageMs(CAL) > 20 * 3600e3) {
 
 // 3. Gemeindegrenzen (geoBoundaries gbOpen): alle refreshDays neu, vorzeitig bei vielen Fahrzeugen ohne Gemeinde (höchstens einmal je Tag)
 const GRENZEN = path.join(TRACK, 'grenzen.json.gz'), REG = path.join(DATA, 'schluessel.json'), gb = process.env.LAND_GB ?? L.LAND.gbApi;
-const tried = meta.boundaries?.triedAt || 0, gAge = await ageMs(GRENZEN), share = L.unassignedShare(prevLatest);
-if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (share > L.LAND.unassignedRefresh && now - tried > 86400e3 && gAge > 86400e3)) && (!existsSync(GRENZEN) || now - tried > 6 * 3600e3)) {
+const tried = meta.boundaries?.triedAt || 0, gAge = await ageMs(GRENZEN), share = L.unassignedShare(prevLatest), pickOld = (meta.boundaries?.pick || 1) !== L.LAND.pickVersion;
+if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN)) || (share > L.LAND.unassignedRefresh && now - tried > 86400e3 && gAge > 86400e3)) && (!existsSync(GRENZEN) || (pickOld && !meta.boundaries?.error) || now - tried > 6 * 3600e3)) {
   meta.boundaries = { ...(meta.boundaries || {}), triedAt: now };
   try {
     const list = await getJson(`${gb}/${L.ISO3[cc]}/ALL/`, 60000, 5e6), arr = Array.isArray(list) ? list : [list];
-    const m = L.pickLevel(arr), m1 = arr.find((/** @type {any} */ x) => x?.boundaryType === 'ADM1');
+    const m = L.pickLevel(arr, { cc }), m1 = arr.find((/** @type {any} */ x) => x?.boundaryType === 'ADM1');
     if (!m) throw new Error(`keine passende Ebene (${arr.map((/** @type {any} */ x) => `${x?.boundaryType}:${x?.admUnitCount}`).join(', ')})`);
     const fc = await getJson(m.simplifiedGeometryGeoJSON || m.gjDownloadURL, 240000, 400e6);
     let adm1 = null; if (m1 && m1 !== m) { try { adm1 = await getJson(m1.simplifiedGeometryGeoJSON || m1.gjDownloadURL, 120000, 100e6); } catch (e) { log(`Regionen: ${/** @type {any} */ (e).message}`); } }
@@ -72,7 +72,8 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (share > L.LAND.unassignedRefr
     const doc = L.boundariesFrom(fc, adm1, reg, { attribution: `geoBoundaries (gbOpen ${info?.level}, ${info?.license || 'offene Lizenz'}${info?.source ? `, Quelle: ${info.source}` : ''}), www.geoboundaries.org`, license: info?.license || null, source: info?.url || null });
     if (!doc.features.length) throw new Error('keine Flächen in der Datei');
     await put(GRENZEN, gzipSync(JSON.stringify(doc))); await put(REG, SV.withSchema('land', { ...reg, version: 1, land: cc, at: now }));
-    meta.boundaries = { source: 'geoBoundaries', ...info, features: doc.features.length, regions: Object.keys(reg.regions || {}).length, at: now, triedAt: now, error: null };
+    meta.boundaries = { source: 'geoBoundaries', ...info, features: doc.features.length, regions: Object.keys(reg.regions || {}).length, at: now, triedAt: now, error: null, pick: L.LAND.pickVersion,
+      levels: arr.map((/** @type {any} */ x) => `${x?.boundaryType}:${x?.admUnitCount}`).join(' ') };
     log(`Grenzen: ${doc.features.length} Gemeinden (${info?.level}), ${Object.keys(reg.regions || {}).length} Regionen`);
   } catch (e) { const msg = /** @type {any} */ (e).message; meta.boundaries = { ...(meta.boundaries || {}), error: msg }; errors.push(`Grenzen: ${msg}`); log(`Grenzen nicht geladen: ${msg}`); }
 }
