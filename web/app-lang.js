@@ -9,6 +9,7 @@ import { renderMap } from './app-map.js';
 import { energyFor, energyOfOp, energySub, energyVal } from './app-energy.js';
 import { computeSignals, sigCard } from './app-signals.js';
 import { populateOperators, populateScope, renderFilterSum } from './app.js';
+import { ZONE } from './pulse-zone.js';
 
 // ---------- Sprache (DE | EN) ----------
 // Umschalter in der Kopfleiste (auch Kundenansicht). Wechsel ohne Neuladen der Daten: statische Texte (data-i18n), Kopf, Hinweise,
@@ -55,7 +56,7 @@ export function renderStamp() {
   const live = state.mode === 'live' && state.live;
   const at = live ? state.live.at : state.latest?.at;
   const pill = $('#stand-pill');
-  if (pill) { pill.textContent = !at ? t('app.asOf') : live ? `Live ${timeText(at)}` : t('app.ago', { v0: cl(t('app.collector'), t('app.asOf2')), at: timeText(at), v2: ageText(Date.now() - at) }); pill.classList.toggle('stale', !live && !DEMO && !!at && Date.now() - at > 45 * 60e3); pill.title = at ? t('app.dataAsOf', { v0: new Date(at).toLocaleString(fmtLocale(), { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' }) }) : ''; }
+  if (pill) { pill.textContent = !at ? t('app.asOf') : live ? `Live ${timeText(at)}` : t('app.ago', { v0: cl(t('app.collector'), t('app.asOf2')), at: timeText(at), v2: ageText(Date.now() - at) }); pill.classList.toggle('stale', !live && !DEMO && !!at && Date.now() - at > 45 * 60e3); pill.title = at ? t('app.dataAsOf', { v0: new Date(at).toLocaleString(fmtLocale(), { dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }) }) : ''; }
   const el = $('#side-stamp'); if (!el) return;
   el.textContent = state.latest ? t('app.sourcesMunicipalities', { v0: fmt(state.latest.counts?.sources), v1: fmt(state.latest.counts?.municipalitiesShown ?? state.latest.counts?.municipalities) }) : cl(t('app.collectorNoRunYet'), t('app.noDataYet'));
 }
@@ -150,7 +151,7 @@ export function renderLede() {
       { label: t('app.disabled2'), value: disShare == null ? '–' : pctf(st.disabled, st.total), cmp: t('ans.kDisabledCmp', { n: fmt(st.disabled) }), tone: disShare > 0.15 ? 'warn' : '' },
       { label: t('ans.kSources'), value: t('ans.ofN', { a: fmt(h.usable), b: fmt(h.counted) }), cmp: t('ans.kSourcesCmp', { fresh: fmt(h.fresh), delayed: fmt(h.delayed), stale: fmt(h.stale) }), tone: h.level === 'ok' ? 'ok' : h.level === 'none' ? '' : h.level },
     ],
-    how: t('ans.liveHow'), asOf: at ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date(at)) : '' });
+    how: t('ans.liveHow'), asOf: at ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(at)) : '' });
 }
 export const dirLabel = (d) => esc(DIRS[d] || d);
 export const pillStatus = (s) => `<span class="pill ${esc(s)}">${esc(STATUS[s] || s)}</span>`;

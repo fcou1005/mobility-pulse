@@ -7,6 +7,7 @@ import * as C from '../../lib/pulse-core.js';
 import * as T from '../../lib/pulse-track.js';
 import * as SS from '../../lib/pulse-status.js';
 import { createHmac, randomBytes } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 
 export async function run(ctx) {
   ctx.fetchJson = fetchJson;
@@ -58,7 +59,8 @@ export async function run(ctx) {
   const boundariesPath = process.env.BOUNDARIES || path.join(DATA, 'boundaries.json');
   ctx.index = null; ctx.boundaries = null;
   if (existsSync(boundariesPath)) {
-    ctx.boundaries = JSON.parse(await readFile(boundariesPath, 'utf8'));
+    const raw = await readFile(boundariesPath); // .json.gz: Länder-Datenstände halten die Grenzen gepackt im Verfolgungszustand (scripts/land.mjs)
+    ctx.boundaries = JSON.parse((boundariesPath.endsWith('.gz') ? gunzipSync(raw) : raw).toString('utf8'));
     ctx.index = C.buildMunicipalityIndex(ctx.boundaries);
     log(`Gemeindegrenzen: ${ctx.boundaries.features.length}`);
   } else log('WARNUNG: keine Gemeindegrenzen – Ortszuordnung entfällt');

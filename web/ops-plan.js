@@ -9,6 +9,7 @@ import { setAnswer } from './answer.js';
 import { renderShiftPanels } from './ops-shift.js';
 import { akkuVehicles } from './ops-akku.js';
 import * as GB from './pulse-oepnv-gebiet.js';
+import { ZONE } from './pulse-zone.js';
 
 // ---------- Plan ----------
 export async function computePlan() {
@@ -223,7 +224,7 @@ export function renderTiles() {
     // Mindestwerte (Z6): seit Beginn der Verfolgung unbewegt; der Median ist „≥“, sobald er im Bereich der zensierten Werte liegt
     (() => { const cz = p.fleet.vehicles.filter(v => !v.disabled && !v.reserved && v.idleMin != null && v.idleCensored), czMin = cz.length ? Math.min(...cz.map(v => v.idleMin)) : null;
       const med = k.idleMedianH == null ? '–' : idleCls(k.idleMedianH * 60, czMin != null && k.idleMedianH * 60 >= czMin);
-      const cs = cz.length && p.trackStart ? `, ${t('trk.opsIdleCensored', { share: `${f((cz.length / Math.max(1, k.idleKnown)) * 100)} %`, start: dateFmt({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }).format(new Date(p.trackStart)) })}` : '';
+      const cs = cz.length && p.trackStart ? `, ${t('trk.opsIdleCensored', { share: `${f((cz.length / Math.max(1, k.idleKnown)) * 100)} %`, start: dateFmt({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(p.trackStart)) })}` : '';
       return tile(t('ops.idleTile'), k.idleKnown ? `${f(k.idle24)}` : t('common.na'), k.idleKnown ? t('ops.idleSub', { share: `${f((k.idle24 / k.idleKnown) * 100)} %`, median: med }) + cs : '', k.idleKnown && k.idle24 / k.idleKnown > 0.3 ? 'warn' : ''); })(),
     tile(t('ops.revenueDay'), p.econ === undefined ? '…' : p.econ?.revDay != null && p.econ.plausible ? (prelim ? `${rv(p.econ.revDay * 0.7)}<small>–${rv(p.econ.revDay * 1.3)} €</small>` : `${f(p.econ.revDay)} €`) : '—', p.econ === undefined ? t('ops.loadingEstimate') : !p.econ ? t('ops.noTripDataForThisOperator') : t('ops.tripsVehDayUtilisationNet', { v0: prelim ? `${t('ops.preliminaryUnder3Measurement')}, ` : '', v1: p.econ.plausible ? '' : `${t('ops.tripCountImplausible')}, `, rvd: f(p.econ.rvd, 2), v3: p.econ.utilization == null ? '–' : f(p.econ.utilization * 100, 1) + ' %' }), `est${p.econ && !p.econ.plausible ? ' warn' : ''}`),
     tile(t('ops.runs'), `${f(runs.length)}`, t('ops.kmHOnDuty', { km: f(km, 1), v1: f(min / 60, 1), v2: Object.keys(S.routed).length ? t('ops.byRoad', { length: f(Object.keys(S.routed).length), length2: f(runs.length) }) : $('#ops-route')?.checked && !osrmDown() ? t('ops.roadRoutingInProgress') : t('ops.straightLine135') })),
@@ -237,7 +238,7 @@ export function renderTiles() {
       { label: t('ops.fleet'), value: f(k.available), n: k.available, cmp: t('ans.kFleetCmp', { total: f(k.total), disabled: f(k.disabled) }) },
       { label: t('ops.runs'), value: f(runs.length), n: runs.length, cmp: t('ans.kRunsCmp', { km: f(km, 1), h: f(min / 60, 1) }) },
     ],
-    how: t('ans.opsHow', { h: f(p.params.horizonH), share: f(p.share * 100) }), asOf: `${p.hhmm}, ${t('ans.dataFrom', { at: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }) })}` });
+    how: t('ans.opsHow', { h: f(p.params.horizonH), share: f(p.share * 100) }), asOf: `${p.hhmm}, ${t('ans.dataFrom', { at: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) })}` });
   // Reifegrad an Nachfrage und Deploy-Spots: belastbar ab 2 Wochen voller Messtage gleichen Regelstands (Messbasis, web/report.js mbBadge)
   { const land = X.state.latest?.municipalities?.[X.state.scope]?.state || null, b = mbBadge(mbBase(X.state, { land }), 'weeks2');
     for (const el of $('#ops-tiles').querySelectorAll('.tile')) if ([t('ops.demand'), t('ops.spots')].includes(el.querySelector('.l')?.textContent)) el.querySelector('.s')?.insertAdjacentHTML('beforeend', `<div class="mb-line">${b}</div>`); }

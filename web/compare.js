@@ -10,6 +10,7 @@ import { mapKeys } from './mapkeys.js';
 import { NEUTRAL } from './tokens.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { stationName } from './ui-shared.js';
+import { ZONE } from './pulse-zone.js';
 
 const TYPE = tMap('type', VEHICLE_TYPE_LABEL);
 const CACHE = new Map();
@@ -55,7 +56,7 @@ const STYLE = `
 `;
 let cssDone = false;
 const css = () => { if (cssDone || typeof document === 'undefined') return; cssDone = true; const s = document.createElement('style'); s.textContent = STYLE; document.head.appendChild(s); };
-const stamp = (ms) => (ms ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date(ms)) : '–');
+const stamp = (ms) => (ms ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(ms)) : '–');
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ops/<Land>.json und stations-quota.json ohne Anhang laden: dann teilt ctx.getJson den Download mit Karte und Disposition (gleicher Cache, je Lauf neu)

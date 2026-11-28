@@ -2,6 +2,7 @@
 // Mobility Pulse — Prognose – Hybrid, Entscheidungsregel, Modellwahl gegen die bessere Basis, Modell zum Mitnehmen, Eingabe (aus pulse-forecast.js geschnitten; pulse-forecast.js bleibt die Fassade für alle Importe).
 import * as E from './pulse-econ.js';
 import { hourOf, dayOf } from './pulse-track.js';
+import { offsetsAround } from './pulse-zone.js';
 import { CTX_KEYS } from './pulse-context.js';
 import { ALPHA, CLS, EFFECTS, GATES, envRelFactor, I_CLS, I_CTX, I_HOUR, I_TH, I_WE, I_WX, MODELS, NE, NOWCAST, NW, PTADJ, SHADOW_ONLY, TYPES, WE_CLS, WX_EFF, classOf, envOf, eta, feedbackUpdate, feedbackWeights, fitPooled, pos, predictAdaptive, predictPooled, predictProfile, scoreDay, scoreOf, sum, typeIx, wxFeatures, wxFeaturesFc } from './pulse-forecast-model.js';
 import { darkShare, sunTimes } from './pulse-forecast-sun.js';
@@ -546,8 +547,9 @@ export function assignEras(days) {
 /** Ortszeit (Tag, Stunde) → UTC-Millisekunden */
 export function localToUtcMs(day, h) {
   const base = Date.parse(`${day}T${String(h).padStart(2, '0')}:00:00Z`);
-  for (const off of [2, 1]) { const t = base - off * 3600e3; if (dayOf(t) === day && hourOf(t) === h) return t; }
-  return base - 3600e3;
+  const offs = offsetsAround(base);
+  for (const off of [...offs].reverse()) { const t = base - off; if (dayOf(t) === day && hourOf(t) === h) return t; }
+  return base - offs[0];
 }
 /** Wetter-Cache (weather/<UTC-Tag>.json, Liste der Dokumente) → wx(ags, localDay, localHour) = [kalt, warm, Regen] | null.
  *  Stunden ab generatedAt des Dokuments sind Vorhersage: Regenmerkmale als Anteil (wxFeaturesFc, V8); weather-fc/ für die Prüfung genauso. */

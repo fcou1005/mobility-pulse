@@ -2,6 +2,10 @@
 import * as C from './pulse-core.js';
 import { t, tx, tMap, numFmt, dateFmt } from './i18n.js';
 import { NEUTRAL, SURFACE, moreColor, seriesColor, slotColor } from './tokens.js';
+import { ZONE, LAND, landRoot } from './pulse-zone.js';
+import { homeSource } from './home-view.js';
+import { setLandText } from './i18n.js';
+setLandText(LAND);
 
 export const flagText = (f) => (f == null ? f : tx(f)); // Flags/Hinweise aus lib/* (deutsche Kennungstexte) in der Sprache der Seite
 
@@ -25,7 +29,8 @@ export function dataOrigin(d) {
 }
 export const DATA_PARAM = dataOrigin(QS.get('data'));
 export const CFG = {
-  DATA: DATA_PARAM || DATA_DEFAULT,
+  // Länder-Datenstand (?land=FR): dieselben Dateien unter laender/<CC>/ (scripts/land.mjs); ROOT = Wurzel (Deutschland, welt/index.json)
+  DATA: (DATA_PARAM || DATA_DEFAULT) + landRoot(), ROOT: DATA_PARAM || DATA_DEFAULT, LAND,
   DATA_OK: !!DATA_PARAM, // ?data= darf nur dann in Links bleiben
   // Repo-Dateien (sources.json, reference.json): bei lokalem ?data=/pfad/ aus dem ausgelieferten Repo (../data/), sonst vom Branch main
   MAIN: DATA_PARAM && !/^https?:/i.test(DATA_PARAM) ? new URL('../data/', location.href).href : 'https://raw.githubusercontent.com/fcou1005/mobility-pulse/main/data/',
@@ -46,7 +51,8 @@ export const fmt = (n, d = 0) => n == null || !Number.isFinite(n) ? '—' : numF
 export const pctf = (a, b) => b ? `${fmt((a / b) * 100, a / b < 0.1 ? 1 : 0)} %` : t('common.na');
 export const ageText = (ms) => ms == null ? '–' : ms < 90e3 ? t('app.justNow') : ms < 3600e3 ? t('app.min', { v0: Math.round(ms / 60e3) }) : ms < 48 * 3600e3 ? t('app.h', { v0: fmt(ms / 3600e3, 1) }) : t('common.days', { n: Math.round(ms / 86400e3) });
 // Uhrzeiten immer in Europe/Berlin (Sammler, Ereignistage und Tagesgang rechnen in Berliner Zeit), unabhängig von der Zeitzone des Browsers
-export const BERLIN = 'Europe/Berlin';
+export const BERLIN = ZONE; // Zeitzone des Datenstands (Name aus der Zeit nur mit Deutschland)
+export { homeView } from './home-view.js'; // Startausschnitt der Karten je Land (Gemeinden aus state.latest, homeSource unten)
 export const timeText = (ms) => ms ? dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: BERLIN }).format(new Date(ms)) : '–';
 export const dateTimeText = (ms, opts = { dateStyle: 'medium', timeStyle: 'short' }) => dateFmt({ timeZone: BERLIN, ...opts }).format(new Date(ms));
 // Beschriftungen aus lib/pulse-core.js je Code in der Sprache der Seite (Fahrzeugart, Frische)
@@ -114,3 +120,4 @@ export const state = {
   thresholds: { charge: 20, range: 5 },
   map: null, layers: {}, supply: null, histDay: null,
 };
+homeSource(() => state.latest?.municipalities);

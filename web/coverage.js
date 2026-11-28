@@ -3,6 +3,7 @@
 // Alle Werte aus Daten gehen durch ctx.esc; Texte im Wörterbuch web/i18n.js (Schlüssel cov.*), Zahlen und Daten über i18n.js.
 import { t, has, lang, numFmt, dateFmt } from './i18n.js';
 import { csvCell } from './pulse-ops.js';
+import { ZONE } from './pulse-zone.js';
 
 const CAT = (c) => (has(`cov.cat.${c}`) ? t(`cov.cat.${c}`) : c);
 const SHORT = (c) => t(`cov.short.${c}`);
@@ -10,7 +11,7 @@ const ST = (s) => (s && has(`cov.st.${s}`) ? t(`cov.st.${s}`) : s || '');
 const n0 = (x) => numFmt(0).format(x || 0);
 const pct = (x) => `${numFmt(0).format(Math.round(x * 100))} %`;
 const dayFmt = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? dateFmt({ day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : '–');
-const stampFmt = (ms) => (ms ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date(ms)) : '–');
+const stampFmt = (ms) => (ms ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(ms)) : '–');
 
 // Kategorie → [Symbol, Statusklasse]; Farbe nie allein (Symbol + Text)
 // veraltet = Feed liefert nur alte Stände, nicht erreichbar = Abruf scheitert (lib/pulse-coverage.js CATS)

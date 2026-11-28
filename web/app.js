@@ -1,6 +1,6 @@
 
 import * as C from './pulse-core.js';
-import { t, lang, setLang, onLang, applyStatic } from './i18n.js';
+import { t, lang, setLang, onLang, applyStatic, landName } from './i18n.js';
 import { $, $$, CFG, DEMO, DIRS, QS, STATUS, TYPE, esc, fmt, gl, isClient, state } from './app-core.js';
 import { LITE_VIEWS, REQ, cached, clearNotice, fresh, getJson, loadBase, loadLatest, notice, resetCache, resetDaily } from './app-load.js';
 import { muniInfo, muniName, operatorRows, scopeLabel } from './app-scope.js';
@@ -23,8 +23,9 @@ export function populateScope() {
   // gewählte Gebiet bleibt immer wählbar (Links), neue Gebiete tragen den Zusatz „neu“
   const byState = {}; let hidden = 0;
   for (const m of Object.values(munis)) { if (m.presence?.status === 'vereinzelt' && m.ags !== state.scope) { hidden++; continue; } (byState[m.state] ??= []).push(m); }
-  const STATES = { BW: 'Baden-Württemberg', BY: t('app.bavaria'), BE: 'Berlin', BB: 'Brandenburg', HB: 'Bremen', HH: 'Hamburg', HE: t('app.hesse'), MV: t('app.mecklenburgWesternPomerania'), NI: t('app.lowerSaxony'), NW: t('app.northRhineWestphalia'), RP: t('app.rhinelandPalatinate'), SL: 'Saarland', SN: t('app.saxony'), ST: t('app.saxonyAnhalt'), SH: 'Schleswig-Holstein', TH: t('app.thuringia') };
-  sel.innerHTML = `<option value="DE">${t('app.allOfGermany')}</option>` + Object.keys(byState).sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b)).map(st => `<optgroup label="${esc(STATES[st] || st)}">${byState[st].sort((a, b) => String(a.name).localeCompare(String(b.name), 'de')).map(m => `<option value="${esc(m.ags)}">${esc(m.name)}${m.presence?.status === 'neu' ? ` (${t('app.presenceNew')})` : ''}</option>`).join('')}</optgroup>`).join('')
+  // Länder-Datenstand: Regionen aus land.json (state.landMeta, web/app-land.js), ohne Region (ZZ) unter dem Namen des Landes
+  const STATES = CFG.LAND !== 'DE' ? { ZZ: landName(), ...(state.landMeta?.regions || {}) } : { BW: 'Baden-Württemberg', BY: t('app.bavaria'), BE: 'Berlin', BB: 'Brandenburg', HB: 'Bremen', HH: 'Hamburg', HE: t('app.hesse'), MV: t('app.mecklenburgWesternPomerania'), NI: t('app.lowerSaxony'), NW: t('app.northRhineWestphalia'), RP: t('app.rhinelandPalatinate'), SL: 'Saarland', SN: t('app.saxony'), ST: t('app.saxonyAnhalt'), SH: 'Schleswig-Holstein', TH: t('app.thuringia') };
+  sel.innerHTML = `<option value="DE">${t('app.allOfGermany')}</option>` + Object.keys(byState).sort((a, b) => (STATES[a] || a).localeCompare(STATES[b] || b)).map(st => `<optgroup label="${esc(STATES[st] || st)}">${byState[st].sort((a, b) => String(a.name).localeCompare(String(b.name), lang())).map(m => `<option value="${esc(m.ags)}">${esc(m.name)}${m.presence?.status === 'neu' ? ` (${t('app.presenceNew')})` : ''}</option>`).join('')}</optgroup>`).join('')
     + (hidden ? `<option disabled value="">${esc(t('app.strayHidden', { n: fmt(hidden) }))}</option>` : '');
   sel.title = state.latest?.presence ? t('app.presenceTitle') : '';
   sel.value = state.scope;
@@ -280,7 +281,7 @@ export function enhanceUi() {
 export function renderFilterSum() {
   const b = $('#filters-sum'); if (!b) return;
   const fs = (FILTERS[currentView] || 'scope op type mode').split(' ');
-  const parts = [fs.includes('scope') ? scopeLabel() : null, fs.includes('op') ? (state.operator === 'all' ? t('app.allOperatorsOnSite') : state.operator) : null, fs.includes('type') ? (state.type === 'all' ? t('html.allVehicleTypes') : TYPE[state.type] || state.type) : null].filter(Boolean);
+  const parts = [CFG.LAND !== 'DE' ? landName() : null, fs.includes('scope') ? scopeLabel() : null, fs.includes('op') ? (state.operator === 'all' ? t('app.allOperatorsOnSite') : state.operator) : null, fs.includes('type') ? (state.type === 'all' ? t('html.allVehicleTypes') : TYPE[state.type] || state.type) : null].filter(Boolean);
   b.textContent = parts.join(', ');
   b.hidden = !parts.length; // Ansicht ohne Filter (#status): keine leere Zusammenfassung
 }
@@ -300,6 +301,7 @@ export async function init() {
   populateScope();
   const deep = applyUrlParams(); // Deep-Link: Gebiet, Anbieter, Fahrzeugart aus der URL
   bindTableCsv(); bindGlossTips(); renderAll(); syncUrl();
+  import('./app-land.js').then(m => m.initLand({ CFG, state, getJson, populateScope, esc })).catch(() => { /* Länderliste fehlt: Auswahl zeigt nur das aktuelle Land */ });
   if (deep) autoLive();
   if (DEMO) return; // Demo-Stand: kein Nachladen
   // Sammler-Stand alle 2 Min. prüfen; bei neuem Lauf alles neu laden (Ereignis-, Zonen- und Flottendateien inklusive)

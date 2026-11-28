@@ -14,6 +14,7 @@
 // Gespeichert werden nur abgeleitete Kennzeichen (Gemeinde, Stunde, Stufe bzw. ja/nein), keine Meldungstexte.
 // Datei incidents/<Ortstag>.json: { version: 1, day, updatedAt, sources: { warn: {at, cells}, road: {at, items} }, ags: { [ags]: { warn: [24], road: [24] } } }
 import { hourOf, dayOf } from './pulse-track.js';
+import { offsetsAround } from './pulse-zone.js';
 
 // Seit 26.11.2026 auch roadC (Autobahn-Sperrung), roadJ (Autobahn-Stau), works (Sperrung oder Baustelle im Ort, Baden-Württemberg, Hamburg, München) und
 // ptOut (Nahverkehr: ab 15 % ausgefallene oder 30 % verspätete Halte, Echtzeit; seit 27.11. nur Haltestellen im Geschäftsgebiet, ptArea) – erfasst und gelernt,
@@ -244,8 +245,8 @@ const isoDay = (y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`;
 const addDayIso = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 86400e3).toISOString().slice(0, 10);
 /** Ortszeit Europe/Berlin → UTC (ms) */
 export function berlinUtc(day, h = 0, mi = 0) {
-  const [y, m, d] = day.split('-').map(Number); let t = Date.UTC(y, m - 1, d, h, mi) - 3600e3;
-  if (hourOf(t) !== h || dayOf(t) !== day) t -= 3600e3;
+  const [y, m, d] = day.split('-').map(Number), g0 = Date.UTC(y, m - 1, d, h, mi), offs = offsetsAround(g0); let t = g0 - offs[0];
+  if (hourOf(t) !== h || dayOf(t) !== day) t = g0 - offs[offs.length - 1];
   return t;
 }
 /**
@@ -400,8 +401,9 @@ export function weatherBackfillDays(eventDays, haveDays, today, { maxDays = 23 }
 export function localMs(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(String(s || '')); if (!m) return NaN;
   const want = `${m[1]}-${m[2]}-${m[3]}T${m[4] || '00'}:${m[5] || '00'}`, u = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
-  for (const off of [3600e3, 7200e3, 0]) if (localStamp(u - off) === want) return u - off;
-  return u - 3600e3;
+  const offs = offsetsAround(u);
+  for (const off of [...offs, 0]) if (localStamp(u - off) === want) return u - off;
+  return u - offs[0];
 }
 const ART_KIND = { 'streik-oepnv': 'strike', 'streik-bahn': 'rail', veranstaltung: 'event', volksfest: 'fest', sport: 'sport' };
 /**

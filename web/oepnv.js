@@ -15,13 +15,14 @@ import { t, dateFmt } from './i18n.js';
 import { putAnswer } from './answer.js';
 import { linesPanel, profilePanel, nowPanel, lastMilePanel, bindMehr, atStopsPanel, progPanel } from './oepnv-mehr.js';
 import { M, KARTE_CSS, mapPanel as mapPanelHtml, setupMap, stopTimer } from './oepnv-karte.js';
+import { ZONE } from './pulse-zone.js';
 
 const cache = new Map(), S = { run: 0, fleet: null, hub: null, rows: null };
 const load = (ctx, url, fresh = false) => { if (fresh || !cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
 const pct = (ctx, x, d = 0) => (x == null || !Number.isFinite(x) ? '–' : `${ctx.fmt(x * 100, d)} %`);
 const osm = (lat, lon, text) => `<a href="https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=17/${lat.toFixed(5)}/${lon.toFixed(5)}" target="_blank" rel="noopener">${text}</a>`;
 const dayTxt = (d) => (d ? dateFmt({ weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : '');
-const timeTxt = (ms) => (ms ? dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }).format(new Date(ms)) : '–');
+const timeTxt = (ms) => (ms ? dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms)) : '–');
 const sum = (a) => (a || []).reduce((x, y) => x + (y || 0), 0);
 const download = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0); };
 const csvNum = (x, d = 1) => (x == null ? '' : (+x).toFixed(d).replace('.', ','));

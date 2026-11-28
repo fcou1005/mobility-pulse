@@ -4,7 +4,7 @@ import * as R from './pulse-report.js';
 import { mapKeys } from './mapkeys.js';
 import { t, lang } from './i18n.js';
 import { idleClassText } from './pulse-idle.js';
-import { $, CFG, DISABLED_COL, TYPE, ageText, bgColor, cl, esc, fmt, isClient, isDark, opColor, state, timeText, tok } from './app-core.js';
+import { $, CFG, DISABLED_COL, homeView, TYPE, ageText, bgColor, cl, esc, fmt, isClient, isDark, opColor, state, timeText, tok } from './app-core.js';
 import { boundariesReq, cached, clearNotice, getJson, hasCenters, loadBoundaries, notice } from './app-load.js';
 import { scopeGroups, scopeLabel } from './app-scope.js';
 import { currentView, dirty } from './app-router.js';
@@ -174,7 +174,7 @@ export function fitMap(force = false) {
   if (!force && key === lastFitKey) return; lastFitKey = key;
   if (bounds) map.fitBounds(bounds, { padding: [10, 10] });
   else if (center) map.setView(center, 12);
-  else map.setView([51.1, 10.4], 6);
+  else homeView(map);
 }
 export async function loadWfs() {
   const L_ = state.layers; L_.wfs.clearLayers();

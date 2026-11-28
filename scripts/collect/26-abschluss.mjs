@@ -7,6 +7,7 @@ import * as T from '../../lib/pulse-track.js';
 import * as FE from '../../lib/pulse-flowest.js';
 import * as SS from '../../lib/pulse-status.js';
 import * as C from '../../lib/pulse-core.js';
+import { LAND } from '../../lib/pulse-zone.js';
 
 export async function run(ctx) {
   const { DATA, HEALTH, PH, RULE, catalog, ds, dv, failing, latest, log, now, sourceOut, statusCounts, tr } = ctx;
@@ -47,7 +48,7 @@ export async function run(ctx) {
       '- Tagtyp-Kalender (`calendar.json`: gesetzliche Feiertage und Schulferien je Land): OpenHolidays API (https://www.openholidaysapi.org), Open Database License 1.0 (ODbL); `calendar.json` steht unter der ODbL 1.0.',
       '- Umfeld (`versorgung/`, `unfall/`, `umweg/`, `pop/index.json`, `zubringer/index.json`, `abstell/`; Sprint 8, aufbereitet im Branch `geo`): Zensus 2022, Bevölkerung im 100-m-Gitter (© Statistisches Bundesamt, dl-de/by-2-0); Unfallatlas (© Statistische Ämter des Bundes und der Länder, dl-de/by-2-0); Fahrplan gtfs.de (CC BY 4.0); Fußwegenetz © OpenStreetMap-Mitwirkende (ODbL 1.0).',
       '- Tokio (`tokio/`, Reiter Vergleich): docomo bike share (System docomo-cycle-tokyo) und HELLO CYCLING (OpenStreet Corp.) über die offenen GBFS-Feeds des Public Transportation Open Data Center (ODPT, https://api-public.odpt.org), jeweils Creative Commons BY 4.0 (HELLO CYCLING bietet CC BY 4.0, ODC-BY 1.0 oder ODbL 1.0 zur Wahl; gewählt CC BY 4.0). Quelle: docomo bike share, OpenStreet Corp. (HELLO CYCLING), ODPT.',
-      '- Länder außerhalb Deutschlands (`welt/`, Reiter Länder): offene GBFS-Feeds der Betreiber aus dem Verzeichnis von MobilityData (systems.csv, ohne Systeme mit Zugangsdaten; Japan über die ODPT). Lizenz je System in `welt/<Land>/latest.json` (Spalten lizenz, lizenzUrl, aus system_information); Systeme ohne Angabe gelten als ungeklärt. Veröffentlicht sind nur Summen je System, Stationen mit Füllstand und Zellen (≈ 280 m) frei abgestellter Fahrzeuge, keine Fahrzeugkennungen oder Einzelpositionen.',
+      '- Länder außerhalb Deutschlands (`laender/<Land>/`, Überblick `welt/index.json`): je Land derselbe Datenstand wie hier, mit eigener DATA-LICENSE.md (offene GBFS-Feeds aus MobilityData und CityBikes, Gemeindegrenzen aus geoBoundaries, Wetter Open-Meteo).',
       '- Verzeichnisse: MobilityData GBFS systems.csv, MobiData BW, MOBIDROM NRW, CityBikes, Betreiber-Direktfeeds.', '',
       'Kommerzielle Nutzung der Grundlagen: ja mit Namensnennung bei Gemeindegrenzen, Zensus, Unfallatlas, Baustellen (dl-de/by-2-0), DWD Open Data, Fahrplan gtfs.de und Tokio (CC BY 4.0) und Wikidata (CC0); ja mit Weitergabe unter gleichen Bedingungen bei OpenStreetMap, OpenHolidays, OpenLigaDB (ODbL) und dem Echtzeit-Strom von gtfs.de (CC BY-SA 4.0); ungeklärt bei der Verkehrsinformation der Autobahn GmbH, der Nachrichtensuche der tagesschau-App (Streiks) und den Terminen aus Programmseiten und Quellenseiten.', '',
       '## Quellen nach Lizenz', '',
@@ -64,6 +65,17 @@ export async function run(ctx) {
       '', `Quellen ohne Lizenzangabe sind oben als „ohne Angabe“ geführt (${noLic.length}${noLic.length ? `: ${[...new Set(noLic.map(r => md(r.operator)))].join(', ')}` : ''}). Ihre Lizenz ist ungeklärt; sie gelten hier nicht als gemeinfrei (CC0). Maßgeblich sind die Nutzungsbedingungen des jeweiligen Betreibers bzw. Verzeichnisses.`,
       ...(badLic.length ? [`Bei ${badLic.length} Quelle${badLic.length === 1 ? '' : 'n'} (${[...new Set(badLic.map(r => md(r.operator)))].join(', ')}) führt der Lizenz-Link zu einer Datenschutzerklärung, nicht zu einer Lizenz: Lizenz ebenfalls ungeklärt.`] : []), '',
     ];
+    // Länder-Datenstand (laender/<CC>/): Grundlagen dieses Landes statt der deutschen (Grenzen, Feiertage, Wetter); Quellen nach Lizenz wie oben
+    if (LAND !== 'DE') {
+      const a = lines.indexOf('## Grundlagen'), b = lines.indexOf('## Quellen nach Lizenz');
+      if (a >= 0 && b > a) lines.splice(a + 2, b - a - 2,
+        `- Gemeindegrenzen: ${md(ctx.boundaries?.attribution || 'geoBoundaries (www.geoboundaries.org)')} – Lizenz je Land laut geoBoundaries (gbOpen, offene Lizenzen), siehe \`land.json\`.`,
+        '- Feiertage (`calendar.json`): OpenHolidays API (ODbL 1.0, https://www.openholidaysapi.org), Japan: Cabinet Office (syukujitsu.csv).',
+        '- Wetter-Cache (`weather/<Tag>.json`): Open-Meteo (CC BY 4.0, https://open-meteo.com), stündlich je 1°-Zelle; die freie Schnittstelle ist nur für nicht kommerzielle Nutzung.',
+        ...(process.env.OEPNV !== '0' && process.env.OEPNV_SOURCE ? [`- ÖPNV-Echtzeit und Haltestellen (\`incidents/<Tag>.json\`, \`oepnv/\`): ${md(process.env.OEPNV_SOURCE)}.`] : []),
+        '- Prognose und Trainingsarchiv: eigene Berechnungen aus diesem Datenstand.',
+        '- Verzeichnisse: MobilityData GBFS systems.csv, CityBikes.', '');
+    }
     await writeFile(path.join(DATA, 'DATA-LICENSE.md'), lines.join('\n'));
   }
   // Sammler-Monitor: ein Eintrag je Lauf, 7 Tage (Lücken, Ausfälle, Zählungen)

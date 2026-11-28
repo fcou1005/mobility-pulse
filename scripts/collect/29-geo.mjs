@@ -45,7 +45,7 @@ const readJson = async (f) => { try { return JSON.parse(await readFile(f, 'utf8'
 
 export async function run(ctx) {
   const { DATA, TRACK_DIR, now, log, dv, vkey, sourceOut } = ctx;
-  if (!dv?.vehicles?.length) return;
+  if (!dv?.vehicles?.length || process.env.GEO === '0') return; // GEO=0: Länder-Datenstände (Geodaten des Branches geo gibt es nur für Deutschland)
   try {
     const t0 = Date.now(), base = TRACK_DIR || path.join(DATA, '..', 'geo-cache'), stFile = path.join(base, 'geo-state.json.gz'), cacheDir = path.join(base, 'geo');
     let st = null; try { st = existsSync(stFile) ? JSON.parse(gunzipSync(await readFile(stFile)).toString('utf8')) : null; } catch (e) { log('Geo-Zustand unlesbar, Neustart:', e.message); }

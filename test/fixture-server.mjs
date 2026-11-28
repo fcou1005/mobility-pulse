@@ -16,7 +16,11 @@ const PACK = new Set(['.html', '.js', '.css', '.json', '.svg', '.webmanifest', '
 /** Startet den Server. missing sammelt Fixture-Dateien, die die Seite anfragt und die fehlen (Hinweis, kein Fehler). */
 export async function startFixtureServer(port, { missing = new Set(), bytes = null } = {}) {
   const server = http.createServer(async (req, res) => {
-    const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    // Länder-Datenstand (?land=AT): dieselben Dateien wie die Wurzel des Fixtures, dazu eine erfundene land.json (nur Mechanik: Datenwurzel,
+    // Zeitzone, Beschriftungen; die Gemeinden bleiben die deutschen des Fixtures)
+    if (u === '/d/laender/AT/land.json') { res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' }).end(JSON.stringify({ schemaVersion: '1.0', version: 1, land: 'AT', zone: 'Europe/Vienna', at: Date.now(), regions: { BW: 'Testregion Süd' }, boundaries: null, holidays: null, keepDays: 10 })); return; }
+    if (u.startsWith('/d/laender/AT/')) u = `/d/${u.slice('/d/laender/AT/'.length)}`;
     const base = u.startsWith('/d/') ? FIX : u.startsWith('/data/') ? path.join(ROOT, 'data') : path.join(ROOT, 'docs');
     const rel = u.startsWith('/d/') ? u.slice(3) : u.startsWith('/data/') ? u.slice(6) : (u.endsWith('/') ? `${u}index.html` : u);
     const f = path.join(base, rel);

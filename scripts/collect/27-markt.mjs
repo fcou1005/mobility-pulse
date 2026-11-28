@@ -13,8 +13,9 @@ import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
 import * as K from '../../lib/pulse-markt.js';
 import * as SV from '../../lib/pulse-schema.js';
+import { ZONE } from '../../lib/pulse-zone.js';
 
-const DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' });
+const DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: ZONE });
 const INDEX_SVG_TYPES = ['scooter', 'bike'];
 const addDays = (d, n) => new Date(Date.parse(`${d}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 

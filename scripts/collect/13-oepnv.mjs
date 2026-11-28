@@ -94,7 +94,8 @@ export async function run(ctx) {
         }
         await mkdir(dir, { recursive: true }); await writeFile(ixFile, gzipSync(JSON.stringify(ix), { level: 9 }));
       }
-      const t1 = Date.now(), { r: rr, buf } = await getBuf(process.env.OEPNV_URL || OE.OEPNV.rtUrl, { headers: { 'accept-encoding': 'gzip' }, ms: 120e3 });
+      let rtHeaders = {}; try { rtHeaders = JSON.parse(process.env.OEPNV_RT_HEADERS || '{}'); } catch { rtHeaders = {}; } // Länder: z. B. ET-Client-Name für Entur
+      const t1 = Date.now(), { r: rr, buf } = await getBuf(process.env.OEPNV_URL || OE.OEPNV.rtUrl, { headers: { 'accept-encoding': 'gzip', ...rtHeaders }, ms: 120e3 });
       if (!rr.ok) throw new Error(`Echtzeit: HTTP ${rr.status}`);
       if (buf.length > OE.OEPNV.maxBytes) throw new Error(`Echtzeit: ${(buf.length / 1e6).toFixed(0)} MB, zu groß`);
       let routeOf = null; if (tripFile && existsSync(tripFile)) try { routeOf = LN.tripLookup(gunzipSync(await readFile(tripFile))).of; } catch (e) { log(`ÖPNV-Fahrten: ${e.message} – Tabelle wird neu gebaut`); await rm(tripFile, { force: true }); }

@@ -4,8 +4,9 @@
 import { t, dateFmt } from './i18n.js';
 import { BUDGET, levelOf, runtimeTrend } from './pulse-status.js';
 import { chartSpec, tableButton } from './charttip.js';
+import { ZONE } from './pulse-zone.js';
 
-const TZ = 'Europe/Berlin';
+const TZ = ZONE;
 const lvlCls = { ok: 'ok', warn: 'warn', fail: 'bad' };
 const PHASE_KEYS = ['start', 'welt-start', 'abruf', 'auswertung', 'preise-zonen', 'konsistenz', 'dubletten', 'betriebsgebiete', 'messbasis', 'obergrenzen', 'zonen-beobachtung', 'kalender-wetter', 'verkehr', 'baustellen', 'oepnv', 'verfolgung', 'akku', 'geo', 'abdeckung', 'ereignisse', 'sport-termine', 'streiks', 'prognose', 'training', 'kalibrierung', 'grenzen', 'gebiet', 'alarme', 'markt', 'tokio', 'welt', 'datenvertraege', 'abschluss'];
 const phaseName = (n) => (PHASE_KEYS.includes(n) ? t(`st.ph.${n}`) : n);

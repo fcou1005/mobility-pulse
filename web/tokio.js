@@ -33,7 +33,7 @@ const tile = (/** @type {string} */ l, /** @type {string} */ v, /** @type {strin
 const look = (i) => ({ color: seriesColor(i), dash: i ? ' stroke-dasharray="6 4"' : '' });
 
 /** @param {any} ctx @param {string} f */
-const load = async (ctx, f) => { try { const r = await ctx.getJson(`${ctx.CFG.DATA}tokio/${f}`, { timeout: 60000 }); return r?.ok && r.json ? r.json : null; } catch { return null; } };
+const load = async (ctx, f) => { try { const r = await ctx.getJson(`${ctx.CFG.ROOT || ctx.CFG.DATA}tokio/${f}`, { timeout: 60000 }); return r?.ok && r.json ? r.json : null; } catch { return null; } };
 
 /** Die drei deutschen Städte mit den meisten Leihrädern (Räder und E-Räder aller Anbieter, letzter Lauf) @param {any} latest */
 function germanTop(latest) {

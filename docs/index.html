@@ -9,6 +9,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mobility Pulse</title>
+<link rel="icon" href="icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
 <meta name="description" data-i18n-content="html.metaDescription" content="Der Sharing-Markt in Deutschland aus offenen Daten: Bestand, Fahrten, Prognose, Disposition und Kommunal-Bericht für E-Scooter, Leihräder, Roller und Carsharing.">
 <link rel="preload" href="vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/fonts.css">
@@ -431,6 +436,7 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
   </header>
   <div data-i18n-aria-label="html.filters" class="filters" id="filters" role="group" aria-label="Filter">
     <button type="button" class="filters-sum" id="filters-sum" aria-expanded="false" aria-controls="filters"></button>
+    <label data-f="land"><span data-i18n="html.country">Land</span><select id="sel-land"><option value="DE">Deutschland</option></select></label>
     <label data-f="scope"><span data-i18n="html.area">Gebiet</span><select id="sel-scope"><option data-i18n="html.allOfGermany" value="DE">Deutschlandweit</option></select></label>
     <label data-f="op"><span data-i18n="html.operator">Anbieter</span><select id="sel-operator"><option data-i18n="html.allOperatorsOnSite" value="all">Alle Anbieter vor Ort</option></select></label>
     <label data-f="type"><span data-i18n="html.vehicleType">Fahrzeugart</span><select id="sel-type"><option data-i18n="html.allVehicleTypes" value="all">Alle Fahrzeugarten</option><option data-i18n="html.eScooters" value="scooter">E-Scooter</option><option value="ebike">E-Bikes</option><option data-i18n="html.regularBikes" value="bike">Normale Fahrräder</option><option data-i18n="html.cargoBikes" value="cargo">Lastenräder</option><option data-i18n="html.mopeds" value="moped">E-Roller</option><option data-i18n="html.carSharing" value="car">Carsharing</option><option data-i18n="html.vehicleTypeUnclear" value="unknown">Fahrzeugart unbekannt</option></select></label>
@@ -709,6 +715,6 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mx09x8c4"></script>
+<script type="module" src="app.js?v=mx0qagji"></script>
 </body>
 </html>

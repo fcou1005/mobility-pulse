@@ -92,7 +92,7 @@ export async function startExtra() {
       if (sysId === 'systems.csv') { res.writeHead(200, { 'content-type': 'text/csv' }); return res.end(['Country Code,Name,Location,System ID,URL,Auto-Discovery URL,Supported Versions,Authentication Info URL,Authentication Type,Authentication Parameter Name',
         `AT,Scoot Wien,Wien,at_ff,https://example.org,${base}/welt/at_ff/gbfs.json,2.3,,,`, `AT,"Rad, Wien",Wien,at_st,https://example.org,${base}/welt/at_st/gbfs.json,2.3,,,`,
         `AT,Geheim,Graz,at_key,https://example.org,${base}/welt/at_key/gbfs.json,2.3,https://example.org,2,key`, `DE,Doppelt,Berlin,de_x,https://example.org,${base}/welt/de_x/gbfs.json,2.3,,,`,
-        `JP,Weg,Tokyo,jp_x,https://example.org,${base}/welt/jp_x/gbfs.json,2.3,,,`].join('\n')); }
+        `JP,Weg,Tokyo,jp_x,https://example.org,${base}/welt/jp_x/gbfs.json,2.3,,,`, `JP,Cycle Tokyo,Tokyo,jp_d,https://example.org,${base}/welt/jp_d/gbfs.json,2.3,,,`].join('\n')); }
       const feedsOf = (id, names) => head({ en: { feeds: names.map(nm => ({ name: nm, url: `${base}/welt/${id}/${nm}.json` })) } });
       if (sysId === 'at_ff') {
         if (f === 'gbfs.json') return json(feedsOf('at_ff', ['system_information', 'vehicle_types', 'free_bike_status']));
@@ -108,7 +108,29 @@ export async function startExtra() {
         if (f === 'station_status.json') { const k = st.weltST = (st.weltST || 0) + 1;
           return json(head({ stations: [{ station_id: 's1', num_bikes_available: 8 - k, num_docks_available: 2 + k, is_installed: true, is_renting: true, is_returning: true, last_reported: n() }, { station_id: 's2', num_bikes_available: 0, num_docks_available: 4, is_installed: true, is_renting: true, is_returning: true, last_reported: n() }] })); }
       }
+      if (sysId === 'jp_d') { // Länder-Datenstand Japan: zwei Ports in Chiyoda und Shibuya (Ortszeit Asia/Tokyo)
+        if (f === 'gbfs.json') return json(feedsOf('jp_d', ['system_information', 'station_information', 'station_status']));
+        if (f === 'system_information.json') return json(head({ system_id: 'jp_d', name: 'Cycle Tokyo', operator: 'docomo', timezone: 'Asia/Tokyo', language: 'ja' }));
+        if (f === 'station_information.json') return json(head({ stations: [{ station_id: 'j1', name: 'J1', lat: 35.685, lon: 139.76, capacity: 10 }, { station_id: 'j2', name: 'J2', lat: 35.67, lon: 139.70, capacity: 6 }] }));
+        if (f === 'station_status.json') return json(head({ stations: [{ station_id: 'j1', num_bikes_available: 6, num_docks_available: 4, is_installed: true, is_renting: true, is_returning: true, last_reported: n() }, { station_id: 'j2', num_bikes_available: 2, num_docks_available: 4, is_installed: true, is_renting: true, is_returning: true, last_reported: n() }] }));
+      }
       return json({}, 404);
+    }
+    // geoBoundaries (Länder-Datenstände, scripts/land.mjs): Liste der Ebenen und vereinfachte Flächen; Österreich Wien und Graz in zwei Regionen,
+    // Japan Chiyoda und Shibuya in Tokio
+    // Open-Meteo (Wetter der Länder-Datenstände): stündlich von start_date bis end_date (UTC), Sonnenschein in Sekunden
+    if (kind === 'om') {
+      const d0 = Date.parse(`${u.searchParams.get('start_date')}T00:00:00Z`), d1 = Date.parse(`${u.searchParams.get('end_date')}T23:00:00Z`), time = [];
+      for (let t = d0; t <= d1; t += 3600e3) time.push(new Date(t).toISOString().slice(0, 16));
+      return json({ hourly: { time, temperature_2m: time.map((_, i) => 5 + (i % 24) / 3), precipitation: time.map((_, i) => (i % 24 === 7 ? 0.8 : 0)), wind_speed_10m: time.map(() => 9), sunshine_duration: time.map((_, i) => (i % 24 > 8 && i % 24 < 16 ? 1800 : 0)) } });
+    }
+    if (kind === 'gb') {
+      const [, , iso, f] = u.pathname.split('/'), box = (name, x0, y0, x1, y1) => ({ type: 'Feature', properties: { shapeName: name, shapeType: 'ADM2' }, geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]] } });
+      const G = { AUT: { ADM1: [box('Wien', 16.1, 48.0, 16.6, 48.4), box('Steiermark', 15.0, 46.8, 15.8, 47.3)], ADM2: [box('Wien', 16.30, 48.15, 16.45, 48.30), box('Graz', 15.3, 47.0, 15.6, 47.15)] },
+        JPN: { ADM1: [box('Tokyo', 139.5, 35.5, 139.9, 35.9)], ADM2: [box('Chiyoda', 139.74, 35.675, 139.78, 35.70), box('Shibuya', 139.68, 35.65, 139.72, 35.69)] } }[iso];
+      if (!G) return json({}, 404);
+      if (f === 'ALL') return json(['ADM0', 'ADM1', 'ADM2'].map(t => ({ boundaryType: t, admUnitCount: String(t === 'ADM0' ? 1 : G[t].length), boundaryLicense: 'CC BY 4.0', boundarySource: 'Testamt', simplifiedGeometryGeoJSON: t === 'ADM0' ? '' : `${base}/gb/${iso}/${t}.geojson` })));
+      const t = (f || '').replace('.geojson', ''); return G[t] ? json({ type: 'FeatureCollection', features: G[t] }) : json({}, 404);
     }
     if (kind === 'rk') { const [, , v, f] = u.pathname.split('/'); const doc = ['a', 'b', 'c', 'd', 'e', 'z'].includes(v) ? rk(v)[f] : null; return doc ? json(doc()) : json({}, 404); }
     if (kind === 'cs') return cs[file] ? json(cs[file]()) : json({}, 404);

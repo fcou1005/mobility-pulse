@@ -7,8 +7,9 @@ import * as AU from './pulse-auflagen.js';
 import { KIND_DE, KINDS } from './pulse-alarme.js';
 import { t, dateFmt } from './i18n.js';
 import { clearAnswer, putAnswer } from './answer.js';
+import { ZONE } from './pulse-zone.js';
 
-const TZ = 'Europe/Berlin', DAY = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
+const TZ = ZONE, DAY = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
 const cache = new Map();
 const load = (ctx, url) => { if (!cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
 const stamp = (ms) => (ms ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: TZ }).format(new Date(ms)) : '–');
@@ -70,7 +71,7 @@ export async function renderStadt(el, ctx) {
     : `<div class="empty"><b>${t('sd.noAlarms')}</b>${t('sd.noAlarmsHint')}</div>`;
   const embed = `<iframe src="${ctx.esc(new URL('.', location.href).href)}?embed=1&amp;scope=${ags}#stadt" title="Mobility Pulse – ${ctx.esc(name)}" width="100%" height="560" loading="lazy" style="border:0"></iframe>`;
   // F32: Tagesbriefing des Sammlers (heute ab 6 Uhr, auflagen/alarme.json briefings; Text deutsch wie die Feeds)
-  const br = alarms?.briefings?.[ags], brOk = br && alarms?.briefingDay === new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+  const br = alarms?.briefings?.[ags], brOk = br && alarms?.briefingDay === new Intl.DateTimeFormat('sv-SE', { timeZone: ZONE }).format(new Date());
   const brief = brOk ? `<div class="panel c12" id="sd-briefing"><div class="panel-head"><div><h2>${t('sd.briefTitle')}</h2><div class="sub">${t('sd.briefSub', { time: stamp(br.at) })}</div></div></div><ul class="sd-brief">${String(br.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul></div>` : '';
   el.innerHTML = `<div class="grid">${brief}
     <div class="panel c8"><div class="panel-head"><div><h2>${t('sd.alarmsTitle')}</h2><div class="sub">${t('sd.alarmsSub')}</div></div></div>${alarmList}

@@ -6,6 +6,7 @@ import { t, lang } from './i18n.js';
 import { $, DAY_BERLIN, S, X, allRuns, download, slug } from './ops-data.js';
 import { renderAkku } from './ops-akku.js';
 import { renderPlanCheck } from './ops-check.js';
+import { ZONE } from './pulse-zone.js';
 
 const SH = { plan: null, soll: null, forPlan: null };
 const minOf = (v, d) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : d; };
@@ -87,7 +88,7 @@ async function openDriver(tour) {
 
 /** Schichtbeginn (Minuten ab Mitternacht, Berlin) mehr als 2 Stunden nach dem Stand des Plans (oder mehr als 1 Stunde davor) */
 function shiftLater(fromMin, at) {
-  const p = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Berlin' }).formatToParts(new Date(at || Date.now()));
+  const p = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: ZONE }).formatToParts(new Date(at || Date.now()));
   const nowMin = +(p.find(x => x.type === 'hour')?.value || 0) * 60 + +(p.find(x => x.type === 'minute')?.value || 0), d = ((fromMin - nowMin) % 1440 + 1440) % 1440;
   return d > 120 && d < 1440 - 60;
 }

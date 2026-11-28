@@ -8,7 +8,7 @@ let ok = 0, bad = 0;
 const eq = (a, b, m) => { const s = JSON.stringify(a) === JSON.stringify(b); if (s) { ok++; console.log(`ok: ${m}`); } else { bad++; console.log(`FEHLER ${m}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`); } };
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 
-eq(Object.keys(SCHEMA).sort(), ['akku', 'auflagen', 'boundaries', 'calib', 'cells', 'events', 'forecast', 'geo', 'history', 'latest', 'markt', 'oepnv', 'ops', 'sources', 'status', 'tokio', 'welt'], 'zehn Familien aus S3.7, auflagen (S5.1/S5.2), markt (S7), akku (S6.5), geo (S8), oepnv, tokio und welt');
+eq(Object.keys(SCHEMA).sort(), ['akku', 'auflagen', 'boundaries', 'calib', 'cells', 'events', 'forecast', 'geo', 'history', 'land', 'latest', 'markt', 'oepnv', 'ops', 'sources', 'status', 'tokio', 'welt'], 'zehn Familien aus S3.7, auflagen (S5.1/S5.2), markt (S7), akku (S6.5), geo (S8), oepnv, tokio, welt und land (Länder-Datenstände)');
 for (const [f, v] of Object.entries(SCHEMA)) {
   eq(/^\d+\.\d+$/.test(v), true, `${f}: MAJOR.MINOR`);
   const s = JSON.parse(await readFile(path.join(ROOT, 'schemas', `${f}.schema.json`), 'utf8'));
@@ -23,6 +23,11 @@ eq(familyOf('history/2026-11-13.json'), { family: 'history', def: 'day' }, 'hist
 eq(familyOf('events/2026-11-13.json'), { family: 'events', def: 'day' }, 'events Tag');
 eq(familyOf('cells/2026-11-12/BW.json'), { family: 'cells', def: null }, 'cells Land');
 eq(familyOf('cells/2026-11-12.json'), null, 'alte Tagesdatei der Zellen gehört nicht dazu');
+eq(familyOf('laender/FR/latest.json'), { family: 'latest', def: null }, 'Länder-Datenstand: gleiche Familien wie die Wurzel');
+eq(familyOf('laender/JP/history/2026-11-28.json'), { family: 'history', def: 'day' }, 'Länder-Datenstand: history');
+eq(familyOf('laender/JP/land.json'), { family: 'land', def: 'meta' }, 'land.json');
+eq(familyOf('laender/JP/schluessel.json'), { family: 'land', def: 'schluessel' }, 'schluessel.json');
+eq(familyOf('land.json'), { family: 'land', def: 'meta' }, 'land.json relativ zum Länder-Datenstand (Seite)');
 eq(familyOf('ops/BW.json'), { family: 'ops', def: 'state' }, 'ops Land');
 eq(familyOf('ops-input/08111000.json'), { family: 'ops', def: 'input' }, 'ops-input Gemeinde (S3.8)');
 eq(familyOf('ops-input/index.json'), { family: 'ops', def: 'inputIndex' }, 'ops-input index');

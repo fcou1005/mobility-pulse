@@ -1,0 +1,130 @@
+#!/usr/bin/env node
+// Ein Land außerhalb Deutschlands mit dem vollen Sammler (28.11.2026): node scripts/land.mjs <CC> [--deadline <ms seit 1970>]
+// Eigener Datenstand DATA_DIR/laender/<CC>/ (gleiche Dateien wie die Wurzel für Deutschland: latest.json, history/, events/, Prognose …) und eigener
+// Verfolgungszustand TRACK_DIR/laender/<CC>/. Vorbereitung je Land: Quellenkatalog (scripts/build-catalog.mjs mit CATALOG_COUNTRY), Gemeindegrenzen
+// aus geoBoundaries (lib/pulse-land.js, gepackt im Verfolgungszustand), Feiertage (calendar.json). Danach scripts/collect.mjs mit MP_LAND=<CC>
+// (Zeitzone des Landes, lib/pulse-zone.js) und abgeschalteten Quellen, die es nur für Deutschland gibt. Am Ende alte Tagesdateien weg
+// (LAND.keepDays) und eine Zusammenfassung als letzte Zeile auf stdout (scripts/collect/31-welt.mjs liest sie).
+// Umgebung: DATA_DIR, TRACK_DIR (Wurzeln des deutschen Laufs), LAND_CSV (systems.csv), LAND_GB (geoBoundaries-API; leer = keine Grenzen laden),
+// LAND_HOLIDAYS=0 (keine Feiertage laden), LAND_WEATHER (Open-Meteo-Basis; leer = kein Wetter), LAND_NICE (Standard 10).
+import { readFile, writeFile, mkdir, readdir, rm, stat, copyFile, rename, open } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { gzipSync } from 'node:zlib';
+import path from 'node:path';
+import * as L from '../lib/pulse-land.js';
+import * as W from '../lib/pulse-welt.js';
+import * as SV from '../lib/pulse-schema.js';
+import { LAND_ZONES } from '../lib/pulse-zone.js';
+import { fetchLimited } from '../lib/pulse-core.js';
+
+const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
+const cc = String(process.argv[2] || '').toUpperCase(), di = process.argv.indexOf('--deadline'), deadline = di > 0 ? +process.argv[di + 1] : Date.now() + 600e3;
+if (!Object.hasOwn(LAND_ZONES, cc) || cc === 'DE') { console.error(`[land] unbekanntes Land: ${cc}`); process.exit(2); }
+const t0 = Date.now(), now = t0, UA = 'mobility-pulse/1.0 (+https://github.com/fcou1005/mobility-pulse)';
+const DATA = path.join(path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data')), 'laender', cc);
+const TRACK = path.join(path.resolve(process.env.TRACK_DIR || path.join(ROOT, 'track-state')), 'laender', cc);
+const log = (/** @type {any[]} */ ...a) => console.error(`[land ${cc}]`, ...a);
+const rdJson = async (/** @type {string} */ f) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return null; } };
+const put = async (/** @type {string} */ f, /** @type {any} */ v) => { await mkdir(path.dirname(f), { recursive: true }); const tmp = `${f}.tmp`; await writeFile(tmp, typeof v === 'string' || Buffer.isBuffer(v) ? v : JSON.stringify(v)); await rename(tmp, f); };
+const ageMs = async (/** @type {string} */ f) => { try { return now - (await stat(f)).mtimeMs; } catch { return Infinity; } };
+const getJson = async (/** @type {string} */ url, timeout = 60000, max = 50e6) => JSON.parse(await fetchLimited(url, { timeout, max, headers: { 'user-agent': UA, accept: 'application/json' } }));
+await mkdir(DATA, { recursive: true }); await mkdir(TRACK, { recursive: true });
+const prevLatest = await rdJson(path.join(DATA, 'latest.json'));
+const meta = (await rdJson(path.join(DATA, 'land.json'))) || {};
+const errors = [];
+
+// 1. Quellenkatalog (alle 6 Stunden neu; fällt ein Verzeichnis aus, hält build-catalog die Quellen aus dem Vorlauf)
+const SOURCES = path.join(TRACK, 'sources.json');
+if (await ageMs(SOURCES) > 6 * 3600e3) {
+  const env = { ...process.env, CATALOG_COUNTRY: cc, CATALOG_OUT: SOURCES, CATALOG_CACHE: path.join(TRACK, 'cache'), CATALOG_PREV: existsSync(SOURCES) ? SOURCES : '', CATALOG_SYSTEMS_CSV: process.env.LAND_CSV || path.join(ROOT, 'data', 'cache', 'systems.csv') };
+  const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'build-catalog.mjs')], { env, encoding: 'utf8', timeout: 120e3 });
+  if (r.status !== 0) { errors.push(`Katalog: ${(r.stderr || '').trim().split('\n').pop() || r.status}`); log('Katalog fehlgeschlagen', r.stderr?.slice(-400)); }
+}
+if (!existsSync(SOURCES)) { log('kein Quellenkatalog – Abbruch'); console.log(JSON.stringify({ land: cc, ok: false, error: errors.join('; ') || 'kein Quellenkatalog' })); process.exit(1); }
+await copyFile(SOURCES, path.join(DATA, 'sources.json'));
+
+// 2. Feiertage → calendar.json (einmal je Tag; Japan: Kabinettsamt, sonst OpenHolidays, wo das Land dort geführt wird)
+const CAL = path.join(DATA, 'calendar.json');
+if (process.env.LAND_HOLIDAYS !== '0' && await ageMs(CAL) > 20 * 3600e3) {
+  const mid = Date.now(), iso = (/** @type {number} */ t) => new Date(t).toISOString().slice(0, 10), from = iso(mid - 400 * 86400e3), to = iso(mid + 400 * 86400e3);
+  try {
+    let days = null, source = '';
+    if (cc === 'JP') { days = W.holidaysJapan(await fetchLimited(W.HOLIDAY_SOURCES.jp, { timeout: 30000, max: 2e6, headers: { 'user-agent': UA } })); source = `Cabinet Office Japan (${W.HOLIDAY_SOURCES.jp})`; }
+    else if (W.OPENHOLIDAYS.includes(cc)) { days = W.holidaysOpen(await getJson(`${W.HOLIDAY_SOURCES.openholidays}/PublicHolidays?countryIsoCode=${cc}&languageIsoCode=EN&validFrom=${from}&validTo=${to}`, 30000, 5e6)); source = 'OpenHolidays API (ODbL), landesweite Feiertage'; }
+    if (days?.length) { await put(CAL, L.calendarDoc(days, { from, to, at: now, source })); log(`Feiertage: ${days.length}`); }
+  } catch (e) { errors.push(`Feiertage: ${/** @type {any} */ (e).message}`); }
+}
+
+// 3. Gemeindegrenzen (geoBoundaries gbOpen): alle refreshDays neu, vorzeitig bei vielen Fahrzeugen ohne Gemeinde (höchstens einmal je Tag)
+const GRENZEN = path.join(TRACK, 'grenzen.json.gz'), REG = path.join(DATA, 'schluessel.json'), gb = process.env.LAND_GB ?? L.LAND.gbApi;
+const tried = meta.boundaries?.triedAt || 0, gAge = await ageMs(GRENZEN), share = L.unassignedShare(prevLatest);
+if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (share > L.LAND.unassignedRefresh && now - tried > 86400e3 && gAge > 86400e3)) && (!existsSync(GRENZEN) || now - tried > 6 * 3600e3)) {
+  meta.boundaries = { ...(meta.boundaries || {}), triedAt: now };
+  try {
+    const list = await getJson(`${gb}/${L.ISO3[cc]}/ALL/`, 60000, 5e6), arr = Array.isArray(list) ? list : [list];
+    const m = L.pickLevel(arr), m1 = arr.find((/** @type {any} */ x) => x?.boundaryType === 'ADM1');
+    if (!m) throw new Error(`keine passende Ebene (${arr.map((/** @type {any} */ x) => `${x?.boundaryType}:${x?.admUnitCount}`).join(', ')})`);
+    const fc = await getJson(m.simplifiedGeometryGeoJSON || m.gjDownloadURL, 240000, 400e6);
+    let adm1 = null; if (m1 && m1 !== m) { try { adm1 = await getJson(m1.simplifiedGeometryGeoJSON || m1.gjDownloadURL, 120000, 100e6); } catch (e) { log(`Regionen: ${/** @type {any} */ (e).message}`); } }
+    const reg = (await rdJson(REG)) || { version: 1, land: cc };
+    const info = L.levelInfo(m);
+    const doc = L.boundariesFrom(fc, adm1, reg, { attribution: `geoBoundaries (gbOpen ${info?.level}, ${info?.license || 'offene Lizenz'}${info?.source ? `, Quelle: ${info.source}` : ''}), www.geoboundaries.org`, license: info?.license || null, source: info?.url || null });
+    if (!doc.features.length) throw new Error('keine Flächen in der Datei');
+    await put(GRENZEN, gzipSync(JSON.stringify(doc))); await put(REG, SV.withSchema('land', { ...reg, version: 1, land: cc, at: now }));
+    meta.boundaries = { source: 'geoBoundaries', ...info, features: doc.features.length, regions: Object.keys(reg.regions || {}).length, at: now, triedAt: now, error: null };
+    log(`Grenzen: ${doc.features.length} Gemeinden (${info?.level}), ${Object.keys(reg.regions || {}).length} Regionen`);
+  } catch (e) { const msg = /** @type {any} */ (e).message; meta.boundaries = { ...(meta.boundaries || {}), error: msg }; errors.push(`Grenzen: ${msg}`); log(`Grenzen nicht geladen: ${msg}`); }
+}
+
+// 4. Sammler (eigener Prozess, niedrigere Priorität als der deutsche Lauf; nach der Frist beendet). Protokoll in TRACK/sammler.log.
+const env = {
+  PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, LANG: process.env.LANG, GITHUB_SHA: process.env.GITHUB_SHA, GITHUB_REPOSITORY: process.env.GITHUB_REPOSITORY,
+  // Wetter: Open-Meteo (CC BY 4.0, ohne Schlüssel) in 1°-Zellen höchstens alle 3 Stunden; LAND_WEATHER leer = aus
+  WEATHER_URL: process.env.LAND_WEATHER ?? 'https://api.open-meteo.com', WEATHER_API: 'openmeteo', WEATHER_EVERY_MIN: '180', WEATHER_CELL: '1',
+  DATA_DIR: DATA, TRACK_DIR: TRACK, SOURCES_FILE: SOURCES, BOUNDARIES: existsSync(GRENZEN) ? GRENZEN : path.join(TRACK, 'keine-grenzen.json'), MP_LAND: cc,
+  HISTORY_DAYS: String(L.LAND.historyDays), CONCURRENCY: process.env.LAND_CONCURRENCY || '6',
+  // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
+  // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist)
+  ...(L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_PLAN: '0' } : { OEPNV: '0' }),
+  CALENDAR_URL: '', AUTOBAHN_URL: '', WORKS: '0', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '', TSFM_URL: '',
+  GEO: '0', TOKIO_URL: '', WELT: '0', GOLDEN: '', SHADOW: '0', ZONES_FILE: '', ZONE_WATCH: '', REFERENCE_FILE: path.join(TRACK, 'keine-referenz.json'), OPERATOR_CITIES_FILE: path.join(TRACK, 'keine-abdeckung.json'),
+  ...(process.env.LAND_FETCH_TIMEOUT ? { FETCH_TIMEOUT: process.env.LAND_FETCH_TIMEOUT } : {}),
+};
+const logFile = await open(path.join(TRACK, 'sammler.log'), 'w');
+const nice = process.env.LAND_NICE ?? '10', useNice = nice !== '0' && spawnSync('nice', ['-n', '0', 'true']).status === 0;
+const [cmd, args] = useNice ? ['nice', ['-n', nice, process.execPath, path.join(ROOT, 'scripts', 'collect.mjs')]] : [process.execPath, [path.join(ROOT, 'scripts', 'collect.mjs')]];
+const code = await new Promise((resolve) => {
+  const p = spawn(cmd, args, { cwd: ROOT, env: /** @type {any} */ (env), stdio: ['ignore', logFile.fd, logFile.fd] });
+  let killed = false;
+  const tm = setTimeout(() => { killed = true; log('Frist erreicht – Sammler wird beendet'); p.kill('SIGTERM'); setTimeout(() => p.kill('SIGKILL'), 10e3).unref(); }, Math.max(5e3, deadline - Date.now()));
+  p.on('close', (c) => { clearTimeout(tm); resolve(killed ? 'Frist' : c); });
+});
+await logFile.close();
+if (code !== 0) { let tail = ''; try { tail = (await readFile(path.join(TRACK, 'sammler.log'), 'utf8')).trim().split('\n').slice(-3).join(' | ').slice(-300); } catch { /* ohne Protokoll */ } errors.push(`Sammler: ${code === 'Frist' ? 'nach Frist beendet' : `Exit ${code}`}${tail ? ` (${tail})` : ''}`); }
+
+// 5. Alte Tagesdateien und -ordner weg (Langzeitreihen in train/, archive/, markt/ bleiben)
+const KEEP = new Set(['train', 'train-cells', 'archive', 'markt', 'groups', 'auflagen']);
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: LAND_ZONES[cc] }).format(new Date(now));
+let pruned = 0;
+for (const e of await readdir(DATA, { withFileTypes: true })) {
+  if (!e.isDirectory() || KEEP.has(e.name)) continue;
+  const dir = path.join(DATA, e.name);
+  for (const n of L.staleDayNames(await readdir(dir), today)) { await rm(path.join(dir, n), { recursive: true, force: true }); pruned++; }
+}
+
+// 6. land.json (Seite: Name, Zeitzone, Regionen, Quelle der Grenzen) und Zusammenfassung
+const latest = await rdJson(path.join(DATA, 'latest.json')), reg = await rdJson(REG);
+const fresh = latest && latest.at >= t0 - 60e3 ? latest : null;
+const totals = Object.values(latest?.totals || {}), sum = (/** @type {string} */ k) => totals.reduce((/** @type {number} */ a, /** @type {any} */ x) => a + (+x?.[k] || 0), 0);
+const munis = Object.values(latest?.municipalities || {}).filter((/** @type {any} */ m) => Object.keys(m.operators || {}).length);
+const ops = new Set(munis.flatMap((/** @type {any} */ m) => Object.keys(m.operators || {})));
+const types = Object.fromEntries(Object.entries(latest?.totals || {}).map(([k, v]) => [k, +(/** @type {any} */ (v)?.available) || 0]).filter(([, v]) => +v > 0));
+const byStatus = latest?.counts?.byStatus || {};
+await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, boundaries: meta.boundaries || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays }));
+const summary = { land: cc, ok: !!fresh, at: latest?.at || null, ms: Date.now() - t0, listed: latest?.counts?.sources ?? null, live: (byStatus.live || 0) + (byStatus.delayed || 0), failed: (byStatus.error || 0) + (byStatus.gone || 0),
+  avail: sum('available'), stations: +(latest?.counts?.stations ?? 0), cities: munis.length, ops: ops.size, types, pruned, grenzen: meta.boundaries ? { level: meta.boundaries.level || null, units: meta.boundaries.features || null, error: meta.boundaries.error || null } : null,
+  error: errors.length ? errors.join('; ').slice(0, 500) : null };
+log(`fertig in ${Math.round(summary.ms / 1000)} s: ${summary.avail} Fahrzeuge, ${summary.cities} Gemeinden, ${summary.ops} Anbieter${errors.length ? ` – ${errors.join('; ').slice(0, 300)}` : ''}`);
+console.log(JSON.stringify(summary));
+process.exit(fresh ? 0 : 1);

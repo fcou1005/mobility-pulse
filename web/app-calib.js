@@ -10,6 +10,7 @@ import { muniName } from './app-scope.js';
 import { niceTicks, seriesSummary } from './app-energy.js';
 import { econGroups, econOpts, getCalib, loadCells, loadOnce, scopeState } from './app-usage.js';
 import { chartSpec, tableButton } from './charttip.js';
+import { ZONE } from './pulse-zone.js';
 
 // ---------- Kalibrierung: Referenzwerte (data/reference.json, Branch main) gegen die eigene Messung, Regeln in lib/pulse-calib.js ----------
 // Voi: Umsatz je Fahrzeug und Tag (gemessen, netto × Realisierung) über die Tage der Kalibrierung, Flotte-Tage gewichtet
@@ -104,7 +105,7 @@ export async function loadWeather(day) {
 }
 // Messlücken (Vertrag 5): Lauf mit Flag 0 oder über 45 Min. nach dem vorigen zählt nicht; seine Stunde (Berliner Zeit) gilt als Lücke
 export const GAP_MS = 45 * 60e3;
-export const BERLIN_HOUR = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: 'Europe/Berlin' });
+export const BERLIN_HOUR = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: ZONE });
 export const hourOf = (ms) => +BERLIN_HOUR.format(new Date(ms)) % 24;
 export const isGapRun = (r) => r[2] === 0 || (r[1] != null && r[1] > GAP_MS);
 // ok[h] = Stunde gemessen und ohne Lücken-Lauf; gap[h] = Stunde mit Lücken-Lauf (aus runs und, falls vorhanden, doc.gapHours des Sammlers)

@@ -12,6 +12,7 @@ import { renderBriefing, renderLede } from './app-lang.js';
 import { ENERGY, alignSeries, energyRule, energyVal, energyWait, groupEnergy } from './app-energy.js';
 import { groupInScope, loadOnce } from './app-usage.js';
 import { gapFitsType } from './app.js';
+import { ZONE } from './pulse-zone.js';
 
 // ---------- Signale ----------
 export let sigFilter = 'all';
@@ -132,7 +133,7 @@ export function ensureDaily() {
 export let groupsReq = null;
 export const resetSignalData = () => { groupsReq = null; dailyLoaded = false; }; // S3.9: Zurücksetzen aus app.js
 export const loadGroups = () => groupsReq ??= loadOnce('groups', 'groups.json', 30000);
-export const BERLIN_DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' });
+export const BERLIN_DAY = new Intl.DateTimeFormat('sv-SE', { timeZone: ZONE });
 export function groupSignals() {
   ensureDaily();
   if (!groupsReq) loadGroups().then(d => { if (!d?.events?.length) return; renderBriefing(); if (currentView === 'signals') renderSignals(); });

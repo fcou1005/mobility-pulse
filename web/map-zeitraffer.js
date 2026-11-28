@@ -4,6 +4,7 @@
 import * as ZR from './pulse-zeitraffer.js';
 import { t } from './i18n.js';
 import { TIMELAPSE } from './tokens.js';
+import { ZONE } from './pulse-zone.js';
 
 /* global L */
 const { ramp: RAMP, ink: INK, muted: MUTED, line: LINE, bg: BG } = TIMELAPSE;
@@ -18,7 +19,7 @@ export async function renderTimelapse(c) {
   const { state } = c, L_ = state.layers; L_.grid.clearLayers();
   const idx = await c.loadUsageIndex(), st = c.scopeState();
   if (state.scope === 'DE' || !st) { c.notice(() => t('app.servedCellsPleaseChoose'), '', 'flow'); return; }
-  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date()), all = idx?.cellDays || [];
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: ZONE }).format(new Date()), all = idx?.cellDays || [];
   const day = [...all].reverse().find(d => d < today) || all.at(-1); if (!day) { c.notice(() => t('app.noCellDataYet'), '', 'flow'); return; }
   const D = ZR.bandDensity(await c.loadCells(day, st), state.scope);
   if (!D) { c.notice(() => t('app.noCellDataYet'), '', 'flow'); return; }

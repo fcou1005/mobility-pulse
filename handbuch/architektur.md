@@ -95,7 +95,9 @@ liefert die Teile mit.
 | `pulse-schema.js` | Formatversion je Dateifamilie |
 | `pulse-split.js` | Daten nach Gebiet (Ereignisse je Land, Stundensummen, `ops-input`, Ausschnitte je Gemeinde, `latest-core.json`) |
 | `pulse-coverage.js`, `pulse-compare.js`, `pulse-spots.js` | Abdeckung (Anbieter-Website gegen Feeds), Anbieter-Vergleich, Spot-Abgleich |
-| `pulse-welt.js` | Länder außerhalb Deutschlands: Verzeichnis je Land, Kennzahlen je System, Abgänge über Position und Station, Stunden in Ortszeit (`scripts/welt.mjs` je Land, Phasen `welt-start`/`welt`, `web/welt.js`) |
+| `pulse-welt.js` | Länder außerhalb Deutschlands: Verzeichnis je Land, Feiertagsquellen, Sammelfeeds (Phasen `welt-start`/`welt`, Überblick `welt/index.json`, `web/welt.js`) |
+| `pulse-land.js` | Länder-Datenstände `laender/<CC>/` (`scripts/land.mjs`): geoBoundaries-Ebene wählen, Gemeinden ins Format der deutschen Grenzen, stabile Schlüssel `9…`, Regionen-Kürzel, `calendar.json` je Land, Aufräumen alter Tage |
+| `pulse-zone.js` | Land und Zeitzone des Datenstands (`?land=` auf der Seite, `MP_LAND` im Sammler), `LAND_ZONES`, Ortszeit → UTC für jede Zone (`offsetsAround`) |
 | `pulse-tokio.js` | Tokio im Reiter Länder: Ports, Stand, Abgänge/Zugänge, Stunden in Ortszeit (Sammler-Phase `tokio`, `web/tokio.js`) |
 | `pulse-strike.js`, `pulse-termine.js`, `pulse-oepnv.js` | Streiks, Termine aus Quellenseiten, ÖPNV-Störungen (Umgebung der Prognose) |
 | `pulse-train.js` | Langzeitarchiv der Trainingsdaten (`train/`, `train-cells/`) |

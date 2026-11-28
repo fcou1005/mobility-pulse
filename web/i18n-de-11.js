@@ -135,4 +135,12 @@ export default {
   "wl.fcCheck": "Abweichung am {day} (Prognose nur aus den Tagen davor): verfügbare Fahrzeuge {a}, Abgänge {o} (WAPE).",
   "wl.sysCopy": "Kopie von {id}, zählt nicht",
   "wl.sysAggregator": "Sammelfeed anderer Systeme, zählt nicht",
+  "html.country": "Land",
+  "wl.ovNote2": "{n} Länder mit Daten. Jedes Land hat alle Ansichten wie Deutschland (Heute, Planen, Auswerten, Prüfen): Land oben im Filter wählen oder hier auf den Namen tippen. Quellen: offene GBFS-Feeds aus dem Verzeichnis von MobilityData und CityBikes, Gemeinden aus geoBoundaries.",
+  "wl.colSources": "Quellen live",
+  "wl.colBounds": "Gemeindegrenzen",
+  "wl.colOpen": "Öffnen",
+  "wl.goLive": "Heute",
+  "wl.goForecast": "Prognose",
+  "wl.goCities": "Städte",
 };

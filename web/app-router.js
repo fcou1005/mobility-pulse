@@ -55,7 +55,7 @@ export function setView(name) {
   const changed = viewShown && name !== currentView; viewShown = true;
   currentView = name;
   const fs = (FILTERS[name] || 'scope op type mode').split(' ');
-  $$('.filters label[data-f]').forEach(l => { l.hidden = !fs.includes(l.dataset.f); });
+  $$('.filters label[data-f]').forEach(l => { l.hidden = l.dataset.f === 'land' ? name === 'laender' : !fs.includes(l.dataset.f); }); // Land gilt in jeder Ansicht (Datenstand)
   renderFilterSum();
   $$('section.view').forEach(s => s.classList.toggle('active', s.id === `view-${name}`));
   $$('#nav a').forEach(a => { const on = a.dataset.group === group.id; a.classList.toggle('active', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

@@ -9,6 +9,7 @@ import { mapKeys } from './mapkeys.js';
 import { NEUTRAL } from './tokens.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { stationName } from './ui-shared.js';
+import { ZONE } from './pulse-zone.js';
 
 const LISTS = ['missing', 'onlyMine', 'care'], ISSUES = ['zone', 'dup', 'empty'], DEMAND_DAYS = 7, LIMIT = 100, RANK_LABELS = 30;
 const CACHE = new Map();
@@ -70,7 +71,7 @@ const STYLE = `
 `;
 let cssDone = false;
 const css = () => { if (cssDone || typeof document === 'undefined') return; cssDone = true; const s = document.createElement('style'); s.textContent = STYLE; document.head.appendChild(s); };
-const stamp = (ms) => (ms ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date(ms)) : '–');
+const stamp = (ms) => (ms ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(ms)) : '–');
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cssVar = (n, fb) => (typeof getComputedStyle === 'function' && getComputedStyle(document.documentElement).getPropertyValue(n).trim()) || fb;
 const fold = (x) => String(x ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').toLowerCase();

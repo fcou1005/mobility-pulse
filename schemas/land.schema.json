@@ -1,0 +1,124 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/fcou1005/mobility-pulse/schemas/land.schema.json",
+ "title": "Länder-Datenstand – Beschreibung und Gemeindeschlüssel (28.11.2026)",
+ "description": "laender/<CC>/land.json und laender/<CC>/schluessel.json: Jedes Land außerhalb Deutschlands hat unter laender/<CC>/ einen vollen Datenstand mit denselben Dateien wie die Wurzel (scripts/land.mjs). land.json beschreibt ihn (Zeitzone, Regionen, Herkunft der Gemeindegrenzen, Feiertage); schluessel.json hält die achtstelligen Schlüssel der Gemeinden ('9' + 7 Ziffern statt AGS) und die zweistelligen Kürzel der Regionen.",
+ "x-version": "1.0",
+ "$defs": {
+  "meta": {
+   "type": "object",
+   "required": [
+    "schemaVersion",
+    "version",
+    "land",
+    "zone",
+    "at",
+    "regions"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "version": {
+     "type": "integer"
+    },
+    "land": {
+     "type": "string",
+     "pattern": "^[A-Z]{2}$",
+     "description": "Land (ISO 3166-1 alpha-2)"
+    },
+    "zone": {
+     "type": "string",
+     "description": "IANA-Zeitzone: Ortstage und Ortsstunden des Datenstands"
+    },
+    "at": {
+     "type": "number"
+    },
+    "regions": {
+     "type": "object",
+     "description": "Kürzel (Feld state der Gemeinden) → Name der Region (erste Verwaltungsebene)",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "boundaries": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Herkunft der Gemeindegrenzen (geoBoundaries gbOpen: Ebene, Lizenz, Quelle, Zahl der Flächen, letzter Fehler)"
+    },
+    "holidays": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Quelle der Feiertage in calendar.json"
+    },
+    "keepDays": {
+     "type": "integer",
+     "description": "Tage, die Tagesdateien in diesem Datenstand bleiben"
+    }
+   },
+   "additionalProperties": false
+  },
+  "schluessel": {
+   "type": "object",
+   "required": [
+    "schemaVersion",
+    "version",
+    "land"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "version": {
+     "type": "integer"
+    },
+    "land": {
+     "type": "string",
+     "pattern": "^[A-Z]{2}$"
+    },
+    "at": {
+     "type": "number"
+    },
+    "cities": {
+     "type": "object",
+     "description": "Schlüssel → [Name, Länge, Breite] (Mittelpunkt bei der Vergabe); Schlüssel bleiben, auch wenn Grenzen neu geladen werden",
+     "propertyNames": {
+      "pattern": "^9\\d{7}$"
+     },
+     "additionalProperties": {
+      "type": "array",
+      "prefixItems": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "number"
+       },
+       {
+        "type": "number"
+       }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+     }
+    },
+    "regions": {
+     "type": "object",
+     "description": "Kürzel → Name der Region",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+}

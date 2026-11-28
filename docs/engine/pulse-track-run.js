@@ -3,6 +3,7 @@
 import { haversineM, hashStr } from './pulse-core.js';
 import { CAR_TRIPS, CELL_FULL, CELL_SUPPLY, ENERGY_TOL, F_BATREL, F_DISABLED, F_MISSING, F_RESERVED, F_SILENT, GAP_MS, HIDE_BAND, IDLE_BUCKETS, IDLE_CHECK, JITTER_M, LOW_BATTERY, MASS_MIN, MASS_SHARE, MOVE_M, PERIODIC_RATE, REL_MIN_N, REL_MIN_SCALE, RETURN_SWAP, ROTATE_ENERGY_M, SHORT_TRIP_M, STATION_BOUND, STATION_ROT_M, STRICT_ROT_M, SWAP_FROM, SWAP_TO, TRACK_VERSION, TRANSPORT_M, bandOf, canonSource, cellOf, censorLimit, dayOf, dictIdx, emptyHourly, emptyState, hourOf, isCensored, isNightHour, pairKind, rulesOf, trackable, vehicleKey } from './pulse-track-rules.js';
 import { daysBetween } from './pulse-track-publish.js';
+import { ZONE } from './pulse-zone.js';
 
 /**
  * Ein Sammler-Lauf gegen den letzten Zustand.
@@ -50,7 +51,7 @@ import { daysBetween } from './pulse-track-publish.js';
 //       an der eigenen Station wird bis stationExactM (1,5 m, Auflösung des Zustands) gepaart. Die reine Bilanz (gleich viele Ab- und Zugänge = Wechsel) kostete im
 //       Prüfstand 24 % echter Fahrten (Ausleihe und Rückgabe an derselben Station im selben Lauf) und bleibt verworfen.
 const F_NOSTART = 32; // nur Kandidaten-Regeln: verschwunden ohne gezählten Fahrtbeginn (Abholung/Ausblendung/gesperrt)
-export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = 'Europe/Berlin', hmac = null, noEvents = false, trace = null, next = null }) {
+export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE, hmac = null, noEvents = false, trace = null, next = null }) {
   const NX = next || null;
   const state = prev && prev.version === TRACK_VERSION ? prev : emptyState(now);
   if (hmac) state.salted = true;

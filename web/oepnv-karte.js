@@ -10,6 +10,7 @@ import * as WG from './pulse-oepnv-wege.js';
 import { HIT, MODEL, seriesColor, moreColor, ptCancelColor } from './tokens.js';
 import { t, dateFmt } from './i18n.js';
 import { findHtml, bindFind } from './oepnv-tafel.js';
+import { ZONE } from './pulse-zone.js';
 
 /** Zustand der Karte; web/oepnv.js setzt live und fleet vor setupMap */
 export const M = { map: /** @type {any} */ (null), veh: /** @type {any} */ (null), share: /** @type {any} */ (null), paths: /** @type {any} */ (null), hi: /** @type {any} */ (null), timer: 0, live: /** @type {any} */ (null), fleet: /** @type {any[] | null} */ (null),
@@ -23,7 +24,7 @@ const modeColor = (/** @type {string} */ a) => { const i = MODE_ORDER.indexOf(a)
 const delayColor = (/** @type {number | null} */ d) => (d == null ? HIT.none : d >= 300 ? HIT.miss : d >= 120 ? MODEL.blend : HIT.ok);
 /** Fahrt ohne Echtzeit, nach Fahrplan (Format 1.9, achtes Feld) */
 const isPlan = (/** @type {any[]} */ r) => r[7] === 'fahrplan';
-const timeTxt = (/** @type {number} */ ms) => (ms ? dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }).format(new Date(ms)) : '–');
+const timeTxt = (/** @type {number} */ ms) => (ms ? dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms)) : '–');
 const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 export const KARTE_CSS = `#pt-prog .fv-bar{display:inline-block;height:.5rem;background:var(--accent);border-radius:2px;margin-left:var(--s2);vertical-align:middle}#pt-prog .bars .t{display:inline-block;min-width:3.5rem}#pt-prog .fv-keys{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:.75rem;color:var(--fg-2);margin-top:var(--s2)}#pt-prog .fv-keys i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:3px}#pt-prog .pt-prog-chart{margin:var(--s3) 0}#pt-prog .chart text{font-size:11px;fill:var(--fg-2)}#pt-prog .chart .grid{stroke:var(--line);stroke-width:1}#pt-prog .pt-infl{border-left:3px solid var(--accent);padding-left:var(--s3)}
 .pt-find{margin:var(--s2) 0}.pt-find input{min-width:16rem;max-width:100%;-webkit-appearance:none;appearance:none}.pt-find h3{margin:var(--s3) 0 var(--s2)}

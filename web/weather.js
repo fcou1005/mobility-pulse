@@ -2,15 +2,16 @@
 // derselbe Stand, mit dem die Prognose rechnet. Gemeinde: ihre Wetterzelle; ganz Deutschland: Mittel über alle Zellen.
 import { t, numFmt } from './i18n.js';
 import { chartSpec } from './charttip.js';
+import { ZONE, offsetsAround } from './pulse-zone.js';
 
-const TZ = 'Europe/Berlin';
+const TZ = ZONE;
 const HOUR_B = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }), DAY_B = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
 const hourOfB = (ms) => +HOUR_B.format(new Date(ms)) % 24;
 const dayOfB = (ms) => DAY_B.format(new Date(ms));
 /** Ortstag + Ortsstunde (Europe/Berlin) → UTC (ms) */
 export function localUtc(day, h) {
-  const [y, m, d] = String(day).split('-').map(Number); let x = Date.UTC(y, m - 1, d, h) - 3600e3;
-  if (hourOfB(x) !== h || dayOfB(x) !== day) x -= 3600e3;
+  const [y, m, d] = String(day).split('-').map(Number), g0 = Date.UTC(y, m - 1, d, h), offs = offsetsAround(g0); let x = g0 - offs[0];
+  if (hourOfB(x) !== h || dayOfB(x) !== day) x = g0 - offs[offs.length - 1];
   return x;
 }
 const CACHE = new Map();

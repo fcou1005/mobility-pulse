@@ -8,8 +8,9 @@ import { jChip, judge } from './forecast-parts.js';
 import { scopeLabel } from './forecast-view.js';
 import { MODEL, moreColor, seriesColor } from './tokens.js';
 import { chartSpec, tableButton } from './charttip.js';
+import { ZONE } from './pulse-zone.js';
 
-export const TZ = 'Europe/Berlin', DEMAND_DAYS = 7, SPOT_ROWS = 25;
+export const TZ = ZONE, DEMAND_DAYS = 7, SPOT_ROWS = 25;
 const CACHE = new Map(), S = new WeakMap();
 export let LAST_RATED = null; // zuletzt bewertete Spots (Anzeige in „Grundlagen & Kontrolle“)
 export let FAM = 'micro'; // gewählte Fahrzeugfamilie der Prognose (alle drei Segmente)

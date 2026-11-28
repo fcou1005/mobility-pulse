@@ -53,9 +53,17 @@ export function t(key, vars) {
     if (s == null) return key;
   }
   if (s.includes('{CELL')) s = s.replace(/\{(CELL\w*)\}/g, (m, k) => FIXED[k] ?? m);
+  if (LAND !== 'DE' && /Deutschland|Germany|Bundesl|federal state/.test(s)) s = landText(s);
   return vars ? s.replace(/\{([\w$]+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s;
 }
 const warned = new Set();
+// Länder-Datenstand (?land=FR, lib/pulse-zone.js): dieselben Texte mit dem Namen des Landes statt Deutschland, Regionen statt Bundesländern
+let LAND = 'DE'; // gesetzt von web/app-core.js (lib/pulse-zone.js); i18n.js bleibt ohne Importe (Tests laden es direkt)
+export const setLandText = (/** @type {string} */ cc) => { LAND = cc || 'DE'; LN.clear(); };
+const LN = new Map();
+export const landName = (l = cur) => LN.get(l) ?? LN.set(l, (() => { try { return new Intl.DisplayNames([l], { type: 'region' }).of(LAND) || LAND; } catch { return LAND; } })()).get(l);
+const landText = (s) => { const n = landName(); return s.replace(/Deutschlands\b/g, `von ${n}`).replace(/Deutschland(weit)?/g, (m, w) => (w ? `${n}weit` : n)).replace(/deutschlandweit/g, `${n.toLowerCase()}weit`)
+  .replace(/Germany's/g, `${n}'s`).replace(/Germany/g, n).replace(/Bundesländer(n?)/g, 'Regionen').replace(/Bundesland(es)?/g, 'Region').replace(/federal states/g, 'regions').replace(/federal state/g, 'region'); };
 /** Text in einer bestimmten Sprache (z. B. Sprachwahl-Hinweis in der anderen Sprache) */
 export const tIn = (l, key, vars) => { const keep = cur; cur = LANGS.includes(l) ? l : cur; try { return t(key, vars); } finally { cur = keep; } };
 /** Ist der Schlüssel bekannt? */

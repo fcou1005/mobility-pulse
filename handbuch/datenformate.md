@@ -23,7 +23,8 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [geo](#geo) | 1.3 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
 | [oepnv](#oepnv) | 1.11 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
-| [welt](#welt) | 1.2 | `welt/index.json`, `welt/<Land>/latest.json`, `welt/<Land>/<Tag>.json`, `welt/<Land>/punkte.json` |
+| [welt](#welt) | 1.3 | `welt/index.json` |
+| [land](#land) | 1.0 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
 
 ## status
 
@@ -866,9 +867,9 @@ Version 1.0 · Schema: [schemas/tokio.schema.json](../schemas/tokio.schema.json)
 
 ## welt
 
-Länder außerhalb Deutschlands (Reiter Länder, Stufe 1, 28.11.2026). welt/index.json, welt/&lt;Land&gt;/latest.json, welt/&lt;Land&gt;/&lt;Tag&gt;.json und welt/&lt;Land&gt;/punkte.json: Sharing-Bestand je Land, Stadt und System aus den offenen GBFS-Feeds des MobilityData-Verzeichnisses (systems.csv, ohne Systeme mit Zugangsdaten; Japan über die ODPT). Ein Prozess je Land (scripts/welt.mjs). Lizenz je System laut system_information. Abgänge/Zugänge geschätzt (Position bzw. Station, Umsetzungen zählen mit).
+Länder außerhalb Deutschlands (Reiter Länder, Stufe 1, 28.11.2026). welt/index.json, welt/&lt;Land&gt;/latest.json, welt/&lt;Land&gt;/&lt;Tag&gt;.json und welt/&lt;Land&gt;/punkte.json: Sharing-Bestand je Land, Stadt und System aus den offenen GBFS-Feeds des MobilityData-Verzeichnisses (systems.csv, ohne Systeme mit Zugangsdaten; Japan über die ODPT). Ein Prozess je Land (scripts/welt.mjs). Lizenz je System laut system_information. Abgänge/Zugänge geschätzt (Position bzw. Station, Umsetzungen zählen mit). Ab 1.3 (28.11.2026): jedes Land hat einen vollen Datenstand unter laender/&lt;CC&gt;/ (gleiche Dateien wie die Wurzel); welt/index.json ist der Überblick, welt/&lt;Land&gt;/… wird nicht mehr geschrieben.
 
-Version 1.2 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
+Version 1.3 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
 
 ### welt · index
 
@@ -932,3 +933,34 @@ Version 1.2 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
 | `stations` | ja | array von array – \[System, lat, lon, Räder ausleihbar, freie Plätze (−1 = ohne Angabe), Zustand (Bit 1 keine Ausleihe, Bit 2 keine Rückgabe)\] |
 | `cellFields` |  | array von string |
 | `cells` | ja | array von array von number – Zellen frei abgestellter, verfügbarer Fahrzeuge \[lat, lon (Zellmitte), Anzahl\]; keine Einzelpositionen |
+
+## land
+
+Länder-Datenstand – Beschreibung und Gemeindeschlüssel (28.11.2026). laender/&lt;CC&gt;/land.json und laender/&lt;CC&gt;/schluessel.json: Jedes Land außerhalb Deutschlands hat unter laender/&lt;CC&gt;/ einen vollen Datenstand mit denselben Dateien wie die Wurzel (scripts/land.mjs). land.json beschreibt ihn (Zeitzone, Regionen, Herkunft der Gemeindegrenzen, Feiertage); schluessel.json hält die achtstelligen Schlüssel der Gemeinden ('9' + 7 Ziffern statt AGS) und die zweistelligen Kürzel der Regionen.
+
+Version 1.0 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
+
+### land · meta
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `version` | ja | integer |
+| `land` | ja | string (Muster `^[A-Z]{2}$`) – Land (ISO 3166-1 alpha-2) |
+| `zone` | ja | string – IANA-Zeitzone: Ortstage und Ortsstunden des Datenstands |
+| `at` | ja | number |
+| `regions` | ja | object – Kürzel (Feld state der Gemeinden) → Name der Region (erste Verwaltungsebene) |
+| `boundaries` |  | object / null – Herkunft der Gemeindegrenzen (geoBoundaries gbOpen: Ebene, Lizenz, Quelle, Zahl der Flächen, letzter Fehler) |
+| `holidays` |  | string / null – Quelle der Feiertage in calendar.json |
+| `keepDays` |  | integer – Tage, die Tagesdateien in diesem Datenstand bleiben |
+
+### land · schluessel
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `version` | ja | integer |
+| `land` | ja | string (Muster `^[A-Z]{2}$`) |
+| `at` |  | number |
+| `cities` |  | object – Schlüssel → \[Name, Länge, Breite\] (Mittelpunkt bei der Vergabe); Schlüssel bleiben, auch wenn Grenzen neu geladen werden |
+| `regions` |  | object – Kürzel → Name der Region |

@@ -46,16 +46,19 @@ export async function run(ctx) {
   // (die Reihe begann erst am 3.11., die Tage davor hatten kein Wetter und hielten das Wetter-Gate zu). Im selben Takt die DWD-Warnungen je Zelle
   // (Bright Sky /alerts) → incidents/<Ortstag>.json (lib/pulse-context.js).
   {
-    const base = process.env.WEATHER_URL ?? 'https://api.brightsky.dev', dir = path.join(DATA, 'weather');
+    // Länder-Datenstände (scripts/land.mjs): WEATHER_API=openmeteo – Open-Meteo (CC BY 4.0, ohne Schlüssel, nicht kommerziell) statt Bright Sky,
+    // gröbere Zellen (WEATHER_CELL, Grad) und seltener (WEATHER_EVERY_MIN), damit alle Länder zusammen unter der freien Abrufmenge bleiben; ohne Warnungen
+    const base = process.env.WEATHER_URL ?? 'https://api.brightsky.dev', dir = path.join(DATA, 'weather'), om = process.env.WEATHER_API === 'openmeteo';
+    const everyMs = (+process.env.WEATHER_EVERY_MIN || 50) * 60e3, CELL = +process.env.WEATHER_CELL || 0.5;
     const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10), days = [utcDay(now - 86400e3), utcDay(now)], wDays = [...days, utcDay(now + 86400e3)]; // morgen: DWD-Vorhersage (MOSMIX), wird am Folgetag durch Beobachtungen ersetzt
     const fileOf = (d) => path.join(dir, `${d}.json`);
     let stale = false;
-    for (const d of days) { try { const o = existsSync(fileOf(d)) ? JSON.parse(await readFile(fileOf(d), 'utf8')) : null; if (!o || !(now - Date.parse(o.generatedAt) < 50 * 60e3)) stale = true; } catch { stale = true; } }
+    for (const d of days) { try { const o = existsSync(fileOf(d)) ? JSON.parse(await readFile(fileOf(d), 'utf8')) : null; if (!o || !(now - Date.parse(o.generatedAt) < everyMs)) stale = true; } catch { stale = true; } }
     const dayFiles = async (d) => (existsSync(d) ? (await readdir(d)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => f.slice(0, 10)) : []);
     const back = CX.weatherBackfillDays((await dayFiles(path.join(DATA, 'events'))).sort().slice(-21), await dayFiles(dir), utcDay(now));
     if (back.length) { stale = true; wDays.unshift(...back); }
     if (base && stale && ctx.boundaries) {
-      const cellOf = (c) => `${(Math.round(c[0] * 2) / 2).toFixed(1)}|${(Math.round(c[1] * 2) / 2).toFixed(1)}`;
+      const cellOf = (c) => `${(Math.round(c[0] / CELL) * CELL).toFixed(1)}|${(Math.round(c[1] / CELL) * CELL).toFixed(1)}`;
       const cells = new Map(), agsCell = {};
       for (const [ags, m] of Object.entries(muniOut)) if (m.c && Number.isFinite(m.c[0]) && Number.isFinite(m.c[1]) && Object.values(m.operators || {}).length) { const k = cellOf(m.c); agsCell[ags] = k; if (!cells.has(k)) cells.set(k, m.c); }
       const num = (x, lo, hi, d = 1) => (typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi ? Math.round(x * 10 ** d) / 10 ** d : null);
@@ -64,6 +67,13 @@ export async function run(ctx) {
         const keys = [...cells.keys()], res = {}; let fails = 0;
         for (let i = 0; i < keys.length; i += 4) await Promise.all(keys.slice(i, i + 4).map(async (k) => {
           const [lat, lon] = cells.get(k).map(x => Math.round(x * 100) / 100); // Abfrage am Schwerpunkt der ersten Gemeinde der Zelle (Zelle nur zum Zusammenfassen)
+          if (om) { // Open-Meteo → Zeilen wie Bright Sky (timestamp, temperature °C, precipitation mm, wind_speed km/h, sunshine min)
+            const r = await fetchJson(`${base}/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation,wind_speed_10m,sunshine_duration&start_date=${back[0] ?? days[0]}&end_date=${utcDay(now + 2 * 86400e3)}&timezone=UTC`, { retry: 0 });
+            const hh = r.ok ? r.json?.hourly : null;
+            if (hh && Array.isArray(hh.time)) res[k] = hh.time.map((/** @type {string} */ ts, /** @type {number} */ i) => ({ timestamp: `${ts}:00Z`, temperature: hh.temperature_2m?.[i], precipitation: hh.precipitation?.[i], wind_speed: hh.wind_speed_10m?.[i], sunshine: hh.sunshine_duration?.[i] == null ? null : hh.sunshine_duration[i] / 60 }));
+            else fails++;
+            return;
+          }
           const r = await fetchJson(`${base}/weather?lat=${lat}&lon=${lon}&date=${back[0] ?? days[0]}&last_date=${utcDay(now + 2 * 86400e3)}&tz=UTC&units=dwd`, { retry: 0 });
           if (r.ok && Array.isArray(r.json?.weather)) res[k] = r.json.weather; else fails++;
         }));
@@ -78,11 +88,11 @@ export async function run(ctx) {
           // Audit DAT-08: die Vorhersage eines Tages (geschrieben vor seinem Beginn, MOSMIX) wird hier durch Beobachtungen ersetzt – vorher als
           // weather-fc/<Tag>.json sichern (letzter Stand vor dem Tag, ohne Wirkung auf die Prognose; Langzeit in train/, siehe lib/pulse-train.js)
           if (Object.keys(out).length && d <= utcDay(now) && existsSync(fileOf(d))) { try { const old = JSON.parse(await readFile(fileOf(d), 'utf8')), ff = path.join(DATA, 'weather-fc', `${d}.json`); if (TR.isForecastDoc(old) && !existsSync(ff)) { await mkdir(path.dirname(ff), { recursive: true }); await writeFile(ff, JSON.stringify(old)); } } catch {} }
-          if (Object.keys(out).length) { await writeFile(fileOf(d), JSON.stringify({ version: 1, day: d, generatedAt: new Date(now).toISOString(), source: 'DWD Open Data via Bright Sky', units: { t: '°C', p: 'mm/h', w: 'km/h', s: 'min/h' }, hours, cells: out, ags: agsCell })); wrote++; }
+          if (Object.keys(out).length) { await writeFile(fileOf(d), JSON.stringify({ version: 1, day: d, generatedAt: new Date(now).toISOString(), source: om ? 'Open-Meteo (CC BY 4.0, open-meteo.com)' : 'DWD Open Data via Bright Sky', units: { t: '°C', p: 'mm/h', w: 'km/h', s: 'min/h' }, hours, cells: out, ags: agsCell })); wrote++; }
         }
         log(`Wetter: ${keys.length} Rasterzellen, ${wrote} Tagesdatei(en)${back.length ? ` (nachgeholt: ${back.join(', ')})` : ''}${fails ? `, ${fails} Abrufe ohne Antwort` : ''}`);
         // DWD-Warnungen je Zelle (Beginn/Ende → Ortsstunden, auch die kommenden); Fehler lassen die Dateien unverändert
-        const alerts = {}; let afails = 0; const aUntil = Date.now() + 45e3; // höchstens 45 s, danach mit dem Stand weiter
+        const alerts = {}; let afails = 0; const aUntil = om ? 0 : Date.now() + 45e3; // höchstens 45 s, danach mit dem Stand weiter (Open-Meteo: keine Warnungen)
         for (let i = 0; i < keys.length && Date.now() < aUntil; i += 4) await Promise.all(keys.slice(i, i + 4).map(async (k) => {
           const [lat, lon] = cells.get(k).map(x => Math.round(x * 100) / 100), r = await fetchJson(`${base}/alerts?lat=${lat}&lon=${lon}`, { retry: 0 });
           if (r.ok && Array.isArray(r.json?.alerts)) alerts[k] = r.json.alerts.map(a => ({ status: a.status, severity: a.severity, onset: a.onset, effective: a.effective, expires: a.expires })); else afails++;

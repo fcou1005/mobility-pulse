@@ -5,9 +5,10 @@ import * as AK from './pulse-akku.js';
 import { cellOf } from './pulse-track-rules.js';
 import { t, lang } from './i18n.js';
 import { $, S, X, download, slug } from './ops-data.js';
+import { ZONE } from './pulse-zone.js';
 
 const AKS = { docs: new Map(), eval: undefined, on: false, last: null };
-const HM = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+const HM = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
 
 /** Modell der Gemeinde (zwischengespeichert; null = gibt es nicht) */
 async function loadAkku(ags) {

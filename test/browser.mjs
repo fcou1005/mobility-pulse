@@ -23,7 +23,7 @@ const CHECKS = {
   usage: [['Tag gewählt', /Sammler-Läufe am \d\d\.\d\d\.2026/], ['Fahrten gezählt', /FAHRTEN GEZÄHLT \(ROH\)\s*[\d.]+/i], ['Umsetzungen', /UMSETZUNGEN\s*\d+/i]],
   coverage: [['Anbieter vor Ort', /ANBIETER VOR ORT\s*\d+/i], ['Voi gelistet', /Voi/]],
   vergleich: [['Gebiet', /Anbieter-Vergleich: Stuttgart/], ['mehrere Anbieter', /Voi[\s\S]*Lime[\s\S]*Bolt/]],
-  laender: [['Überblick der Länder', /Länder im Überblick[\s\S]*Deutschland/], ['Frankreich im Detail', /Frankreich: Sharing[\s\S]*FAHRZEUGE VERFÜGBAR\s*564/i], ['Tagesverlauf', /Verfügbare Fahrzeuge \(Mittel der Stunde\)/], ['Prognose mit Selbstprüfung', /Prognose: Profil aus \d+ Tagen/]],
+  laender: [['Überblick der Länder', /Länder im Überblick[\s\S]*Deutschland/], ['Sprung ins Land', /Frankreich[\s\S]*Heute · Prognose · Städte/], ['Tokio darunter', /Tokio: Leihräder nur an Ports/]],
   bericht: [['Gemeindeschlüssel', /AGS 08111000/], ['Einwohner', /609\.365 Einwohner/], ['Zeitraum', /Alle verfügbaren Tage \(3\)/]],
   ops: [['Flotte je Anbieter', /FLOTTE\s*Voi \([\d.]+ Fzg\.\)/i], ['Deploy-Spots', /Deploy-Spots/], ['Schichtplan', /Schichtplan/], ['Prognose im Plan', /\. Prognose: (\d+ % (mehr|weniger) Fahrten als im Schnitt der letzten \d+ Tage|Fahrten wie im Schnitt der letzten \d+ Tage)[\s\S]*gestörte ÖPNV-Stationen ohne Fahrzeug in 300 m als zusätzliche Ziele/], ['Störungskorrektur im Plan', /ÖPNV gestört: Die Störungskorrektur erwartet \+[\d,]+ % Fahrten in den nächsten 3 Stunden \(Probe, nicht im Bedarf\)/], ['Soll je Tageszeit', /[\d.]+ von [\d.]+ verfügbaren Fahrzeugen auf [\d.]+ Zellen/], ['Akku bis morgen 8 Uhr', /Akku bis morgen 8 Uhr[\s\S]*melden keinen Ladestand/], ['Akku: Trefferquote', /Selbstprüfung: \d+ % von [\d.]+ Vorhersagen getroffen in/]],
   spots: [['Gebiet', /Spot-Abgleich: Stuttgart/], ['eigener Anbieter mit Spots', /Mein Anbieter\s*Voi \(\d+ Spots\)/]],
@@ -84,15 +84,15 @@ const bytes = { add: (u, n) => { if (byteView && u.startsWith('/d/')) { const v 
 const server = await startFixtureServer(PORT, { missing, bytes });
 const { chromium } = await import('playwright').catch(() => { console.error('Playwright fehlt: npm ci (devDependencies) und npx playwright install chromium'); process.exit(2); });
 const fx = JSON.parse(await readFile(path.join(FIX, 'FIXTURE.json'), 'utf8'));
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); // CHROME_PATH: vorhandenes Chrome statt Playwright-Download
 let bad = 0;
 const fail = (m) => { bad++; console.log(`✗ ${m}`); };
 const blocked = new Map();
 
 const TEXTS = new Map(); // Prüfwert → Text (bei abweichenden Läufen die erste Abweichung zeigen)
 const i18nMissing = new Set(); // S3.5: Schlüssel, deren Wörterbuchbereich beim Zeichnen nicht geladen war (Debug-Warnung von web/i18n.js)
-async function pass(run, { scope, viewport, checks, tag, lang = null }) {
-  const { page, errs, setCur } = await openFixturePage(browser, { port: PORT, fx, scope, viewport, lang, blocked,
+async function pass(run, { scope, viewport, checks, tag, lang = null, query = '' }) {
+  const { page, errs, setCur } = await openFixturePage(browser, { port: PORT, fx, scope, viewport, lang, blocked, query,
     onConsole: (t, cur) => { const w = /\[i18n\] Schlüssel fehlt: (\w+) → (\S+)/.exec(t); if (w) i18nMissing.add(`${w[1]}:${w[2]} (${cur})`); } });
   const sums = {};
   for (const v of VIEWS) {
@@ -123,6 +123,19 @@ try {
     const a = await pass(run, { scope: '08111000', viewport: { width: 1440, height: 900 }, checks: true, tag: 'Desktop Stuttgart' });
     const b = await pass(run, { scope: '08416041', viewport: { width: 390, height: 844 }, checks: false, tag: 'Handy Tübingen' });
     if (run === 0) await pass(run, { scope: '08111000', viewport: { width: 1280, height: 900 }, checks: false, tag: 'Englisch Stuttgart', lang: 'en' });
+    if (run === 0 && !ONLY) { // Filter „Land“ (28.11.2026): Datenstand laender/AT/ (Fixture-Server spiegelt die Wurzel), alle Ansichten ohne Fehler
+      await pass(run, { scope: '08111000', viewport: { width: 1440, height: 900 }, checks: false, tag: 'Land Österreich', query: '&land=AT' });
+      const { page, errs, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1440, height: 900 }, query: '&land=AT' });
+      const reqs = []; page.on('request', (q) => { const u = new URL(q.url()); if (u.pathname.startsWith('/d/')) reqs.push(u.pathname); });
+      await page.reload({ waitUntil: 'load' }); await settledText(page, 'live'); await page.waitForTimeout(800);
+      const r = /** @type {any} */ (await page.evaluate(() => ({ brand: document.querySelector('.brand small')?.textContent || '', land: /** @type {HTMLSelectElement} */ (document.getElementById('sel-land'))?.value, opts: [...document.querySelectorAll('#sel-land option')].map(o => o.textContent),
+        group: document.querySelector('#sel-scope optgroup')?.getAttribute('label'), first: document.querySelector('#sel-scope option')?.textContent })));
+      r.res = reqs.filter(n => /latest(-core)?\.json$/.test(n));
+      await close();
+      const ok = /Österreich/.test(r.brand) && r.land === 'AT' && r.opts.includes('Deutschland') && r.opts.includes('Österreich') && r.group === 'Testregion Süd' && /Österreich/.test(r.first || '') && r.res.length && r.res.every(n => n.includes('/d/laender/AT/'));
+      if (!ok || errs.length) fail(`Land Österreich: ${JSON.stringify(r).slice(0, 400)}${errs.length ? ` · Skriptfehler ${errs.slice(0, 3).join('; ')}` : ''}`);
+      else console.log('✓ Land Österreich: Datenstand laender/AT/, Auswahl, Region als Gruppe, „Deutschland“ im Text ersetzt');
+    }
     runs.push({ a, b });
   }
   // S3.8: Datenmenge je frisch geöffneter Ansicht (Desktop Stuttgart)

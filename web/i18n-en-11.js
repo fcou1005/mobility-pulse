@@ -135,4 +135,12 @@ export default {
   "wl.fcCheck": "Deviation on {day} (forecast from the days before only): available vehicles {a}, departures {o} (WAPE).",
   "wl.sysCopy": "copy of {id}, not counted",
   "wl.sysAggregator": "aggregate feed of other systems, not counted",
+  "html.country": "Country",
+  "wl.ovNote2": "{n} countries with data. Every country has all views like Germany (Today, Plan, Analyse, Check): pick the country in the filter above or tap its name here. Sources: open GBFS feeds from the MobilityData catalogue and CityBikes, municipalities from geoBoundaries.",
+  "wl.colSources": "Sources live",
+  "wl.colBounds": "Municipal boundaries",
+  "wl.colOpen": "Open",
+  "wl.goLive": "Today",
+  "wl.goForecast": "Forecast",
+  "wl.goCities": "Cities",
 };

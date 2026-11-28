@@ -4,6 +4,7 @@ import * as SP from './pulse-spots.js';
 import { groupPlaces, DEFAULTS as OPS } from './pulse-ops.js';
 import { VEHICLE_TYPE_LABEL, familyOf } from './pulse-core.js';
 import { toCsv } from './pulse-report.js';
+import { homeView } from './home-view.js';
 import { t, tMap, lang, dateFmt, numFmt, fcReason } from './i18n.js';
 import { mapKeys } from './mapkeys.js';
 import { fj, DEMAND_DAYS, FAM, MODEL_COLOR, MODEL_ORDER, SPOT_ROWS, TZ, accRows, allTag, blendTxt, ensTxt, dayTxt, famNow, head, loadDemand, loadFleet, loadGroups, mature, modelName, n0, n1, pc, raceOf, setFam, setLastRated, sg, sum, tile } from './forecast-data.js';
@@ -352,7 +353,7 @@ function drawMap(mapEl, ctx, s, R, rows) {
   }
   s.markers = byRank;
   map.invalidateSize();
-  if (pts.length) map.fitBounds(pts, { padding: [24, 24], maxZoom: 16, animate: false }); else map.setView([51.1, 10.4], 6);
+  if (pts.length) map.fitBounds(pts, { padding: [24, 24], maxZoom: 16, animate: false }); else homeView(map);
   setTimeout(() => { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [24, 24], maxZoom: 16, animate: false }); }, 150);
   try { mapKeys(map); } catch { /* optional */ }
   mapEl.closest('#fv-spots-body')?.querySelectorAll('button.fv-link[data-i]').forEach(b => b.addEventListener('click', () => { const x = rows[+b.dataset.i]; if (!x) return; map.setView([x.lat, x.lon], Math.max(map.getZoom(), 16)); byRank.get(x.rank)?.openPopup(); mapEl.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }));
@@ -384,7 +385,7 @@ function drawGaps(mapEl, ctx, rows, single, go) {
     }
   }
   map.on('popupopen', (e) => e.popup.getElement()?.querySelectorAll('[data-gap-ags]').forEach(b => b.addEventListener('click', go)));
-  const fit = () => { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [24, 24], maxZoom: single ? 15 : 9, animate: false }); else map.setView([51.1, 10.4], 6); };
+  const fit = () => { map.invalidateSize(); if (pts.length) map.fitBounds(pts, { padding: [24, 24], maxZoom: single ? 15 : 9, animate: false }); else homeView(map); };
   fit(); setTimeout(fit, 150);
   try { mapKeys(map); } catch { /* optional */ }
 }

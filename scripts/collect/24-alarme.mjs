@@ -9,6 +9,7 @@ import * as BR from '../../lib/pulse-briefing.js';
 import * as CX from '../../lib/pulse-context.js';
 import { dayOf, hourOf } from '../../lib/pulse-track.js';
 import * as SV from '../../lib/pulse-schema.js';
+import { ZONE } from '../../lib/pulse-zone.js';
 
 const BASE = 'https://fcou1005.github.io/mobility-pulse/', DATA_BASE = 'https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/';
 const FEED_DROP_MAX = 600;
@@ -57,7 +58,7 @@ export async function run(ctx) {
       const fc = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), yday = dayOf(now - 86400e3);
       const [sp, vd, cu] = await Promise.all(['sport.json', 'veranstaltungen.json', 'ereignisse.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
       let evs = []; try { evs = CX.eventList({ sport: sp, venues: vd, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: 1 }).filter((/** @type {any} */ e) => dayOf(e.beginn) === bDay); } catch { evs = []; }
-      const hhmm = (/** @type {number} */ ms) => new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }).format(ms);
+      const hhmm = (/** @type {number} */ ms) => new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(ms);
       const out = {};
       for (const ags of agsList) {
         const [pt, ak] = await Promise.all([rd(path.join(DATA, 'oepnv', `${ags}.json`)).catch(() => null), rd(path.join(DATA, 'akku', `${ags}.json`)).catch(() => null)]);

@@ -4,6 +4,7 @@ import { t, fmtLocale } from './i18n.js';
 import { checkMajor } from './pulse-schema.js';
 import { $, $$, CFG, DEMO, QS, ageText, cl, esc, fmt, isClient, state } from './app-core.js';
 import { scopeState } from './app-usage.js';
+import { ZONE } from './pulse-zone.js';
 
 // ---------- Laden ----------
 // raw.githubusercontent cacht bis zu 5 Min.; ein eindeutiger Parameter holt den aktuellen Stand
@@ -111,11 +112,11 @@ export async function loadBase(view = null) {
   state.status = status.json; state.latest = latest.json; state.histIndex = hist.json; await pCal;
   if (!latest.ok) FAILED.set('latest.json', latest.status || latest.error); // für die Leerzeilen der Tabellen
   if (!state.latest?.lite) { await pSrc; await loadCatalog(); } else state.catalog = null;
-  const standTxt = state.status?.at ? new Date(state.status.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }) : '';
+  const standTxt = state.status?.at ? new Date(state.status.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) : '';
   if (!DEMO && state.status?.at && Date.now() - state.status.at > 45 * 60e3) notice(() => cl(t('app.lastCollectorRunIsOld', { v0: ageText(Date.now() - state.status.at), standTxt, REPO: CFG.REPO }), t('app.figuresAreOldAsOfNextUpdate', { v0: ageText(Date.now() - state.status.at), standTxt })), 'warn', 'stale');
   // Audit OPS-02: Verzeichnis ausgefallen, Quellen aus dem vorigen Katalog übernommen (Sammler: catalogFallback)
   { const cf = (state.catalog?.catalogFallback || state.latest?.catalogFallback || []).filter(x => x?.dir);
-    if (cf.length && !isClient()) notice(() => t('app.catalogFallback', { dirs: esc(cf.map(x => ({ mobidrom_nrw: 'MOBIDROM NRW', mobidata_bw: 'MobiData BW', citybikes: 'CityBikes', mobilitydata: 'MobilityData' }[x.dir] || x.dir)).join(', ')), n: fmt(cf.reduce((a, x) => a + (x.n || 0), 0)), since: cf[0].since ? new Date(cf[0].since).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Berlin' }) : '–' }), 'warn', 'catfb'); }
+    if (cf.length && !isClient()) notice(() => t('app.catalogFallback', { dirs: esc(cf.map(x => ({ mobidrom_nrw: 'MOBIDROM NRW', mobidata_bw: 'MobiData BW', citybikes: 'CityBikes', mobilitydata: 'MobilityData' }[x.dir] || x.dir)).join(', ')), n: fmt(cf.reduce((a, x) => a + (x.n || 0), 0)), since: cf[0].since ? new Date(cf[0].since).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) : '–' }), 'warn', 'catfb'); }
   if (DEMO) {
     const at = state.status?.at || state.latest?.at;
     const b = $('#demo-badge'); b.hidden = false; b.textContent = at ? t('app.demoSnapshotOf', { v0: new Date(at).toLocaleString(fmtLocale(), { dateStyle: 'medium', timeStyle: 'short' }) }) : t('app.demoSnapshot');
@@ -163,7 +164,7 @@ export function loadBoundaries(land = state.scope !== 'DE' ? scopeState() : null
   return bLands.get(land);
 }
 export const hasCenters = () => Object.values(state.latest?.municipalities || {}).some(m => Array.isArray(m.c));
-export const FC_dayOfNow = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+export const FC_dayOfNow = () => new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 export async function loadHistory(day) {
   if (state.hist[day]) return state.hist[day];
   const r = await cached(`history/${day}.json`, 60000);

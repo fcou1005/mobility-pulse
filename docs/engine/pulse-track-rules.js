@@ -1,6 +1,7 @@
 // @ts-check
 // Mobility Pulse — Fahrzeug-Verfolgung – Regeln, Zellen, Schlüssel, Zeit und Hilfsfunktionen (aus pulse-track.js geschnitten; pulse-track.js bleibt die Fassade für alle Importe).
 import { normalizeId, hashStr } from './pulse-core.js';
+import { ZONE } from './pulse-zone.js';
 
 export const TRACK_VERSION = 2;
 // Regelstand der Ereigniszählung (M-19): ändert sich mit jeder Regeländerung; je Lauf in events/<Tag>.json → runs[k][3] und runs.json
@@ -115,8 +116,8 @@ export const cellCenter = (cell) => { const [a, b] = cell.split(':').map(Number)
 const FMT_H = new Map(), FMT_D = new Map();
 const fmtH = (tz) => { let f = FMT_H.get(tz); if (!f) FMT_H.set(tz, (f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hour12: false, timeZone: tz }))); return f; };
 const fmtD = (tz) => { let f = FMT_D.get(tz); if (!f) FMT_D.set(tz, (f = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }))); return f; };
-export const hourOf = (ms, tz = 'Europe/Berlin') => +fmtH(tz).format(new Date(ms)) % 24;
-export const dayOf = (ms, tz = 'Europe/Berlin') => fmtD(tz).format(new Date(ms));
+export const hourOf = (ms, tz = ZONE) => +fmtH(tz).format(new Date(ms)) % 24;
+export const dayOf = (ms, tz = ZONE) => fmtD(tz).format(new Date(ms));
 
 export function emptyState(now) {
   return { version: TRACK_VERSION, at: null, prevAt: null, dict: { op: [], ags: [], src: [] }, v: {}, s: {}, srcStats: {}, rel: {} };

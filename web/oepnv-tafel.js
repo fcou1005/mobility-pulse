@@ -3,8 +3,9 @@
 // Rechnet mit lib/pulse-oepnv-tafel.js aus der Live-Datei; Zustand der Karte (Linienfilter, Fokus) steht in M (oepnv-karte.js).
 import * as TF from './pulse-oepnv-tafel.js';
 import { t, dateFmt } from './i18n.js';
+import { ZONE } from './pulse-zone.js';
 
-const tm = (/** @type {number} */ ms) => dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }).format(new Date(ms));
+const tm = (/** @type {number} */ ms) => dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms));
 const LINE_PREFIX = () => t('pt.findLinePrefix');
 
 /** Suchfeld mit Vorschlägen (Linien und Stationen) und Schnellwahl der Linien mit vielen Ausfällen heute */

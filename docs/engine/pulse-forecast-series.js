@@ -5,6 +5,7 @@ import { CTX_KEYS, ctxLookup } from './pulse-context.js';
 import { BLEND, CONFORMAL, EVAL_VERSION, FEEDBACK, FORECAST_VERSION, GATES, MEMORY, MODELS, NCTX, NOWCAST, PEAK, PTADJ, QBAND_MODELS, SHADOW_ONLY, Z80, bandIx, bandOf80, bandOfQ, buildRows, compactFeedback, compactMemory, conformalUpdate, emptyConformal, emptyFeedback, emptyMemory, envOf, feedbackWeights, fitPooled, learnSummary, memoryAddDays, memoryMerge, memoryPrior, withWxPrior, memoryResize, memorySummary, peakScore, pinball, quantileBands, scoreDay, sum } from './pulse-forecast-model.js';
 import { ENSEMBLE, compactEns, emptyEns, ensSummary, klassikLevel, loadEns } from './pulse-forecast-ens.js';
 import { BIAS, DECIDE, DM, MIN_VOLUME, agsFactors, aiFreeChoice, chronosEnvChoice, evalsForChoice, assignEras, biasFactorOf, buildFuture, chooseModel, dayFromDoc, evaluateDays, localToUtcMs, nowcastApply, nowcastRatios, nowcastWindow, portableModel, ptApply, ptFactors, ptScoreAdd, corrGate, CORR_GATE, ptUnits, nowcastUnits, predictAll, predictLag, predictNaive, shiftDay, typeFactors, volumeOf, wxLookup } from './pulse-forecast-select.js';
+import { ZONE } from './pulse-zone.js';
 
 // ---------- Stundenreihen für das Prognose-Dashboard (forecast/series.json) ----------
 // Je Gebiet (scope) und Ortstag drei Reihen zu 24 Stunden: p = Plan (Tagesprognose, mit Tagen < Tag gerechnet und beim ersten Lauf des Tags
@@ -124,7 +125,7 @@ export function countedFactor(days, day, h) {
 }
 export function buildSeries({ days, today, tomorrow, plans, live, liveFrom, prev = null, now, status, active }) {
   const cf = new Map(), toC = (day, arr) => { let f = cf.get(day); if (!f) cf.set(day, f = Array.from({ length: 24 }, (_, h) => countedFactor(days, day, h))); return arr.map((x, h) => (x == null ? x : x * f[h])); };
-  const keepFrom = dayOf(now - (SERIES_KEEP_DAYS - 1) * 86400e3), out = { version: 1, generatedAt: new Date(now).toISOString(), tz: 'Europe/Berlin', today, tomorrow, status, active, plans: {}, days: {} };
+  const keepFrom = dayOf(now - (SERIES_KEEP_DAYS - 1) * 86400e3), out = { version: 1, generatedAt: new Date(now).toISOString(), tz: ZONE, today, tomorrow, status, active, plans: {}, days: {} };
   const prevDays = prev?.version === 1 ? prev.days || {} : {}, dayBy = new Map(days.map(d => [d.day, d]));
   const dayList = [...new Set([...Object.keys(prevDays), ...plans.keys(), ...days.map(d => d.day), tomorrow])].filter(d => d >= keepFrom && d <= tomorrow).sort();
   for (const day of dayList) {

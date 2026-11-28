@@ -31,7 +31,7 @@ const { chromium } = await import('playwright').catch(() => { console.error('Pla
 const { default: AxeBuilder } = await import('@axe-core/playwright').catch(() => { console.error('@axe-core/playwright fehlt: npm ci'); process.exit(2); });
 const fx = JSON.parse(await readFile(path.join(FIX, 'FIXTURE.json'), 'utf8'));
 const server = await startFixtureServer(PORT);
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); // CHROME_PATH: vorhandenes Chrome statt Playwright-Download
 let bad = 0;
 const fail = (m) => { bad++; console.log(`✗ ${m}`); };
 

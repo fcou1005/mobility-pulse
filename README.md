@@ -3,7 +3,8 @@
 Sharing-Daten für Deutschland (E-Scooter, Bikesharing, Lastenräder, E-Roller, Carsharing frei und stationsgebunden) aus offenen
 Quellen – gesammelt, geprüft, zusammengeführt. Ein Sammler ruft alle 20 Minuten rund 490 Quellen ab, zählt Bestand, Fahrten,
 Umsetzungen und Akkutausch je Gemeinde, Anbieter und Fahrzeugart und veröffentlicht nur Summen. Das Dashboard zeigt Marktbild,
-Prognose, Disposition und Datenqualität für jede Gemeinde.
+Prognose, Disposition und Datenqualität für jede Gemeinde. Seit 28.11.2026 dasselbe für die übrigen Länder Europas und Japan
+(Filter „Land“, ein Sammler-Lauf je Land, Datenstand `laender/<Land>/`, [Quellen](handbuch/quellen.md#länder-filter-land)).
 
 - **Dashboard:** GitHub Pages aus `docs/` (gebaut aus `web/` und `lib/`).
 - **Branch `main`:** Code – Katalog-Builder, Sammler, Rechenkerne, Dashboard, Tests.

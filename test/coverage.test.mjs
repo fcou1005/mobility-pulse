@@ -130,7 +130,7 @@ assert(V.rowId({ opKey: 'voi', ags: null, city: 'Flensburg' }) === 'voi|?flensbu
 {
   const { readFileSync } = await import('node:fs');
   const root = new URL('..', import.meta.url);
-  const src = readFileSync(new URL('web/coverage.js', root), 'utf8').replace("'./i18n.js'", `'${new URL('web/i18n.js', root).href}'`).replace("'./pulse-ops.js'", `'${new URL('lib/pulse-ops.js', root).href}'`);
+  const src = readFileSync(new URL('web/coverage.js', root), 'utf8').replace("'./i18n.js'", `'${new URL('web/i18n.js', root).href}'`).replace("'./pulse-ops.js'", `'${new URL('lib/pulse-ops.js', root).href}'`).replace("'./pulse-zone.js'", `'${new URL('lib/pulse-zone.js', root).href}'`);
   const W = await import(`data:text/javascript;base64,${Buffer.from(src).toString('base64')}`);
   const row = { city: '=HYPERLINK("http://x")', ags: '08111000', state: 'BW', op: '@Evil', claimed: true, cat: 'abgedeckt', vehicles: 3, src: ['s1'] };
   const csv = W.csvOf({ sources: { s1: { name: '+cmd|calc', status: 'live' } } }, [row]);

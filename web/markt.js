@@ -5,6 +5,7 @@
 import * as K from './pulse-markt.js';
 import { t, tMap, dateFmt } from './i18n.js';
 import { putAnswer } from './answer.js';
+import { ZONE } from './pulse-zone.js';
 
 const cache = new Map(), S = { month: null, type: null };
 const load = (ctx, url) => { if (!cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
@@ -18,7 +19,7 @@ function css() {
   document.head.appendChild(s);
 }
 const pctTxt = (ctx, x) => (x == null ? '–' : `${x >= 0 ? '+' : '−'}${ctx.fmt(Math.abs(x) * 100, 0)} %`);
-const dayTxt = (d) => dateFmt({ dateStyle: 'medium', timeZone: 'Europe/Berlin' }).format(new Date(`${d}T12:00:00Z`));
+const dayTxt = (d) => dateFmt({ dateStyle: 'medium', timeZone: ZONE }).format(new Date(`${d}T12:00:00Z`));
 const svgBlob = (svg) => URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
 const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
 

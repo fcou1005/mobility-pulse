@@ -44,7 +44,7 @@ assert(!existsSync('test/out/calendar.json') && d.measure?.version === 2 && !d.e
 
 // ---------- Läufe 3–5: privater Track-Zustand (TRACK_DIR), Zusatzquellen ----------
 const ex = await startExtra();
-const weltEnv = { WELT: '', WELT_CSV: `${ex.base}/welt/systems.csv`, WELT_LAENDER: 'AT,JP', WELT_BUDGET_MS: '60000', WELT_HOLIDAYS: '0' }; // Länder (Phase „welt“)
+const weltEnv = { WELT: '', WELT_CSV: `${ex.base}/welt/systems.csv`, WELT_LAENDER: 'AT,JP', WELT_BUDGET_MS: '120000', LAND_HOLIDAYS: '0', LAND_GB: `${ex.base}/gb`, LAND_WEATHER: `${ex.base}/om`, LAND_OEPNV: '0', LAND_NICE: '0' }; // Länder (Phase „welt“, voller Sammler je Land)
 const tmp = await mkdtemp(path.join(tmpdir(), 'mp-test-'));
 const TRACK_DIR = path.join(tmp, 'track');
 const cat = JSON.parse(await readFile('test/sources.json', 'utf8'));
@@ -403,9 +403,15 @@ await collect({ ...env3, SOURCES_FILE: path.join(tmp, 's4.json'), REFRESH_STATIC
 { const ix = JSON.parse(await readFile('test/out/tokio/index.json', 'utf8').catch(() => '{}')), sys = Object.fromEntries((ix.systems || []).map(s => [s.id, s]));
   assert(sys.docomo?.today?.out === 1 && sys.hello?.today?.in === 1 && sys.hello.full === 1 && ex.log.filter(x => x.path.endsWith('/station_information.json') && x.path.startsWith('/tokio/')).length === 2,
     'Tokio, zweiter Lauf: Abgang an d1, Zugang an h1 (jetzt voll), Portliste nicht neu gelesen'); }
-{ const ix = JSON.parse(await readFile('test/out/welt/index.json', 'utf8').catch(() => '{}')), c = Object.fromEntries((ix.countries || []).map(x => [x.land, x])), at = JSON.parse(await readFile('test/out/welt/AT/latest.json', 'utf8').catch(() => '{}'));
-  assert(ix.ran === 2 && c.AT?.listed === 2 && c.AT.ok === 2 && c.AT.avail === 10 && c.AT.today?.out === 2 && c.AT.today.in === 1 && c.JP?.failed === 1 && at.systems?.find(r => r[0] === 'at_ff')?.[10]?.scooter === 4 && !existsSync('test/out/welt/DE'),
-    'Länder, zweiter Lauf: Österreich mit zwei Systemen (ohne Zugangsdaten, ohne Deutschland), Abgänge über Position und Station, Japan ohne Daten'); }
+{ const ix = JSON.parse(await readFile('test/out/welt/index.json', 'utf8').catch(() => '{}')), c = Object.fromEntries((ix.countries || []).map(x => [x.land, x]));
+  const rd = (f) => readFile(`test/out/laender/${f}`, 'utf8').then(JSON.parse).catch(() => ({}));
+  const at = await rd('AT/latest.json'), lm = await rd('AT/land.json'), jp = await rd('JP/latest.json'), jm = await rd('JP/land.json'), key = await rd('AT/schluessel.json');
+  const wien = Object.values(at.municipalities || {}).find(m => m.name === 'Wien'), jpDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date(jp.at || 0));
+  assert(ix.ran === 2 && c.DE?.avail > 0 && c.AT?.types?.scooter === 4 && c.AT.types.bike > 0 && c.AT.cities === 1 && c.AT.grenzen?.level === 'ADM2' && c.JP?.failed === 1 && c.JP.cities === 2
+    && /^9\d{7}$/.test(wien?.ags || '') && lm.regions?.QB === 'Wien' && wien.state === 'QB' && key.cities?.[wien.ags]?.[0] === 'Wien' && lm.zone === 'Europe/Vienna' && jm.zone === 'Asia/Tokyo'
+    && Object.values(jp.municipalities || {}).every(m => Object.values(m.operators || {})[0]?.types?.bike > 0) && existsSync(`test/out/laender/JP/history/${jpDay}.json`)
+    && existsSync('test/out/laender/AT/events') && !existsSync('test/out/welt/AT') && /Open-Meteo/.test((await readFile(`test/out/laender/AT/weather/${new Date(at.at || 0).toISOString().slice(0, 10)}.json`, 'utf8').catch(() => '')).slice(0, 400)) && !existsSync('test/out/laender/DE') && at.boundaries?.attribution?.includes('geoBoundaries'),
+    'Länder, zweiter Lauf: voller Sammler je Land (Österreich mit Wien aus geoBoundaries, Schlüssel 9…, Region als Kürzel; Japan in Ortszeit Tokio), Überblick mit Deutschland'); }
 { const ser5 = JSON.parse(await readFile('test/out/forecast/series.json', 'utf8').catch(() => 'null'));
   assert(ser4?.version === 1 && ser5?.chronos?.at === '2026-11-07T12:00:00.000Z' && ser5.generatedAt === ser4.generatedAt && ex.log.some(x => x.path === '/tsfm/chronos.json'),
     'Zwischen zwei Prognose-Läufen: neuer Chronos-Lauf landet trotzdem in den Stundenreihen (nur Feld c, Stand der Reihen bleibt)'); }

@@ -1,22 +1,26 @@
 #!/usr/bin/env node
 // Baut data/sources.json aus den öffentlichen Verzeichnissen.
+// CATALOG_COUNTRY=<CC> (scripts/land.mjs, Länder-Datenstände): nur MobilityData und CityBikes für dieses Land, ohne die deutschen Landesportale,
+// Direktfeed-Kandidaten und Zugänge mit Secrets; Sammelfeeds (z. B. sharedmobility.ch) mit niedrigem Vorrang, die Dublettenprüfung zählt sie nicht doppelt.
 // Läuft in GitHub Actions (voller Netzzugang); lokal fällt es auf data/cache/* zurück.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fetchLimited } from '../lib/pulse-core.js';
 import { SCHEMA } from '../lib/pulse-schema.js';
+import { AGGREGATORS, operatorName } from '../lib/pulse-welt.js';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CACHE = process.env.CATALOG_CACHE || path.join(ROOT, 'data', 'cache');
 const OUT = process.env.CATALOG_OUT || path.join(ROOT, 'data', 'sources.json'); // CATALOG_OUT/CATALOG_CACHE nur für Prüfläufe
+const COUNTRY = String(process.env.CATALOG_COUNTRY || 'DE').toUpperCase(), DE = COUNTRY === 'DE';
 const manual = JSON.parse(await readFile(path.join(ROOT, 'data', 'sources-manual.json'), 'utf8'));
 
 const log = (...a) => console.error('[catalog]', ...a);
 // Audit OPS-02: fällt ein Verzeichnis aus (Fehler oder 0 Einträge), bleiben seine Quellen aus dem vorigen Katalog stehen, statt zu verschwinden
 // (8.11.2026: MOBIDROM NRW weg → 132 Quellen, −36.000 Fahrzeuge für 80 Min.). Vorlauf: CATALOG_PREV, sonst out/sources.json (Datenstand
 // des letzten Laufs, im Workflow vor diesem Schritt geholt), sonst die bisherige Ausgabedatei.
-const PREV_FILE = [process.env.CATALOG_PREV, path.join(ROOT, 'out', 'sources.json'), OUT].find(f => f && existsSync(f));
+const PREV_FILE = [process.env.CATALOG_PREV, DE ? path.join(ROOT, 'out', 'sources.json') : null, OUT].find(f => f && existsSync(f));
 let prevCatalog = null; try { prevCatalog = PREV_FILE ? JSON.parse(await readFile(PREV_FILE, 'utf8')) : null; } catch { prevCatalog = null; }
 const dirCount = {}; // Einträge je Verzeichnis in diesem Lauf
 
@@ -57,7 +61,9 @@ function parseCsv(text) {
 }
 
 const excludeRe = manual.exclude_patterns.map(p => new RegExp(p, 'i'));
+// Ausschlüsse gelten nur für den deutschen Katalog (ausländische Systeme in den Landesportalen); ein Länder-Katalog nimmt sie gerade auf
 const isExcluded = (s) => {
+  if (!DE) return false;
   const parts = [s.id, s.name, (s.url || '').replace(/^https?:\/\//, '')].map(x => String(x || '').toLowerCase());
   return excludeRe.some(re => parts.some(p => re.test(p)));
 };
@@ -71,6 +77,15 @@ function operatorFor(name, id) {
   return n.split(/[\s·,-]/)[0] || id;
 }
 
+// Anbieter außerhalb Deutschlands: bekannte Marken (lib/pulse-welt.js), dann die deutschen Aliase, sonst der Systemname ohne die Stadt
+// („Ryde Oslo“ → Ryde), damit ein Anbieter mit vielen Städten eine Zeile bleibt
+function countryOperator(s) {
+  const known = operatorName(s.name, ''); if (known !== (s.name || '').trim()) return known;
+  const hay = `${s.name} ${s.id}`.toLowerCase(), alias = Object.keys(manual.operator_aliases).sort((a, b) => b.length - a.length).find(k => hay.includes(k));
+  if (alias) return manual.operator_aliases[alias];
+  const loc = String(s.location || '').trim(), rest = loc ? String(s.name).replace(new RegExp(`\\s*[-–,]?\\s*${loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*`, 'i'), ' ').trim() : '';
+  return rest.length >= 3 && rest !== s.name ? rest : String(s.name || s.id).trim();
+}
 // Marke je System (Vorrang vor Namensregeln): DB Connect betreibt RegioRad Stuttgart, StadtRAD, Call a Bike
 const bySystem = Object.fromEntries(Object.entries(manual.operator_by_system || {}).filter(([k]) => !k.startsWith('_')));
 const sources = new Map(); // key: System-ID (Verzeichnisse teilen sich IDs) oder URL
@@ -97,12 +112,15 @@ const add = (s) => {
   sources.set(s.id, s);
 };
 
-// 1) MobilityData systems.csv — alle DE-Systeme
+// 1) MobilityData systems.csv — alle Systeme des Landes (Standard DE)
 {
   let text = '', fromCache = false;
-  try { ({ text, fromCache } = await fetchText('https://raw.githubusercontent.com/MobilityData/gbfs/master/systems.csv', 'systems.csv')); } catch (e) { log('MobilityData nicht erreichbar:', e.message); }
-  const rows = parseCsv(text).filter(r => r['Country Code'] === 'DE');
-  log(`MobilityData: ${rows.length} DE-Systeme${fromCache ? ' (Cache)' : ''}`);
+  // CATALOG_SYSTEMS_CSV: schon geholte Datei (Länder-Läufe nutzen die Datei des deutschen Katalogschritts, data/cache/systems.csv)
+  const local = process.env.CATALOG_SYSTEMS_CSV;
+  if (local && existsSync(local)) { text = await readFile(local, 'utf8'); fromCache = true; }
+  else try { ({ text, fromCache } = await fetchText('https://raw.githubusercontent.com/MobilityData/gbfs/master/systems.csv', 'systems.csv')); } catch (e) { log('MobilityData nicht erreichbar:', e.message); }
+  const rows = parseCsv(text).filter(r => r['Country Code'] === COUNTRY);
+  log(`MobilityData: ${rows.length} ${COUNTRY}-Systeme${fromCache ? ' (Cache)' : ''}`);
   for (const r of rows) {
     const s = {
       id: r['System ID'], name: r['Name'], location: r['Location'], api: 'gbfs',
@@ -110,8 +128,9 @@ const add = (s) => {
       auth: r['Authentication Type'] ? { type: r['Authentication Type'], param: r['Authentication Parameter Name'] || null, info: r['Authentication Info URL'] || null } : null,
       directories: ['mobilitydata'], homepage: r['URL'] || null,
     };
-    s.operator = operatorFor(s.name, s.id);
+    s.operator = DE ? operatorFor(s.name, s.id) : countryOperator(s);
     if (isExcluded(s)) continue;
+    if (!DE && AGGREGATORS.includes(s.id)) { s.priority = 3; s.aggregator = true; }
     if (s.auth && s.auth.type) {
       // Zugang über einen bekannten Anbieter (auth_sources, gleicher Host, z. B. DB API für StadtRAD Hamburg/Lüneburg): freigeschaltet, sobald die Secrets gesetzt sind
       const host = (() => { try { return new URL(s.url).host; } catch { return null; } })();
@@ -124,7 +143,7 @@ const add = (s) => {
 }
 
 // 2) MobiData BW — Landesindex
-{
+if (DE) {
   let systems = [];
   try {
     const { text, fromCache } = await fetchText('https://api.mobidata-bw.de/sharing/gbfs', 'mobidata-bw-index.json');
@@ -141,7 +160,7 @@ const add = (s) => {
 }
 
 // 3) MOBIDROM NRW — CKAN, konflationierte GBFS-Feeds (OAuth-Dienstzugang laut Datensatzbeschreibung)
-{
+if (DE) {
   try {
     const url = 'https://www.mobilitaetsdaten.nrw/api/ckan/api/3/action/package_search?q=systemadapter-gbfs-provider&rows=300';
     const { text, fromCache } = await fetchText(url, 'mobidrom-ckan.json');
@@ -172,12 +191,12 @@ const add = (s) => {
   } catch (e) { log('MOBIDROM nicht erreichbar:', e.message); }
 }
 
-// 4) CityBikes — deutsche Netze als Ergänzung (eigenes API-Format, geprüfte Zeitstempel)
+// 4) CityBikes — Netze des Landes als Ergänzung (eigenes API-Format, geprüfte Zeitstempel)
 {
   try {
     const { text, fromCache } = await fetchText('https://api.citybik.es/v2/networks', 'citybikes-networks.json');
-    const nets = (JSON.parse(text).networks || []).filter(n => n.location?.country === 'DE');
-    log(`CityBikes: ${nets.length} DE-Netze${fromCache ? ' (Cache)' : ''}`);
+    const nets = (JSON.parse(text).networks || []).filter(n => n.location?.country === COUNTRY);
+    log(`CityBikes: ${nets.length} ${COUNTRY}-Netze${fromCache ? ' (Cache)' : ''}`);
     for (const n of nets) {
       const s = {
         id: `citybikes_${n.id}`, name: n.name, location: n.location?.city || null, api: 'citybikes',
@@ -192,7 +211,7 @@ const add = (s) => {
 }
 
 // 5) Betreiber-Direktfeeds nach Stadt (Dott, Lime, Zeus, Bird) — Kandidaten, der Sammler bestätigt sie
-for (const [key, cfg] of Object.entries(manual.direct_candidates || {})) {
+for (const [key, cfg] of Object.entries(DE ? manual.direct_candidates || {} : {})) {
   if (key.startsWith('_')) continue;
   for (const city of cfg.cities) {
     const url = cfg.url.replace('{city}', city);
@@ -202,7 +221,7 @@ for (const [key, cfg] of Object.entries(manual.direct_candidates || {})) {
 }
 
 // 6) Quellen mit persönlichem Zugang (nur wenn Secrets gesetzt)
-for (const [key, cfg] of Object.entries(manual.auth_sources || {})) {
+for (const [key, cfg] of Object.entries(DE ? manual.auth_sources || {} : {})) {
   if (key.startsWith('_')) continue;
   const ok = cfg.env.every(e => process.env[e]);
   for (const sys of cfg.systems) {
@@ -212,7 +231,7 @@ for (const [key, cfg] of Object.entries(manual.auth_sources || {})) {
 
 // Rückfall je Verzeichnis (OPS-02): ausgefallenes Verzeichnis → Einträge aus dem Vorlauf übernehmen und vermerken
 const catalogFallback = [];
-for (const dir of ['mobilitydata', 'mobidata_bw', 'mobidrom_nrw', 'citybikes']) {
+for (const dir of DE ? ['mobilitydata', 'mobidata_bw', 'mobidrom_nrw', 'citybikes'] : ['mobilitydata', 'citybikes']) {
   if (dirCount[dir] > 0 || !prevCatalog?.sources) continue;
   const old = prevCatalog.sources.filter(x => (x.directories || []).includes(dir));
   if (!old.length) continue;

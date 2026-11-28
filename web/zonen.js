@@ -5,9 +5,11 @@
 // Gemeindegrenze aus boundaries/<Land>.json (Export auf die Gemeinde zugeschnitten). OSM-Gründe auf Knopfdruck über Overpass.
 import * as Z from './pulse-zones.js';
 import { decodeFleet } from './pulse-ops.js';
+import { homeView } from './home-view.js';
 import { t, dateFmt } from './i18n.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { NEUTRAL } from './tokens.js';
+import { ZONE } from './pulse-zone.js';
 
 const cache = new Map(), S = { map: null, layers: null, run: 0, res: null, zones: null, spots: [], own: [], reasons: null, ags: null, op: null };
 const load = (ctx, url, timeout = 60000) => { if (!cache.has(url)) cache.set(url, ctx.getJson(url, { timeout }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
@@ -24,7 +26,7 @@ function css() {
 .zw-ok{color:var(--ok)}.zw-bad{color:var(--bad)}`;
   document.head.appendChild(s);
 }
-const dayTxt = (ms) => dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Berlin' }).format(new Date(ms));
+const dayTxt = (ms) => dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(ms));
 const osmQ = (p) => `?mlat=${p[1].toFixed(5)}&mlon=${p[0].toFixed(5)}#map=19/${p[1].toFixed(5)}/${p[0].toFixed(5)}`;
 
 export async function renderZonen(el, ctx) {
@@ -107,7 +109,7 @@ function drawMap(el) {
   S.layers = { zones: L.layerGroup().addTo(S.map), find: L.layerGroup().addTo(S.map) };
   for (const z of S.zones) { if (z.area > Z.AUDIT.maxExportM2) continue; L.geoJSON(z.geometry, { style: { color: tok(KCOL[z.kind]), weight: 1, fillOpacity: z.kind === 'allowed' ? 0.05 : 0.22 } }).bindTooltip(`${KLBL()[z.kind]}${z.name ? `: ${z.name}` : ''}`).addTo(S.layers.zones); }
   const pts = S.zones.filter(z => z.area <= Z.AUDIT.maxExportM2).flatMap(z => [[z.bbox[1], z.bbox[0]], [z.bbox[3], z.bbox[2]]]);
-  if (pts.length) S.map.fitBounds(pts, { padding: [16, 16] }); else S.map.setView([51.1, 10.4], 6);
+  if (pts.length) S.map.fitBounds(pts, { padding: [16, 16] }); else homeView(S.map);
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => S.map?.invalidateSize()).observe(box);
 }
 function drawFindings() {
