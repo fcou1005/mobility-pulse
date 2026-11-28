@@ -27,8 +27,11 @@ if (!exists) { console.log(`Branch ${BRANCH} gibt es noch nicht: erster Datensta
 
 let oldRef;
 try { oldRef = git('rev-parse', '-q', '--verify', `${OLD}^{commit}`).trim(); } catch { fail(`alter Stand (${OLD}) nicht abgerufen, obwohl ${BRANCH} auf dem Server existiert`); }
-const oldFiles = git('ls-tree', '-r', '--name-only', oldRef).split('\n').filter(Boolean);
-const newFiles = new Set(git('ls-files').split('\n').filter(Boolean));
+// Länder-Datenstände (laender/<CC>/, 28.11.2026) räumen selbst auf (Tagesdateien nach 10 Tagen, Dateien je Gemeinde erst ab 50 Fahrzeugen)
+// und zählen deshalb nicht zur 90-%-Regel; geprüft wird der deutsche Stand in der Wurzel
+const own = (f) => !f.startsWith('laender/');
+const oldFiles = git('ls-tree', '-r', '--name-only', oldRef).split('\n').filter(Boolean).filter(own);
+const newFiles = new Set(git('ls-files').split('\n').filter(Boolean).filter(own));
 const count = (list, p) => { let n = 0; for (const f of list) if (f.startsWith(p)) n++; return n; };
 
 const problems = [];
