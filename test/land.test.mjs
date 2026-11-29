@@ -104,10 +104,11 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   const fc = { type: 'FeatureCollection', features: [
     { type: 'Feature', properties: { ags: '1', name: 'Paris' }, geometry: sq(2.25, 48.82, 0.1) },
     { type: 'Feature', properties: { ags: '2', name: 'Saint-Martin' }, geometry: sq(5.0, 45.0, 0.05) },
-    { type: 'Feature', properties: { ags: '3', name: 'Ville-sans-LAU' }, geometry: sq(6.0, 45.0, 0.05) }] };
+    { type: 'Feature', properties: { ags: '3', name: 'Ville-sans-LAU' }, geometry: sq(6.0, 45.0, 0.05) },
+    { type: 'Feature', properties: { ags: '4', name: 'gmina Paris' }, geometry: sq(2.25, 49.82, 0.1) }] };
   const csv = 'GISCO_ID,CNTR_CODE,LAU_ID,LAU_NAME,POP_2021,POP_DENS_2021,AREA_KM2,YEAR\nFR_75056,FR,"75056",Paris,2133111,20000,81.4,2021\nFR_1,FR,"1",Saint-Martin,800,10,80,2021\nFR_2,FR,"2",Saint-Martin,1200,50,22,2021\nAT_1,AT,"1","Wien, Stadt",1900000,4000,414,2021';
   const rows = P.lauRows(csv, 'FR'), r = P.popByName(fc, rows, 'FR');
-  assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && r.matched === 2,
+  assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && fc.features[3].properties.pop === 2133111 && r.matched === 3,
     `LAU: Name, bei gleichem Namen die passende Fläche (Saint-Martin ${fc.features[1].properties.pop}), ohne Treffer null`);
   const fj = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: '9', name: 'Tokyo' }, geometry: sq(139.6, 35.5, 0.3) }] };
   const wd = { results: { bindings: [{ pop: { value: '900000' }, coord: { value: 'Point(139.7 35.6)' } }, { pop: { value: '100000' }, coord: { value: 'Point(139.75 35.7)' } }, { pop: { value: '5000' }, coord: { value: 'Point(140.5 36.0)' } }] } };
