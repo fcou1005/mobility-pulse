@@ -114,18 +114,18 @@ export async function run(ctx) {
       const nf = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, 'nuts3.json') : null; let nuts = null;
       try { nuts = nf && existsSync(nf) ? JSON.parse(await readFile(nf, 'utf8')) : null; } catch { nuts = null; }
       const missing = Object.keys(centers).filter(a => !(a in (nuts?.map || {}))).length;
-      if (!nuts || now - (nuts.at || 0) > WL.WARN_LAND.nutsDays * 86400e3 || (missing > 0 && now - (nuts.at || 0) > 86400e3)) {
+      if (!nuts || nuts.v !== WL.WARN_LAND.nutsV || now - (nuts.at || 0) > WL.WARN_LAND.nutsDays * 86400e3 || (missing > 0 && now - (nuts.at || 0) > 86400e3)) {
         const g = await fetchJson(process.env.WARN_NUTS_URL || WL.WARN_LAND.nuts);
-        if (g.ok && g.json?.features) { const map = WL.nutsOf(centers, g.json, wl); for (const a of Object.keys(centers)) if (!(a in map)) map[a] = null; nuts = { at: now, map }; if (nf) await writeFile(nf, JSON.stringify(nuts)); }
+        if (g.ok && g.json?.features) { const map = WL.nutsOf(centers, g.json, wl); for (const a of Object.keys(centers)) if (!(a in map)) map[a] = null; nuts = { v: WL.WARN_LAND.nutsV, at: now, map, names: WL.nutsNames(g.json, wl) }; if (nf) await writeFile(nf, JSON.stringify(nuts)); }
         else log(`Warnungen: NUTS-Gebiete nicht geladen (${g.error || `HTTP ${g.status}`})`);
       }
       const r = await fetchJson(`${process.env.WARN_URL || WL.WARN_LAND.api}${slug}`);
       if (!r.ok) throw new Error(r.error || `HTTP ${r.status}`);
-      const items = WL.parseMeteoalarm(r.json, now), { alerts, stats } = WL.alertsByAgs(items, centers, Object.fromEntries(Object.entries(nuts?.map || {}).filter(([, v]) => v)));
+      const items = WL.parseMeteoalarm(r.json, now), { alerts, stats } = WL.alertsByAgs(items, centers, Object.fromEntries(Object.entries(nuts?.map || {}).filter(([, v]) => v)), nuts?.names || {});
       const ids = Object.fromEntries(Object.keys(alerts).map(a => [a, a])), docs = await incidentDocs([T.dayOf(now - 3 * 3600e3), T.dayOf(now), T.dayOf(now + 86400e3), T.dayOf(now + 2 * 86400e3)]), n = CX.addAlerts(docs, alerts, ids, now);
       for (const d of docs.values()) d.sources.warn = { at: new Date(now).toISOString(), src: 'meteoalarm', items: stats.items };
       await writeIncidents(docs);
-      log(`Warnungen (MeteoAlarm): ${stats.items} Meldungen, ${stats.byPolygon} per Polygon, ${stats.byNuts} per NUTS 3, ${stats.unmapped} ohne Gebiet; ${Object.keys(alerts).length} Gemeinden, ${n} Gemeinde-Stunden neu`);
+      log(`Warnungen (MeteoAlarm): ${stats.items} Meldungen, ${stats.byPolygon} per Polygon, ${stats.byNuts} per NUTS 3 oder Gebietsname, ${stats.unmapped} ohne Gemeinde mit Flotte; ${Object.keys(alerts).length} Gemeinden, ${n} Gemeinde-Stunden neu`);
     } catch (e) { log(`Warnungen (MeteoAlarm): ${e.message} – übersprungen`); }
   }
 }

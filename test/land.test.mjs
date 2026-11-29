@@ -92,6 +92,10 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   assert(nuts[93072336] === 'FR101' && !nuts[90000009], 'NUTS 3: Gemeinde-Schwerpunkt in der Fläche');
   const { alerts, stats } = WL.alertsByAgs(items, centers, nuts);
   assert(alerts[91000001]?.[0]?.severity === 'moderate' && alerts[93072336]?.[0]?.severity === 'severe' && !alerts[90000009] && stats.byPolygon === 1 && stats.byNuts === 1 && stats.unmapped === 1, `Gemeinden: Polygon und NUTS 3, EMMA_ID ohne Fläche (${JSON.stringify(stats)})`);
+  const it2 = WL.parseMeteoalarm({ warnings: [{ alert: { status: 'Actual', msgType: 'Alert', info: [{ severity: 'Moderate', area: [{ areaDesc: 'Liguria', geocode: [{ valueName: 'EMMA_ID', value: 'IT007' }] }] }] } }] }, now);
+  const nfc = { features: [{ properties: { NUTS_ID: 'ITC3', CNTR_CODE: 'IT', LEVL_CODE: 2, NAME_LATN: 'Liguria' } }, { properties: { NUTS_ID: 'ITC20', CNTR_CODE: 'IT', LEVL_CODE: 3, NAME_LATN: "Valle d'Aosta/Vallée d'Aoste" } }] };
+  const nm = WL.nutsNames(nfc, 'IT'), r2 = WL.alertsByAgs(it2, { 95000001: [44.4, 8.9], 95000002: [45.1, 7.7] }, { 95000001: 'ITC33', 95000002: 'ITC11' }, nm);
+  assert(nm.liguria === 'ITC3' && nm['valle d aosta'] === 'ITC20' && r2.alerts[95000001] && !r2.alerts[95000002], 'EMMA_ID ohne Fläche: Gebietsname wie NUTS 2 → Gemeinden darin (Italien)');
   assert(WL.WARN_LAND.slug.FR === 'france' && WL.WARN_LAND.nutsCc.GB === 'UK' && !(/** @type {any} */ (WL.WARN_LAND.slug)).JP, 'Länder mit MeteoAlarm (ohne Japan)');
 }
 { // Einwohner je Gemeinde (29.11.2026): LAU 2021 über Namen und Fläche, Wikidata über die Lage
