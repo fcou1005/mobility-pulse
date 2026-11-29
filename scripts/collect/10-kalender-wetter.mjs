@@ -121,11 +121,12 @@ export async function run(ctx) {
       }
       const r = await fetchJson(`${process.env.WARN_URL || WL.WARN_LAND.api}${slug}`);
       if (!r.ok) throw new Error(r.error || `HTTP ${r.status}`);
-      const items = WL.parseMeteoalarm(r.json, now), { alerts, stats } = WL.alertsByAgs(items, centers, Object.fromEntries(Object.entries(nuts?.map || {}).filter(([, v]) => v)), nuts?.names || {});
+      const munis = /** @type {Record<string, { name?: string, lau?: string|null }>} */ ({}); for (const f of ctx.boundaries.features || []) { const p = f.properties || {}; if (p.ags in centers) munis[p.ags] = { name: p.name, lau: p.lau || null }; }
+      const items = WL.parseMeteoalarm(r.json, now), { alerts, stats } = WL.alertsByAgs(items, centers, Object.fromEntries(Object.entries(nuts?.map || {}).filter(([, v]) => v)), nuts?.names || {}, munis);
       const ids = Object.fromEntries(Object.keys(alerts).map(a => [a, a])), docs = await incidentDocs([T.dayOf(now - 3 * 3600e3), T.dayOf(now), T.dayOf(now + 86400e3), T.dayOf(now + 2 * 86400e3)]), n = CX.addAlerts(docs, alerts, ids, now);
       for (const d of docs.values()) d.sources.warn = { at: new Date(now).toISOString(), src: 'meteoalarm', items: stats.items };
       await writeIncidents(docs);
-      log(`Warnungen (MeteoAlarm): ${stats.items} Meldungen, ${stats.byPolygon} per Polygon, ${stats.byNuts} per NUTS 3 oder Gebietsname, ${stats.unmapped} ohne Gemeinde mit Flotte; ${Object.keys(alerts).length} Gemeinden, ${n} Gemeinde-Stunden neu`);
+      log(`Warnungen (MeteoAlarm): ${stats.items} Meldungen, ${stats.byPolygon} per Polygon, ${stats.byNuts} per Schlüssel (NUTS, TERYT), ${stats.byName} per Gebietsname, ${stats.sea} Seegebiete, ${stats.unmapped} ohne Gemeinde mit Flotte; ${Object.keys(alerts).length} Gemeinden, ${n} Gemeinde-Stunden neu`);
     } catch (e) { log(`Warnungen (MeteoAlarm): ${e.message} – übersprungen`); }
   }
 }

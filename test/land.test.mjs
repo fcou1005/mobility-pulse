@@ -96,6 +96,26 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   const nfc = { features: [{ properties: { NUTS_ID: 'ITC3', CNTR_CODE: 'IT', LEVL_CODE: 2, NAME_LATN: 'Liguria' } }, { properties: { NUTS_ID: 'ITC20', CNTR_CODE: 'IT', LEVL_CODE: 3, NAME_LATN: "Valle d'Aosta/Vallée d'Aoste" } }] };
   const nm = WL.nutsNames(nfc, 'IT'), r2 = WL.alertsByAgs(it2, { 95000001: [44.4, 8.9], 95000002: [45.1, 7.7] }, { 95000001: 'ITC33', 95000002: 'ITC11' }, nm);
   assert(nm.liguria === 'ITC3' && nm['valle d aosta'] === 'ITC20' && r2.alerts[95000001] && !r2.alerts[95000002], 'EMMA_ID ohne Fläche: Gebietsname wie NUTS 2 → Gemeinden darin (Italien)');
+  { // zweiter Schritt (29.11.2026): Stufe aus awareness_level, NUTS 2, Polen über TERYT, Namen in allen Sprachen, „All areas“, Seegebiete
+    const A = (/** @type {any} */ info) => ({ alert: { status: 'Actual', msgType: 'Alert', info: Array.isArray(info) ? info : [info] } });
+    const lv = (/** @type {number} */ n) => [{ valueName: 'awareness_level', value: `${n}; x; y` }];
+    const it3 = WL.parseMeteoalarm({ warnings: [
+      A({ severity: 'Moderate', parameter: lv(1), area: [{ areaDesc: 'Antwerp', geocode: [{ valueName: 'NUTS2', value: 'BE21' }] }] }), // grün mit „Moderate“: weg
+      A({ severity: 'Moderate', parameter: lv(3), area: [{ areaDesc: 'Antwerp', geocode: [{ valueName: 'NUTS2', value: 'BE21' }] }] }),
+      A({ severity: 'Moderate', parameter: lv(2), area: [{ areaDesc: 'województwo małopolskie powiat bocheński', geocode: [{ valueName: 'EMMA_ID', value: 'PL1201' }] }] }),
+      A([{ language: 'nl-BE', severity: 'Moderate', parameter: lv(2), area: [{ areaDesc: 'Brabant', geocode: [{ valueName: 'EMMA_ID', value: 'BE004' }] }] }, { language: 'en-GB', severity: 'Moderate', parameter: lv(2), area: [{ areaDesc: 'Brabant', geocode: [{ valueName: 'EMMA_ID', value: 'BE004' }] }] }]),
+      A({ severity: 'Moderate', parameter: lv(2), area: [{ areaDesc: 'Kemi', geocode: [{ valueName: 'EMMA_ID', value: 'FI016' }] }] }),
+      A({ severity: 'Moderate', parameter: lv(2), area: [{ areaDesc: 'Kust', geocode: [{ valueName: 'EMMA_ID', value: 'BE801' }] }] }),
+      A({ severity: 'Moderate', parameter: lv(2), area: [{ areaDesc: 'All areas', geocode: [{ valueName: 'EMMA_ID', value: 'DK001' }] }] })] }, now);
+    assert(it3.length === 6 && it3[0].severity === 'severe', `Stufe aus awareness_level, grün fällt weg (${it3.length})`);
+    const c3 = /** @type {Record<string, [number, number]>} */ ({ 1: [51.2, 4.4], 2: [49.97, 20.43], 3: [50.88, 4.7], 4: [65.74, 24.56], 5: [50.85, 4.35] });
+    const n3 = WL.nutsNames({ features: [{ properties: { NUTS_ID: 'BE24', CNTR_CODE: 'BE', NAME_LATN: 'Prov. Vlaams-Brabant' } }, { properties: { NUTS_ID: 'BE10', CNTR_CODE: 'BE', NAME_LATN: 'Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest' } }] }, 'BE');
+    const r3 = WL.alertsByAgs(it3.slice(0, 5), c3, { 1: 'BE211', 3: 'BE241', 5: 'BE100' }, n3, { 2: { name: 'Bochnia', lau: '1201011' }, 4: { name: 'Kemi', lau: null } });
+    assert(r3.alerts[1]?.[0]?.severity === 'severe' && r3.alerts[2] && r3.alerts[3] && !r3.alerts[5] && r3.alerts[4] && r3.stats.byNuts === 2 && r3.stats.byName === 2 && r3.stats.sea === 1 && r3.stats.unmapped === 0,
+      `NUTS 2 über den Anfang, Polen über TERYT, Name als Teil eines NUTS-Namens, Gemeindename, Seegebiet (${JSON.stringify(r3.stats)})`);
+    const r4 = WL.alertsByAgs(it3.slice(5), c3, {}, {}, {});
+    assert(Object.keys(r4.alerts).length === 5, '„All areas“ = alle Gemeinden mit Flotte');
+  }
   assert(WL.WARN_LAND.slug.FR === 'france' && WL.WARN_LAND.nutsCc.GB === 'UK' && !(/** @type {any} */ (WL.WARN_LAND.slug)).JP, 'Länder mit MeteoAlarm (ohne Japan)');
 }
 { // Einwohner je Gemeinde (29.11.2026): LAU 2021 über Namen und Fläche, Wikidata über die Lage
@@ -108,6 +128,7 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     { type: 'Feature', properties: { ags: '4', name: 'gmina Paris' }, geometry: sq(2.25, 49.82, 0.1) }] };
   const csv = 'GISCO_ID,CNTR_CODE,LAU_ID,LAU_NAME,POP_2021,POP_DENS_2021,AREA_KM2,YEAR\nFR_75056,FR,"75056",Paris,2133111,20000,81.4,2021\nFR_1,FR,"1",Saint-Martin,800,10,80,2021\nFR_2,FR,"2",Saint-Martin,1200,50,22,2021\nAT_1,AT,"1","Wien, Stadt",1900000,4000,414,2021';
   const rows = P.lauRows(csv, 'FR'), r = P.popByName(fc, rows, 'FR');
+  assert(fc.features[0].properties.lau === "75056", `LAU-Schlüssel je Gemeinde (${fc.features[0].properties.lau})`);
   assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && fc.features[3].properties.pop === 2133111 && r.matched === 3,
     `LAU: Name, bei gleichem Namen die passende Fläche (Saint-Martin ${fc.features[1].properties.pop}), ohne Treffer null`);
   const fj = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: '9', name: 'Tokyo' }, geometry: sq(139.6, 35.5, 0.3) }] };
