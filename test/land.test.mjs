@@ -132,7 +132,7 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     assert(fs2.features[2].properties.pop === null && !('lau' in fs2.features[2].properties), 'zweiter Lauf: Gemeinde ohne Treffer verliert die alte Zahl (sonst übersprang Wikidata sie)'); }
   { const fk = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: 'a' }, geometry: sq(20.0, 49.9, 0.2) }, { type: 'Feature', properties: { ags: 'b', kreis: 'alt' }, geometry: sq(21.0, 49.9, 0.2) }] };
     const pt = (t, lon, lat) => ({ t: { value: t }, c: { value: `Point(${lon} ${lat})` } });
-    const rk = P.kreisByPoints(fk, { results: { bindings: [pt('1201011', 20.05, 49.95), pt('1201022', 20.1, 49.95), pt('1263011', 20.15, 50.05), pt('x', 21.1, 50)] } });
+    const rk = P.kreisByPoints(fk, { results: { bindings: [pt('1201011', 20.05, 49.95), pt('1201022', 20.1, 49.95), pt('1263011', 20.15, 50.05), pt('5020119032', 20.06, 49.96), pt('0938686', 20.07, 49.97), pt('0938687', 20.08, 49.98), pt('x', 21.1, 50)] } });
     assert(fk.features[0].properties.kreis === '1201' && !('kreis' in fk.features[1].properties) && rk.set === 1, `Kreisschlüssel Polen: Mehrheit der TERC-Punkte in der Fläche, ohne Punkt kein alter Wert (${JSON.stringify(rk)})`); }
   assert(fc.features[0].properties.lau === "75056", `LAU-Schlüssel je Gemeinde (${fc.features[0].properties.lau})`);
   assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && fc.features[3].properties.pop === 2133111 && r.matched === 3,

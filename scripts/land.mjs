@@ -89,7 +89,7 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
 // monatlich und nach neuen Grenzen, nach einem Fehlschlag frühestens nach 6 Stunden wieder. properties.pop der Grenzen → Gemeinden mit Einwohnerzahl
 {
   const pm = meta.pop || {}, due = pm.v !== P.POP.v || !!pm.wdError || now - (pm.at || 0) > P.POP.refreshDays * 86400e3 || (meta.boundaries?.at || 0) > (pm.at || 0);
-  if (process.env.LAND_POP !== '0' && existsSync(GRENZEN) && due && (now - (pm.triedAt || 0) > 6 * 3600e3 || pm.triedV !== P.POP.v)) { // neue Fassung: gleich
+  if (process.env.LAND_POP !== '0' && existsSync(GRENZEN) && due && (now - (pm.triedAt || 0) > (pm.wdError ? 3600e3 : 6 * 3600e3) || pm.triedV !== P.POP.v)) { // neue Fassung: gleich
     meta.pop = { ...pm, triedAt: now, triedV: P.POP.v };
     try {
       const fc = JSON.parse(gunzipSync(await readFile(GRENZEN)).toString('utf8')), wd = /** @type {any} */ (P.POP.wdClasses)[cc];
@@ -100,7 +100,7 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
         const rows = P.lauRows(await fetchLimited(process.env.LAND_POP_CSV || P.POP.lauCsv, { timeout: 120000, max: 40e6, headers: { 'user-agent': UA } }), cc); if (!rows.length && !wd) throw new Error('Land nicht in LAU 2021');
         r = P.popByName(fc, rows, cc); source = rows.length ? P.POP.lauSource : '';
         // Gemeinden ohne Namenstreffer: Wikidata über die Lage (Fehler lassen den LAU-Stand stehen)
-        if (wd && r.matched + r.merged < r.total) try { const w = P.popByPoints(fc, await wdGet(), { onlyMissing: true }); r = { ...r, wikidata: w.matched, pop: r.pop + w.pop }; source = [source, P.POP.wdSource].filter(Boolean).join('; '); } catch (e) { wdError = /** @type {any} */ (e).message; log(`Einwohner (Wikidata): ${wdError} – in 6 Stunden erneut`); }
+        if (wd && r.matched + r.merged < r.total) try { const w = P.popByPoints(fc, await wdGet(), { onlyMissing: true }); r = { ...r, wikidata: w.matched, pop: r.pop + w.pop }; source = [source, P.POP.wdSource].filter(Boolean).join('; '); } catch (e) { wdError = /** @type {any} */ (e).message; log(`Einwohner (Wikidata): ${wdError} – in einer Stunde erneut`); }
       }
       // Kreisschlüssel für MeteoAlarm (Polen: TERC aus Wikidata), Fehler lassen die Einwohner stehen
       const kq = /** @type {any} */ (P.POP.kreis)[cc]; let kreis = null;
