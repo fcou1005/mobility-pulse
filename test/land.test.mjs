@@ -112,6 +112,9 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   const fj = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: '9', name: 'Tokyo' }, geometry: sq(139.6, 35.5, 0.3) }] };
   const wd = { results: { bindings: [{ pop: { value: '900000' }, coord: { value: 'Point(139.7 35.6)' } }, { pop: { value: '100000' }, coord: { value: 'Point(139.75 35.7)' } }, { pop: { value: '5000' }, coord: { value: 'Point(140.5 36.0)' } }] } };
   const rw = P.popByPoints(fj, wd);
+  const fm = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: 'a', name: 'A', pop: 500 }, geometry: sq(10, 50, 0.1) }, { type: 'Feature', properties: { ags: 'b', name: 'B', pop: null }, geometry: sq(11, 50, 0.1) }] };
+  const wm = P.popByPoints(fm, { results: { bindings: [{ pop: { value: '700' }, coord: { value: 'Point(10.05 50.05)' } }, { pop: { value: '300' }, coord: { value: 'Point(11.05 50.05)' } }] } }, { onlyMissing: true });
+  assert(fm.features[0].properties.pop === 500 && fm.features[1].properties.pop === 300 && wm.matched === 1, 'Wikidata nur für Gemeinden ohne LAU-Treffer (keine Doppelzählung)');
   assert(fj.features[0].properties.pop === 1000000 && rw.points === 3 && rw.inside === 2 && /wd:Q5327704/.test(P.wdQuery(P.POP.wdClasses.JP)), 'Wikidata: Gemeinden über die Lage summiert (Tokio = Summe der Bezirke)');
 }
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
