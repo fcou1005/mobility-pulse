@@ -37,7 +37,7 @@ export async function renderUmfeld(el, ctx) {
         { label: t('geo.kTime50'), value: pct(ctx, cur.time50[1]), cmp: t('geo.kTime50Cmp') },
         { label: t('geo.kGini'), value: cur.gini == null ? '–' : f(cur.gini, 2), cmp: t('geo.kGiniCmp') }], how: t(de ? 'geo.how' : 'geo.howLand'), asOf: last ? dayTxt(last.day) : t('geo.provisional') });
   } else if (!city && Object.keys(vi).length) {
-    putAnswer(el, { id: 'umfeld', sentence: t(de ? 'geo.answerDe' : 'geo.answerLandAll', { n: f(Object.keys(vi).length), p: `<strong>${pct(ctx, med200)}</strong>` }), kpis: [{ label: t('geo.k200Median'), value: pct(ctx, med200), cmp: t('geo.kCities', { n: f(Object.keys(vi).length) }) }], how: t('geo.how') });
+    putAnswer(el, { id: 'umfeld', sentence: t(de ? 'geo.answerDe' : 'geo.answerLandAll', { n: f(Object.keys(vi).length), p: `<strong>${pct(ctx, med200)}</strong>` }), kpis: [{ label: t('geo.k200Median'), value: pct(ctx, med200), cmp: t(de ? 'geo.kCities' : 'geo.kCitiesLand', { n: f(Object.keys(vi).length) }) }], how: t('geo.how') });
   } else putAnswer(el, { id: 'umfeld', sentence: LAND !== 'DE' ? t('geo.answerLand') : t('geo.answerNone', { name }), kpis: [{ label: t('geo.k200'), value: '–' }, { label: t('geo.kTime50'), value: '–' }, { label: t('geo.kGini'), value: '–' }], how: t('geo.how') });
 
   // ---------- Versorgung ----------
