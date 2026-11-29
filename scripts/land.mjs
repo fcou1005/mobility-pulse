@@ -89,8 +89,8 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
 // monatlich und nach neuen Grenzen, nach einem Fehlschlag frühestens nach 6 Stunden wieder. properties.pop der Grenzen → Gemeinden mit Einwohnerzahl
 {
   const pm = meta.pop || {}, due = pm.v !== P.POP.v || !!pm.wdError || now - (pm.at || 0) > P.POP.refreshDays * 86400e3 || (meta.boundaries?.at || 0) > (pm.at || 0);
-  if (process.env.LAND_POP !== '0' && existsSync(GRENZEN) && due && now - (pm.triedAt || 0) > 6 * 3600e3) {
-    meta.pop = { ...pm, triedAt: now };
+  if (process.env.LAND_POP !== '0' && existsSync(GRENZEN) && due && (now - (pm.triedAt || 0) > 6 * 3600e3 || pm.triedV !== P.POP.v)) { // neue Fassung: gleich
+    meta.pop = { ...pm, triedAt: now, triedV: P.POP.v };
     try {
       const fc = JSON.parse(gunzipSync(await readFile(GRENZEN)).toString('utf8')), wd = /** @type {any} */ (P.POP.wdClasses)[cc];
       let r = null, source = '', wdError = null;
@@ -103,7 +103,7 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
         if (wd && r.matched + r.merged < r.total) try { const w = P.popByPoints(fc, await wdGet(), { onlyMissing: true }); r = { ...r, wikidata: w.matched, pop: r.pop + w.pop }; source = [source, P.POP.wdSource].filter(Boolean).join('; '); } catch (e) { wdError = /** @type {any} */ (e).message; log(`Einwohner (Wikidata): ${wdError} – in 6 Stunden erneut`); }
       }
       await put(GRENZEN, gzipSync(JSON.stringify(fc)));
-      meta.pop = { v: P.POP.v, source, at: now, triedAt: now, ...r, error: null, wdError };
+      meta.pop = { v: P.POP.v, source, at: now, triedAt: now, triedV: P.POP.v, ...r, error: null, wdError };
       log(`Einwohner: ${r.matched + r.merged + (r.wikidata || 0)} von ${r.total} Gemeinden (${r.merged} zusammengelegt, ${r.wikidata || 0} aus Wikidata), zusammen ${r.pop}`);
     } catch (e) { const msg = /** @type {any} */ (e).message; meta.pop = { ...meta.pop, error: msg }; log(`Einwohner nicht geladen: ${msg}`); }
   }
