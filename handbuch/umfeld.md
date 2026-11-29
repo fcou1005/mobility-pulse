@@ -71,3 +71,11 @@ Formate: [Datenformate](datenformate.md) (Familie `geo`).
 - Der Zubringer-Index hängt am Fahrplan eines Stichtags; in Ferien oder bei Bauarbeiten weicht er ab.
 - Der Planer hängt an der Vollständigkeit von OpenStreetMap (Gehweg-Tags, vorhandene Flächen) und an der Erreichbarkeit von Overpass. Als vorhandene Fläche zählen seit 15.11.2026 auch die Abstellinseln der Anbieter (Zonen mit erlaubtem oder vorgeschriebenem Abstellen unter 2.000 m² aus `zones/`): OSM kennt in Stuttgart 69 Flächen, die Feeds 552 Inseln.
 - Die Adressen der Quelldateien (Destatis, Unfallatlas) sind im Code hinterlegt; ändern die Ämter sie, meldet der Geo-Lauf den Fehler und die Seite zeigt den letzten Stand.
+
+## Länder (Europa, Japan)
+
+Seit 29.11.2026 rechnet der Sammler auch in den Ländern die Versorgung (S8.2) und die Fahrtenden je 50-m-Zelle für den Abstellflächen-Planer (S8.4). Die Einwohner kommen nicht aus einem Zensus, sondern aus **GHS-POP R2023A** (Global Human Settlement Layer, JRC, Epoche 2025, 100 m in World Mollweide, CC BY 4.0): eine für alle Länder einheitliche Modellierung, die die amtlichen Einwohnerzahlen auf die Bebauung verteilt.
+
+- **Geo-Lauf, Teil `laender`** (`scripts/geo/laender.mjs`, monatlich mit den übrigen Teilen, von Hand mit `only=laender`): je Land die Gemeinden mit mindestens 20 Fahrzeugen aus dem Datenstand (`laender/<Land>/boundaries/`, `latest.json`), die berührten 1000-km-Kacheln von GHS-POP herunterladen, die bewohnten Zellen in den Gemeindeboxen auslesen (`scripts/geo/ghspop.py`, rasterio und pyproj in einer eigenen Umgebung) und wie beim Zensus den Gemeinden zuordnen. Ausgabe im Branch `geo` unter `laender/<Land>/pop/<Region>.json`, `laender/<Land>/pop/index.json` (Abgleich mit den Einwohnern der Grenzen, ±10 %) und `laender/<Land>/index.json`.
+- **Sammler:** `scripts/land.mjs` setzt `GEO_BASE` auf `geo/laender/<Land>/`; die Phase `geo` nimmt die Region aus den Grenzen statt aus dem AGS. Ohne Datei im Branch `geo` bleibt nur der Abstellflächen-Planer. `LAND_GEO=0` schaltet ab.
+- **Nur Deutschland:** Unfälle (Unfallatlas), ÖPNV-Zubringer (gtfs.de) und Umwegfaktor; dafür gibt es außerhalb Deutschlands keine einheitlichen offenen Quellen. Die Ansicht sagt das in einem Satz.

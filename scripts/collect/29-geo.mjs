@@ -45,7 +45,9 @@ const readJson = async (f) => { try { return JSON.parse(await readFile(f, 'utf8'
 
 export async function run(ctx) {
   const { DATA, TRACK_DIR, now, log, dv, vkey, sourceOut } = ctx;
-  if (!dv?.vehicles?.length || process.env.GEO === '0') return; // GEO=0: Länder-Datenstände (Geodaten des Branches geo gibt es nur für Deutschland)
+  if (!dv?.vehicles?.length || process.env.GEO === '0') return; // GEO=0: aus (Tests, LAND_GEO=0)
+  // Länder (29.11.2026): GEO_BASE zeigt auf geo/laender/<Land>/ (nur Einwohner aus GHS-POP, Geo-Teil „laender“); Region aus den Grenzen
+  const land = process.env.MP_LAND && process.env.MP_LAND !== 'DE' ? process.env.MP_LAND : null, regionOf = new Map(land ? (ctx.boundaries?.features || []).map((/** @type {any} */ f) => [f.properties?.ags, f.properties?.state]) : []);
   try {
     const t0 = Date.now(), base = TRACK_DIR || path.join(DATA, '..', 'geo-cache'), stFile = path.join(base, 'geo-state.json.gz'), cacheDir = path.join(base, 'geo');
     let st = null; try { st = existsSync(stFile) ? JSON.parse(gunzipSync(await readFile(stFile)).toString('utf8')) : null; } catch (e) { log('Geo-Zustand unlesbar, Neustart:', e.message); }
@@ -56,11 +58,11 @@ export async function run(ctx) {
     const byAgs = new Map(), opsByAgs = new Map();
     for (const v of dv.vehicles) { if (!v.ags || v.type === 'car') continue; (opsByAgs.get(v.ags) || opsByAgs.set(v.ags, new Set()).get(v.ags)).add(v.operator); if (v.disabled || v.reserved) continue; let a = byAgs.get(v.ags); if (!a) byAgs.set(v.ags, a = []); a.push([v.lat, v.lon]); }
     const active = [...byAgs].filter(([, l]) => l.length >= GEO.minVehicles).map(([a]) => a).sort();
-    const stateOf = (a) => LAND[a.slice(0, 2)] || null;
+    const stateOf = (a) => (land ? regionOf.get(a) : LAND[a.slice(0, 2)]) || null;
     const states = [...new Set(active.map(stateOf).filter(Boolean))].sort();
     const fresh = await syncGeo(cacheDir, st, { states, agsList: active, log, now });
     const popDocs = {}, gtfsDocs = {}; for (const s of states) { popDocs[s] = await readJson(path.join(cacheDir, 'pop', `${s}.json`)); gtfsDocs[s] = await readJson(path.join(cacheDir, 'gtfs', `${s}.json`)); }
-    const refCaps = (await readJson(path.join(ROOT, 'data', 'reference.json')))?.obergrenzen || [];
+    const refCaps = land ? [] : (await readJson(path.join(ROOT, 'data', 'reference.json')))?.obergrenzen || []; // Genehmigungen nur für deutsche Gemeinden
     // ---------- S8.2 Versorgung ----------
     const vdir = path.join(DATA, 'versorgung'); await mkdir(vdir, { recursive: true });
     const vIndex = (await readJson(path.join(vdir, 'index.json'))) || { schemaVersion: SV.SCHEMA.geo, ags: {} };
@@ -79,7 +81,7 @@ export async function run(ctx) {
       if (writeHour || fresh || !existsSync(docFile)) {
         const today = C.finalizeDay(prep, acc), mo = C.missingOperators(refCaps, ags, opsByAgs.get(ags));
         const stopsOf = gtfsDocs[stateOf(ags)]?.ags?.[ags], lm = stopsOf?.length ? C.lastMile(prep, acc, C.farMask(prep, stopsOf)) : null; if (lm) lastMileN++;
-        doc = { ...doc, schemaVersion: SV.SCHEMA.geo, at: now, letzteMeile: lm, today: { ...today, cells: undefined }, missingOps: mo.missing, missingCount: mo.countGap, attribution: 'Einwohner: Zensus 2022 © Destatis (dl-de/by-2-0); Fahrzeuge: offene Feeds der Anbieter' };
+        doc = { ...doc, schemaVersion: SV.SCHEMA.geo, at: now, letzteMeile: lm, today: { ...today, cells: undefined }, missingOps: mo.missing, missingCount: mo.countGap, attribution: land ? `Einwohner: ${popDocs[stateOf(ags)]?.attribution || 'GHS-POP'} (${popDocs[stateOf(ags)]?.license || 'CC BY 4.0'}); Fahrzeuge: offene Feeds der Anbieter` : 'Einwohner: Zensus 2022 © Destatis (dl-de/by-2-0); Fahrzeuge: offene Feeds der Anbieter' };
         await writeFile(docFile, JSON.stringify(doc));
         const last = doc.days.at(-1) || today;
         vIndex.ags[ags] = [last.day, Math.round(prep.pop), ...last.share.map(r4), ...last.time50.map(r4), r4(last.gini), r4(last.diffPP), mo.missing.length];

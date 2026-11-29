@@ -199,3 +199,27 @@ function gridOsm(n, stepDeg) {
   assert(wi.cities['08111000']?.routed === 1 && wi.cities['08111000'].road === 1 && wl.length > 2 && wl[0].join() === '48.784,9.182' && wl.at(-1).join() === '48.7758,9.1829' && !files.includes('gtfs.zip'),
     `Geo-Lauf: Streckenverlauf Bus 42 Hauptbahnhof → Rathaus auf dem Straßennetz (${wl.length} Punkte), Fahrplan-ZIP nach dem Lauf gelöscht`);
 }
+{ // Geo-Teil „laender“ (29.11.2026): GHS-POP-Kachel in Mollweide → Punkte je Gemeinde der Länder (nur mit rasterio, sonst übersprungen)
+  const { spawnSync } = await import('node:child_process'), py = process.env.GEO_GHS_PY || 'python3';
+  if (spawnSync(py, ['-c', 'import rasterio, pyproj, numpy'], { encoding: 'utf8' }).status !== 0) console.log('übersprungen: Länder-Einwohner (python mit rasterio/pyproj fehlt)');
+  else {
+    const T = await mkdtemp(path.join(tmpdir(), 'geo-l-')), D = path.join(T, 'data'), O = path.join(T, 'geo'), K = path.join(T, 'kacheln'), L = path.join(D, 'laender', 'XX');
+    await mkdir(path.join(L, 'boundaries'), { recursive: true }); await mkdir(O, { recursive: true }); await mkdir(K, { recursive: true });
+    const mk = spawnSync(py, ['-c', `import numpy as np, rasterio, zipfile
+from rasterio.transform import from_origin
+a = np.full((300, 300), -200, dtype=np.float32); a[100:110, 100:110] = 5.0; a[200, 200] = 12.5
+with rasterio.open('${K}/t.tif', 'w', driver='GTiff', height=300, width=300, count=1, dtype='float32', crs='ESRI:54009', transform=from_origin(970000, 6140000, 100, 100), nodata=-200) as ds: ds.write(a, 1)
+with zipfile.ZipFile('${K}/R3_C20.zip', 'w') as z: z.write('${K}/t.tif', 'x_R3_C20.tif')`], { encoding: 'utf8' });
+    const sq = (w, s, e, n) => ({ type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] });
+    await writeFile(path.join(L, 'boundaries', 'index.json'), JSON.stringify({ states: { QB: {} } }));
+    await writeFile(path.join(L, 'boundaries', 'QB.json'), JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: '96000001', name: 'Mitte', state: 'QB', pop: 600 }, geometry: sq(13.25, 52.35, 13.5, 52.5) }, { type: 'Feature', properties: { ags: '96000002', name: 'Klein', state: 'QB', pop: 10 }, geometry: sq(13.5, 52.35, 13.55, 52.5) }] }));
+    await writeFile(path.join(L, 'latest.json'), JSON.stringify({ municipalities: { 96000001: { name: 'Mitte', operators: { Voi: { types: { scooter: 40 } } } }, 96000002: { name: 'Klein', operators: { Voi: { types: { scooter: 3 } } } } } }));
+    process.env.GEO_GHS_URL = `file://${K}/R{r}_C{c}.zip`;
+    const { runLaender } = await import('../scripts/geo/laender.mjs'), logs = [];
+    const r = /** @type {any} */ (mk.status === 0 ? await runLaender({ OUT: O, TMP: T, DATA: D, log: (...m) => logs.push(m.join(' ')), now: 1795000000000 }).catch(e => ({ error: e.message })) : { error: mk.stderr });
+    const doc = JSON.parse(await readFile(path.join(O, 'laender', 'XX', 'pop', 'QB.json'), 'utf8').catch(() => 'null')), ix = JSON.parse(await readFile(path.join(O, 'laender', 'XX', 'index.json'), 'utf8').catch(() => 'null'));
+    const pts = doc?.ags?.['96000001'] ? Z.unpackPts(doc.ags['96000001'].pts) : [];
+    assert(r?.laender?.XX === 1 && Math.abs(doc.ags['96000001'].ew - 512.5) < 1e-6 && pts.length === 101 && !doc.ags['96000002'] && /GHS-POP/.test(doc.attribution) && ix?.at === 1795000000000 && ix.parts.pop.ok,
+      `Länder-Einwohner: Kachel R3_C20, 101 bewohnte Zellen in der Gemeinde mit Flotte, Gemeinde unter 20 Fahrzeugen ohne (${r?.error || logs.slice(-2).join(' | ')})`);
+  }
+}

@@ -125,7 +125,9 @@ const env = {
   CALENDAR_URL: '', AUTOBAHN_URL: '', WORKS: '0', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '',
   // Chronos-2 je Land (Workflow „Chronos-2“, Job laender → tsfm/laender/<Land>/chronos.json); LAND_TSFM leer = aus
   TSFM_URL: process.env.LAND_TSFM ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/tsfm/laender/${cc}/chronos.json`,
-  GEO: '0', TOKIO_URL: '', WELT: '0', GOLDEN: '', SHADOW: '0', ZONES_FILE: '', ZONE_WATCH: '', REFERENCE_FILE: path.join(TRACK, 'keine-referenz.json'), OPERATOR_CITIES_FILE: path.join(TRACK, 'keine-abdeckung.json'),
+  // Umfeld (29.11.2026): Versorgung mit den Einwohnern aus GHS-POP (Workflow „Geo“, Teil laender) und Fahrtenden je 50-m-Zelle; LAND_GEO=0 = aus
+  GEO: process.env.LAND_GEO === '0' ? '0' : '', GEO_BASE: `${process.env.LAND_GEO_BASE || `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/geo/`}laender/${cc}/`,
+  TOKIO_URL: '', WELT: '0', GOLDEN: '', SHADOW: '0', ZONES_FILE: '', ZONE_WATCH: '', REFERENCE_FILE: path.join(TRACK, 'keine-referenz.json'), OPERATOR_CITIES_FILE: path.join(TRACK, 'keine-abdeckung.json'),
   ...(process.env.LAND_FETCH_TIMEOUT ? { FETCH_TIMEOUT: process.env.LAND_FETCH_TIMEOUT } : {}),
 };
 const logFile = await open(path.join(TRACK, 'sammler.log'), 'w');

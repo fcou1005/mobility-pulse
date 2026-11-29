@@ -49,3 +49,16 @@ assert(existsSync(path.join(DATA, 'unfall', '08111000.json')) && !JSON.parse(awa
 { const wd = JSON.parse(await readFile(path.join(DATA, 'wege', '08111000.json'), 'utf8')), wi = JSON.parse(await readFile(path.join(DATA, 'wege', 'index.json'), 'utf8'));
   assert(Object.keys(wd.segs).length === 1 && /^1\.\d+$/.test(wd.schemaVersion) && wi.cities['08111000'] && !wi.cities['09162000'], 'Streckenverläufe aus geo kopiert, nur aktive Städte'); }
 assert(existsSync(path.join(TRACK, 'geo-state.json.gz')) && !JSON.stringify(v).includes('Dott:v'), 'Zustand privat, keine Kennungen veröffentlicht');
+{ // Länder (29.11.2026): GEO_BASE auf geo/laender/<Land>/, Region aus den Grenzen, Einwohner aus GHS-POP, keine deutschen Genehmigungen
+  const GL = path.join(T, 'geo-land'), DL = path.join(T, 'data-land'), TL = path.join(T, 'track-land'); await mkdir(path.join(GL, 'pop'), { recursive: true }); await mkdir(DL, { recursive: true }); await mkdir(TL, { recursive: true });
+  const ac = Z.popAccumulator(() => '90941512'); for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) ac.add({ lat: 60.44 + i * 0.0009, lon: 22.24 + j * 0.0018, ew: 10 });
+  await writeFile(path.join(GL, 'pop', 'QC.json'), JSON.stringify({ schemaVersion: '1.0', state: 'QC', attribution: 'GHS-POP R2023A', license: 'CC BY 4.0', ags: { '90941512': Z.packAgs(ac.result().by.get('90941512')) } }));
+  await writeFile(path.join(GL, 'index.json'), JSON.stringify({ schemaVersion: '1.0', land: 'FI', at: 1794600000000, parts: { pop: { ok: true } } }));
+  process.env.GEO_BASE = GL; process.env.MP_LAND = 'FI';
+  const modL = '../scripts/collect/29-geo.mjs?land', { run: runL } = await import(modL); // eigene Modulinstanz: GEO_BASE wird beim Laden gelesen
+  const fl = Array.from({ length: 30 }, (_, i) => ({ operator: 'Voi', rawId: `w${i}`, lat: 60.44 + rnd() * 0.018, lon: 22.24 + rnd() * 0.036, batteryPct: 60, type: 'scooter', ags: '90941512', disabled: false, reserved: false }));
+  const ll = []; await runL({ DATA: DL, TRACK_DIR: TL, now: t0, log: (...m) => ll.push(m.join(' ')), dv: { vehicles: fl }, vkey, sourceOut: [], akkuPrev: null, boundaries: { features: [{ properties: { ags: '90941512', state: 'QC' } }] }, latest: { municipalities: {} } });
+  delete process.env.MP_LAND;
+  const vl = existsSync(path.join(DL, 'versorgung', '90941512.json')) ? JSON.parse(await readFile(path.join(DL, 'versorgung', '90941512.json'), 'utf8')) : null;
+  assert(vl?.pop === 4000 && vl.today?.share?.length === 3 && /GHS-POP/.test(vl.attribution) && !vl.missingOps.length, `Länder: Versorgung mit GHS-POP über die Region aus den Grenzen (${vl?.pop} Einwohner, ${ll.filter(x => /Geo/.test(x)).join(' | ').slice(0, 160)})`);
+}

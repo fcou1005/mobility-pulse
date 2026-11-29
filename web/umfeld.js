@@ -26,7 +26,7 @@ export async function renderUmfeld(el, ctx) {
   const city = ags && ags !== 'DE';
   const [ver, unf, umw, abs] = city ? await Promise.all([`versorgung/${ags}.json`, `unfall/${ags}.json`, `umweg/${ags}.json`, `abstell/${ags}.json`].map(f => load(ctx, D + f))) : [null, null, null, null];
   if (run !== S.run) return;
-  const f = ctx.fmt, name = city ? ctx.esc(ctx.muniName(ags)) : t('geo.germany');
+  const f = ctx.fmt, de = LAND === 'DE', name = city ? ctx.esc(ctx.muniName(ags)) : de ? t('geo.germany') : t('geo.thisLand'); // Länder (29.11.2026): Einwohner aus GHS-POP
   const vi = vIdx?.ags || {}, allShare = Object.values(vi).map(r => r[3]), med200 = median(allShare), medBig = median(Object.values(vi).filter(r => r[1] >= 100000).map(r => r[3]));
   const runsTxt = (n) => (n === 1 ? t('geo.runOne') : t('geo.runMany', { n: f(n || 0) }));
   // ---------- Antwort ----------
@@ -35,9 +35,9 @@ export async function renderUmfeld(el, ctx) {
     putAnswer(el, { id: 'umfeld', sentence: t('geo.answer', { name, p: `<strong>${pct(ctx, cur.share[1])}</strong>`, from: ver.dayFrom, to: ver.dayTo }),
       kpis: [{ label: t('geo.k200'), value: pct(ctx, cur.share[1]), n: cur.share[1] * 100, cmp: medBig != null ? t('geo.kCmpAll', { v: pct(ctx, medBig) }) : t('geo.kCmpNone'), eq: '#geo-ver td.geo-s200' },
         { label: t('geo.kTime50'), value: pct(ctx, cur.time50[1]), cmp: t('geo.kTime50Cmp') },
-        { label: t('geo.kGini'), value: cur.gini == null ? '–' : f(cur.gini, 2), cmp: t('geo.kGiniCmp') }], how: t('geo.how'), asOf: last ? dayTxt(last.day) : t('geo.provisional') });
+        { label: t('geo.kGini'), value: cur.gini == null ? '–' : f(cur.gini, 2), cmp: t('geo.kGiniCmp') }], how: t(de ? 'geo.how' : 'geo.howLand'), asOf: last ? dayTxt(last.day) : t('geo.provisional') });
   } else if (!city && Object.keys(vi).length) {
-    putAnswer(el, { id: 'umfeld', sentence: t('geo.answerDe', { n: f(Object.keys(vi).length), p: `<strong>${pct(ctx, med200)}</strong>` }), kpis: [{ label: t('geo.k200Median'), value: pct(ctx, med200), cmp: t('geo.kCities', { n: f(Object.keys(vi).length) }) }], how: t('geo.how') });
+    putAnswer(el, { id: 'umfeld', sentence: t(de ? 'geo.answerDe' : 'geo.answerLandAll', { n: f(Object.keys(vi).length), p: `<strong>${pct(ctx, med200)}</strong>` }), kpis: [{ label: t('geo.k200Median'), value: pct(ctx, med200), cmp: t('geo.kCities', { n: f(Object.keys(vi).length) }) }], how: t('geo.how') });
   } else putAnswer(el, { id: 'umfeld', sentence: LAND !== 'DE' ? t('geo.answerLand') : t('geo.answerNone', { name }), kpis: [{ label: t('geo.k200'), value: '–' }, { label: t('geo.kTime50'), value: '–' }, { label: t('geo.kGini'), value: '–' }], how: t('geo.how') });
 
   // ---------- Versorgung ----------
@@ -51,7 +51,7 @@ export async function renderUmfeld(el, ctx) {
       ${ver.missingOps?.length ? `<p class="small warn-text">${t('geo.missingOps', { ops: ctx.esc(ver.missingOps.join(', ')) })}</p>` : ''}
       ${ver.cells?.rows?.length ? `<h3>${t('geo.lowCells')}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.lowCells'))}"><table><thead><tr><th>${t('geo.cell')}</th><th class="n">${t('geo.pop')}</th>${radii.map(r => `<th class="n">${t('geo.within', { r })}</th>`).join('')}</tr></thead><tbody>
         ${ver.cells.rows.filter(r => r[1] >= 50).sort((a, b) => (a[3] ?? 1) - (b[3] ?? 1) || b[1] - a[1]).slice(0, 15).map(r => `<tr><td>${osm(...cellLL(r[0]))}</td><td class="n">${f(r[1])}</td>${r.slice(2).map(x => `<td class="n">${pct(ctx, x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
-      <p class="muted small">${t('geo.verNote')}</p></div>`
+      <p class="muted small">${t(de ? 'geo.verNote' : 'geo.verNoteLand')}</p></div>`
     : `<div class="panel"><div class="empty">${t('geo.verNone', { name })}</div></div>`)
     : `<div class="panel"><div class="panel-head"><div><h2>${t('geo.verTop')}</h2><div class="sub">${t('geo.verTopSub')}</div></div></div>${Object.keys(vi).length ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.verTop'))}"><table><thead><tr><th>${t('geo.city')}</th><th class="n">${t('geo.pop')}</th>${radii.map(r => `<th class="n">${t('geo.within', { r })}</th>`).join('')}<th class="n">${t('geo.kGini')}</th></tr></thead><tbody>
       ${Object.entries(vi).sort((a, b) => b[1][1] - a[1][1]).slice(0, 30).map(([a, r]) => `<tr><td><button type="button" class="chip" data-ags="${a}">${ctx.esc(ctx.muniName(a))}</button></td><td class="n">${f(r[1])}</td>${r.slice(2, 5).map(x => `<td class="n">${pct(ctx, x)}</td>`).join('')}<td class="n">${r[8] == null ? '–' : f(r[8], 2)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${t('geo.verNoneDe')}</div>`}</div>`;
@@ -79,8 +79,9 @@ export async function renderUmfeld(el, ctx) {
   const planPanel = city ? `<div class="panel"><div class="panel-head"><div><h2>${t('geo.planTitle')}</h2><div class="sub">${abs ? t('geo.planSub', { n: f(demand.length), month: monthTxt(abs.month) }) : ''}</div></div>
       ${demand.length ? `<form class="inline-form" id="geo-plan-form" novalidate><label>${t('geo.planK')}<input type="number" id="geo-plan-k" value="20" min="1" max="100" inputmode="numeric"></label><button class="primary" type="submit">${t('geo.planRun')}</button><button type="button" id="geo-plan-csv" disabled>${t('geo.planCsv')}</button></form>` : ''}</div>
     ${demand.length ? `<p class="small" id="geo-plan-status" role="status">${t('geo.planHint')}</p><div id="geo-plan-out"></div>` : `<div class="empty">${t('geo.planNone')}</div>`}</div>` : '';
-  const popNote = pIdx ? `<p class="muted small">${t('geo.popCheck', { w: f(pIdx.within || 0), n: f(pIdx.n || 0), d: f((pIdx.maxDev || 0.03) * 100) })}${pIdx.withinAdj != null ? ` ${t('geo.popCheckAdj', { w: f(pIdx.withinAdj), n: f(pIdx.n || 0) })}` : ''}</p>` : '';
-  el.innerHTML = verPanel + unfPanel + zubPanel + umwPanel + planPanel + `<div class="panel"><p class="muted small">${t('geo.sources')}</p>${popNote}</div>`;
+  const popNote = pIdx ? `<p class="muted small">${t(de ? 'geo.popCheck' : 'geo.popCheckLand', { w: f(pIdx.within || 0), n: f(pIdx.n || 0), d: f((pIdx.maxDev || 0.03) * 100) })}${pIdx.withinAdj != null ? ` ${t('geo.popCheckAdj', { w: f(pIdx.withinAdj), n: f(pIdx.n || 0) })}` : ''}</p>` : '';
+  const deOnly = `<div class="panel"><p class="muted">${t('geo.deOnly')}</p></div>`; // Unfallatlas, Fahrplan, Umwegfaktor: nur amtliche deutsche Quellen
+  el.innerHTML = verPanel + (de ? unfPanel + zubPanel + umwPanel : deOnly) + planPanel + `<div class="panel"><p class="muted small">${t(de ? 'geo.sources' : 'geo.sourcesLand')}</p>${popNote}</div>`;
   el.querySelectorAll('button[data-ags]').forEach(b => b.addEventListener('click', () => ctx.setScope?.(b.getAttribute('data-ags'))));
   const form = el.querySelector('#geo-plan-form'); if (form) form.addEventListener('submit', (e) => { e.preventDefault(); runPlan(el, ctx, ags, demand); });
   el.querySelector('#geo-plan-csv')?.addEventListener('click', () => S.plan && download(`abstellflaechen_${ags}.csv`, ['lat;lon;fahrtenden_50m;vorhandene_flaeche_50m', ...S.plan.picks.map(p => `${p.lat.toFixed(5).replace('.', ',')};${p.lon.toFixed(5).replace('.', ',')};${p.covered};${p.near ? 'ja' : 'nein'}`)].join('\n') + '\n'));

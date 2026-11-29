@@ -44,7 +44,7 @@ assert(!existsSync('test/out/calendar.json') && d.measure?.version === 2 && !d.e
 
 // ---------- Läufe 3–5: privater Track-Zustand (TRACK_DIR), Zusatzquellen ----------
 const ex = await startExtra();
-const weltEnv = { WELT: '', WELT_CSV: `${ex.base}/welt/systems.csv`, WELT_LAENDER: 'AT,JP', WELT_BUDGET_MS: '120000', LAND_HOLIDAYS: '0', LAND_WARN: '0', LAND_POP: '0', LAND_TSFM: '', LAND_GB: `${ex.base}/gb`, LAND_WEATHER: `${ex.base}/om`, LAND_OEPNV: '0', LAND_NICE: '0', CATALOG_PROBE: '0' }; // Länder (Phase „welt“, voller Sammler je Land)
+const weltEnv = { WELT: '', WELT_CSV: `${ex.base}/welt/systems.csv`, WELT_LAENDER: 'AT,JP', WELT_BUDGET_MS: '120000', LAND_HOLIDAYS: '0', LAND_WARN: '0', LAND_POP: '0', LAND_TSFM: '', LAND_GEO: '0', LAND_GB: `${ex.base}/gb`, LAND_WEATHER: `${ex.base}/om`, LAND_OEPNV: '0', LAND_NICE: '0', CATALOG_PROBE: '0' }; // Länder (Phase „welt“, voller Sammler je Land)
 const tmp = await mkdtemp(path.join(tmpdir(), 'mp-test-'));
 const TRACK_DIR = path.join(tmp, 'track');
 const cat = JSON.parse(await readFile('test/sources.json', 'utf8'));
