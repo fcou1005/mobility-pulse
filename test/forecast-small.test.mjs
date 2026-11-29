@@ -28,5 +28,10 @@ assert(SA.vehicles === 0 && !SA.rows.some(r => r.op === 'stella'), 'Gebiet Freib
 const S3 = FC.smallState({ today: '2026-11-13', days: { '2026-11-12': days['2026-11-12'], '2026-11-13': days['2026-11-13'] } }, munis, ['moped'], '2026-11-13');
 assert(S3.days === 1 && !S3.rows.find(r => r.op === 'stella').still, 'unter 3 Tagen kein Befund „steht still“');
 
+// Lernphase ohne Plan (neue Länder, 29.11.2026): Reihe enthält heute (Ist + Rest des Tages als Live-Prognose), nicht nur morgen
+{ const SR = await import('../lib/pulse-forecast-series.js'), l = new Map([['DE', { '2026-11-29': Array(24).fill(5), '2026-11-30': Array(24).fill(6) }]]);
+  const out = SR.buildSeries({ days: [], today: '2026-11-29', tomorrow: '2026-11-30', plans: new Map(), live: l, liveFrom: { '2026-11-29': 22 }, now: Date.parse('2026-11-29T20:40:00Z'), status: 'learning', active: 'pooled' });
+  assert(out.days['2026-11-29']?.DE?.l?.[22] === 5 && out.days['2026-11-29'].DE.l[10] === null && out.days['2026-11-30']?.DE?.l?.[0] === 6, 'Lernphase: heute mit Live-Prognose ab der nächsten Stunde, morgen ganz'); }
+
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

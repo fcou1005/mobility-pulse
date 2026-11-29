@@ -148,6 +148,7 @@ export default {
   "wl.ptNone": "Feed eingebunden, noch ohne Halte",
   "fv.learnPhase": "Die Prognose lernt noch.",
   "fv.learnEta": "Sie braucht {need} abgeschlossene Tage mit Fahrten, bisher {have}. Der erste Plan kommt voraussichtlich am {date}; welches Modell am besten trifft, entscheidet sie nach {eval} geprüften Tagen.",
+  "fv.nLearning": "Lernphase: Die eigene Prognose kennt erst {n} Tage mit Fahrten, ihre Stundenverteilung schwankt deshalb noch stark und gleicht sich mit jedem Tag aus. Chronos-2 braucht keine Lernphase, rechnet direkt aus dem bisherigen Verlauf und wirkt darum früher ruhig; es läuft zum Vergleich mit, veröffentlicht wird die eigene Prognose.",
   "pt.answerNoFeed": "Für {name} ist noch kein ÖPNV-Echtzeitfeed eingebunden: es gibt keinen landesweiten offenen Feed ohne Anmeldung. Welche Länder ÖPNV haben, steht in der Länder-Übersicht.",
   "geo.answerLand": "Noch keine Versorgung: sie braucht mindestens 20 Fahrzeuge (ohne Autos) in der Gemeinde und die Einwohner im 100-m-Gitter aus dem monatlichen Geo-Lauf (GHS-POP). Unfälle, Zubringer und Umwegfaktor gibt es nur für deutsche Gemeinden.",
   "geo.thisLand": "diesem Land",

@@ -148,6 +148,7 @@ export default {
   "wl.ptNone": "feed connected, no stops yet",
   "fv.learnPhase": "The forecast is still learning.",
   "fv.learnEta": "It needs {need} completed days with trips, {have} so far. The first plan is expected on {date}; which model fits best is decided after {eval} checked days.",
+  "fv.nLearning": "Learning phase: the own forecast knows only {n} days with trips, so its hourly pattern still varies a lot and settles with every day. Chronos-2 needs no learning phase, works directly from the past series and therefore looks smooth earlier; it runs for comparison, the published forecast is the own one.",
   "pt.answerNoFeed": "No public transport realtime feed is connected for {name} yet: there is no nationwide open feed without registration. The countries overview shows which countries have public transport.",
   "geo.answerLand": "No coverage yet: it needs at least 20 vehicles (no cars) in the municipality and the residents on the 100 m grid from the monthly geo run (GHS-POP). Accidents, feeder trips and detours exist only for German municipalities.",
   "geo.thisLand": "this country",

@@ -74,9 +74,14 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
     if (!m) throw new Error(`keine passende Ebene (${arr.map((/** @type {any} */ x) => `${x?.boundaryType}:${x?.admUnitCount}`).join(', ')})`);
     const fc = await getJson(m.simplifiedGeometryGeoJSON || m.gjDownloadURL, 240000, 400e6);
     let adm1 = null; if (m1 && m1 !== m) { try { adm1 = await getJson(m1.simplifiedGeometryGeoJSON || m1.gjDownloadURL, 120000, 100e6); } catch (e) { log(`Regionen: ${/** @type {any} */ (e).message}`); } }
+    // Flächen für zusammengelegte Städte (MERGE: Bezirke einer Ebene, NUTS 3 von GISCO); Fehler lassen die Stadt geteilt
+    const need = L.mergeNeeds(cc), containers = /** @type {Record<string, any>} */ ({});
+    for (const lv of need.levels) { const e = arr.find((/** @type {any} */ x) => x?.boundaryType === lv); if (e) try { containers[lv] = e === m ? fc : await getJson(e.simplifiedGeometryGeoJSON || e.gjDownloadURL, 120000, 100e6); } catch (err) { log(`Stadtflächen ${lv}: ${/** @type {any} */ (err).message}`); } }
+    if (need.nuts) try { containers.NUTS3 = await getJson(process.env.LAND_NUTS3 || L.LAND.nuts3, 180000, 150e6); } catch (err) { log(`Stadtflächen NUTS 3: ${/** @type {any} */ (err).message}`); }
     const reg = (await rdJson(REG)) || { version: 1, land: cc };
     const info = L.levelInfo(m);
-    const doc = L.boundariesFrom(fc, adm1, reg, { attribution: `geoBoundaries (gbOpen ${info?.level}, ${info?.license || 'offene Lizenz'}${info?.source ? `, Quelle: ${info.source}` : ''}), www.geoboundaries.org`, license: info?.license || null, source: info?.url || null, cc });
+    const doc = L.boundariesFrom(fc, adm1, reg, { attribution: `geoBoundaries (gbOpen ${info?.level}, ${info?.license || 'offene Lizenz'}${info?.source ? `, Quelle: ${info.source}` : ''}), www.geoboundaries.org`, license: info?.license || null, source: info?.url || null, cc, containers });
+    if (doc.merged?.length) log(`Städte zusammengelegt: ${doc.merged.map((/** @type {any} */ x) => `${x.name} ${x.parts}${x.why ? ` (${x.why})` : ''}`).join(', ')}`);
     if (!doc.features.length) throw new Error('keine Flächen in der Datei');
     await put(GRENZEN, gzipSync(JSON.stringify(doc))); await put(REG, SV.withSchema('land', { ...reg, version: 1, land: cc, at: now }));
     meta.boundaries = { source: 'geoBoundaries', ...info, features: doc.features.length, regions: Object.keys(reg.regions || {}).length, at: now, triedAt: now, error: null, pick: L.LAND.pickVersion, mergeV: L.MERGE[/** @type {keyof typeof L.MERGE} */ (cc)]?.v || 0,
@@ -107,7 +112,7 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
       if (kq) try { kreis = P.kreisByPoints(fc, await getJson(`${process.env.LAND_POP_WD || P.POP.wikidata}?format=json&query=${encodeURIComponent(kq)}`, 120000, 30e6)); log(`Kreisschlüssel: ${kreis.set} von ${kreis.total} Gemeinden (${kreis.points} Punkte)`); } catch (e) { log(`Kreisschlüssel: ${/** @type {any} */ (e).message}`); }
       await put(GRENZEN, gzipSync(JSON.stringify(fc)));
       meta.pop = { v: P.POP.v, source, at: now, triedAt: now, triedV: P.POP.v, ...r, error: null, wdError };
-      log(`Einwohner: ${r.matched + r.merged + (r.wikidata || 0)} von ${r.total} Gemeinden (${r.merged} zusammengelegt, ${r.wikidata || 0} aus Wikidata), zusammen ${r.pop}`);
+      log(`Einwohner: ${r.matched + r.merged + (r.wikidata || 0)} von ${r.total} Gemeinden (${r.merged} zusammengelegt, ${r.wikidata || 0} aus Wikidata${r.renamed ? `, ${r.renamed} Namen aus der LAU berichtigt` : ''}), zusammen ${r.pop}`);
     } catch (e) { const msg = /** @type {any} */ (e).message; meta.pop = { ...meta.pop, error: msg }; log(`Einwohner nicht geladen: ${msg}`); }
   }
 }

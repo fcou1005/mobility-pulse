@@ -897,4 +897,11 @@ const cnt = (o) => Object.values(o).reduce((a, m) => a + Object.values(m).reduce
   assert(cs.reduce((a, c) => a + c[0], 0) === 3 && cs.reduce((a, c) => a + c[1], 0) === 2 && cs.reduce((a, c) => a + c[2], 0) === 13, 'Zellen: Abgänge, Zugänge und Bestand an den Stationen (virtuelle Station zählt nicht)');
   let o = run(null, 0, 10, 4, false); o = run(o.state, 1, 7, 6, false);
   assert(!o.hourly.has('96963134|HELLO CYCLING|ebike'), 'ohne STATION_TRIPS (Deutschland) unverändert: keine Gruppe aus Stationen');
+  { // Datenzeit der Quelle springt (Zwischenspeicher stand still): Änderung nicht in diese Stunde legen; danach wieder zählen
+    const R = (/** @type {any} */ st, /** @type {number} */ k, /** @type {number} */ a, /** @type {number} */ at) => T.trackRun(st, { vehicles: [], stations: [{ ...ST('p1', a), sourceId: 'hc', reportedAt: at }, { ...ST('p2', 50), sourceId: 'hc', reportedAt: at }], sourceRecs: recs, now: t0 + k * step, stationTrips: true });
+    const st3 = (/** @type {number} */ at3) => { let q = R(null, 0, 20, t0); q = R(q.state, 1, 20, t0); q = R(q.state, 2, 20, t0); q = R(q.state, 3, 17, at3); return q; };
+    const g = (/** @type {any} */ q, /** @type {number} */ k) => q.hourly.get('96963134|HELLO CYCLING|ebike')?.start[T.hourOf(t0 + k * step)] ?? 0;
+    const qJ = st3(t0 + 3 * step), qN = st3(t0 + step), q4 = R(qJ.state, 4, 15, t0 + 4 * step);
+    assert(g(qJ, 3) === 0 && g(qN, 3) === 3 && g(q4, 4) === 2, `Sprung der Datenzeit (60 Min.): 3 Abgänge nicht gezählt (ohne Sprung ${g(qN, 3)}), im nächsten Lauf (20 Min.) wieder ${g(q4, 4)}`);
+  }
 }

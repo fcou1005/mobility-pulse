@@ -38,6 +38,19 @@ assert(L.cleanName('GÃ¶teborg') === 'Göteborg' && L.cleanName('TARGU MURES') 
     { features: [box('Tokyo', 139.0, 35.4, 1), box('Hokkaido', 140.5, 42.5, 2)] }, reg, { cc: 'JP' });
   const names = doc.features.map(f => f.properties.name).sort(), tokyo = doc.features.find(f => f.properties.name === 'Tokyo');
   assert(names.join() === 'Hachioji,Kita,Tokyo' && tokyo?.geometry.coordinates.length === 3 && L.inside(doc, 35.69, 139.75)?.name === 'Tokyo', 'Tokio: 23 Bezirke als eine Stadt, Namensgleiche außerhalb und Tama-Städte bleiben');
+  { // Stadtteile zu Städten (29.11.2026 abends): Budapest über NUTS 3, Bratislava über ADM2-Bezirke, Cork über das Namensmuster, Konya über die Liste (türkische Namen)
+    const r0 = {}, hu = L.boundariesFrom({ features: [box('LipBtvvros', 19.05, 47.51), box('Angyalföld', 19.07, 47.54), box('Budaörs', 18.85, 47.42), box('Gy', 17.6, 47.66)] }, null, r0,
+      { cc: 'HU', containers: { NUTS3: { features: [{ properties: { NUTS_NAME: 'Budapest', CNTR_CODE: 'HU' }, geometry: { type: 'Polygon', coordinates: [[[18.92, 47.35], [19.33, 47.35], [19.33, 47.61], [18.92, 47.61], [18.92, 47.35]]] } }] } } });
+    const sk = L.boundariesFrom({ features: [box('Nivy', 17.14, 48.15), box('Dvory', 17.11, 48.12), box('Rovinka', 17.22, 48.09), box('Haje', 21.25, 48.7)] }, null, {},
+      { cc: 'SK', containers: { ADM2: { features: [{ properties: { shapeName: 'okres Bratislava II' }, geometry: { type: 'Polygon', coordinates: [[[17.12, 48.13], [17.2, 48.13], [17.2, 48.2], [17.12, 48.2], [17.12, 48.13]]] } }, { properties: { shapeName: 'Bratislava V' }, geometry: { type: 'Polygon', coordinates: [[[17.05, 48.08], [17.13, 48.08], [17.13, 48.13], [17.05, 48.13], [17.05, 48.08]]] } }] } } });
+    const ie = L.boundariesFrom({ features: [box('Cork City North East', -8.45, 51.91), box('Cork City South West', -8.5, 51.88), box('Pembroke', -6.23, 53.33), box('Clontarf', -6.2, 53.36), box('Blackrock', -6.18, 53.3)] }, { features: [box('Dublin', -6.6, 53.2, 0.5), box('Cork', -9, 51.6, 0.8)] }, {}, { cc: 'IE' });
+    const tr = L.boundariesFrom({ features: [box('Karatay', 32.5, 37.87), box('Selçuklu', 32.47, 37.95), box('Meram', 32.4, 37.83), box('Ereğli', 34.05, 37.51)] }, { features: [box('Konya', 31.5, 36.8, 3)] }, {}, { cc: 'TR' });
+    const nm = (/** @type {any} */ d) => d.features.map((/** @type {any} */ f) => f.properties.name).sort().join();
+    assert(nm(hu) === 'Budapest,Budaörs,Gy' && nm(sk) === 'Bratislava,Haje,Rovinka' && nm(ie) === 'Blackrock,Cork,Dublin' && nm(tr) === 'Ereğli,Konya' && hu.merged[0].parts === 2,
+      `Stadtteile → Stadt: Budapest (NUTS 3), Bratislava (Bezirke ADM2, Vorort Rovinka bleibt), Cork/Dublin (Muster, Liste), Konya (türkische Namen): ${[hu, sk, ie, tr].map(nm).join(' | ')}`);
+    const miss = L.boundariesFrom({ features: [box('Nivy', 17.14, 48.15), box('Dvory', 17.11, 48.12)] }, null, {}, { cc: 'SK' });
+    assert(miss.features.length === 2 && miss.merged.some((/** @type {any} */ x) => x.why), 'ohne Bezirksflächen bleibt die Stadt geteilt (im Protokoll vermerkt)');
+  }
 }
 {
   const cal = L.calendarDoc(['2026-12-25', '2027-01-01', '2030-01-01'], { from: '2026-01-01', to: '2027-12-31', at: 0, source: 't' });
@@ -134,6 +147,11 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     const pt = (t, lon, lat) => ({ t: { value: t }, c: { value: `Point(${lon} ${lat})` } });
     const rk = P.kreisByPoints(fk, { results: { bindings: [pt('1201011', 20.05, 49.95), pt('1201022', 20.1, 49.95), pt('1263011', 20.15, 50.05), pt('5020119032', 20.06, 49.96), pt('0938686', 20.07, 49.97), pt('0938687', 20.08, 49.98), pt('x', 21.1, 50)] } });
     assert(fk.features[0].properties.kreis === '1201' && !('kreis' in fk.features[1].properties) && rk.set === 1, `Kreisschlüssel Polen: Mehrheit der TERC-Punkte in der Fläche, ohne Punkt kein alter Wert (${JSON.stringify(rk)})`); }
+  { const lr = P.lauRows('GISCO_ID,CNTR_CODE,LAU_ID,LAU_NAME,POP_2021,POP_DENS_2021,AREA_KM2,YEAR\nCZ_1,CZ,"1",Hradec Králové,92000,0,105.7,2021\nCZ_2,CZ,"2",Mladá Boleslav,44000,0,28.9,2021\nCZ_3,CZ,"3",Hradec Kralove,10,0,105.7,2021', 'CZ');
+    const fz = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: 'z1', name: 'Hradec Kr8lovr' }, geometry: sq(15.8, 50.2, 0.13) }, { type: 'Feature', properties: { ags: 'z2', name: 'Mlad0 Boleslav' }, geometry: sq(14.9, 50.4, 0.07) }] };
+    const rz = P.popByName(fz, lr, 'CZ');
+    assert(fz.features[0].properties.name === 'Hradec Králové' && fz.features[0].properties.pop === 92000 && fz.features[1].properties.name === 'Mladá Boleslav' && rz.renamed === 2,
+      `kaputte OSM-Namen über die LAU berichtigt (gleiche Länge, ASCII gleich, Akzent = Platzhalter): ${fz.features.map(f => f.properties.name).join(', ')}`); }
   assert(fc.features[0].properties.lau === "75056", `LAU-Schlüssel je Gemeinde (${fc.features[0].properties.lau})`);
   assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && fc.features[3].properties.pop === 2133111 && r.matched === 3,
     `LAU: Name, bei gleichem Namen die passende Fläche (Saint-Martin ${fc.features[1].properties.pop}), ohne Treffer null`);

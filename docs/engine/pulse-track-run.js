@@ -51,6 +51,8 @@ import { ZONE } from './pulse-zone.js';
 //       an der eigenen Station wird bis stationExactM (1,5 m, Auflösung des Zustands) gepaart. Die reine Bilanz (gleich viele Ab- und Zugänge = Wechsel) kostete im
 //       Prüfstand 24 % echter Fahrten (Ausleihe und Rückgabe an derselben Station im selben Lauf) und bleibt verworfen.
 const F_NOSTART = 32; // nur Kandidaten-Regeln: verschwunden ohne gezählten Fahrtbeginn (Abholung/Ausblendung/gesperrt)
+const STATION_GAP_MS = 40 * 60e3; // Stationsfahrten (STATION_TRIPS): höchster Abstand der Datenzeit zweier Stände
+
 export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE, hmac = null, noEvents = false, trace = null, next = null, stationTrips = false }) {
   const NX = next || null;
   const state = prev && prev.version === TRACK_VERSION ? prev : emptyState(now);
@@ -420,7 +422,7 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
   for (const r of sourceRecs || []) srcModes[r.id] = modeOf(r.id); // je Quelle (Kopien mit dem Modus ihres Ursprungsfeeds)
 
   // --- Stationen: Leer-/Vollquote je Tag; Carsharing-Stationen ohne Fahrzeugliste: Fahrten aus der Zahl buchbarer Autos ---
-  const seenSt = new Set(), stDel = [], carFleet = new Map();
+  const seenSt = new Set(), stDel = [], carFleet = new Map(), srcAt = /** @type {Record<string, number>} */ ({});
   for (const v of vehicles) if (v.type === 'car' && trackable(v)) carFleet.set(v.operator, (carFleet.get(v.operator) || 0) + 1);
   for (const s of stations) {
     if (!Number.isFinite(s.lat) || !Number.isFinite(s.lon) || !s.ags) continue;
@@ -445,6 +447,7 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
       // zwischen zwei Läufen – Untergrenze wie Tokio (Ausleihe und Rückgabe dazwischen heben sich auf); Bestand in den Zellen (Disposition)
       const nb = open ? Math.max(0, s.bookable ?? 0) : 0, all = Math.max(nb, s.physicalAvailable ?? 0), multi = !!pt && pt.length > 1;
       const tot = multi ? pt.reduce((a, t) => a + (s.perType[t] || 0), 0) : 0, cell = cellOf(s.lat, s.lon), was = e.cbAt === state.at ? e.cbT : null, T = {};
+      if (Number.isFinite(s.reportedAt) && s.sourceId) { const k = CS(s.sourceId); if (!(srcAt[k] >= s.reportedAt)) srcAt[k] = s.reportedAt; } // neueste Datenzeit je Quelle
       for (const ty of pt?.length ? pt : [s.typeHint || 'bike']) {
         if (ty === 'car') continue;
         const v = multi ? (tot > 0 ? Math.round(nb * (s.perType[ty] || 0) / tot) : 0) : nb; T[ty] = v;
@@ -459,13 +462,19 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
   if (stDel.length) {
     const agg = {}; for (const x of stDel) { const a = (agg[CS(x.s.sourceId)] ??= { neg: 0, pos: 0, prev: 0 }); if (x.d < 0) a.neg -= x.d; else a.pos += x.d; }
     for (const s of stations) if (s.sourceId && agg[CS(s.sourceId)] && !s.hasVehicleList) agg[CS(s.sourceId)].prev += Math.max(0, s.bookable ?? 0);
+    // Stationsfahrten (STATION_TRIPS): sprang die Datenzeit der Quelle seit dem letzten Lauf um mehr als STATION_GAP_MS (Feed oder Zwischenspeicher wie
+    // CityBikes stand still), stammt die Änderung aus mehreren Stunden – nicht zählen statt alles in diese Stunde zu legen (29.11.2026: NS OV-fiets
+    // Amsterdam 796 Fahrten in einer Stunde). Ruhige Stationen ohne neue Meldung zählen weiter (Datenzeit je Quelle, nicht je Station).
+    const jump = (/** @type {string} */ k) => state.stR?.[k] != null && srcAt[k] != null && srcAt[k] - state.stR[k] > STATION_GAP_MS;
     for (const x of stDel) {
+      if (x.ty && jump(CS(x.s.sourceId))) continue;
       const a = agg[CS(x.s.sourceId)], n = x.d < 0 ? a.neg : a.pos; if (n >= MASS_MIN && n > MASS_SHARE * Math.max(a.prev, 1)) continue;
       const ty = x.ty || 'car', hh = H(x.s.operator, x.s.ags, ty); if (x.d < 0) hh.start[hour] -= x.d; else hh.end[hour] += x.d;
       if (x.cell != null) { const c = CELL(x.s.ags, x.cell, ty); if (x.d < 0) { c[0] -= x.d; c[4 + band] -= x.d; } else { c[1] += x.d; c[16 + band] += x.d; } }
       S(x.s.sourceId).stc = (S(x.s.sourceId).stc || 0) + Math.abs(x.d);
     }
   }
+  if (Object.keys(srcAt).length) state.stR = { ...(state.stR || {}), ...srcAt };
   for (const [key, e] of Object.entries(state.s)) { if (seenSt.has(key)) continue; const last = Object.keys(e.d).sort().pop(); if (!last || daysBetween(last, day) > 7) delete state.s[key]; }
 
   // --- Zuverlässigkeit je Quelle (7 Tage); Dubletten zählen mit dem Status ihres Feeds (feedStatus) ---
