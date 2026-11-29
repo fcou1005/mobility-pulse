@@ -2,6 +2,8 @@
 # Ergebnis chronos.json im Branch tsfm. Der Sammler liest es und vergleicht es live; veröffentlicht wird weiter das eigene Modell.
 # Token-Härtung (Sprint 0, S0.8, 13.11.2026): Der Rechen-Job installiert fremde Pakete (torch, Chronos) und hat nur Leserechte, kein Token
 # im Checkout. Veröffentlicht wird in einem eigenen Job, der nur chronos.json als Artefakt bekommt.
+# Länder (29.11.2026): Job „laender“ rechnet Europa und Japan in drei parallelen Teilen (scripts/chronos-laender.mjs teilt nach Aufwand auf),
+# veröffentlicht als laender/<Land>/chronos.json im selben Branch; fällt er aus, erscheint Deutschland trotzdem.
 name: Chronos-2
 on:
   schedule:
@@ -54,8 +56,64 @@ jobs:
           name: chronos
           path: chronos.json
           retention-days: 3
+  laender:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Datenstand der Länder holen (events, weather, calendar.json)
+        run: |
+          git clone -q --depth 1 --branch data --filter=blob:none --no-checkout "https://github.com/${GITHUB_REPOSITORY}" datastand
+          git -C datastand sparse-checkout set --no-cone '/laender/*/events/' '/laender/*/weather/' '/laender/*/calendar.json'
+          git -C datastand checkout -q data
+      - name: Eingaben bauen (Teil ${{ matrix.teil }} von 3)
+        id: ein
+        run: echo "laender=$(node scripts/chronos-laender.mjs datastand ein ${{ matrix.teil }} 3)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.ein.outputs.laender != ''
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/chronos-requirements.txt
+      - name: Modell-Cache
+        if: steps.ein.outputs.laender != ''
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface
+          key: hf-chronos-2-v1
+      - name: Pakete (torch nur CPU)
+        if: steps.ein.outputs.laender != ''
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r scripts/chronos-requirements.txt
+      - name: Prognose je Land
+        if: steps.ein.outputs.laender != ''
+        env:
+          LAENDER: ${{ steps.ein.outputs.laender }}
+        run: |
+          mkdir -p aus && set -- && for cc in $LAENDER; do set -- "$@" "ein/$cc.json" "aus/$cc.json"; done
+          python scripts/chronos.py "$@"
+      - name: Ergebnis an den Veröffentlichen-Job geben
+        if: steps.ein.outputs.laender != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: chronos-laender-${{ matrix.teil }}
+          path: aus/*.json
+          retention-days: 3
   veroeffentlichen:
-    needs: chronos
+    needs: [chronos, laender]
+    if: ${{ always() && needs.chronos.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -64,11 +122,18 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: chronos
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: chronos-laender-*
+          merge-multiple: true
+          path: laender-aus
       - name: Veröffentlichen (Branch tsfm)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir pub && cp chronos.json pub/ && cd pub
-          git init -q && git checkout -q --orphan tsfm && git add chronos.json
+          mkdir pub && cp chronos.json pub/
+          for f in laender-aus/*.json; do [ -f "$f" ] || continue; cc=$(basename "$f" .json); case "$cc" in [A-Z][A-Z]) mkdir -p "pub/laender/$cc" && cp "$f" "pub/laender/$cc/chronos.json";; esac; done
+          cd pub && git init -q && git checkout -q --orphan tsfm && git add -A
           git -c user.name='mobility-pulse-bot' -c user.email='bot@users.noreply.github.com' commit -qm "Chronos-2 $(date -u +%FT%TZ)"
           git push -f -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" tsfm:tsfm
