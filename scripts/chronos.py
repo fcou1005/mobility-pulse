@@ -87,6 +87,9 @@ def fake_one(inp):
     return out
 
 
+_PIPES = {}
+
+
 def predict_chronos(runs):
     # Dieses Skript heißt wie das Paket: beim Aufruf als scripts/chronos.py steht scripts/ vorn in sys.path und „import chronos“ fände die
     # Datei selbst (erster Lauf 07.11.2026: ImportError Chronos2Pipeline). Verzeichnis entfernen, damit das installierte Paket geladen wird.
@@ -98,7 +101,10 @@ def predict_chronos(runs):
     from chronos import Chronos2Pipeline
 
     torch.set_num_threads(max(1, os.cpu_count() or 1))
-    pipe = Chronos2Pipeline.from_pretrained(runs[0].get("model") or "amazon/chronos-2", device_map="cpu")
+    name = runs[0].get("model") or "amazon/chronos-2"
+    if name not in _PIPES:  # mehrere Eingaben (Länder) in einem Aufruf: Modell nur einmal laden
+        _PIPES[name] = Chronos2Pipeline.from_pretrained(name, device_map="cpu")
+    pipe = _PIPES[name]
     out = {}
     for H in sorted({r["horizon"] for r in runs}):  # je Prognoselänge ein Aufruf (future_df braucht gleich viele Zeilen je Reihe)
         df, future = frames_all([r for r in runs if r["horizon"] == H])
@@ -161,6 +167,19 @@ def main(src, dst):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        sys.exit("Aufruf: chronos.py chronos-input.json chronos.json")
-    main(sys.argv[1], sys.argv[2])
+    # mehrere Paare (Länder, scripts/chronos-laender.mjs): chronos.py ein1 aus1 ein2 aus2 …; ein Land mit Fehler hält die anderen nicht auf
+    args = sys.argv[1:]
+    if len(args) < 2 or len(args) % 2:
+        sys.exit("Aufruf: chronos.py chronos-input.json chronos.json [weitere Paare …]")
+    if len(args) == 2:
+        main(args[0], args[1])
+    else:
+        bad = 0
+        for i in range(0, len(args), 2):
+            try:
+                main(args[i], args[i + 1])
+            except (Exception, SystemExit) as e:  # noqa: BLE001
+                bad += 1
+                print(f"{args[i]}: {e}", file=sys.stderr)
+        if bad * 2 == len(args):
+            sys.exit("keine Eingabe gerechnet")

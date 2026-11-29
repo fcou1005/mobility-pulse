@@ -122,7 +122,9 @@ const env = {
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
   // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist)
   ...(L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_LICENSE: L.OEPNV_LAND[cc].license || '', OEPNV_PLAN: '0' } : { OEPNV: '0' }),
-  CALENDAR_URL: '', AUTOBAHN_URL: '', WORKS: '0', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '', TSFM_URL: '',
+  CALENDAR_URL: '', AUTOBAHN_URL: '', WORKS: '0', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '',
+  // Chronos-2 je Land (Workflow „Chronos-2“, Job laender → tsfm/laender/<Land>/chronos.json); LAND_TSFM leer = aus
+  TSFM_URL: process.env.LAND_TSFM ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/tsfm/laender/${cc}/chronos.json`,
   GEO: '0', TOKIO_URL: '', WELT: '0', GOLDEN: '', SHADOW: '0', ZONES_FILE: '', ZONE_WATCH: '', REFERENCE_FILE: path.join(TRACK, 'keine-referenz.json'), OPERATOR_CITIES_FILE: path.join(TRACK, 'keine-abdeckung.json'),
   ...(process.env.LAND_FETCH_TIMEOUT ? { FETCH_TIMEOUT: process.env.LAND_FETCH_TIMEOUT } : {}),
 };

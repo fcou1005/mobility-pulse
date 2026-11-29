@@ -759,6 +759,16 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
     const real = spawnSync('python3', ['scripts/chronos.py', join(dir, 'in.json'), join(dir, 'out2.json')], { encoding: 'utf8', env: { ...process.env, PYTHONPATH: stub } });
     const o2 = real.status === 0 ? JSON.parse(readFileSync(join(dir, 'out2.json'), 'utf8')) : null;
     assert(o2?.model === 'amazon/chronos-2' && o2.groups[k0]?.m.every(x => x === 2.5) && o2.groups[k0].q90[0] === 4 && o2.back[tday]?.groups[k0]?.every(x => x === 2.5), `chronos.py lädt das Paket chronos, nicht sich selbst; Läufe je Prognoselänge (48 h, 24 h) getrennt${real.status ? ' – ' + real.stderr.slice(-300) : ''}`);
+    // Länder (29.11.2026): scripts/chronos-laender.mjs teilt nach Aufwand auf, chronos.py rechnet mehrere Paare mit einmal geladenem Modell
+    for (const cc of ['AT', 'JP']) { const ev = join(dir, 'ds', 'laender', cc, 'events'), wx = join(dir, 'ds', 'laender', cc, 'weather'); mkdirSync(ev, { recursive: true }); mkdirSync(wx, { recursive: true });
+      for (const d of (cc === 'AT' ? dd : dd.slice(-4))) writeFileSync(join(ev, `${d.day}.json`), JSON.stringify(d)); for (const w of WX) if (w?.day) writeFileSync(join(wx, `${w.day}.json`), JSON.stringify(w)); }
+    mkdirSync(join(dir, 'ds', 'laender', 'XX', 'events'), { recursive: true }); // leeres Land: übersprungen
+    const sh = [0, 1].map(i => spawnSync('node', ['scripts/chronos-laender.mjs', join(dir, 'ds'), join(dir, `ein${i}`), String(i), '2'], { encoding: 'utf8', env: { ...process.env, NOW: new Date(NOW).toISOString() } }));
+    assert(sh.every(x => x.status === 0) && sh[0].stdout.trim() === 'AT' && sh[1].stdout.trim() === 'JP', `chronos-laender: größtes Land in Teil 1, nächstes in Teil 2, leere Länder fehlen (${sh.map(x => x.stdout.trim() || x.stderr.slice(-120)).join(' | ')})`);
+    writeFileSync(join(stub, 'chronos', '__init__.py'), readFileSync(join(stub, 'chronos', '__init__.py'), 'utf8').replace('def from_pretrained(cls, name, device_map=None): return cls()', 'def from_pretrained(cls, name, device_map=None):\n        import sys; print("LADEN", file=sys.stderr); return cls()'));
+    const many = spawnSync('python3', ['scripts/chronos.py', join(dir, 'ein0', 'AT.json'), join(dir, 'AT.out.json'), join(dir, 'ein1', 'JP.json'), join(dir, 'JP.out.json'), join(dir, 'fehlt.json'), join(dir, 'x.json')], { encoding: 'utf8', env: { ...process.env, PYTHONPATH: stub } });
+    const oAT = many.status === 0 ? JSON.parse(readFileSync(join(dir, 'AT.out.json'), 'utf8')) : null, oJP = many.status === 0 ? JSON.parse(readFileSync(join(dir, 'JP.out.json'), 'utf8')) : null;
+    assert(oAT?.groups && oJP?.groups && (many.stderr.match(/LADEN/g) || []).length === 1 && /fehlt\.json/.test(many.stderr), `chronos.py mit mehreren Paaren: Modell einmal geladen, fehlende Eingabe hält die anderen nicht auf${many.status ? ' – ' + many.stderr.slice(-200) : ''}`);
   } else console.log('übersprungen: chronos.py (python3 mit pandas fehlt)');
 }
 
