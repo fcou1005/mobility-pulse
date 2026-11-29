@@ -152,6 +152,17 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     const rz = P.popByName(fz, lr, 'CZ');
     assert(fz.features[0].properties.name === 'Hradec Králové' && fz.features[0].properties.pop === 92000 && fz.features[1].properties.name === 'Mladá Boleslav' && rz.renamed === 2,
       `kaputte OSM-Namen über die LAU berichtigt (gleiche Länge, ASCII gleich, Akzent = Platzhalter): ${fz.features.map(f => f.properties.name).join(', ')}`); }
+  { const lr = P.lauRows('GISCO_ID,CNTR_CODE,LAU_ID,LAU_NAME,POP_2021,POP_DENS_2021,AREA_KM2,YEAR\nCY_1,CY,"3101",Παραλίμνι,14963,0,76.8,2021\nCY_2,CY,"3100",Αγία Νάπα,3212,0,47.5,2021\nCY_3,CY,"6206",Χλώρακας,5900,0,20.6,2021\nCY_4,CY,"1305",Λαγουδερά,84,0,20.4,2021', 'CY');
+    const fy = { type: 'FeatureCollection', features: [['y1', 'Paralimni', 33.95, 35.03, 0.09], ['y2', 'Agia Napa', 33.98, 34.98, 0.07], ['y3', 'Chlorakas', 32.4, 34.8, 0.05], ['y4', 'Tsakistra', 32.6, 34.9, 0.045]].map(([ags, name, lon, lat, d]) => ({ type: 'Feature', properties: { ags, name }, geometry: sq(+lon, +lat, +d) })) };
+    const ry = P.popByName(fy, lr, 'CY'), py = fy.features.map(f => f.properties);
+    assert(py[0].name === 'Paralimni' && py[0].pop === 14963 && py[1].pop === 3212 && py[2].pop === 5900 && py[3].name === 'Tsakistra' && py[3].pop === null && ry.renamed === 0,
+      `Zypern: griechische LAU über Umschrift, Name bleibt lateinisch, gleich lange fremde Namen nicht ersetzt (${py.map(p => `${p.name}=${p.pop}`).join(', ')})`);
+    assert(P.wildcardMatch('Pyrgos', new Map([[6, [{ name: 'Κόρνος', pop: 1, area: null }]]]), null) === null, 'Platzhalter: höchstens die Hälfte der Zeichen'); }
+  { const lr = P.lauRows('GISCO_ID,CNTR_CODE,LAU_ID,LAU_NAME,POP_2021,POP_DENS_2021,AREA_KM2,YEAR\nSK_1,SK,"1",Žilina,80000,0,80,2021', 'SK');
+    const fs3 = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: 's1', name: 'Zilina' }, geometry: sq(18.74, 49.2, 0.09) }] };
+    const rs = P.popByName(fs3, lr, 'SK');
+    assert(fs3.features[0].properties.name === 'Žilina' && fs3.features[0].properties.pop === 80000 && rs.renamed === 1, `ohne Akzente geschriebener Name bekommt die LAU-Schreibung (${fs3.features[0].properties.name})`); }
+  assert(L.pickLevel([{ boundaryType: 'ADM3', admUnitCount: '2941', gjDownloadURL: 'x' }, { boundaryType: 'ADM4', admUnitCount: '3695', gjDownloadURL: 'y' }], { cc: 'SK' })?.boundaryType === 'ADM3', 'Slowakei: Gemeinden (ADM3), nicht Katastergebiete (ADM4)');
   assert(fc.features[0].properties.lau === "75056", `LAU-Schlüssel je Gemeinde (${fc.features[0].properties.lau})`);
   assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && fc.features[3].properties.pop === 2133111 && r.matched === 3,
     `LAU: Name, bei gleichem Namen die passende Fläche (Saint-Martin ${fc.features[1].properties.pop}), ohne Treffer null`);
