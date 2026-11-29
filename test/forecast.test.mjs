@@ -1019,3 +1019,19 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
   const noGen = F.wxLookup([{ ...w, generatedAt: undefined }])('08111000', '2026-11-18', 12);
   assert(noGen[2] === 1, 'ohne Abrufzeit: wie gemessen');
 }
+{ // Länder (29.11.2026): Vorwissen aus der deutschen Prognose für Wetter und Dunkelheit (lib/pulse-forecast-seed.js)
+  const NE = F.NE, ir = F.EFFECTS.indexOf('rain'), iw = F.EFFECTS.indexOf('warn'), de = F.emptyMemory();
+  de.old = { at: '2026-11-28', P: new Array(NE * NE).fill(0), h: new Array(NE).fill(0), n: new Array(NE).fill(0), dk: new Array(NE).fill(0), days: 12 };
+  for (const [i, b] of [[ir, -0.12], [iw, -0.04]]) { de.old.P[i * NE + i] = 4000; de.old.h[i] = 4000 * b; de.old.n[i] = 60000; de.old.dk[i] = 12; }
+  const sd = F.seedFrom(F.compactMemory(de), '2026-11-29');
+  assert(sd && sd.days === 3 && sd.h[iw] === 0 && sd.n[iw] === 0 && sd.n[ir] > 0 && Math.abs(sd.n[ir] - 60000 * 3 / 12) < 1, `Vorwissen: auf ${sd?.days} Tage skaliert, nur Wetter (Regen ${Math.round(sd?.n[ir] || 0)} Std., DWD-Warnung 0)`);
+  const jp = F.emptyMemory(); jp.seed = sd;
+  const S = F.memorySummary(jp, '2026-11-29', 1);
+  assert(S.seed?.from === 'DE' && Math.abs(Math.exp(S.effects.rain.b) - Math.exp(-0.12)) < 0.01 && S.effects.rain.n === 0 && S.effects.rain.seedN > 0 && S.effects.warn.b == null,
+    `Anzeige: Regen ×${Math.exp(S.effects.rain.b).toFixed(3)} aus dem Vorwissen (${S.effects.rain.seedN} Std.), eigene Erfahrung 0, Warnung ohne Wert`);
+  const back = F.memoryResize(JSON.parse(JSON.stringify(F.compactMemory(jp))));
+  assert(back.seed?.days === 3 && F.memoryPrior(back, '2026-11-29')?.days === 3, 'Vorwissen bleibt im Gedächtnis (log.json) und wirkt als Prior');
+  const R = F.buildRows([], () => null, {}), env = F.envOf(R, [], jp), env0 = F.envOf(R, [], F.emptyMemory());
+  assert(env0.weather === false && F.DE_ONLY_CTX.includes('warn') && !F.SEED.effects.includes('warn'), 'ohne Vorwissen: Wetter aus; Merkmale nur für Deutschland werden nicht übernommen');
+  assert(env.gate.missingShare === 1 ? env.weather === false : env.weather === true, 'mit Vorwissen: Wetter nur, wenn die Zeilen Wetter haben');
+}

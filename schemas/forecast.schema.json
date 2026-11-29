@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.13",
+ "x-version": "1.14",
  "$defs": {
   "latest": {
    "type": "object",
@@ -106,7 +106,7 @@
     },
     "memory": {
      "type": "object",
-     "description": "Langzeitgedächtnis der Wirkungen (memorySummary in lib/pulse-forecast-model.js): upto, days, oldDays, windowDays, since, halfLifeDays; effects[Wirkung] = {b (log-Wirkung), se, lo, hi (90-%-Bereich als Faktor), n (Gemeinde-Stunden), days}. Seit 1.6: b und Bereich mit Vorwissen WX_PRIOR (prior: true) und festgelegten Vorzeichen (fixed: true = Daten zeigen das Gegenteil, b = 0 wie im Modell). Seit 1.7 zusätzlich wind und dark (Wind, Dunkelheit)."
+     "description": "Langzeitgedächtnis der Wirkungen (memorySummary in lib/pulse-forecast-model.js): upto, days, oldDays, windowDays, since, halfLifeDays; effects[Wirkung] = {b (log-Wirkung), se, lo, hi (90-%-Bereich als Faktor), n (Gemeinde-Stunden), days}. Seit 1.6: b und Bereich mit Vorwissen WX_PRIOR (prior: true) und festgelegten Vorzeichen (fixed: true = Daten zeigen das Gegenteil, b = 0 wie im Modell). Seit 1.7 zusätzlich wind und dark (Wind, Dunkelheit). Seit 1.14 (Länder): seed = { from, at, days, deDays } – Vorwissen aus der deutschen Prognose für Wetter und Dunkelheit (lib/pulse-forecast-seed.js), je Wirkung seedN und seedDays (übernommene Gemeinde-Stunden und Tage, getrennt von n und days)."
     },
     "outages": {
      "type": "object",
@@ -114,7 +114,7 @@
     },
     "env": {
      "type": "object",
-     "description": "Einflüsse (Umgebungsmerkmale): keys, ready (genug Daten, GATES.ctxMinRows an ctxMinDays Tagen), active (im Algorithmus), support[Merkmal] = {rows, days, memRows, memDays, pending?}, sources, pendingFrom. Seit 1.10: since[Merkmal oder weather] = Zeitpunkt, seit dem es ununterbrochen greift. Seit 1.11: chronos = { days, with, without } – Chronos-2 mit (Schatten chronosEnv) und ohne eingerechnete Einflüsse über dieselben reifen Tage der Selbstprüfung (Abweichung wie scoreOf), null ohne Tage. Seit 1.12: chronos zusätzlich on (Einflüsse bei Chronos im Betrieb) und decided (ab CHRONOS_ENV.minDays Prüftagen entschieden: on nur, wenn with ≤ without; davor on)."
+     "description": "Einflüsse (Umgebungsmerkmale): keys, ready (genug Daten, GATES.ctxMinRows an ctxMinDays Tagen), active (im Algorithmus), support[Merkmal] = {rows, days, memRows, memDays, pending?}, sources, pendingFrom. Seit 1.10: since[Merkmal oder weather] = Zeitpunkt, seit dem es ununterbrochen greift. Seit 1.11: chronos = { days, with, without } – Chronos-2 mit (Schatten chronosEnv) und ohne eingerechnete Einflüsse über dieselben reifen Tage der Selbstprüfung (Abweichung wie scoreOf), null ohne Tage. Seit 1.12: chronos zusätzlich on (Einflüsse bei Chronos im Betrieb) und decided (ab CHRONOS_ENV.minDays Prüftagen entschieden: on nur, wenn with ≤ without; davor on). Seit 1.14 (Länder): na = Merkmale ohne Quelle im Land (nur deutsche Gemeinden), von der Seite als „keine Quelle im Land“ gezeigt."
     },
     "aiFree": {
      "type": [

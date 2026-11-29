@@ -134,7 +134,7 @@ export function tempCurve(/** @type {Record<string, { b?: number|null }>|undefin
 export function envHtml(ctx, L, { title = true } = {}) {
   const M = L?.memory, E = L?.env, esc = ctx.esc;
   if (!M && !E) return '';
-  const wxUsed = !!L?.weather?.used, act = new Set(E?.active || []), ready = new Set(E?.ready || []);
+  const wxUsed = !!L?.weather?.used, act = new Set(E?.active || []), ready = new Set(E?.ready || []), na = new Set(E?.na || []); // na: Länder, Quelle nur in Deutschland
   const rows = (FC.EFFECTS || []).map(k => {
     const e = M?.effects?.[k] || {}, isWx = (FC.WX_NAMES || ['cold', 'warm', 'rain']).includes(k), inv = k === 'cold' || k === 'frost'; // kalt/Frost: Merkmal ≤ 0, „10 K kälter“ = exp(−b)
     const f = e.b == null ? null : Math.exp(inv ? -e.b : e.b), lo = e.b == null ? null : inv ? 1 / e.hi : e.lo, hi = e.b == null ? null : inv ? 1 / e.lo : e.hi;
@@ -142,7 +142,10 @@ export function envHtml(ctx, L, { title = true } = {}) {
     let st = isWx ? (wxUsed ? (e.fixed ? 'fixed' : 'on') : e.b == null ? 'none' : 'wait') : act.has(k) ? 'on' : ready.has(k) ? 'ready' : (FC.CTX_OFF || []).includes(k) ? (ENV_NEW[k] && !(n >= FC.GATES.ctxMinRows) ? 'newOff' : 'off') : n > 0 ? 'wait' : 'none';
     // Lernphase: erfasst, aber noch zurückgehalten (Sport, Veranstaltungen, Volksfeste ab E.pendingFrom) – Erfahrung = was sie kennzeichnen würden
     if (!isWx && st === 'none' && sup?.pending?.rows) return { k, f, lo, hi, n: sup.pending.rows, days: sup.pending.days, st: 'held' };
-    return { k, f, lo, hi, n, days, st, prior: !!e.prior };
+    if (na.has(k)) return { k, f: null, lo: null, hi: null, n: 0, days: 0, st: 'na' };
+    // Länder: Wetter mit Vorwissen aus Deutschland (memory.seed) – das Tor ist offen, es greift mit dem ersten Plan
+    if (isWx && st === 'wait' && L?.weather?.gate?.ok) st = 'ready';
+    return { k, f, lo, hi, n, days, st, prior: !!e.prior, seedN: e.seedN || 0, seedDays: e.seedDays || 0 };
   });
   const heldFrom = E?.pendingFrom && Number.isFinite(Date.parse(E.pendingFrom)) ? dateFmt({ day: 'numeric', month: 'numeric', timeZone: TZ }).format(new Date(E.pendingFrom)) : '–';
   const chip = (st, k = '') => `<span class="fv-chip${st === 'on' || st === 'fixed' ? ' A' : st === 'ready' || st === 'held' ? ' B' : ''}">${t(`fv.envSt.${st}`, { d: st === 'newOff' ? ENV_NEW[k] : heldFrom })}</span>`;
@@ -158,7 +161,7 @@ export function envHtml(ctx, L, { title = true } = {}) {
     // zurückgehalten (Lernphase bis pendingFrom): Fortschritt aus dem Vorgemerkten; greift frühestens mit dem Ende der Lernphase
     if (r.st === 'held') { const pf = String(E?.pendingFrom || '').slice(0, 10), P = FC.ctxProgress(E?.support?.[r.k]?.pending, r.k, today, { windowDays: M?.windowDays || 21 }), d = P.eta && P.eta > pf ? P.eta : pf;
       return `<span class="fv-chip">${t('fv.envSt.wait')}</span><div class="fv-progrow">${bar(P.share, shortName(r.k))}</div><div class="fv-sub" style="margin:2px 0 0">${ctxDetail(P)}. ${t(P.share >= 1 ? 'fv.envEtaHeld' : 'fv.envEta', { d: when(d) })}</div>`; }
-    if (r.st === 'ready') return chip(r.st, r.k);
+    if (r.st === 'ready' || r.st === 'na') return chip(r.st, r.k);
     const P = progOf(r); if (!P) return chip(r.st, r.k);
     const what = shortName(r.k), detail = isWxK(r.k) ? t('fv.envProgWx', { t: n1((L?.weather?.gate?.tempRangeK) || 0), tn: FC.GATES.wxTempRangeK, r: n0(L?.weather?.gate?.rainDays || 0), d: n0(L?.weather?.gate?.dryDays || 0), rn: FC.GATES.wxRainDays })
       : ctxDetail(P);
@@ -166,22 +169,25 @@ export function envHtml(ctx, L, { title = true } = {}) {
     return `<span class="fv-chip">${t('fv.envSt.wait')}</span><div class="fv-progrow">${bar(P.share, what)}</div><div class="fv-sub" style="margin:2px 0 0">${P.from ? '' : `${detail}. `}${eta}</div>`;
   };
   // Vorwissen (WX_PRIOR): ohne eigene Fälle „nur Vorwissen“, sonst eigene Erfahrung + Vorwissen
-  const exp = (r) => (r.prior && !(r.n > 0) ? t('fv.envExpPrior0') : `${t('fv.envExp', { n: n0(r.n), d: n1(r.days) })}${r.prior ? t('fv.envExpPrior') : ''}`);
+  // Länder: übernommene Erfahrung der deutschen Prognose (seedN, seedDays) getrennt von der eigenen
+  const exp = (r) => (r.st === 'na' ? '–' : r.seedN > 0 ? (r.n > 0 ? `${t('fv.envExp', { n: n0(r.n), d: n1(r.days) })}${t('fv.envExpSeed', { n: n0(r.seedN) })}` : t('fv.envExpSeed0', { n: n0(r.seedN), d: n1(r.seedDays) }))
+    : r.prior && !(r.n > 0) ? t('fv.envExpPrior0') : `${t('fv.envExp', { n: n0(r.n), d: n1(r.days) })}${r.prior ? t('fv.envExpPrior') : ''}`);
   const byK = new Map(rows.map(r => [r.k, r])), row = (r) => `<tr><td class="wrap">${t(`fv.env.${r.k}`)}</td><td class="n">${fx(r.f)}</td><td class="n mh">${r.lo == null ? '–' : `${fx(r.lo)} – ${fx(r.hi)}`}</td><td class="n mh">${exp(r)}</td><td>${stateCell(r)}</td></tr>`;
   // Temperatur zusammen: Faktor gegenüber 10 °C bei konkreten Temperaturen (Merkmale wie im Modell, FC.wxFeatures; ohne Regen, Wind, Dunkelheit)
   const curve = tempCurve(M?.effects), curveRow = curve ? `<tr><td colspan="5" class="wrap fv-sub" style="margin:0">${t('fv.envTempCurve', { list: curve.map(([tc, f]) => `${String(tc).replace('-', '−')} °C ${fx(f)}`).join(', ') })}</td></tr>` : '';
   const body = envGroups(rows.map(r => r.k)).map(([g, ks]) => `<tbody><tr><th colspan="5" scope="rowgroup" class="fv-grp">${t(`fv.envGrp.${g}`)}</th></tr>${ks.map(k => row(byK.get(k))).join('')}${g === 'temp' ? curveRow : ''}</tbody>`).join('');
   const tbl = `<div class="tbl fv-tbl full" tabindex="0" role="region" aria-label="${esc(t('fv.envTitle'))}"><table><thead><tr><th>${t('fv.envColWhat')}</th><th class="n">${t('fv.envColEffect')}</th><th class="n mh">${t('fv.envColRange')}</th><th class="n mh">${t('fv.envColExp')}</th><th>${t('fv.envColState')}</th></tr></thead>${body}</table></div>`;
   // Kurzfassung: wie viele greifen, was ist neu, was kommt als Nächstes (mit Datum)
-  const vis = rows.filter(r => !ENV_HIDE.includes(r.k)), onR = vis.filter(r => r.st === 'on' || r.st === 'fixed'), dayAgo = Date.parse(L?.generatedAt || '') - 864e5;
+  const vis = rows.filter(r => !ENV_HIDE.includes(r.k) && r.st !== 'na'), onR = vis.filter(r => r.st === 'on' || r.st === 'fixed'), dayAgo = Date.parse(L?.generatedAt || '') - 864e5;
   const fresh = onR.filter(r => { const x = Date.parse(E?.since?.[isWxK(r.k) ? 'weather' : r.k] || ''); return Number.isFinite(x) && x > dayAgo; });
   const nextR = vis.filter(r => !['on', 'fixed', 'ready'].includes(r.st)).map(r => ({ r, d: r.st === 'held' ? today < String(E?.pendingFrom || '').slice(0, 10) ? String(E.pendingFrom).slice(0, 10) : today : isWxK(r.k) ? null : progOf(r)?.eta })).filter(x => x.d).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)).slice(0, 4);
   const nowLine = `<p class="fv-lead" style="margin:var(--s2) 0">${t('fv.envNow', { on: n0(onR.length), all: n0(vis.length) })}${fresh.length ? ` ${t('fv.envNew', { list: [...new Set(fresh.map(r => esc(shortName(r.k))))].join(', ') })}` : ''}${nextR.length ? ` ${t('fv.envNext', { list: nextR.map(x => `${esc(shortName(x.r.k))} (${when(String(x.d))})`).join(', ') })}` : ''}</p>`;
   // Schatten chronosEnv (27.11.2026): hilft das Einrechnen der Einflüsse Chronos? Gleiche Tage der Selbstprüfung, Abweichung kleiner ist besser
   const C = E?.chronos, chronosLine = C?.days ? `<p class="fv-sub" style="margin:0 0 var(--s2)">${t('fv.envChronosCmp', { w: pc(C.with), wo: pc(C.without), d: n0(C.days) })} ${t(!C.decided ? 'fv.envChronosWait' : C.on ? 'fv.envChronosOn' : 'fv.envChronosOff', { n: n0(FC.CHRONOS_ENV?.minDays ?? 7) })}</p>` : '';
   const S = E?.sources || {}, up = (S.upcoming || []).map(e => `${esc(e.titel || t(`fv.envArt.${e.art}`))} (${esc(String(e.von))}${e.bis && e.bis !== e.von ? `–${esc(String(e.bis))}` : ''})`).join(', ');
-  const lead = M ? t('fv.envLead', { since: M.since ? esc(dayTxt(M.since, { day: 'numeric', month: 'short', year: 'numeric' })) : '–', days: n1(M.days), old: n1(M.oldDays), hl: M.halfLifeDays }) : '';
-  const src = t('fv.envSources', { warn: S.warnAt ? timeTxt(S.warnAt) : t('fv.envNever'), road: S.roadAt ? timeTxt(S.roadAt) : t('fv.envNever'), n: n0(S.curated || 0) }) + (up ? ` ${t('fv.envUpcoming')} ${up}` : '');
+  const lead = M ? t('fv.envLead', { since: M.since ? esc(dayTxt(M.since, { day: 'numeric', month: 'short', year: 'numeric' })) : '–', days: n1(M.days), old: n1(M.oldDays), hl: M.halfLifeDays })
+    + (M.seed ? ` ${t('fv.envSeed', { d: n1(M.seed.days), de: n1(M.seed.deDays), at: esc(dayTxt(M.seed.at, /** @type {any} */ ({ day: 'numeric', month: 'short' }))) })}` : '') + (na.size ? ` ${t('fv.envNa', { n: n0(na.size) })}` : '') : '';
+  const src = na.size ? '' : t('fv.envSources', { warn: S.warnAt ? timeTxt(S.warnAt) : t('fv.envNever'), road: S.roadAt ? timeTxt(S.roadAt) : t('fv.envNever'), n: n0(S.curated || 0) }) + (up ? ` ${t('fv.envUpcoming')} ${up}` : '');
   return `${title ? `<h3 class="rp-h3" style="margin:var(--s4) 0 var(--s2);font-size:.875rem">${t('fv.envTitle')}</h3>` : ''}<p class="fv-sub" style="margin-top:0">${lead}</p>${nowLine}${chronosLine}${tbl}<div class="fv-sub">${src}</div><div class="fv-sub">${t('fv.envPrior')} ${t('fv.envDays')} ${t('fv.envTested', { rows: n0(FC.GATES.ctxMinRows), days: FC.GATES.ctxMinDays })}${L?.outages?.groupHours ? ` ${t('fv.envOutage', { n: n0(L.outages.groupHours), d: n0(L.outages.days) })}` : ''}</div><div class="fv-sub">${t('fv.envNote', { rows: FC.GATES.ctxMinRows, days: FC.GATES.ctxMinDays })}</div>`;
 }
 export function curvePanel(ctx, G, L, width) {

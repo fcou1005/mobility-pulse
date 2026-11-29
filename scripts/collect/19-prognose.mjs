@@ -13,6 +13,7 @@ import * as OPS from '../../lib/pulse-ops.js';
 import * as FB from '../../lib/pulse-fehlbestand.js';
 import * as PG from '../../lib/pulse-oepnv-prog.js';
 import { bridgeEntries } from '../../lib/pulse-econ.js';
+import { LAND } from '../../lib/pulse-zone.js';
 
 export async function run(ctx) {
   const { DATA, ROOT, fetchJson, latest, log, now } = ctx;
@@ -41,7 +42,7 @@ export async function run(ctx) {
         // seit 27.11.2026 nur aus Haltestellen im Geschäftsgebiet (cityDays area, Tage davor ohne Gebietszählung fehlen)
         const ptMap = new Map(incidents.filter(d => d?.day).map(d => [d.day, d])), ptCity = new Map(), ptDay = new Map(), calRisk = await rd(path.join(DATA, 'calendar.json')); // Tagtyp mit Feiertagen und Ferien (PTP v 3)
         const ptRisk = (ags, day, h) => { const k = `${ags}|${day}`; let p = ptDay.get(k); if (p === undefined) { let cd = ptCity.get(ags); if (cd === undefined) ptCity.set(ags, cd = PG.cityDays(ptMap, ags, { area: true })); p = cd.size ? PG.predictDay(cd, day, { ...PG.PTP, typeOf: PG.typeOfFor(ags, calRisk) }) : null; ptDay.set(k, p); } const v = p?.late?.[h]; return v != null && (p.n?.[h] ?? 0) >= PG.PTP.minN ? v : null; };
-        const curDoc = await rd(path.join(ROOT, 'data', 'ereignisse.json')), cur = CX.checkCurated(curDoc); if (cur.bad.length) log(`Ereignisliste: ${cur.bad.length} Einträge übersprungen (${cur.bad.slice(0, 3).join('; ')})`);
+        const curDoc = LAND === 'DE' ? await rd(path.join(ROOT, 'data', 'ereignisse.json')) : null, cur = CX.checkCurated(curDoc); // Länder: Liste hat nur deutsche Gemeinden if (cur.bad.length) log(`Ereignisliste: ${cur.bad.length} Einträge übersprungen (${cur.bad.slice(0, 3).join('; ')})`);
         // Termine aus dem Workflow „Termine“ (Branch termine, lib/pulse-termine.js, wöchentlich): wie Veranstaltungen der Liste (erst ab veranstaltungenAb);
         // Doppel zur Liste fallen für die Anzeige weg (das Merkmal je Gemeinde und Stunde ist 0/1). TERMINE_URL leer = aus.
         let termineAuto = []; const termUrl = process.env.TERMINE_URL ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/termine/termine.json`;
@@ -66,7 +67,7 @@ export async function run(ctx) {
         // je Fahrzeugfamilie ein eigenes Modell (FC.FAMILY_DIR): micro wie bisher in forecast/ (Lernphase unverändert), E-Roller und Carsharing
         // getrennt in forecast/moped/ und forecast/car/; eine Familie ohne Fahrzeugminuten in den Tagesdateien wird übersprungen (keine Dateien)
         // vorlesungsfreie Zeiten der Universitäten (Merkmal semfrei, 27.11.2026): gepflegte Liste im Repo, je Eintrag mit Beleg der Hochschule
-        const semDoc = await rd(path.join(ROOT, 'data', 'vorlesungszeiten.json')), sem = CX.checkCurated(semDoc); if (sem.bad.length) log(`Vorlesungszeiten: ${sem.bad.length} Einträge übersprungen (${sem.bad.slice(0, 3).join('; ')})`);
+        const semDoc = LAND === 'DE' ? await rd(path.join(ROOT, 'data', 'vorlesungszeiten.json')) : null, sem = CX.checkCurated(semDoc); if (sem.bad.length) log(`Vorlesungszeiten: ${sem.bad.length} Einträge übersprungen (${sem.bad.slice(0, 3).join('; ')})`);
         // Brückentage (Merkmal bruecke) aus dem Feiertagskalender: 60 Tage zurück (Training) bis 400 Tage voraus
         const calendar = await rd(path.join(DATA, 'calendar.json')), bridges = bridgeEntries(calendar, FC.shiftDay(FC.dayOfLocal(now), -60), FC.shiftDay(FC.dayOfLocal(now), 400));
         const curatedAll = [...curOk, ...ctx.strikeAuto, ...ctx.sportCurated, ...sem.ok, ...bridges, ...(evOn ? [...ctx.venueCurated, ...termineAuto] : [])];
@@ -77,7 +78,11 @@ export async function run(ctx) {
           try {
             const fdocs = FC.familyDocs(docs, fam); if (fam !== 'micro' && !FC.familyHasData(fdocs)) continue;
             const fdir = path.join(DATA, FC.FAMILY_DIR[fam]), fL = path.join(fdir, 'latest.json'), fG = path.join(fdir, 'log.json'), fS = path.join(fdir, 'series.json');
-            const t0 = Date.now(), res = FC.runForecast({ docs: fdocs, calendar, weather, weatherFc, breaks: calibBreaks, incidents, curated: curatedAll, prevLog: await rd(fG), prevSeries: await rd(fS), now, exclude: red, ext, pending, pendingFrom, family: fam === 'micro' ? null : fam, pt: ptIn, outages, ptRisk });
+            // Länder (scripts/land.mjs → MEMORY_SEED_DIR): Gelerntes der deutschen Prognose derselben Familie als Vorwissen (lib/pulse-forecast-seed.js)
+            const seed = process.env.MEMORY_SEED_DIR ? (await rd(path.join(process.env.MEMORY_SEED_DIR, FC.FAMILY_DIR[fam], 'log.json')).catch(() => null))?.memory ?? null : null;
+            const t0 = Date.now(), res = FC.runForecast({ docs: fdocs, calendar, weather, weatherFc, breaks: calibBreaks, incidents, curated: curatedAll, prevLog: await rd(fG), prevSeries: await rd(fS), now, exclude: red, ext, pending, pendingFrom, family: fam === 'micro' ? null : fam, pt: ptIn, outages, ptRisk, seed });
+            // Länder: Einflüsse ohne Quelle im Land (nur Deutschland) – die Seite zeigt sie als „nicht erfasst“ statt als 0 Stunden, 0 Tage, 0 %
+            if (LAND !== 'DE') res.latest.env = { ...res.latest.env, na: [...FC.DE_ONLY_CTX, ...(process.env.OEPNV === '0' ? ['ptOut', 'ptRisk'] : [])] };
             if (chronos) CH.chronosSeries(res.series, chronos); // Linie „Chronos-2“ im Verlauf (Feld c)
             if (chronos) res.latest.external = { chronos: { model: chronos.model, package: chronos.package ?? null, at: chronos.at, ranAt: chronos.ranAt ?? null, runSec: chronos.runSec ?? null, from: chronos.from, hours: chronos.hours, groups: Object.keys(chronos.groups).length, minStarts: CH.CHRONOS.minStarts } };
             await mkdir(fdir, { recursive: true });

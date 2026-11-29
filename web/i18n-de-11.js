@@ -150,4 +150,9 @@ export default {
   "fv.learnEta": "Sie braucht {need} abgeschlossene Tage mit Fahrten, bisher {have}. Der erste Plan kommt voraussichtlich am {date}; welches Modell am besten trifft, entscheidet sie nach {eval} geprüften Tagen.",
   "pt.answerNoFeed": "Für {name} ist noch kein ÖPNV-Echtzeitfeed eingebunden: es gibt keinen landesweiten offenen Feed ohne Anmeldung. Welche Länder ÖPNV haben, steht in der Länder-Übersicht.",
   "geo.answerLand": "Das Umfeld (Versorgung der Einwohner, Unfälle, Zubringer, Umwege) wird bisher nur für deutsche Gemeinden berechnet: es braucht den Zensus, den Unfallatlas und den Geo-Lauf über OpenStreetMap.",
+  "fv.envSt.na": "keine Quelle im Land",
+  "fv.envExpSeed": " + Vorwissen ({n} Std. aus deutschen Gemeinden)",
+  "fv.envExpSeed0": "Vorwissen: {n} Std. {d} Tage aus deutschen Gemeinden",
+  "fv.envSeed": "Dazu kommt das Vorwissen der deutschen Prognose zu Wetter und Dunkelheit, übernommen am {at} ({d} von {de} Tagen Erfahrung): so fängt die Prognose hier nicht bei null an, eigene Tage überstimmen es nach und nach.",
+  "fv.envNa": "{n} Einflüsse haben nur für deutsche Gemeinden eine Quelle (Unwetterwarnungen des DWD, Autobahn, Baustellen, Streiks, Veranstaltungen, Vorlesungszeiten); sie stehen unten als „keine Quelle im Land“ und zählen nicht mit.",
 };

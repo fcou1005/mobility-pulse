@@ -87,6 +87,7 @@ const env = {
   WEATHER_URL: process.env.LAND_WEATHER ?? 'https://api.open-meteo.com', WEATHER_API: 'openmeteo', WEATHER_EVERY_MIN: '180', WEATHER_CELL: '1',
   DATA_DIR: DATA, TRACK_DIR: TRACK, SOURCES_FILE: SOURCES, BOUNDARIES: existsSync(GRENZEN) ? GRENZEN : path.join(TRACK, 'keine-grenzen.json'), MP_LAND: cc,
   HISTORY_DAYS: String(L.LAND.historyDays), CONCURRENCY: process.env.LAND_CONCURRENCY || '6', SPLIT_MIN_FLEET: '50', FEED_MIN_FLEET: '50', STATION_TRIPS: '1', // Leihräder an Stationen ohne Fahrzeugliste: Fahrten aus der Stationsbilanz (lib/pulse-track-run.js)
+  MEMORY_SEED_DIR: path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data')), // Vorwissen der deutschen Prognose für Wetter und Dunkelheit (lib/pulse-forecast-seed.js)
   SKIP_CONTEXT: '1', // Umgebung aus OpenStreetMap (Overpass) nur für Deutschland: 32 Länder je Lauf wären zu viele Abfragen
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
   // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist)

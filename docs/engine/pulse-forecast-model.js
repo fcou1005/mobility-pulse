@@ -4,6 +4,7 @@ import { dayOf } from './pulse-track.js';
 import { CTX_KEYS } from './pulse-context.js';
 import { familyOf } from './pulse-core.js';
 import { BIAS } from './pulse-forecast-select.js';
+import { addSeed, seedShare } from './pulse-forecast-seed.js';
 
 export const dayOfLocal = (ms) => dayOf(ms);
 export const FAMILY_DIR = Object.freeze({ micro: 'forecast', moped: 'forecast/moped', car: 'forecast/car' });
@@ -475,13 +476,13 @@ export function memoryResize(mem, { drop = /** @type {string[]} */ ([]) } = {}) 
     const map = from.map(n => (drop.includes(n) ? -1 : EFFECTS.indexOf(n))), K = from.length;
     const rv = (a) => { if (!Array.isArray(a) || a.length !== K) return a; const o = new Array(NE).fill(0); a.forEach((v, i) => { if (map[i] >= 0) o[map[i]] = v; }); return o; };
     const rm = (a) => { if (!Array.isArray(a) || a.length !== K * K) return a; const o = new Array(NE * NE).fill(0); for (let i = 0; i < K; i++) for (let j = 0; j < K; j++) if (map[i] >= 0 && map[j] >= 0) o[map[i] * NE + map[j]] = a[i * K + j]; return o; };
-    if (mem.old) Object.assign(mem.old, { P: rm(mem.old.P), h: rv(mem.old.h), n: rv(mem.old.n), dk: rv(mem.old.dk) });
+    for (const x of [mem.old, mem.seed]) if (x) Object.assign(x, { P: rm(x.P), h: rv(x.h), n: rv(x.n), dk: rv(x.dk) });
     for (const [d, x] of Object.entries(mem.days || {})) mem.days[d] = { ...x, H: rm(x.H), u: rv(x.u), n: rv(x.n) };
     mem.names = [...EFFECTS]; return mem;
   }
   const vec = (a) => (Array.isArray(a) && a.length < NE ? [...a, ...new Array(NE - a.length).fill(0)] : a);
   const mat = (a) => { if (!Array.isArray(a) || a.length >= NE * NE) return a; const k = Math.round(Math.sqrt(a.length)); if (k * k !== a.length) return a; const o = new Array(NE * NE).fill(0); for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) o[i * NE + j] = a[i * k + j]; return o; };
-  if (mem?.old) Object.assign(mem.old, { P: mat(mem.old.P), h: vec(mem.old.h), n: vec(mem.old.n), dk: vec(mem.old.dk) });
+  for (const x of [mem?.old, mem?.seed]) if (x) Object.assign(x, { P: mat(x.P), h: vec(x.h), n: vec(x.n), dk: vec(x.dk) });
   for (const [d, x] of Object.entries(mem?.days || {})) mem.days[d] = { ...x, H: mat(x.H), u: vec(x.u), n: vec(x.n) };
   return mem;
 }
@@ -508,9 +509,10 @@ export function withWxPrior(prior) {
   return { n: new Array(NE).fill(0), dk: new Array(NE).fill(0), days: 0, ...(prior || {}), b: solveSmall(Array.from(P), h), P };
 }
 export function memoryPrior(mem, day) {
-  const o = mem?.old; if (!o || !(o.days > 0)) return null;
-  const f = decayTo(o, day), Pm = o.P.map(v => v * f), h = o.h.map(v => v * f);
-  return { b: solveSmall(Pm, h), P: Float64Array.from(Pm), n: o.n.map(v => v * f), dk: o.dk.map(v => v * f), days: o.days * f };
+  const o = mem?.old && mem.old.days > 0 ? mem.old : null; if (!o && !(mem?.seed?.days > 0)) return null;
+  const f = o ? decayTo(o, day) : 0, Pm = o ? o.P.map(v => v * f) : new Array(NE * NE).fill(0), h = o ? o.h.map(v => v * f) : new Array(NE).fill(0), z = () => new Array(NE).fill(0);
+  const sd = addSeed(mem.seed, day, Pm, h); // Länder: Vorwissen aus Deutschland (lib/pulse-forecast-seed.js), nur Wetter und Dunkelheit
+  return { b: solveSmall(Pm, h), P: Float64Array.from(Pm), n: o ? o.n.map(v => v * f) : z(), dk: o ? o.dk.map(v => v * f) : z(), days: (o ? o.days * f : 0) + sd };
 }
 /** Tagesbeiträge ergänzen: m = Fenstermodell (mit allen Wirkungen), dayIdx = Tage (Index in R.day), dayName(i) → 'YYYY-MM-DD' */
 export function memoryAddDays(mem, R, m, sel, dayIdx, dayName) {
@@ -548,6 +550,7 @@ export function memorySummary(mem, day, phi = 1) {
   if (o) for (let i = 0; i < NE * NE; i++) Pm[i] = o.P[i] * f;
   if (o) for (let i = 0; i < NE; i++) { h[i] = o.h[i] * f; n[i] = o.n[i] * f; dk[i] = o.dk[i] * f; }
   const win = Object.values(mem.days); for (const x of win) { for (let i = 0; i < NE * NE; i++) Pm[i] += x.H[i] || 0; for (let i = 0; i < NE; i++) { h[i] += x.u[i] || 0; n[i] += x.n[i] || 0; dk[i] += x.n[i] > 0 ? 1 : 0; } }
+  const seedD = addSeed(mem.seed, day, Pm, h); // Länder: Vorwissen aus Deutschland wie Daten (Erfahrung getrennt: seedN, seedDays)
   const pp = new Array(NE).fill(0), Pt = Pm.slice(), ph = Math.max(1, phi);
   for (const [name, [b0, sd]] of Object.entries(WX_PRIOR.effects)) { const e = EFFECTS.indexOf(name); if (e < 0) continue; pp[e] = 1 / (sd * sd); Pt[e * NE + e] += pp[e]; h[e] += pp[e] * b0; }
   const b = solveSmall(Pt, h), effects = {};
@@ -563,11 +566,11 @@ export function memorySummary(mem, day, phi = 1) {
       for (let r = k - 1; r >= 0; r--) { let s0 = z[r]; for (let t = r + 1; t < k; t++) s0 -= L[t * k + r] * x[t]; x[r] = s0 / L[r * k + r]; } return x; })();
     const se = Math.sqrt(Math.max(col[idx.indexOf(i)], 0)), sg = WX_SIGN[i] || 0, fixed = (sg !== 0 && b[i] * sg < 0) || (e === 'warm20' && flat20), bi = sg !== 0 && b[i] * sg < 0 ? 0 : b[i];
     let lo = Math.exp(bi - 1.645 * se), hi = Math.exp(bi + 1.645 * se); if (sg < 0) hi = Math.min(hi, 1); if (sg > 0) lo = Math.max(lo, 1);
-    effects[e] = { b: +bi.toFixed(4), se: +se.toFixed(4), lo: +lo.toFixed(3), hi: +hi.toFixed(3), n: Math.round(n[i]), days: +dk[i].toFixed(1), ...(pp[i] ? { prior: true } : {}), ...(fixed ? { fixed: true } : {}) };
+    const sh = seedShare(mem.seed, day, i); effects[e] = { b: +bi.toFixed(4), se: +se.toFixed(4), lo: +lo.toFixed(3), hi: +hi.toFixed(3), n: Math.round(n[i]), days: +dk[i].toFixed(1), ...(pp[i] ? { prior: true } : {}), ...(fixed ? { fixed: true } : {}), ...(sh ? { seedN: sh.n, seedDays: sh.days } : {}) };
   });
-  return { v: mem.v, upto: mem.upto, days: +((o?.days || 0) * f + win.length).toFixed(1), oldDays: +((o?.days || 0) * f).toFixed(1), windowDays: win.length, since: [...Object.keys(mem.wxDays), ...Object.keys(mem.days)].sort()[0] || null, halfLifeDays: MEMORY.halfLifeDays, effects };
+  return { v: mem.v, upto: mem.upto, days: +((o?.days || 0) * f + win.length).toFixed(1), oldDays: +((o?.days || 0) * f).toFixed(1), windowDays: win.length, since: [...Object.keys(mem.wxDays), ...Object.keys(mem.days)].sort()[0] || null, halfLifeDays: MEMORY.halfLifeDays, ...(seedD > 0 ? { seed: { from: mem.seed.from, at: mem.seed.at, days: +seedD.toFixed(1), deDays: mem.seed.deDays } } : {}), effects };
 }
-export const compactMemory = (mem) => { const r = (v) => (v === 0 ? 0 : +(+v).toPrecision(6)); const o = mem.old ? { at: mem.old.at, P: mem.old.P.map(r), h: mem.old.h.map(r), n: mem.old.n.map(r), dk: mem.old.dk.map(r), days: r(mem.old.days) } : null; return { v: mem.v, names: [...EFFECTS], upto: mem.upto, old: o, days: mem.days, wxDays: mem.wxDays }; };
+export const compactMemory = (mem) => { const r = (v) => (v === 0 ? 0 : +(+v).toPrecision(6)); const o = mem.old ? { at: mem.old.at, P: mem.old.P.map(r), h: mem.old.h.map(r), n: mem.old.n.map(r), dk: mem.old.dk.map(r), days: r(mem.old.days) } : null; return { v: mem.v, names: [...EFFECTS], upto: mem.upto, old: o, days: mem.days, wxDays: mem.wxDays, ...(mem.seed ? { seed: mem.seed } : {}) }; };
 /** Umgebungsmerkmale, die ins Modell dürfen: genug Gemeinde-Stunden mit Ereignis an genug Tagen (Fenster sel + Gedächtnis prior) */
 // Regel seit 27.11.2026 (Felix): jeder Einfluss geht ins Modell, sobald genug Daten vorliegen (GATES.ctxMinRows Gemeinde-Stunden an ctxMinDays Tagen,
 // Fenster + Gedächtnis); vorher wird er nur passiv gelernt (Gedächtnis, Anzeige). Rückblick 12.–25.11. (Fehler 16,73 %), damals fest aus: Autobahn
@@ -587,6 +590,8 @@ export function ctxActive(R, sel, prior = null) {
 }
 /** Umgebung eines Fensters: Wetter (Gate inkl. Gedächtnis) und eingeschaltete Merkmale */
 export function envOf(R, sel, mem = null, prior = null) {
-  const gate = weatherGate(R, sel, Object.values(mem?.wxDays || {})), ctx = ctxActive(R, sel, prior);
+  const g0 = weatherGate(R, sel, Object.values(mem?.wxDays || {})), ctx = ctxActive(R, sel, prior);
+  // Länder mit Vorwissen aus Deutschland (mem.seed): Wetter gleich im Modell, sofern genug Zeilen Wetter haben – die Wirkungen trägt das Vorwissen
+  const gate = !g0.ok && mem?.seed?.days > 0 && g0.missingShare <= GATES.wxMissingMax ? { ...g0, ok: true, seed: true } : g0;
   return { gate, weather: gate.ok, ctx, on: gate.ok || ctx.length > 0 };
 }

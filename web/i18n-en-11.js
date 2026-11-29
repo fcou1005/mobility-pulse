@@ -150,4 +150,9 @@ export default {
   "fv.learnEta": "It needs {need} completed days with trips, {have} so far. The first plan is expected on {date}; which model fits best is decided after {eval} checked days.",
   "pt.answerNoFeed": "No public transport realtime feed is connected for {name} yet: there is no nationwide open feed without registration. The countries overview shows which countries have public transport.",
   "geo.answerLand": "The surroundings (coverage of residents, accidents, feeder trips, detours) are so far computed only for German municipalities: they need the census, the accident atlas and the geo run on OpenStreetMap.",
+  "fv.envSt.na": "no source in this country",
+  "fv.envExpSeed": " + prior knowledge ({n} h from German municipalities)",
+  "fv.envExpSeed0": "prior knowledge: {n} h, {d} days from German municipalities",
+  "fv.envSeed": "On top comes the prior knowledge of the German forecast on weather and darkness, taken over on {at} ({d} of {de} days of experience): the forecast here does not start from zero, its own days gradually outweigh it.",
+  "fv.envNa": "{n} influences have a source only for German municipalities (DWD severe weather warnings, motorway, roadworks, strikes, events, lecture periods); they are listed below as “no source in this country” and do not count.",
 };
