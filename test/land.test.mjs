@@ -110,7 +110,7 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     assert(it3.length === 6 && it3[0].severity === 'severe', `Stufe aus awareness_level, grün fällt weg (${it3.length})`);
     const c3 = /** @type {Record<string, [number, number]>} */ ({ 1: [51.2, 4.4], 2: [49.97, 20.43], 3: [50.88, 4.7], 4: [65.74, 24.56], 5: [50.85, 4.35] });
     const n3 = WL.nutsNames({ features: [{ properties: { NUTS_ID: 'BE24', CNTR_CODE: 'BE', NAME_LATN: 'Prov. Vlaams-Brabant' } }, { properties: { NUTS_ID: 'BE10', CNTR_CODE: 'BE', NAME_LATN: 'Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest' } }] }, 'BE');
-    const r3 = WL.alertsByAgs(it3.slice(0, 5), c3, { 1: 'BE211', 3: 'BE241', 5: 'BE100' }, n3, { 2: { name: 'Bochnia', lau: '1201011' }, 4: { name: 'Kemi', lau: null } });
+    const r3 = WL.alertsByAgs(it3.slice(0, 5), c3, { 1: 'BE211', 3: 'BE241', 5: 'BE100' }, n3, { 2: { name: 'Bochnia', kreis: '1201' }, 4: { name: 'Kemi', kreis: null } });
     assert(r3.alerts[1]?.[0]?.severity === 'severe' && r3.alerts[2] && r3.alerts[3] && !r3.alerts[5] && r3.alerts[4] && r3.stats.byNuts === 2 && r3.stats.byName === 2 && r3.stats.sea === 1 && r3.stats.unmapped === 0,
       `NUTS 2 über den Anfang, Polen über TERYT, Name als Teil eines NUTS-Namens, Gemeindename, Seegebiet (${JSON.stringify(r3.stats)})`);
     const r4 = WL.alertsByAgs(it3.slice(5), c3, {}, {}, {});
@@ -130,6 +130,10 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   const rows = P.lauRows(csv, 'FR'), r = P.popByName(fc, rows, 'FR');
   { const fs2 = structuredClone(fc); fs2.features[2].properties.pop = 999; fs2.features[2].properties.lau = 'alt'; P.popByName(fs2, rows, 'FR');
     assert(fs2.features[2].properties.pop === null && !('lau' in fs2.features[2].properties), 'zweiter Lauf: Gemeinde ohne Treffer verliert die alte Zahl (sonst übersprang Wikidata sie)'); }
+  { const fk = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: 'a' }, geometry: sq(20.0, 49.9, 0.2) }, { type: 'Feature', properties: { ags: 'b', kreis: 'alt' }, geometry: sq(21.0, 49.9, 0.2) }] };
+    const pt = (t, lon, lat) => ({ t: { value: t }, c: { value: `Point(${lon} ${lat})` } });
+    const rk = P.kreisByPoints(fk, { results: { bindings: [pt('1201011', 20.05, 49.95), pt('1201022', 20.1, 49.95), pt('1263011', 20.15, 50.05), pt('x', 21.1, 50)] } });
+    assert(fk.features[0].properties.kreis === '1201' && !('kreis' in fk.features[1].properties) && rk.set === 1, `Kreisschlüssel Polen: Mehrheit der TERC-Punkte in der Fläche, ohne Punkt kein alter Wert (${JSON.stringify(rk)})`); }
   assert(fc.features[0].properties.lau === "75056", `LAU-Schlüssel je Gemeinde (${fc.features[0].properties.lau})`);
   assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && fc.features[3].properties.pop === 2133111 && r.matched === 3,
     `LAU: Name, bei gleichem Namen die passende Fläche (Saint-Martin ${fc.features[1].properties.pop}), ohne Treffer null`);

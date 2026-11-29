@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/boundaries.schema.json",
  "title": "boundaries/ – Gemeindegrenzen je Land",
  "description": "index.json mit Ländern und Begrenzungsrahmen je Gemeinde; <Land>.json als GeoJSON-FeatureCollection (BKG VG250, dl-de/by-2-0).",
- "x-version": "1.1",
+ "x-version": "1.2",
  "$defs": {
   "index": {
    "type": "object",
@@ -120,7 +120,11 @@
          },
          "lau": {
           "type": "string",
-          "description": "Länder: Gemeindeschlüssel der LAU 2021 (Eurostat GISCO), wo die Gemeinde über den Namen gefunden wurde; Polen: TERYT (die ersten vier Ziffern = Kreis, für MeteoAlarm)"
+          "description": "Länder: Gemeindeschlüssel der LAU 2021 (Eurostat GISCO), wo die Gemeinde über den Namen gefunden wurde"
+         },
+         "kreis": {
+          "type": "string",
+          "description": "Länder: Kreisschlüssel für die Wetterwarnungen (MeteoAlarm EMMA_ID); Polen: TERYT-Kreis aus dem TERC der Gemeinde (Wikidata P1653)"
          }
         }
        },

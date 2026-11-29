@@ -102,6 +102,9 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
         // Gemeinden ohne Namenstreffer: Wikidata über die Lage (Fehler lassen den LAU-Stand stehen)
         if (wd && r.matched + r.merged < r.total) try { const w = P.popByPoints(fc, await wdGet(), { onlyMissing: true }); r = { ...r, wikidata: w.matched, pop: r.pop + w.pop }; source = [source, P.POP.wdSource].filter(Boolean).join('; '); } catch (e) { wdError = /** @type {any} */ (e).message; log(`Einwohner (Wikidata): ${wdError} – in 6 Stunden erneut`); }
       }
+      // Kreisschlüssel für MeteoAlarm (Polen: TERC aus Wikidata), Fehler lassen die Einwohner stehen
+      const kq = /** @type {any} */ (P.POP.kreis)[cc]; let kreis = null;
+      if (kq) try { kreis = P.kreisByPoints(fc, await getJson(`${process.env.LAND_POP_WD || P.POP.wikidata}?format=json&query=${encodeURIComponent(kq)}`, 120000, 30e6)); log(`Kreisschlüssel: ${kreis.set} von ${kreis.total} Gemeinden (${kreis.points} Punkte)`); } catch (e) { log(`Kreisschlüssel: ${/** @type {any} */ (e).message}`); }
       await put(GRENZEN, gzipSync(JSON.stringify(fc)));
       meta.pop = { v: P.POP.v, source, at: now, triedAt: now, triedV: P.POP.v, ...r, error: null, wdError };
       log(`Einwohner: ${r.matched + r.merged + (r.wikidata || 0)} von ${r.total} Gemeinden (${r.merged} zusammengelegt, ${r.wikidata || 0} aus Wikidata), zusammen ${r.pop}`);
