@@ -71,6 +71,7 @@ export async function run(ctx) {
       if (a >= 0 && b > a) lines.splice(a + 2, b - a - 2,
         `- Gemeindegrenzen: ${md(ctx.boundaries?.attribution || 'geoBoundaries (www.geoboundaries.org)')} – Lizenz je Land laut geoBoundaries (gbOpen, offene Lizenzen), siehe \`land.json\`.`,
         '- Feiertage und Schulferien (`calendar.json`): OpenHolidays API (ODbL 1.0, https://www.openholidaysapi.org); Länder, die OpenHolidays nicht führt: Nager.Date (MIT, https://date.nager.at, nur Feiertage); Japan: Cabinet Office (syukujitsu.csv).',
+        '- Einwohner je Gemeinde: Eurostat GISCO LAU 2021 (Einwohner 2021, © EuroGeographics für die Verwaltungsgrenzen), Japan: Wikidata (CC0).',
         ...(process.env.WARN_LAND ? ['- Wetterwarnungen (`incidents/<Tag>.json`, Merkmal warn): MeteoAlarm (EUMETNET, CC BY 4.0, https://meteoalarm.org), Gebiete NUTS 3: Eurostat GISCO (© EuroGeographics).'] : []),
         '- Wetter-Cache (`weather/<Tag>.json`): Open-Meteo (CC BY 4.0, https://open-meteo.com), stündlich je 1°-Zelle; die freie Schnittstelle ist nur für nicht kommerzielle Nutzung.',
         ...(process.env.OEPNV !== '0' && process.env.OEPNV_SOURCE ? [`- ÖPNV-Echtzeit und Haltestellen (\`incidents/<Tag>.json\`, \`oepnv/\`): ${md(process.env.OEPNV_SOURCE)}.`] : []),

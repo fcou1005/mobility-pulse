@@ -94,5 +94,21 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   assert(alerts[91000001]?.[0]?.severity === 'moderate' && alerts[93072336]?.[0]?.severity === 'severe' && !alerts[90000009] && stats.byPolygon === 1 && stats.byNuts === 1 && stats.unmapped === 1, `Gemeinden: Polygon und NUTS 3, EMMA_ID ohne Fläche (${JSON.stringify(stats)})`);
   assert(WL.WARN_LAND.slug.FR === 'france' && WL.WARN_LAND.nutsCc.GB === 'UK' && !(/** @type {any} */ (WL.WARN_LAND.slug)).JP, 'Länder mit MeteoAlarm (ohne Japan)');
 }
+{ // Einwohner je Gemeinde (29.11.2026): LAU 2021 über Namen und Fläche, Wikidata über die Lage
+  const P = await import('../lib/pulse-land-pop.js');
+  const sq = (lon, lat, d) => ({ type: 'Polygon', coordinates: [[[lon, lat], [lon + d, lat], [lon + d, lat + d], [lon, lat + d], [lon, lat]]] });
+  const fc = { type: 'FeatureCollection', features: [
+    { type: 'Feature', properties: { ags: '1', name: 'Paris' }, geometry: sq(2.25, 48.82, 0.1) },
+    { type: 'Feature', properties: { ags: '2', name: 'Saint-Martin' }, geometry: sq(5.0, 45.0, 0.05) },
+    { type: 'Feature', properties: { ags: '3', name: 'Ville-sans-LAU' }, geometry: sq(6.0, 45.0, 0.05) }] };
+  const csv = 'GISCO_ID,CNTR_CODE,LAU_ID,LAU_NAME,POP_2021,POP_DENS_2021,AREA_KM2,YEAR\nFR_75056,FR,"75056",Paris,2133111,20000,81.4,2021\nFR_1,FR,"1",Saint-Martin,800,10,80,2021\nFR_2,FR,"2",Saint-Martin,1200,50,22,2021\nAT_1,AT,"1","Wien, Stadt",1900000,4000,414,2021';
+  const rows = P.lauRows(csv, 'FR'), r = P.popByName(fc, rows, 'FR');
+  assert(rows.length === 3 && fc.features[0].properties.pop === 2133111 && fc.features[1].properties.pop === 1200 && fc.features[2].properties.pop === null && r.matched === 2,
+    `LAU: Name, bei gleichem Namen die passende Fläche (Saint-Martin ${fc.features[1].properties.pop}), ohne Treffer null`);
+  const fj = { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { ags: '9', name: 'Tokyo' }, geometry: sq(139.6, 35.5, 0.3) }] };
+  const wd = { results: { bindings: [{ pop: { value: '900000' }, coord: { value: 'Point(139.7 35.6)' } }, { pop: { value: '100000' }, coord: { value: 'Point(139.75 35.7)' } }, { pop: { value: '5000' }, coord: { value: 'Point(140.5 36.0)' } }] } };
+  const rw = P.popByPoints(fj, wd);
+  assert(fj.features[0].properties.pop === 1000000 && rw.points === 3 && rw.inside === 2 && /wd:Q5327704/.test(P.wdQuery(P.POP.wdClasses.JP)), 'Wikidata: Gemeinden über die Lage summiert (Tokio = Summe der Bezirke)');
+}
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;

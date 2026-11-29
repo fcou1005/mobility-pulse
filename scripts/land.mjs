@@ -10,10 +10,11 @@
 import { readFile, writeFile, mkdir, readdir, rm, stat, copyFile, rename, open } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import path from 'node:path';
 import * as L from '../lib/pulse-land.js';
 import * as W from '../lib/pulse-welt.js';
+import * as P from '../lib/pulse-land-pop.js';
 import * as SV from '../lib/pulse-schema.js';
 import { LAND_ZONES } from '../lib/pulse-zone.js';
 import { fetchLimited } from '../lib/pulse-core.js';
@@ -84,6 +85,24 @@ if (gb && (gAge > L.LAND.refreshDays * 86400e3 || (pickOld && existsSync(GRENZEN
   } catch (e) { const msg = /** @type {any} */ (e).message; meta.boundaries = { ...(meta.boundaries || {}), error: msg }; errors.push(`Grenzen: ${msg}`); log(`Grenzen nicht geladen: ${msg}`); }
 }
 
+// 3b. Einwohner je Gemeinde (lib/pulse-land-pop.js, 29.11.2026): Europa aus LAU 2021 (Eurostat GISCO) über den Namen, Japan aus Wikidata über die Lage;
+// monatlich und nach neuen Grenzen, nach einem Fehlschlag frühestens nach 6 Stunden wieder. properties.pop der Grenzen → Gemeinden mit Einwohnerzahl
+{
+  const pm = meta.pop || {}, due = pm.v !== P.POP.v || now - (pm.at || 0) > P.POP.refreshDays * 86400e3 || (meta.boundaries?.at || 0) > (pm.at || 0);
+  if (process.env.LAND_POP !== '0' && existsSync(GRENZEN) && due && now - (pm.triedAt || 0) > 6 * 3600e3) {
+    meta.pop = { ...pm, triedAt: now };
+    try {
+      const fc = JSON.parse(gunzipSync(await readFile(GRENZEN)).toString('utf8')), wd = /** @type {any} */ (P.POP.wdClasses)[cc];
+      let r = null, source = '';
+      if (wd) { r = P.popByPoints(fc, await getJson(`${process.env.LAND_POP_WD || P.POP.wikidata}?format=json&query=${encodeURIComponent(P.wdQuery(wd))}`, 120000, 30e6)); source = P.POP.wdSource; }
+      else { const rows = P.lauRows(await fetchLimited(process.env.LAND_POP_CSV || P.POP.lauCsv, { timeout: 120000, max: 40e6, headers: { 'user-agent': UA } }), cc); if (!rows.length) throw new Error('Land nicht in LAU 2021'); r = P.popByName(fc, rows, cc); source = P.POP.lauSource; }
+      await put(GRENZEN, gzipSync(JSON.stringify(fc)));
+      meta.pop = { v: P.POP.v, source, at: now, triedAt: now, ...r, error: null };
+      log(`Einwohner: ${r.matched + r.merged} von ${r.total} Gemeinden (${r.merged} zusammengelegt), zusammen ${r.pop}`);
+    } catch (e) { const msg = /** @type {any} */ (e).message; meta.pop = { ...meta.pop, error: msg }; log(`Einwohner nicht geladen: ${msg}`); }
+  }
+}
+
 // 4. Sammler (eigener Prozess, niedrigere Priorität als der deutsche Lauf; nach der Frist beendet). Protokoll in TRACK/sammler.log.
 const env = {
   PATH: process.env.PATH, HOME: process.env.HOME, TMPDIR: process.env.TMPDIR, LANG: process.env.LANG, GITHUB_SHA: process.env.GITHUB_SHA, GITHUB_REPOSITORY: process.env.GITHUB_REPOSITORY,
@@ -133,7 +152,7 @@ const munis = Object.values(latest?.municipalities || {}).filter((/** @type {any
 const ops = new Set(munis.flatMap((/** @type {any} */ m) => Object.keys(m.operators || {})));
 const types = Object.fromEntries(Object.entries(latest?.totals || {}).map(([k, v]) => [k, +(/** @type {any} */ (v)?.available) || 0]).filter(([, v]) => +v > 0));
 const byStatus = latest?.counts?.byStatus || {};
-await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, boundaries: meta.boundaries || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays, ms: Date.now() - t0, errors, log: logTail }));
+await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, boundaries: meta.boundaries || null, pop: meta.pop || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays, ms: Date.now() - t0, errors, log: logTail }));
 /** ÖPNV im Länder-Überblick: Quelle und Städte mit Halten heute (oepnv/index.json), null ohne Feed */
 async function ptSummary() {
   const f = L.OEPNV_LAND[cc]; if (!f || process.env.LAND_OEPNV === '0') return null;
