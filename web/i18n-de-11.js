@@ -154,5 +154,6 @@ export default {
   "fv.envExpSeed": " + Vorwissen ({n} Std. aus deutschen Gemeinden)",
   "fv.envExpSeed0": "Vorwissen: {n} Std. {d} Tage aus deutschen Gemeinden",
   "fv.envSeed": "Dazu kommt das Vorwissen der deutschen Prognose zu Wetter und Dunkelheit, übernommen am {at} ({d} von {de} Tagen Erfahrung): so fängt die Prognose hier nicht bei null an, eigene Tage überstimmen es nach und nach.",
-  "fv.envNa": "{n} Einflüsse haben nur für deutsche Gemeinden eine Quelle (Unwetterwarnungen des DWD, Autobahn, Baustellen, Streiks, Veranstaltungen, Vorlesungszeiten); sie stehen unten als „keine Quelle im Land“ und zählen nicht mit.",
+  "fv.envNa": "{n} Einflüsse haben nur für deutsche Gemeinden eine Quelle (zum Beispiel Autobahn, Baustellen, Streiks, Vorlesungszeiten); sie stehen unten als „keine Quelle im Land“ und zählen nicht mit.",
+  "fv.env.warnLand": "Wetterwarnung des nationalen Wetterdienstes über MeteoAlarm (ab Gelb, „moderate“)",
 };

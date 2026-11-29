@@ -154,5 +154,6 @@ export default {
   "fv.envExpSeed": " + prior knowledge ({n} h from German municipalities)",
   "fv.envExpSeed0": "prior knowledge: {n} h, {d} days from German municipalities",
   "fv.envSeed": "On top comes the prior knowledge of the German forecast on weather and darkness, taken over on {at} ({d} of {de} days of experience): the forecast here does not start from zero, its own days gradually outweigh it.",
-  "fv.envNa": "{n} influences have a source only for German municipalities (DWD severe weather warnings, motorway, roadworks, strikes, events, lecture periods); they are listed below as “no source in this country” and do not count.",
+  "fv.envNa": "{n} influences have a source only for German municipalities (for example motorway, roadworks, strikes, lecture periods); they are listed below as “no source in this country” and do not count.",
+  "fv.env.warnLand": "Weather warning of the national weather service via MeteoAlarm (from yellow, “moderate”)",
 };

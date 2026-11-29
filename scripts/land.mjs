@@ -47,13 +47,17 @@ await copyFile(SOURCES, path.join(DATA, 'sources.json'));
 
 // 2. Feiertage → calendar.json (einmal je Tag; Japan: Kabinettsamt, sonst OpenHolidays, wo das Land dort geführt wird)
 const CAL = path.join(DATA, 'calendar.json');
-if (process.env.LAND_HOLIDAYS !== '0' && await ageMs(CAL) > 20 * 3600e3) {
+if (process.env.LAND_HOLIDAYS !== '0' && (await ageMs(CAL) > 20 * 3600e3 || !(await rdJson(CAL))?.national)) { // ohne national: Kalender vor den Schulferien (29.11.2026)
   const mid = Date.now(), iso = (/** @type {number} */ t) => new Date(t).toISOString().slice(0, 10), from = iso(mid - 400 * 86400e3), to = iso(mid + 400 * 86400e3);
   try {
     let days = null, source = '';
     if (cc === 'JP') { days = W.holidaysJapan(await fetchLimited(W.HOLIDAY_SOURCES.jp, { timeout: 30000, max: 2e6, headers: { 'user-agent': UA } })); source = `Cabinet Office Japan (${W.HOLIDAY_SOURCES.jp})`; }
     else if (W.OPENHOLIDAYS.includes(cc)) { days = W.holidaysOpen(await getJson(`${W.HOLIDAY_SOURCES.openholidays}/PublicHolidays?countryIsoCode=${cc}&languageIsoCode=EN&validFrom=${from}&validTo=${to}`, 30000, 5e6)); source = 'OpenHolidays API (ODbL), landesweite Feiertage'; }
-    if (days?.length) { await put(CAL, L.calendarDoc(days, { from, to, at: now, source })); log(`Feiertage: ${days.length}`); }
+    else { const ys = [...new Set([from, to, iso(mid)].map(d => d.slice(0, 4)))].sort(), all = []; for (const y of ys) { const j = await getJson(`${W.HOLIDAY_SOURCES.nager}/api/v3/PublicHolidays/${y}/${cc}`, 30000, 2e6); if (Array.isArray(j)) all.push(...j); }
+      days = W.holidaysNager(all, cc); source = `Nager.Date (MIT, ${W.HOLIDAY_SOURCES.nager}), landesweite Feiertage${cc === 'GB' ? ' (England)' : ''}`; } // Länder ohne OpenHolidays (29.11.2026)
+    // Schulferien (OpenHolidays, wo geführt): Fehler lassen die Feiertage stehen
+    let school = []; if (W.OPENHOLIDAYS.includes(cc)) try { school = W.schoolDaysOpen(await getJson(`${W.HOLIDAY_SOURCES.openholidays}/SchoolHolidays?countryIsoCode=${cc}&languageIsoCode=EN&validFrom=${from}&validTo=${to}`, 30000, 10e6)); if (school.length) source += ', Schulferien (Tag, an dem mindestens die Hälfte der Gebiete Ferien hat)'; } catch (e) { log(`Schulferien: ${/** @type {any} */ (e).message}`); }
+    if (days?.length) { await put(CAL, L.calendarDoc(days, { from, to, at: now, source, school })); log(`Feiertage: ${days.length}, Schulferientage: ${school.length}`); }
   } catch (e) { errors.push(`Feiertage: ${/** @type {any} */ (e).message}`); }
 }
 
@@ -87,6 +91,7 @@ const env = {
   WEATHER_URL: process.env.LAND_WEATHER ?? 'https://api.open-meteo.com', WEATHER_API: 'openmeteo', WEATHER_EVERY_MIN: '180', WEATHER_CELL: '1',
   DATA_DIR: DATA, TRACK_DIR: TRACK, SOURCES_FILE: SOURCES, BOUNDARIES: existsSync(GRENZEN) ? GRENZEN : path.join(TRACK, 'keine-grenzen.json'), MP_LAND: cc,
   HISTORY_DAYS: String(L.LAND.historyDays), CONCURRENCY: process.env.LAND_CONCURRENCY || '6', SPLIT_MIN_FLEET: '50', FEED_MIN_FLEET: '50', STATION_TRIPS: '1', // Leihräder an Stationen ohne Fahrzeugliste: Fahrten aus der Stationsbilanz (lib/pulse-track-run.js)
+  WARN_LAND: process.env.LAND_WARN === '0' ? '' : cc, // Wetterwarnungen von MeteoAlarm, wo das Land dort geführt wird (lib/pulse-warn-land.js)
   MEMORY_SEED_DIR: path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data')), // Vorwissen der deutschen Prognose für Wetter und Dunkelheit (lib/pulse-forecast-seed.js)
   SKIP_CONTEXT: '1', // Umgebung aus OpenStreetMap (Overpass) nur für Deutschland: 32 Länder je Lauf wären zu viele Abfragen
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)

@@ -63,5 +63,36 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     { cwd: new URL('..', import.meta.url).pathname, env: { ...process.env, MP_LAND: 'JP' }, encoding: 'utf8' });
   assert(r.stdout.trim() === JSON.stringify(['JP', 'Asia/Tokyo', 'laender/JP/', true, false, '2026-11-29']), `MP_LAND=JP: Zone, Datenwurzel, Bereich Japan, Ortstag Tokio (${r.stdout.trim() || r.stderr.slice(0, 200)})`);
 }
+{ // Schulferien (OpenHolidays) und Kalender des Landes (29.11.2026)
+  const W = await import('../lib/pulse-welt.js');
+  const sch = W.schoolDaysOpen([{ startDate: '2026-12-19', endDate: '2027-01-03', nationwide: true }, { startDate: '2027-02-06', endDate: '2027-02-08', nationwide: false, subdivisions: [{ code: 'FR-A' }] },
+    { startDate: '2027-02-13', endDate: '2027-02-14', nationwide: false, subdivisions: [{ code: 'FR-B' }, { code: 'FR-C' }] }]);
+  assert(sch.includes('2026-12-24') && sch.includes('2027-01-03') && !sch.includes('2027-02-07') && sch.includes('2027-02-13'), `Schulferien: landesweit und ab der Hälfte der Gebiete (${sch.length} Tage)`);
+  const cal = L.calendarDoc(['2026-12-25'], { from: '2026-12-01', to: '2027-03-01', school: sch });
+  assert(cal.national && dayType('2026-12-25', null, cal) === 'H' && dayType('2026-12-23', null, cal) === 'F' && dayType('2027-02-10', null, cal) === 'W', 'Kalender des Landes: Feiertag H, Ferientag F auch ohne Bundesland, sonst Werktag');
+  const ng = W.holidaysNager([{ date: '2026-12-25', global: true, counties: null }, { date: '2026-08-31', global: false, counties: ['GB-ENG', 'GB-WLS', 'GB-NIR'] }, { date: '2026-08-03', global: false, counties: ['GB-SCT'] }, { date: 'x' }], 'GB');
+  assert(ng.join() === '2026-08-31,2026-12-25', `Nager.Date: landesweit, in Großbritannien dazu England (${ng.join()})`);
+  const old = L.calendarDoc(['2026-12-25'], { from: '2026-12-01', to: '2027-03-01' }); delete old.national;
+  assert(dayType('2026-12-23', null, old) === 'W' && dayType('2026-12-25', null, old) === 'H', 'ohne national: wie bisher (nur Feiertage über alle Länder)');
+}
+{ // Wetterwarnungen über MeteoAlarm (29.11.2026)
+  const WL = await import('../lib/pulse-warn-land.js'), now = Date.parse('2026-11-29T10:00:00Z');
+  const json = { warnings: [
+    { alert: { status: 'Actual', msgType: 'Alert', info: [{ language: 'en-GB', severity: 'Moderate', onset: '2026-11-29T12:00:00+00:00', expires: '2026-11-29T18:00:00+00:00', parameter: [{ valueName: 'awareness_type', value: '1; Wind' }], area: [{ areaDesc: 'Box', polygon: ['52.0,4.0 52.0,5.0 53.0,5.0 53.0,4.0 52.0,4.0'] }] }] } },
+    { alert: { status: 'Actual', msgType: 'Alert', info: [{ language: 'fr-FR', severity: 'Severe', onset: '2026-11-29T06:00:00+00:00', expires: '2026-11-30T06:00:00+00:00', area: [{ areaDesc: 'Paris', geocode: [{ valueName: 'NUTS3', value: 'FR101' }] }] }] } },
+    { alert: { status: 'Actual', msgType: 'Cancel', info: [{ severity: 'Severe', area: [] }] } },
+    { alert: { status: 'Actual', msgType: 'Alert', info: [{ severity: 'Minor', expires: '2026-11-28T00:00:00+00:00', area: [] }] } },
+    { alert: { status: 'Actual', msgType: 'Alert', info: [{ severity: 'Moderate', area: [{ areaDesc: 'X', geocode: [{ valueName: 'EMMA_ID', value: 'NO001' }] }] }] } }] };
+  const items = WL.parseMeteoalarm(json, now);
+  const pts = WL.parseMeteoalarm({ warnings: [{ alert: { status: 'Actual', msgType: 'Alert', info: [{ severity: 'Moderate', area: [{ polygon: ['41.9,8.6', '41.9,9.4', '42.6,9.4', '42.6,8.6'] }] }] } }] }, now);
+  assert(pts[0]?.rings[0]?.length === 4, 'MeteoAlarm: Polygon als Liste einzelner Punkte wird ein Ring');
+  assert(items.length === 3 && items[0].kind === 'Wind' && items[0].severity === 'moderate' && items[0].rings[0].length === 5, `MeteoAlarm: aufgehobene und abgelaufene fallen weg (${items.length} Meldungen)`);
+  const fc = { features: [{ properties: { NUTS_ID: 'FR101', CNTR_CODE: 'FR' }, geometry: { type: 'Polygon', coordinates: [[[2.2, 48.8], [2.5, 48.8], [2.5, 48.95], [2.2, 48.95], [2.2, 48.8]]] } }] };
+  const centers = /** @type {Record<string, [number, number]>} */ ({ 91000001: [52.37, 4.9], 93072336: [48.86, 2.35], 90000009: [43.3, 5.4] }), nuts = WL.nutsOf(centers, fc, 'FR');
+  assert(nuts[93072336] === 'FR101' && !nuts[90000009], 'NUTS 3: Gemeinde-Schwerpunkt in der Fläche');
+  const { alerts, stats } = WL.alertsByAgs(items, centers, nuts);
+  assert(alerts[91000001]?.[0]?.severity === 'moderate' && alerts[93072336]?.[0]?.severity === 'severe' && !alerts[90000009] && stats.byPolygon === 1 && stats.byNuts === 1 && stats.unmapped === 1, `Gemeinden: Polygon und NUTS 3, EMMA_ID ohne Fläche (${JSON.stringify(stats)})`);
+  assert(WL.WARN_LAND.slug.FR === 'france' && WL.WARN_LAND.nutsCc.GB === 'UK' && !(/** @type {any} */ (WL.WARN_LAND.slug)).JP, 'Länder mit MeteoAlarm (ohne Japan)');
+}
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;

@@ -7,6 +7,7 @@ import * as T from '../../lib/pulse-track.js';
 import * as E from '../../lib/pulse-econ.js';
 import * as CX from '../../lib/pulse-context.js';
 import * as TR from '../../lib/pulse-train.js';
+import * as WL from '../../lib/pulse-warn-land.js';
 
 export async function run(ctx) {
   const { DATA, fetchJson, log, muniOut, now } = ctx;
@@ -103,5 +104,28 @@ export async function run(ctx) {
           await writeIncidents(docs); log(`Warnungen (DWD): ${Object.values(alerts).reduce((a, l) => a + l.length, 0)} aktiv in ${Object.keys(alerts).length} Zellen, ${n} Gemeinde-Stunden neu${afails ? `, ${afails} Abrufe ohne Antwort` : ''}`); }
       } catch (e) { log(`Wetter: ${e.message} – alte Dateien bleiben`); }
     }
+  }
+  // Länder (scripts/land.mjs → WARN_LAND): Wetterwarnungen von MeteoAlarm je Lauf (eine Anfrage), Gebiete per Polygon oder NUTS 3 (lib/pulse-warn-land.js)
+  const wl = process.env.WARN_LAND, slug = wl ? WL.WARN_LAND.slug[/** @type {keyof typeof WL.WARN_LAND.slug} */ (wl)] : null;
+  if (slug && ctx.boundaries) {
+    try {
+      /** @type {Record<string, [number, number]>} */ const centers = {}; for (const [ags, m] of Object.entries(muniOut)) if (m.c && Number.isFinite(m.c[0]) && Number.isFinite(m.c[1]) && Object.values(m.operators || {}).length) centers[ags] = [m.c[0], m.c[1]];
+      // NUTS 3 je Gemeinde: einmal je WARN_LAND.nutsDays, oder wenn Gemeinden dazukommen (Zwischenspeicher, nicht veröffentlicht)
+      const nf = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, 'nuts3.json') : null; let nuts = null;
+      try { nuts = nf && existsSync(nf) ? JSON.parse(await readFile(nf, 'utf8')) : null; } catch { nuts = null; }
+      const missing = Object.keys(centers).filter(a => !(a in (nuts?.map || {}))).length;
+      if (!nuts || now - (nuts.at || 0) > WL.WARN_LAND.nutsDays * 86400e3 || (missing > 0 && now - (nuts.at || 0) > 86400e3)) {
+        const g = await fetchJson(process.env.WARN_NUTS_URL || WL.WARN_LAND.nuts);
+        if (g.ok && g.json?.features) { const map = WL.nutsOf(centers, g.json, wl); for (const a of Object.keys(centers)) if (!(a in map)) map[a] = null; nuts = { at: now, map }; if (nf) await writeFile(nf, JSON.stringify(nuts)); }
+        else log(`Warnungen: NUTS-Gebiete nicht geladen (${g.error || `HTTP ${g.status}`})`);
+      }
+      const r = await fetchJson(`${process.env.WARN_URL || WL.WARN_LAND.api}${slug}`);
+      if (!r.ok) throw new Error(r.error || `HTTP ${r.status}`);
+      const items = WL.parseMeteoalarm(r.json, now), { alerts, stats } = WL.alertsByAgs(items, centers, Object.fromEntries(Object.entries(nuts?.map || {}).filter(([, v]) => v)));
+      const ids = Object.fromEntries(Object.keys(alerts).map(a => [a, a])), docs = await incidentDocs([T.dayOf(now - 3 * 3600e3), T.dayOf(now), T.dayOf(now + 86400e3), T.dayOf(now + 2 * 86400e3)]), n = CX.addAlerts(docs, alerts, ids, now);
+      for (const d of docs.values()) d.sources.warn = { at: new Date(now).toISOString(), src: 'meteoalarm', items: stats.items };
+      await writeIncidents(docs);
+      log(`Warnungen (MeteoAlarm): ${stats.items} Meldungen, ${stats.byPolygon} per Polygon, ${stats.byNuts} per NUTS 3, ${stats.unmapped} ohne Gebiet; ${Object.keys(alerts).length} Gemeinden, ${n} Gemeinde-Stunden neu`);
+    } catch (e) { log(`Warnungen (MeteoAlarm): ${e.message} – übersprungen`); }
   }
 }

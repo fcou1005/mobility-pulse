@@ -14,6 +14,8 @@ import * as FB from '../../lib/pulse-fehlbestand.js';
 import * as PG from '../../lib/pulse-oepnv-prog.js';
 import { bridgeEntries } from '../../lib/pulse-econ.js';
 import { LAND } from '../../lib/pulse-zone.js';
+import { WARN_LAND } from '../../lib/pulse-warn-land.js';
+const WARN_OK = !!process.env.WARN_LAND && !!WARN_LAND.slug[/** @type {keyof typeof WARN_LAND.slug} */ (process.env.WARN_LAND)]; // Länder mit MeteoAlarm
 
 export async function run(ctx) {
   const { DATA, ROOT, fetchJson, latest, log, now } = ctx;
@@ -82,7 +84,7 @@ export async function run(ctx) {
             const seed = process.env.MEMORY_SEED_DIR ? (await rd(path.join(process.env.MEMORY_SEED_DIR, FC.FAMILY_DIR[fam], 'log.json')).catch(() => null))?.memory ?? null : null;
             const t0 = Date.now(), res = FC.runForecast({ docs: fdocs, calendar, weather, weatherFc, breaks: calibBreaks, incidents, curated: curatedAll, prevLog: await rd(fG), prevSeries: await rd(fS), now, exclude: red, ext, pending, pendingFrom, family: fam === 'micro' ? null : fam, pt: ptIn, outages, ptRisk, seed });
             // Länder: Einflüsse ohne Quelle im Land (nur Deutschland) – die Seite zeigt sie als „nicht erfasst“ statt als 0 Stunden, 0 Tage, 0 %
-            if (LAND !== 'DE') res.latest.env = { ...res.latest.env, na: [...FC.DE_ONLY_CTX, ...(process.env.OEPNV === '0' ? ['ptOut', 'ptRisk'] : [])] };
+            if (LAND !== 'DE') res.latest.env = { ...res.latest.env, na: [...FC.DE_ONLY_CTX.filter(k => !(k === 'warn' && WARN_OK)), ...(process.env.OEPNV === '0' ? ['ptOut', 'ptRisk'] : [])] };
             if (chronos) CH.chronosSeries(res.series, chronos); // Linie „Chronos-2“ im Verlauf (Feld c)
             if (chronos) res.latest.external = { chronos: { model: chronos.model, package: chronos.package ?? null, at: chronos.at, ranAt: chronos.ranAt ?? null, runSec: chronos.runSec ?? null, from: chronos.from, hours: chronos.hours, groups: Object.keys(chronos.groups).length, minStarts: CH.CHRONOS.minStarts } };
             await mkdir(fdir, { recursive: true });

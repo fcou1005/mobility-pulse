@@ -5,6 +5,7 @@ import { groupPlaces, DEFAULTS as OPS } from './pulse-ops.js';
 import { VEHICLE_TYPE_LABEL, familyOf } from './pulse-core.js';
 import { toCsv } from './pulse-report.js';
 import { homeView } from './home-view.js';
+import { LAND } from './pulse-zone.js';
 import { t, tMap, lang, dateFmt, numFmt, fcReason } from './i18n.js';
 import { mapKeys } from './mapkeys.js';
 import { fj, DEMAND_DAYS, FAM, MODEL_COLOR, MODEL_ORDER, SPOT_ROWS, TZ, accRows, allTag, blendTxt, ensTxt, dayTxt, famNow, head, loadDemand, loadFleet, loadGroups, mature, modelName, n0, n1, pc, raceOf, setFam, setLastRated, sg, sum, tile } from './forecast-data.js';
@@ -172,7 +173,7 @@ export function envHtml(ctx, L, { title = true } = {}) {
   // Länder: übernommene Erfahrung der deutschen Prognose (seedN, seedDays) getrennt von der eigenen
   const exp = (r) => (r.st === 'na' ? '–' : r.seedN > 0 ? (r.n > 0 ? `${t('fv.envExp', { n: n0(r.n), d: n1(r.days) })}${t('fv.envExpSeed', { n: n0(r.seedN) })}` : t('fv.envExpSeed0', { n: n0(r.seedN), d: n1(r.seedDays) }))
     : r.prior && !(r.n > 0) ? t('fv.envExpPrior0') : `${t('fv.envExp', { n: n0(r.n), d: n1(r.days) })}${r.prior ? t('fv.envExpPrior') : ''}`);
-  const byK = new Map(rows.map(r => [r.k, r])), row = (r) => `<tr><td class="wrap">${t(`fv.env.${r.k}`)}</td><td class="n">${fx(r.f)}</td><td class="n mh">${r.lo == null ? '–' : `${fx(r.lo)} – ${fx(r.hi)}`}</td><td class="n mh">${exp(r)}</td><td>${stateCell(r)}</td></tr>`;
+  const byK = new Map(rows.map(r => [r.k, r])), row = (r) => `<tr><td class="wrap">${t(LAND !== 'DE' && r.k === 'warn' ? 'fv.env.warnLand' : `fv.env.${r.k}`)}</td><td class="n">${fx(r.f)}</td><td class="n mh">${r.lo == null ? '–' : `${fx(r.lo)} – ${fx(r.hi)}`}</td><td class="n mh">${exp(r)}</td><td>${stateCell(r)}</td></tr>`;
   // Temperatur zusammen: Faktor gegenüber 10 °C bei konkreten Temperaturen (Merkmale wie im Modell, FC.wxFeatures; ohne Regen, Wind, Dunkelheit)
   const curve = tempCurve(M?.effects), curveRow = curve ? `<tr><td colspan="5" class="wrap fv-sub" style="margin:0">${t('fv.envTempCurve', { list: curve.map(([tc, f]) => `${String(tc).replace('-', '−')} °C ${fx(f)}`).join(', ') })}</td></tr>` : '';
   const body = envGroups(rows.map(r => r.k)).map(([g, ks]) => `<tbody><tr><th colspan="5" scope="rowgroup" class="fv-grp">${t(`fv.envGrp.${g}`)}</th></tr>${ks.map(k => row(byK.get(k))).join('')}${g === 'temp' ? curveRow : ''}</tbody>`).join('');
