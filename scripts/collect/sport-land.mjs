@@ -7,7 +7,7 @@ import path from 'node:path';
 import * as C from '../../lib/pulse-core.js';
 import * as CX from '../../lib/pulse-context.js';
 import { LAND } from '../../lib/pulse-zone.js';
-import { FOOTBALL, clubIndex, clubQuery, footballRows, footballSeason, footballVenues } from '../../lib/pulse-sport-land.js';
+import { FOOTBALL, clubIndex, clubQuery, clubSearchQuery, footballRows, footballSeason, footballVenues, teamTokens } from '../../lib/pulse-sport-land.js';
 
 export async function runLandSport(ctx) {
   const { DATA, UA, log, now } = ctx, sf = path.join(DATA, 'sport.json'), base = process.env.FOOTBALL_URL ?? FOOTBALL.base, wd = process.env.FOOTBALL_WD ?? 'https://query.wikidata.org/sparql';
@@ -30,12 +30,25 @@ export async function runLandSport(ctx) {
       catch (e) { log(`Sport Vereine (Wikidata): ${e?.message || e}`); }
     }
     rows = rows.filter(x => x[2] >= now - CX.SPORT.pastDays * 86400e3 && x[2] <= now + CX.SPORT.keepAheadDays * 86400e3).sort((a, b) => a[2] - b[2] || String(a[0]).localeCompare(String(b[0])));
-    const idx = clubs.map(c => ({ ...c, keys: new Set(c.keys) })), agsAt = (lat, lon) => (ctx.index ? C.assignMunicipality(ctx.index, lat, lon)?.ags ?? null : null);
-    const fv = footballVenues(rows, idx, agsAt, LAND);
+    const agsAt = (lat, lon) => (ctx.index ? C.assignMunicipality(ctx.index, lat, lon)?.ags ?? null : null);
+    // Mannschaften ohne Verein in den Ligen: einmal je Woche über die Wikidata-Suche (höchstens 8 je Lauf), Treffer zählen wie Vereine der Liga
+    const searched = { ...(prev?.source === 'openfootball' ? prev.searched || {} : {}) };
+    const extra = () => Object.entries(searched).filter(([, v]) => v?.qid).map(([team, v]) => ({ qid: v.qid, keys: new Set([teamTokens(team).join(' ')]), toks: [teamTokens(team)], lat: v.lat, lon: v.lon }));
+    let fv = footballVenues(rows, [...clubs.map(c => ({ ...c, keys: new Set(c.keys) })), ...extra()], agsAt, LAND);
+    if (wd && fv.unknown.length) {
+      let n = 0;
+      for (const team of fv.unknown) {
+        if (searched[team]?.at && now - searched[team].at < FOOTBALL.clubRefreshDays * 86400e3) continue; if (n++ >= 8) break;
+        try { const b = (await get(`${wd}?format=json&query=${encodeURIComponent(clubSearchQuery(team))}`, 'application/sparql-results+json'))?.results?.bindings?.[0], m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b?.coord?.value || '');
+          searched[team] = m ? { at: now, qid: String(b.club.value).split('/').pop(), lat: +m[2], lon: +m[1] } : { at: now, qid: null }; }
+        catch (e) { log(`Sport Suche ${team}: ${e?.message || e}`); }
+      }
+      fv = footballVenues(rows, [...clubs.map(c => ({ ...c, keys: new Set(c.keys) })), ...extra()], agsAt, LAND);
+    }
     const sp = CX.sportEntries(rows, fv.venues, { now, src: (lg) => `https://github.com/openfootball/football.json (${lg})`, idPrefix: 'openfootball' });
     ctx.sportCurated = CX.checkCurated({ ereignisse: sp.entries }).ok; // ohne Lernphase-Datum: zählt sofort, greift nach den Datenschwellen von selbst
     await writeFile(sf, JSON.stringify({ version: 1, at: now, source: 'openfootball', sourceText: 'openfootball/football.json (gemeinfrei, CC0) und Wikidata (CC0)', license: 'CC0-1.0', leagues,
-      window: { beforeMin: CX.SPORT.beforeMin, afterMin: CX.SPORT.afterMin, pastDays: CX.SPORT.pastDays, aheadDays: CX.SPORT.aheadDays }, active: true, fetched, clubsAt, clubs,
+      window: { beforeMin: CX.SPORT.beforeMin, afterMin: CX.SPORT.afterMin, pastDays: CX.SPORT.pastDays, aheadDays: CX.SPORT.aheadDays }, active: true, fetched, clubsAt, clubs, searched,
       matchFields: ['id', 'liga', 'anstoss_utc_ms', 'heim', 'gast'], matches: rows, entries: sp.entries, unknown: fv.unknown, noAgs: fv.noAgs }));
     if (fv.unknown.length || fv.noAgs.length) log(`Sport: ohne Verein ${fv.unknown.join(', ') || '–'} · Stadion außerhalb ${fv.noAgs.join(', ') || '–'}`);
     const noTime = Object.values(fetched).reduce((a, f) => a + (f?.noTime || 0), 0);

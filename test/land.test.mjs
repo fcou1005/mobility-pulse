@@ -186,6 +186,7 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     && SL.matchClub('Manchester United FC', clubs)?.qid === 'Q18656' && SL.matchClub('Club Atlético de Madrid', clubs)?.qid === 'Q8701' && SL.matchClub('Manchester FC', clubs) === null
     && fv.venues.vereine['Tottenham Hotspur FC'].ags === '92222222' && fv.venues.vereine['Manchester United FC'].ags === '91111111' && fv.unknown.join() === 'Brentford FC',
     `openfootball: Anstoß in Ortszeit (Winter/Sommer), ohne Uhrzeit ausgelassen, Vereine über Namen und Beinamen (nicht United ↔ City), Stadion → Gemeinde (${JSON.stringify(fv.unknown)})`);
+  assert(/mwapi:search "PSV"/.test(SL.clubSearchQuery('PSV')) && /Q476028/.test(SL.clubSearchQuery('PSV')) && /\\"/.test(SL.clubSearchQuery('A "B"')), 'Vereinssuche: Name als SPARQL-Zeichenkette, nur Fußballvereine');
 }
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;
