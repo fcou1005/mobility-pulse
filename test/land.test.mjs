@@ -34,10 +34,11 @@ assert(L.cleanName('GÃ¶teborg') === 'Göteborg' && L.cleanName('TARGU MURES') 
 }
 { // Tokio: 23 Bezirke in der Region Tokio → eine Stadt; Kita außerhalb der Region (Hokkaidō) und Hachiōji (Tama) bleiben eigene Gemeinden
   const box = (n, x0, y0, d = 0.02) => ({ type: 'Feature', properties: { shapeName: n }, geometry: { type: 'Polygon', coordinates: [[[x0, y0], [x0 + d, y0], [x0 + d, y0 + d], [x0, y0 + d], [x0, y0]]] } });
-  const reg = {}, doc = L.boundariesFrom({ features: [box('Chiyoda', 139.74, 35.68), box('Shinjuku', 139.69, 35.69), box('Kita', 139.72, 35.75), box('Hachioji', 139.3, 35.65), box('Kita', 141.3, 43.06)] },
-    { features: [box('Tokyo', 139.0, 35.4, 1), box('Hokkaido', 140.5, 42.5, 2)] }, reg, { cc: 'JP' });
+  const reg = {}, doc = L.boundariesFrom({ features: [box('Chiyoda', 139.74, 35.68), box('Shinjuku', 139.69, 35.69), box('Kita', 139.72, 35.75), box('Hachioji', 139.3, 35.65), box('Kita', 141.3, 43.06), box('Toshima', 139.27, 34.51)] },
+    { features: [box('Tokyo', 139.0, 34.4, 2), box('Hokkaido', 140.5, 42.5, 2)] }, reg, { cc: 'JP' });
   const names = doc.features.map(f => f.properties.name).sort(), tokyo = doc.features.find(f => f.properties.name === 'Tokyo');
-  assert(names.join() === 'Hachioji,Kita,Tokyo' && tokyo?.geometry.coordinates.length === 3 && L.inside(doc, 35.69, 139.75)?.name === 'Tokyo', 'Tokio: 23 Bezirke als eine Stadt, Namensgleiche außerhalb und Tama-Städte bleiben');
+  assert(names.join() === 'Hachioji,Kita,Tokyo,Toshima' && tokyo?.geometry.coordinates.length === 3 && L.inside(doc, 35.69, 139.75)?.name === 'Tokyo' && tokyo.bbox[1] > 35,
+    'Tokio: 23 Bezirke als eine Stadt, Namensgleiche außerhalb (Kita in Hokkaidō, Inselgemeinde Toshima) und Tama-Städte bleiben');
   { // Stadtteile zu Städten (29.11.2026 abends): Budapest über NUTS 3, Bratislava über ADM2-Bezirke, Cork über das Namensmuster, Konya über die Liste (türkische Namen)
     const r0 = {}, hu = L.boundariesFrom({ features: [box('LipBtvvros', 19.05, 47.51), box('Angyalföld', 19.07, 47.54), box('Budaörs', 18.85, 47.42), box('Gy', 17.6, 47.66)] }, null, r0,
       { cc: 'HU', containers: { NUTS3: { features: [{ properties: { NUTS_NAME: 'Budapest', CNTR_CODE: 'HU' }, geometry: { type: 'Polygon', coordinates: [[[18.92, 47.35], [19.33, 47.35], [19.33, 47.61], [18.92, 47.61], [18.92, 47.35]]] } }] } } });

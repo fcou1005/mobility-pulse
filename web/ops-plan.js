@@ -87,7 +87,9 @@ export async function computePlan() {
     if (useOsm && !osm && pre.spots.length) overpassBackground(ags, pre.spots, () => rescoreSpots(ags));
     renderWarn(ags, osm, np, official, groupRes);
     if (!S.depot[ags] && !S.depotUrlUsed) { const u = urlDepot(); S.depotUrlUsed = true; if (u && (!b || (u.lon >= b[0] - 0.2 && u.lon <= b[2] + 0.2 && u.lat >= b[1] - 0.2 && u.lat <= b[3] + 0.2))) S.depot[ags] = u; } // nur einmal, nur in der Nähe der Gemeinde
-    const mc = X.state.latest?.municipalities?.[ags]?.c, depot = S.depot[ags] || (b ? { lat: (b[1] + b[3]) / 2, lon: (b[0] + b[2]) / 2 } : vehicles.length || stations.length ? centroid([...vehicles, ...stations]) : mc ? { lat: mc[0], lon: mc[1] } : centroid([])); // ohne Rahmen: Mitte von Fahrzeugen und Stationen (Tokio lag sonst in Deutschland)
+    const mc = X.state.latest?.municipalities?.[ags]?.c, fleetC = vehicles.length || stations.length ? centroid([...vehicles, ...stations]) : mc ? { lat: mc[0], lon: mc[1] } : null, boxC = b ? { lat: (b[1] + b[3]) / 2, lon: (b[0] + b[2]) / 2 } : null;
+    // Depot: Mitte des Gemeinderahmens, außer sie liegt über 10 km neben der Flotte (Inseln, Exklaven: Tokio lag im Meer, alle Stationstouren über 4 h); ohne Rahmen Mitte von Fahrzeugen und Stationen
+    const depot = S.depot[ags] || (boxC && (!fleetC || Math.hypot((boxC.lat - fleetC.lat) * 111.2, (boxC.lon - fleetC.lon) * 111.2 * Math.cos(boxC.lat * Math.PI / 180)) <= 10) ? boxC : fleetC || centroid([]));
     const params = { topN, spacing, share, horizonH, van: num('#ops-van', 20), common: { depot, maxRuns: num('#ops-maxruns', 6), horizonH, maxRunMin: Math.round(num('#ops-maxh', 4) * 60), prioLambda: prioLambda() }, swapCapacity: Math.min(50, num('#ops-swapcap', 50)), swapThreshold: num('#ops-swapthr', 20), swapRangeKm: num('#ops-swaprange', 5) };
     // Prognose-Faktor des Bands (lib/pulse-ops-extern.js): skaliert die Nachfrage aller Spots und Zellen; ÖPNV-Ziele nach dem Spot-Ranking
     const fc0 = fcDoc ? O.forecastFactor(fcDoc, ags, band === 'day' ? 'day' : O.BANDS.find(x => x.id === band) || 'day') : null, fc = fc0 ? { ...fc0, days: fcDoc.baseDays?.length || 0 } : null;
