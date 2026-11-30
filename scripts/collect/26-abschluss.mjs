@@ -8,6 +8,7 @@ import * as FE from '../../lib/pulse-flowest.js';
 import * as SS from '../../lib/pulse-status.js';
 import * as C from '../../lib/pulse-core.js';
 import { LAND } from '../../lib/pulse-zone.js';
+import { FOOTBALL } from '../../lib/pulse-sport-land.js';
 
 export async function run(ctx) {
   const { DATA, HEALTH, PH, RULE, catalog, ds, dv, failing, latest, log, now, sourceOut, statusCounts, tr } = ctx;
@@ -73,6 +74,7 @@ export async function run(ctx) {
         '- Feiertage und Schulferien (`calendar.json`): OpenHolidays API (ODbL 1.0, https://www.openholidaysapi.org); Länder, die OpenHolidays nicht führt: Nager.Date (MIT, https://date.nager.at, nur Feiertage); Japan: Cabinet Office (syukujitsu.csv).',
         '- Einwohner je Gemeinde: Eurostat GISCO LAU 2021 (Einwohner 2021, © EuroGeographics für die Verwaltungsgrenzen); Japan, Großbritannien und Gemeinden ohne LAU-Treffer: Wikidata (CC0).',
         ...(process.env.GEO !== '0' ? ['- Umfeld (`versorgung/`, `pop/index.json`): Einwohner im 100-m-Gitter aus GHS-POP R2023A, Epoche 2025 (© Europäische Union, JRC, CC BY 4.0, Schiavina u. a. 2023); Fahrtenden je 50-m-Zelle (`abstell/`) aus den Feeds.'] : []),
+        ...(Object.hasOwn(FOOTBALL.leagues, LAND) && process.env.FOOTBALL_URL !== '' ? ['- Heimspiele (`sport.json`, Merkmal sport): Spielpläne aus openfootball/football.json (gemeinfrei, CC0, https://github.com/openfootball/football.json), Vereine und Stadien aus Wikidata (CC0).'] : []),
         ...(process.env.WARN_LAND ? ['- Wetterwarnungen (`incidents/<Tag>.json`, Merkmal warn): MeteoAlarm (EUMETNET, CC BY 4.0, https://meteoalarm.org), Gebiete NUTS 3: Eurostat GISCO (© EuroGeographics).'] : []),
         '- Wetter-Cache (`weather/<Tag>.json`): Open-Meteo (CC BY 4.0, https://open-meteo.com), stündlich je 1°-Zelle; die freie Schnittstelle ist nur für nicht kommerzielle Nutzung.',
         ...(process.env.OEPNV !== '0' && process.env.OEPNV_SOURCE ? [`- ÖPNV-Echtzeit und Haltestellen (\`incidents/<Tag>.json\`, \`oepnv/\`): ${md(process.env.OEPNV_SOURCE)}.`] : []),

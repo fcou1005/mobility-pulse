@@ -175,5 +175,17 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   assert(fm.features[0].properties.pop === 500 && fm.features[1].properties.pop === 300 && wm.matched === 1, 'Wikidata nur für Gemeinden ohne LAU-Treffer (keine Doppelzählung)');
   assert(fj.features[0].properties.pop === 1000000 && rw.points === 3 && rw.inside === 2 && /wd:Q5327704/.test(P.wdQuery(P.POP.wdClasses.JP)) && /P576/.test(P.wdQuery(P.POP.wdClasses.GB)) && P.POP.wdClasses.GB.includes('Q1187580'), 'Wikidata: Gemeinden über die Lage summiert (Tokio = Summe der Bezirke)');
 }
+{ // Heimspiele für Länder (30.11.2026): openfootball-Spielpläne, Vereine aus Wikidata, Gemeinde über das Stadion
+  const SL = await import('../lib/pulse-sport-land.js');
+  const doc = { matches: [{ date: '2026-12-02', time: '20:00', team1: 'Tottenham Hotspur FC', team2: 'Fulham FC' }, { date: '2026-07-05', time: '15:00', team1: 'Manchester United FC', team2: 'Chelsea FC' }, { date: '2026-12-05', team1: 'Arsenal FC', team2: 'Everton FC' }] };
+  const r = SL.footballRows(doc, 'en.1', 'Europe/London');
+  const wd = (q, name, lon, lat) => ({ club: { value: `http://www.wikidata.org/entity/${q}` }, name: { value: name }, coord: { value: `Point(${lon} ${lat})` } });
+  const clubs = SL.clubIndex({ results: { bindings: [wd('Q18741', 'Tottenham Hotspur F.C.', -0.066, 51.604), wd('Q18656', 'Manchester United F.C.', -2.291, 53.463), wd('Q50602', 'Manchester City F.C.', -2.2, 53.483), wd('Q8701', 'Atlético Madrid', -3.599, 40.436), wd('Q8701', 'Club Atlético de Madrid', -3.599, 40.436)] } });
+  const fv = SL.footballVenues([...r.rows, ['x', 'en.1', 0, 'Brentford FC', 'A']], clubs, (lat) => (lat > 52 ? '91111111' : lat > 51 ? '92222222' : null), 'GB');
+  assert(SL.footballSeason(Date.UTC(2026, 10, 30)) === '2026-27' && SL.footballSeason(Date.UTC(2027, 2, 1)) === '2026-27' && r.rows.length === 2 && r.noTime === 1 && r.rows[0][2] === Date.UTC(2026, 11, 2, 20) && r.rows[1][2] === Date.UTC(2026, 6, 5, 14)
+    && SL.matchClub('Manchester United FC', clubs)?.qid === 'Q18656' && SL.matchClub('Club Atlético de Madrid', clubs)?.qid === 'Q8701' && SL.matchClub('Manchester FC', clubs) === null
+    && fv.venues.vereine['Tottenham Hotspur FC'].ags === '92222222' && fv.venues.vereine['Manchester United FC'].ags === '91111111' && fv.unknown.join() === 'Brentford FC',
+    `openfootball: Anstoß in Ortszeit (Winter/Sommer), ohne Uhrzeit ausgelassen, Vereine über Namen und Beinamen (nicht United ↔ City), Stadion → Gemeinde (${JSON.stringify(fv.unknown)})`);
+}
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;

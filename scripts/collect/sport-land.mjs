@@ -1,0 +1,44 @@
+// Sammler, Teil der Phase „sport-termine“ für Länder außerhalb Deutschlands (30.11.2026): Heimspiele der großen Fußballligen aus openfootball
+// (CC0, Spielpläne mit Anstoß in Ortszeit) und Spielorte aus Wikidata (CC0, Vereine der Liga mit Heimstadion) → sport.json und Einträge (Merkmal sport).
+// Je Liga höchstens alle FOOTBALL.refreshH Stunden, Vereine einmal je Woche; fällt eine Quelle aus, bleibt der letzte Stand. FOOTBALL_URL leer = aus.
+import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import * as C from '../../lib/pulse-core.js';
+import * as CX from '../../lib/pulse-context.js';
+import { LAND } from '../../lib/pulse-zone.js';
+import { FOOTBALL, clubIndex, clubQuery, footballRows, footballSeason, footballVenues } from '../../lib/pulse-sport-land.js';
+
+export async function runLandSport(ctx) {
+  const { DATA, UA, log, now } = ctx, sf = path.join(DATA, 'sport.json'), base = process.env.FOOTBALL_URL ?? FOOTBALL.base, wd = process.env.FOOTBALL_WD ?? 'https://query.wikidata.org/sparql';
+  const leagues = FOOTBALL.leagues[/** @type {keyof typeof FOOTBALL.leagues} */ (LAND)] || [], clubLeagues = FOOTBALL.clubLeagues[/** @type {keyof typeof FOOTBALL.clubLeagues} */ (LAND)] || [];
+  try {
+    const prev = existsSync(sf) ? JSON.parse(await readFile(sf, 'utf8')) : null;
+    let rows = Array.isArray(prev?.matches) && prev?.source === 'openfootball' ? prev.matches : [];
+    const fetched = { ...(prev?.source === 'openfootball' ? prev.fetched || {} : {}) }; let clubs = Array.isArray(prev?.clubs) ? prev.clubs : [], clubsAt = prev?.clubsAt ?? null;
+    const get = async (url, accept) => { const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 30e3); try { const r = await fetch(url, { headers: { 'User-Agent': UA, accept }, signal: ctrl.signal }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return await r.json(); } finally { clearTimeout(tm); } };
+    if (base) {
+      const season = footballSeason(now);
+      for (const lg of leagues) {
+        if (fetched[lg]?.at && now - fetched[lg].at < FOOTBALL.refreshH * 3600e3 && fetched[lg].season === season) continue;
+        try { const r = footballRows(await get(`${base}/${season}/${lg}.json`, 'application/json'), lg); rows = [...rows.filter(x => x[1] !== lg), ...r.rows]; fetched[lg] = { at: now, season, n: r.rows.length, noTime: r.noTime }; }
+        catch (e) { fetched[lg] = { ...(fetched[lg] || {}), failedAt: now, error: String(e?.message || e).slice(0, 80) }; log(`Sport ${lg}: ${e?.message || e}`); }
+      }
+    }
+    if (wd && leagues.length && (!clubsAt || now - clubsAt > FOOTBALL.clubRefreshDays * 86400e3 || !clubs.length)) {
+      try { const c = clubIndex(await get(`${wd}?format=json&query=${encodeURIComponent(clubQuery(clubLeagues))}`, 'application/sparql-results+json')); if (c.length) { clubs = c.map(x => ({ ...x, keys: [...x.keys] })); clubsAt = now; } }
+      catch (e) { log(`Sport Vereine (Wikidata): ${e?.message || e}`); }
+    }
+    rows = rows.filter(x => x[2] >= now - CX.SPORT.pastDays * 86400e3 && x[2] <= now + CX.SPORT.keepAheadDays * 86400e3).sort((a, b) => a[2] - b[2] || String(a[0]).localeCompare(String(b[0])));
+    const idx = clubs.map(c => ({ ...c, keys: new Set(c.keys) })), agsAt = (lat, lon) => (ctx.index ? C.assignMunicipality(ctx.index, lat, lon)?.ags ?? null : null);
+    const fv = footballVenues(rows, idx, agsAt, LAND);
+    const sp = CX.sportEntries(rows, fv.venues, { now, src: (lg) => `https://github.com/openfootball/football.json (${lg})`, idPrefix: 'openfootball' });
+    ctx.sportCurated = CX.checkCurated({ ereignisse: sp.entries }).ok; // ohne Lernphase-Datum: zählt sofort, greift nach den Datenschwellen von selbst
+    await writeFile(sf, JSON.stringify({ version: 1, at: now, source: 'openfootball', sourceText: 'openfootball/football.json (gemeinfrei, CC0) und Wikidata (CC0)', license: 'CC0-1.0', leagues,
+      window: { beforeMin: CX.SPORT.beforeMin, afterMin: CX.SPORT.afterMin, pastDays: CX.SPORT.pastDays, aheadDays: CX.SPORT.aheadDays }, active: true, fetched, clubsAt, clubs,
+      matchFields: ['id', 'liga', 'anstoss_utc_ms', 'heim', 'gast'], matches: rows, entries: sp.entries, unknown: fv.unknown, noAgs: fv.noAgs }));
+    if (fv.unknown.length || fv.noAgs.length) log(`Sport: ohne Verein ${fv.unknown.join(', ') || '–'} · Stadion außerhalb ${fv.noAgs.join(', ') || '–'}`);
+    const noTime = Object.values(fetched).reduce((a, f) => a + (f?.noTime || 0), 0);
+    log(`Sport (openfootball): ${rows.length} Spiele mit Anstoßzeit im Fenster${noTime ? ` (${noTime} ohne Uhrzeit ausgelassen)` : ''}, ${clubs.length} Vereine mit Stadion, ${sp.entries.length} Heimspiele als Veranstaltung`);
+  } catch (e) { log(`Sport: ${e.message}`); }
+}

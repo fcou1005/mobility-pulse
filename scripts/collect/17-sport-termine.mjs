@@ -6,6 +6,9 @@ import path from 'node:path';
 import * as C from '../../lib/pulse-core.js';
 import * as T from '../../lib/pulse-track.js';
 import * as CX from '../../lib/pulse-context.js';
+import { LAND } from '../../lib/pulse-zone.js';
+import { FOOTBALL } from '../../lib/pulse-sport-land.js';
+import { runLandSport } from './sport-land.mjs';
 
 export async function run(ctx) {
   const { DATA, ROOT, UA, log, munis, now } = ctx;
@@ -13,7 +16,9 @@ export async function run(ctx) {
   // data/sport-spielorte.json → sport.json (kompakte Spiele im Fenster, Einträge wie data/ereignisse.json, Vereine ohne Spielort). In die Prognose
   // (Merkmal event) erst ab aktivAb – gesammelt wird vorher schon. Fällt OpenLigaDB aus, bleiben die zuletzt geholten Spiele. SPORT_URL leer = aus.
   ctx.sportCurated = []; ctx.sportPending = []; ctx.sportFrom = null; // Pending: gesammelt, aber erst ab aktivAb in der Prognose (nur gezählt)
-  {
+  // Länder mit Ligen in openfootball (GB, ES, FR, IT, NL, PT; 30.11.2026): eigene Quelle, greift ohne Lernphase-Datum (scripts/collect/sport-land.mjs)
+  if (LAND !== 'DE' && Object.hasOwn(FOOTBALL.leagues, LAND)) await runLandSport(ctx);
+  else {
     const base = process.env.SPORT_URL ?? 'https://api.openligadb.de', sf = path.join(DATA, 'sport.json');
     try {
       const venues = JSON.parse(await readFile(process.env.SPORT_VENUES_FILE || path.join(ROOT, 'data', 'sport-spielorte.json'), 'utf8'));
