@@ -49,6 +49,10 @@ assert(doc.fc.plan.DE[0] === 1.2 && doc.fc.meta.model === 'pooledWx' && doc.fc.e
 assert(['BW', 'BY', 'BE'].every(l => doc.dayType[l] === 'W') && TR.trainDoc({ events: { ...events, day: '2026-11-08' } }).dayType.BW === 'H', 'Tagtyp je Land (Sonntag = H)');
 const back = JSON.parse(gunzipSync(gzipSync(JSON.stringify(doc))).toString());
 assert(back.g[K][0][17] === 10 && TR.trainDoc({ events: null }) === null, 'gzip-Rundweg; ohne Ereignisse keine Datei');
+{ const old = { ags: { A: '1|1', B: '1|1', C: '2|2', D: '3|3' }, cells: { '1|1': { t: [1] }, '2|2': { t: [2] } } }, out = { '1|1': { t: [9] } };
+  const k = TR.keepWeatherAgs(old, out, { A: '1|1', N: '1|1' });
+  assert(k.kept === 2 && k.ags.B === '1|1' && k.ags.C === '2|2' && !('D' in k.ags) && k.ags.N === '1|1' && out['2|2'].t[0] === 2 && out['1|1'].t[0] === 9,
+    'Wetter neu schreiben: Gemeinden ohne Fahrzeuge oder nach neuen Grenzen behalten ihre Zelle, alte Werte nur für nicht mehr abgefragte Zellen'); }
 assert(TR.isForecastDoc({ day: '2026-11-12', generatedAt: '2026-11-11T20:00:00Z' }) && !TR.isForecastDoc({ day: '2026-11-11', generatedAt: '2026-11-11T20:00:00Z' }), 'Vorhersage-Datei erkennen (vor Tagesbeginn geschrieben)');
 
 // Zellen als Wochensumme (DAT-02)

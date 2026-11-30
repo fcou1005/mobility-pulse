@@ -60,7 +60,7 @@ export async function run(ctx) {
     if (back.length) { stale = true; wDays.unshift(...back); }
     if (base && stale && ctx.boundaries) {
       const cellOf = (c) => `${(Math.round(c[0] / CELL) * CELL).toFixed(1)}|${(Math.round(c[1] / CELL) * CELL).toFixed(1)}`;
-      const cells = new Map(), agsCell = {};
+      const cells = new Map(), agsCell = /** @type {Record<string, string>} */ ({});
       for (const [ags, m] of Object.entries(muniOut)) if (m.c && Number.isFinite(m.c[0]) && Number.isFinite(m.c[1]) && Object.values(m.operators || {}).length) { const k = cellOf(m.c); agsCell[ags] = k; if (!cells.has(k)) cells.set(k, m.c); }
       const num = (x, lo, hi, d = 1) => (typeof x === 'number' && Number.isFinite(x) && x >= lo && x <= hi ? Math.round(x * 10 ** d) / 10 ** d : null);
       try {
@@ -89,8 +89,12 @@ export async function run(ctx) {
           }
           // Audit DAT-08: die Vorhersage eines Tages (geschrieben vor seinem Beginn, MOSMIX) wird hier durch Beobachtungen ersetzt – vorher als
           // weather-fc/<Tag>.json sichern (letzter Stand vor dem Tag, ohne Wirkung auf die Prognose; Langzeit in train/, siehe lib/pulse-train.js)
-          if (Object.keys(out).length && d <= utcDay(now) && existsSync(fileOf(d))) { try { const old = JSON.parse(await readFile(fileOf(d), 'utf8')), ff = path.join(DATA, 'weather-fc', `${d}.json`); if (TR.isForecastDoc(old) && !existsSync(ff)) { await mkdir(path.dirname(ff), { recursive: true }); await writeFile(ff, JSON.stringify(old)); } } catch {} }
-          if (Object.keys(out).length) { await writeFile(fileOf(d), JSON.stringify({ version: 1, day: d, generatedAt: new Date(now).toISOString(), source: om ? 'Open-Meteo (CC BY 4.0, open-meteo.com)' : 'DWD Open Data via Bright Sky', units: { t: '°C', p: 'mm/h', w: 'km/h', s: 'min/h' }, hours, cells: out, ags: agsCell })); wrote++; }
+          let agsOut = agsCell;
+          if (Object.keys(out).length && d <= utcDay(now) && existsSync(fileOf(d))) { try { const old = JSON.parse(await readFile(fileOf(d), 'utf8')), ff = path.join(DATA, 'weather-fc', `${d}.json`); if (TR.isForecastDoc(old) && !existsSync(ff)) { await mkdir(path.dirname(ff), { recursive: true }); await writeFile(ff, JSON.stringify(old)); }
+            // Gemeinden, die an diesem Tag Fahrzeuge hatten und jetzt nicht mehr (oder nach neuen Grenzen nicht mehr bestehen), behalten ihr Wetter (30.11.2026):
+            // vorher fiel ihr Eintrag beim Neuschreiben von gestern und heute weg, ihre Zeilen galten im Wettertor als „ohne Wetter“ (Länder 32–90 %)
+            ({ ags: agsOut } = TR.keepWeatherAgs(old, out, agsCell)); } catch {} }
+          if (Object.keys(out).length) { await writeFile(fileOf(d), JSON.stringify({ version: 1, day: d, generatedAt: new Date(now).toISOString(), source: om ? 'Open-Meteo (CC BY 4.0, open-meteo.com)' : 'DWD Open Data via Bright Sky', units: { t: '°C', p: 'mm/h', w: 'km/h', s: 'min/h' }, hours, cells: out, ags: agsOut })); wrote++; }
         }
         log(`Wetter: ${keys.length} Rasterzellen, ${wrote} Tagesdatei(en)${back.length ? ` (nachgeholt: ${back.join(', ')})` : ''}${fails ? `, ${fails} Abrufe ohne Antwort${failWhy ? ` (zuletzt: ${failWhy})` : ''}` : ''}`);
         // DWD-Warnungen je Zelle (Beginn/Ende → Ortsstunden, auch die kommenden); Fehler lassen die Dateien unverändert
