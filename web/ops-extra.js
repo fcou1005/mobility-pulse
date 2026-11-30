@@ -184,9 +184,14 @@ async function roadMatrix(points) {
 const roadDur = (seq) => { let s = 0; for (let i = 0; i < seq.length - 1; i++) { const a = okey(seq[i]), b = okey(seq[i + 1]); if (a === b) continue; const v = MX.get(`${a}>${b}`); if (v?.t == null) return null; s += v.t; } return s; };
 async function roadRoute(seq) {
   const key = seq.map(okey).join(';'); if (ROUTES.has(key)) return ROUTES.get(key);
-  if (seq.length > 100) return null; // Wegpunkte je Route begrenzt: dann nur km aus der Matrix, Linie gerade
-  const rt = (await osrmGet(`/route/v1/driving/${key}?overview=simplified&geometries=geojson`))?.routes?.[0]; if (!rt) return null;
-  const v = { coords: rt.geometry.coordinates.map(([lo, la]) => [la, lo]), km: +(rt.distance / 1000).toFixed(1), min: Math.round(rt.duration / 60) };
+  // Linie nach Straße in voller Auflösung; mehr als 100 Wegpunkte (Grenze des Servers) in Stücken, die sich im Übergangspunkt treffen
+  const coords = [], W = 100; let dist = 0, dur = 0;
+  for (let i = 0; i < seq.length - 1; i += W - 1) {
+    const part = seq.slice(i, i + W).map(okey).join(';');
+    const rt = (await osrmGet(`/route/v1/driving/${part}?overview=full&geometries=geojson`))?.routes?.[0]; if (!rt) return null;
+    const c = rt.geometry.coordinates.map(([lo, la]) => [la, lo]); coords.push(...(coords.length ? c.slice(1) : c)); dist += rt.distance; dur += rt.duration;
+  }
+  const v = { coords, km: +(dist / 1000).toFixed(1), min: Math.round(dur / 60) };
   ROUTES.set(key, v); return v;
 }
 // Tour nach Straße: Reihenfolge mit der Straßenmatrix neu (gleiches Ziel wie in lib: Strecke + λ · gewichtete Anfahrt, Gruppen bleiben),

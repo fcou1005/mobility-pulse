@@ -39,7 +39,7 @@ export default {
   "ops.akkuHitsStay": "Bei Fahrzeugen, die am Ort blieben, Abdeckung {r} ({f} übersehen, Regel: {rb}); {m} gefahrene oder umgesetzte fielen ebenfalls unter 20 % und stehen am Morgen woanders.",
   "ops.akkuHitsBack": "Rückblick auf die Rohstände ({groups}): {p} von {n} Vorhersagen getroffen in {nights}, Abdeckung {r}.",
   "ops.akkuHitsNone": "Die erste Prüfung der Vorhersagen läuft morgen ab {hour} Uhr; die Trefferquote steht dann hier.",
-  "ops.akkuNoData": "Für diese Gemeinde gibt es noch keine Akku-Prognose. Sie entsteht ab {min} Fahrzeugen mit Ladestand im nächsten Lauf des Sammlers, in etwa 20 Minuten.",
+  "ops.akkuNoData": "Für diese Gemeinde gibt es keine Akku-Prognose. Sie braucht mindestens {min} Fahrzeuge mit Ladestand im Feed und entsteht dann im nächsten Lauf des Sammlers; Stationsfeeds (nur Räder je Station, z. B. HELLO CYCLING, docomo) melden keinen.",
   "ops.akkuNoBattery": "Die Fahrzeuge in dieser Auswahl melden keinen Ladestand oder es fehlt ein Modell; der nächste Lauf prüft das erneut.",
   "ops.akkuSwap": "Batterietausch mit dem Ladestand um {hour} Uhr planen",
   "ops.akkuCsv": "Zonen als CSV",

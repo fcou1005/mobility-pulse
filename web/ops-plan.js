@@ -42,7 +42,8 @@ export async function computePlan() {
     // stationsgebundenes Carsharing nicht vorwählen (Tübingen wählte teilAuto, 18.11.2026): Anbieter mit überwiegend Autos ans Ende
     const cars = new Map(); for (const v of inMuni) if (typeOk(v.type) && v.type === 'car') cars.set(v.operator, (cars.get(v.operator) || 0) + 1);
     const carOp = (/** @type {string} */ o) => (cars.get(o) || 0) * 2 > (counts.get(o) || 0);
-    const ops = [...counts].sort((a, b) => Number(carOp(a[0])) - Number(carOp(b[0])) || b[1] - a[1]);
+    const stBikes = new Map(); for (const s of stInMuni) stBikes.set(s.operator, (stBikes.get(s.operator) || 0) + Math.max(0, s.bookable ?? s.physicalAvailable ?? 0));
+    const ops = [...counts].sort((a, b) => Number(carOp(a[0])) - Number(carOp(b[0])) || b[1] - a[1] || (stBikes.get(b[0]) || 0) - (stBikes.get(a[0]) || 0));
     if (!ops.length) { const why = t('ops.noInInLastCollectorRunChoose', { v0: type === 'all' ? t('ops.vehiclesOrStations') : X.esc(X.TYPE[type] || type), muniName: X.esc(X.muniName(ags)) }); status(why); $('#ops-op').innerHTML = ''; emptyPlan(why); return; }
     const pick = (o) => o && counts.has(o) && (counts.get(o) > 0 || ops[0][1] === 0);
     let op = pick(S.op) ? S.op : pick(st.operator) ? st.operator : ops[0][0];
@@ -86,7 +87,7 @@ export async function computePlan() {
     if (useOsm && !osm && pre.spots.length) overpassBackground(ags, pre.spots, () => rescoreSpots(ags));
     renderWarn(ags, osm, np, official, groupRes);
     if (!S.depot[ags] && !S.depotUrlUsed) { const u = urlDepot(); S.depotUrlUsed = true; if (u && (!b || (u.lon >= b[0] - 0.2 && u.lon <= b[2] + 0.2 && u.lat >= b[1] - 0.2 && u.lat <= b[3] + 0.2))) S.depot[ags] = u; } // nur einmal, nur in der Nähe der Gemeinde
-    const depot = S.depot[ags] || (b ? { lat: (b[1] + b[3]) / 2, lon: (b[0] + b[2]) / 2 } : centroid(vehicles));
+    const mc = X.state.latest?.municipalities?.[ags]?.c, depot = S.depot[ags] || (b ? { lat: (b[1] + b[3]) / 2, lon: (b[0] + b[2]) / 2 } : vehicles.length || stations.length ? centroid([...vehicles, ...stations]) : mc ? { lat: mc[0], lon: mc[1] } : centroid([])); // ohne Rahmen: Mitte von Fahrzeugen und Stationen (Tokio lag sonst in Deutschland)
     const params = { topN, spacing, share, horizonH, van: num('#ops-van', 20), common: { depot, maxRuns: num('#ops-maxruns', 6), horizonH, maxRunMin: Math.round(num('#ops-maxh', 4) * 60), prioLambda: prioLambda() }, swapCapacity: Math.min(50, num('#ops-swapcap', 50)), swapThreshold: num('#ops-swapthr', 20), swapRangeKm: num('#ops-swaprange', 5) };
     // Prognose-Faktor des Bands (lib/pulse-ops-extern.js): skaliert die Nachfrage aller Spots und Zellen; ÖPNV-Ziele nach dem Spot-Ranking
     const fc0 = fcDoc ? O.forecastFactor(fcDoc, ags, band === 'day' ? 'day' : O.BANDS.find(x => x.id === band) || 'day') : null, fc = fc0 ? { ...fc0, days: fcDoc.baseDays?.length || 0 } : null;
@@ -432,7 +433,7 @@ export function renderRuns() {
     (S.plan.fleet.vehicles.length ? '' : `<div class="note">${t('ops.stationBasedFleetNoFree')}</div>`) +
     block('rebalance', rb, t('ops.rebalancingMovesFromSurplus', { moves: f(rb.moves), surplus: f(rb.surplus), v2: rb.missing > 0 ? `, ${t('ops.placesRemainOpenNoSurplus', { missing: f(rb.missing), v1: f(O.DEFAULTS.maxPickupM / 1000) })}` : '', v3: left(rb.unplanned) })) +
     (sb ? block('station', sb, t('ops.nearlyEmptyNearlyFullOf', { empty: f(sb.empty), full: f(sb.full), stations: f(sb.stations), moves: f(sb.moves), v4: left(sb.unplanned) })) : '') +
-    block('swap', sw, sw.below ? t('ops.vehiclesBelowChargeAndKm', { below: f(sw.below), v1: num('#ops-swapthr', 20), v2: rangeText(p.fleet.vehicles, num('#ops-swaprange', 5)).v, v3: left(sw.unplanned) }) : t('ops.noVehicleBelowThresholdOrNo')) +
+    block('swap', sw, sw.below ? t('ops.vehiclesBelowChargeAndKm', { below: f(sw.below), v1: num('#ops-swapthr', 20), v2: rangeText(p.fleet.vehicles, num('#ops-swaprange', 5)).v, v3: left(sw.unplanned) }) : !p.fleet.vehicles.length ? t('ops.swapStationsNoCharge') : !p.kpi?.batteryKnown ? t('ops.swapFeedNoCharge') : t('ops.noVehicleBelowThreshold')) +
     block('workshop', ws, ws.disabled ? t('ops.disabledVehiclesLongest', { disabled: f(ws.disabled), v1: left(ws.unplanned) }) : t('ops.noDisabledVehicles'));
   $('#ops-runs-sub').textContent = `${t('ops.runsForBundledByCityAreaAt', { op: p.op, hText })}, ${t('ops.orderBy', { level: prioName() })}`;
   markFocus();

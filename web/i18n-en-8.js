@@ -39,7 +39,7 @@ export default {
   "ops.akkuHitsStay": "For vehicles that stayed in place, coverage {r} ({f} missed, rule: {rb}); {m} ridden or relocated vehicles also fell below 20 % and are elsewhere in the morning.",
   "ops.akkuHitsBack": "Look-back on the raw snapshots ({groups}): {p} of {n} predictions correct over {nights}, coverage {r}.",
   "ops.akkuHitsNone": "The first check of the predictions runs tomorrow from {hour} am; the hit rate will show here then.",
-  "ops.akkuNoData": "There is no battery forecast for this municipality yet. It is created from {min} vehicles with a charge level in the next collector run, in about 20 minutes.",
+  "ops.akkuNoData": "There is no battery forecast for this municipality. It needs at least {min} vehicles with a charge level in the feed and is then created in the next collector run; station feeds (bikes per station only, e.g. HELLO CYCLING, docomo) report none.",
   "ops.akkuNoBattery": "The vehicles in this selection report no charge level or there is no model; the next run checks again.",
   "ops.akkuSwap": "Plan battery swaps with the charge level at {hour} am",
   "ops.akkuCsv": "Zones as CSV",
