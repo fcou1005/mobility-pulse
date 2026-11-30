@@ -904,4 +904,11 @@ const cnt = (o) => Object.values(o).reduce((a, m) => a + Object.values(m).reduce
     const qJ = st3(t0 + 3 * step), qN = st3(t0 + step), q4 = R(qJ.state, 4, 15, t0 + 4 * step);
     assert(g(qJ, 3) === 0 && g(qN, 3) === 3 && g(q4, 4) === 2, `Sprung der Datenzeit (60 Min.): 3 Abgänge nicht gezählt (ohne Sprung ${g(qN, 3)}), im nächsten Lauf (20 Min.) wieder ${g(q4, 4)}`);
   }
+  { // Zacke im Feed (29.11.2026, NS OV-fiets): Bestand einen Lauf +300, dann −290 → keine Fahrten außer dem Rest; echte große Änderung zählt einen Lauf später
+    const R = (/** @type {any} */ st, /** @type {number} */ k, /** @type {number} */ a) => T.trackRun(st, { vehicles: [], stations: [ST('p1', a), ST('p2', 50)], sourceRecs: recs, now: t0 + k * step, stationTrips: true });
+    const sum = (/** @type {any[]} */ qs, /** @type {'start'|'end'} */ f) => qs.reduce((n, q) => n + (q.hourly.get('96963134|HELLO CYCLING|ebike')?.[f] || []).reduce((x, y) => x + y, 0), 0);
+    let q = R(null, 0, 1000); const z = [q = R(q.state, 1, 1000), q = R(q.state, 2, 1300), q = R(q.state, 3, 1010), q = R(q.state, 4, 1010)];
+    let w = R(null, 0, 1000); const y = [w = R(w.state, 1, 960), w = R(w.state, 2, 955), w = R(w.state, 3, 955)];
+    assert(sum(z, 'end') === 10 && sum(z, 'start') === 0 && sum(y, 'start') === 45 && (y[0].hourly.get('96963134|HELLO CYCLING|ebike')?.start || []).reduce((a, b) => a + b, 0) === 0,
+      `Zacke +300/−290: ${sum(z, 'end')} Zugänge (Rest), ${sum(z, 'start')} Abgänge; echte −40 einen Lauf später gezählt (${sum(y, 'start')} von 45)`); }
 }

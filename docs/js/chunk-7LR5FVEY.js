@@ -1,0 +1,1 @@
+var I=["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"];var x=3;var $=["gemeinde","von","nach","anbieter","art","band","anzahl","dauer_s","luftlinie_m"];var vt=40*6e4;var p=4,d=40;export{I as a,x as b,$ as c,p as d,d as e};

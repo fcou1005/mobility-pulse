@@ -52,6 +52,7 @@ import { ZONE } from './pulse-zone.js';
 //       Prüfstand 24 % echter Fahrten (Ausleihe und Rückgabe an derselben Station im selben Lauf) und bleibt verworfen.
 const F_NOSTART = 32; // nur Kandidaten-Regeln: verschwunden ohne gezählten Fahrtbeginn (Abholung/Ausblendung/gesperrt)
 const STATION_GAP_MS = 40 * 60e3; // Stationsfahrten (STATION_TRIPS): höchster Abstand der Datenzeit zweier Stände
+const SPIKE_MIN = 25, SPIKE_BACK = 0.7; // Stationsfahrten: Änderung ab SPIKE_MIN je Station und Lauf wartet einen Lauf; kehrt sie zu ≥ 70 % um, war es eine Zacke im Feed
 
 export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE, hmac = null, noEvents = false, trace = null, next = null, stationTrips = false }) {
   const NX = next || null;
@@ -453,7 +454,7 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
         const v = multi ? (tot > 0 ? Math.round(nb * (s.perType[ty] || 0) / tot) : 0) : nb; T[ty] = v;
         if (dtMin) { const hh = H(s.operator, s.ags, ty); hh.vmin[hour] += v * dtMin; hh.vminTot[hour] += (multi ? s.perType[ty] || 0 : all) * dtMin; }
         if (v) { const c = CELL(s.ags, cell, ty); c[2] += v; c[10 + band] += v; }
-        if (!first && was?.[ty] != null && v !== was[ty]) stDel.push({ s, d: v - was[ty], prev: was[ty], ty, cell });
+        if (!first && was?.[ty] != null && (v !== was[ty] || e.pv?.[ty])) stDel.push({ s, d: v - was[ty], prev: was[ty], ty, cell, e });
       }
       e.cbT = T; e.cbAt = now;
     }
@@ -466,12 +467,21 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
     // CityBikes stand still), stammt die Änderung aus mehreren Stunden – nicht zählen statt alles in diese Stunde zu legen (29.11.2026: NS OV-fiets
     // Amsterdam 796 Fahrten in einer Stunde). Ruhige Stationen ohne neue Meldung zählen weiter (Datenzeit je Quelle, nicht je Station).
     const jump = (/** @type {string} */ k) => state.stR?.[k] != null && srcAt[k] != null && srcAt[k] - state.stR[k] > STATION_GAP_MS;
+    const count = (/** @type {any} */ x, /** @type {number} */ d) => { if (!d) return;
+      const ty = x.ty || 'car', hh = H(x.s.operator, x.s.ags, ty); if (d < 0) hh.start[hour] -= d; else hh.end[hour] += d;
+      if (x.cell != null) { const c = CELL(x.s.ags, x.cell, ty); if (d < 0) { c[0] -= d; c[4 + band] -= d; } else { c[1] += d; c[16 + band] += d; } }
+      S(x.s.sourceId).stc = (S(x.s.sourceId).stc || 0) + Math.abs(d); };
+    // Zacken (29.11.2026, NS OV-fiets Amsterdam: Bestand für einen Lauf +549, danach −495, je gleich viele Beginne und Enden in einer Stunde): große
+    // Änderung einer Station wartet einen Lauf (pv); kehrt sie dann zu ≥ SPIKE_BACK um, zählt nur die Bilanz beider Läufe, sonst zählt sie nachträglich in diesem Lauf
     for (const x of stDel) {
+      const pv = x.ty && x.e?.pv?.[x.ty]?.at === state.at ? x.e.pv[x.ty] : null; if (x.ty && x.e?.pv) delete x.e.pv[x.ty];
       if (x.ty && jump(CS(x.s.sourceId))) continue;
+      let d = x.d;
+      if (pv) { if (Math.sign(pv.d) === -Math.sign(d) && Math.abs(d) >= SPIKE_BACK * Math.abs(pv.d)) d += pv.d; else count(x, pv.d); } // Zacke: nur die Bilanz beider Läufe
+      if (!d) continue;
       const a = agg[CS(x.s.sourceId)], n = x.d < 0 ? a.neg : a.pos; if (n >= MASS_MIN && n > MASS_SHARE * Math.max(a.prev, 1)) continue;
-      const ty = x.ty || 'car', hh = H(x.s.operator, x.s.ags, ty); if (x.d < 0) hh.start[hour] -= x.d; else hh.end[hour] += x.d;
-      if (x.cell != null) { const c = CELL(x.s.ags, x.cell, ty); if (x.d < 0) { c[0] -= x.d; c[4 + band] -= x.d; } else { c[1] += x.d; c[16 + band] += x.d; } }
-      S(x.s.sourceId).stc = (S(x.s.sourceId).stc || 0) + Math.abs(x.d);
+      if (x.ty && Math.abs(d) >= SPIKE_MIN) { (x.e.pv ??= {})[x.ty] = { d, at: now }; continue; }
+      count(x, d);
     }
   }
   if (Object.keys(srcAt).length) state.stR = { ...(state.stR || {}), ...srcAt };
