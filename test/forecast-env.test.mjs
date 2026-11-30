@@ -29,9 +29,9 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
 
 // Chronos mit oder ohne Einflüsse (27.11.2026 nachts): ab CHRONOS_ENV.minDays Prüftagen nach dem Schatten chronosEnv, davor mit
 { const mk = (n, a, b) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`2026-11-${String(10 + i).padStart(2, '0')}`, { trainDays: 10, models: { chronos: { wapeGD: a, wapeGH: a }, chronosEnv: { wapeGD: b, wapeGH: b }, hybrid: { wapeGD: 0.4, wapeGH: 0.4 } } }]));
-  const few = FC.chronosEnvChoice(mk(3, 0.3, 0.35)), worse = FC.chronosEnvChoice(mk(9, 0.3, 0.32)), better = FC.chronosEnvChoice(mk(9, 0.3, 0.28)), view = FC.evalsForChoice(mk(2, 0.3, 0.28), better);
-  assert(few.on && !few.decided && !worse.on && worse.decided && better.on && Object.values(view)[0].models.chronos.wapeGD === 0.28 && FC.evalsForChoice(mk(2, 0.3, 0.28), worse)['2026-11-10'].models.chronos.wapeGD === 0.3,
-    `Chronos-Einflüsse: 3 Tage → mit (noch offen); ${worse.days} Tage schlechter → ohne; besser → mit, Modellwahl wertet dann chronosEnv`); }
+  const few = FC.chronosEnvChoice(mk(3, 0.3, 0.35)), worse = FC.chronosEnvChoice(mk(9, 0.3, 0.32)), better = FC.chronosEnvChoice(mk(9, 0.3, 0.28)), view = FC.evalsForChoice(mk(2, 0.3, 0.28), better), noise = FC.chronosEnvChoice(mk(9, 0.3, 0.303));
+  assert(few.on && !few.decided && !worse.on && worse.decided && better.on && noise.on && noise.decided && Object.values(view)[0].models.chronos.wapeGD === 0.28 && FC.evalsForChoice(mk(2, 0.3, 0.28), worse)['2026-11-10'].models.chronos.wapeGD === 0.3,
+    `Chronos-Einflüsse: 3 Tage → mit (noch offen); ${worse.days} Tage 6,7 % schlechter → ohne; 1 % schlechter (Rauschen) → mit; besser → mit, Modellwahl wertet dann chronosEnv`); }
 // Kombination ohne KI (28.11.2026): Niveau je Fahrzeugart aus der Wertung des Vortags, Chronos-Bit gelöscht, bestes Modell ohne KI
 { const E = await import('../lib/pulse-forecast-ens.js'), lv = E.klassikLevel({ scooter: [0.1, 0.2, 950, 1150], bike: [0.1, 0.2, 100, 100] }), X = E.ensBases({ muP: [1, 2], mu1: [1, 2], muQ: [1, 2], muH: [1, 2], muC: [5, NaN] });
   const r = E.ensRest(X), mu = E.applyLevel([10, 10, 10], (j) => ['a|x|scooter', 'b|y|bike', 'c|z|car'][j], lv);

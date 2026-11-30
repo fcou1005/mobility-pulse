@@ -161,8 +161,10 @@ const docs = days12.map(d => makeDoc(d)), WX = wxDocs(addDays(DAY0, -1), addDays
   const a = F.chooseModel(mk(4, () => ({ profile: 0.3, pooled: 0.2 })), { trainDays: 8 });
   assert(a.status === 'active' && a.active === 'pooled', 'Modellwahl: pooled besser → pooled');
   assert(F.chooseModel(mk(4, () => ({ profile: 0.15, pooled: 0.2 })), { trainDays: 8 }).active === 'profile', 'Modellwahl: Profil besser → profile (das gepoolte Modell gewinnt nicht automatisch)');
-  assert(F.chooseModel(mk(4, () => ({ profile: 0.3, pooled: 0.2, pooledWx: 0.15 })), { trainDays: 8 }).active === 'pooledWx', 'Modellwahl: Wetter ≥ 3 % besser → pooledWx');
-  assert(F.chooseModel(mk(4, () => ({ profile: 0.3, pooled: 0.2, pooledWx: 0.198 })), { trainDays: 8 }).active === 'pooled', 'Modellwahl: Wetter nur 1 % besser → bleibt pooled (kein Überlernen)');
+  assert(F.chooseModel(mk(4, () => ({ profile: 0.3, pooled: 0.2, pooledWx: 0.15 })), { trainDays: 8 }).active === 'pooledWx', 'Modellwahl: Wetter besser → pooledWx');
+  // seit 30.11.2026 (Felix: gelernte Einflüsse greifen von selbst): mit Wetter und Umgebung, solange höchstens GATES.wxTol (2 %) schlechter
+  assert(F.chooseModel(mk(4, () => ({ profile: 0.3, pooled: 0.2, pooledWx: 0.203 })), { trainDays: 8 }).active === 'pooledWx' && F.chooseModel(mk(4, () => ({ profile: 0.3, pooled: 0.2, pooledWx: 0.21 })), { trainDays: 8 }).active === 'pooled',
+    'Modellwahl: mit Einflüssen 1,5 % schlechter (Rauschen) → pooledWx, 5 % schlechter → bleibt pooled');
   const w = F.chooseModel(mk(10, (i) => (i < 6 ? { profile: 0.1, pooled: 0.4 } : { profile: 0.5, pooled: 0.2 })), { trainDays: 12 });
   assert(w.active === 'pooled' && w.evalDays === F.GATES.evalWindow, `Modellwahl: nur die letzten ${F.GATES.evalWindow} Tage zählen (alte Phase zählt nicht mehr)`);
 }

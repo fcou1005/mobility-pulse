@@ -31,7 +31,7 @@ export const GATES = {
   wxTempRangeK: 5,        // Spanne der Tagesmitteltemperatur über die Trainingstage
   wxRainDays: 2,          // Tage mit Regen und Tage ohne Regen (mindestens je so viele)
   wxMissingMax: 0.3,      // Anteil Zeilen ohne Wetter, darüber bleibt das Wettermodell aus
-  wxGain: 0.03,           // relative Verbesserung des Wettermodells gegenüber pooled, die zur Wahl nötig ist
+  wxTol: 0.02,            // Modell mit Wetter und Umgebung statt pooled, solange es höchstens so viel schlechter ist (30.11.2026, Felix: gelernte Einflüsse greifen von selbst; bis dahin wxGain 3 % besser nötig)
   adGain: 0.02,           // relative Verbesserung, die das lernende Modell (Fehler-Rückkopplung je Gruppe) gegenüber dem gewählten braucht
   minEvalTrainDays: 3,    // geprüfte Tage zählen in der Modellwahl erst ab so vielen Trainingstagen (unreife Starttage nicht)
   liveMinHours: 16,       // Live-Abgleich: bewertet, sobald so viele der 24 Stunden beobachtet sind (fehlende Stunden zählen nicht)

@@ -149,7 +149,9 @@ export function envHtml(ctx, L, { title = true } = {}) {
     return { k, f, lo, hi, n, days, st, prior: !!e.prior, seedN: e.seedN || 0, seedDays: e.seedDays || 0 };
   });
   const heldFrom = E?.pendingFrom && Number.isFinite(Date.parse(E.pendingFrom)) ? dateFmt({ day: 'numeric', month: 'numeric', timeZone: TZ }).format(new Date(E.pendingFrom)) : '–';
-  const chip = (st, k = '') => `<span class="fv-chip${st === 'on' || st === 'fixed' ? ' A' : st === 'ready' || st === 'held' ? ' B' : ''}">${t(`fv.envSt.${st}`, { d: st === 'newOff' ? ENV_NEW[k] : heldFrom })}</span>`;
+  // gelernt, aber nicht im Betrieb: pausiert (Chronos-Schatten mehr als tol schlechter) oder aktives Modell ohne Einflüsse (30.11.2026)
+  const C0 = E?.chronos, tolTxt = `${n0(Math.round((C0?.tol ?? FC.CHRONOS_ENV?.tol ?? 0.02) * 100))} %`, paused = !!(C0?.decided && !C0.on);
+  const chip = (st, k = '') => { const s2 = st === 'ready' && paused ? 'paused' : st; return `<span class="fv-chip${st === 'on' || st === 'fixed' ? ' A' : st === 'ready' || st === 'held' ? ' B' : ''}">${t(`fv.envSt.${s2}`, { d: st === 'newOff' ? ENV_NEW[k] : heldFrom, tol: tolTxt })}</span>`; };
   // Greift es im Algorithmus? Wenn ja seit wann, sonst Fortschritt bis zur Schwelle und voraussichtliches Datum (27.11.2026, lib/pulse-forecast-progress.js)
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(L?.generatedAt ? new Date(L.generatedAt) : new Date()), tmrw = new Date(Date.parse(`${today}T12:00:00Z`) + 864e5).toISOString().slice(0, 10);
   const when = (/** @type {string} */ d) => (d <= today ? t('fv.envToday') : d === tmrw ? t('fv.envTomorrow') : esc(dayTxt(d, /** @type {any} */ ({ weekday: 'short', day: 'numeric', month: 'numeric' }))));
@@ -184,7 +186,7 @@ export function envHtml(ctx, L, { title = true } = {}) {
   const nextR = vis.filter(r => !['on', 'fixed', 'ready'].includes(r.st)).map(r => ({ r, d: r.st === 'held' ? today < String(E?.pendingFrom || '').slice(0, 10) ? String(E.pendingFrom).slice(0, 10) : today : isWxK(r.k) ? null : progOf(r)?.eta })).filter(x => x.d).sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)).slice(0, 4);
   const nowLine = `<p class="fv-lead" style="margin:var(--s2) 0">${t('fv.envNow', { on: n0(onR.length), all: n0(vis.length) })}${fresh.length ? ` ${t('fv.envNew', { list: [...new Set(fresh.map(r => esc(shortName(r.k))))].join(', ') })}` : ''}${nextR.length ? ` ${t('fv.envNext', { list: nextR.map(x => `${esc(shortName(x.r.k))} (${when(String(x.d))})`).join(', ') })}` : ''}</p>`;
   // Schatten chronosEnv (27.11.2026): hilft das Einrechnen der Einflüsse Chronos? Gleiche Tage der Selbstprüfung, Abweichung kleiner ist besser
-  const C = E?.chronos, chronosLine = C?.days ? `<p class="fv-sub" style="margin:0 0 var(--s2)">${t('fv.envChronosCmp', { w: pc(C.with), wo: pc(C.without), d: n0(C.days) })} ${t(!C.decided ? 'fv.envChronosWait' : C.on ? 'fv.envChronosOn' : 'fv.envChronosOff', { n: n0(FC.CHRONOS_ENV?.minDays ?? 7) })}</p>` : '';
+  const C = E?.chronos, chronosLine = C?.days ? `<p class="fv-sub" style="margin:0 0 var(--s2)">${t('fv.envChronosCmp', { w: `${n1(C.with * 100)} %`, wo: `${n1(C.without * 100)} %`, d: n0(C.days) })} ${t(!C.decided ? 'fv.envChronosWait' : C.on ? 'fv.envChronosOn' : 'fv.envChronosOff', { n: n0(FC.CHRONOS_ENV?.minDays ?? 7), tol: tolTxt })}</p>` : '';
   const S = E?.sources || {}, up = (S.upcoming || []).map(e => `${esc(e.titel || t(`fv.envArt.${e.art}`))} (${esc(String(e.von))}${e.bis && e.bis !== e.von ? `–${esc(String(e.bis))}` : ''})`).join(', ');
   const lead = M ? t('fv.envLead', { since: M.since ? esc(dayTxt(M.since, { day: 'numeric', month: 'short', year: 'numeric' })) : '–', days: n1(M.days), old: n1(M.oldDays), hl: M.halfLifeDays })
     + (M.seed ? ` ${t('fv.envSeed', { d: n1(M.seed.days), de: n1(M.seed.deDays), at: esc(dayTxt(M.seed.at, /** @type {any} */ ({ day: 'numeric', month: 'short' }))) })}` : '') + (na.size ? ` ${t('fv.envNa', { n: n0(na.size) })}` : '') : '';
@@ -215,7 +217,7 @@ export function paramRows(L) {
   const gates = { ...FC.GATES, ...(L?.gates || {}) };
   return [
     ['minTrainDays', gates.minTrainDays, t('fv.pMinTrain')], ['minEvalDays', gates.minEvalDays, t('fv.pMinEval')], ['hourMinObserved', gates.hourMinObserved, t('fv.pHourMin')],
-    ['wxTempRangeK', gates.wxTempRangeK, t('fv.pWxRange')], ['wxRainDays', gates.wxRainDays, t('fv.pWxRain')], ['wxMissingMax', gates.wxMissingMax, t('fv.pWxMiss')], ['wxGain', gates.wxGain, t('fv.pWxGain')],
+    ['wxTempRangeK', gates.wxTempRangeK, t('fv.pWxRange')], ['wxRainDays', gates.wxRainDays, t('fv.pWxRain')], ['wxMissingMax', gates.wxMissingMax, t('fv.pWxMiss')], ['wxTol', gates.wxTol ?? FC.GATES.wxTol, t('fv.pWxGain')],
     ['adGain', gates.adGain ?? FC.GATES.adGain, t('fv.pAdGain')], ['evalWindow', gates.evalWindow, t('fv.pWindow')], ['minEvalTrainDays', gates.minEvalTrainDays ?? FC.GATES.minEvalTrainDays, t('fv.pMinEvalTrain')],
     ['liveMinHours', gates.liveMinHours ?? FC.GATES.liveMinHours, t('fv.pLiveMin')], ['wxShareDay', gates.wxShareDay ?? FC.GATES.wxShareDay, t('fv.pWxShare')],
     ['HYBRID.k', FC.HYBRID.k, t('fv.pHybK')], ['HYBRID.maxBack', FC.HYBRID.maxBack, t('fv.pHybBack')],
@@ -241,7 +243,7 @@ export function steckbrief(ctx, S0, L, G, sel) {
   out.push(`## ${t('fv.mdWhat')}\n`, `${t('fv.mdWhatTxt', { g: n0(L?.learn?.groups ?? Object.keys(L?.groups || {}).length), m: n0(Object.keys(L?.municipalities || {}).length) })}\n`);
   out.push(`## ${t('fv.mdModels')}\n`, '```\n' + `${t('fv.formula')}\n` + '```\n');
   for (const [m, k] of [['profile', 'fv.mProfile'], ['pooled', 'fv.mPooled'], ['pooledWx', 'fv.mPooledWx'], ['adaptive', 'fv.mAdaptive'], ['hybrid', 'fv.mHybrid'], ['ens', 'fv.mEns'], ['klassik', 'fv.mKlassik'], ['blend', 'fv.mBlend'], ['chronos', 'fv.mChronos'], ['mittel', 'fv.mMittel'], ['naive', 'fv.mNaive']]) out.push(`- **${modelName(m)}**${m === L?.active ? ` (${t('fv.activeTag')})` : ''}: ${m === 'blend' ? blendTxt(L) : m === 'ens' ? ensTxt(L) : t(k, { hl: FC.FEEDBACK.halfLifeDays, k: FC.HYBRID.k, back: FC.HYBRID.maxBack, min: L?.external?.chronos?.minStarts ?? 20 })}`);
-  out.push('', `${t('fv.chooseRule', { min: gates.minEvalDays, win: gates.evalWindow, gain: pc(gates.wxGain), again: pc(gates.adGain ?? FC.GATES.adGain), mt: gates.minEvalTrainDays ?? FC.GATES.minEvalTrainDays })}\n`, `${t('fv.mdActive', { model: L?.active ? modelName(L.active) : '–', reason: (L?.reason || L?.decision?.why) ? fcReason(L) : '–' })}\n`);
+  out.push('', `${t('fv.chooseRule', { min: gates.minEvalDays, win: gates.evalWindow, gain: pc(gates.wxTol ?? FC.GATES.wxTol), again: pc(gates.adGain ?? FC.GATES.adGain), mt: gates.minEvalTrainDays ?? FC.GATES.minEvalTrainDays })}\n`, `${t('fv.mdActive', { model: L?.active ? modelName(L.active) : '–', reason: (L?.reason || L?.decision?.why) ? fcReason(L) : '–' })}\n`);
   const x = L?.learn;
   out.push(`## ${t('fv.mdLearn')}\n`, `${t('fv.mAdaptive', { hl: FC.FEEDBACK.halfLifeDays })}\n`);
   if (x) { out.push(`${t('fv.learnedLead', { days: n1(x.days), own: n0(x.leanOwn), pool: n0(x.leanPool), mixed: n0(x.mixed), judged: n0(x.judged), share: pc(x.ownShare), eo: pc(x.errOwn), ep: pc(x.errPooled) })}\n`);

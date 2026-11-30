@@ -262,7 +262,7 @@ function chooseModelSelf(evals, { trainDays = 0, without = [] } = {}) {
   const pool = sc.pooled, prof = sc.profile, wx = sc.pooledWx, P0 = (x) => `${(x * 100).toFixed(0)} %`;
   let active = trainDays >= GATES.minTrainDays ? 'pooled' : null, reason = 'zu wenige ausgewertete Tage – gepooltes Modell vorläufig';
   if (pool && prof) { active = pool.w <= prof.w ? 'pooled' : 'profile'; reason = `Mittel der letzten ${pool.n} Tage: pooled ${P0(pool.w)}, profile ${P0(prof.w)} Abweichung (Tag und Stunde je Gruppe)`; }
-  if (wx && pool && wx.w <= pool.w * (1 - GATES.wxGain) && (!prof || wx.w <= prof.w)) { active = 'pooledWx'; reason = `Wetter verbessert pooled von ${P0(pool.w)} auf ${P0(wx.w)}`; }
+  if (wx && pool && wx.w <= pool.w * (1 + GATES.wxTol) && (!prof || wx.w <= prof.w * (1 + GATES.wxTol))) { active = 'pooledWx'; reason = `Wetter und Umgebung: pooled ${P0(pool.w)}, mit Einflüssen ${P0(wx.w)} (höchstens ${P0(GATES.wxTol)} schlechter)`; }
   // Erweiterungen (lernendes Modell, Hybrid): über dieselben Tage verglichen wie das bisher gewählte, müssen es um GATES.adGain schlagen (kein
   // Überlernen); bei beiden gewinnt der größere Vorsprung
   if (active && pool && prof) {
@@ -309,16 +309,18 @@ export function predictBaseline(R, days, before, F, sel, kind, dayOfRow) {
 /**
  * Einflüsse bei Chronos (27.11.2026 nachts, Felix): Faktor (envRelFactor) nur, solange er im Schatten chronosEnv nicht schlechter abschneidet als
  * Chronos ohne ihn – über dieselben reifen Tage der Selbstprüfung; unter minDays Tagen gilt er (Felix: jeder Einfluss mit genug Daten zählt mit).
+ * Seit 30.11.2026 (Felix: fertig gelernte Einflüsse sollen von selbst greifen): „schlechter“ erst ab tol (2 % der Abweichung) – vorher schaltete
+ * ein Unterschied im Rauschen (18,67 statt 18,51 %) alle 22 gelernten Einflüsse ab.
  * Die Modellwahl wertet Chronos dann in der Fassung, die im Betrieb rechnet (evalsForChoice).
  */
-export const CHRONOS_ENV = Object.freeze({ minDays: 7 });
+export const CHRONOS_ENV = Object.freeze({ minDays: 7, tol: 0.02 });
 export function chronosEnvChoice(evals, o = CHRONOS_ENV) {
   const ds = Object.keys(evals || {}).sort().filter(d => !(evals[d]?.trainDays < GATES.minEvalTrainDays)).slice(-GATES.evalWindow)
     .filter(d => scoreOf(evals[d]?.models?.chronos) != null && scoreOf(evals[d]?.models?.chronosEnv) != null);
   if (!ds.length) return { on: true, decided: false, days: 0, with: null, without: null };
   const w = sum(ds.map(d => /** @type {number} */ (scoreOf(evals[d].models.chronosEnv)))) / ds.length, wo = sum(ds.map(d => /** @type {number} */ (scoreOf(evals[d].models.chronos)))) / ds.length;
   const decided = ds.length >= o.minDays;
-  return { on: !decided || w <= wo, decided, days: ds.length, with: +w.toFixed(4), without: +wo.toFixed(4) };
+  return { on: !decided || w <= wo * (1 + (o.tol ?? 0)), decided, days: ds.length, with: +w.toFixed(4), without: +wo.toFixed(4), tol: o.tol ?? 0 };
 }
 /** Auswertungen für die Modellwahl: mit Faktor zählt die Wertung chronosEnv als chronos (wo vorhanden) */
 export function evalsForChoice(evals, ce) {

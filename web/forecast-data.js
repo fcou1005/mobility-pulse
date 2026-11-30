@@ -240,7 +240,9 @@ export const badge = (cls, ico, txt) => `<span class="fv-st ${cls}"><i aria-hidd
 
 export function learnPanel(ctx, L, G) {
   const gates = L.gates || {}, wg = L.weather?.gate || {}, minT = gates.minTrainDays ?? 2, minE = gates.minEvalDays ?? 3, wk = gates.wxTempRangeK ?? 5, wd = gates.wxRainDays ?? 2;
-  const row = (label, have, need, unit, sub) => { const ok = have >= need; return `<li class="${ok ? 'ok' : ''}"><span class="gl">${label}</span><span class="gv">${unit === 'K' ? n1(have) : n0(have)} / ${n0(need)}${unit ? ` ${unit}` : ''} ${ok ? '✓' : ''}</span><span class="gm"><span style="width:${Math.min(100, Math.round(have / need * 100))}%"></span></span>${sub ? `<span class="gs">${sub}</span>` : ''}</li>`; };
+  // Restzeit je Schwelle (30.11.2026, Felix): Tage zählen je vollständigem Tag hoch, Wetter hängt vom Wetter ab
+  const etaDays = (have, need) => { const n = Math.ceil(need - have); return n > 0 && L.generatedAt ? t('fv.gEta', { n: n0(n), date: ctx.esc(dayTxt(addDays(L.generatedAt.slice(0, 10), n), /** @type {any} */ ({ day: 'numeric', month: 'long' }))) }) : ''; };
+  const row = (label, have, need, unit, sub, eta = '') => { const ok = have >= need; return `<li class="${ok ? 'ok' : ''}"><span class="gl">${label}</span><span class="gv">${unit === 'K' ? n1(have) : n0(have)} / ${n0(need)}${unit ? ` ${unit}` : ''} ${ok ? '✓' : ''}</span><span class="gm"><span style="width:${Math.min(100, Math.round(have / need * 100))}%"></span></span>${sub || (!ok && eta) ? `<span class="gs">${sub}${!ok && eta ? `${sub ? ' · ' : ''}${eta}` : ''}</span>` : ''}</li>`; };
   const status = L.status === 'active' ? badge('ok', '✓', ctx.esc(t('fv.stActive', { model: t(`fc.model.${L.active}`) })))
     : L.status === 'learning' ? badge('near', '!', ctx.esc(t('fv.stLearning', { n: L.evalDays || 0, min: minE })))
     : L.status === 'small' ? badge('near', '!', ctx.esc(t(L.active ? 'fv.stSmallWeek' : 'fv.stSmall', { n: Math.round(L.volume ?? 0), min: L.minVolume ?? FC.MIN_VOLUME.moped }))) // S2.6
@@ -248,7 +250,7 @@ export function learnPanel(ctx, L, G) {
   const need = Math.max(0, minE - (L.evalDays || 0)), until = L.status === 'learning' && need > 0 && L.generatedAt ? dayTxt(addDays(L.generatedAt.slice(0, 10), need), { day: 'numeric', month: 'long' }) : null;
   const wxOn = L.weather?.used;
   return `<div class="panel">${head(t('fv.learnTitle'), t('fv.learnSub'), allTag(ctx))}<p style="margin:0">${status}</p>${until ? `<p class="fv-sub">${t('fv.activeFrom', { date: ctx.esc(until) })}</p>` : ''}`
-    + `<ul class="fv-gates">${row(t('fv.gTrain'), L.trainDays || 0, minT, '', t('fv.gTrainSub'))}${row(t('fv.gEval'), L.evalDays || 0, minE, '', t('fv.gEvalSub'))}${row(t('fv.gTemp'), wg.tempRangeK || 0, wk, 'K', t('fv.gTempSub'))}${row(t('fv.gRain'), Math.min(wg.rainDays || 0, wg.dryDays || 0), wd, '', `${t('fv.gRainSub', { rain: wg.rainDays || 0, dry: wg.dryDays || 0 })}`)}</ul>`
+    + `<ul class="fv-gates">${row(t('fv.gTrain'), L.trainDays || 0, minT, '', t('fv.gTrainSub'), etaDays(L.trainDays || 0, minT))}${row(t('fv.gEval'), L.evalDays || 0, minE, '', t('fv.gEvalSub'), etaDays(L.evalDays || 0, minE))}${row(t('fv.gTemp'), wg.tempRangeK || 0, wk, 'K', t('fv.gTempSub'), t('fv.envEtaWx'))}${row(t('fv.gRain'), Math.min(wg.rainDays || 0, wg.dryDays || 0), wd, '', `${t('fv.gRainSub', { rain: wg.rainDays || 0, dry: wg.dryDays || 0 })}`, t('fv.envEtaWx'))}</ul>`
     + `<p class="fv-sub">${wxOn ? t('fv.wxOn') : t('fv.wxOff')}</p></div>`;
 }
 
