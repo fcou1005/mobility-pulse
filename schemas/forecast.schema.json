@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.14",
+ "x-version": "1.15",
  "$defs": {
   "latest": {
    "type": "object",
@@ -330,6 +330,21 @@
       },
       "n": {
        "type": "number"
+      }
+     }
+    },
+    "events": {
+     "type": "object",
+     "description": "Seit 1.15: Angekündigtes im Horizont je Gemeinde (Spiel, Messe, Streik; aus latest.env.sources.upcoming, nach Gebiet gefiltert), höchstens 3 je Gemeinde als [von, bis, Titel] in Ortszeit; die Disposition nennt sie unter dem Plan.",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 3,
+       "maxItems": 3
       }
      }
     }

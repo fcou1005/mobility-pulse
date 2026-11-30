@@ -27,6 +27,10 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
 { const W = FC.wxProgress({ ok: false, tempRangeK: 2.5, rainDays: 3, dryDays: 5, missingShare: 0.1 });
   assert(Math.abs(W.share - 0.5) < 1e-9 && FC.wxProgress({ ok: true }).share === 1 && FC.wxProgress(null) === null, 'Wetter: knappster Teil (Temperaturspanne 2,5 von 5 K) = 50 %'); }
 
+// Angekündigt nach Gebiet (30.11.2026)
+{ const CXu = await import('../lib/pulse-context.js'), ev = [{ gebiet: { ags: ['91742303'] } }, { gebiet: { laender: ['BW'] } }, { gebiet: { ags: ['08111000'] } }, {}];
+  const f = (sc) => ev.map(e => (CXu.upcomingInScope(e, sc) ? 1 : 0)).join('');
+  assert(f('91742303') === '1101' && /* Länder-Gemeinden (9…): laender gilt landesweit */  f('08111000') === '0111' && f('11000000') === '0001' && f('BW') === '0111' && f('DE') === '1111' && f(undefined) === '1111', `Angekündigt: Gemeinde, Bundesland, ohne Gebiet (${f('91742303')} ${f('08111000')} ${f('11000000')} ${f('BW')})`); }
 // Wetter-Tor (30.11.2026): Zeilen von Gemeinden, die es seit 2 Tagen nicht mehr gibt (Grenzen neu), zählen nicht als fehlendes Wetter
 { const rows = []; for (let d = 0; d < 4; d++) for (let h = 0; h < 24; h++) { rows.push([1, d, h, 1]); if (d < 2) rows.push([0, d, h, 0], [0, d, h, 0]); }
   const R = { keys: ['alt|op|bike', 'neu|op|bike'], g: Int32Array.from(rows.map(r => r[0])), day: Int32Array.from(rows.map(r => r[1])), hr: Int8Array.from(rows.map(r => r[2])), hasW: Int8Array.from(rows.map(r => r[3])), w: [0, 1, 2].map(() => new Float64Array(rows.length)) };

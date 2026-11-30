@@ -66,6 +66,7 @@ export default {
   "ops.fcLess": "Forecast: {p} % fewer trips than the average of the last {d} days ({when}), demand × {x}.",
   "ops.fcSame": "Forecast: trips as in the average of the last {d} days ({when}).",
   "ops.fcHeld": "So far today the city is {p} % above plan, so demand stays at × 1.",
+  "ops.fcEvents": "Announced within the horizon: {list}.",
   "ops.fcHours": "{from}:00 to {to}:00",
   "ops.fcNext24": "next 24 hours",
   "ops.fcNcOn": "Intraday correction included.",

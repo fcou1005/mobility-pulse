@@ -34,6 +34,8 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 - **Heute › ÖPNV (`#oepnv`, `web/oepnv.js`):** Live-Karte der Busse und Bahnen (geschätzt aus Haltezeiten), Pünktlichkeit je Tag und Stunde, Stationen mit den meisten Störungen, Wirkung von Störungen auf Sharing, Vorschläge für Sharing-Stationen ([ÖPNV](oepnv.md)).
 - **Auswerten › Umfeld (`#umfeld`, `web/umfeld.js`):** Versorgung der Einwohner mit Fahrzeugen in 150, 200 und 300 m, Unfall-Schwerpunkte, ÖPNV-Zubringer, Umwegfaktor und Abstellflächen-Planer (Methoden in [umfeld.md](umfeld.md)). Der Planer lädt OpenStreetMap erst auf Knopfdruck.
 
+- **Telefon (30.11.2026):** alle 24 Ansichten auf 390 px Breite ohne seitliches Verschieben geprüft (Stuttgart, Großbritannien). Die Ebenen-Auswahl im Kopf der Live-Karte schob die Seite um 37 px nach rechts; bis 600 px Breite steht sie in einer eigenen Zeile und füllt sie.
+
 ## Sprache
 
 Oberfläche Deutsch (Standard) oder Englisch: Umschalter DE | EN in der Kopfleiste, `?lang=en|de` (wird von „Link kopieren“ mitgenommen), Wahl im Browser gespeichert; englische Browser bekommen einen Vorschlag. Wörterbuch, `t()`, Zahlen- und Datumsformat in `web/i18n.js` (Glossar der Fachbegriffe dort), statisches HTML über `data-i18n*`. Test: `node test/i18n.test.mjs`.

@@ -153,6 +153,7 @@ export default {
   "pt.hubAbsNo": "für diese Stadt noch keine Zählung",
   "pt.listTitle": "Städte heute",
   "pt.listSub": "Halte mit Echtzeit seit Mitternacht je Stadt mit Sharing-Flotte. Eine Stadt wählen, um Karte, Stationen und Vorschläge zu sehen.",
+  "pt.noFeedLand": "<b>Keine ÖPNV-Auswertung für {land}.</b>Es gibt dort keinen offenen Echtzeit-Feed ohne Anmeldung, den der Sammler nutzen kann (bisher in Norwegen, den Niederlanden, Finnland und Spanien).",
   "pt.listEmpty": "Noch keine Stadt gezählt. Die Liste füllt sich mit dem nächsten Lauf des Sammlers.",
   "pt.source": "Quellen: {attr}. Abgeleitete Dateien unter oepnv/ stehen unter CC BY-SA 4.0.",
   "pt.lnTitle": "Linien mit den meisten Störungen",

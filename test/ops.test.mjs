@@ -731,6 +731,9 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   const act = Array.from({ length: 24 }, (_, h) => (h >= 6 && h < 9 ? 100 : 50)), series = { today: '2026-11-16', days: { '2026-11-14': { 'ags:A': { a: act } }, '2026-11-15': { 'ags:A': { a: act.map(x => x * 1.2) } }, '2026-11-16': { 'ags:A': { a: act.map(() => 999) } } } };
   const d = O.dispoForecast(latest, series);
   assert(d.baseDays.join() === '2026-11-14,2026-11-15' && Object.keys(d.ags).join() === 'A' && d.ags.A[1][12] === 110 && d.ags.A[0][12] === 120, 'Prognose für die Disposition: Mittel der gemessenen Tage ohne den laufenden, Gemeinde ohne Messung fehlt');
+  { const up = [{ von: '2026-11-16T19:00', bis: '2026-11-16T23:00', gebiet: { ags: ['A'] }, titel: 'Spiel' }, { von: '2026-11-18T19:00', gebiet: { ags: ['A'] }, titel: 'zu spät' }, { von: '2026-11-17', bis: '2026-11-17', titel: 'Streik' }, { von: '2026-11-16T19:00', gebiet: { ags: ['B'] }, titel: 'anderswo' }];
+    const de = O.dispoForecast({ ...latest, env: { sources: { upcoming: up } } }, series, { inScope: (e, a) => !e.gebiet?.ags || e.gebiet.ags.includes(a) }).events;
+    assert(JSON.stringify(de) === JSON.stringify({ A: [['2026-11-16T19:00', '2026-11-16T23:00', 'Spiel'], ['2026-11-17', '2026-11-17', 'Streik']] }) && !('events' in d), `Disposition: Angekündigtes im Horizont je Gemeinde, nicht danach, nicht anderswo (${JSON.stringify(de)})`); }
   const fm = O.forecastFactor(d, 'A', O.BANDS.find(b => b.from === 6)), fd = O.forecastFactor(d, 'A', 'day');
   assert(fm && fm.from === 6 && fm.to === 9 && fm.day === '2026-11-17' && Math.abs(fm.raw - 120 / 110) < 1e-3 && fd && fd.from === 18 && Math.abs(fd.factor - (3 * 120 + 21 * 50) / (3 * 110 + 21 * 55)) < 1e-3,
     `Prognose-Faktor: Band beim nächsten Vorkommen (${fm?.day} ${fm?.from}–${fm?.to} Uhr, × ${fm?.raw}), ganzer Tag über 24 Stunden`);

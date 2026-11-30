@@ -93,7 +93,7 @@ export async function computePlan() {
     const params = { topN, spacing, share, horizonH, van: num('#ops-van', 20), common: { depot, maxRuns: num('#ops-maxruns', 6), horizonH, maxRunMin: Math.round(num('#ops-maxh', 4) * 60), prioLambda: prioLambda() }, swapCapacity: Math.min(50, num('#ops-swapcap', 50)), swapThreshold: num('#ops-swapthr', 20), swapRangeKm: num('#ops-swaprange', 5) };
     // Prognose-Faktor des Bands (lib/pulse-ops-extern.js): skaliert die Nachfrage aller Spots und Zellen; ÖPNV-Ziele nach dem Spot-Ranking
     const fc0 = fcDoc ? O.forecastFactor(fcDoc, ags, band === 'day' ? 'day' : O.BANDS.find(x => x.id === band) || 'day') : null, fc = fc0 ? { ...fc0, days: fcDoc.baseDays?.length || 0 } : null;
-    const plan = { ags, op, type, noDemand, band, bandNote, model, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
+    const plan = { ags, op, type, noDemand, band, bandNote, model, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcEv: fcDoc?.events?.[ags] || [], fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
@@ -154,7 +154,10 @@ function extNote(p) {
   // Korrekturen der Prognose (forecast/dispo.json corrections): eingerechnet oder in der Probe nur angezeigt
   const c = p.fcPt, sgn = (x) => `${x >= 0 ? '+' : '−'}${X.fmt(Math.abs(x * 100), 1)} %`;
   const k = `${f && p.fcNc ? ` ${t('ops.fcNcOn')}` : ''}${c && c.share != null ? ` ${t(c.on ? 'ops.fcPtOn' : 'ops.fcPtProbe', { p: sgn(c.share), h: X.fmt(c.hours) })}` : ''}`;
-  return a || b || k ? `.${a}${k}${b}` : '';
+  // Angekündigtes im Horizont (forecast/dispo.json events, 30.11.2026): Spiel, Messe, Streik in der Gemeinde, die Prognose rechnet sie schon ein
+  const hm = (/** @type {string} */ v) => (v.length > 10 ? v.slice(11, 16) : ''), ev = (p.fcEv || []).map((/** @type {string[]} */ [v, , ti]) => `${X.esc(ti)}${hm(v) && !/\d{1,2}:\d{2}/.test(ti) ? ` (${new Date(`${v.slice(0, 10)}T12:00:00Z`).toLocaleDateString(fmtLocale(), { weekday: 'short', timeZone: 'UTC' })} ${hm(v)})` : ''}`);
+  const e = ev.length ? ` ${t('ops.fcEvents', { list: ev.join(', ') })}` : '';
+  return a || b || k || e ? `.${a}${k}${b}${e}` : '';
 }
 export function planStatus(p) {
   const osm = p.osm, loading = $('#ops-osm').checked && !osm && S.osm[p.ags]?.state === 'loading';

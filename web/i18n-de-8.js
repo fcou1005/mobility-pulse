@@ -66,6 +66,7 @@ export default {
   "ops.fcLess": "Prognose: {p} % weniger Fahrten als im Schnitt der letzten {d} Tage ({when}), Bedarf × {x}.",
   "ops.fcSame": "Prognose: Fahrten wie im Schnitt der letzten {d} Tage ({when}).",
   "ops.fcHeld": "Heute liegt die Stadt bisher {p} % über Plan, deshalb bleibt der Bedarf bei × 1.",
+  "ops.fcEvents": "Angekündigt im Horizont: {list}.",
   "ops.fcHours": "{from} bis {to} Uhr",
   "ops.fcNext24": "nächste 24 Stunden",
   "ops.fcNcOn": "Tageskorrektur eingerechnet.",

@@ -44,6 +44,8 @@ export async function renderOepnv(el, ctx) {
   const [idx, wirk] = await Promise.all(['oepnv/index.json', 'oepnv/wirkung.json'].map(x => load(ctx, D + x)));
   const [doc, live, abs, fleetDoc, zIdx, ver, fcDoc, wege] = city ? await Promise.all([load(ctx, `${D}oepnv/${ags}.json`), load(ctx, `${D}oepnv/live/${ags}.json`, true), load(ctx, `${D}abstell/${ags}.json`), load(ctx, `${D}ops-input/fleet/${ags}.json`), load(ctx, `${D}zones/index.json`), load(ctx, `${D}versorgung/${ags}.json`), load(ctx, `${D}forecast/dispo.json`), load(ctx, `${D}wege/${ags}.json`)]) : [null, null, null, null, null, null, null, null];
   if (run !== S.run) return;
+  // Länder ohne offenen Echtzeit-Feed (lib/pulse-land.js OEPNV_LAND): kein Index – statt „füllt sich mit dem nächsten Lauf“ sagen, warum es leer bleibt (30.11.2026)
+  if (LAND !== 'DE' && !idx) { el.innerHTML = `<div class="panel"><div class="empty">${t('pt.noFeedLand', { land: ctx.esc(landName()) })}</div></div>`; return; }
   const name = city ? ctx.esc(ctx.muniName(ags)) : t('pt.germany');
   // Geschäftsgebiet (19.11.2026): alle Haltestellen bleiben sichtbar; als Bedarf an Sharing-Fahrzeugen (Jetzt gestört, Stationsvorschläge, Disposition)
   // zählen nur die im Gebiet der Anbieter

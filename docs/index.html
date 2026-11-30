@@ -280,6 +280,8 @@ details>summary:hover{color:var(--fg)}
 details.more{margin-top:var(--s3)}details.more>summary{font-size:.875rem;font-weight:500}details.more[open]>summary{margin-bottom:var(--s2)}
 .inline-form{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center}
 .inline-form label{display:inline-flex;gap:var(--s2);align-items:center;font-size:.875rem;color:var(--fg-2);max-width:100%}.inline-form select{min-width:0;max-width:100%}
+/* Telefon (30.11.2026): Auswahl im Kartenkopf (Ebene) schob die Seite auf 390 px um 37 px nach rechts – eigene Zeile, Auswahl füllt sie */
+@media (max-width:600px){.panel-head>.inline-form{flex:1 1 100%;min-width:0}.panel-head>.inline-form label{min-width:0;flex:1 1 auto}.panel-head>.inline-form select{flex:1 1 auto;width:0}}
 .muted{color:var(--muted)}.small{font-size:.75rem}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px var(--s4);font-size:.875rem;margin:0}.kv dt{color:var(--fg-2)}.kv dd{margin:0;text-align:right;font-family:var(--sans);font-variant-numeric:tabular-nums}
 .kv dt small{display:block;color:var(--muted);font-size:.75rem}
@@ -715,6 +717,6 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mx3ozdp2"></script>
+<script type="module" src="app.js?v=mx3s2q3p"></script>
 </body>
 </html>

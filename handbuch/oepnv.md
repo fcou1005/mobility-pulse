@@ -4,6 +4,7 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 
 ## Quelle und Lizenz
 
+- Länder (`?land=…`): nur mit offenem Echtzeit-Feed ohne Anmeldung (`OEPNV_LAND` in `lib/pulse-land.js`: Norwegen, Niederlande, Finnland, Spanien). In allen anderen Ländern sagt die Ansicht seit 30.11.2026, dass es dort keine ÖPNV-Auswertung gibt, statt „Die Liste füllt sich mit dem nächsten Lauf“.
 - Echtzeit: freier GTFS-Realtime-Strom von gtfs.de (`realtime-free.pb`, DELFI e. V. u. a., CC BY-SA 4.0), ein Abruf je Sammler-Lauf (Phase `oepnv`, `scripts/collect/13-oepnv.mjs`). Der Abruf ist derselbe wie für die Störungsmerkmale der [Prognose](prognose.md); es kommt kein zweiter dazu.
 - Haltestellen und Linien: `stops.txt` und `routes.txt` aus dem Deutschland-Fahrplan von gtfs.de (CC BY 4.0), per Bereichsabruf aus dem Zip, neu nur bei geändertem Fahrplan.
 - Fahrplan der Live-Karte (seit 20.11.2026): `trips.txt`, `calendar.txt`, `calendar_dates.txt` und `stop_times.txt` aus demselben Zip, siehe [Fahrplan auf der Live-Karte](#fahrplan-auf-der-live-karte).

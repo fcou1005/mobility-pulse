@@ -432,6 +432,13 @@ export function eventList({ sport = null, venues = null, curated = [], now = Dat
   for (const e of res) e.endMs = localMs(e.bis); // einmal je Eintrag statt bei jedem Filter (Audit OPS-03)
   return res;
 }
+/** Angekündigter Eintrag (latest.env.sources.upcoming, Rohform mit gebiet) im gewählten Gebiet? Gemeinde oder Bundesland; ohne Gebiet: ja (30.11.2026) */
+export function upcomingInScope(e, sc) {
+  const g = e?.gebiet || {}, stOf = (a) => LAND_OF_AGS[String(a).slice(0, 2)] || null;
+  if (sc && /^\d{8}$/.test(sc)) return Array.isArray(g.ags) ? g.ags.includes(sc) : Array.isArray(g.laender) && stOf(sc) ? g.laender.includes(stOf(sc)) : true;
+  if (sc && Object.values(LAND_OF_AGS).includes(sc)) return Array.isArray(g.ags) ? g.ags.some((a) => stOf(a) === sc) : Array.isArray(g.laender) ? g.laender.includes(sc) : true;
+  return true;
+}
 /** Liegt die Veranstaltung im Gebiet ags (null/'DE' = überall)? */
 export const eventInScope = (e, ags) => !ags || ags === 'DE' || e.all || e.ags.includes(ags) || e.laender.includes(LAND_OF_AGS[String(ags).slice(0, 2)]);
 /**

@@ -1,5 +1,6 @@
 // Mobility Pulse — Prognose (Ansicht) – Zeugnis, Lernkurve, Steckbrief, Spots, Kopfleiste (aus forecast.js geschnitten; forecast.js bleibt die Fassade für alle Importe).
 import * as FC from './pulse-forecast.js';
+import * as CX from './pulse-context.js';
 import * as SP from './pulse-spots.js';
 import { groupPlaces, DEFAULTS as OPS } from './pulse-ops.js';
 import { VEHICLE_TYPE_LABEL, familyOf } from './pulse-core.js';
@@ -132,6 +133,18 @@ export function tempCurve(/** @type {Record<string, { b?: number|null }>|undefin
   const names = FC.WX_NAMES || [], idx = ['cold', 'warm', 'frost', 'warm20', 'heat'].map(n => names.indexOf(n)); if (!eff || idx.some(i => i < 0) || eff.cold?.b == null) return null;
   return TEMP_POINTS.map(tc => { const f = FC.wxFeatures(tc, 0) || []; let s = 0; for (const i of idx) s += (eff[names[i]]?.b ?? 0) * (f[i] || 0); return [tc, Math.exp(s)]; });
 }
+/** Angekündigt: nach Gebiet gefiltert, je Tag gruppiert („Mi., 2. Dez.: A, B“ statt 2026-12-02T19:00), höchstens 6 und „+ n weitere“ */
+export function upcomingTxt(/** @type {(s: string) => string} */ esc, /** @type {any[]|undefined} */ list, /** @type {string|undefined} */ sc) {
+  const all = (list || []).filter(e => CX.upcomingInScope(e, sc)), hm = (/** @type {string} */ v) => (v.length > 10 ? v.slice(11, 16) : '');
+  const byDay = /** @type {Map<string, string[]>} */ (new Map());
+  for (const e of all.slice(0, 6)) {
+    const v = String(e.von || ''), b = String(e.bis || v), name = esc(e.titel || t(`fv.envArt.${e.art}`));
+    const multi = b.slice(0, 10) > v.slice(0, 10), day = dayTxt(v.slice(0, 10), { weekday: 'short', day: 'numeric', month: 'short' }) + (multi ? ` – ${dayTxt(b.slice(0, 10), /** @type {any} */ ({ day: 'numeric', month: 'short' }))}` : '');
+    const time = !multi && hm(v) && !/\d{1,2}:\d{2}/.test(String(e.titel || '')) ? ` (${hm(v)}${hm(b) && hm(b) !== hm(v) ? `–${hm(b)}` : ''})` : ''; // Uhrzeit nur, wenn der Titel keine nennt (Fußball: „Anstoß 20:00“)
+    (byDay.get(day) || byDay.set(day, []).get(day) || []).push(name + time);
+  }
+  return [...byDay].map(([d, xs]) => `${esc(d)}: ${xs.join(', ')}`).join(' · ') + (all.length > 6 ? ` ${t('fv.envMore', { n: n0(all.length - 6) })}` : '');
+}
 export function envHtml(ctx, L, { title = true } = {}) {
   const M = L?.memory, E = L?.env, esc = ctx.esc;
   if (!M && !E) return '';
@@ -187,10 +200,10 @@ export function envHtml(ctx, L, { title = true } = {}) {
   const nowLine = `<p class="fv-lead" style="margin:var(--s2) 0">${t('fv.envNow', { on: n0(onR.length), all: n0(vis.length) })}${fresh.length ? ` ${t('fv.envNew', { list: [...new Set(fresh.map(r => esc(shortName(r.k))))].join(', ') })}` : ''}${nextR.length ? ` ${t('fv.envNext', { list: nextR.map(x => `${esc(shortName(x.r.k))} (${when(String(x.d))})`).join(', ') })}` : ''}</p>`;
   // Schatten chronosEnv (27.11.2026): hilft das Einrechnen der Einflüsse Chronos? Gleiche Tage der Selbstprüfung, Abweichung kleiner ist besser
   const C = E?.chronos, chronosLine = C?.days ? `<p class="fv-sub" style="margin:0 0 var(--s2)">${t('fv.envChronosCmp', { w: `${n1(C.with * 100)} %`, wo: `${n1(C.without * 100)} %`, d: n0(C.days) })} ${t(!C.decided ? 'fv.envChronosWait' : C.on ? 'fv.envChronosOn' : 'fv.envChronosOff', { n: n0(FC.CHRONOS_ENV?.minDays ?? 7), tol: tolTxt })}</p>` : '';
-  const S = E?.sources || {}, up = (S.upcoming || []).map(e => `${esc(e.titel || t(`fv.envArt.${e.art}`))} (${esc(String(e.von))}${e.bis && e.bis !== e.von ? `–${esc(String(e.bis))}` : ''})`).join(', ');
+  const S = E?.sources || {}, up = upcomingTxt(esc, S.upcoming, ctx.state?.scope);
   const lead = M ? t('fv.envLead', { since: M.since ? esc(dayTxt(M.since, { day: 'numeric', month: 'short', year: 'numeric' })) : '–', days: n1(M.days), old: n1(M.oldDays), hl: M.halfLifeDays })
     + (M.seed ? ` ${t('fv.envSeed', { d: n1(M.seed.days), de: n1(M.seed.deDays), at: esc(dayTxt(M.seed.at, /** @type {any} */ ({ day: 'numeric', month: 'short' }))) })}` : '') + (na.size ? ` ${t('fv.envNa', { n: n0(na.size) })}` : '') : '';
-  const src = na.size ? '' : t('fv.envSources', { warn: S.warnAt ? timeTxt(S.warnAt) : t('fv.envNever'), road: S.roadAt ? timeTxt(S.roadAt) : t('fv.envNever'), n: n0(S.curated || 0) }) + (up ? ` ${t('fv.envUpcoming')} ${up}` : '');
+  const src = (na.size ? '' : t('fv.envSources', { warn: S.warnAt ? timeTxt(S.warnAt) : t('fv.envNever'), road: S.roadAt ? timeTxt(S.roadAt) : t('fv.envNever'), n: n0(S.curated || 0) })) + (up ? ` ${t('fv.envUpcoming')} ${up}` : ''); // Länder: Angekündigtes (Heimspiele) trotzdem zeigen (30.11.2026)
   return `${title ? `<h3 class="rp-h3" style="margin:var(--s4) 0 var(--s2);font-size:.875rem">${t('fv.envTitle')}</h3>` : ''}<p class="fv-sub" style="margin-top:0">${lead}</p>${nowLine}${chronosLine}${tbl}<div class="fv-sub">${src}</div><div class="fv-sub">${t('fv.envPrior')} ${t('fv.envDays')} ${t('fv.envTested', { rows: n0(FC.GATES.ctxMinRows), days: FC.GATES.ctxMinDays })}${L?.outages?.groupHours ? ` ${t('fv.envOutage', { n: n0(L.outages.groupHours), d: n0(L.outages.days) })}` : ''}</div><div class="fv-sub">${t('fv.envNote', { rows: FC.GATES.ctxMinRows, days: FC.GATES.ctxMinDays })}</div>`;
 }
 export function curvePanel(ctx, G, L, width) {

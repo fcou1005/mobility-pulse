@@ -15,6 +15,7 @@ export default {
   "fv.envSources": "Warnings last fetched: {warn}, motorway: {road}, event list: {n} entries.",
   "fv.envNever": "never",
   "fv.envUpcoming": "Announced:",
+  "fv.envMore": "+ {n} more",
   "fv.envNote": "An influence applies in the algorithm once it occurred in at least {rows} town-hours on {days} days; until then it is only measured. The collector detects strikes hourly from the tagesschau app news search (date and place required, link per report); strikes and events from the curated list data/ereignisse.json (with source) are added.",
   "fv.pCtxRows": "Environment: town-hours with an event an influence needs before it may enter the model",
   "fv.pCtxDays": "Environment: on this many different days",

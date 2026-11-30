@@ -153,6 +153,7 @@ export default {
   "pt.hubAbsNo": "no count for this city yet",
   "pt.listTitle": "Cities today",
   "pt.listSub": "Stops with real-time data since midnight per city with a sharing fleet. Pick a city to see the map, stations and proposals.",
+  "pt.noFeedLand": "<b>No public transport analysis for {land}.</b>There is no open real-time feed without registration that the collector can use (so far in Norway, the Netherlands, Finland and Spain).",
   "pt.listEmpty": "No city counted yet. The list fills with the collector's next run.",
   "pt.source": "Sources: {attr}. Derived files under oepnv/ are licensed CC BY-SA 4.0.",
   "pt.lnTitle": "Lines with the most disruptions",
