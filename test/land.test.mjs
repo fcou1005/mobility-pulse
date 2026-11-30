@@ -188,5 +188,22 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     `openfootball: Anstoß in Ortszeit (Winter/Sommer), ohne Uhrzeit ausgelassen, Vereine über Namen und Beinamen (nicht United ↔ City), Stadion → Gemeinde (${JSON.stringify(fv.unknown)})`);
   assert(/mwapi:search "PSV"/.test(SL.clubSearchQuery('PSV')) && /Q476028/.test(SL.clubSearchQuery('PSV')) && /\\"/.test(SL.clubSearchQuery('A "B"')), 'Vereinssuche: Name als SPARQL-Zeichenkette, nur Fußballvereine');
 }
+// Sperrungen in Städten, Niederlande (NDW DATEX II 3, 30.11.2026)
+{ const WL = await import('../lib/pulse-works-land.js'), now = Date.parse('2026-11-30T19:00:00Z');
+  const rec = (ty, start, end, src, loc, op = 'implemented') => `<sit:situationRecord xsi:type="sit:RoadOrCarriagewayOrLaneManagement" id="x" version="1"><sit:situationRecordCreationReference>R</sit:situationRecordCreationReference><sit:source><com:sourceName><com:values><com:value lang="nl">${src}</com:value></com:values></com:sourceName></sit:source><sit:validity><com:validityStatus>definedByValidityTimeSpec</com:validityStatus><com:validityTimeSpecification><com:overallStartTime>${start}</com:overallStartTime>${end ? `<com:overallEndTime>${end}</com:overallEndTime>` : ''}</com:validityTimeSpecification></sit:validity><sit:locationReference>${loc}</sit:locationReference><sit:operatorActionStatus>${op}</sit:operatorActionStatus><sit:roadOrCarriagewayOrLaneManagementType>${ty}</sit:roadOrCarriagewayOrLaneManagementType></sit:situationRecord>`;
+  const line = '<loc:posList>52.0 5.0 52.1 5.1 52.2 5.2</loc:posList>', pt = '<loc:pointCoordinates><loc:latitude>52.37</loc:latitude><loc:longitude>4.89</loc:longitude></loc:pointCoordinates>';
+  const xml = `<mc:messageContainer><sit:situation id="a">${[
+    rec('carriagewayClosures', '2026-11-28T08:00:00Z', '2026-12-04T15:00:00Z', 'Gemeente Utrecht', line),
+    rec('roadClosed', '2026-11-30T06:00:00Z', null, 'Gemeente Amsterdam', pt),
+    rec('laneClosures', '2026-11-30T06:00:00Z', null, 'Gemeente Amsterdam', pt),
+    rec('carriagewayClosures', '2026-11-10T06:00:00Z', null, 'Gemeente Leiden', pt),
+    rec('carriagewayClosures', '2026-12-01T06:00:00Z', null, 'Gemeente Leiden', pt),
+    rec('carriagewayClosures', '2026-11-29T20:00:00Z', '2026-11-30T05:00:00Z', 'Gemeente Leiden', pt),
+    rec('roadClosed', '2026-11-30T18:00:00Z', null, 'ON-N [RWS Oost-Nederland District Noord]', pt),
+    rec('roadClosed', '2026-11-30T18:00:00Z', null, 'Gemeente Delft', pt, 'beingTerminated'),
+    rec('roadClosed', '2026-11-30T18:00:00Z', null, 'Gemeente Delft', '<loc:alertCPoint/>')].join('')}</sit:situation></mc:messageContainer>`;
+  const w = WL.datexClosures(xml, now, { skipSource: WL.WORKS_LAND.NL.skipSource });
+  assert(w.items.length === 2 && w.items[0].lat === 52.1 && w.items[0].lon === 5.1 && w.items[1].lat === 52.37 && w.stat.features === 9 && w.stat.closed === 8 && w.stat.skipped === 1 && w.stat.noPos === 1,
+    `NDW-Sperrungen: nur frische, laufende Voll- und Fahrbahnsperrungen, Mitte der Linie, ohne Rijkswaterstaat, ohne beendete (${JSON.stringify(w.stat)})`); }
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;

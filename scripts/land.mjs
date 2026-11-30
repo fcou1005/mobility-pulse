@@ -18,6 +18,7 @@ import * as P from '../lib/pulse-land-pop.js';
 import * as SV from '../lib/pulse-schema.js';
 import { LAND_ZONES } from '../lib/pulse-zone.js';
 import { fetchLimited } from '../lib/pulse-core.js';
+import { WORKS_LAND } from '../lib/pulse-works-land.js';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const cc = String(process.argv[2] || '').toUpperCase(), di = process.argv.indexOf('--deadline'), deadline = di > 0 ? +process.argv[di + 1] : Date.now() + 600e3;
@@ -130,7 +131,10 @@ const env = {
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
   // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist)
   ...(L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_LICENSE: L.OEPNV_LAND[cc].license || '', OEPNV_PLAN: '0' } : { OEPNV: '0' }),
-  CALENDAR_URL: '', AUTOBAHN_URL: '', WORKS: '0', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '',
+  // Sperrungen in Städten, wo eine offene Quelle besteht (lib/pulse-works-land.js, 30.11.2026: Niederlande); LAND_WORKS=0 = aus
+  WORKS: Object.hasOwn(WORKS_LAND, cc) && process.env.LAND_WORKS !== '0' ? '' : '0', ...(process.env.WORKS_URL ? { WORKS_URL: process.env.WORKS_URL } : {}),
+  ...(process.env.FOOTBALL_URL !== undefined ? { FOOTBALL_URL: process.env.FOOTBALL_URL } : {}), ...(process.env.FOOTBALL_WD !== undefined ? { FOOTBALL_WD: process.env.FOOTBALL_WD } : {}), // Heimspiele (scripts/collect/sport-land.mjs); leer = aus
+  CALENDAR_URL: '', AUTOBAHN_URL: '', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '',
   // Chronos-2 je Land (Workflow „Chronos-2“, Job laender → tsfm/laender/<Land>/chronos.json); LAND_TSFM leer = aus
   TSFM_URL: process.env.LAND_TSFM ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/tsfm/laender/${cc}/chronos.json`,
   // Umfeld (29.11.2026): Versorgung mit den Einwohnern aus GHS-POP (Workflow „Geo“, Teil laender) und Fahrtenden je 50-m-Zelle; LAND_GEO=0 = aus

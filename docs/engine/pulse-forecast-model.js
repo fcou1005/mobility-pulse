@@ -415,9 +415,13 @@ export function peakScore(list, { minHours = PEAK.minHours, minStarts = PEAK.min
  * bei ~1.000 Gruppen nie, das Gate blieb damit dauerhaft zu.
  */
 export function weatherGate(R, sel, memDays = []) {
-  const gdays = new Map(); let miss = 0;
+  const gdays = new Map(); let miss = 0, gone = 0;
+  // Gemeinden, die es in den letzten 2 Tagen nicht mehr gibt (Grenzen neu, Stadtteile zu Städten zusammengelegt, 29.11.2026: Budapest, Dublin,
+  // İstanbul), haben im Wetter-Cache keine Zeilen mehr – sie zählen nicht als fehlendes Wetter (sonst blieb das Wetter dort drei Wochen aus)
+  let last = -Infinity; for (const i of sel) if (R.day[i] > last) last = R.day[i];
+  const live = new Set(); for (const i of sel) if (R.day[i] >= last - 1) live.add(String(R.keys[R.g[i]]).split('|')[0]);
   for (const i of sel) {
-    if (!R.hasW[i]) { miss++; continue; }
+    if (!R.hasW[i]) { if (live.has(String(R.keys[R.g[i]]).split('|')[0])) miss++; else gone++; continue; }
     const k = `${R.day[i]}|${String(R.keys[R.g[i]]).split('|')[0]}`, h = R.hr[i];
     const d = gdays.get(k) || { day: R.day[i], t: 0, n: 0, rainH: new Set() }; d.t += (R.w[0][i] + R.w[1][i]) * 10 + 10; d.n++; if (R.w[2][i]) d.rainH.add(h); gdays.set(k, d);
   }
@@ -429,7 +433,7 @@ export function weatherGate(R, sel, memDays = []) {
   let lo = means.length ? pq(0.1) : Infinity, hi = means.length ? pq(0.9) : -Infinity;
   // Langzeitgedächtnis: Tage, die das Fenster verlassen haben, zählen mit (je Tag [p10, p90 der Gemeinde-Tagesmittel, Regentag, Trockentag])
   for (const [a, b, r, d] of memDays || []) { lo = Math.min(lo, a); hi = Math.max(hi, b); rainy += r ? 1 : 0; dry += d ? 1 : 0; }
-  const range = hi > lo ? hi - lo : 0, missShare = sel.length ? miss / sel.length : 1;
+  const range = hi > lo ? hi - lo : 0, missShare = sel.length - gone > 0 ? miss / (sel.length - gone) : 1;
   return { ok: range >= GATES.wxTempRangeK && rainy >= GATES.wxRainDays && dry >= GATES.wxRainDays && missShare <= GATES.wxMissingMax, tempRangeK: +range.toFixed(1), rainDays: rainy, dryDays: dry, missingShare: +missShare.toFixed(3), days: byDay.size, memDays: (memDays || []).length, places: gdays.size };
 }
 

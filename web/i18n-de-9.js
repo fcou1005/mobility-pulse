@@ -202,7 +202,7 @@ export default {
   "fv.envTested": "Regel seit 27.11.2026: Jeder Einfluss rechnet mit, sobald genug Daten vorliegen ({rows} Gemeinde-Stunden mit dem Ereignis an mindestens {days} Tagen, Fenster und Gedächtnis zusammen); bis dahin wird seine Wirkung nur passiv gemessen und hier gezeigt. Im Rückblick 12.–25.11.2026 (Fehler des aktiven Modells 16,73 %) brachten Autobahn (16,77 %), Ausfälle im Nahverkehr (16,75 %), Baustellen (16,73 %) und die ÖPNV-Prognose (16,73 %) keinen Gewinn, aber auch kaum Verlust. Autobahn gesamt rechnet nicht mehr mit, seit Sperrung und Stau getrennt erfasst werden (26.11.2026). Das gilt für jedes Modell: Rechnet die Prognose mit Chronos, das selbst keine Einflüsse kennt, wirken sie als Faktor gegenüber den letzten 7 Tagen derselben Stunde (was dort schon war, zählt nicht doppelt; begrenzt auf ×0,5 bis ×2).",
   "fv.env.roadC": "Autobahn: Sperrung im Gemeindegebiet",
   "fv.env.roadJ": "Autobahn: Stau im Gemeindegebiet",
-  "fv.env.works": "Straßensperrung oder Baustelle im Ort (nur Baden-Württemberg, Hamburg, München)",
+  "fv.env.works": "Straßensperrung oder Baustelle im Ort (Deutschland: nur Baden-Württemberg, Hamburg, München; Niederlande: NDW, ohne Autobahnen)",
   "fv.env.ptOut": "Nahverkehr gestört an Haltestellen im Geschäftsgebiet: Halte fallen aus oder sind stark verspätet (ab 15 % ausgefallen oder 30 % mindestens 5 Minuten zu spät)",
   "fv.envGrp.warnings": "Warnungen",
   "fv.envGrp.traffic": "Straßenverkehr",

@@ -202,7 +202,7 @@ export default {
   "fv.envTested": "Rule since 27 Nov 2026: every influence counts as soon as there is enough data ({rows} municipality-hours with the event on at least {days} days, window and memory together); until then its effect is only measured passively and shown here. In the review 12–25 Nov 2026 (error of the active model 16.73 %) motorway (16.77 %), public transport outages (16.75 %), roadworks (16.73 %) and the transit forecast (16.73 %) brought no gain, but hardly any loss either. Motorway as a whole no longer counts since closures and jams are recorded separately (26 Nov 2026). This holds for every model: when the forecast uses Chronos, which knows no influences itself, they act as a factor against the last 7 days at the same hour (what was already there does not count twice; limited to ×0.5 to ×2).",
   "fv.env.roadC": "motorway: closure within the municipality",
   "fv.env.roadJ": "motorway: jam within the municipality",
-  "fv.env.works": "road closure or roadworks in town (Baden-Württemberg, Hamburg, Munich only)",
+  "fv.env.works": "road closure or roadworks in town (Germany: Baden-Württemberg, Hamburg, Munich only; Netherlands: NDW, without motorways)",
   "fv.env.ptOut": "public transport disrupted at stops in the business area: stops cancelled or heavily delayed (15 % cancelled or 30 % at least 5 minutes late)",
   "fv.envGrp.warnings": "Warnings",
   "fv.envGrp.traffic": "Road traffic",
