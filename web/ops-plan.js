@@ -359,7 +359,8 @@ export function drawRoutes() {
 }
 export function fitAll() {
   const p = S.plan; if (!p) return;
-  const pts = p.spots.spots.length ? [...p.spots.spots.map(s => [s.lat, s.lon]), [p.depot.lat, p.depot.lon]] : p.fleet.vehicles.map(v => [v.lat, v.lon]);
+  // Stationsflotten (Tokio): ohne Spots und frei abgestellte Fahrzeuge auf die Stationen einpassen, sonst blieb die Karte auf Deutschland
+  const pts = p.spots.spots.length ? [...p.spots.spots.map(s => [s.lat, s.lon]), [p.depot.lat, p.depot.lon]] : p.fleet.vehicles.length ? p.fleet.vehicles.map(v => [v.lat, v.lon]) : [...p.fleet.stations.map(s => [s.lat, s.lon]), [p.depot.lat, p.depot.lon]];
   if (pts.length) S.map.fitBounds(L.latLngBounds(pts).pad(0.08));
 }
 // Tour-Fokus: nur eine Tour auf der Karte, Karte darauf eingepasst; „Alle Touren zeigen“ und neuer Plan heben ihn auf
