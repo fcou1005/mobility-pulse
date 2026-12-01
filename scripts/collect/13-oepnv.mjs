@@ -25,14 +25,22 @@ export async function run(ctx) {
   // Feeds: nur dieser Eintrag wird per Range geladen (~12 MB statt 264 MB), neu gebaut, wenn sich der Feed ändert (Prüfung höchstens alle 20 h),
   // gespeichert in oepnv/haltestellen.json.gz. Nur gesammelt (nicht in CTX_KEYS). OEPNV=0 = aus (Fixture-Test), OEPNV_URL/OEPNV_STATIC_URL überschreiben.
   if (process.env.OEPNV !== '0' && ctx.index) {
-    const t0 = Date.now(), dir = path.join(DATA, 'oepnv'), ixFile = path.join(dir, 'haltestellen.json.gz');
+    // Mehrere Netze je Land (1.12.2026, Frankreich: Bordeaux, Tours …): OEPNV_FEEDS = [{ id, rt, static, headers, source, license }] (scripts/land.mjs aus
+    // lib/pulse-land.js OEPNV_LAND[cc].feeds). Je Netz eigene Zwischenstände (Dateinamen mit -<id>), die Gemeinden der Netze sind getrennt; index.json
+    // sammelt die Städte aller Netze, wirkung.json rechnet über alle (gleiche incidents). Ohne OEPNV_FEEDS ein Netz wie bisher (Deutschland: gtfs.de).
+    let feeds = null; try { feeds = process.env.OEPNV_FEEDS ? JSON.parse(process.env.OEPNV_FEEDS) : null; } catch { feeds = null; }
+    if (!Array.isArray(feeds) || !feeds.length) { let h0 = {}; try { h0 = JSON.parse(process.env.OEPNV_RT_HEADERS || '{}'); } catch { h0 = {}; } feeds = [{ id: '', rt: process.env.OEPNV_URL || OE.OEPNV.rtUrl, static: process.env.OEPNV_STATIC_URL || OE.OEPNV.staticUrl, headers: h0, source: process.env.OEPNV_SOURCE || '', license: process.env.OEPNV_LICENSE || '' }]; }
+    const multi = feeds.length > 1, allCities = {}, attrs = /** @type {string[]} */ ([]); if (multi) ctx.ptNow = {};
+    for (const feed of feeds) { // ---------- je Netz ----------
+    const sfx = feed.id ? `-${String(feed.id).replace(/[^\w-]/g, '')}` : '';
+    const t0 = Date.now(), dir = path.join(DATA, 'oepnv'), ixFile = path.join(dir, `haltestellen${sfx}.json.gz`);
     // Länder (scripts/land.mjs): eigene Quelle und Lizenz statt gtfs.de
-    const ptSrc = process.env.OEPNV_SOURCE || '', ptLic = process.env.OEPNV_LICENSE || NZ.NETZ_LICENSE, ptAttr = ptSrc ? `Echtzeit, Fahrplan und Haltestellen: ${ptSrc}` : NZ.NETZ_ATTRIBUTION;
+    const ptSrc = feed.source || '', ptLic = feed.license || NZ.NETZ_LICENSE, ptAttr = ptSrc ? `Echtzeit, Fahrplan und Haltestellen: ${ptSrc}` : NZ.NETZ_ATTRIBUTION; attrs.push(ptAttr);
     // Fahrt → Linie (trips.txt, lib/pulse-oepnv-linien.js): rund 25 MB, liegt nur im Zwischenspeicher des Sammlers
-    const tripFile = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, 'oepnv-fahrten.bin.gz') : null;
+    const tripFile = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, `oepnv-fahrten${sfx}.bin.gz`) : null;
     // Fahrplan für die Live-Karte (lib/pulse-oepnv-plan.js, 20.11.2026): Fahrten an Stationen mit Flotte über PL.PLAN.days Tage, nur im Zwischenspeicher;
     // gebaut, wenn der Feed neu ist, der Stationsindex neu gebaut wird oder die Tage auslaufen. OEPNV_PLAN=0 = aus
-    const planFile = ctx.TRACK_DIR && process.env.OEPNV_PLAN !== '0' ? path.join(ctx.TRACK_DIR, 'oepnv-fahrplan.bin.gz') : null, planMetaFile = planFile ? planFile.replace(/\.bin\.gz$/, '.json') : null;
+    const planFile = ctx.TRACK_DIR && process.env.OEPNV_PLAN !== '0' ? path.join(ctx.TRACK_DIR, `oepnv-fahrplan${sfx}.bin.gz`) : null, planMetaFile = planFile ? planFile.replace(/\.bin\.gz$/, '.json') : null;
     let planMeta = null; if (planMetaFile && existsSync(planMetaFile)) { try { planMeta = JSON.parse(await readFile(planMetaFile, 'utf8')); } catch { planMeta = null; } }
     const getBuf = async (url, { method = 'GET', headers = {}, ms = 90e3 } = {}) => {
       const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), ms);
@@ -50,19 +58,28 @@ export async function run(ctx) {
       const keepIx = keep && Array.isArray(ix?.kept) ? new Set([...keep, ...ix.kept]) : keep; // Index für bisherige und neue Gemeinden (fällt eine weg, bleiben ihre Stationen)
       const stale = rebuild || !(now - Date.parse(ix.checkedAt || 0) < OE.OEPNV.checkEveryH * 3600e3);
       if (stale) {
-        const url = process.env.OEPNV_STATIC_URL || OE.OEPNV.staticUrl;
+        const url = feed.static;
         let { r: h } = await getBuf(url, { method: 'HEAD', ms: 30e3 }), len = +h.headers.get('content-length');
         // HEAD ohne Länge (Roma Mobilità, 28.11.2026): Größe aus dem Teilabruf des ersten Bytes (Content-Range …/Gesamt)
         if (h.ok && !(len > 0)) { const g = await fetch(url, { headers: { 'user-agent': UA, range: 'bytes=0-0' }, signal: AbortSignal.timeout(30e3) }); await g.body?.cancel().catch(() => {}); const m = /\/(\d+)$/.exec(g.headers.get('content-range') || ''); if (g.status === 206 && m) { h = g; len = +m[1]; } }
         const stand = { lastModified: h.headers.get('last-modified'), etag: h.headers.get('etag') };
-        if (!h.ok || !(len > 0)) throw new Error(`statischer Feed: HTTP ${h.status}`);
-        if (!rebuild && ix.etag === stand.etag && ix.lastModified === stand.lastModified) ix.checkedAt = new Date(now).toISOString();
+        // Netze mit id (OEPNV_FEEDS): ohne HEAD-Länge oder ohne Teilabruf den Feed am Stück laden (bis OE.OEPNV.fullMax); Deutschland bleibt beim Teilabruf
+        const canWhole = !!feed.id; let whole = null;
+        if ((!h.ok || !(len > 0)) && !canWhole) throw new Error(`statischer Feed: HTTP ${h.status}`);
+        if (!rebuild && (!canWhole || (h.ok && (stand.etag || stand.lastModified))) && ix.etag === stand.etag && ix.lastModified === stand.lastModified) ix.checkedAt = new Date(now).toISOString();
         else {
-          const tailAt = Math.max(0, len - 65536), { r: tr, buf: tail } = await getBuf(url, { headers: { range: `bytes=${tailAt}-${len - 1}` } });
-          if (tr.status !== 206) throw new Error(`statischer Feed: kein Teilabruf (HTTP ${tr.status}) – ganzer Feed wird nicht geladen`);
+          let tailAt = Math.max(0, len - 65536), tr = null, tail = null;
+          if (h.ok && len > 0) ({ r: tr, buf: tail } = await getBuf(url, { headers: { range: `bytes=${tailAt}-${len - 1}` } }));
+          if (tr?.status !== 206) {
+            if (!canWhole) throw new Error(`statischer Feed: kein Teilabruf (HTTP ${tr?.status}) – ganzer Feed wird nicht geladen`);
+            const { r: fr, buf: fb } = await getBuf(url, { ms: 180e3 }); if (!fr.ok) throw new Error(`statischer Feed: HTTP ${fr.status}`);
+            if (fb.length > OE.OEPNV.fullMax) throw new Error(`statischer Feed: ${(fb.length / 1e6).toFixed(0)} MB, zu groß für den Abruf am Stück`);
+            whole = Buffer.from(fb); len = whole.length; tailAt = Math.max(0, len - 65536); tail = whole.subarray(tailAt);
+          }
           const entries = OE.zipEntries(tail, tailAt);
           const memberBuf = async (name, must, maxSize = 4e9) => { const e = entries.find(x => x.name === name); if (!e) { if (must) throw new Error(`${name} fehlt im Feed`); return null; }
             if (e.size > maxSize) throw new Error(`${name} hat ${(e.size / 1e6).toFixed(0)} MB, zu groß`);
+            if (whole) { const start = OE.zipDataStart(whole.subarray(e.at, e.at + 30), e.at), comp = whole.subarray(start, start + e.csize); return e.method === 8 ? inflateRawSync(comp) : Buffer.from(comp); }
             const { buf: head } = await getBuf(url, { headers: { range: `bytes=${e.at}-${e.at + 29}` } }), start = OE.zipDataStart(head, e.at);
             const { r: dr, buf: comp } = await getBuf(url, { headers: { range: `bytes=${start}-${start + e.csize - 1}` }, ms: 180e3 });
             if (dr.status !== 206 || comp.length !== e.csize) throw new Error(`${name} unvollständig (${comp.length} von ${e.csize} Bytes)`);
@@ -70,6 +87,7 @@ export async function run(ctx) {
           const member = async (name, must) => (await memberBuf(name, must))?.toString('utf8') ?? null;
           // große Einträge (stop_times.txt, rund 37 Mio. Zeilen) zeilenweise entpacken, ohne sie ganz in den Speicher zu legen
           const memberLines = async (name, onLine) => { const e = entries.find(x => x.name === name); if (!e) throw new Error(`${name} fehlt im Feed`);
+            if (whole) { for (const l of (await memberBuf(name, true)).toString('utf8').split('\n')) if (l) onLine(l.replace(/\r$/, '')); return; }
             const { buf: head } = await getBuf(url, { headers: { range: `bytes=${e.at}-${e.at + 29}` } }), start = OE.zipDataStart(head, e.at), ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 900e3);
             try { const r = await fetch(url, { headers: { 'user-agent': UA, range: `bytes=${start}-${start + e.csize - 1}` }, signal: ctrl.signal }); if (r.status !== 206 || !r.body) throw new Error(`${name}: kein Teilabruf (HTTP ${r.status})`);
               const src = Readable.fromWeb(/** @type {any} */ (r.body)), z = e.method === 8 ? createInflateRaw() : null, out = z || src; if (z) pipeline(src, z, (err) => { if (err) z.destroy(err); });
@@ -99,8 +117,8 @@ export async function run(ctx) {
         }
         await mkdir(dir, { recursive: true }); await writeFile(ixFile, gzipSync(JSON.stringify(ix), { level: 9 }));
       }
-      let rtHeaders = {}; try { rtHeaders = JSON.parse(process.env.OEPNV_RT_HEADERS || '{}'); } catch { rtHeaders = {}; } // Länder: z. B. ET-Client-Name für Entur
-      const t1 = Date.now(), { r: rr, buf } = await getBuf(process.env.OEPNV_URL || OE.OEPNV.rtUrl, { headers: { 'accept-encoding': 'gzip', ...rtHeaders }, ms: 120e3 });
+      const rtHeaders = feed.headers || {}; // Länder: z. B. ET-Client-Name für Entur
+      const t1 = Date.now(), { r: rr, buf } = await getBuf(feed.rt, { headers: { 'accept-encoding': 'gzip', ...rtHeaders }, ms: 120e3 });
       if (!rr.ok) throw new Error(`Echtzeit: HTTP ${rr.status}`);
       if (buf.length > OE.OEPNV.maxBytes) throw new Error(`Echtzeit: ${(buf.length / 1e6).toFixed(0)} MB, zu groß`);
       let routeOf = null; if (tripFile && existsSync(tripFile)) try { routeOf = LN.tripLookup(gunzipSync(await readFile(tripFile))).of; } catch (e) { log(`ÖPNV-Fahrten: ${e.message} – Tabelle wird neu gebaut`); await rm(tripFile, { force: true }); }
@@ -110,7 +128,7 @@ export async function run(ctx) {
       // Zustand des Netzes und Geschäftsgebiet vor der Zählung (27.11.2026): Halte je Gemeinde-Stunde zusätzlich nur an Haltestellen im Gebiet
       // (Alarm, Störungswirkung, ÖPNV-Merkmale der Prognose). Gebiet = bediente Zellen der letzten GB.GEBIET.days Ortstage vor heute (19.11.2026),
       // einmal je Tag gelesen (Zwischenstand in st.gebiet)
-      const stFile = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, 'oepnv-netz.json.gz') : path.join(dir, 'zustand.json.gz');
+      const stFile = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, `oepnv-netz${sfx}.json.gz`) : path.join(dir, `zustand${sfx}.json.gz`);
       let st = null; try { st = existsSync(stFile) ? JSON.parse(gunzipSync(await readFile(stFile)).toString('utf8')) : null; } catch { st = null; }
       if (st?.v !== NZ.NETZ.version) st = NZ.emptyNetzState();
       const gDays = Array.from({ length: GB.GEBIET.days }, (_, i) => T.dayOf(now - (GB.GEBIET.days - i) * 86400e3));
@@ -164,7 +182,7 @@ export async function run(ctx) {
         log(`ÖPNV-Geschäftsgebiet: ${gebietN} Gemeinden mit bedienten Zellen (${st.gebiet?.days ?? 0} Tage), ${[...inArea.values()].filter(v => !v).length} von ${inArea.size} Halten dieser Gemeinden draußen`);
         log(`ÖPNV-Verspätungsprognose: ${progN} Gemeinden (Tage ${[...histP.values()].filter(d => Object.keys(d?.ags || {}).length).length}${adjNow ? `, Lage ${(adjNow.lvl * 100).toFixed(2)} pp, Regen +${(adjNow.rain * 100).toFixed(2)} pp aus ${adjNow.n} Stunden` : ', Lage noch ohne Grundlage'})`);
         // Wirkung auf Sharing: Prognose-Reihen des vorigen Laufs (forecast/series.json) gegen die Störungs-Stunden
-        ctx.ptNow = ptNow;
+        ctx.ptNow = multi ? { ...(ctx.ptNow || {}), ...ptNow } : ptNow;
         const { daily, ...eff } = series ? NZ.ptEffect(hist, series, { today }) : { daily: {}, rule: null, pooled: null, cities: [] };
         // passives Lernen: Tageswerte je Stadt über das 8-Tage-Fenster hinaus im Zustand, Schätzung für alle Städte (Kandidat „stoerung“ der Prognose)
         // seit 27.11.2026 nur gestörte Stunden an Haltestellen im Geschäftsgebiet: das Gelernte davor (alle Haltestellen) fällt einmal weg (learnV 2)
@@ -172,10 +190,11 @@ export async function run(ctx) {
         st.learn = NZ.mergeDaily(st.learn, daily, today); await writeFile(stFile, gzipSync(JSON.stringify(st)));
         const learn = NZ.learnEffects(st.learn);
         await writeFile(path.join(dir, 'wirkung.json'), JSON.stringify(SV.withSchema('oepnv', { at: now, days: days8, ...eff, learn })));
-        await writeFile(path.join(dir, 'index.json'), JSON.stringify(SV.withSchema('oepnv', { at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, aheadMin: NZ.NETZ.aheadMin, days: Math.round(NZ.netzDays(st, now) * 100) / 100, trips: pr.trips, withRoute: pr.withRoute, plan: plan ? { builtAt: planMeta.builtAt, feed: planMeta.feed ?? null, trips: pr.planTrips, merged: pr.merged } : null, fields: ['stationen', 'halte_heute', 'ausgefallen_heute', 'verspaetet_heute', 'fahrzeuge', 'fahrzeuge_fahrplan'], cities })));
+        await writeFile(path.join(dir, 'index.json'), JSON.stringify(SV.withSchema('oepnv', { at: now, feedAt: stats.ts ?? null, license: multi ? [...new Set(feeds.map(f => f.license).filter(Boolean))].join('; ') : ptLic, attribution: multi ? attrs.join('; ') : ptAttr, ...(multi ? { feeds: feeds.map(f => f.id) } : {}), aheadMin: NZ.NETZ.aheadMin, days: Math.round(NZ.netzDays(st, now) * 100) / 100, trips: pr.trips, withRoute: pr.withRoute, plan: plan ? { builtAt: planMeta.builtAt, feed: planMeta.feed ?? null, trips: pr.planTrips, merged: pr.merged } : null, fields: ['stationen', 'halte_heute', 'ausgefallen_heute', 'verspaetet_heute', 'fahrzeuge', 'fahrzeuge_fahrplan'], cities: Object.assign(allCities, cities) })));
         log(`ÖPNV-Netz: ${files} Gemeinden, ${mc.stations} Stationen in der Summe (${mc.open} Blöcke offen, ${mc.closed} geschlossen), ${pr.trips} Fahrzeugwege (${pr.withRoute} mit Linie, ${pr.skipped} mit ausgefallenen Halten, ${pr.merged} mit Weg aus dem Fahrplan), ${plan ? `${pr.planTrips} nach Fahrplan ohne Echtzeit (${pr.planDup} als doppelt erkannt)` : 'ohne Fahrplan'}, ${pr.canceled} Fahrten ganz ausgefallen, ${ml.stations} Linien in der Summe, ${[...hot.values()].reduce((s, l) => s + l.length, 0)} Stationen jetzt gestört in ${hot.size} Gemeinden, ${vehicles} Einträge je Gemeinde, Wirkung ${eff.pooled ? `${(eff.pooled.effect * 100).toFixed(1)} % (${eff.pooled.cityDays} Stadt-Tage)` : '–'}, gelernt ${Object.keys(learn.cities).length} Städte aus ${learn.pooled.cityDays} Stadt-Tagen seit ${learn.since}, ${Date.now() - t2} ms`);
       } catch (e) { log(`ÖPNV-Netz: ${e.message} – übersprungen`); }
-    } catch (e) { log(`ÖPNV: ${e.message} – übersprungen`); }
+    } catch (e) { log(`ÖPNV${feed.id ? ` ${feed.id}` : ''}: ${e.message} – übersprungen`); }
+    } // je Netz
   }
   // Momentaufnahmen (nur Zugangs-Quellen)
   for (const f of await readdir(path.join(DATA, 'snapshot')).catch(() => [])) if (f.endsWith('.json')) await rm(path.join(DATA, 'snapshot', f));

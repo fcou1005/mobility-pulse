@@ -131,7 +131,8 @@ const env = {
   SKIP_CONTEXT: '1', // Umgebung aus OpenStreetMap (Overpass) nur für Deutschland: 32 Länder je Lauf wären zu viele Abfragen
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
   // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist)
-  ...(L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_LICENSE: L.OEPNV_LAND[cc].license || '', OEPNV_PLAN: '0' } : { OEPNV: '0' }),
+  ...(L.OEPNV_LAND[cc]?.feeds && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_FEEDS: JSON.stringify(L.OEPNV_LAND[cc].feeds), OEPNV_PLAN: '0' } : {}), // mehrere Netze (Frankreich)
+  ...(L.OEPNV_LAND[cc] && !L.OEPNV_LAND[cc].feeds && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_LICENSE: L.OEPNV_LAND[cc].license || '', OEPNV_PLAN: '0' } : L.OEPNV_LAND[cc]?.feeds && process.env.LAND_OEPNV !== '0' ? {} : { OEPNV: '0' }),
   // Sperrungen in Städten, wo eine offene Quelle besteht (lib/pulse-works-land.js, 30.11.2026: Niederlande); LAND_WORKS=0 = aus
   WORKS: Object.hasOwn(WORKS_LAND, cc) && process.env.LAND_WORKS !== '0' ? '' : '0', ...(process.env.WORKS_URL ? { WORKS_URL: process.env.WORKS_URL } : {}),
   ...(process.env.FOOTBALL_URL !== undefined ? { FOOTBALL_URL: process.env.FOOTBALL_URL } : {}), ...(process.env.FOOTBALL_WD !== undefined ? { FOOTBALL_WD: process.env.FOOTBALL_WD } : {}), // Heimspiele (scripts/collect/sport-land.mjs); leer = aus

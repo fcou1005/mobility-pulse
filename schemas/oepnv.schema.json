@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/oepnv.schema.json",
  "title": "ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV)",
  "description": "oepnv/<AGS>.json (Stationen und Stunden einer Gemeinde), oepnv/live/<AGS>.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.",
- "x-version": "1.11",
+ "x-version": "1.12",
  "$defs": {
   "ags": {
    "type": "object",
@@ -601,6 +601,13 @@
     },
     "attribution": {
      "type": "string"
+    },
+    "feeds": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Seit 1.12: Netze eines Landes ohne landesweiten Strom (Frankreich: tbm, filbleu), je Netz eigene Haltestellen und Zwischenstände; fehlt bei einem Netz"
     },
     "aheadMin": {
      "type": "number"
