@@ -44,7 +44,10 @@ export function actualOfDay(d, { hourMin = GATES.hourMinObserved, per60 = false 
  * (target(ags) → Tagtyp; sonst 'last'); 'mean' = Mittel der letzten EXPOSURE.n beobachteten Werte; 'classMean' = Mittel der letzten EXPOSURE.n
  * Werte desselben Tagtyps (sonst 'mean'). Stunden, die nie beobachtet wurden: Mittel der beobachteten Stunden der Gruppe.
  */
-export const EXPOSURE = { mode: 'last', n: 3 };
+// maxGap (1.12.2026): Gruppen, die in den letzten maxGap Tagen vor dem geplanten Tag kein Fahrzeug hatten, plant die Prognose nicht mehr. Vorher galt der
+// zuletzt beobachtete Wert beliebig lange: Lime Essen und Dortmund (Quelle MOBIDROM seit 17.11. ausgefallen) standen bis 30.11. mit je rund 2.000
+// Fahrtbeginnen am Tag im Plan, gezählt 0 – Essen und Dortmund lagen jeden Tag 35–48 % unter Plan.
+export const EXPOSURE = { mode: 'last', n: 3, maxGap: 2 };
 // Angekündigte Ereignisse in latest.env.sources.upcoming: nach Beginn sortiert, höchstens so viele (30.11.2026: vorher 10 in Quellreihenfolge,
 // in Großbritannien zehn Spiele eines Abends, in Deutschland konnte ein Streik morgen hinter Terminen in drei Wochen wegfallen); die Seite filtert nach Gebiet
 export const UPCOMING_MAX = 40;
@@ -60,16 +63,17 @@ export function liveSummary(live = [], { days = 7, now = null } = {}) {
   return { a, b, ratio: b > 0 ? a / b : null, skill: b > 0 ? 1 - a / b : null, n: rec.length, h: mean(x => x.hours ?? 24), targetDays: new Set(rec.map(x => dayOf(x.from ?? x.at))).size };
 }
 export function lastExposure(days, beforeIdx = days.length, { target = null, mode = EXPOSURE.mode } = {}) {
-  const hist = new Map(), byClass = target && (mode === 'class' || mode === 'classMean'), multi = mode === 'mean' || mode === 'classMean';
+  const hist = new Map(), seenAt = new Map(), byClass = target && (mode === 'class' || mode === 'classMean'), multi = mode === 'mean' || mode === 'classMean';
   for (let di = 0; di < Math.min(beforeIdx, days.length); di++) { const d = days[di];
     for (const [k, g] of Object.entries(d.groups)) {
       if (!Array.isArray(g.vmin)) continue; let a = hist.get(k); if (!a) hist.set(k, a = Array.from({ length: 24 }, () => []));
       const c = byClass ? d.cls(k.split('|')[0]) : 0;
-      for (let h = 0; h < 24; h++) if (d.hourMin[h] >= (h === 23 ? GATES.lastHourMin : GATES.hourMinObserved) && (g.vmin[h] || 0) > 0) a[h].push([g.vmin[h] / 60, c]);
+      for (let h = 0; h < 24; h++) if (d.hourMin[h] >= (h === 23 ? GATES.lastHourMin : GATES.hourMinObserved) && (g.vmin[h] || 0) > 0) { a[h].push([g.vmin[h] / 60, c]); seenAt.set(k, di); }
     }
   }
-  const last = new Map();
+  const last = new Map(), upto = Math.min(beforeIdx, days.length);
   for (const [k, a] of hist) {
+    if (!(upto - (seenAt.get(k) ?? -Infinity) <= EXPOSURE.maxGap)) continue; // seit maxGap Tagen ohne Fahrzeug: nicht mehr planen
     const tc = byClass ? target(k.split('|')[0]) : null;
     const out = a.map(list => {
       if (!list.length) return 0;

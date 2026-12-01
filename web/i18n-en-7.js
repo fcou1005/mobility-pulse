@@ -386,6 +386,7 @@ export default {
   "sd.kind_price": "Prices changed",
   "sd.kind_fleet": "Fleet jump",
   "sd.kind_oepnv": "Public transport disrupted",
+  "sd.kind_demand": "Demand off plan",
   "sd.embedTitle": "Embed in your own page",
   "aufl.pick": "Choose a municipality – data obligations apply per municipality.",
   "aufl.kOk": "Availability met",

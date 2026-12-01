@@ -37,6 +37,17 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
   const a = FC.spikeMasks([...base, mk('2026-11-10', 900, 35, 410)]), b = FC.spikeMasks([...base, mk('2026-11-10', 900, 200, 410)]);
   assert(a.list.length === 1 && a.list[0][2] === 'A|Lime|scooter' && a.list[0][1] === 3 && a.masks['2026-11-10']['A|Lime|scooter'] === 1 << 3 && b.list.length === 0,
     `Fahrt-Spitzen: Lime allein ×45 markiert, mit Dott zusammen nicht, Pendelspitze nicht (${JSON.stringify(a.list)} / ${b.list.length})`); }
+// Gruppen ohne Fahrzeug seit mehr als 2 Tagen nicht mehr planen (1.12.2026, Lime Essen)
+{ const mkD = (alt) => ({ hourMin: Array(24).fill(60), cls: () => 0, groups: { 'A|Voi|scooter': { vmin: Array(24).fill(600) }, ...(alt ? { 'A|Lime|scooter': { vmin: Array(24).fill(900) } } : {}) } });
+  const days = [mkD(true), mkD(true), mkD(false), mkD(false), mkD(false)];
+  const e3 = FC.lastExposure(days, 3), e5 = FC.lastExposure(days, 5);
+  assert(e3.has('A|Lime|scooter') && e3.get('A|Lime|scooter')[5] === 15 && !e5.has('A|Lime|scooter') && e5.has('A|Voi|scooter'), 'Prognose: Gruppe ohne Fahrzeug seit 3 Tagen ohne Plan, bis 2 Tage mit dem zuletzt beobachteten Wert'); }
+// Kalender-Export (1.12.2026)
+{ const { icsCalendar } = await import('../lib/pulse-ics.js');
+  const s = icsCalendar([{ id: 'x', beginn: Date.parse('2026-12-05T14:30:00Z'), endMs: Date.parse('2026-12-05T17:00:00Z'), von: '2026-12-05T15:30', bis: '2026-12-05T18:00', titel: 'A – B, Pokal; Halbfinale', ort: 'Arena' }, { id: 'y', von: '2026-12-07', bis: '2026-12-08', titel: 'Streik' }], { name: 'Test', now: 0 });
+  const L = s.split('\r\n');
+  assert(L[0] === 'BEGIN:VCALENDAR' && L.includes('DTSTART:20261205T143000Z') && L.includes('SUMMARY:A – B\\, Pokal\\; Halbfinale') && L.includes('DTSTART;VALUE=DATE:20261207') && L.includes('DTEND;VALUE=DATE:20261209') && s.endsWith('END:VCALENDAR\r\n') && L.every(l => new TextEncoder().encode(l).length <= 75),
+    'Kalender-Export: UTC-Zeiten, ganztägig als DATE (Ende exklusiv), Text maskiert, Zeilen ≤ 75 Oktette'); }
 // Angekündigt nach Gebiet (30.11.2026)
 { const CXu = await import('../lib/pulse-context.js'), ev = [{ gebiet: { ags: ['91742303'] } }, { gebiet: { laender: ['BW'] } }, { gebiet: { ags: ['08111000'] } }, {}];
   const f = (sc) => ev.map(e => (CXu.upcomingInScope(e, sc) ? 1 : 0)).join('');

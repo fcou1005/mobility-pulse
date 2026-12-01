@@ -389,6 +389,7 @@ export default {
   "sd.kind_price": "Preise geändert",
   "sd.kind_fleet": "Flottensprung",
   "sd.kind_oepnv": "ÖPNV gestört",
+  "sd.kind_demand": "Nachfrage weicht ab",
   "sd.embedTitle": "In die eigene Seite einbetten",
   "aufl.pick": "Gemeinde wählen – die Datenauflagen gelten je Gemeinde.",
   "aufl.kOk": "Verfügbarkeit erfüllt",

@@ -71,6 +71,11 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Lücke: ÖPNV unter 25 % seines Tageshöchstwerts und mindestens 3 Sharing-Fahrtbeginne in der Stunde. Die Ansicht nennt die Stunden und den Anteil der Sharing-Fahrten darin.
 - Halte ohne Echtzeit fehlen; in Städten mit wenig Echtzeit wirkt der ÖPNV dünner, als er ist.
 
+## Alarm „Nachfrage weicht ab“ (`lib/pulse-alarme.js` `DEMAND`, seit 1.12.2026)
+
+- Fahrtbeginne einer Gemeinde heute bisher gegen den Plan der Prognose (`forecast/series.json`, nur volle Stunden mit beiden Werten, nur bei aktiver Prognose): ab ±40 % bei mindestens 300 geplanten Fahrtbeginnen und 6 Stunden ein Eintrag im Atom-Feed `feeds/<AGS>-demand.xml` (und `feeds/<AGS>.xml`), höchstens einer je Gemeinde und Tag. Darüber: „Fahrzeuge werden knapp“ (Veranstaltung, ÖPNV-Ausfall, Wetter); darunter: Quelle, Unwetter, Sperrung prüfen.
+- Rückblick 24.–30.11.2026: Essen und Dortmund lagen jeden Tag 35–48 % unter Plan – nicht die Nachfrage, sondern die Prognose: Lime (Quelle MOBIDROM seit 17.11. ausgefallen) stand mit dem zuletzt beobachteten Bestand weiter im Plan. Seit 1.12.2026 plant die Prognose Gruppen ohne Fahrzeug seit mehr als 2 Tagen nicht mehr (`EXPOSURE.maxGap`). Die übrigen Städte lagen in der Woche höchstens 37 % daneben (Frankfurt 29.11. mit der Fahrt-Spitze von Lime).
+
 ## Alarm „ÖPNV gestört“ (`lib/pulse-alarme.js`)
 
 - Thema `oepnv` in den Alarmen und Feeds je Gemeinde: Die letzte volle Stunde wechselt auf stark gestört, das heißt mindestens 15 % der Halte ausgefallen oder 50 % verspätet (`PT_ALARM`; strenger als das Kennzeichen „gestört“, weil im Feierabendverkehr des 16.11. 13 Großstädte in einem Lauf bei 30 bis 44 % verspätet lagen). Nur Gemeinden ab 100 Fahrzeugen und 150 Halten mit Echtzeit in der Stunde (mit 20 Fahrzeugen ohne Halte-Grenze kamen am 16.11. in drei Stunden 42 Alarme, 34 aus Kleinstädten), höchstens ein Alarm je Gemeinde in 6 Stunden, der erste Lauf meldet nichts.

@@ -1,6 +1,7 @@
 // Mobility Pulse — Prognose (Ansicht) – Hauptansicht, Grundlagen, Modell zum Mitnehmen, Veranstaltungen (aus forecast.js geschnitten; forecast.js bleibt die Fassade für alle Importe).
 import * as FC from './pulse-forecast.js';
 import * as CX from './pulse-context.js';
+import { icsCalendar } from './pulse-ics.js';
 import * as SP from './pulse-spots.js';
 import { DEFAULTS as OPS } from './pulse-ops.js';
 import { VEHICLE_TYPE_LABEL } from './pulse-core.js';
@@ -408,8 +409,15 @@ async function fillEventsMain(box, ctx, sel, S0) {
   html += pastRows.length ? `<div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evPast'))}"><table><thead><tr><th>${t('fv.evColWhat')}</th><th class="n" title="${esc(t('fv.evColEffTip'))}">${t('fv.evColEff')}</th></tr></thead><tbody>${pastRows.map(({ e, f }) => `<tr><td class="wrap"><span class="lv">${evWhat(ctx, e)}</span><span class="lvs">${esc([evWhen(e), withWhere ? muni(e.ags[0]) : '', e.ort || evKind(e)].filter(Boolean).join(', '))}</span></td><td class="n">${effCell(f)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="fv-sub">${t('fv.evNonePast')}</p>`;
   const later = list.filter(e => e.beginn > now + 14 * 864e5 && (scope || known(e)));
   if (later.length) html += `<p class="fv-sub">${t('fv.evLater', { n: n0(evRuns(later).length), d: esc(dateFmt({ day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).format(new Date(later[later.length - 1].beginn))) })}</p>`;
-  html += `<p class="fv-sub">${t('fv.evMainNote', { d: esc(activeFromTxt(ev?.cu, ev?.sp)) })} <a href="#prognose-basis">${t('fv.evAllLink')}</a></p>`;
+  const icsList = list.filter(e => endMs(e) >= now && (scope || known(e)));
+  html += `<p class="fv-sub">${t('fv.evMainNote', { d: esc(activeFromTxt(ev?.cu, ev?.sp)) })} <a href="#prognose-basis">${t('fv.evAllLink')}</a>${icsList.length ? ` <button type="button" class="chip" data-fv-ics>${t('fv.evIcs', { n: n0(icsList.length) })}</button>` : ''}</p>`;
   box.innerHTML = html;
+  // Kalender-Export (1.12.2026, lib/pulse-ics.js): alle angekündigten Termine des Gebiets bis gut ein Jahr voraus als .ics
+  box.querySelector('[data-fv-ics]')?.addEventListener('click', () => {
+    const where = scope ? muni(scope) : t('fc.scopeDE'), text = icsCalendar(icsList, { name: `Mobility Pulse – ${where}`, place: (e) => (e.ags[0] && !scope ? muni(e.ags[0]) : scope ? where : '') });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' })); a.download = `termine_${scope || 'DE'}.ics`; a.style.display = 'none';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  });
 }
 // Veranstaltungen im Stundenverlauf: Band über den Stunden des Zeitfensters (wie es die Prognose sieht), Name oben, im Tooltip der Stunde
 async function markEvents(el, ctx, rows, sel) {

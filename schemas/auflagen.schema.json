@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/auflagen.schema.json",
  "title": "auflagen/ – Datenauflagen-Check und Alarme",
  "description": "Jahresbuch der Feed-Verfügbarkeit je Quelle (auflagen/verfuegbarkeit-<Jahr>.json, S5.1) und Alarmprotokoll je Gemeinde (auflagen/alarme.json, S5.2; daraus die Atom-Feeds feeds/<AGS>.xml).",
- "x-version": "1.2",
+ "x-version": "1.3",
  "$defs": {
   "ledger": {
    "type": "object",
@@ -143,9 +143,10 @@
          "zone",
          "price",
          "fleet",
-         "oepnv"
+         "oepnv",
+         "demand"
         ],
-        "description": "Thema: Obergrenze, Quelle aus, Zonenänderung, Preisänderung, Flottensprung"
+        "description": "Thema: Obergrenze, Quelle aus, Zonenänderung, Preisänderung, Flottensprung, ÖPNV gestört, seit 1.3 Nachfrage weicht vom Plan ab (demand)"
        },
        "op": {
         "type": [

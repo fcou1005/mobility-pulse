@@ -23,7 +23,9 @@ export async function run(ctx) {
     const pricing = await rd(path.join(DATA, 'pricing.json')).catch(() => null);
     const munis = latest?.municipalities || {};
     const name = (ags) => munis[ags]?.name || ags;
-    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null });
+    // Nachfrage gegen Plan (lib/pulse-alarme.js DEMAND): nur mit aktiver Prognose der Mikromobilität
+    const fcL = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), fcS = fcL?.status === 'active' ? await rd(path.join(DATA, 'forecast', 'series.json')).catch(() => null) : null;
+    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null });
     const fresh = AL.detect(prev?.state || null, cur, { now, muniName: name });
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));

@@ -62,5 +62,12 @@ const one = AL.atomFeed({ ags: '08125000', name: 'Heilbronn', kind: 'cap', items
 assert(one.split('<entry>').length === 2 && one.includes('feeds/08125000-cap.xml'), 'Feed je Thema: nur Einträge des Themas');
 const empty = AL.atomFeed({ ags: '08111000', name: 'Stuttgart', kind: null, items: log.items, base: 'b/', dataBase: 'd/', since: 1794500000000 });
 assert(!empty.includes('<entry>') && empty.includes(`<updated>${new Date(1794500000000).toISOString().replace(/\.\d{3}Z$/, 'Z')}</updated>`), 'leerer Feed: gültig, updated = fester Stand (keine Unruhe im Datenzweig)');
+// Nachfrage weicht ab (1.12.2026): einmal je Gemeinde und Tag ab ±40 %, nur volle Stunden vor der laufenden
+{ const ser = { today: '2026-12-01', days: { '2026-12-01': { 'ags:A': { a: Array(24).fill(30), p: Array(24).fill(60) }, 'ags:B': { a: Array(24).fill(55), p: Array(24).fill(60) }, 'ags:C': { a: Array(24).fill(1), p: Array(24).fill(2) } } } };
+  const d10 = AL.demandNow(ser, 10), d3 = AL.demandNow(ser, 3);
+  const base = { latest: { sources: [], groups: {} } }, s0 = AL.snapshot(base), s1 = AL.snapshot({ ...base, dem: d10 });
+  const e1 = AL.detect(s0, s1, { now: 10, muniName: (a) => a }), s2 = AL.snapshot({ ...base, dem: AL.demandNow(ser, 12) }), e2 = AL.detect(s1, s2, { now: 11, muniName: (a) => a });
+  assert(d10.A?.ist === 300 && d10.A?.plan === 600 && d10.A?.hours === 10 && !d3.A && !d10.C && e1.length === 1 && e1[0].kind === 'demand' && e1[0].ags === 'A' && /−50 %/.test(e1[0].title) && e2.length === 0,
+    `Nachfrage-Alarm: A −50 % einmal am Tag, B −8 % nicht, C zu klein, unter 6 Stunden nichts (${e1.map(x => x.title).join('; ')})`); }
 console.log(`${bad ? '✗' : '✓'} alarme: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

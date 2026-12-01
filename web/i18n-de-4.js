@@ -317,6 +317,7 @@ export default {
   "fv.kTomorrowSub": "{d} gegen heute (Erwartung)",
   "fv.accTitle": "Wie gut war der Plan?",
   "fv.accSub": "Plan (vor Tagesbeginn, nur mit älteren Tagen gerechnet) gegen Ist je Stunde, die letzten Tage",
+  "fv.evIcs": "{n} Termine als Kalender (.ics)",
   "fv.accNone": "Noch kein Vergleich möglich",
   "fv.accNoneHint": "Dafür braucht es mindestens einen abgeschlossenen Tag mit Plan und gezählten Fahrtbeginnen.",
   "fv.accNote": "Abweichung = Σ |Ist − Plan| ÷ Σ Ist über alle Stunden mit beiden Werten (kleiner ist besser). Verzerrung = Σ Plan ÷ Σ Ist − 1 (negativ = Plan zu niedrig). „Wie gestern“ = dieselbe Stunde vom Vortag als Prognose; Vorsprung = 1 − Abweichung ÷ Abweichung „wie gestern“ (positiv = Prognose besser). In den ersten Tagen lernt das Modell aus nur wenigen Trainingstagen, die Abweichung ist dann noch hoch.",

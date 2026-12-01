@@ -314,6 +314,7 @@ export default {
   "fv.kTomorrowSub": "{d} against today (expected)",
   "fv.accTitle": "How good was the plan?",
   "fv.accSub": "Plan (before the day started, computed from earlier days only) against actuals per hour, the last days",
+  "fv.evIcs": "{n} dates as calendar (.ics)",
   "fv.accNone": "No comparison possible yet",
   "fv.accNoneHint": "It needs at least one finished day with a plan and counted trip starts.",
   "fv.accNote": "Error = Σ |actual − plan| ÷ Σ actual over all hours with both values (smaller is better). Bias = Σ plan ÷ Σ actual − 1 (negative = plan too low). “Same as yesterday” = the same hour of the previous day as the forecast; lead = 1 − error ÷ error of “same as yesterday” (positive = forecast better). In the first days the model learns from only a few training days, so the error is still high.",
