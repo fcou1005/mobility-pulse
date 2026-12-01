@@ -19,6 +19,7 @@ import * as SV from '../lib/pulse-schema.js';
 import { LAND_ZONES } from '../lib/pulse-zone.js';
 import { fetchLimited } from '../lib/pulse-core.js';
 import { WORKS_LAND } from '../lib/pulse-works-land.js';
+import { FOOTBALL } from '../lib/pulse-sport-land.js';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const cc = String(process.argv[2] || '').toUpperCase(), di = process.argv.indexOf('--deadline'), deadline = di > 0 ? +process.argv[di + 1] : Date.now() + 600e3;
@@ -174,7 +175,7 @@ const munis = Object.values(latest?.municipalities || {}).filter((/** @type {any
 const ops = new Set(munis.flatMap((/** @type {any} */ m) => Object.keys(m.operators || {})));
 const types = Object.fromEntries(Object.entries(latest?.totals || {}).map(([k, v]) => [k, +(/** @type {any} */ (v)?.available) || 0]).filter(([, v]) => +v > 0));
 const byStatus = latest?.counts?.byStatus || {};
-await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, boundaries: meta.boundaries || null, pop: meta.pop || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays, ms: Date.now() - t0, errors, log: logTail }));
+await put(path.join(DATA, 'land.json'), SV.withSchema('land', { version: 1, land: cc, zone: LAND_ZONES[cc], at: now, regions: reg?.regions || {}, features: { oepnv: !!L.OEPNV_LAND[cc] && process.env.LAND_OEPNV !== '0', works: Object.hasOwn(WORKS_LAND, cc) && process.env.LAND_WORKS !== '0', sport: Object.hasOwn(FOOTBALL.leagues, cc) && process.env.FOOTBALL_URL !== '' }, boundaries: meta.boundaries || null, pop: meta.pop || null, holidays: (await rdJson(CAL))?.source || null, keepDays: L.LAND.keepDays, ms: Date.now() - t0, errors, log: logTail }));
 /** ÖPNV im Länder-Überblick: Quelle und Städte mit Halten heute (oepnv/index.json), null ohne Feed */
 async function ptSummary() {
   const f = L.OEPNV_LAND[cc]; if (!f || process.env.LAND_OEPNV === '0') return null;

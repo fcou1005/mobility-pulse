@@ -27,6 +27,16 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
 { const W = FC.wxProgress({ ok: false, tempRangeK: 2.5, rainDays: 3, dryDays: 5, missingShare: 0.1 });
   assert(Math.abs(W.share - 0.5) < 1e-9 && FC.wxProgress({ ok: true }).share === 1 && FC.wxProgress(null) === null, 'Wetter: knappster Teil (Temperaturspanne 2,5 von 5 K) = 50 %'); }
 
+// Fahrt-Spitzen (1.12.2026): Anbieter allein hoch = Feedfehler; alle hoch = Ereignis; Pendelspitze jeden Werktag = üblich
+{ const mk = (day, lime3, dott3, ov8) => ({ day, groups: {
+    'A|Lime|scooter': { start: Array.from({ length: 24 }, (_, h) => (h === 3 ? lime3 : 20)), vmin: Array(24).fill(3000 * 60) },
+    'A|Dott|scooter': { start: Array.from({ length: 24 }, (_, h) => (h === 3 ? dott3 : 30)), vmin: Array(24).fill(1000 * 60) },
+    'B|OV|bike': { start: Array.from({ length: 24 }, (_, h) => (h === 8 ? ov8 : 5)), vmin: Array(24).fill(800 * 60) } } });
+  const days = ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-09', '2026-11-10'];
+  const base = days.slice(0, 6).map(d => mk(d, 20, 30, 400));
+  const a = FC.spikeMasks([...base, mk('2026-11-10', 900, 35, 410)]), b = FC.spikeMasks([...base, mk('2026-11-10', 900, 200, 410)]);
+  assert(a.list.length === 1 && a.list[0][2] === 'A|Lime|scooter' && a.list[0][1] === 3 && a.masks['2026-11-10']['A|Lime|scooter'] === 1 << 3 && b.list.length === 0,
+    `Fahrt-Spitzen: Lime allein ×45 markiert, mit Dott zusammen nicht, Pendelspitze nicht (${JSON.stringify(a.list)} / ${b.list.length})`); }
 // Angekündigt nach Gebiet (30.11.2026)
 { const CXu = await import('../lib/pulse-context.js'), ev = [{ gebiet: { ags: ['91742303'] } }, { gebiet: { laender: ['BW'] } }, { gebiet: { ags: ['08111000'] } }, {}];
   const f = (sc) => ev.map(e => (CXu.upcomingInScope(e, sc) ? 1 : 0)).join('');

@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/land.schema.json",
  "title": "Länder-Datenstand – Beschreibung und Gemeindeschlüssel (28.11.2026)",
  "description": "laender/<CC>/land.json und laender/<CC>/schluessel.json: Jedes Land außerhalb Deutschlands hat unter laender/<CC>/ einen vollen Datenstand mit denselben Dateien wie die Wurzel (scripts/land.mjs). land.json beschreibt ihn (Zeitzone, Regionen, Herkunft der Gemeindegrenzen, Feiertage); schluessel.json hält die achtstelligen Schlüssel der Gemeinden ('9' + 7 Ziffern statt AGS) und die zweistelligen Kürzel der Regionen.",
- "x-version": "1.2",
+ "x-version": "1.3",
  "$defs": {
   "meta": {
    "type": "object",
@@ -41,6 +41,21 @@
      "description": "Kürzel (Feld state der Gemeinden) → Name der Region (erste Verwaltungsebene)",
      "additionalProperties": {
       "type": "string"
+     }
+    },
+    "features": {
+     "type": "object",
+     "description": "Seit 1.3: welche Auswertungen es im Land gibt – oepnv (offener Echtzeit-Feed, lib/pulse-land.js OEPNV_LAND), works (Sperrungen in Städten, lib/pulse-works-land.js), sport (Fußball-Heimspiele, lib/pulse-sport-land.js); die Seite lädt Dateien ohne Quelle im Land nicht.",
+     "properties": {
+      "oepnv": {
+       "type": "boolean"
+      },
+      "works": {
+       "type": "boolean"
+      },
+      "sport": {
+       "type": "boolean"
+      }
      }
     },
     "boundaries": {

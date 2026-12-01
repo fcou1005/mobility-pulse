@@ -197,6 +197,8 @@ export default {
   "fv.env.wind": "Wind: per 10 km/h above 20 km/h (mean wind)",
   "fv.env.dark": "Darkness (hour after sunset or before sunrise)",
   "fv.envGrp.light": "Daylight",
+  "fv.envSpike": "Trip spikes of a single operator that the other operators in town do not share (feed errors, not demand) are left out of training as well: {n} group-hours with {s} trip starts in the window{ex}.",
+  "fv.envSpikeEx": ", most recently {place} ({op}) on {day} at {h}:00: {n} instead of the usual {b}",
   "fv.envOutage": "Hours in which a group's source did not deliver are left out of training and the self-check (latest {n} group-hours on {d} days).",
   "fv.envSt.off": "off: does not improve the forecast",
   "fv.envTested": "Rule since 27 Nov 2026: every influence counts as soon as there is enough data ({rows} municipality-hours with the event on at least {days} days, window and memory together); until then its effect is only measured passively and shown here. In the review 12–25 Nov 2026 (error of the active model 16.73 %) motorway (16.77 %), public transport outages (16.75 %), roadworks (16.73 %) and the transit forecast (16.73 %) brought no gain, but hardly any loss either. Motorway as a whole no longer counts since closures and jams are recorded separately (26 Nov 2026). This holds for every model: when the forecast uses Chronos, which knows no influences itself, they act as a factor against the last 7 days at the same hour (what was already there does not count twice; limited to ×0.5 to ×2).",

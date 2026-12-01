@@ -9,6 +9,7 @@ import { prep2 } from './report-avail.js';
 import { DERIVED_TXT_DEF, mbAmpelHtml } from './report-more.js';
 import { ZONE_SERIES } from './tokens.js';
 import { chartSpec } from './charttip.js';
+import { LAND } from './pulse-zone.js';
 
 /**
  * Obergrenzen-Wächter: Gemeinden mit Eintrag in reference.json → obergrenzen (bei 'DE' alle), Bestand aus latest.json groups.
@@ -34,7 +35,7 @@ export async function renderCaps(el, ctx) {
   try {
     const ref = await reference(ctx); if (tok !== s.tok) return;
     if (!ref) { el.innerHTML = title + emptyBox(t('rep.referenceValuesNotLoadable'), t('rep.referenceJsonIsMissingOr')); return; }
-    const [{ docs }, log, zw] = await Promise.all([allDocs(ctx), fetchJson(ctx, 'caps-log.json', true), zoneData(ctx)]); if (tok !== s.tok) return;
+    const [{ docs }, log, zw] = await Promise.all([allDocs(ctx), LAND === 'DE' ? fetchJson(ctx, 'caps-log.json', true) : null, zoneData(ctx)]); if (tok !== s.tok) return; // Obergrenzen und Zonen gibt es nur in Deutschland
     const caps = R.capsCheck(ref, state.latest.groups, { ags: state.scope || 'DE', asOf: state.latest.at || Date.now(), zoneWatch: zw.log });
     s.viol = log ? R.capsViolations(log, { ags: state.scope || 'DE', asOf: state.latest.at || Date.now() }) : null;
     const violFor = (c) => (log ? s.viol.find(v => v.ags === R.capLogKey(c)) || null : undefined); // je Gemeinde und Art
@@ -97,7 +98,7 @@ function weekTable(ctx, hm) {
 // Zonen: Protokoll des Sammlers (zone-watch.json); fehlt es (noch), zählt die Seite den aktuellen Sammler-Stand selbst aus
 // ops/<Land>.json mit den vermuteten Umrissen aus data/zonen-vermutet.json (main) – ein Lauf, ohne Verlauf (live: true)
 async function zoneData(ctx) {
-  const [log, zdoc] = await Promise.all([fetchJson(ctx, 'zone-watch.json', true), fetchJson(ctx, 'zonen-vermutet.json', false, ctx.CFG.MAIN)]);
+  const [log, zdoc] = LAND === 'DE' ? await Promise.all([fetchJson(ctx, 'zone-watch.json', true), fetchJson(ctx, 'zonen-vermutet.json', false, ctx.CFG.MAIN)]) : [null, null];
   const zones = zdoc ? R.parseZoneWatch(JSON.stringify(zdoc)) : [];
   // Umrisse, die das Protokoll (noch) nicht kennt (neu in data/zonen-vermutet.json), live nachzählen; Rest-Zonen brauchen alle Umrisse ihrer Gemeinde
   // nur für die gewählte Gemeinde (Deutschland-Ansicht ohne Nachzählen: sonst Bestand aller Länder laden, bis der Sammler die Zonen protokolliert)

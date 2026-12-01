@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.15",
+ "x-version": "1.16",
  "$defs": {
   "latest": {
    "type": "object",
@@ -111,6 +111,26 @@
     "outages": {
      "type": "object",
      "description": "Seit 1.7: Ausfallstunden im Trainingsfenster (lib/pulse-forecast-outage.js) – days (Tage mit Ausfall), groupHours (Gruppen-Stunden, die nicht mitlernen und in der Selbstprüfung nicht zählen)."
+    },
+    "spikes": {
+     "type": "object",
+     "description": "Seit 1.16: Fahrt-Spitzen im Trainingsfenster (lib/pulse-forecast-outage.js spikeMasks): groupHours, starts (gezählte Fahrtbeginne darin) und list (die letzten 12 als [Tag, Ortsstunde, Gruppe, gezählt, üblich zur selben Stunde]); diese Gruppen-Stunden lernen wie Ausfallstunden nicht mit.",
+     "properties": {
+      "groupHours": {
+       "type": "integer"
+      },
+      "starts": {
+       "type": "number"
+      },
+      "list": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 5,
+        "maxItems": 5
+       }
+      }
+     }
     },
     "env": {
      "type": "object",

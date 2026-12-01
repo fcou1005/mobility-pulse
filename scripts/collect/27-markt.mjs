@@ -50,6 +50,8 @@ export async function run(ctx) {
         notes.push(`Index und Daten-Paket ${prev} (${idx.rows.length} Zeilen)`);
       }
     }
+    // offene Pakete: Verzeichnis auch ohne abgeschlossenen Monat (die Marktseite fragte sonst bei jedem Aufruf ein fehlendes offen/index.json ab, 1.12.2026)
+    if (!existsSync(path.join(DATA, 'offen', 'index.json'))) { await mkdir(path.join(DATA, 'offen'), { recursive: true }); await writeFile(path.join(DATA, 'offen', 'index.json'), JSON.stringify(SV.withSchema('markt', { packages: [] }))); }
     // laufender Monat (vorläufig)
     if (await archOf(month)) {
       const idx = K.monthIndex(await archOf(month), { month, names, prev: await rd(path.join(idxDir, `${prev}.json`)), complete: false });

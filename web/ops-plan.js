@@ -78,7 +78,7 @@ export async function computePlan() {
       loadGroupDocs(ags),
       loadFlowDocs(cellDocs.map(d => d.day).filter(Boolean)),
       $('#ops-fc').checked && !noDemand ? X.loadOnce('dispoFc', 'forecast/dispo.json', 20000).catch(() => null) : Promise.resolve(null),
-      $('#ops-pt').checked && !noDemand ? X.getJson(`${X.CFG.DATA}oepnv/${ags}.json?t=${Math.floor(Date.now() / 60000)}`, { timeout: 20000 }).then(r => (r?.ok ? r.json : null)).catch(() => null) : Promise.resolve(null),
+      $('#ops-pt').checked && !noDemand && X.state.landMeta?.features?.oepnv !== false ? X.getJson(`${X.CFG.DATA}oepnv/${ags}.json?t=${Math.floor(Date.now() / 60000)}`, { timeout: 20000 }).then(r => (r?.ok ? r.json : null)).catch(() => null) : Promise.resolve(null),
     ]);
     if (stop()) return;
     O.attachFlows(model, flowRes.docs); // Ströme als Beleg für Abfluss/Zufluss je Zelle (cell.flow, model.flow)

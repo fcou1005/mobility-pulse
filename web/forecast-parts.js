@@ -145,6 +145,13 @@ export function upcomingTxt(/** @type {(s: string) => string} */ esc, /** @type 
   }
   return [...byDay].map(([d, xs]) => `${esc(d)}: ${xs.join(', ')}`).join(' · ') + (all.length > 6 ? ` ${t('fv.envMore', { n: n0(all.length - 6) })}` : '');
 }
+/** Fahrt-Spitzen (latest.spikes, Format 1.16): Zahl und jüngstes Beispiel mit Ort, Anbieter, Stunde */
+function spikeTxt(/** @type {any} */ ctx, /** @type {any} */ L) {
+  const S = L?.spikes; if (!S?.groupHours) return '';
+  const x = S.list?.at(-1), [ags, op] = String(x?.[2] || '').split('|');
+  const ex = x ? t('fv.envSpikeEx', { place: ctx.esc(ctx.muniName?.(ags) || ags), op: ctx.esc(op || ''), day: ctx.esc(dayTxt(String(x[0]), /** @type {any} */ ({ day: 'numeric', month: 'numeric' }))), h: x[1], n: n0(x[3]), b: n0(x[4]) }) : '';
+  return ` ${t('fv.envSpike', { n: n0(S.groupHours), s: n0(S.starts), ex })}`;
+}
 export function envHtml(ctx, L, { title = true } = {}) {
   const M = L?.memory, E = L?.env, esc = ctx.esc;
   if (!M && !E) return '';
@@ -204,7 +211,7 @@ export function envHtml(ctx, L, { title = true } = {}) {
   const lead = M ? t('fv.envLead', { since: M.since ? esc(dayTxt(M.since, { day: 'numeric', month: 'short', year: 'numeric' })) : '–', days: n1(M.days), old: n1(M.oldDays), hl: M.halfLifeDays })
     + (M.seed ? ` ${t('fv.envSeed', { d: n1(M.seed.days), de: n1(M.seed.deDays), at: esc(dayTxt(M.seed.at, /** @type {any} */ ({ day: 'numeric', month: 'short' }))) })}` : '') + (na.size ? ` ${t('fv.envNa', { n: n0(na.size) })}` : '') : '';
   const src = (na.size ? '' : t('fv.envSources', { warn: S.warnAt ? timeTxt(S.warnAt) : t('fv.envNever'), road: S.roadAt ? timeTxt(S.roadAt) : t('fv.envNever'), n: n0(S.curated || 0) })) + (up ? ` ${t('fv.envUpcoming')} ${up}` : ''); // Länder: Angekündigtes (Heimspiele) trotzdem zeigen (30.11.2026)
-  return `${title ? `<h3 class="rp-h3" style="margin:var(--s4) 0 var(--s2);font-size:.875rem">${t('fv.envTitle')}</h3>` : ''}<p class="fv-sub" style="margin-top:0">${lead}</p>${nowLine}${chronosLine}${tbl}<div class="fv-sub">${src}</div><div class="fv-sub">${t('fv.envPrior')} ${t('fv.envDays')} ${t('fv.envTested', { rows: n0(FC.GATES.ctxMinRows), days: FC.GATES.ctxMinDays })}${L?.outages?.groupHours ? ` ${t('fv.envOutage', { n: n0(L.outages.groupHours), d: n0(L.outages.days) })}` : ''}</div><div class="fv-sub">${t('fv.envNote', { rows: FC.GATES.ctxMinRows, days: FC.GATES.ctxMinDays })}</div>`;
+  return `${title ? `<h3 class="rp-h3" style="margin:var(--s4) 0 var(--s2);font-size:.875rem">${t('fv.envTitle')}</h3>` : ''}<p class="fv-sub" style="margin-top:0">${lead}</p>${nowLine}${chronosLine}${tbl}<div class="fv-sub">${src}</div><div class="fv-sub">${t('fv.envPrior')} ${t('fv.envDays')} ${t('fv.envTested', { rows: n0(FC.GATES.ctxMinRows), days: FC.GATES.ctxMinDays })}${L?.outages?.groupHours ? ` ${t('fv.envOutage', { n: n0(L.outages.groupHours), d: n0(L.outages.days) })}` : '' + spikeTxt(ctx, L)}</div><div class="fv-sub">${t('fv.envNote', { rows: FC.GATES.ctxMinRows, days: FC.GATES.ctxMinDays })}</div>`;
 }
 export function curvePanel(ctx, G, L, width) {
   const race = raceOf(G, L), cand = race.filter(r => r.m !== 'naive'), best = cand.length ? Math.min(...cand.map(r => r.sc.v)) : null, maxS = Math.max(0.01, ...race.map(r => r.sc.v));

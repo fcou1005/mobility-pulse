@@ -197,6 +197,8 @@ export default {
   "fv.env.wind": "Wind: je 10 km/h über 20 km/h (Mittelwind)",
   "fv.env.dark": "Dunkelheit (Stunde nach Sonnenuntergang oder vor Sonnenaufgang)",
   "fv.envGrp.light": "Tageslicht",
+  "fv.envSpike": "Fahrt-Spitzen eines einzelnen Anbieters, bei denen die anderen Anbieter am Ort nicht mitziehen (Feedfehler, keine Nachfrage), lernen ebenso nicht mit: {n} Gruppen-Stunden mit {s} Fahrtbeginnen im Fenster{ex}.",
+  "fv.envSpikeEx": ", zuletzt {place} ({op}) am {day} um {h} Uhr: {n} statt üblich {b}",
   "fv.envOutage": "Stunden, in denen die Quelle einer Gruppe nicht geliefert hat, lernen nicht mit und zählen in der Selbstprüfung nicht (zuletzt {n} Gruppen-Stunden an {d} Tagen).",
   "fv.envSt.off": "aus: verbessert die Prognose nicht",
   "fv.envTested": "Regel seit 27.11.2026: Jeder Einfluss rechnet mit, sobald genug Daten vorliegen ({rows} Gemeinde-Stunden mit dem Ereignis an mindestens {days} Tagen, Fenster und Gedächtnis zusammen); bis dahin wird seine Wirkung nur passiv gemessen und hier gezeigt. Im Rückblick 12.–25.11.2026 (Fehler des aktiven Modells 16,73 %) brachten Autobahn (16,77 %), Ausfälle im Nahverkehr (16,75 %), Baustellen (16,73 %) und die ÖPNV-Prognose (16,73 %) keinen Gewinn, aber auch kaum Verlust. Autobahn gesamt rechnet nicht mehr mit, seit Sperrung und Stau getrennt erfasst werden (26.11.2026). Das gilt für jedes Modell: Rechnet die Prognose mit Chronos, das selbst keine Einflüsse kennt, wirken sie als Faktor gegenüber den letzten 7 Tagen derselben Stunde (was dort schon war, zählt nicht doppelt; begrenzt auf ×0,5 bis ×2).",

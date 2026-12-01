@@ -41,7 +41,9 @@ export async function renderOepnv(el, ctx) {
   ensureCss();
   const ags = ctx.state.scope, run = ++S.run, D = ctx.CFG.DATA, f = ctx.fmt, city = ags && ags !== 'DE';
   stopTimer(); el.innerHTML = `<div class="panel"><p class="muted">${t('pt.loading')}</p></div>`;
-  const [idx, wirk] = await Promise.all(['oepnv/index.json', 'oepnv/wirkung.json'].map(x => load(ctx, D + x)));
+  // Länder ohne Feed (land.json features.oepnv, seit 1.12.2026): gar nicht erst abrufen (vorher je Aufruf zwei 404)
+  const noFeed = LAND !== 'DE' && ctx.state.landMeta?.features?.oepnv === false;
+  const [idx, wirk] = noFeed ? [null, null] : await Promise.all(['oepnv/index.json', 'oepnv/wirkung.json'].map(x => load(ctx, D + x)));
   const [doc, live, abs, fleetDoc, zIdx, ver, fcDoc, wege] = city ? await Promise.all([load(ctx, `${D}oepnv/${ags}.json`), load(ctx, `${D}oepnv/live/${ags}.json`, true), load(ctx, `${D}abstell/${ags}.json`), load(ctx, `${D}ops-input/fleet/${ags}.json`), load(ctx, `${D}zones/index.json`), load(ctx, `${D}versorgung/${ags}.json`), load(ctx, `${D}forecast/dispo.json`), load(ctx, `${D}wege/${ags}.json`)]) : [null, null, null, null, null, null, null, null];
   if (run !== S.run) return;
   // Länder ohne offenen Echtzeit-Feed (lib/pulse-land.js OEPNV_LAND): kein Index – statt „füllt sich mit dem nächsten Lauf“ sagen, warum es leer bleibt (30.11.2026)

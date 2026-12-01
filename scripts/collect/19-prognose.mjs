@@ -34,6 +34,9 @@ export async function run(ctx) {
         // Ausfallstunden je Gruppe aus history/<Tag>.json (lib/pulse-forecast-outage.js): lernen und zählen in der Selbstprüfung nicht mit
         const outages = /** @type {Record<string, Record<string, number>>} */ ({}); for (const d of docs) { const hf = path.join(DATA, 'history', `${d.day}.json`); if (!existsSync(hf)) continue; try { outages[d.day] = FC.outageMask(JSON.parse(await readFile(hf, 'utf8'))); } catch { /* defekte Datei: Tag ohne Maske */ } }
         { const s = Object.values(FC.outageSummary(outages)); if (s.length) log(`Prognose: Ausfallstunden ${s.reduce((a, x) => a + x[1], 0)} Gruppen-Stunden in ${s.filter(x => x[0]).length} von ${s.length} Tagen ausgenommen`); }
+        // Fahrt-Spitzen (lib/pulse-forecast-outage.js spikeMasks, 1.12.2026): Feedfehler eines Anbieters wie Ausfallstunden behandeln
+        const spikes = FC.spikeMasks(docs); for (const [d, m] of Object.entries(spikes.masks)) { const o = (outages[d] ||= {}); for (const [k, b] of Object.entries(m)) o[k] = (o[k] || 0) | b; }
+        if (spikes.list.length) log(`Prognose: Fahrt-Spitzen ${spikes.list.length} Gruppen-Stunden ausgenommen (${spikes.list.slice(-3).map(x => `${x[2]} ${x[0]} ${x[1]} Uhr: ${x[3]} statt ${x[4]}`).join('; ')})`);
         const weather = []; for (const f of await list(path.join(DATA, 'weather'), 30)) weather.push(JSON.parse(await readFile(f, 'utf8')));
         // S2.4: Selbstprüfung mit der damals gesicherten Vorhersage (weather-fc/), nicht mit dem beobachteten Wetter des Prüftags
         // S2.8: Strukturbrüche je Gruppe aus calib.json (letzter Stand) – Tage davor lernen für die Gruppe nicht mit
@@ -89,6 +92,8 @@ export async function run(ctx) {
             const t0 = Date.now(), res = FC.runForecast({ docs: fdocs, calendar, weather, weatherFc, breaks: calibBreaks, incidents, curated: curatedAll, prevLog: await rd(fG), prevSeries: await rd(fS), now, exclude: red, ext, pending, pendingFrom, family: fam === 'micro' ? null : fam, pt: ptIn, outages, ptRisk, seed });
             // Länder: Einflüsse ohne Quelle im Land (nur Deutschland) – die Seite zeigt sie als „nicht erfasst“ statt als 0 Stunden, 0 Tage, 0 %
             if (LAND !== 'DE') res.latest.env = { ...res.latest.env, na: [...FC.DE_ONLY_CTX.filter(k => !(k === 'warn' && WARN_OK) && !(k === 'sport' && SPORT_OK) && !(k === 'works' && WORKS_OK)), ...(process.env.OEPNV === '0' ? ['ptOut', 'ptRisk'] : [])] };
+            // Fahrt-Spitzen der Familie (Format 1.16): Zahl, Fahrtbeginne, die letzten 12 als [Tag, Ortsstunde, Gruppe, gezählt, üblich] für Grundlagen & Kontrolle
+            { const fl = spikes.list.filter(x => fdocs.some(d => d.groups?.[x[2]])); res.latest.spikes = { groupHours: fl.length, starts: fl.reduce((a, x) => a + x[3], 0), list: fl.slice(-12) }; }
             if (chronos) CH.chronosSeries(res.series, chronos); // Linie „Chronos-2“ im Verlauf (Feld c)
             if (chronos) res.latest.external = { chronos: { model: chronos.model, package: chronos.package ?? null, at: chronos.at, ranAt: chronos.ranAt ?? null, runSec: chronos.runSec ?? null, from: chronos.from, hours: chronos.hours, groups: Object.keys(chronos.groups).length, minStarts: CH.CHRONOS.minStarts } };
             await mkdir(fdir, { recursive: true });

@@ -5,7 +5,7 @@
 import * as K from './pulse-markt.js';
 import { t, tMap, dateFmt } from './i18n.js';
 import { putAnswer } from './answer.js';
-import { ZONE } from './pulse-zone.js';
+import { ZONE, LAND } from './pulse-zone.js';
 
 const cache = new Map(), S = { month: null, type: null };
 const load = (ctx, url) => { if (!cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
@@ -27,7 +27,7 @@ export async function renderMarkt(el, ctx) {
   css();
   const D = ctx.CFG.DATA, ags = ctx.state.scope, TY = tMap('type', Object.fromEntries(Object.keys(K.TYPE_DE).map(k => [k, 1])));
   el.innerHTML = `<div class="panel"><p class="muted">${t('mk.loading')}</p></div>`;
-  const [list, wirk, scout, gList, oList, regen] = await Promise.all(['index/index.json', 'markt/wirkung.json', 'markt/scout.json', 'grafik/index.json', 'offen/index.json', 'markt/regen.json'].map(f => load(ctx, `${D}${f}`)));
+  const [list, wirk, scout, gList, oList, regen] = await Promise.all(['index/index.json', 'markt/wirkung.json', 'markt/scout.json', 'grafik/index.json', 'offen/index.json', 'markt/regen.json'].map(f => (LAND !== 'DE' && /^(grafik|offen)\//.test(f) ? null : load(ctx, `${D}${f}`)))); // Grafik der Woche und offene Pakete nur in Deutschland
   const months = (list?.months || []).filter(m => m.complete).map(m => m.month);
   const want = S.month && (S.month === 'laufend' || months.includes(S.month)) ? S.month : 'laufend';
   let index = await load(ctx, `${D}index/${want}.json`); if (!index && want !== 'laufend') index = await load(ctx, `${D}index/laufend.json`);
