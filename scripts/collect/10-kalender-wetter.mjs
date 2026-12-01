@@ -52,6 +52,9 @@ export async function run(ctx) {
     const base = process.env.WEATHER_URL ?? 'https://api.brightsky.dev', dir = path.join(DATA, 'weather'), om = process.env.WEATHER_API === 'openmeteo';
     const everyMs = (+process.env.WEATHER_EVERY_MIN || 50) * 60e3, CELL = +process.env.WEATHER_CELL || 0.5;
     const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10), days = [utcDay(now - 86400e3), utcDay(now)], wDays = [...days, utcDay(now + 86400e3)]; // morgen: DWD-Vorhersage (MOSMIX), wird am Folgetag durch Beobachtungen ersetzt
+    // Wochenausblick (1.12.2026): Vorhersage bis +WEATHER_AHEAD_DAYS (7) für die Prognose der nächsten 7 Tage; übermorgen und später höchstens alle 3 Stunden neu
+    // geschrieben (je Datei rund 80 KB, sonst neun statt drei Dateien je Abruf im Datenzweig)
+    const AHEAD = Math.max(1, +(process.env.WEATHER_AHEAD_DAYS ?? 7)), far = Array.from({ length: AHEAD - 1 }, (_, k) => utcDay(now + (k + 2) * 86400e3)); wDays.push(...far);
     const fileOf = (d) => path.join(dir, `${d}.json`);
     let stale = false;
     for (const d of days) { try { const o = existsSync(fileOf(d)) ? JSON.parse(await readFile(fileOf(d), 'utf8')) : null; if (!o || !(now - Date.parse(o.generatedAt) < everyMs)) stale = true; } catch { stale = true; } }
@@ -69,14 +72,14 @@ export async function run(ctx) {
         for (let i = 0; i < keys.length; i += 4) await Promise.all(keys.slice(i, i + 4).map(async (k) => {
           const [lat, lon] = cells.get(k).map(x => Math.round(x * 100) / 100); // Abfrage am Schwerpunkt der ersten Gemeinde der Zelle (Zelle nur zum Zusammenfassen)
           if (om) { // Open-Meteo → Zeilen wie Bright Sky (timestamp, temperature °C, precipitation mm, wind_speed km/h, sunshine min)
-            const r = await fetchJson(`${base}/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation,wind_speed_10m,sunshine_duration&start_date=${back[0] ?? days[0]}&end_date=${utcDay(now + 2 * 86400e3)}&timezone=UTC`, { retry: 0 });
+            const r = await fetchJson(`${base}/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation,wind_speed_10m,sunshine_duration&start_date=${back[0] ?? days[0]}&end_date=${utcDay(now + AHEAD * 86400e3)}&timezone=UTC`, { retry: 0 });
             const hh = r.ok ? r.json?.hourly : null;
             if (!hh) failWhy = r.ok ? 'ohne hourly' : r.error || `HTTP ${r.status}`;
             if (hh && Array.isArray(hh.time)) res[k] = hh.time.map((/** @type {string} */ ts, /** @type {number} */ i) => ({ timestamp: `${ts}:00Z`, temperature: hh.temperature_2m?.[i], precipitation: hh.precipitation?.[i], wind_speed: hh.wind_speed_10m?.[i], sunshine: hh.sunshine_duration?.[i] == null ? null : hh.sunshine_duration[i] / 60 }));
             else fails++;
             return;
           }
-          const r = await fetchJson(`${base}/weather?lat=${lat}&lon=${lon}&date=${back[0] ?? days[0]}&last_date=${utcDay(now + 2 * 86400e3)}&tz=UTC&units=dwd`, { retry: 0 });
+          const r = await fetchJson(`${base}/weather?lat=${lat}&lon=${lon}&date=${back[0] ?? days[0]}&last_date=${utcDay(now + (AHEAD + 1) * 86400e3)}&tz=UTC&units=dwd`, { retry: 0 });
           if (r.ok && Array.isArray(r.json?.weather)) res[k] = r.json.weather; else fails++;
         }));
         let wrote = 0;
@@ -89,6 +92,7 @@ export async function run(ctx) {
           }
           // Audit DAT-08: die Vorhersage eines Tages (geschrieben vor seinem Beginn, MOSMIX) wird hier durch Beobachtungen ersetzt – vorher als
           // weather-fc/<Tag>.json sichern (letzter Stand vor dem Tag, ohne Wirkung auf die Prognose; Langzeit in train/, siehe lib/pulse-train.js)
+          if (far.includes(d) && existsSync(fileOf(d))) { try { const o = JSON.parse(await readFile(fileOf(d), 'utf8')); if (now - Date.parse(o.generatedAt) < 3 * 3600e3) continue; } catch { /* neu schreiben */ } }
           let agsOut = agsCell;
           if (Object.keys(out).length && d <= utcDay(now) && existsSync(fileOf(d))) { try { const old = JSON.parse(await readFile(fileOf(d), 'utf8')), ff = path.join(DATA, 'weather-fc', `${d}.json`); if (TR.isForecastDoc(old) && !existsSync(ff)) { await mkdir(path.dirname(ff), { recursive: true }); await writeFile(ff, JSON.stringify(old)); }
             // Gemeinden, die an diesem Tag Fahrzeuge hatten und jetzt nicht mehr (oder nach neuen Grenzen nicht mehr bestehen), behalten ihr Wetter (30.11.2026):

@@ -130,7 +130,7 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
     + `<div class="fv-ctl"><div class="fv-tog" role="group" aria-label="${esc(t('fv.dayAria'))}">${segs.map(([v, l]) => `<button data-v="${esc(v)}" aria-pressed="${v === view}">${esc(l)}</button>`).join('')}</div>`
     + `<div class="fv-tog fv-norm" role="group" aria-label="${esc(t('fv.normAria'))}"><button data-n="1" aria-pressed="${norm}" title="${esc(t('fv.normTip'))}">${t('fv.normOn')}</button><button data-n="0" aria-pressed="${!norm}">${t('fv.normOff')}</button></div></div>`
     + (noSeries ? '' : `${tiles}<div class="fv-legend" style="margin-top:var(--s3)"><span><i class="k-a"></i>${t('fv.ist')}</span><span><i class="k-l"></i>${t('fv.live')}</span><span><i class="k-p"></i>${t('fv.plan')}</span>${rows.some(r => r.u) ? `<span title="${esc(t('fv.usualTip'))}"><i class="k-u"></i>${t('fv.usual')}</span>` : ''}${rows.some(r => r.c != null) ? `<span title="${esc(t('fv.chronosTip'))}"><i class="k-c"></i>${t('fv.chronos')}</span>` : ''}</div>${timeline(ctx, rows, { nowIdx: view === 'ahead' && !stale ? nowIdx : null, width: el.clientWidth - 40, blocks, peaks: peaks.filter(Boolean).map(p => p.i) })}<div class="fv-chart fv-wx"></div><div class="fv-sub">${t('fv.chartNote')} ${norm ? t('fv.normNote') : ''} ${esc(notes)}</div>${dataTable}`) + '</div>'
-    + `${gradePanel(ctx, S0, sel, G, L)}${famNow(ctx) === 'micro' ? gapsShell() : ''}${scopePanel(ctx, S0, sel, G, L)}`
+    + `${weekShell(ctx, L, sel)}${gradePanel(ctx, S0, sel, G, L)}${famNow(ctx) === 'micro' ? gapsShell() : ''}${scopePanel(ctx, S0, sel, G, L)}`
     + `${eventsMainShell(ctx, sel)}${accuracyPanel(ctx, S0, sel, G, L)}${curvePanel(ctx, G, L, el.clientWidth - 40)}${learnPanel(ctx, L, G)}<p class="fv-sub">${t('fv.moreBasis')} <a href="#prognose-basis">${t('fv.segBasis')}</a>.</p></div>`;
   bindTop(el, ctx); bindDl(el, ctx, S0, L, G, sel);
   el.querySelectorAll('.fv-tog button[data-v]').forEach(b => b.addEventListener('click', () => { s.day = b.dataset.v; renderForecastView(el, ctx, { part: 'verlauf' }); }));
@@ -139,6 +139,7 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   if (!noSeries) fillWx(el.querySelector('.fv-wx'), ctx, rows, sel, el.clientWidth - 40);
   if (!noSeries) markEvents(el, ctx, rows, sel);
   fillEventsMain(el.querySelector('#fv-ev-main .fv-ev-body'), ctx, sel, S0);
+  fillWeekWx(el.querySelector('#fv-week'), ctx, L, sel);
   fillGaps(el.querySelector('#fv-gaps .fv-gaps-body'), ctx, sel);
   el.querySelector('[data-fv-csv="series"]')?.addEventListener('click', () => download(`prognose_stundenreihe_${fileTag(ctx, sel)}_${view === 'ahead' ? today : view}.csv`,
     [[t('fv.colScope'), t('fv.colDay'), t('fv.colHour'), t('fv.colIst'), t('fv.colPlan'), t('fv.colLive'), t('fv.chronos'), t('fv.colUsualLo'), t('fv.colUsualHi'), t('fv.colUnit')], ...rows.map(r => [scopeTxt, r.day, r.h, r.a == null ? null : [r.a, 1], r.p == null ? null : [r.p, 1], r.l == null ? null : [r.l, 1], r.c == null ? null : [r.c, 0], r.u ? [r.u[0], 1] : null, r.u ? [r.u[1], 1] : null, norm ? t('fv.normOn') : t('fv.normOff')])]));
@@ -331,6 +332,24 @@ async function fillPortable(box, ctx, sel) {
     [[t('fv.pmColType'), t('fv.pmColDayType'), t('fv.colHour'), t('fv.pmColP25'), t('fv.pmColP50'), t('fv.pmColP75')],
       ...types.flatMap(ty => PM_CLS.flatMap(T => Array.from({ length: 24 }, (_, h) => [tl[ty] || ty, t(`fv.dt.${T}`), h, ...['p25', 'p50', 'p75'].map(q => [pmRate(M, ty, T, M.types[ty].level[q], h), 4])])))]));
   paint();
+}
+// ---------- Wochenausblick (1.12.2026, latest.week): erwartete Fahrtbeginne je Tag für morgen bis +7, je Gebiet; Wetter je Tag aus weather/<Tag>.json ----------
+const weekSeries = (W, sel) => { const ags = sel.ags && sel.ags !== 'DE' ? sel.ags : null; return ags ? W.ags?.[ags] ?? null : sel.op && sel.op !== 'all' ? W.op?.[sel.op] ?? null : sel.ty && sel.ty !== 'all' ? W.ty?.[sel.ty] ?? null : W.DE; };
+function weekShell(ctx, L, sel) {
+  const W = L?.week, v = W ? weekSeries(W, sel) : null; if (!v?.length) return '';
+  const { esc } = ctx, max = Math.max(1, ...v), DT = ['W', 'F', 'S', 'H'], up = L?.env?.sources?.upcoming || [], scope = sel.ags && sel.ags !== 'DE' ? sel.ags : undefined;
+  const rows = W.days.map((d, i) => { const ev = up.filter(e => String(e.von).slice(0, 10) <= d && String(e.bis || e.von).slice(0, 10) >= d && CX.upcomingInScope(e, scope)).length, c = DT[W.cls?.[i]] || 'W';
+    return `<tr><td>${esc(dayTxt(d))}${c !== 'W' ? ` <span class="fv-chip">${esc(t(`fv.dt.${c}`))}</span>` : ''}</td><td class="n">${n0(v[i])}</td><td class="bars mh"><span class="fv-bar" style="width:${Math.round(v[i] / max * 140)}px"></span></td><td class="small" data-wk-wx="${esc(d)}">–</td><td class="n small mh">${ev ? esc(t('fv.weekEv', { n: n0(ev) })) : ''}</td></tr>`; }).join('');
+  const multi = [sel.ags && sel.ags !== 'DE', sel.op && sel.op !== 'all', sel.ty && sel.ty !== 'all'].filter(Boolean).length > 1;
+  return `<div class="panel" id="fv-week">${head(t('fv.weekTitle'), t('fv.weekSub', { model: esc(modelName(W.model)) }))}<div class="tbl fv-tbl" tabindex="0" role="region" aria-label="${esc(t('fv.weekTitle'))}"><table><thead><tr><th>${t('fv.colDay')}</th><th class="n">${t('fv.weekCol')}</th><th class="mh"></th><th>${t('fv.weekWx')}</th><th class="n mh">${t('fv.weekEvCol')}</th></tr></thead><tbody>${rows}</tbody></table></div>${multi ? `<p class="fv-sub">${t('fv.weekMulti')}</p>` : ''}</div>`;
+}
+async function fillWeekWx(box, ctx, L, sel) {
+  const W = L?.week; if (!box || !W) return;
+  const scope = sel.ags && sel.ags !== 'DE' ? sel.ags : null, slots = W.days.flatMap(d => Array.from({ length: 24 }, (_, h) => [d, h]));
+  const vals = await weatherFor(slots, scope, ctx.getJson, ctx.CFG.DATA); if (!box.isConnected) return;
+  W.days.forEach((d, i) => { const vs = vals.slice(i * 24, i * 24 + 24).filter(Boolean), cell = box.querySelector(`[data-wk-wx="${d}"]`); if (!cell || vs.length < 12) return;
+    const tmax = Math.max(...vs.map(x => x.t)), tmin = Math.min(...vs.map(x => x.t)), p = vs.reduce((a, x) => a + (x.p || 0), 0);
+    cell.textContent = t('fv.weekWxVal', { lo: n0(tmin), hi: n0(tmax), p: numFmt(1).format(p) }); });
 }
 // ---------- Veranstaltungen: eine Liste aus sport.json (Heimspiele, OpenLigaDB), veranstaltungen.json (Termine an Orten ab 5.000 Plätzen) und
 // ereignisse.json (gepflegte Liste data/ereignisse.json, vom Sammler geprüft) – Zeitfenster wie in der Prognose (lib/pulse-context.js eventList) ----------

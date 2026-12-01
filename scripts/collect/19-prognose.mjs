@@ -37,7 +37,7 @@ export async function run(ctx) {
         // Fahrt-Spitzen (lib/pulse-forecast-outage.js spikeMasks, 1.12.2026): Feedfehler eines Anbieters wie Ausfallstunden behandeln
         const spikes = FC.spikeMasks(docs); for (const [d, m] of Object.entries(spikes.masks)) { const o = (outages[d] ||= {}); for (const [k, b] of Object.entries(m)) o[k] = (o[k] || 0) | b; }
         if (spikes.list.length) log(`Prognose: Fahrt-Spitzen ${spikes.list.length} Gruppen-Stunden ausgenommen (${spikes.list.slice(-3).map(x => `${x[2]} ${x[0]} ${x[1]} Uhr: ${x[3]} statt ${x[4]}`).join('; ')})`);
-        const weather = []; for (const f of await list(path.join(DATA, 'weather'), 30)) weather.push(JSON.parse(await readFile(f, 'utf8')));
+        const weather = []; for (const f of await list(path.join(DATA, 'weather'), 37)) /* 30 zurück + bis 7 voraus (Wochenausblick) */ weather.push(JSON.parse(await readFile(f, 'utf8')));
         // S2.4: Selbstprüfung mit der damals gesicherten Vorhersage (weather-fc/), nicht mit dem beobachteten Wetter des Prüftags
         // S2.8: Strukturbrüche je Gruppe aus calib.json (letzter Stand) – Tage davor lernen für die Gruppe nicht mit
         let calibBreaks = null; try { const cj = path.join(DATA, 'calib.json'); if (existsSync(cj)) calibBreaks = JSON.parse(await readFile(cj, 'utf8'))?.breaks || null; } catch { calibBreaks = null; }

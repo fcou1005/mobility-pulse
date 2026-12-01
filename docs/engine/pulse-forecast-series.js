@@ -51,6 +51,8 @@ export const EXPOSURE = { mode: 'last', n: 3, maxGap: 2 };
 // Angekündigte Ereignisse in latest.env.sources.upcoming: nach Beginn sortiert, höchstens so viele (30.11.2026: vorher 10 in Quellreihenfolge,
 // in Großbritannien zehn Spiele eines Abends, in Deutschland konnte ein Streik morgen hinter Terminen in drei Wochen wegfallen); die Seite filtert nach Gebiet
 export const UPCOMING_MAX = 40;
+/** Wochenausblick: Tage ab morgen, Mindestsumme je Gemeinde und Woche, Grenzen des Faktors auf das Niveau der Live-Prognose */
+export const WEEK = Object.freeze({ days: 7, minAgs: 140, calib: [0.7, 1.3] });
 /**
  * Abweichung ausgegebener Prognosen (Live-Abgleich) für Ansicht und Bericht aus einer Quelle (Audit MET-08): je Anbieter und Stunde
  * wapeOpHn gegen naiveOpH über dieselben Stunden, Mittel der Prognosen der letzten `days` Tage (Bezug: now oder jüngste Prognose).
@@ -407,6 +409,21 @@ export function runForecast({ docs, calendar = null, weather = [], weatherFc = n
     out.totals = total.slice(0, horizon).map(r1);
     for (const [k, a0] of byGroup) { const a = a0.slice(0, horizon); if (a.reduce((x, y) => x + y, 0) >= minGroupDay) { const fleet = sum(Array.from({ length: 24 }, (_, h) => last.get(k)?.[h] || 0)) / 24, st = a.reduce((x, y) => x + y, 0); out.groups[k] = { start: a.map(r1), fleet: r1(fleet), perVeh: fleet >= 1 ? +(st / fleet).toFixed(2) : null }; } }
     for (const [k, a] of byMuni) out.municipalities[k] = a.slice(0, horizon).map(r1);
+    // Wochenausblick (1.12.2026): Tagessummen für morgen bis +WEEK.days, Modell ohne KI (gepoolt mit Wetter und Umgebung, sonst gepoolt), mit der
+    // Wettervorhersage bis +7 Tage (Phase kalender-wetter) und angekündigten Ereignissen; morgen aus der Live-Prognose, die Tage danach auf deren Niveau
+    // gebracht (Faktor morgen Live ÷ morgen Wochenmodell je Gebiet, begrenzt auf WEEK.calib). Gebiete: DE, Anbieter, Art, Gemeinden ab WEEK.minAgs/Woche.
+    try {
+      const wm = env.on ? 'pooledWx' : 'pooled', wd = Array.from({ length: WEEK.days }, (_, k) => dayOf(localToUtcMs(today, 12) + (k + 1) * 86400e3)), futW = [];
+      for (const day of wd) { const rec = clsCache.get(day) ?? (clsCache.set(day, dayFromDoc({ day, runs: [], groups: {} }, calendar)), clsCache.get(day)); for (let h = 0; h < 24; h++) futW.push({ day, h, cls: rec.cls, t: localToUtcMs(day, h) }); }
+      const FW = buildFuture(R, futW, expo, wx, ctx), selW = Array.from({ length: FW.n }, (_, i) => i), bfW = biasFn[wm];
+      const muW = predictAll(R, days, days.length, all, FW, selW, new Set([wm]), { envFit: wm === 'pooled' ? {} : envFit, fb, dayOfRow: (i) => futW[FW.fh[i]].day, fbC, fbE, chronosEnv: false, klassikLv: null }).mu.get(wm);
+      const acc = new Map(), add = (sc, di, v) => { let a = acc.get(sc); if (!a) acc.set(sc, a = new Array(WEEK.days).fill(0)); a[di] += v; };
+      selW.forEach((i, j) => { const key = R.keys[FW.g[i]], [ags, op, ty] = key.split('|'), di = Math.floor(FW.fh[i] / 24), v = muW[j] * (bfW ? bfW(key) : 1); for (const sc of ['DE', `op:${op}`, `ty:${ty}`, `ags:${ags}`]) add(sc, di, v); });
+      const liveT = new Map(); sel.forEach((i, j) => { if (fut[F.fh[i]].day !== tomorrow) return; const [ags, op, ty] = R.keys[F.g[i]].split('|'); for (const sc of ['DE', `op:${op}`, `ty:${ty}`, `ags:${ags}`]) liveT.set(sc, (liveT.get(sc) || 0) + muPub[j]); });
+      const fit = (sc, a) => { const lt = liveT.get(sc), k = lt > 0 && a[0] > 0 ? Math.min(WEEK.calib[1], Math.max(WEEK.calib[0], lt / a[0])) : 1; return a.map((x, di) => Math.round(di === 0 && lt > 0 ? lt : x * k)); };
+      const pick = (pre) => Object.fromEntries([...acc].filter(([sc, a]) => sc.startsWith(pre) && (pre !== 'ags:' || sum(a) >= WEEK.minAgs)).map(([sc, a]) => [sc.slice(pre.length), fit(sc, a)]));
+      out.week = { model: wm, days: wd, cls: wd.map(d => clsCache.get(d)?.cls?.('') ?? null), DE: fit('DE', acc.get('DE') || new Array(WEEK.days).fill(0)), op: pick('op:'), ty: pick('ty:'), ags: pick('ags:') };
+    } catch (e) { out.week = null; }
     // Live-Abgleich: ausgegebene Prognose festhalten (höchstens alle issueEveryMs), später gegen die Realität prüfen
     if (issuing) {
       const opOf = (m) => { const o = new Map(); sel.forEach((i, j) => { if (F.fh[i] >= horizon) return; const op = R.keys[F.g[i]].split('|')[1]; let a = o.get(op); if (!a) o.set(op, a = new Array(horizon).fill(0)); a[F.fh[i]] += m[j]; }); return Object.fromEntries([...o].map(([k, a]) => [k, a.map(x => Math.round(x * 10) / 10)])); };
