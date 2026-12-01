@@ -9,7 +9,7 @@ import { renderMap } from './app-map.js';
 import { energyFor, energyOfOp, energySub, energyVal } from './app-energy.js';
 import { computeSignals, sigCard } from './app-signals.js';
 import { populateOperators, populateScope, renderFilterSum } from './app.js';
-import { ZONE } from './pulse-zone.js';
+import { LAND, ZONE } from './pulse-zone.js';
 
 // ---------- Sprache (DE | EN) ----------
 // Umschalter in der Kopfleiste (auch Kundenansicht). Wechsel ohne Neuladen der Daten: statische Texte (data-i18n), Kopf, Hinweise,
@@ -118,8 +118,9 @@ export function renderAttribution() {
   const foot = $('#page-foot');
   if (foot) {
     foot.innerHTML = `<span>${t('app.data', { v0: esc([...shown, rest > 0 ? t('app.more', { rest }) : null].filter(Boolean).join(', ') || t('app.loadingCollectorSnapshot')), v1: dirs.length ? `, ${t('app.via', { join: esc(dirs.join(', ')) })}` : '', v2: cl(t('app.licencePerSourceUnderData'), t('app.useSubjectToOperators')) })}</span>`
-      + `<span>${t('app.municipalBoundariesVg250DlDe', { v0: esc(state.latest?.boundaries?.attribution?.replace(/\s*\(.*\)\s*$/, '') || '© GeoBasis-DE / BKG') })}</span>`
-      + `<span>${t('app.mapsOpenstreetmap')}</span>`
+      + (LAND === 'DE' ? `<span>${t('app.municipalBoundariesVg250DlDe', { v0: esc(state.latest?.boundaries?.attribution?.replace(/\s*\(.*\)\s*$/, '') || '© GeoBasis-DE / BKG') })}</span>`
+        : `<span>${t('app.municipalBoundariesLand', { v0: esc(state.latest?.boundaries?.attribution || 'geoBoundaries') })}</span>`) // Länder: geoBoundaries statt VG250, Wetter Open-Meteo (CC BY 4.0) statt DWD (1.12.2026)
+      + `<span>${t(LAND === 'DE' ? 'app.mapsOpenstreetmap' : 'app.mapsOsmLand')}</span>`
       + `<span class="foot-legal">${t('app.legalLinks')}</span>`
       + `<details class="foot-privacy"><summary>${t('app.privacyTitle')}</summary><div class="foot-privacy-body">${t('app.privacyBody', { flowMin: 5, cellMin: 3 })}</div></details>`;
     foot.title = names.join('\n');

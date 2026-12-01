@@ -29,5 +29,5 @@ for (const f of files) {
 const missing = [...hosts.keys()].filter(h => !LINK_ONLY.has(h) && !dsg.includes(h));
 assert(hosts.size >= 8, `Hosts im Browser-Code gefunden (${hosts.size})`);
 assert(!missing.length, `jeder angefragte Host steht in der Datenschutzerklärung${missing.length ? `, es fehlen: ${missing.map(h => `${h} (${[...hosts.get(h)].join(', ')})`).join('; ')}` : ''}`);
-assert(!/open-meteo\.com/i.test(files.map(read).join('\n')), 'kein Abruf mehr bei Open-Meteo (S0.6)');
+assert(!/open-meteo\.com/i.test(files.map(read).join('\n').replace(/href=\\?["'][^"'\\]*/gi, '')), 'kein Abruf mehr bei Open-Meteo (S0.6; Link in der Quellenangabe der Länder erlaubt)');
 assert(existsSync('web/datenschutz.html'), 'Seite liegt in web/');

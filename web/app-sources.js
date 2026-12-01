@@ -12,6 +12,7 @@ import { durText, loadOnce } from './app-usage.js';
 import { hourOf } from './app-calib.js';
 import { opTypeIndex } from './app.js';
 import { chartSpec, tableButton } from './charttip.js';
+import { LAND } from './pulse-zone.js';
 
 // ---------- Abdeckung ----------
 // Abdeckung folgt dem Gebiet und dem Anbieter oben; „Ganz Deutschland“ hebt die Gebietswahl für diese Tabelle auf (gilt, bis das Gebiet wechselt)
@@ -73,9 +74,10 @@ export function renderSources() {
     citybikes: [t('app.connectedSupplement'), t('app.stationCountersWithout'), 'https://api.citybik.es/v2/networks'],
     dott_direct: [t('app.candidatesChecked'), t('app.directFeedsGbfsApiRidedott'), 'https://gbfs.api.ridedott.com/public/v2/stuttgart/gbfs.json'],
   };
-  $('#dirs').innerHTML = Object.entries(dirInfo).map(([k, [st, txt, url]]) => `<div class="card ok"><div class="k">${esc(st)}</div><b>${esc(DIRS[k])}</b><p>${esc(txt)}</p><div class="foot">${t('app.sourcesOriginalSource', { v0: fmt(dirCount[k] || 0), url })}</div></div>`).join('') +
-    `<div class="card info"><div class="k">${t('app.basis')}</div>${t('app.municipalBoundariesBkg')}<p>${t('app.licenceDlDeBy20GpsDecides', { v0: `<span translate="no">${esc(state.latest?.boundaries?.attribution || '© GeoBasis-DE / BKG, VG250')}</span>` })}</p><div class="foot">${t('app.municipalitiesOriginalSource', { v0: fmt(state.latest?.boundaries?.count) })}</div></div>
-     <div class="card warn"><div class="k">${t('app.notUsed')}</div>${t('app.dbApiMarketplaceVoiPartner')}<p>${t('app.bothRequirePersonal')}</p><div class="foot">${t('app.noPartnerAccess')}</div></div>`;
+  $('#dirs').innerHTML = Object.entries(dirInfo).filter(([k]) => LAND === 'DE' || dirCount[k]).map(([k, [st, txt, url]]) => `<div class="card ok"><div class="k">${esc(st)}</div><b>${esc(DIRS[k])}</b><p>${esc(txt)}</p><div class="foot">${t('app.sourcesOriginalSource', { v0: fmt(dirCount[k] || 0), url })}</div></div>`).join('') +
+    (LAND === 'DE' ? `<div class="card info"><div class="k">${t('app.basis')}</div>${t('app.municipalBoundariesBkg')}<p>${t('app.licenceDlDeBy20GpsDecides', { v0: `<span translate="no">${esc(state.latest?.boundaries?.attribution || '© GeoBasis-DE / BKG, VG250')}</span>` })}</p><div class="foot">${t('app.municipalitiesOriginalSource', { v0: fmt(state.latest?.boundaries?.count) })}</div></div>
+     <div class="card warn"><div class="k">${t('app.notUsed')}</div>${t('app.dbApiMarketplaceVoiPartner')}<p>${t('app.bothRequirePersonal')}</p><div class="foot">${t('app.noPartnerAccess')}</div></div>`
+      : `<div class="card info"><div class="k">${t('app.basis')}</div>${t('app.municipalBoundariesGeo')}<p>${t('app.licenceGeoGpsDecides', { v0: `<span translate="no">${esc(state.latest?.boundaries?.attribution || 'geoBoundaries')}</span>` })}</p><div class="foot">${t('app.municipalitiesGeoSource', { v0: fmt(state.latest?.boundaries?.count) })}</div></div>`); // Länder: geoBoundaries (Lizenz steht in der Quellangabe), DB/Voi-Hinweis nur für Deutschland
   loadOnce('reliability', 'reliability.json').then(() => renderSourceTable());
   renderConsistency(); renderMonitor().catch(e => console.error('Monitor', e)); renderQuality(); renderLicenses();
   // S4.8: Dateinamen nicht ladbarer Dateien stehen nur hier (unter „Prüfen“), die übrigen Ansichten nennen Grund und Handlung
