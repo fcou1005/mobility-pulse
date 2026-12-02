@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/welt.schema.json",
  "title": "Länder außerhalb Deutschlands (Reiter Länder, Stufe 1, 28.11.2026)",
  "description": "welt/index.json, welt/<Land>/latest.json, welt/<Land>/<Tag>.json und welt/<Land>/punkte.json: Sharing-Bestand je Land, Stadt und System aus den offenen GBFS-Feeds des MobilityData-Verzeichnisses (systems.csv, ohne Systeme mit Zugangsdaten; Japan über die ODPT). Ein Prozess je Land (scripts/welt.mjs). Lizenz je System laut system_information. Abgänge/Zugänge geschätzt (Position bzw. Station, Umsetzungen zählen mit). Ab 1.3 (28.11.2026): jedes Land hat einen vollen Datenstand unter laender/<CC>/ (gleiche Dateien wie die Wurzel); welt/index.json ist der Überblick, welt/<Land>/… wird nicht mehr geschrieben.",
- "x-version": "1.4",
+ "x-version": "1.5",
  "$defs": {
   "index": {
    "type": "object",
@@ -182,6 +182,39 @@
          }
         },
         "additionalProperties": false
+       },
+       "use": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "description": "Auslastung (ab 1.5, lib/pulse-welt.js usageOf): Mikromobilität ohne E-Roller und Carsharing aus events/daily-summary.json – days (volle Tage im Mittel, höchstens 7), until, tripsDay (Fahrtbeginne je Tag), perVeh (je verfügbarem Fahrzeug und Tag), growth (letzte 7 gegen die 7 Tage davor, null unter 14 vollen Tagen), fullDays; null ohne vollen Tag",
+        "properties": {
+         "days": {
+          "type": "integer"
+         },
+         "until": {
+          "type": "string"
+         },
+         "tripsDay": {
+          "type": "number"
+         },
+         "perVeh": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "growth": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "fullDays": {
+          "type": "integer"
+         }
+        }
        }
       },
       "additionalProperties": false

@@ -62,6 +62,22 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
   const few = FC.chronosEnvChoice(mk(3, 0.3, 0.35)), worse = FC.chronosEnvChoice(mk(9, 0.3, 0.32)), better = FC.chronosEnvChoice(mk(9, 0.3, 0.28)), view = FC.evalsForChoice(mk(2, 0.3, 0.28), better), noise = FC.chronosEnvChoice(mk(9, 0.3, 0.303));
   assert(few.on && !few.decided && !worse.on && worse.decided && better.on && noise.on && noise.decided && Object.values(view)[0].models.chronos.wapeGD === 0.28 && FC.evalsForChoice(mk(2, 0.3, 0.28), worse)['2026-11-10'].models.chronos.wapeGD === 0.3,
     `Chronos-Einflüsse: 3 Tage → mit (noch offen); ${worse.days} Tage 6,7 % schlechter → ohne; 1 % schlechter (Rauschen) → mit; besser → mit, Modellwahl wertet dann chronosEnv`); }
+// Profil mit oder ohne Einflüsse (2.12.2026): dieselbe Regel mit Basis profile; Modellwahl wertet profileEnv als profile, Chronos davon unberührt
+{ const mk = (n, a, b) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`2026-11-${String(10 + i).padStart(2, '0')}`, { trainDays: 10, models: { profile: { wapeGD: a, wapeGH: a }, profileEnv: { wapeGD: b, wapeGH: b }, chronos: { wapeGD: 0.5, wapeGH: 0.5 }, chronosEnv: { wapeGD: 0.1, wapeGH: 0.1 } } }]));
+  const few = FC.profileEnvChoice(mk(3, 0.3, 0.35)), worse = FC.profileEnvChoice(mk(9, 0.3, 0.32)), better = FC.profileEnvChoice(mk(9, 0.3, 0.28)), off = { on: false };
+  const v1 = FC.evalsForChoice(mk(2, 0.3, 0.28), off, better)['2026-11-10'].models, v2 = FC.evalsForChoice(mk(2, 0.3, 0.28), off, worse)['2026-11-10'].models;
+  assert(few.on && !few.decided && !worse.on && worse.decided && better.on && better.with === 0.28 && v1.profile.wapeGD === 0.28 && v1.chronos.wapeGD === 0.5 && v2.profile.wapeGD === 0.3,
+    `Profil-Einflüsse: 3 Tage → mit (noch offen); 9 Tage 6,7 % schlechter → ohne; besser → mit, Modellwahl wertet dann profileEnv (Chronos bleibt ohne Faktor, solange dessen Wahl aus ist)`); }
+// Treffsicherheit des Wochenausblicks (2.12.2026): Morgenstand je Tag, Fehler je Vorlauf gegen vollständige Tage
+{ const WA = await import('../lib/pulse-forecast-week.js'), wk = (d0, v) => ({ days: Array.from({ length: 7 }, (_, k) => new Date(Date.parse(`${d0}T12:00:00Z`) + (k + 1) * 864e5).toISOString().slice(0, 10)), DE: v, ty: { scooter: v.map(x => x / 2) } });
+  let st = WA.weekRecord({}, wk('2026-11-20', [100, 100, 100, 100, 100, 100, 100]), '2026-11-20', 7);
+  st = WA.weekRecord(st, wk('2026-11-20', [999, 0, 0, 0, 0, 0, 0]), '2026-11-20', 15); // nach 10 Uhr: Morgenstand bleibt
+  st = WA.weekRecord(st, wk('2026-11-21', [90, 90, 90, 90, 90, 90, 90]), '2026-11-21', 6);
+  const ist = { '2026-11-21': 80, '2026-11-22': 100, '2026-11-23': 125 }, actualOf = (d) => (ist[d] ? { DE: ist[d], 'ty:scooter': ist[d] / 2 } : null);
+  const A = WA.weekAccuracy(st, actualOf, '2026-11-24'), h = new Map([['DE', [...Array(20).fill(5), null, null, null, null]], ['ty:bike', Array(24).fill(1)], ['op:x', Array(24).fill(3)]]);
+  assert(st['2026-11-20'].DE[0] === 100 && A.since === '2026-11-20' && A.DE[0][0] === 2 && Math.abs(A.DE[0][1] - (0.25 + 0.1) / 2) < 1e-4 && Math.abs(A.DE[0][2] - (0.25 - 0.1) / 2) < 1e-4 && A.DE[2][0] === 1 && A.DE[2][1] === 0.2 && A.DE[3][0] === 0 && A.ty.scooter[1][0] === 2 && A.n === 5
+    && WA.weekAccuracy({}, actualOf, '2026-11-24') === null && JSON.stringify(WA.dayTotals(h)) === '{"ty:bike":24}',
+    `Wochenausblick-Treffsicherheit: Morgenstand bleibt nach 10 Uhr, +1 Tag ±${(A.DE[0][1] * 100).toFixed(1)} % (2 Vergleiche), +3 ±20 %, Tage mit < 22 beobachteten Stunden zählen nicht`); }
 // Kombination ohne KI (28.11.2026): Niveau je Fahrzeugart aus der Wertung des Vortags, Chronos-Bit gelöscht, bestes Modell ohne KI
 { const E = await import('../lib/pulse-forecast-ens.js'), lv = E.klassikLevel({ scooter: [0.1, 0.2, 950, 1150], bike: [0.1, 0.2, 100, 100] }), X = E.ensBases({ muP: [1, 2], mu1: [1, 2], muQ: [1, 2], muH: [1, 2], muC: [5, NaN] });
   const r = E.ensRest(X), mu = E.applyLevel([10, 10, 10], (j) => ['a|x|scooter', 'b|y|bike', 'c|z|car'][j], lv);

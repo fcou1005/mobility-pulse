@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.17",
+ "x-version": "1.18",
  "$defs": {
   "latest": {
    "type": "object",
@@ -137,7 +137,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht.",
+     "description": "Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht. Seit 1.18: acc = Treffsicherheit je Vorlauf { since, n, DE: [[Vergleiche, mittlere Abweichung, Verzerrung] je Vorlauf +1…+7], ty: { Art: […] } } aus den festgehaltenen Morgenständen der letzten 28 Tage gegen vollständige Tage (gezählt), null ohne Vergleich.",
      "properties": {
       "model": {
        "type": "string"
@@ -170,7 +170,7 @@
     },
     "env": {
      "type": "object",
-     "description": "Einflüsse (Umgebungsmerkmale): keys, ready (genug Daten, GATES.ctxMinRows an ctxMinDays Tagen), active (im Algorithmus), support[Merkmal] = {rows, days, memRows, memDays, pending?}, sources, pendingFrom. Seit 1.10: since[Merkmal oder weather] = Zeitpunkt, seit dem es ununterbrochen greift. Seit 1.11: chronos = { days, with, without } – Chronos-2 mit (Schatten chronosEnv) und ohne eingerechnete Einflüsse über dieselben reifen Tage der Selbstprüfung (Abweichung wie scoreOf), null ohne Tage. Seit 1.12: chronos zusätzlich on (Einflüsse bei Chronos im Betrieb) und decided (ab CHRONOS_ENV.minDays Prüftagen entschieden: on nur, wenn with ≤ without; davor on). Seit 1.14 (Länder): na = Merkmale ohne Quelle im Land (nur deutsche Gemeinden), von der Seite als „keine Quelle im Land“ gezeigt."
+     "description": "Einflüsse (Umgebungsmerkmale): keys, ready (genug Daten, GATES.ctxMinRows an ctxMinDays Tagen), active (im Algorithmus), support[Merkmal] = {rows, days, memRows, memDays, pending?}, sources, pendingFrom. Seit 1.10: since[Merkmal oder weather] = Zeitpunkt, seit dem es ununterbrochen greift. Seit 1.11: chronos = { days, with, without } – Chronos-2 mit (Schatten chronosEnv) und ohne eingerechnete Einflüsse über dieselben reifen Tage der Selbstprüfung (Abweichung wie scoreOf), null ohne Tage. Seit 1.12: chronos zusätzlich on (Einflüsse bei Chronos im Betrieb) und decided (ab CHRONOS_ENV.minDays Prüftagen entschieden: on nur, wenn with ≤ without; davor on). Seit 1.14 (Länder): na = Merkmale ohne Quelle im Land (nur deutsche Gemeinden), von der Seite als „keine Quelle im Land“ gezeigt. Seit 1.18: profile = { days, with, without, on, decided, tol } wie chronos für das Profil (Schatten profileEnv: Profil mal Faktor der Einflüsse, envRelFactor); on = Profil rechnet mit Einflüssen."
     },
     "aiFree": {
      "type": [
@@ -222,6 +222,10 @@
     "ptPending": {
      "type": "object",
      "description": "Seit 1.2: vorgemerkte Prognosen gestörter Gemeinden für den gezielten Abgleich"
+    },
+    "week": {
+     "type": "object",
+     "description": "Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage"
     }
    }
   },
@@ -403,6 +407,13 @@
        "maxItems": 3
       }
      }
+    },
+    "week": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Seit 1.18: Wochenausblick für den Schichtplan: days (Ortstage ab morgen), today, ags[AGS] = erwartete Fahrtbeginne je Tag (latest.week.ags, gezählt), todayTotal[AGS] = heute insgesamt (gezählt bis jetzt, danach Live-Prognose)"
     }
    }
   },

@@ -774,3 +774,9 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   const sh = O.planShift(jobs, { drivers: 1, depot });
   assert(sh.planned === 1 && sh.drivers[0].stops.some(s => s.type === 'drop' && s.count === 2 && s.info?.oepnv === 'Hbf'), 'Schichtplan: Abladen an der ÖPNV-Station mit Hinweis für den Fahrer');
 }
+// Wochen-Schichtplan (2.12.2026): Aufträge mit den erwarteten Fahrten hochgerechnet, Fahrer aus der Leistung je Fahrer und Schicht
+{ const ws = O.weekShift({ days: ['2026-12-03', '2026-12-04', '2026-12-05'], trips: [1000, 1500, 0], todayTrips: 1000, jobs: 40, perDriver: 18, shiftMin: 480 }), no = O.weekShift({ days: ['2026-12-03'], trips: [5], todayTrips: 0, jobs: 4 });
+  const dx = await import('../lib/pulse-ops-extern.js'), wk = dx.dispoWeek({ week: { days: ['2026-12-03'], ags: { A: [120], B: [80] } } }, { days: { '2026-12-02': { 'ags:A': { a: [...Array(10).fill(2), ...Array(14).fill(null)], l: [...Array(10).fill(null), ...Array(14).fill(3)] } } } }, '2026-12-02');
+  assert(ws[0].jobs === 40 && ws[0].drivers === 3 && ws[0].hours === 24 && ws[1].jobs === 60 && ws[1].factor === 1.5 && ws[1].drivers === 4 && ws[2].jobs === 0 && ws[2].drivers === 0 && no === null && O.weekShift({ days: ['x'], trips: [10], todayTrips: 10, jobs: 5 })[0].drivers === null
+    && wk.todayTotal.A === 62 && wk.todayTotal.B === undefined && wk.ags.B[0] === 80 && dx.dispoWeek({}, {}, 'x') === null,
+    'Wochen-Schichtplan: 40 Aufträge heute, ×1,5 Fahrten → 60 Aufträge, 4 Fahrer bei 18 je Schicht; ohne Schichtplan keine Fahrerzahl; heute insgesamt = gezählt + Live'); }

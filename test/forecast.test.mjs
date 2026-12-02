@@ -728,6 +728,10 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
   { const envDays = evs.filter(([, e]) => e.wxGate || e.env?.length), withC = evs.filter(([, e]) => e.models.chronosEnv), C = rb.latest.env?.chronos;
     assert(withC.length === envDays.length && !F.MODELS.includes('chronosEnv') && !F.SHADOW_ONLY.includes('chronosEnv') && rb.latest.active !== 'chronosEnv' && (withC.length ? C?.days >= 1 && C.with > 0 && C.without > 0 : C == null) && rb.log.chronosEnvV === 1,
       `Chronos mit Einflüssen an ${withC.length} von ${evs.length} Prüftagen (Umgebung an ${envDays.length}), Vergleich ${JSON.stringify(C)}`); }
+  // Schatten Profil mit Einflüssen (2.12.2026): an denselben Tagen wie chronosEnv, nie wählbar, Vergleich in latest.env.profile
+  { const withP = evs.filter(([, e]) => e.models.profileEnv), envDays = evs.filter(([, e]) => e.wxGate || e.env?.length), P = rb.latest.env?.profile;
+    assert(withP.length === envDays.length && !F.MODELS.includes('profileEnv') && rb.latest.active !== 'profileEnv' && (withP.length ? P?.days >= 1 && P.with > 0 && P.without > 0 && typeof P.on === 'boolean' : P == null) && rb.log.profileEnvV === 1,
+      `Profil mit Einflüssen an ${withP.length} von ${evs.length} Prüftagen, Vergleich ${JSON.stringify(P)}`); }
   // S2.3: wählbar erst mit geprüftem Vorsprung (DM-Test über ≥ 14 Tage); hier liegen weniger Tage vor → gesperrt, mit gesenkter Tagesgrenze wählbar
   assert(rb.latest.decision?.dm?.blend && rb.latest.decision.dm.blend.ok === false && rb.latest.decision.dm.blend.n < F.DM.minDays, `S2.3: blend mit ${rb.latest.decision?.dm?.blend?.n} Prüftagen (< ${F.DM.minDays}) nicht wählbar`);
   const keep = F.DM.minDays; F.DM.minDays = 5;

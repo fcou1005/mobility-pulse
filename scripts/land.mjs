@@ -130,10 +130,10 @@ const env = {
   MEMORY_SEED_DIR: path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data')), // Vorwissen der deutschen Prognose für Wetter und Dunkelheit (lib/pulse-forecast-seed.js)
   SKIP_CONTEXT: '1', // Umgebung aus OpenStreetMap (Overpass) nur für Deutschland: 32 Länder je Lauf wären zu viele Abfragen
   // nur für Deutschland: aus (Feiertage kommen aus Schritt 2, Grenzwerte und Zonen gibt es nur in data/ für deutsche Gemeinden)
-  // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND); ohne Fahrplan der Live-Karte (stop_times zu groß für die Frist),
-  // außer wo der Strom keine Uhrzeiten trägt (plan: true, Norwegen): gebaut alle PL.PLAN.days − renewBefore Tage, nach Fehlschlag frühestens nach checkEveryH
-  ...(L.OEPNV_LAND[cc]?.feeds && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_FEEDS: JSON.stringify(L.OEPNV_LAND[cc].feeds), OEPNV_PLAN: '0' } : {}), // mehrere Netze (Frankreich)
-  ...(L.OEPNV_LAND[cc] && !L.OEPNV_LAND[cc].feeds && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_LICENSE: L.OEPNV_LAND[cc].license || '', OEPNV_PLAN: L.OEPNV_LAND[cc].plan ? '' : '0' } : L.OEPNV_LAND[cc]?.feeds && process.env.LAND_OEPNV !== '0' ? {} : { OEPNV: '0' }),
+  // ÖPNV nur, wo ein offener Echtzeit-Feed ohne Schlüssel besteht (lib/pulse-land.js OEPNV_LAND). Fahrplan der Live-Karte seit 2.12.2026 in allen Ländern
+  // (Norwegen zuerst, Bau 10,6 s für 9,4 Mio. Halte): gebaut alle PL.PLAN.days − renewBefore Tage, nach Fehlschlag frühestens nach checkEveryH; plan: false = aus
+  ...(L.OEPNV_LAND[cc]?.feeds && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_FEEDS: JSON.stringify(L.OEPNV_LAND[cc].feeds), OEPNV_PLAN: L.OEPNV_LAND[cc].plan === false ? '0' : '' } : {}), // mehrere Netze (Frankreich)
+  ...(L.OEPNV_LAND[cc] && !L.OEPNV_LAND[cc].feeds && process.env.LAND_OEPNV !== '0' ? { OEPNV: '', OEPNV_URL: L.OEPNV_LAND[cc].rt, OEPNV_STATIC_URL: L.OEPNV_LAND[cc].static, OEPNV_RT_HEADERS: JSON.stringify(L.OEPNV_LAND[cc].headers || {}), OEPNV_SOURCE: L.OEPNV_LAND[cc].source, OEPNV_LICENSE: L.OEPNV_LAND[cc].license || '', OEPNV_PLAN: L.OEPNV_LAND[cc].plan === false ? '0' : '' } : L.OEPNV_LAND[cc]?.feeds && process.env.LAND_OEPNV !== '0' ? {} : { OEPNV: '0' }),
   // Sperrungen in Städten, wo eine offene Quelle besteht (lib/pulse-works-land.js, 30.11.2026: Niederlande); LAND_WORKS=0 = aus
   WORKS: Object.hasOwn(WORKS_LAND, cc) && process.env.LAND_WORKS !== '0' ? '' : '0', ...(process.env.WORKS_URL ? { WORKS_URL: process.env.WORKS_URL } : {}),
   ...(process.env.FOOTBALL_URL !== undefined ? { FOOTBALL_URL: process.env.FOOTBALL_URL } : {}), ...(process.env.FOOTBALL_WD !== undefined ? { FOOTBALL_WD: process.env.FOOTBALL_WD } : {}), // Heimspiele (scripts/collect/sport-land.mjs); leer = aus
@@ -185,7 +185,7 @@ async function ptSummary() {
   return { source: f.source, cities: Object.values(ix?.cities || {}).filter((/** @type {any} */ r) => (r?.[1] || 0) > 0).length, at: ix?.at ?? null };
 }
 const summary = { land: cc, ok: !!fresh, at: latest?.at || null, ms: Date.now() - t0, listed: latest?.counts?.sources ?? null, live: (byStatus.live || 0) + (byStatus.delayed || 0), failed: (byStatus.error || 0) + (byStatus.gone || 0),
-  avail: sum('available'), stations: +(latest?.counts?.stations ?? 0), cities: munis.length, ops: ops.size, types, pruned, pt: await ptSummary(), grenzen: meta.boundaries ? { level: meta.boundaries.level || null, units: meta.boundaries.features || null, error: meta.boundaries.error || null } : null,
+  avail: sum('available'), stations: +(latest?.counts?.stations ?? 0), cities: munis.length, ops: ops.size, types, pruned, pt: await ptSummary(), use: W.usageOf(await rdJson(path.join(DATA, 'events', 'daily-summary.json')), new Intl.DateTimeFormat('sv-SE', { timeZone: LAND_ZONES[cc] || 'UTC' }).format(new Date())), grenzen: meta.boundaries ? { level: meta.boundaries.level || null, units: meta.boundaries.features || null, error: meta.boundaries.error || null } : null,
   error: errors.length ? errors.join('; ').slice(0, 500) : null };
 log(`fertig in ${Math.round(summary.ms / 1000)} s: ${summary.avail} Fahrzeuge, ${summary.cities} Gemeinden, ${summary.ops} Anbieter${errors.length ? ` – ${errors.join('; ').slice(0, 300)}` : ''}`);
 console.log(JSON.stringify(summary));

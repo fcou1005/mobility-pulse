@@ -82,5 +82,12 @@ eq([...mir].sort(), [['b', 'a'], ['sharedmobility.ch', 'Sammelfeed']], 'Kopie im
 eq(W.citiesOf([['a', 'A', 'X', 'Op', true, 10, 0, 0, 0, 0, {}, null, null, 0, null, null], ['b', 'B', 'X', 'Op', true, 10, 0, 0, 0, 0, {}, null, null, 0, null, 'a']]).map(c => c.avail), [10], 'Städte ohne Kopien');
 eq(W.summarize({ vehicleListPresent: false, vehicles: [], stations: [{ id: 's', lat: 48.85, lon: 2.35, bookable: 4, docksAvailable: 1, installed: true, renting: true, returning: true, typeHint: 'unknown' }] }).types, { bike: 4 }, 'Dockstation ohne Fahrzeugart: Räder');
 
+// Auslastung je Land (2.12.2026): Mikromobilität, volle Tage ohne heute und ohne angeschnittenen ersten Tag, Wachstum ab 14 vollen Tagen
+{ const days = Array.from({ length: 16 }, (_, i) => new Date(Date.parse('2026-11-17T12:00:00Z') + i * 864e5).toISOString().slice(0, 10)), row = (s, v) => [s, s, 0, 0, v];
+  const g = days.map((d, i) => row(i < 8 ? 100 : 120, i === 0 ? 1440 * 10 : 1440 * 100)), doc = { days, fields: ['start', 'end', 'reloc', 'swap', 'vmin'], groups: { 'A|Lime|scooter': g, 'A|Cab|car': days.map(() => row(999, 1440 * 5)) } };
+  const u = W.usageOf(doc, days[15]), u2 = W.usageOf({ ...doc, days: days.slice(0, 5), groups: { 'A|Lime|scooter': g.slice(0, 5) } }, days[4]);
+  eq([u.days, u.until, u.tripsDay, u.perVeh, u.fullDays, u.growth, u2.growth, u2.days, W.usageOf({}, 'x')], [7, days[14], 120, 1.2, 14, 0.2, null, 3, null],
+    'Auslastung: Fahrten/Tag und je Fahrzeug ohne Carsharing, Wachstum erst ab 14 vollen Tagen, angeschnittener erster Tag und heute ausgelassen'); }
+
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

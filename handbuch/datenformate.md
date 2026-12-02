@@ -16,14 +16,14 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [ops](#ops) | 1.4 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
 | [calib](#calib) | 1.0 | `calib.json` |
-| [forecast](#forecast) | 1.17 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
+| [forecast](#forecast) | 1.18 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
 | [auflagen](#auflagen) | 1.3 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
 | [markt](#markt) | 1.2 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.3 | `akku/<AGS>.json`, `akku/bewertung.json` |
 | [geo](#geo) | 1.3 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
 | [oepnv](#oepnv) | 1.12 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
-| [welt](#welt) | 1.4 | `welt/index.json` |
+| [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
 
 ## status
@@ -345,7 +345,7 @@ Version 1.0 · Schema: [schemas/calib.schema.json](../schemas/calib.schema.json)
 
 forecast/ – Prognose. latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.
 
-Version 1.17 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
+Version 1.18 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
 
 ### forecast · latest
 
@@ -366,8 +366,8 @@ Version 1.17 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schem
 | `memory` |  | object – Langzeitgedächtnis der Wirkungen (memorySummary in lib/pulse-forecast-model.js): upto, days, oldDays, windowDays, since, halfLifeDays; effects\[Wirkung\] = {b (log-Wirkung), se, lo, hi (90-%-Bereich als Faktor), n (Gemeinde-Stunden), days}. Seit 1.6: b und Bereich mit Vorwissen WX_PRIOR (prior: true) und festgelegten Vorzeichen (fixed: true = Daten zeigen das Gegenteil, b = 0 wie im Modell). Seit 1.7 zusätzlich wind und dark (Wind, Dunkelheit). Seit 1.14 (Länder): seed = { from, at, days, deDays } – Vorwissen aus der deutschen Prognose für Wetter und Dunkelheit (lib/pulse-forecast-seed.js), je Wirkung seedN und seedDays (übernommene Gemeinde-Stunden und Tage, getrennt von n und days). |
 | `outages` |  | object – Seit 1.7: Ausfallstunden im Trainingsfenster (lib/pulse-forecast-outage.js) – days (Tage mit Ausfall), groupHours (Gruppen-Stunden, die nicht mitlernen und in der Selbstprüfung nicht zählen). |
 | `spikes` |  | object – Seit 1.16: Fahrt-Spitzen im Trainingsfenster (lib/pulse-forecast-outage.js spikeMasks): groupHours, starts (gezählte Fahrtbeginne darin) und list (die letzten 12 als \[Tag, Ortsstunde, Gruppe, gezählt, üblich zur selben Stunde\]); diese Gruppen-Stunden lernen wie Ausfallstunden nicht mit. |
-| `week` |  | object / null – Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht. |
-| `env` |  | object – Einflüsse (Umgebungsmerkmale): keys, ready (genug Daten, GATES.ctxMinRows an ctxMinDays Tagen), active (im Algorithmus), support\[Merkmal\] = {rows, days, memRows, memDays, pending?}, sources, pendingFrom. Seit 1.10: since\[Merkmal oder weather\] = Zeitpunkt, seit dem es ununterbrochen greift. Seit 1.11: chronos = { days, with, without } – Chronos-2 mit (Schatten chronosEnv) und ohne eingerechnete Einflüsse über dieselben reifen Tage der Selbstprüfung (Abweichung wie scoreOf), null ohne Tage. Seit 1.12: chronos zusätzlich on (Einflüsse bei Chronos im Betrieb) und decided (ab CHRONOS_ENV.minDays Prüftagen entschieden: on nur, wenn with ≤ without; davor on). Seit 1.14 (Länder): na = Merkmale ohne Quelle im Land (nur deutsche Gemeinden), von der Seite als „keine Quelle im Land“ gezeigt. |
+| `week` |  | object / null – Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht. Seit 1.18: acc = Treffsicherheit je Vorlauf { since, n, DE: \[\[Vergleiche, mittlere Abweichung, Verzerrung\] je Vorlauf +1…+7\], ty: { Art: \[…\] } } aus den festgehaltenen Morgenständen der letzten 28 Tage gegen vollständige Tage (gezählt), null ohne Vergleich. |
+| `env` |  | object – Einflüsse (Umgebungsmerkmale): keys, ready (genug Daten, GATES.ctxMinRows an ctxMinDays Tagen), active (im Algorithmus), support\[Merkmal\] = {rows, days, memRows, memDays, pending?}, sources, pendingFrom. Seit 1.10: since\[Merkmal oder weather\] = Zeitpunkt, seit dem es ununterbrochen greift. Seit 1.11: chronos = { days, with, without } – Chronos-2 mit (Schatten chronosEnv) und ohne eingerechnete Einflüsse über dieselben reifen Tage der Selbstprüfung (Abweichung wie scoreOf), null ohne Tage. Seit 1.12: chronos zusätzlich on (Einflüsse bei Chronos im Betrieb) und decided (ab CHRONOS_ENV.minDays Prüftagen entschieden: on nur, wenn with ≤ without; davor on). Seit 1.14 (Länder): na = Merkmale ohne Quelle im Land (nur deutsche Gemeinden), von der Seite als „keine Quelle im Land“ gezeigt. Seit 1.18: profile = { days, with, without, on, decided, tol } wie chronos für das Profil (Schatten profileEnv: Profil mal Faktor der Einflüsse, envRelFactor); on = Profil rechnet mit Einflüssen. |
 | `aiFree` |  | object / null – Seit 1.13 (28.11.2026): Prognose ohne KI – bestes Modell ohne Chronos-Lauf nach der Selbstprüfung (AI_FREE: klassik, adaptive, hybrid, pooledWx, pooled, profile): { model, score, days, active, activeScore, chronos } (score wie scoreOf; chronos = Chronos-Lauf für diese Ausgabe nutzbar). Ohne Chronos-Lauf rechnet statt chronos, blend oder ens dieses Modell (decision.why.noAi = ursprünglich gewähltes). Modell klassik = Kombination ohne KI (lib/pulse-forecast-ens.js KLASSIK), in evals auch ensK (ohne Niveau). |
 
 ### forecast · log
@@ -384,6 +384,7 @@ Version 1.17 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schem
 | `feedbackE` |  | object – Seit 1.4: Lernstand der Kombination aller Modelle (v, upto, days; all und types\[Art\] = \[Starts, Σ y², Σ x·y je Basismodell, Σ x_i·x_j oberes Dreieck\], groups\[Gruppe\] = \[Starts, Σ y², Σ x·y, Σ x² je Basismodell\], nur Gruppen ab ENS.minGroupY Starts; Halbwertszeit 7 Tage; seit 1.5 Fassung v 2: nur Zeilen, in denen alle Basismodelle echte Werte haben, dazu allR und typesR\[Art\] wie all und types aus Zeilen, in denen nur Chronos fehlt) |
 | `ptScore` |  | object – Seit 1.2: gezielter Abgleich der Störungskorrektur je Ortstag und Gemeinde \[Ist, Fehler ohne, Fehler mit, Stunden\] |
 | `ptPending` |  | object – Seit 1.2: vorgemerkte Prognosen gestörter Gemeinden für den gezielten Abgleich |
+| `week` |  | object – Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage |
 
 ### forecast · series
 
@@ -417,6 +418,7 @@ Für die Disposition (seit 1.1): je Gemeinde die Prognose der nächsten 24 Stund
 | `today` |  | object – Seit 1.3: je Gemeinde heute bisher \[gezählt, Plan\] über die Stunden mit beiden Werten; liegt gezählt ≥ 1,15 × Plan, senkt die Disposition den Bedarf nicht (lib/pulse-ops-extern.js DISPO_FC.holdAbove). |
 | `ptRisk` |  | object / null – Seit 1.9: Einfluss der ÖPNV-Prognose (Merkmal ptRisk) für den Reiter ÖPNV: state on (im Modell) oder off, b gelernte Wirkung auf die Nachfrage (log, Faktor exp(b), wie memory.effects), n Fälle wie in der Einflüsse-Tabelle; null, solange die Prognose das Merkmal nicht kennt |
 | `events` |  | object – Seit 1.15: Angekündigtes im Horizont je Gemeinde (Spiel, Messe, Streik; aus latest.env.sources.upcoming, nach Gebiet gefiltert), höchstens 3 je Gemeinde als \[von, bis, Titel\] in Ortszeit; die Disposition nennt sie unter dem Plan. |
+| `week` |  | object / null – Seit 1.18: Wochenausblick für den Schichtplan: days (Ortstage ab morgen), today, ags\[AGS\] = erwartete Fahrtbeginne je Tag (latest.week.ags, gezählt), todayTotal\[AGS\] = heute insgesamt (gezählt bis jetzt, danach Live-Prognose) |
 
 ### forecast · fehlbestand
 
@@ -873,7 +875,7 @@ Version 1.0 · Schema: [schemas/tokio.schema.json](../schemas/tokio.schema.json)
 
 Länder außerhalb Deutschlands (Reiter Länder, Stufe 1, 28.11.2026). welt/index.json, welt/&lt;Land&gt;/latest.json, welt/&lt;Land&gt;/&lt;Tag&gt;.json und welt/&lt;Land&gt;/punkte.json: Sharing-Bestand je Land, Stadt und System aus den offenen GBFS-Feeds des MobilityData-Verzeichnisses (systems.csv, ohne Systeme mit Zugangsdaten; Japan über die ODPT). Ein Prozess je Land (scripts/welt.mjs). Lizenz je System laut system_information. Abgänge/Zugänge geschätzt (Position bzw. Station, Umsetzungen zählen mit). Ab 1.3 (28.11.2026): jedes Land hat einen vollen Datenstand unter laender/&lt;CC&gt;/ (gleiche Dateien wie die Wurzel); welt/index.json ist der Überblick, welt/&lt;Land&gt;/… wird nicht mehr geschrieben.
 
-Version 1.4 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
+Version 1.5 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
 
 ### welt · index
 

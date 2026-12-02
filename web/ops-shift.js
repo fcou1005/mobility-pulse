@@ -25,7 +25,7 @@ function ensurePanels() {
       <button class="primary" id="ops-shift-run" type="submit">${t('ops.shiftRun')}</button>
       <button id="ops-shift-csv" type="button" disabled>${t('ops.shiftCsv')}</button>
     </form></div>
-    <div id="ops-shift-out" aria-live="polite"></div></div>
+    <div id="ops-shift-out" aria-live="polite"></div><div id="ops-shift-week"></div></div>
   <div class="panel c12" id="ops-soll-panel"><div class="panel-head"><div><h2>${t('ops.sollTitle')}</h2><div class="sub" id="ops-soll-sub"></div></div>
     <div class="inline-form"><label>${t('ops.sollBand')}<select id="ops-soll-band">${bands}</select></label>
       <button id="ops-soll-spots" type="button" disabled>${t('ops.sollSpotsCsv')}</button><button id="ops-soll-csv" type="button" disabled>${t('ops.sollCsv')}</button></div></div>
@@ -49,7 +49,7 @@ function ensurePanels() {
 export function renderShiftPanels() {
   ensurePanels(); if (!$('#ops-shift-panel')) return;
   if (SH.forPlan !== S.plan) { SH.forPlan = S.plan; SH.plan = null; $('#ops-shift-out').innerHTML = ''; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = true; }
-  renderSoll();
+  renderSoll(); renderWeekShift().catch(e => console.error(e));
   renderAkku().catch(e => console.error(e));
   renderPlanCheck();
 }
@@ -107,6 +107,22 @@ function runShift() {
   out.innerHTML = `<p>${head}${warn}</p><div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;
+  renderWeekShift().catch(e => console.error(e));
+}
+
+/** Wochen-Schichtplan (2.12.2026): Aufträge und Fahrer je Tag aus dem Wochenausblick (forecast/dispo.json week, O.weekShift) */
+async function renderWeekShift() {
+  const p = S.plan, box = $('#ops-shift-week'); if (!p || !box) return;
+  const doc = await X.loadOnce('dispoFc', 'forecast/dispo.json', 20000).catch(() => null), W = doc?.week; if (S.plan !== p) return;
+  const trips = W?.ags?.[p.ags], tot = W?.todayTotal?.[p.ags], jobs = O.shiftJobs(p).length;
+  if (!trips || !(tot > 0)) { box.innerHTML = `<p class="muted small">${t('ops.weekShiftNone')}</p>`; return; }
+  const sp = SH.forPlan === p ? SH.plan : null, n = sp ? sp.drivers.length : 0, per = sp && sp.planned > 0 && n ? sp.planned / n : null;
+  const shiftMin = sp ? Math.max(60, (sp.drivers[0]?.endMin ?? 0) - (sp.drivers[0]?.startMin ?? 0)) || 480 : 480;
+  const rows = O.weekShift({ days: W.days, trips, todayTrips: tot, jobs, perDriver: per, shiftMin }) || [], f = X.fmt, esc = X.esc;
+  const day = (/** @type {string} */ d) => new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : 'de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
+  box.innerHTML = `<h3 class="rp-h3" style="margin:var(--s3) 0 var(--s1);font-size:.875rem">${t('ops.weekShiftTitle')}</h3><p class="small muted" style="margin-top:0">${t('ops.weekShiftSub', { jobs: f(jobs), trips: f(tot) })} ${per ? t('ops.weekShiftPer', { per: f(per, 1) }) : t('ops.weekShiftRun')}</p>
+    <div class="tbl" tabindex="0" role="region" aria-label="${esc(t('ops.weekShiftTitle'))}"><table><thead><tr><th>${t('ops.weekShiftDay')}</th><th class="n">${t('ops.weekShiftTrips')}</th><th class="n">${t('ops.weekShiftVs')}</th><th class="n">${t('ops.weekShiftJobs')}</th><th class="n">${t('ops.weekShiftDrivers')}</th><th class="n">${t('ops.weekShiftHours')}</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(day(r.day))}</td><td class="n">${f(r.trips)}</td><td class="n">×${f(r.factor, 2)}</td><td class="n">${f(r.jobs)}</td><td class="n">${r.drivers == null ? '–' : f(r.drivers)}</td><td class="n">${r.hours == null ? '–' : f(r.hours, 1)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 export function renderSoll() {
