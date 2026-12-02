@@ -362,6 +362,15 @@ assert(sys.ghosts === 1 && sys.vehicles.length === 2 && sys.vehicles.some(v => v
   const car = await run('car'), bike = await run('bicycle');
   assert(car.vehicleListPresent === false && car.vehicleListEmpty === true && bike.vehicleListPresent === true && !bike.vehicleListEmpty, 'leere Fahrzeugliste mit Autos an Stationen → Stationen zählen (deer); Räder unverändert');
 }
+// Vélib' Paris (2.12.2026): Stationen melden die Arten als num_bikes_available_types [{ mechanical }, { ebike }] statt vehicle_types_available
+{
+  const f = { 'https://v.test/gbfs.json': { last_updated: 1793280000, ttl: 60, data: { en: { feeds: ['system_information', 'station_information', 'station_status'].map(n => ({ name: n, url: `https://v.test/${n}` })) } } },
+    'https://v.test/system_information': { last_updated: 1793280000, ttl: 60, data: { system_id: 'v', name: 'Vélib', timezone: 'Europe/Paris', language: 'fr' } },
+    'https://v.test/station_information': { last_updated: 1793280000, ttl: 60, data: { stations: [{ station_id: 'S1', name: 'A', lat: 48.86, lon: 2.35, capacity: 20 }] } },
+    'https://v.test/station_status': { data: { stations: [{ station_id: 'S1', num_bikes_available: 5, num_bikes_available_types: [{ mechanical: 3 }, { ebike: 2 }], num_docks_available: 15, is_installed: 1, is_renting: 1, is_returning: 1, last_reported: 1793280000 }] } } };
+  const sys = await C.readGbfsSystem({ id: 'v', operator: 'Vélib', url: 'https://v.test/gbfs.json', api: 'gbfs' }, async (u) => (f[u] ? { ok: true, status: 200, json: f[u], headers: {} } : { ok: false, status: 404 }), { now: 1793280000e3 + 60e3 });
+  assert(sys.stations[0].perType?.bike === 3 && sys.stations[0].perType?.ebike === 2, `Vélib: num_bikes_available_types → 3 Räder, 2 E-Bikes (${JSON.stringify(sys.stations[0].perType)})`);
+}
 // Audit UXM-13: Platzhalter-Platzzahlen (999.999 = unbegrenzt) und Werte über der Kapazität nicht summieren, sondern zählen
 {
   const st = C.emptyStats();
