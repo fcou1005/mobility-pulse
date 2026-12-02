@@ -117,7 +117,7 @@ async function renderWeekShift() {
   const trips = W?.ags?.[p.ags], tot = W?.todayTotal?.[p.ags], jobs = O.shiftJobs(p).length;
   if (!trips || !(tot > 0)) { box.innerHTML = `<p class="muted small">${t('ops.weekShiftNone')}</p>`; return; }
   const sp = SH.forPlan === p ? SH.plan : null, n = sp ? sp.drivers.length : 0, per = sp && sp.planned > 0 && n ? sp.planned / n : null;
-  const shiftMin = sp ? Math.max(60, (sp.drivers[0]?.endMin ?? 0) - (sp.drivers[0]?.startMin ?? 0)) || 480 : 480;
+  const fm = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-from'))?.value, 360), tm0 = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-to'))?.value, 840), shiftMin = (tm0 <= fm ? tm0 + 1440 : tm0) - fm; // Schichtlänge wie im Formular
   const rows = O.weekShift({ days: W.days, trips, todayTrips: tot, jobs, perDriver: per, shiftMin }) || [], f = X.fmt, esc = X.esc;
   const day = (/** @type {string} */ d) => new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : 'de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
   box.innerHTML = `<h3 class="rp-h3" style="margin:var(--s3) 0 var(--s1);font-size:.875rem">${t('ops.weekShiftTitle')}</h3><p class="small muted" style="margin-top:0">${t('ops.weekShiftSub', { jobs: f(jobs), trips: f(tot) })} ${per ? t('ops.weekShiftPer', { per: f(per, 1) }) : t('ops.weekShiftRun')}</p>
