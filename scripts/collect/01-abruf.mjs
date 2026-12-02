@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import * as C from '../../lib/pulse-core.js';
+import * as CBQ from '../../lib/pulse-cb-quota.js';
 import { gzipSync, gunzipSync } from 'node:zlib';
 
 export async function run(ctx) {
@@ -16,7 +17,11 @@ export async function run(ctx) {
   // CityBikes-Kopien (Status duplicate im vorigen Lauf) nur alle CB_RECHECK_MS neu abrufen: api.citybik.es antwortet ab etwa 50 Abrufen je Lauf
   // mit 429 (07.11.2026: 17 von 68 Netzen), darunter Netze ohne andere Quelle; Kopien zählen ohnehin nicht. Status und Verweis bleiben aus dem vorigen Lauf,
   // solange das Original im vorigen Lauf lieferte (fällt es aus, wird die Kopie wieder abgerufen und kann zählen).
-  const CB_RECHECK_MS = 2 * 3600e3;
+  // 2.12.2026: 12 statt 2 Stunden – die Kopien kosten sonst ein Sechstel des Stundenkontingents (lib/pulse-cb-quota.js), ohne zu zählen
+  const CB_RECHECK_MS = 12 * 3600e3;
+  // Netze mit veraltetem Stand an der Quelle (status stale, z. B. Call a Bike bei CityBikes) nur alle CB_STALE_MS neu abrufen; die Zeit des letzten
+  // guten Abrufs bleibt dafür CB_KEEP_MS im Zwischenstand (ohne Daten)
+  const CB_STALE_MS = 2 * 3600e3, CB_KEEP_MS = 24 * 3600e3;
   // CityBikes (9.11.2026: weiter 12 Netze je Lauf mit HTTP 429, sprintrad in 288 von 625 Läufen): Abrufe nacheinander mit Abstand CB_GAP_MS statt
   // im Pulk; scheitert ein Netz (429, 5xx, Zeitüberschreitung), gilt der letzte gute Abruf bis CB_CACHE_MS weiter (privat in TRACK_DIR, nicht
   // veröffentlicht). Die Frische kommt aus den Zeitstempeln der Stationen: ein 20 Min. alter Stand gilt als verzögert, zählt aber.
@@ -26,17 +31,22 @@ export async function run(ctx) {
   const fetchSource = async (src) => {
     try {
       if (src._probe) return { src, sys: null, probe: src._probe };
-      if (src.api === 'citybikes') { const p = prevSources.get(src.id); if (p?.status === 'duplicate' && p.duplicateOf && p.dupCheckedAt && now - p.dupCheckedAt < CB_RECHECK_MS && ['live', 'delayed'].includes(prevSources.get(p.duplicateOf)?.status)) return { src, sys: null, reuse: p }; }
+      const p = src.api === 'citybikes' ? prevSources.get(src.id) : null, dupOk = p?.status === 'duplicate' && p.duplicateOf && ['live', 'delayed'].includes(prevSources.get(p.duplicateOf)?.status);
+      if (dupOk && p.dupCheckedAt && now - p.dupCheckedAt < CB_RECHECK_MS) return { src, sys: null, reuse: p };
+      if (p?.status === 'stale' && cbCache[src.id]?.at && now - cbCache[src.id].at < CB_STALE_MS) return { src, sys: null, reuse: p };
       if (src.api === 'citybikes') {
-        let cachedAt = null, lastStatus = null;
+        let cachedAt = null, lastStatus = null, quotaSkip = false;
         const fj = async (u) => {
-          const r = await fetchJson(u); lastStatus = r.status;
+          const r = await fetchJson(u); lastStatus = r.status; quotaSkip ||= !!r.quotaSkip;
           if (r.ok && r.json?.network) { cbCache[src.id] = { at: now, json: r.json }; return r; }
-          const c = cbCache[src.id]; if (c && now - c.at <= CB_CACHE_MS && !(r.status === 404 || r.status === 410)) { cachedAt = c.at; return { ok: true, status: 200, json: c.json }; }
+          const c = cbCache[src.id]; if (c?.json && now - c.at <= CB_CACHE_MS && !(r.status === 404 || r.status === 410)) { cachedAt = c.at; return { ok: true, status: 200, json: c.json }; }
           return r;
         };
         const sys = await C.readCityBikesNetwork(src, fj, { now });
+        // Kopie, deren Nachprüfung scheitert (429, 5xx): bleibt Kopie, nächste Prüfung in CB_RECHECK_MS (sonst Status Fehler, Abruf in jedem Lauf und vorn in der Reihe)
+        if (dupOk && cachedAt == null && ![200, 404, 410].includes(lastStatus ?? 0)) return { src, sys: null, reuse: { ...p, dupCheckedAt: now } };
         if (cachedAt != null) Object.assign(sys, { cbCachedAt: cachedAt, cbFailStatus: lastStatus });
+        if (quotaSkip) sys.cbQuotaSkip = true;
         return { src, sys };
       }
       // leerer Hauptfeed mit Ersatz auf anderem Host: Ersatz zählt (C.readGbfsWithFallback → sources[].viaAlt, Hinweis in der Feed-Prüfung)
@@ -54,8 +64,9 @@ export async function run(ctx) {
       pool(mainIx, async (i) => { results[i] = await fetchSource(expanded[i]); }),
       pool(cbIx, async (i, k) => { if (k && CB_GAP_MS > 0) await new Promise(r => setTimeout(r, CB_GAP_MS)); results[i] = await fetchSource(expanded[i]); }, 1),
     ]);
-    if (cbCacheFile) { for (const [id, c] of Object.entries(cbCache)) if (now - c.at > CB_CACHE_MS) delete cbCache[id]; await writeFile(cbCacheFile, gzipSync(JSON.stringify(cbCache))).catch(e => log(`CityBikes-Zwischenstand: ${e.message}`)); }
+    if (cbCacheFile) { for (const [id, c] of Object.entries(cbCache)) { if (now - c.at > CB_KEEP_MS) delete cbCache[id]; else if (now - c.at > CB_CACHE_MS) delete c.json; } await writeFile(cbCacheFile, gzipSync(JSON.stringify(cbCache))).catch(e => log(`CityBikes-Zwischenstand: ${e.message}`)); }
     const cbN = cbIx.length, cbHit = results.filter(r => r?.sys?.cbCachedAt != null).length, cb429 = results.filter(r => r?.src?.api === 'citybikes' && (r.sys?.cbFailStatus === 429 || r.sys?.httpStatus === 429)).length;
-    if (cbN) log(`CityBikes: ${cbN} Netze nacheinander (Abstand ${CB_GAP_MS} ms), ${cb429} mit HTTP 429, ${cbHit} aus dem letzten guten Abruf`);
+    const cbSkip = results.filter(r => r?.sys?.cbQuotaSkip).length, cbReuse = results.filter(r => r?.src?.api === 'citybikes' && r.reuse).length, q = CBQ.readQuota();
+    if (cbN) log(`CityBikes: ${cbN} Netze nacheinander (Abstand ${CB_GAP_MS} ms), ${cbReuse} ohne Abruf (Kopie/veraltet), ${cb429} mit HTTP 429 (davon ${cbSkip} wegen Kontingent nicht abgerufen), ${cbHit} aus dem letzten guten Abruf${q ? `; Kontingent noch ${q.remaining}${q.limit ? ` von ${q.limit}` : ''}, Reset in ${Math.max(0, Math.round((q.resetAt - Date.now()) / 60e3))} Min.` : ''}`);
   }
 }

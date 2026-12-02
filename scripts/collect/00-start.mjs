@@ -7,6 +7,7 @@ import path from 'node:path';
 import * as C from '../../lib/pulse-core.js';
 import * as T from '../../lib/pulse-track.js';
 import * as SS from '../../lib/pulse-status.js';
+import * as CBQ from '../../lib/pulse-cb-quota.js';
 import { createHmac, randomBytes } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 
@@ -77,6 +78,8 @@ export async function run(ctx) {
   // Antwort mit Obergrenze lesen (C.readLimited); der Timeout-Timer läuft bis zum Ende des Lesens
   async function fetchJson(url, { retry = 1 } = {}) {
     const t0 = Date.now();
+    let cb = false; try { cb = CBQ.CB_HOST.test(new URL(url).host); } catch { cb = false; }
+    if (cb && CBQ.quotaExhausted(CBQ.readQuota())) return { ok: false, status: 429, json: null, error: 'CityBikes-Kontingent dieser Stunde aufgebraucht (nicht abgerufen)', latencyMs: 0, quotaSkip: true };
     for (let attempt = 0; ; attempt++) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), TIMEOUT);
@@ -96,6 +99,7 @@ export async function run(ctx) {
           if (hop >= 5) throw Object.assign(new Error('zu viele Weiterleitungen'), { final: true });
           target = next.href;
         }
+        if (cb) CBQ.writeQuota(CBQ.quotaFromHeaders(k => r.headers.get(k), r.status));
         // 429/503: einmal nach Retry-After (höchstens 5 s, sonst 1,5 s) wiederholen – Yoio (rideatom) antwortet einzelne Teilfeeds mit 429, die ganze
         // Quelle fiel dann für den Lauf aus (Erfurt 07.11.2026: 214 → 0). Nicht bei api.citybik.es: dort zählt jeder Abruf gegen das Kontingent.
         if ((r.status === 429 || r.status === 503) && attempt < retry && !/(^|\.)citybik\.es$/.test(new URL(target).host)) {

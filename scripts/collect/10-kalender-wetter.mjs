@@ -52,9 +52,10 @@ export async function run(ctx) {
     const base = process.env.WEATHER_URL ?? 'https://api.brightsky.dev', dir = path.join(DATA, 'weather'), om = process.env.WEATHER_API === 'openmeteo';
     const everyMs = (+process.env.WEATHER_EVERY_MIN || 50) * 60e3, CELL = +process.env.WEATHER_CELL || 0.5;
     const utcDay = (ms) => new Date(ms).toISOString().slice(0, 10), days = [utcDay(now - 86400e3), utcDay(now)], wDays = [...days, utcDay(now + 86400e3)]; // morgen: DWD-Vorhersage (MOSMIX), wird am Folgetag durch Beobachtungen ersetzt
-    // Wochenausblick (1.12.2026): Vorhersage bis +WEATHER_AHEAD_DAYS (7) für die Prognose der nächsten 7 Tage; übermorgen und später höchstens alle 3 Stunden neu
+    // Wochenausblick (1.12.2026): Vorhersage bis +WEATHER_AHEAD_DAYS (8 UTC-Tage) für die Prognose der nächsten 7 Ortstage; übermorgen und später höchstens alle 3 Stunden neu.
+    // 8 statt 7 seit 2.12.2026: wo der Ortstag dem UTC-Tag voraus ist (Japan ab 15 Uhr UTC, Deutschland ab 23 Uhr), reicht der 7. Ortstag in den 8. UTC-Tag (Japan: Wetter für 10.12. fehlte)
     // geschrieben (je Datei rund 80 KB, sonst neun statt drei Dateien je Abruf im Datenzweig)
-    const AHEAD = Math.max(1, +(process.env.WEATHER_AHEAD_DAYS ?? 7)), far = Array.from({ length: AHEAD - 1 }, (_, k) => utcDay(now + (k + 2) * 86400e3)); wDays.push(...far);
+    const AHEAD = Math.max(1, +(process.env.WEATHER_AHEAD_DAYS ?? 8)), far = Array.from({ length: AHEAD - 1 }, (_, k) => utcDay(now + (k + 2) * 86400e3)); wDays.push(...far);
     const fileOf = (d) => path.join(dir, `${d}.json`);
     let stale = false;
     for (const d of days) { try { const o = existsSync(fileOf(d)) ? JSON.parse(await readFile(fileOf(d), 'utf8')) : null; if (!o || !(now - Date.parse(o.generatedAt) < everyMs)) stale = true; } catch { stale = true; } }

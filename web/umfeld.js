@@ -21,7 +21,7 @@ const download = (name, text) => { const a = document.createElement('a'); a.href
 export async function renderUmfeld(el, ctx) {
   const ags = ctx.state.scope, run = ++S.run, D = ctx.CFG.DATA;
   el.innerHTML = `<div class="panel"><p class="muted">${t('geo.loading')}</p></div>`;
-  const [vIdx, uIdx, zub, wIdx, pIdx] = await Promise.all(['versorgung/index.json', 'unfall/index.json', 'zubringer/index.json', 'umweg/index.json', 'pop/index.json'].map(f => (LAND !== 'DE' && /^(unfall|umweg)\//.test(f) ? null : load(ctx, D + f)))); // Unfälle und Umwegfaktor nur in Deutschland (1.12.2026: sonst je Aufruf zwei 404)
+  const [vIdx, uIdx, zub, wIdx, pIdx] = await Promise.all(['versorgung/index.json', 'unfall/index.json', 'zubringer/index.json', 'umweg/index.json', 'pop/index.json'].map(f => (LAND !== 'DE' && (/^(unfall|umweg)\//.test(f) || ctx.state.landMeta?.features?.geo === false) ? null : load(ctx, D + f)))); // Unfälle und Umwegfaktor nur in Deutschland (1.12.2026: sonst je Aufruf zwei 404), Umfeld nur mit Einwohnern (2.12.2026: Japan ohne GHS-POP, drei 404)
   if (run !== S.run) return;
   const city = ags && ags !== 'DE';
   const [ver, unf, umw, abs] = city ? await Promise.all([`versorgung/${ags}.json`, `unfall/${ags}.json`, `umweg/${ags}.json`, `abstell/${ags}.json`].map(f => load(ctx, D + f))) : [null, null, null, null];

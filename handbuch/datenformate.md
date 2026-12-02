@@ -24,7 +24,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [oepnv](#oepnv) | 1.12 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.4 | `welt/index.json` |
-| [land](#land) | 1.3 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
+| [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
 
 ## status
 
@@ -942,7 +942,7 @@ Version 1.4 · Schema: [schemas/welt.schema.json](../schemas/welt.schema.json)
 
 Länder-Datenstand – Beschreibung und Gemeindeschlüssel (28.11.2026). laender/&lt;CC&gt;/land.json und laender/&lt;CC&gt;/schluessel.json: Jedes Land außerhalb Deutschlands hat unter laender/&lt;CC&gt;/ einen vollen Datenstand mit denselben Dateien wie die Wurzel (scripts/land.mjs). land.json beschreibt ihn (Zeitzone, Regionen, Herkunft der Gemeindegrenzen, Feiertage); schluessel.json hält die achtstelligen Schlüssel der Gemeinden ('9' + 7 Ziffern statt AGS) und die zweistelligen Kürzel der Regionen.
 
-Version 1.3 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
+Version 1.4 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 
 ### land · meta
 
@@ -954,7 +954,7 @@ Version 1.3 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 | `zone` | ja | string – IANA-Zeitzone: Ortstage und Ortsstunden des Datenstands |
 | `at` | ja | number |
 | `regions` | ja | object – Kürzel (Feld state der Gemeinden) → Name der Region (erste Verwaltungsebene) |
-| `features` |  | object – Seit 1.3: welche Auswertungen es im Land gibt – oepnv (offener Echtzeit-Feed, lib/pulse-land.js OEPNV_LAND), works (Sperrungen in Städten, lib/pulse-works-land.js), sport (Fußball-Heimspiele, lib/pulse-sport-land.js); die Seite lädt Dateien ohne Quelle im Land nicht. |
+| `features` |  | object – Seit 1.3: welche Auswertungen es im Land gibt – oepnv (offener Echtzeit-Feed, lib/pulse-land.js OEPNV_LAND), works (Sperrungen in Städten, lib/pulse-works-land.js), sport (Fußball-Heimspiele, lib/pulse-sport-land.js), seit 1.4 geo (Umfeld mit Einwohnern aus GHS-POP, pop/index.json vorhanden; Japan nicht); die Seite lädt Dateien ohne Quelle im Land nicht. |
 | `boundaries` |  | object / null – Herkunft der Gemeindegrenzen (geoBoundaries gbOpen: Ebene, Lizenz, Quelle, Zahl der Flächen, letzter Fehler) |
 | `pop` |  | object / null – Seit 1.2: Einwohner je Gemeinde (lib/pulse-land-pop.js) – source, at, matched (über den Namen bzw. die Lage), merged (zusammengelegte Städte), total (Gemeinden), pop (Summe), letzter Fehler |
 | `holidays` |  | string / null – Quelle der Feiertage in calendar.json |
