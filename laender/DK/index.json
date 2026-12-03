@@ -1,0 +1,12 @@
+{
+ "schemaVersion": "1.0",
+ "land": "DK",
+ "at": 1795966440431,
+ "parts": {
+  "pop": {
+   "at": 1795966440431,
+   "ok": true,
+   "gemeinden": 20
+  }
+ }
+}
