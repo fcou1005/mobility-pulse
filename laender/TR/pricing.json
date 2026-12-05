@@ -1,0 +1,1 @@
+{"at":1796394393356,"plans":[{"sourceId":"linka_aar_bike","operator":"AAR Bike","municipalities":["93571165","95432206"],"plans":[{"id":"plan1","name":"Ödeme tarifesi","unlock":3,"perMin":[{"start":10,"rate":6,"interval":60,"end":null}],"perKm":[],"taxable":false,"desc":"Ilk 10 dakika 3 TL, ardından 60 dakika başına 6 TL","surge":null}],"at":1796394393356}]}

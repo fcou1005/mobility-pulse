@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99025148.xml</id>
+  <title>Mobility Pulse – Sandnes</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-05T11:37:47Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99025148.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1796470667863</id>
+    <title>Nachfrage in Sandnes deutlich unter Plan (−63 %)</title>
+    <updated>2026-12-05T11:37:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 120 Fahrtbeginne statt geplant 320 (−63 %, 12 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1796443306540</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-05T04:01:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">464 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+464).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1796426123044</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-12-04T23:15:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 453 Fahrzeuge im Feed seit dem vorigen Lauf (−453).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1796314162182</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-03T16:09:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 600 Halte mit Echtzeit aus, 59 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 495 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99025148:Hyre:1796141834857</id>
+    <title>Hyre: Preise geändert</title>
+    <updated>2026-12-01T16:17:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle hyrenorge); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1795925921162</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-11-29T04:18:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">476 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+476).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1795907568962</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-11-28T23:12:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 476 Fahrzeuge im Feed seit dem vorigen Lauf (−476).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,1 @@
+{"at":1796470652081,"systems":[],"pairs":[{"operator":"Beryl","ags":"98788077","a":{"sourceId":"beryl_watford","vehicles":279},"b":{"sourceId":"beryl_stevenage","vehicles":111},"common":0,"idOverlap":0,"posMatch":0,"idsRekeyed":false,"medianDistM":null,"countDiff":0.602,"verdict":"disjoint"}]}

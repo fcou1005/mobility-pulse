@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08415061.xml</id>
+  <title>Mobility Pulse – Reutlingen</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-03T17:14:31Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08415061.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08415061#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08415061:-:1796318071891</id>
+    <title>ÖPNV in Reutlingen gestört</title>
+    <updated>2026-12-03T17:14:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08415061#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 17 und 18 Uhr fielen 0 % der 465 Halte mit Echtzeit aus, 50 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 282 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08415061:-:1795889812542</id>
+    <title>ÖPNV in Reutlingen gestört</title>
+    <updated>2026-11-28T18:16:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08415061#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 18 und 19 Uhr fielen 0 % der 312 Halte mit Echtzeit aus, 55 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 297 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>

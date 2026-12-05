@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96796402-briefing.xml</id>
+  <title>Mobility Pulse – Zagreb: Tagesbriefing</title>
+  <subtitle>Alarme zum Thema Tagesbriefing aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-05T05:06:44Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96796402-briefing.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96796402#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:briefing:96796402:2026-12-05</id>
+    <title>Briefing Zagreb, 05.12.2026</title>
+    <updated>2026-12-05T05:06:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96796402#stadt"/>
+    <category term="briefing" label="Tagesbriefing"/>
+    <summary type="text">Prognose: 4.130 Fahrtbeginne, Spitze 15–16 Uhr (420).</summary>
+  </entry>
+</feed>

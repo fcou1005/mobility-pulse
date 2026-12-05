@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0","day":"2026-11-28","t":[1795894006250,1795895323356,1795896646788,1795897961755,1795899290244,1795900615518,1795901938500,1795902305662],"series":{},"f":[1,1,1,1,1,1,1,1],"fields":["total","available","disabled","lowBattery","batteryKnown","stations","stationsEmpty","stationBookable","stationsEmptyDock"]}

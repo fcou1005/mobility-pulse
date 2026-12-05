@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97295456-briefing.xml</id>
+  <title>Mobility Pulse – Surrey: Tagesbriefing</title>
+  <subtitle>Alarme zum Thema Tagesbriefing aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-05T06:09:56Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97295456-briefing.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97295456#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:briefing:97295456:2026-12-05</id>
+    <title>Briefing Surrey, 05.12.2026</title>
+    <updated>2026-12-05T06:09:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97295456#stadt"/>
+    <category term="briefing" label="Tagesbriefing"/>
+    <summary type="text">Prognose: 446 Fahrtbeginne, Spitze 12–13 Uhr (39).</summary>
+  </entry>
+</feed>

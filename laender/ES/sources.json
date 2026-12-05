@@ -1,0 +1,2418 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-05T06:10:38.502Z",
+ "count": 124,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "citybikes_aduriz",
+   "name": "Aduriz en Bici",
+   "location": "Medina de Pomar",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/aduriz",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.9294,
+   "lon": -3.488,
+   "operator": "Aduriz en Bici"
+  },
+  {
+   "id": "citybikes_albabici",
+   "name": "AlbaBici",
+   "location": "Albacete",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/albabici",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 38.9943,
+   "lon": -1.8602,
+   "operator": "AlbaBici"
+  },
+  {
+   "id": "citybikes_betanzos",
+   "name": "Betanzos",
+   "location": "Betanzos",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/betanzos",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.2810597,
+   "lon": -8.2113155,
+   "operator": "Betanzos"
+  },
+  {
+   "id": "citybikes_biba",
+   "name": "BiBa",
+   "location": "Badajoz",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/biba",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 38.878,
+   "lon": -6.9701,
+   "operator": "BiBa"
+  },
+  {
+   "id": "citybikes_biciarteixo",
+   "name": "biciArteixo",
+   "location": "Arteixo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/biciarteixo",
+   "gbfsHref": null,
+   "company": [
+    "Servizos Urbanos Municipais de Arteixo, S. A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3053,
+   "lon": -8.5069,
+   "operator": "bici"
+  },
+  {
+   "id": "citybikes_bicielx",
+   "name": "Bicielx",
+   "location": "Elx",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicielx",
+   "gbfsHref": null,
+   "company": [
+    "Promociones e Iniciativas Municipales de Elche, S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 38.2665,
+   "lon": -0.7,
+   "operator": "Bici"
+  },
+  {
+   "id": "citybikes_bicimislata",
+   "name": "BiciMislata",
+   "location": "Mislata",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicimislata",
+   "gbfsHref": null,
+   "company": [
+    "Movilidad Urbana Sostenible, S.L"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.4763,
+   "lon": -0.4182,
+   "operator": "Bici"
+  },
+  {
+   "id": "citybikes_bicialcazar",
+   "name": "BiciAlcázar",
+   "location": "Alcázar de San Juan",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicialcazar",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.3901,
+   "lon": -3.2101,
+   "operator": "BiciAlcázar"
+  },
+  {
+   "id": "citybikes_biciarousa",
+   "name": "BiciArousa",
+   "location": "A Illa de Arousa",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/biciarousa",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.5521,
+   "lon": -8.8666,
+   "operator": "BiciArousa"
+  },
+  {
+   "id": "citybikes_bicibur",
+   "name": "BiciBur",
+   "location": "Burgos",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicibur",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.34392,
+   "lon": -3.69697,
+   "operator": "BiciBur"
+  },
+  {
+   "id": "citybikes_bicicas",
+   "name": "Bicicas",
+   "location": "Castelló de la Plana",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicicas",
+   "gbfsHref": null,
+   "company": [
+    "Maquiver S.L.U.",
+    "Ajuntament de Castelló de la Plana"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.9856,
+   "lon": -0.0389,
+   "operator": "Bicicas"
+  },
+  {
+   "id": "citybikes_bicicastro",
+   "name": "BiciCastro",
+   "location": "Castro-Urdiales",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicicastro",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3849,
+   "lon": -3.2181,
+   "operator": "BiciCastro"
+  },
+  {
+   "id": "acoruna",
+   "name": "Bicicoruña",
+   "location": "A Coruña",
+   "api": "gbfs",
+   "url": "https://acoruna.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bicicoruna.es",
+   "operator": "Bicicoruña",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bicicorunha",
+   "name": "Bicicoruña",
+   "location": "A Coruña",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicicorunha",
+   "gbfsHref": "https://acoruna.publicbikesystem.net/customer/gbfs/v2/gbfs.json",
+   "company": [
+    "PBSC Urban Solutions"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3623,
+   "lon": -8.4115,
+   "operator": "Bicicoruña"
+  },
+  {
+   "id": "citybikes_bici-ferrol-terra",
+   "name": "BiciFerrolTerra",
+   "location": "Ferrol - Narón",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bici-ferrol-terra",
+   "gbfsHref": null,
+   "company": [
+    "2K SYSTEMS, S.L.",
+    "Bike Works Naron"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.4896,
+   "lon": -8.2193,
+   "operator": "BiciFerrolTerra"
+  },
+  {
+   "id": "bicimad_madrid",
+   "name": "bicimad",
+   "location": "Madrid",
+   "api": "gbfs",
+   "url": "https://madrid.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bicimad.com",
+   "operator": "bicimad",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bicimad",
+   "name": "BiciMAD",
+   "location": "Madrid",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicimad",
+   "gbfsHref": null,
+   "company": [
+    "Empresa Municipal de Transportes de Madrid, S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.4168,
+   "lon": -3.7038,
+   "operator": "BiciMAD"
+  },
+  {
+   "id": "bike_barcelona",
+   "name": "Bicing",
+   "location": "Barcelona",
+   "api": "gbfs",
+   "url": "https://barcelona.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bicing.barcelona/",
+   "operator": "Bicing",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bicing",
+   "name": "Bicing",
+   "location": "Barcelona",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicing",
+   "gbfsHref": null,
+   "company": [
+    "Barcelona de Serveis Municipals, S.A. (BSM)",
+    "CESPA",
+    "PBSC"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.3850639,
+   "lon": 2.1734035,
+   "operator": "Bicing"
+  },
+  {
+   "id": "rivas",
+   "name": "BicinRivas",
+   "location": "Rivas-Vaciamadrid",
+   "api": "gbfs",
+   "url": "https://rivas.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bicinrivas.rivasciudad.es/",
+   "operator": "BicinRivas",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bicinrivas",
+   "name": "BiciNRivas",
+   "location": "Rivas-Vaciamadrid",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicinrivas",
+   "gbfsHref": "https://rivas.publicbikesystem.net/customer/gbfs/v2/gbfs.json",
+   "company": [
+    "Lyft Inc."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.35353,
+   "lon": -3.53095,
+   "operator": "BiciNRivas"
+  },
+  {
+   "id": "citybikes_bicisanvi",
+   "name": "Bicisanvi",
+   "location": "Sant Vicent del Raspeig",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicisanvi",
+   "gbfsHref": null,
+   "company": [
+    "Movilidad Urbana Sostenible SLU"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 38.39611,
+   "lon": -0.5236,
+   "operator": "Bicisanvi"
+  },
+  {
+   "id": "citybikes_bikenmedio",
+   "name": "BikEnmedio",
+   "location": "Campoo de Enmedio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bikenmedio",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.9995,
+   "lon": -4.1393,
+   "operator": "BikEnmedio"
+  },
+  {
+   "id": "citybikes_biki",
+   "name": "BIKI",
+   "location": "Valladolid",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/biki",
+   "gbfsHref": null,
+   "company": [
+    "Autobuses Urbanos de Valladolid S.A"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.6522,
+   "lon": -4.7243,
+   "operator": "BIKI"
+  },
+  {
+   "id": "bird-adeje",
+   "name": "Bird Adeje",
+   "location": "Adeje",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/adeje/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-antigua",
+   "name": "Bird Antigua",
+   "location": "Antigua",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/antigua/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-barcelona",
+   "name": "Bird Barcelona",
+   "location": "Barcelona",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/barcelona/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-es-zaragoza",
+   "name": "Bird zaragoza",
+   "operator": "Bird",
+   "location": "zaragoza",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/zaragoza/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "bird_direct"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "bird-gijón",
+   "name": "Bird Gijón",
+   "location": "Gijón",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/gijon/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-madrid",
+   "name": "Bird Madrid",
+   "location": "Madrid",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/madrid/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-murcia",
+   "name": "Bird Murcia",
+   "location": "Murcia",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/murcia/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-pájara",
+   "name": "Bird Pájara",
+   "location": "Pájara",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/pajara/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bilbon-bizi",
+   "name": "Bilbaobizi",
+   "location": "Bilbao",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bilbon-bizi",
+   "gbfsHref": "https://bilbao.publicbikesystem.net/customer/gbfs/v2/gbfs.json",
+   "company": [
+    "Lyft Inc."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.263,
+   "lon": -2.935,
+   "operator": "bizi"
+  },
+  {
+   "id": "bilbao",
+   "name": "Bilbao Bizi",
+   "location": "Bilbao",
+   "api": "gbfs",
+   "url": "https://bilbao.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bilbao.eus/apps/bilbaobizi/preguntas_frecuentes_es.htm",
+   "operator": "Bizi",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bizi",
+   "name": "Bizi",
+   "location": "Zaragoza",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizi",
+   "gbfsHref": "https://zaragoza.publicbikesystem.net/customer/gbfs/v2/gbfs.json",
+   "company": [
+    "UTE Serveo Servicios",
+    "PBSC Urban Solutions"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.6487908,
+   "lon": -0.8895811,
+   "operator": "Bizi"
+  },
+  {
+   "id": "zaragoza",
+   "name": "Bizi",
+   "location": "Zaragoza",
+   "api": "gbfs",
+   "url": "https://zaragoza.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bizi.zaragoza.es",
+   "operator": "Bizi",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bizkaibizi-barakaldo",
+   "name": "Bizkaibizi",
+   "location": "Barakaldo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-barakaldo",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.2966,
+   "lon": -2.987,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-berango",
+   "name": "Bizkaibizi",
+   "location": "Berango",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-berango",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3619,
+   "lon": -2.9968,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-bilbao",
+   "name": "Bizkaibizi",
+   "location": "Bilbao",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-bilbao",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.2617,
+   "lon": -2.9491,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-erandio",
+   "name": "Bizkaibizi",
+   "location": "Erandio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-erandio",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3029,
+   "lon": -2.9756,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-getxo",
+   "name": "Bizkaibizi",
+   "location": "getxo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-getxo",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3476,
+   "lon": -3.0088,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-leioa",
+   "name": "Bizkaibizi",
+   "location": "Leioa",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-leioa",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3266,
+   "lon": -2.9897,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-portugalete",
+   "name": "Bizkaibizi",
+   "location": "Portugalete",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-portugalete",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.318,
+   "lon": -3.0214,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-santurtzi",
+   "name": "Bizkaibizi",
+   "location": "Santurtzi",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-santurtzi",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.328,
+   "lon": -3.0335,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_bizkaibizi-sestao",
+   "name": "Bizkaibizi",
+   "location": "Sestao",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bizkaibizi-sestao",
+   "gbfsHref": null,
+   "company": [
+    "UTE Bizkaibizi"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3093,
+   "lon": -3.0068,
+   "operator": "Bizkaibizi"
+  },
+  {
+   "id": "citybikes_cenibici",
+   "name": "Cenibici",
+   "location": "Cenicientos",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cenibici",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.2623,
+   "lon": -4.4661,
+   "operator": "Cenibici"
+  },
+  {
+   "id": "citybikes_clunia-volve",
+   "name": "Clunia Volve",
+   "location": "Peñalba de Castro",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/clunia-volve",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.784,
+   "lon": -3.3656,
+   "operator": "Clunia Volve"
+  },
+  {
+   "id": "barcelona",
+   "name": "Cooltra Barcelona",
+   "location": "Barcelona",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/barcelona/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com/",
+   "operator": "Cooltra",
+   "priority": 2
+  },
+  {
+   "id": "madrid",
+   "name": "Cooltra Madrid",
+   "location": "Madrid",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/madrid/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Cooltra",
+   "priority": 2
+  },
+  {
+   "id": "seville",
+   "name": "Cooltra Seville",
+   "location": "Seville",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/seville/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Cooltra",
+   "priority": 2,
+   "altUrls": [
+    "https://api.cyclocity.fr/contracts/seville/gbfs/v3/gbfs.json"
+   ]
+  },
+  {
+   "id": "valencia",
+   "name": "Cooltra Valencia",
+   "location": "valancia",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/valencia/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Cooltra",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_dbizi",
+   "name": "Dbizi",
+   "location": "Donostia/San Sebastián",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/dbizi",
+   "gbfsHref": "https://sansebastian.publicbikesystem.net/customer/gbfs/v2/gbfs.json",
+   "company": [
+    "UTE BIZISS",
+    "Movilidad Urbana Sostenible SLU",
+    "URBASER, S.A.",
+    "AENOR INTERNACIONAL S.A.",
+    "PBSC Urban Solutions"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3186,
+   "lon": -1.9836,
+   "operator": "Dbizi"
+  },
+  {
+   "id": "sansebastian",
+   "name": "Dbizi",
+   "location": "Donostia",
+   "api": "gbfs",
+   "url": "https://sansebastian.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.dbizi.eus",
+   "operator": "Dbizi",
+   "priority": 2
+  },
+  {
+   "id": "donkey_barcelona",
+   "name": "Donkey Republic Barcelona",
+   "location": "Barcelona",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_barcelona/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-barcelona/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_dott-ibiza",
+   "name": "Dott Ibiza",
+   "location": "Ibiza",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/dott-ibiza",
+   "gbfsHref": "https://gbfs.api.ridedott.com/public/v2/ibiza/gbfs.json",
+   "company": [
+    "Dott"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 38.91,
+   "lon": 1.4334,
+   "operator": "Dott"
+  },
+  {
+   "id": "citybikes_dott-murcia",
+   "name": "Dott",
+   "location": "Murcia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/dott-murcia",
+   "gbfsHref": "https://gbfs.api.ridedott.com/public/v2/murcia/gbfs.json",
+   "company": [
+    "Dott"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 37.9872,
+   "lon": -1.1287,
+   "operator": "Dott"
+  },
+  {
+   "id": "citybikes_dott-tarragona",
+   "name": "Dott Tarragona",
+   "location": "Tarragona",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/dott-tarragona",
+   "gbfsHref": "https://gbfs.api.ridedott.com/public/v2/tarragona/gbfs.json",
+   "company": [
+    "Dott"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.1178,
+   "lon": 1.2553,
+   "operator": "Dott"
+  },
+  {
+   "id": "citybikes_aviles-en-bici",
+   "name": "Avilés en Bici",
+   "location": "Avilés",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/aviles-en-bici",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.5554,
+   "lon": -5.9222,
+   "operator": "en Bici"
+  },
+  {
+   "id": "citybikes_enkbike",
+   "name": "ENKbike",
+   "location": "Enkarterri",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/enkbike",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.2,
+   "lon": -3.2,
+   "operator": "ENKbike"
+  },
+  {
+   "id": "citybikes_gijon",
+   "name": "Gijón Bici",
+   "location": "Gijón",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/gijon",
+   "gbfsHref": null,
+   "company": [
+    "Citybike España S.L.U.",
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.5396116,
+   "lon": -5.6663604,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_mugibike",
+   "name": "MugiBIKE",
+   "location": "Vitoria-Gasteiz",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/mugibike",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/vitoria/gbfs.json",
+   "company": [
+    "UTE MoFIf Vitoria",
+    "Movilidad Urbana Sostenible SLU",
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.8465,
+   "lon": -2.6724,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_ganxeta-reus",
+   "name": "Ganxeta",
+   "location": "Reus",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ganxeta-reus",
+   "gbfsHref": null,
+   "company": [
+    "REUS MOBILITAT I SERVEIS, S.A. (RMS)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.1589,
+   "lon": 1.10623,
+   "operator": "Ganxeta"
+  },
+  {
+   "id": "ganxeta_reus",
+   "name": "Ganxeta",
+   "location": "Reus",
+   "api": "gbfs",
+   "url": "https://gbfs.ganxeta.cat/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ganxeta.cat",
+   "operator": "Ganxeta",
+   "priority": 2
+  },
+  {
+   "id": "getaround_alcobendas",
+   "name": "Getaround Alcobendas",
+   "location": "Alcobendas",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/alcobendas/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/alcobendas",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_alicante",
+   "name": "Getaround Alicante",
+   "location": "Alicante",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/alicante/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/alicante",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_aranjuez",
+   "name": "Getaround Aranjuez",
+   "location": "Aranjuez",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/aranjuez/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/aranjuez",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_badalona",
+   "name": "Getaround Badalona",
+   "location": "Badalona",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/badalona/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/badalona",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_barcelona",
+   "name": "Getaround Barcelona",
+   "location": "Barcelona",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/barcelona/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/barcelona",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_benidorm",
+   "name": "Getaround Benidorm",
+   "location": "Benidorm",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/benidorm/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/benidorm",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_candelaria",
+   "name": "Getaround Candelaria",
+   "location": "Candelaria",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/candelaria/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/candelaria",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_castelldefels",
+   "name": "Getaround Castelldefels",
+   "location": "Castelldefels",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/castelldefels/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/castelldefels",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_coslada",
+   "name": "Getaround Coslada",
+   "location": "Coslada",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/coslada/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/coslada",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_fuenlabrada",
+   "name": "Getaround Fuenlabrada",
+   "location": "Fuenlabrada",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/fuenlabrada/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/fuenlabrada",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_getafe",
+   "name": "Getaround Getafe",
+   "location": "Getafe",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/getafe/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/getafe",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_granada",
+   "name": "Getaround Granada",
+   "location": "Granada",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/granada/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/granada",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_granollers",
+   "name": "Getaround Granollers",
+   "location": "Granollers",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/granollers/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/granollers",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_madrid",
+   "name": "Getaround Madrid",
+   "location": "Madrid",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/madrid/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/madrid",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_majadahonda",
+   "name": "Getaround Majadahonda",
+   "location": "Majadahonda",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/majadahonda/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/majadahonda",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_mao",
+   "name": "Getaround Mao",
+   "location": "Mao",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/mao/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/mao",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_parla",
+   "name": "Getaround Parla",
+   "location": "Parla",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/parla/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/parla",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_paterna",
+   "name": "Getaround Paterna",
+   "location": "Paterna",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/paterna/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/paterna",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_sabadell",
+   "name": "Getaround Sabadell",
+   "location": "Sabadell",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/sabadell/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/sabadell",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_sevilla",
+   "name": "Getaround Sevilla",
+   "location": "Sevilla",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/sevilla/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/sevilla",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_torremolinos",
+   "name": "Getaround Torremolinos",
+   "location": "Torremolinos",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/torremolinos/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/torremolinos",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_torrent",
+   "name": "Getaround Torrent",
+   "location": "Torrent",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/torrent/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/torrent",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_valdemoro",
+   "name": "Getaround Valdemoro",
+   "location": "Valdemoro",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/valdemoro/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/valdemoro",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_valencia",
+   "name": "Getaround Valencia",
+   "location": "Valencia",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/valencia/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/valencia",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_viladecans",
+   "name": "Getaround Viladecans",
+   "location": "Viladecans",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/viladecans/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/viladecans",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_girocleta",
+   "name": "Girocleta",
+   "location": "Girona",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/girocleta",
+   "gbfsHref": null,
+   "company": [
+    "ICNITA S.L."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.9794005,
+   "lon": 2.8214264,
+   "operator": "Girocleta"
+  },
+  {
+   "id": "citybikes_mibisivalencia",
+   "name": "MIBISI",
+   "location": "Valencia, área metropolitana",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/mibisivalencia",
+   "gbfsHref": null,
+   "company": [
+    "Movilidad Urbana Sostenible SLU"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.4745,
+   "lon": -0.4189,
+   "operator": "MIBISI"
+  },
+  {
+   "id": "mugibike_vitoria",
+   "name": "MugiBIKE (Vitoria)",
+   "location": "Vitoria-Gasteiz",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/vitoria/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mugibike.eus",
+   "operator": "MugiBIKE (Vitoria)",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_nbici",
+   "name": "nbici",
+   "location": "Pamplona",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nbici",
+   "gbfsHref": null,
+   "company": [
+    "Bicincitta Italia S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.8116631,
+   "lon": -1.6482653,
+   "operator": "nbici"
+  },
+  {
+   "id": "citybikes_alsa-nextbike-leon",
+   "name": "Alsa nextbike León",
+   "location": "León",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/alsa-nextbike-leon",
+   "gbfsHref": null,
+   "company": [
+    "Leonbici Nextbike Gmbh Y Autobuses Urbanos De Leon S.a. Ute"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.5987263,
+   "lon": -5.5670959,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_bibo",
+   "name": "bibo",
+   "location": "Boadilla del Monte",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bibo",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.4125,
+   "lon": -3.8909,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_bicilog",
+   "name": "BiciLog",
+   "location": "Logroño",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicilog",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.4658,
+   "lon": -2.4402,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_bicipalma",
+   "name": "Bicipalma",
+   "location": "Palma",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicipalma",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.57119,
+   "lon": 2.646634,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_lovesharing-canary-islands-fuerteventura",
+   "name": "Lovesharing (Canary Islands)",
+   "location": "Fuerteventura",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/lovesharing-canary-islands-fuerteventura",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 28.3584,
+   "lon": -14.064,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_lovesharing-canary-islands-gran-canaria",
+   "name": "Lovesharing (Canary Islands)",
+   "location": "Gran Canaria",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/lovesharing-canary-islands-gran-canaria",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 27.8154,
+   "lon": -15.5182,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_lovesharing-canary-islands-lanzarote",
+   "name": "Lovesharing (Canary Islands)",
+   "location": "Lanzarote",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/lovesharing-canary-islands-lanzarote",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 29.0491,
+   "lon": -13.5729,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_sitycleta-las-palmas-las-palmas-de-gran-canaria",
+   "name": "Sitycleta",
+   "location": "Las Palmas de Gran Canaria",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/sitycleta-las-palmas-las-palmas-de-gran-canaria",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 28.1236,
+   "lon": -15.4366,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_torrentbici",
+   "name": "TorrentBici",
+   "location": "Torrent",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/torrentbici",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.4319,
+   "lon": -0.473,
+   "operator": "nextbike"
+  },
+  {
+   "id": "nextbike_aa",
+   "name": "biciArteixo",
+   "location": "Artexio, ES",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_aa/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.biciarteixo.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ad",
+   "name": "BiciMislata",
+   "location": "Mislata",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ad/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bicimislata.mibisivalencia.es",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_bk",
+   "name": "bizkaibizi 4.0",
+   "location": "Bilbao (bk 4.0)",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bk/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bizkaibizi.eus/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_bs",
+   "name": "AMBici",
+   "location": "Barcelona",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bs/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ambici.cat/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_bw",
+   "name": "bizkaibizi (Spain)",
+   "location": "Bilbao, ES",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bw/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bizkaibizi.eus/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_by",
+   "name": "bibo",
+   "location": "Boadilla del Monte",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_by/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.biciboadilla.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ea",
+   "name": "BiciPalma",
+   "location": "Palma",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ea/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bicipalma.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ej",
+   "name": "nextbike BiciLOG",
+   "location": "Logroño",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ej/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike-bicilog.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ek",
+   "name": "TUeBICI",
+   "location": "Santander, ES",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ek/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.tuebici.es/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_el",
+   "name": "moxsi (Las Palmas de Gran Canaria)",
+   "location": "Las Palmas de Gran Canaria",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_el/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.moxsi.es/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_en",
+   "name": "TORRENTBICI",
+   "location": "Torrent",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_en/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mibisivalencia.es/torrentbici/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ls",
+   "name": "Lovesharing (Canary Islands)",
+   "location": "Canary Islands",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ls/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.lovesharing.com/bikesharing/es/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ra",
+   "name": "Roquebike",
+   "location": "Almería",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ra/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.es/roquebike",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_sl",
+   "name": "nextbike León",
+   "location": "León",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_sl/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.alsa-nextbike.es/leon/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bealler",
+   "name": "Pedaleando por Aller (BeALLER)",
+   "location": "Aller",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bealler",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.1482,
+   "lon": -5.6295,
+   "operator": "Pedaleando por (BeALLER)"
+  },
+  {
+   "id": "citybikes_sevici",
+   "name": "Sevici",
+   "location": "Sevilla",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/sevici",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/seville/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 37.3880961,
+   "lon": -5.9823299,
+   "operator": "Sevici"
+  },
+  {
+   "id": "citybikes_tuebici",
+   "name": "TUeBICI",
+   "location": "Santander",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/tuebici",
+   "gbfsHref": null,
+   "company": [
+    "UTE BICIS SANTANDER"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.46230569999999,
+   "lon": -3.8099803,
+   "operator": "TUeBICI"
+  },
+  {
+   "id": "citybikes_vaibike",
+   "name": "VaiBike",
+   "location": "Vilagarcía de Arousa",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/vaibike",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.5954,
+   "lon": -8.7659,
+   "operator": "VaiBike"
+  },
+  {
+   "id": "citybikes_valenbisi",
+   "name": "Valenbisi",
+   "location": "Valencia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/valenbisi",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/valence/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.4699075,
+   "lon": -0.3762881,
+   "operator": "Valenbisi"
+  },
+  {
+   "id": "valence",
+   "name": "Valenbisi",
+   "location": "Valencia",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/valence/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.valenbisi.es/",
+   "operator": "Valenbisi",
+   "priority": 2
+  },
+  {
+   "id": "BIKI_valladolid",
+   "name": "Valladolid",
+   "location": "Valladolid",
+   "api": "gbfs",
+   "url": "https://valladolid.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://biki-valladolid.es",
+   "operator": "Valladolid",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_verdeciclos",
+   "name": "VerdeCiclos",
+   "location": "Caldas de Reis",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/verdeciclos",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.6041,
+   "lon": -8.6419,
+   "operator": "VerdeCiclos"
+  },
+  {
+   "id": "citybikes_vive-villarcayo",
+   "name": "Vive Villarcayo",
+   "location": "Villarcayo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/vive-villarcayo",
+   "gbfsHref": null,
+   "company": [
+    "Instituto Tecnológico de Castilla y León (ITCL)"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.9384,
+   "lon": -3.5724,
+   "operator": "Vive"
+  }
+ ]
+}

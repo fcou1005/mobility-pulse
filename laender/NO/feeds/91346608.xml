@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91346608.xml</id>
+  <title>Mobility Pulse – Fredrikstad</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-05T10:31:41Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91346608.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91346608#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91346608:-:1796466701413</id>
+    <title>Nachfrage in Fredrikstad deutlich unter Plan (−45 %)</title>
+    <updated>2026-12-05T10:31:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91346608#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 179 Fahrtbeginne statt geplant 325 (−45 %, 10 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:91346608:-:1796314162182</id>
+    <title>ÖPNV in Fredrikstad gestört</title>
+    <updated>2026-12-03T16:09:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91346608#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 596 Halte mit Echtzeit aus, 50 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 884 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:91346608:Getaround:1796141834857</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-01T16:17:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91346608#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_fredrikstad); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:91346608:Hyre:1796141834857</id>
+    <title>Hyre: Preise geändert</title>
+    <updated>2026-12-01T16:17:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91346608#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle hyrenorge); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:91346608:Ryde:1796057952199</id>
+    <title>Ryde: Zonen geändert</title>
+    <updated>2026-11-30T16:59:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91346608#stadt"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 124 statt 110 Zonenflächen (Quelle rydefredrikstad).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:91346608:Voi:1796057952199</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-11-30T16:59:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91346608#stadt"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 159 statt 147 Zonenflächen (Quelle voifredrikstad).</summary>
+  </entry>
+</feed>

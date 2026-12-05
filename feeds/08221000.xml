@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08221000.xml</id>
+  <title>Mobility Pulse – Heidelberg</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-05T01:09:50Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08221000.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1796432990557</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-12-05T01:09:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 1 und 2 Uhr fielen 34 % der 235 Halte mit Echtzeit aus, 35 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 927 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1796342967577</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-12-04T00:09:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 0 und 1 Uhr fielen 38 % der 197 Halte mit Echtzeit aus, 3 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 958 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1796328449446</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-12-03T20:07:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 18 % der 264 Halte mit Echtzeit aus, 9 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 917 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1796170785010</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-12-02T00:19:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 0 und 1 Uhr fielen 32 % der 263 Halte mit Echtzeit aus, 21 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 973 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795997884430</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-30T00:18:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 0 und 1 Uhr fielen 41 % der 266 Halte mit Echtzeit aus, 1 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 941 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795928575526</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-29T05:02:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 5 und 6 Uhr fielen 40 % der 187 Halte mit Echtzeit aus, 1 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 972 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795914116819</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-29T01:01:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 1 und 2 Uhr fielen 45 % der 300 Halte mit Echtzeit aus, 13 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 963 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795828358017</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-28T01:12:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 1 und 2 Uhr fielen 28 % der 156 Halte mit Echtzeit aus, 31 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 975 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795737622681</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-27T00:00:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 0 und 1 Uhr fielen 31 % der 318 Halte mit Echtzeit aus, 22 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 951 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795652487978</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-26T00:21:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 0 und 1 Uhr fielen 28 % der 195 Halte mit Echtzeit aus, 28 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 927 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795641274766</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-25T21:14:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 21 und 22 Uhr fielen 19 % der 301 Halte mit Echtzeit aus, 6 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 918 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795564909278</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-25T00:01:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 0 und 1 Uhr fielen 33 % der 296 Halte mit Echtzeit aus, 4 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 946 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08221000:-:1795478516841</id>
+    <title>ÖPNV in Heidelberg gestört</title>
+    <updated>2026-11-24T00:01:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 0 und 1 Uhr fielen 29 % der 251 Halte mit Echtzeit aus, 6 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 953 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>

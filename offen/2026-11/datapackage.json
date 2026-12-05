@@ -1,0 +1,150 @@
+{
+ "name": "mobility-pulse-2026-11",
+ "title": "Mobility Pulse – Sharing in Deutschland, November 2026",
+ "version": "1.0",
+ "created": "2026-11-30T23:01:50.895Z",
+ "description": "Fahrten und Bestand der Sharing-Anbieter mit offenem GBFS-Feed, je Gemeinde und Fahrzeugart über alle Anbieter summiert; nur volle Messtage (mindestens 20 Stunden gemessen).",
+ "licenses": [
+  {
+   "name": "ODbL-1.0 / Bedingungen der Quellen",
+   "path": "https://github.com/fcou1005/mobility-pulse/blob/data/DATA-LICENSE.md",
+   "title": "Abgeleitet aus offenen Feeds; maßgeblich sind die Lizenzen der Quellen (DATA-LICENSE.md)"
+  }
+ ],
+ "sources": [
+  {
+   "title": "GBFS-Feeds der Anbieter über MobiData BW, MOBIDROM NRW, CityBikes und Direktfeeds",
+   "path": "https://fcou1005.github.io/mobility-pulse/"
+  },
+  {
+   "title": "Gemeindegrenzen © GeoBasis-DE / BKG, VG250, dl-de/by-2-0"
+  }
+ ],
+ "resources": [
+  {
+   "name": "tage",
+   "path": "tage.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "dialect": {
+    "delimiter": ";"
+   },
+   "description": "Tageswerte je Gemeinde und Fahrzeugart",
+   "schema": {
+    "fields": [
+     {
+      "name": "tag",
+      "type": "date",
+      "description": "Ortstag (Europe/Berlin)"
+     },
+     {
+      "name": "ags",
+      "type": "string",
+      "description": "Amtlicher Gemeindeschlüssel"
+     },
+     {
+      "name": "gemeinde",
+      "type": "string",
+      "description": "Name der Gemeinde"
+     },
+     {
+      "name": "art",
+      "type": "string",
+      "description": "Fahrzeugart (scooter, bike, ebike, cargo, moped, car, other)"
+     },
+     {
+      "name": "fahrten",
+      "type": "integer",
+      "description": "Fahrtbeginne am Tag, alle Anbieter"
+     },
+     {
+      "name": "fahrzeuge",
+      "type": "number",
+      "description": "Fahrzeuge im Feed im Tagesmittel (verfügbar und gesperrt), alle Anbieter"
+     },
+     {
+      "name": "umsetzungen",
+      "type": "integer",
+      "description": "Umsetzungen durch den Betrieb"
+     },
+     {
+      "name": "akkutausch",
+      "type": "integer",
+      "description": "erkannte Akkutausche"
+     },
+     {
+      "name": "anbieter",
+      "type": "integer",
+      "description": "Zahl der Anbieter mit vollem Messtag"
+     }
+    ]
+   }
+  },
+  {
+   "name": "monat",
+   "path": "monat.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "dialect": {
+    "delimiter": ";"
+   },
+   "description": "Monatswerte (Deutschland-Index) je Gemeinde und Fahrzeugart",
+   "schema": {
+    "fields": [
+     {
+      "name": "monat",
+      "type": "string",
+      "description": "Monat (JJJJ-MM)"
+     },
+     {
+      "name": "ags",
+      "type": "string",
+      "description": "Amtlicher Gemeindeschlüssel"
+     },
+     {
+      "name": "gemeinde",
+      "type": "string",
+      "description": "Name der Gemeinde"
+     },
+     {
+      "name": "art",
+      "type": "string",
+      "description": "Fahrzeugart"
+     },
+     {
+      "name": "tage",
+      "type": "integer",
+      "description": "volle Messtage"
+     },
+     {
+      "name": "fahrten_je_tag",
+      "type": "number",
+      "description": "Mittel der Fahrtbeginne je vollem Messtag"
+     },
+     {
+      "name": "fahrzeuge",
+      "type": "number",
+      "description": "Mittel der Fahrzeuge im Feed"
+     },
+     {
+      "name": "fahrten_je_fahrzeug_tag",
+      "type": "number",
+      "description": "Fahrten je Fahrzeug und Tag"
+     },
+     {
+      "name": "anbieter",
+      "type": "integer",
+      "description": "Zahl der Anbieter"
+     },
+     {
+      "name": "veraenderung_fahrten",
+      "type": "number",
+      "description": "Veränderung der Fahrten je Tag zum Vormonat (Anteil)"
+     }
+    ]
+   }
+  }
+ ]
+}

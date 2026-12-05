@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95662824.xml</id>
+  <title>Mobility Pulse – Leiden</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-04T11:51:50Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95662824.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Leiden</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">227 statt 414 Fahrzeuge im Feed seit dem vorigen Lauf (−187).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Leiden</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">414 statt 225 Fahrzeuge im Feed seit dem vorigen Lauf (+189).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:95662824:-:1796318154825</id>
+    <title>ÖPNV in Leiden gestört</title>
+    <updated>2026-12-03T17:15:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 17 und 18 Uhr fielen 4 % der 578 Halte mit Echtzeit aus, 54 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 478 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Leiden</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">414 statt 183 Fahrzeuge im Feed seit dem vorigen Lauf (+231).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Leiden</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">262 statt 197 Fahrzeuge im Feed seit dem vorigen Lauf (+65).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Leiden</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">197 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (+47).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Leiden</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">414 statt 268 Fahrzeuge im Feed seit dem vorigen Lauf (+146).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Leiden</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">233 statt 414 Fahrzeuge im Feed seit dem vorigen Lauf (−181).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95662824:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Leiden</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">414 statt 185 Fahrzeuge im Feed seit dem vorigen Lauf (+229).</summary>
+  </entry>
+</feed>

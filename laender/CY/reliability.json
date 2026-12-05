@@ -1,0 +1,1 @@
+{"at":1796470645179,"days":7,"sources":{"citybikes_nextbike-limassol":{"runs":438,"live":437,"delayed":0,"stale":0,"err":1,"latencyAvg":475,"days":8},"citybikes_nextbike-nicosia":{"runs":438,"live":437,"delayed":0,"stale":0,"err":1,"latencyAvg":120,"days":8},"nextbike_cy":{"runs":438,"live":438,"delayed":0,"stale":0,"err":0,"latencyAvg":1370,"days":8}}}

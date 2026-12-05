@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98703740.xml</id>
+  <title>Mobility Pulse – Haarlem</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-04T11:51:50Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98703740.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">82 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−171).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+163).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796358854450</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-04T04:34:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">168 statt 9 Fahrzeuge im Feed seit dem vorigen Lauf (+159).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">9 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−244).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 168 Fahrzeuge im Feed seit dem vorigen Lauf (+85).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">168 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−85).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 169 Fahrzeuge im Feed seit dem vorigen Lauf (+84).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 181 Fahrzeuge im Feed seit dem vorigen Lauf (+72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 54 Fahrzeuge im Feed seit dem vorigen Lauf (+199).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796196018550</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-12-02T07:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">153 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−100).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796194720615</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-02T06:58:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 178 Fahrzeuge im Feed seit dem vorigen Lauf (+75).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796172153255</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-02T00:42:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 181 Fahrzeuge im Feed seit dem vorigen Lauf (+72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796152909420</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-12-01T19:21:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">142 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−111).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 133 Fahrzeuge im Feed seit dem vorigen Lauf (+120).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796143222366</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-01T16:40:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">126 statt 94 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">94 statt 55 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796112389075</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-12-01T08:06:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">11 statt 59 Fahrzeuge im Feed seit dem vorigen Lauf (−48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 117 Fahrzeuge im Feed seit dem vorigen Lauf (−58).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796056596551</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-11-30T16:36:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">135 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−118).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 73 Fahrzeuge im Feed seit dem vorigen Lauf (+180).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796026749455</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-11-30T08:19:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">27 statt 63 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1796025380760</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-11-30T07:56:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">63 statt 104 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795988438231</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-11-29T21:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">168 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−85).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795987072480</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-11-29T21:17:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 164 Fahrzeuge im Feed seit dem vorigen Lauf (+89).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795972071299</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-11-29T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">124 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−129).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 121 Fahrzeuge im Feed seit dem vorigen Lauf (+132).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">113 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−140).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 121 Fahrzeuge im Feed seit dem vorigen Lauf (+132).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Haarlem</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">84 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (−169).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98703740:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlem</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98703740#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">253 statt 71 Fahrzeuge im Feed seit dem vorigen Lauf (+182).</summary>
+  </entry>
+</feed>

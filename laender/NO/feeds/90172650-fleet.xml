@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90172650-fleet.xml</id>
+  <title>Mobility Pulse – Oslo: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-05T04:01:46Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90172650-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796443306540</id>
+    <title>Voi: Flotte gewachsen in Oslo</title>
+    <updated>2026-12-05T04:01:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">5.031 statt 15 Fahrzeuge im Feed seit dem vorigen Lauf (+5.016).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796422006169</id>
+    <title>Voi: Flotte geschrumpft in Oslo</title>
+    <updated>2026-12-04T22:06:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">16 statt 4.982 Fahrzeuge im Feed seit dem vorigen Lauf (−4.966).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796357533078</id>
+    <title>Voi: Flotte gewachsen in Oslo</title>
+    <updated>2026-12-04T04:12:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">5.076 statt 17 Fahrzeuge im Feed seit dem vorigen Lauf (+5.059).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796336406230</id>
+    <title>Voi: Flotte geschrumpft in Oslo</title>
+    <updated>2026-12-03T22:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">16 statt 4.948 Fahrzeuge im Feed seit dem vorigen Lauf (−4.932).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796270905191</id>
+    <title>Voi: Flotte gewachsen in Oslo</title>
+    <updated>2026-12-03T04:08:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">5.035 statt 14 Fahrzeuge im Feed seit dem vorigen Lauf (+5.021).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796249798372</id>
+    <title>Voi: Flotte geschrumpft in Oslo</title>
+    <updated>2026-12-02T22:16:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">14 statt 4.966 Fahrzeuge im Feed seit dem vorigen Lauf (−4.952).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796184093035</id>
+    <title>Voi: Flotte gewachsen in Oslo</title>
+    <updated>2026-12-02T04:01:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">5.064 statt 16 Fahrzeuge im Feed seit dem vorigen Lauf (+5.048).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796162548236</id>
+    <title>Voi: Flotte geschrumpft in Oslo</title>
+    <updated>2026-12-01T22:02:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">16 statt 5.028 Fahrzeuge im Feed seit dem vorigen Lauf (−5.012).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796098780981</id>
+    <title>Voi: Flotte gewachsen in Oslo</title>
+    <updated>2026-12-01T04:19:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">5.122 statt 19 Fahrzeuge im Feed seit dem vorigen Lauf (+5.103).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796077004942</id>
+    <title>Voi: Flotte geschrumpft in Oslo</title>
+    <updated>2026-11-30T22:16:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">20 statt 5.063 Fahrzeuge im Feed seit dem vorigen Lauf (−5.043).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Hertz:1796040188954</id>
+    <title>Hertz: Flotte geschrumpft in Oslo</title>
+    <updated>2026-11-30T12:03:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">7 statt 43 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1796011892831</id>
+    <title>Voi: Flotte gewachsen in Oslo</title>
+    <updated>2026-11-30T04:11:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">5.073 statt 20 Fahrzeuge im Feed seit dem vorigen Lauf (+5.053).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1795989782779</id>
+    <title>Voi: Flotte geschrumpft in Oslo</title>
+    <updated>2026-11-29T22:03:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">20 statt 5.067 Fahrzeuge im Feed seit dem vorigen Lauf (−5.047).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1795925921162</id>
+    <title>Voi: Flotte gewachsen in Oslo</title>
+    <updated>2026-11-29T04:18:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">5.101 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+5.101).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90172650:Voi:1795903633430</id>
+    <title>Voi: Flotte geschrumpft in Oslo</title>
+    <updated>2026-11-28T22:07:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">18 statt 5.030 Fahrzeuge im Feed seit dem vorigen Lauf (−5.012).</summary>
+  </entry>
+</feed>

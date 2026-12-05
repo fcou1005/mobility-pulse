@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/06534014.xml</id>
+  <title>Mobility Pulse – Marburg</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-03T16:08:22Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/06534014.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1796314102211</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-12-03T16:08:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 372 Halte mit Echtzeit aus, 69 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 338 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1796230882961</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-12-02T17:01:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 17 und 18 Uhr fielen 0 % der 381 Halte mit Echtzeit aus, 53 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 314 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1796141805555</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-12-01T16:16:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 336 Halte mit Echtzeit aus, 57 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 344 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1796055206745</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-11-30T16:13:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 387 Halte mit Echtzeit aus, 57 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 328 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1795788115118</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-11-27T14:01:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 14 und 15 Uhr fielen 0 % der 450 Halte mit Echtzeit aus, 58 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 355 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1795710000207</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-11-26T16:20:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 566 Halte mit Echtzeit aus, 53 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 355 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1795622410128</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-11-25T16:00:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 538 Halte mit Echtzeit aus, 53 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 327 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:06534014:-:1795536010533</id>
+    <title>ÖPNV in Marburg gestört</title>
+    <updated>2026-11-24T16:00:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06534014#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 582 Halte mit Echtzeit aus, 66 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 327 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>

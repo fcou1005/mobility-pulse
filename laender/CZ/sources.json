@@ -1,0 +1,1800 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-05T06:10:55.449Z",
+ "count": 91,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "citybikes_nextbike-benesov",
+   "name": "Nextbike",
+   "location": "Benešov",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-benesov",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.7827,
+   "lon": 14.6867,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-berounsko",
+   "name": "nextbike Berounsko",
+   "location": "Berounsko",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-berounsko",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.9616,
+   "lon": 14.064,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-brno",
+   "name": "nextbike Brno",
+   "location": "Brno",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-brno",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.1911,
+   "lon": 16.6148,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-ceska-trebova",
+   "name": "Nextbike",
+   "location": "Česká Třebová",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-ceska-trebova",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.9021,
+   "lon": 16.4458,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-cesky-brod",
+   "name": "nextbike Český Brod",
+   "location": "Český Brod",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-cesky-brod",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.0734,
+   "lon": 14.8599,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-dvur-kralove",
+   "name": "nextbike Dvůr Králové",
+   "location": "Dvůr Králové",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-dvur-kralove",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.4278,
+   "lon": 15.8162,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-frydek-mistek",
+   "name": "Nextbike",
+   "location": "Frýdek-Místek",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-frydek-mistek",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.6832,
+   "lon": 18.3457,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-hodonin",
+   "name": "nextbike Hodonín",
+   "location": "Hodonín",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-hodonin",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.8489,
+   "lon": 17.1327,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-horice",
+   "name": "Nextbike",
+   "location": "Hořice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-horice",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.3704,
+   "lon": 15.6327,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-hradec-kralove",
+   "name": "nextbike Hradec Králové",
+   "location": "Hradec Králové",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-hradec-kralove",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.2079,
+   "lon": 15.8334,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-hranice",
+   "name": "nextbike Hranice",
+   "location": "Hranice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-hranice",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.5566,
+   "lon": 17.7332,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-jablonec",
+   "name": "Nextbike",
+   "location": "Jablonec nad Nisou",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-jablonec",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.7225,
+   "lon": 15.1681,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-jicin",
+   "name": "nextbike Jičín",
+   "location": "Jičín",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-jicin",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.4367,
+   "lon": 15.3743,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-kladno",
+   "name": "nextbike Kladno",
+   "location": "Kladno",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-kladno",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.1435,
+   "lon": 14.1082,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-klasterec-nad-ohri",
+   "name": "Nextbike",
+   "location": "Klášterec nad Ohří",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-klasterec-nad-ohri",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.3861,
+   "lon": 13.1771,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-kolin",
+   "name": "Nextbike",
+   "location": "Kolín",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-kolin",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.0269,
+   "lon": 15.21,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-krnov",
+   "name": "nextbike Krnov",
+   "location": "Krnov",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-krnov",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.09,
+   "lon": 17.7027,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-kyjov",
+   "name": "nextbike Kyjov",
+   "location": "Kyjov",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-kyjov",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.0092,
+   "lon": 17.1209,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-liberec",
+   "name": "Nextbike",
+   "location": "Liberec",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-liberec",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.7646,
+   "lon": 15.0531,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-lipnik-nad-becvou",
+   "name": "nextbike Lipník nad Bečvou",
+   "location": "Lipník nad Bečvou",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-lipnik-nad-becvou",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.527,
+   "lon": 17.5874,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-litovel",
+   "name": "nextbike Litovel",
+   "location": "Litovel",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-litovel",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.6999,
+   "lon": 17.0788,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-lovosice",
+   "name": "Nextbike",
+   "location": "Lovosice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-lovosice",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.5147,
+   "lon": 14.0542,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-mladoboleslavsko",
+   "name": "Nextbike",
+   "location": "Mladá Boleslav",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-mladoboleslavsko",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.4278,
+   "lon": 14.8999,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-moravska-trebova",
+   "name": "Nextbike",
+   "location": "Moravská Třebová",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-moravska-trebova",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.7601,
+   "lon": 16.6573,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-neratovice",
+   "name": "nextbike Neratovice",
+   "location": "Neratovice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-neratovice",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.2589,
+   "lon": 14.525,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-olbramovicevotice",
+   "name": "nextbike OlbramoviceVotice",
+   "location": "Olbramovice/Votice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-olbramovicevotice",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.6525,
+   "lon": 14.6355,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-olomouc",
+   "name": "nextbike Olomouc",
+   "location": "Olomouc",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-olomouc",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.5929,
+   "lon": 17.2459,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-opava",
+   "name": "nextbike Opava",
+   "location": "Opava",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-opava",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.9447,
+   "lon": 17.8907,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-ostrava",
+   "name": "nextbike Ostrava",
+   "location": "Ostrava",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-ostrava",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.8344,
+   "lon": 18.2823,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-otrokovice",
+   "name": "nextbike Otrokovice",
+   "location": "Otrokovice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-otrokovice",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.1997,
+   "lon": 17.5356,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-pelhrimov",
+   "name": "Nextbike",
+   "location": "Pelhřimov",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-pelhrimov",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.4295,
+   "lon": 15.2239,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-pisek",
+   "name": "nextbike Písek",
+   "location": "Písek",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-pisek",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.3051,
+   "lon": 14.1463,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-praha",
+   "name": "nextbike Praha",
+   "location": "Praha",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-praha",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.0592,
+   "lon": 14.5761,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-prerov",
+   "name": "nextbike Prerov",
+   "location": "Prerov",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-prerov",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.4574,
+   "lon": 17.4408,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-roudnice-nad-labem",
+   "name": "nextbike Roudnice nad Labem",
+   "location": "Roudnice nad Labem",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-roudnice-nad-labem",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.4235,
+   "lon": 14.2571,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-rychnovsko",
+   "name": "nextbike Rychnovsko",
+   "location": "Rychnovsko",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-rychnovsko",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.1668,
+   "lon": 16.2828,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-sumperk",
+   "name": "nextbike Šumperk",
+   "location": "Šumperk",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-sumperk",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.9726,
+   "lon": 16.9994,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-trebic",
+   "name": "Nextbike",
+   "location": "Třebíč",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-trebic",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.2149,
+   "lon": 15.8794,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-trutnov",
+   "name": "nextbike Trutnov",
+   "location": "Trutnov",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-trutnov",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.5616,
+   "lon": 15.9126,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-uherske-hradiste",
+   "name": "nextbike Uherské Hradiště",
+   "location": "Uherské Hradiště",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-uherske-hradiste",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.0678,
+   "lon": 17.4665,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-unicov",
+   "name": "nextbike Uničov",
+   "location": "Uničov",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-unicov",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.7708,
+   "lon": 17.1164,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-valassko",
+   "name": "Nextbike",
+   "location": "Valašské Meziříčí - Zašová - Vsetín - Rožnov pod Radhoštěm",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-valassko",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.4725,
+   "lon": 17.9765,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-vrchlabi",
+   "name": "nextbike Vrchlabí",
+   "location": "Vrchlabí",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-vrchlabi",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.6222,
+   "lon": 15.6126,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-zdar-nad-sazavou",
+   "name": "nextbike Ždár nad Sázavou",
+   "location": "Žďár nad Sazávou",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-zdar-nad-sazavou",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.568,
+   "lon": 15.9486,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-zlin",
+   "name": "nextbike Zlín",
+   "location": "Zlín",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-zlin",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.238,
+   "lon": 17.6788,
+   "operator": "nextbike"
+  },
+  {
+   "id": "nextbike_co",
+   "name": "nextbike Benešov",
+   "location": "Benešov",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_co/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cq",
+   "name": "nextbike Pelhřimov",
+   "location": "Pelhřimov",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cq/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cu",
+   "name": "nextbike OlbramoviceVotice",
+   "location": "Olbramovice, CZ",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cu/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ko",
+   "name": "nextbike Klášterec nad Ohří",
+   "location": "Klášterec nad Ohří",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ko/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ky",
+   "name": "nextbike Kyjov",
+   "location": "Kyjov",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ky/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_lb",
+   "name": "nextbike Lipník nad Bečvou",
+   "location": "Lipník nad Bečvou",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_lb/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_lo",
+   "name": "nextbike Lovosice",
+   "location": "Lovosice",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_lo/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_na",
+   "name": "nextbike Hranice",
+   "location": "Hranice",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_na/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_nc",
+   "name": "nextbike Česká Třebová",
+   "location": "Česká Třebová",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nc/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_nd",
+   "name": "nextbike Český Brod",
+   "location": "Český Brod",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nd/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ne",
+   "name": "nextbike Neratovice",
+   "location": "Neratovice",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ne/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_nh",
+   "name": "nextbike Hodonín",
+   "location": "Hodonín, CZ",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nh/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ni",
+   "name": "nextbike Kolín",
+   "location": "Kolin",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ni/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_nl",
+   "name": "nextbike Litovel",
+   "location": "Litovel",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nl/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_nr",
+   "name": "nextbike Přerov",
+   "location": "Přerov",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nr/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ns",
+   "name": "nextbike Šumperk",
+   "location": "Šumperk",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ns/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_nt",
+   "name": "nextbike Jičín",
+   "location": "Jičín, CZ",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nt/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_nu",
+   "name": "nextbike Uničov",
+   "location": "Uničov",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_nu/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ot",
+   "name": "nextbike Otrokovice",
+   "location": "Otrokovice",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ot/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_rl",
+   "name": "nextbike Roudnice nad Labem",
+   "location": "Roudnice nad Labem",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_rl/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_td",
+   "name": "nextbike Berounsko",
+   "location": "Berounsko",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_td/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_te",
+   "name": "nextbike Brno",
+   "location": "Czechia",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_te/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tf",
+   "name": "nextbike Dvůr Králové",
+   "location": "Dvůr Králové",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tf/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tg",
+   "name": "nextbike Praha",
+   "location": "Czechia",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tg/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ti",
+   "name": "nextbike Olomouc",
+   "location": "Olomouc",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ti/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tj",
+   "name": "nextbike Opava",
+   "location": "Opava",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tj/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tk",
+   "name": "nextbike Kladno",
+   "location": "Kladno",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tk/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tl",
+   "name": "nextbike Hradec Králové",
+   "location": "Hradec Králové",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tl/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_to",
+   "name": "nextbike Ostrava",
+   "location": "Czechia",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_to/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tq",
+   "name": "nextbike Mladoboleslavsko",
+   "location": "Czechia",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tq/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ts",
+   "name": "nextbike Frýdek-Místek",
+   "location": "Frýdek-Místek",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ts/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tt",
+   "name": "nextbike Uherské Hradiště",
+   "location": "Uherské Hradiště",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tt/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tu",
+   "name": "nextbike Třebíč",
+   "location": "Třebíč",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tu/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tv",
+   "name": "nextbike Zlín",
+   "location": "Zlín",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tv/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tw",
+   "name": "nextbike Krnov",
+   "location": "Krnov",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tw/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tx",
+   "name": "nextbike Rychnovsko",
+   "location": "Rychnovsko",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tx/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ty",
+   "name": "nextbike Písek",
+   "location": "Písek",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ty/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ud",
+   "name": "nextbike Jablonec",
+   "location": "Jablonec nad Nisou",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ud/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_uf",
+   "name": "nextbike Hořice",
+   "location": "Hořice",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_uf/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_uo",
+   "name": "nextbike Most",
+   "location": "Most, CZ",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_uo/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_vm",
+   "name": "nextbike Valašsko",
+   "location": "CZ",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vm/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_vr",
+   "name": "nextbike Vrchlabí",
+   "location": "Vrchlabí",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vr/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_xa",
+   "name": "nextbike Liberec",
+   "location": "Liberec",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_xa/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_xb",
+   "name": "nextbike Trutnov",
+   "location": "Trutnov, CZ",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_xb/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_xc",
+   "name": "nextbike Moravská Třebová",
+   "location": "Moravská Třebová",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_xc/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_zs",
+   "name": "nextbike Ždár nad Sázavou",
+   "location": "Ždár nad Sázavou",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zs/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbikeczech.com/",
+   "operator": "nextbike",
+   "priority": 2
+  }
+ ]
+}
