@@ -64,7 +64,7 @@ export async function run(ctx) {
       const get = async (url, ms, accept = 'application/json') => { const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), ms); try { return await fetch(url, { headers: { 'User-Agent': UA, accept }, signal: ctrl.signal, redirect: 'follow' }); } finally { clearTimeout(tm); } };
       // Text mit Zeitlimit für Kopf und Inhalt und Größengrenze (6.12.2026: vorher lief das Limit nur bis zu den Kopfzeilen – eine Seite, die den Inhalt
       // nicht zu Ende schickt, hielt den Lauf an)
-      const getText = async (url, ms, accept, max = VS.SCAN.maxBytes) => {
+      const getText = async (/** @type {string} */ url, /** @type {number} */ ms, /** @type {string} */ accept, /** @type {number} */ max = VS.SCAN.maxBytes) => {
         const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), ms);
         try {
           const r = await fetch(url, { headers: { 'User-Agent': UA, accept }, signal: ctrl.signal, redirect: 'follow' }); if (!r.ok) { r.body?.cancel().catch(() => {}); return { ok: false, status: r.status, text: '' }; }
