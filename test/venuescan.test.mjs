@@ -69,3 +69,18 @@ const ics = 'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Servette - YB\r\nDTSTART
 assert(VS.icsItems(ics, today, true).map(e => e.name).join() === 'Konzert & Show' && VS.icsItems(ics, today).length === 2, 'Stadion: Kalendertermine nur mit Ort (Auswärtsspiele ohne Ort entfallen), Entitäten aufgelöst');
 assert(VS.calLinks(htmlTree('<a href="https://www.google.com/calendar/ical/x%40group.calendar.google.com/private-8f93/basic.ics">Kalender</a><a href="/public.ics">ICS</a>'), 'https://v.example/').join() === 'https://v.example/public.ics', 'geheime Kalender-Adressen (private-…) werden nicht gelesen');
 assert(VS.pageItems(`<script type="application/ld+json">${JSON.stringify({ '@type': 'Event', name: 'Karol G &#8211; Tropitour', startDate: '2026-12-20' })}</script>`, 'https://v.example/', { today }).items[0]?.name === 'Karol G – Tropitour', 'schema.org-Namen: HTML-Entitäten aufgelöst');
+
+// Datum als Text (lib/pulse-venue-dates.js): Liste mit Karten, viele Sprachen; einzelnes Datum im Fließtext zählt nicht
+const txt = `<ul><li><a href="/e/1"><span>sáb 12 dic</span><h3>Rosalía</h3><span>21:00</span></a></li><li><a href="/e/2">14 de diciembre de 2026 · Concierto de Navidad</a></li>
+  <li><a href="/e/3"><h3>Vetusta Morla</h3>9 ene 2027</a></li></ul>`;
+const pt = VS.pageItems(txt, 'https://v.example/agenda', { today });
+assert(pt.how === 'text' && pt.items.map(e => `${e.name}@${e.start}`).join('|') === 'Rosalía@2026-12-12T21:00|Concierto de Navidad@2026-12-14|Vetusta Morla@2027-01-09' && !VS.pageItems(txt, 'https://v.example/', { today, stadium: true }).items.length,
+  `Datum als Text: Spanisch mit und ohne Jahr, Uhrzeit, Name aus Überschrift oder Linktext; nicht bei Stadien (${pt.items.map(e => `${e.name}@${e.start}`).join('|')})`);
+assert(!VS.pageItems('<p>Eröffnet am 12. Dezember 1990. Nächstes Konzert am 20. Dezember: <a href="/x">mehr</a></p>', 'https://v.example/', { today }).items.length, 'Datum im Fließtext ohne Liste: keine Termine');
+// Workflow: Kandidaten (Sammler fand nichts, nicht robots.txt), abwechselnd je Land; Zeilen im Länderlauf, eigene Scanner-Termine haben Vorrang
+const docs = { DE: { venues: [{ id: 'A1', name: 'Halle A', cap: 9000, web: 'https://a.example/' }, { id: 'A2', name: 'Halle B', cap: 12000, web: 'https://b.example/' }, { id: 'A3', name: 'Halle C', cap: 8000, web: 'https://c.example/' }, { id: 'A4', name: 'Halle D', cap: 8000, web: 'https://d.example/' }], auto: { A1: { n: 0, err: 'Programmseite ohne lesbare Termine' }, A2: { n: 0, err: 'keine Programmseite gefunden' }, A3: { n: 2 }, A4: { n: 0, err: 'robots.txt' } } },
+  NL: { venues: [{ id: 'B1', name: 'Hal', cap: 9000, web: 'https://h.example/' }], auto: { B1: { n: 0 } } } };
+const cands = VS.wfCandidates(docs, { DE: { venues: { A2: { at: now - 86400e3 } } } });
+assert(cands.map(x => `${x.cc}:${x.v.id}`).join() === 'DE:A1,NL:B1,DE:A2', `Kandidaten: nie dargestellte zuerst, abwechselnd je Land, ohne Treffer des Sammlers und ohne robots.txt (${cands.map(x => `${x.cc}:${x.v.id}`)})`);
+const wr = VS.wfRows({ A1: { url: 'https://a.example/programm', items: [{ name: 'Show', start: '2026-12-12T20:00' }] }, A3: { items: [{ name: 'Doppelt', start: '2026-12-12T20:00' }] } }, docs.DE.venues, docs.DE.auto, { now });
+assert(wr.length === 1 && wr[0][0].startsWith('wf:A1|') && wr[0][6] === 'https://a.example/programm' && wr[0][2] === Date.parse('2026-12-12T19:00:00Z'), 'Workflow-Zeilen: Ortszeit im Länderlauf umgerechnet, Link auf die gelesene Programmseite, Orte mit eigenen Scanner-Terminen nicht doppelt');

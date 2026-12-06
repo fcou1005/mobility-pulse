@@ -11,7 +11,7 @@ import * as SV from '../lib/pulse-schema.js';
 const srv = spawn('node', ['test/server.mjs'], { stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 800));
 await rm('test/out', { recursive: true, force: true }); await mkdir('test/out', { recursive: true });
-const collect = (env = {}) => new Promise(r => spawn('node', ['scripts/collect.mjs'], { stdio: 'inherit', env: { ...process.env, DATA_DIR: 'test/out', SOURCES_FILE: 'test/sources.json', BOUNDARIES: 'test/boundaries.json', SKIP_CONTEXT: '1', CALENDAR_URL: '', WEATHER_URL: '', AUTOBAHN_URL: '', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', TSFM_URL: '', STRIKE_URL: '', TERMINE_URL: '', WORKS: '0', OEPNV: '0', TOKIO_URL: '', WELT: '0', ...env } }).on('exit', r));
+const collect = (env = {}) => new Promise(r => spawn('node', ['scripts/collect.mjs'], { stdio: 'inherit', env: { ...process.env, DATA_DIR: 'test/out', SOURCES_FILE: 'test/sources.json', BOUNDARIES: 'test/boundaries.json', SKIP_CONTEXT: '1', CALENDAR_URL: '', WEATHER_URL: '', AUTOBAHN_URL: '', SPORT_URL: '', WIKIDATA_URL: '', ORTE_URL: '', KALENDER_FILE: '', TSFM_URL: '', STRIKE_URL: '', TERMINE_URL: '', WORKS: '0', OEPNV: '0', TOKIO_URL: '', WELT: '0', ...env } }).on('exit', r));
 for (let i = 0; i < 2; i++) await collect({ TRACK_DIR: '' });
 const d = JSON.parse(await readFile('test/out/latest.json', 'utf8'));
 const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); process.exitCode = 1; } else console.log('ok:', m); };
@@ -203,7 +203,7 @@ await writeFile('test/out/calendar.json', calOld);
 await writeFile(path.join(tmp, 'kalender.json'), JSON.stringify({ quellen: [{ name: 'Testarena', url: `${ex.base}/kal/programm`, ort: 'Q1', link: '/kal/detail/' }, { name: 'Messe', url: `${ex.base}/kal/cal.ics`, art: 'ics', ort: 'Q1' }, { name: 'Gesperrt', url: `${ex.base}/kal/geheim`, ort: 'Q1' }, { name: 'Hallen', url: `${ex.base}/kal/hallen`, ort: 'Q1' }] }));
 await writeFile(path.join(tmp, 'spielorte.json'), JSON.stringify({ aktivAb: '2000-01-01T00:00:00Z', ligen: { bl1: 'alle', bl2: 'alle', bl3: 'liste' }, vereine: { Testverein: { ort: 'Tübingen', land: 'BW' } } }));
 const cbCalls3 = ex.log.filter(x => x.path.startsWith('/cb/')).length;
-await collect({ ...env3, SOURCES_FILE: path.join(tmp, 's4i.json'), CALENDAR_URL: ex.base, WEATHER_URL: ex.base, AUTOBAHN_URL: `${ex.base}/autobahn`, SPORT_URL: ex.base, SPORT_VENUES_FILE: path.join(tmp, 'spielorte.json'), WIKIDATA_URL: `${ex.base}/sparql`, KALENDER_FILE: path.join(tmp, 'kalender.json'), FORECAST_EVERY_MIN: '0', STRIKE_URL: `${ex.base}/strike/`, TERMINE_URL: `${ex.base}/termine/termine.json`, OEPNV: '', OEPNV_URL: `${ex.base}/oepnv/rt.pb`, OEPNV_STATIC_URL: `${ex.base}/oepnv/feed.zip`, TOKIO_URL: `${ex.base}/tokio`, ...weltEnv });
+await collect({ ...env3, SOURCES_FILE: path.join(tmp, 's4i.json'), CALENDAR_URL: ex.base, WEATHER_URL: ex.base, AUTOBAHN_URL: `${ex.base}/autobahn`, SPORT_URL: ex.base, SPORT_VENUES_FILE: path.join(tmp, 'spielorte.json'), WIKIDATA_URL: `${ex.base}/sparql`, ORTE_URL: `${ex.base}/kal/orte.json`, KALENDER_FILE: path.join(tmp, 'kalender.json'), FORECAST_EVERY_MIN: '0', STRIKE_URL: `${ex.base}/strike/`, TERMINE_URL: `${ex.base}/termine/termine.json`, OEPNV: '', OEPNV_URL: `${ex.base}/oepnv/rt.pb`, OEPNV_STATIC_URL: `${ex.base}/oepnv/feed.zip`, TOKIO_URL: `${ex.base}/tokio`, ...weltEnv });
 const l4 = JSON.parse(await readFile('test/out/latest.json', 'utf8'));
 // Tokio (Phase „tokio“): Ports nur in Tokio (docomo d1/d2, HELLO CYCLING h1), Kennzahlen, Stunde in Ortszeit; im ersten Lauf noch keine Abgänge
 {
@@ -252,8 +252,11 @@ if (TR.trainReady(ydM, Date.now())) {
   assert(vd.auto?.Q4?.n === 1 && vd.auto.Q4.how === 'ld' && vd.auto.Q4.url === `${ex.base}/kal/agenda2` && sc?.[1] === 'Scanner Konzert' && sc[3] === 'Q4' && sc[4] === 'Music' && sc[6] === `${ex.base}/kal/agenda2/konzert` && sc[7] === 0
     && !vd.events.some(e => e[1] === 'Auswärts') && vd.quellen.some(q => q.id === 'auto:Q4' && q.auto && q.n === 1) && !vd.auto.Q1,
     'Veranstaltungs-Scanner: Ort ohne gepflegten Kalender, Programmseite über den Link „Programm“ gefunden, schema.org-Event übernommen, Auswärtsspiel (anderer bekannter Ort) entfällt, Ort mit Kalender nicht gescannt');
+  const wfr = vd.events.find(e => String(e[0]).startsWith('wf:Q1|'));
+  assert(wfr?.[1] === 'Gerendertes Konzert' && wfr[3] === 'Q1' && wfr[6] === 'https://testarena.example/programm' && vd.wf?.Q1?.n === 1 && !vd.events.some(e => String(e[0]).startsWith('wf:Q4|')) && vd.quellen.some(q => q.id === 'wf:Q1' && q.dargestellt && q.n === 1) && Number.isFinite(vd.wfAt),
+    'Workflow „Termine“ (Chromium): Termine aus termine.json → orte.DE übernommen, Ortszeit hier umgerechnet; Ort mit eigenen Scanner-Terminen (Q4) nicht doppelt');
   const qs = Object.fromEntries(vd.quellen.map(q => [q.name, q]));
-  assert(vd.version === 2 && vd.events.filter(e => !String(e[0]).startsWith('auto:')).length === 3 && vd.events.some(e => e[1] === 'Band X' && e[3] === 'Q1' && e[7] === 0) && vd.events.some(e => e[1] === 'Messe Test' && e[7] === 1) && qs.Testarena?.n === 1 && qs.Messe?.n === 1 && /robots/.test(qs.Gesperrt?.error || '') && !ex.log.some(x => x.path === '/kal/geheim') && vd.entries === 3,
+  assert(vd.version === 2 && vd.events.filter(e => !/^(auto|wf):/.test(String(e[0]))).length === 3 && vd.events.some(e => e[1] === 'Band X' && e[3] === 'Q1' && e[7] === 0) && vd.events.some(e => e[1] === 'Messe Test' && e[7] === 1) && qs.Testarena?.n === 1 && qs.Messe?.n === 1 && /robots/.test(qs.Gesperrt?.error || '') && !ex.log.some(x => x.path === '/kal/geheim') && vd.entries === 3,
     'Veranstaltungskalender: Termin der Programmseite und ICS-Termin der Arena, 31-tägige Spanne entfällt, robots.txt-Sperre beachtet');
   const hz = vd.events.find(e => e[1] === 'Heute ohne Zeit');
   assert(qs.Hallen?.n === 1 && hz?.[7] === 2 && hz[6] === `${ex.base}/kal/hallen` && hz[2] === CX.berlinUtc(T.dayOf(Date.now()), 0, 0),

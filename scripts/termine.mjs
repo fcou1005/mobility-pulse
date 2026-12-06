@@ -8,6 +8,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import * as TM from '../lib/pulse-termine.js';
+import * as VS from '../lib/pulse-venue-scan.js';
 import { robotsAllowed } from '../lib/pulse-context.js';
 import { dayOf } from '../lib/pulse-track.js';
 
@@ -32,11 +33,16 @@ async function allowed(u) {
   return robotsAllowed(robots.get(x.origin), x.pathname + x.search);
 }
 let browser = null;
-async function render(url) {
-  if (!browser) { let pw; try { pw = await import('playwright'); } catch { pw = createRequire(import.meta.url)('playwright'); } browser = await pw.chromium.launch(); } // global installiert: require (NODE_PATH)
-  const page = await browser.newPage({ userAgent: UA, locale: 'de-DE' });
-  try { await page.goto(url, { waitUntil: 'networkidle', timeout: 45e3 }).catch(() => {}); await page.waitForTimeout(1500); return await page.content(); } finally { await page.close(); }
+async function render(url, ms = 45e3, locale = 'de-DE') {
+  if (!browser) { let pw; try { pw = await import('playwright'); } catch { pw = createRequire(import.meta.url)('playwright'); } browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}); } // global installiert: require (NODE_PATH); lokal CHROME_PATH
+  const page = await browser.newPage({ userAgent: UA, locale });
+  try { await page.goto(url, { waitUntil: 'networkidle', timeout: ms }).catch(() => {}); await page.waitForTimeout(1500); return await page.content(); } finally { await page.close(); }
 }
+// Orte (6.12.2026 abends): ORTE_MIN Minuten am Ende des Budgets für Programmseiten großer Orte, die der Sammler nicht lesen kann (lib/pulse-venue-scan.js
+// wfCandidates), in Deutschland und allen Ländern; Liste aus den veranstaltungen.json des Branches data (VENUES_BASE). Nur mit RENDER=1, in Actions
+// standardmäßig 50 Minuten (lokal und in Tests aus, außer mit ORTE_MIN).
+const orteMs = process.env.RENDER === '1' ? (+(process.env.ORTE_MIN ?? (process.env.GITHUB_ACTIONS === 'true' ? 50 : 0))) * 60e3 : 0, venBase = process.env.VENUES_BASE ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/data/`;
+const srcBudget = orteMs > 0 && venBase ? Math.max(budget - orteMs, 0) : budget;
 // llama-server mit Streaming: die Antwort kommt Stück für Stück (ohne Streaming schickt der Server erst nach der ganzen Antwort Kopfzeilen – bei
 // langen Listen > 5 Minuten, dann bricht fetch ab: „fetch failed“)
 async function llm(messages) {
@@ -60,7 +66,7 @@ async function llm(messages) {
 const results = [], states = [];
 for (const q of sources) {
   const st = { id: q.id, name: q.name, url: q.url, ags: q.ags, art: q.art }, ts = Date.now();
-  if (Date.now() - t0 > budget) { states.push({ ...prevQ.get(q.id), ...st, status: 'nicht dran (Zeit)' }); results.push({ q, ok: false, entries: [] }); continue; }
+  if (Date.now() - t0 > srcBudget) { states.push({ ...prevQ.get(q.id), ...st, status: 'nicht dran (Zeit)' }); results.push({ q, ok: false, entries: [] }); continue; }
   try {
     if (!(await allowed(q.url))) throw Object.assign(new Error('robots.txt verbietet den Abruf'), { robots: true });
     // Abruf; scheitert er (manche Seiten lehnen einfache Abrufe ab) oder steht kein Datum im Text (Termine per JavaScript), mit Chromium darstellen
@@ -80,7 +86,7 @@ for (const q of sources) {
       if (llmUrl) {
         via = 'modell';
         for (const chunk of TM.dateChunks(lines)) {
-          if (Date.now() - t0 > budget || !llmUrl) break;
+          if (Date.now() - t0 > srcBudget || !llmUrl) break;
           chunks++;
           try { const got = await llm(TM.llmMessages(q, chunk, today)); antworten += got.length; for (const t of got) take(t, chunk); } catch (e) { why[`Modell: ${String(e?.message || e).slice(0, 40)}`] = (why[`Modell: ${String(e?.message || e).slice(0, 40)}`] || 0) + 1; }
         }
@@ -99,10 +105,28 @@ for (const q of sources) {
     log(`${q.name}: ${e?.message || e}`);
   }
 }
+// Orte mit Chromium: die bisherigen Ergebnisse bleiben, je Ort ersetzt, was dieser Lauf liest
+const orte = JSON.parse(JSON.stringify(prevDoc?.orte || {})); let orteN = 0, orteHit = 0;
+if (orteMs > 0 && venBase) {
+  const docs = {};
+  for (const cc of Object.keys(VS.VENUE_QID)) { try { const r = await get(`${venBase}${cc === 'DE' ? '' : `laender/${cc}/`}veranstaltungen.json`, 30e3, 'application/json'); if (r.ok) docs[cc] = await r.json(); } catch {} }
+  const LOC = { DE: 'de-DE', AT: 'de-AT', CH: 'de-CH', FR: 'fr-FR', BE: 'fr-BE', ES: 'es-ES', IT: 'it-IT', NL: 'nl-NL', PT: 'pt-PT', JP: 'ja-JP', PL: 'pl-PL', CZ: 'cs-CZ', SE: 'sv-SE', NO: 'nb-NO', DK: 'da-DK', FI: 'fi-FI' };
+  const end = t0 + budget;
+  for (const { cc, v, prev, ix } of VS.wfCandidates(docs, prevDoc?.orte)) {
+    if (Date.now() > end - 30e3) break;
+    const io = { now, ix, left: () => end - Date.now(), allowed,
+      fetchText: async (url, accept) => { if (/calendar/.test(accept)) { const r = await get(url, 30e3, accept); return { ok: r.ok, status: r.status, text: r.ok ? (await r.text()).slice(0, 2e6) : '' }; } return { ok: true, status: 200, text: await render(url, VS.WF.renderMs, LOC[cc] || 'en-GB') }; } };
+    let res; try { res = await VS.scanVenue(v, prev, io); } catch (e) { res = { state: { at: now, n: 0, err: String(e?.message || e).slice(0, 80) }, rows: [] }; }
+    const o = orte[cc] ||= { venues: {} }; o.at = now; orteN++; if (res.rows.length) orteHit++;
+    o.venues[v.id] = { ...res.state, ...(res.items?.length ? { items: res.items.slice(0, VS.WF.maxItems).map(({ name, start, place, url, type }) => ({ name, start, ...(place ? { place } : {}), ...(url ? { url } : {}), ...(type ? { type } : {}) })) } : {}) };
+  }
+  log(`Orte mit Chromium: ${orteN} dargestellt, ${orteHit} mit Terminen (${Object.entries(orte).map(([cc, o]) => `${cc} ${Object.values(o.venues).filter(x => x.n > 0).length}`).join(', ')})`);
+}
 if (browser) await browser.close().catch(() => {});
 const termine = TM.mergeTermine(prevDoc, results, { now });
 await writeFile(out, JSON.stringify({ version: 1, v: TM.TERMINE.version, at: now, modell: llmCalls ? TM.TERMINE.model : 'ohne Sprachmodell (nur Regeln)', modellAufrufe: llmCalls,
   quelle: 'offizielle Seiten aus data/termin-quellen.json (je Termin verlinkt), gelesen im Workflow „Termine“; robots.txt beachtet',
   felder: 'termine[]: Einträge wie data/ereignisse.json (art veranstaltung | volksfest, kategorie = Art der Quelle, via = regel | modell | textregel, quelleId)',
-  sek: Math.round((Date.now() - t0) / 1000), quellen: states.sort((a, b) => a.id.localeCompare(b.id)), fehlerhaft: bad, termine }, null, 1));
+  sek: Math.round((Date.now() - t0) / 1000), quellen: states.sort((a, b) => a.id.localeCompare(b.id)), fehlerhaft: bad, termine,
+  orteFelder: 'orte[Land].venues[Wikidata-ID] = { at, url, how (ld | zeit | text | ics), n, err?, items[] (name, start als Ortszeit-Text, place?, url?, type?) } – Programmseiten großer Orte, mit Chromium dargestellt (lib/pulse-venue-scan.js)', orte }, null, 1));
 log(`${termine.length} Einträge (${results.filter(r => r.ok).length}/${sources.length} Quellen gelesen, ${llmCalls} Modellaufrufe, ${Math.round((Date.now() - t0) / 1000)} s)`);

@@ -109,15 +109,29 @@ export async function run(ctx) {
         for (const k of Object.keys(auto)) if (!venues.some(v => v.id === k)) delete auto[k]; // Ort nicht mehr in Wikidata: Stand weg
       }
       if (slines.length) log(`Veranstaltungs-Scanner: ${slines.join(' · ')}`);
+      // Programmseiten, die der Workflow „Termine“ mit Chromium gelesen hat (termine.json → orte[LAND], VS.wfRows), alle VS.WF.refreshH Stunden
+      let wfAt = prev?.wfAt ?? null; const wf = { ...(prev?.wf || {}) }, orteUrl = process.env.ORTE_URL ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/termine/termine.json`;
+      if (wd && orteUrl && (!wfAt || now - wfAt > VS.WF.refreshH * 3600e3)) {
+        wfAt = now;
+        try {
+          const r = await get(orteUrl, 30e3); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const o = (await r.json())?.orte?.[LAND]?.venues || {}, got = VS.wfRows(o, venues, auto, { now, ix: VS.placeIndex(venues) }), ids = new Set(Object.keys(o).map(k => `wf:${k}|`));
+          rows = [...got, ...rows.filter(x => !([...ids].some(p => String(x[0]).startsWith(p)) && x[2] >= now))];
+          for (const k of Object.keys(wf)) if (!o[k]) delete wf[k];
+          for (const [k, x] of Object.entries(o)) wf[k] = { at: x.at, url: x.url || null, how: x.how || null, n: got.filter(r => r[3] === k).length, ...(x.err ? { err: x.err } : {}) };
+          log(`Veranstaltungs-Workflow (Chromium): ${Object.keys(o).length} Orte, ${got.length} Termine übernommen`);
+        } catch (e) { log(`Veranstaltungs-Workflow: ${e?.message || e}`); }
+      }
       // Fenster; je Ort und Beginn nur eine Zeile
       const seen = new Set(); rows = rows.filter(r => r[2] >= now - V.pastDays * 86400e3 && r[2] <= now + V.aheadDays * 86400e3).sort((a, b) => a[2] - b[2] || String(a[3]).localeCompare(String(b[3]))).filter(r => { const k = `${r[3]}|${r[2]}`; if (seen.has(k)) return false; seen.add(k); return true; });
       ctx.venueCurated = CX.checkCurated({ ereignisse: CX.venueEntries(rows, venues, { now }) }).ok;
       const covered = venues.filter(v => v.ags && munis.has(v.ags));
       const autoQ = venues.filter(v => auto[v.id]).map(v => { const s = auto[v.id]; return { id: `auto:${v.id}`, name: v.name, url: s.url || v.web, art: s.how === 'ics' ? 'ics' : 'seite', auto: true, at: s.at, n: s.n, ...(s.err ? { error: s.err } : {}) }; });
+      const wfQ = venues.filter(v => wf[v.id] && !(auto[v.id]?.n > 0)).map(v => { const s = wf[v.id]; return { id: `wf:${v.id}`, name: v.name, url: s.url || v.web, art: s.how === 'ics' ? 'ics' : 'seite', auto: true, dargestellt: true, at: s.at, n: s.n, ...(s.err && !s.n ? { error: s.err } : {}) }; });
       await writeFile(vf, JSON.stringify({ version: 2, at: now, sources: { orte: `Wikidata (CC0 1.0): Bauwerke ${LAND === 'DE' ? 'in Deutschland' : `im Land ${LAND}`} mit Kapazität (P1083) ab ${V.minCap} Plätzen`, termine: `${LAND === 'DE' ? 'öffentliche Programmseiten und Kalender der Orte (data/veranstaltungskalender.json) und ' : ''}die eigenen Webseiten der Orte (Scanner: schema.org-Events, ICS, Terminkarten), je Termin mit Link; robots.txt beachtet` },
-        venuesAt, venuesTriedAt, venueFields: 'id (Wikidata), name, cap (Plätze), lat, lon, web, addr, types, ags', venues, quellen: [...srcs.map(q => ({ id: q.id, name: q.name || null, url: q.url, art: q.art, ...(fetched[q.id] || {}) })), ...autoQ], fetched, auto, robots,
+        venuesAt, venuesTriedAt, venueFields: 'id (Wikidata), name, cap (Plätze), lat, lon, web, addr, types, ags', venues, quellen: [...srcs.map(q => ({ id: q.id, name: q.name || null, url: q.url, art: q.art, ...(fetched[q.id] || {}) })), ...autoQ, ...wfQ], fetched, auto, wf, wfAt, robots,
         eventFields: ['id', 'name', 'beginn_utc_ms', 'ort', 'art', 'genre', 'url', 'ohneZeit (0 = mit Uhrzeit, 1 = mehrtägig, 2 = ohne Uhrzeit)'], events: rows, entries: ctx.venueCurated.length }));
-      log(`Veranstaltungsorte: ${venues.length} (${covered.length} in Gemeinden mit Sharing-Daten), ${srcs.length} Kalender, Scanner ${autoQ.filter(q => q.n > 0).length} von ${autoQ.length} Orten mit Terminen, ${rows.length} Termine, ${ctx.venueCurated.length} für die Prognose`);
+      log(`Veranstaltungsorte: ${venues.length} (${covered.length} in Gemeinden mit Sharing-Daten), ${srcs.length} Kalender, Scanner ${autoQ.filter(q => q.n > 0).length} von ${autoQ.length} Orten mit Terminen, Workflow ${wfQ.filter(q => q.n > 0).length}, ${rows.length} Termine, ${ctx.venueCurated.length} für die Prognose`);
     } catch (e) { log(`Veranstaltungen: ${e?.message || e}`); }
   }
 }

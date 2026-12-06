@@ -168,6 +168,11 @@ export async function startExtra() {
       // Sammelseite wie hallenduo.de: Termin heute ohne Uhrzeit, einziger Link führt zu einer Karte (anderer Host)
       if (file === 'hallen') { const td = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date()); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<html><body><div class="event-item"><div class="event-date">${td}</div><div class="event-title">Heute ohne Zeit</div><span><a href="http://maps.example/?q=Halle+1">Halle 1</a></span></div></body></html>`); }
       // Scanner: Startseite ohne Termine, Link „Programm“ → Unterseite mit schema.org-Event in 10 Tagen (und einem Auswärtsspiel an einem anderen bekannten Ort)
+      // Workflow „Termine“: orte.DE mit einem dargestellten Termin für Q1 und einem für Q4 (Q4 hat eigene Scanner-Termine → nicht übernommen)
+      if (file === 'orte.json') {
+        const d9 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date(Date.now() + 9 * 86400e3));
+        return json({ version: 1, termine: [], orte: { DE: { at: Date.now(), venues: { Q1: { at: Date.now(), url: 'https://testarena.example/programm', how: 'text', n: 1, items: [{ name: 'Gerendertes Konzert', start: `${d9}T19:00` }] }, Q4: { at: Date.now(), url: 'x', how: 'text', n: 1, items: [{ name: 'Doppelt', start: `${d9}T20:00` }] } } }, AT: { venues: {} } } });
+      }
       if (file === 'arena2') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end('<html><body><h1>Zweite Arena</h1><a href="/kal/agenda2">Programm</a><a href="/kal/geheim">Intern</a></body></html>'); }
       if (file === 'agenda2') {
         const d10 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date(Date.now() + 10 * 86400e3));
