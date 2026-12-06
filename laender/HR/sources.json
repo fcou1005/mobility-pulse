@@ -1,0 +1,960 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-06T13:00:10.056Z",
+ "count": 43,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "citybikes_emobi-osijek",
+   "name": "eMobi (Croatia)",
+   "location": "Osijek",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/emobi-osijek",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.554,
+   "lon": 18.6943,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-drnis-drnis",
+   "name": "Nextbike",
+   "location": "Drniš",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-drnis-drnis",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.8425,
+   "lon": 16.1197,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-ivanic-grad-ivanic-grad",
+   "name": "Grad Ivanić-Grad",
+   "location": "Ivanic Grad",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-ivanic-grad-ivanic-grad",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.7062,
+   "lon": 16.3919,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-karlovac-karlovac",
+   "name": "Grad Karlovac",
+   "location": "Karlovac",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-karlovac-karlovac",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.4905,
+   "lon": 15.5503,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-sibenik-sibenik",
+   "name": "Grad Šibenik",
+   "location": "Šibenik",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-sibenik-sibenik",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.733,
+   "lon": 15.8982,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-sisak-sisak",
+   "name": "Grad Sisak",
+   "location": "Sisak",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-sisak-sisak",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.4875,
+   "lon": 16.3753,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-slavonski-brod-slavonski-brod",
+   "name": "Grad Slavonski Brod",
+   "location": "Slavonski Brod",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-slavonski-brod-slavonski-brod",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.1656,
+   "lon": 18.0183,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-vukovar",
+   "name": "Grad Vukovar (Croatia)",
+   "location": "Vukovar",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-vukovar",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.3575,
+   "lon": 18.9895,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-zadar-zadar",
+   "name": "Grad Zadar",
+   "location": "Zadar",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-zadar-zadar",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.0058,
+   "lon": 15.2183,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_grad-zapresic",
+   "name": "Grad Zaprešić (Croatia)",
+   "location": "Zaprešić",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/grad-zapresic",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.8622,
+   "lon": 15.8049,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_jastrebarsko-jastrebarsko",
+   "name": "Nextbike",
+   "location": "Jastrebarsko",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/jastrebarsko-jastrebarsko",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.6692,
+   "lon": 15.6541,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-croatia",
+   "name": "Nextbike",
+   "location": "Croatia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-croatia",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.213,
+   "lon": 16.1499,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-dalmacija-stankovci",
+   "name": "Nextbike",
+   "location": "Stankovci",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-dalmacija-stankovci",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.9071,
+   "lon": 15.695,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-grad-krizevci",
+   "name": "Grad Križevci",
+   "location": "Križevci",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-grad-krizevci",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.0225,
+   "lon": 16.5482,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-grad-split",
+   "name": "Nextbike",
+   "location": "Grad Split",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-grad-split",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.5162,
+   "lon": 16.4637,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-grad-velika-gorica-croatia",
+   "name": "Grad Velika Gorica (Croatia)",
+   "location": "Velika Gorica",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-grad-velika-gorica-croatia",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.7119,
+   "lon": 16.0689,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-porec-bike-share-croatia",
+   "name": "Porec bike share",
+   "location": "Poreč",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-porec-bike-share-croatia",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.2276,
+   "lon": 13.5972,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-vinkovci",
+   "name": "Nextbike",
+   "location": "Vinkovci",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-vinkovci",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.3082,
+   "lon": 18.823,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nextbike-zagreb",
+   "name": "Nextbike",
+   "location": "Zagreb",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-zagreb",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.7984,
+   "lon": 15.9789,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_opcina-brinje-brinje",
+   "name": "Općina Brinje",
+   "location": "Brinje",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/opcina-brinje-brinje",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.9977,
+   "lon": 15.1258,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_stari-grad-hvar",
+   "name": "Hvar",
+   "location": "Stari Grad",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/stari-grad-hvar",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.1841,
+   "lon": 16.5886,
+   "operator": "nextbike"
+  },
+  {
+   "id": "nextbike_bc",
+   "name": "Grad Šibenik (Croatia)",
+   "location": "Šibenik",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bc/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/sibenik/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_br",
+   "name": "Općina Brinje (Croatia)",
+   "location": "Brinje",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_br/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/brinje/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cg",
+   "name": "Grad Velika Gorica (Croatia)",
+   "location": "Velika Gorica",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cg/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/velikagorica/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cj",
+   "name": "Jastrebarsko (Croatia)",
+   "location": "Jastrebarsko",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cj/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/jastrebarsko/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cm",
+   "name": "Grad Vinkovci (Croatia)",
+   "location": "Metković",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cm/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/vinkovci/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cs",
+   "name": "Grad Sisak (Croatia)",
+   "location": "Sisak",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cs/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/sisak/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cv",
+   "name": "Porec bike share (Croatia)",
+   "location": "Porec",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cv/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.porecbikeshare.com/hr/porecbikeshare/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_em",
+   "name": "eMobi (Croatia)",
+   "location": "Osijek",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_em/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/osijek/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_gd",
+   "name": "Grad Drniš (Croatia)",
+   "location": "Drniš",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gd/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/drnis/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_gk",
+   "name": "Grad Križevci (Croatia)",
+   "location": "Križevci",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gk/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/krizevci/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_gt",
+   "name": "Grad Split (Croatia)",
+   "location": "Croatia",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gt/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_hd",
+   "name": "Bajs Zagreb (Croatia)",
+   "location": "Grad Zagreb",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hd/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bajs.zagreb.hr",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_hr",
+   "name": "nextbike Croatia",
+   "location": "Croatia",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_hr/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ig",
+   "name": "Grad Ivanić-Grad (Croatia)",
+   "location": "Ivanic Grad",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ig/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/ivanicgrad/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_kc",
+   "name": "Grad Karlovac (Croatia)",
+   "location": "Karlovac",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_kc/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/karlovac/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ma",
+   "name": "BIKE SHARE LANTERNA(Croatia)",
+   "location": "Camp Lanterna",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ma/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/bikesharelanterna/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ol",
+   "name": "Hvar (Croatia)",
+   "location": "Stari Grad",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ol/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/starigrad/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_sb",
+   "name": "Grad Slavonski Brod (Croatia)",
+   "location": "Slavonski Brod",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_sb/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/slavonskibrod/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_se",
+   "name": "Dalmacija (Croatia)",
+   "location": "Pitomača",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_se/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/stankovci/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_sg",
+   "name": "Grad Zaprešić (Croatia)",
+   "location": "Zaprešić",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_sg/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/zapresic/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_vu",
+   "name": "Grad Vukovar (Croatia)",
+   "location": "Vukovar",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vu/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/vukovar/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_zd",
+   "name": "Grad Zadar (Croatia)",
+   "location": "Zadar",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zd/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.hr/hr/zadar/",
+   "operator": "nextbike",
+   "priority": 2
+  }
+ ]
+}

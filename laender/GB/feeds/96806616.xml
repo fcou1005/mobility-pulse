@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96806616.xml</id>
+  <title>Mobility Pulse – Brighton and Hove</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-06T05:23:29Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96806616.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796534609654</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-12-06T05:23:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">840 statt 562 Fahrzeuge im Feed seit dem vorigen Lauf (+278).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796516659375</id>
+    <title>Beryl: Flotte geschrumpft in Brighton and Hove</title>
+    <updated>2026-12-06T00:24:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">553 statt 841 Fahrzeuge im Feed seit dem vorigen Lauf (−288).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796448449096</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-12-05T05:27:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">846 statt 566 Fahrzeuge im Feed seit dem vorigen Lauf (+280).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796430443863</id>
+    <title>Beryl: Flotte geschrumpft in Brighton and Hove</title>
+    <updated>2026-12-05T00:27:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">554 statt 845 Fahrzeuge im Feed seit dem vorigen Lauf (−291).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796361433433</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-12-04T05:17:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">845 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+273).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796343028030</id>
+    <title>Beryl: Flotte geschrumpft in Brighton and Hove</title>
+    <updated>2026-12-04T00:10:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">560 statt 829 Fahrzeuge im Feed seit dem vorigen Lauf (−269).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796276092746</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-12-03T05:34:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">862 statt 615 Fahrzeuge im Feed seit dem vorigen Lauf (+247).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796257762539</id>
+    <title>Beryl: Flotte geschrumpft in Brighton and Hove</title>
+    <updated>2026-12-03T00:29:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">590 statt 866 Fahrzeuge im Feed seit dem vorigen Lauf (−276).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796189383377</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-12-02T05:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">871 statt 597 Fahrzeuge im Feed seit dem vorigen Lauf (+274).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796170808212</id>
+    <title>Beryl: Flotte geschrumpft in Brighton and Hove</title>
+    <updated>2026-12-02T00:20:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">590 statt 859 Fahrzeuge im Feed seit dem vorigen Lauf (−269).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796102857777</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-12-01T05:27:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">882 statt 621 Fahrzeuge im Feed seit dem vorigen Lauf (+261).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1796015928889</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-11-30T05:18:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">899 statt 620 Fahrzeuge im Feed seit dem vorigen Lauf (+279).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1795997907186</id>
+    <title>Beryl: Flotte geschrumpft in Brighton and Hove</title>
+    <updated>2026-11-30T00:18:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">617 statt 889 Fahrzeuge im Feed seit dem vorigen Lauf (−272).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1795929942774</id>
+    <title>Beryl: Flotte gewachsen in Brighton and Hove</title>
+    <updated>2026-11-29T05:25:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">932 statt 646 Fahrzeuge im Feed seit dem vorigen Lauf (+286).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96806616:Beryl:1795911523031</id>
+    <title>Beryl: Flotte geschrumpft in Brighton and Hove</title>
+    <updated>2026-11-29T00:18:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96806616#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">642 statt 927 Fahrzeuge im Feed seit dem vorigen Lauf (−285).</summary>
+  </entry>
+</feed>

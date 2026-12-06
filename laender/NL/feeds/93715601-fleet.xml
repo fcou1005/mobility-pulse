@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93715601-fleet.xml</id>
+  <title>Mobility Pulse – Nijmegen: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-06T12:59:18Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93715601-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93715601:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte gewachsen in Nijmegen</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">325 statt 242 Fahrzeuge im Feed seit dem vorigen Lauf (+83).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93715601:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Nijmegen</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">144 statt 325 Fahrzeuge im Feed seit dem vorigen Lauf (−181).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93715601:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Nijmegen</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">325 statt 134 Fahrzeuge im Feed seit dem vorigen Lauf (+191).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93715601:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Nijmegen</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">325 statt 222 Fahrzeuge im Feed seit dem vorigen Lauf (+103).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93715601:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Nijmegen</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">325 statt 225 Fahrzeuge im Feed seit dem vorigen Lauf (+100).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93715601:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Nijmegen</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">67 statt 325 Fahrzeuge im Feed seit dem vorigen Lauf (−258).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93715601:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Nijmegen</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93715601#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">325 statt 32 Fahrzeuge im Feed seit dem vorigen Lauf (+293).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98195256-fleet.xml</id>
+  <title>Mobility Pulse – Valladolid: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-11-28T22:29:13Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98195256-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98195256#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98195256:Valladolid:1795904953182</id>
+    <title>Valladolid: Flotte geschrumpft in Valladolid</title>
+    <updated>2026-11-28T22:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98195256#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">764 statt 1.762 Fahrzeuge im Feed seit dem vorigen Lauf (−998).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98195256:Valladolid:1795894010734</id>
+    <title>Valladolid: Flotte gewachsen in Valladolid</title>
+    <updated>2026-11-28T19:26:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98195256#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.791 statt 835 Fahrzeuge im Feed seit dem vorigen Lauf (+956).</summary>
+  </entry>
+</feed>

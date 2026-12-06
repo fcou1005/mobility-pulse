@@ -1,0 +1,713 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-06T13:00:43.987Z",
+ "count": 27,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "bird-helsinki",
+   "name": "Bird Helsinki",
+   "location": "Helsinki",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/helsinki/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_city-bikes-tampere",
+   "name": "City bikes",
+   "location": "Tampere",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/city-bikes-tampere",
+   "gbfsHref": null,
+   "company": [
+    "Inurba Mobility"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 61.4985,
+   "lon": 23.7605,
+   "operator": "City bikes"
+  },
+  {
+   "id": "citybikes_citybikes-helsinki",
+   "name": "City bikes",
+   "location": "Helsinki",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/citybikes-helsinki",
+   "gbfsHref": null,
+   "company": [
+    "Helsinki City Transport",
+    "Helsinki Regional Transport",
+    "CityBikeFinland",
+    "Smoove SAS",
+    "Moventia",
+    "Alepa"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 60.1698,
+   "lon": 24.9384,
+   "operator": "City bikes"
+  },
+  {
+   "id": "citybikes_helsinki",
+   "name": "City Bikes Helsinki",
+   "location": "Helsinki",
+   "api": "gbfs",
+   "url": "https://gbfs.theta.fifteen.eu/gbfs/2.2/helsinki/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.hsl.fi/en/citybikes",
+   "operator": "City Bikes",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_kaakau-kotka",
+   "name": "Kaakau",
+   "location": "Kotka",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/kaakau-kotka",
+   "gbfsHref": null,
+   "company": [
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 60.4679,
+   "lon": 26.9452,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "citybikes_kaakau-kouvola",
+   "name": "Kaakau",
+   "location": "Kouvola",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/kaakau-kouvola",
+   "gbfsHref": null,
+   "company": [
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 60.8702,
+   "lon": 26.7031,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "citybikes_kaakau-lappeenranta",
+   "name": "Kaakau",
+   "location": "Lappeenranta",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/kaakau-lappeenranta",
+   "gbfsHref": null,
+   "company": [
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 61.0586,
+   "lon": 28.1862,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "citybikes_kaakau-turku",
+   "name": "Kaakau",
+   "location": "Turku",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/kaakau-turku",
+   "gbfsHref": null,
+   "company": [
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 60.4514,
+   "lon": 22.267,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "donkey_haemeenlinna",
+   "name": "Donkey Republic Hämeenlinna",
+   "location": "Hämeenlinna",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_haemeenlinna/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-hameenlinna/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_hamina",
+   "name": "Donkey Republic Hamina",
+   "location": "Hamina",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_hamina/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-hamina/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_helsinki",
+   "name": "Donkey Republic Helsinki",
+   "location": "Helsinki",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_helsinki/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://donkey.bike/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_hyvinkaa",
+   "name": "Donkey Republic Hyvinkää",
+   "location": "Hyvinkää",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_hyvinkaa/gbfs",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-hyvinkaa/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_iisalmi",
+   "name": "Donkey Republic Iisalmi",
+   "location": "Iisalmi",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_iisalmi/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-iisalmi/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_imatra",
+   "name": "Donkey Republic Imatra",
+   "location": "Imatra",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_imatra/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-imatra/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_kotka",
+   "name": "Donkey Republic Kotka",
+   "location": "Kotka",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_kotka/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-kotka/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_kouvola",
+   "name": "Donkey Republic Kouvola",
+   "location": "Kouvola",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_kouvola/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-kouvola/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_lappeenranta",
+   "name": "Donkey Republic Lappeenranta",
+   "location": "Lappeenranta",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_lappeenranta/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-lappeenranta/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_maentsaelae",
+   "name": "Donkey Republic Mäntsälä",
+   "location": "Mäntsälä",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_maentsaelae/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-mantsala/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_mikkeli",
+   "name": "Donkey Republic Mikkeli",
+   "location": "Mikkeli",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_mikkeli/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_porvoo",
+   "name": "Donkey Republic Porvoo",
+   "location": "Porvoo",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_porvoo/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-porvoo/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_raasepori",
+   "name": "Donkey Republic Raasepori",
+   "location": "Raasepori",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_raasepori/gbfs",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-raasepori/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_riihimaki",
+   "name": "Donkey Republic Riihimäki",
+   "location": "Riihimäki",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_riihimaki/gbfs",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-riihimaki/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_turku",
+   "name": "Donkey Republic Turku",
+   "location": "Turku",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_turku/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-hyvinkaa/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_foli",
+   "name": "Fölläri bikes",
+   "location": "Turku",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/foli",
+   "gbfsHref": "https://stables.donkey.bike/api/public/gbfs/2/donkey_turku/gbfs.json",
+   "company": [
+    "Turku Region Traffic Föli",
+    "DonkeyRepublic Admin ApS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 60.4506,
+   "lon": 22.2666,
+   "operator": "Fölläri bikes"
+  },
+  {
+   "id": "475",
+   "name": "Joe Rauma",
+   "location": "Rauma",
+   "api": "gbfs",
+   "url": "https://joe.rideatom.com/gbfs/v2_2/en/gbfs?id=475",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.joescooter.fi/",
+   "operator": "Joe",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_freebike-lahti",
+   "name": "Mankeli",
+   "location": "Lahti",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/freebike-lahti",
+   "gbfsHref": null,
+   "company": [
+    "freebike"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 60.9846,
+   "lon": 25.6567,
+   "operator": "Mankeli"
+  },
+  {
+   "id": "citybikes_freebike-kuopio",
+   "name": "Vilkku-fillarit",
+   "location": "Kuopio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/freebike-kuopio",
+   "gbfsHref": null,
+   "company": [
+    "freebike"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 62.8923,
+   "lon": 27.6791,
+   "operator": "Vilkku-fillarit"
+  }
+ ]
+}

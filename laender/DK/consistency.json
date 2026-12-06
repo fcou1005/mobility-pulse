@@ -1,0 +1,1 @@
+{"at":1796576807460,"systems":[],"pairs":[{"operator":"Dott","ags":"92239557","a":{"sourceId":"dott-region-h","vehicles":142},"b":{"sourceId":"dott-copenhagen","vehicles":22},"common":0,"idOverlap":0,"posMatch":0,"idsRekeyed":false,"medianDistM":null,"countDiff":0.845,"verdict":"disjoint"}]}

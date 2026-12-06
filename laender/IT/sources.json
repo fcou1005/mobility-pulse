@@ -1,0 +1,2768 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-06T13:19:22.662Z",
+ "count": 143,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "citybikes_alba",
+   "name": "Alba",
+   "location": "Alba",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/alba",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.716667,
+   "lon": 8.083333,
+   "operator": "Alba"
+  },
+  {
+   "id": "amicarnapoli",
+   "name": "Amicarnapoli",
+   "location": "Naples",
+   "api": "gbfs",
+   "url": "https://www.amicarnapoli.it/gbfs/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.amicarnapoli.it",
+   "operator": "Amicarnapoli",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_arbike",
+   "name": "ARbike",
+   "location": "Arezzo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/arbike",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.473333,
+   "lon": 11.87,
+   "operator": "ARbike"
+  },
+  {
+   "id": "citybikes_ascoli-piceno",
+   "name": "Ascoli Piceno",
+   "location": "Ascoli Piceno",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ascoli-piceno",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.85,
+   "lon": 13.583333,
+   "operator": "Ascoli Piceno"
+  },
+  {
+   "id": "citybikes_bici-bolzano",
+   "name": "Bici Bolzano",
+   "location": "Bolzano",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bici-bolzano",
+   "gbfsHref": null,
+   "company": [
+    "Ecospazio Logiss S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.49,
+   "lon": 11.3401,
+   "operator": "Bici"
+  },
+  {
+   "id": "citybikes_bici-perugia",
+   "name": "Bici Perugia",
+   "location": "Perugia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bici-perugia",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.1107168,
+   "lon": 12.3908279,
+   "operator": "Bici"
+  },
+  {
+   "id": "citybikes_bicischio",
+   "name": "BiciSchio",
+   "location": "Schio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicischio",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.7170517,
+   "lon": 11.3597702,
+   "operator": "Bici"
+  },
+  {
+   "id": "citybikes_bicincitta-massa",
+   "name": "Bici in Massa",
+   "location": "Massa",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-massa",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.0146,
+   "lon": 10.1017,
+   "operator": "Bici in"
+  },
+  {
+   "id": "citybikes_bici-in-busto",
+   "name": "Bici in Busto",
+   "location": "Busto Arsizio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bici-in-busto",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.610555,
+   "lon": 8.852062,
+   "operator": "Bici in Busto"
+  },
+  {
+   "id": "citybikes_bici-co",
+   "name": "BICI&CO",
+   "location": "Como",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bici-co",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.8080597,
+   "lon": 9.0851765,
+   "operator": "BICI&CO"
+  },
+  {
+   "id": "citybikes_bicimia",
+   "name": "bicimia",
+   "location": "Brescia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicimia",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.5378,
+   "lon": 10.2173,
+   "operator": "bicimia"
+  },
+  {
+   "id": "citybikes_bicinquartucciu",
+   "name": "BicinQuartucciu",
+   "location": "Quartucciu",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicinquartucciu",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.25043149806156,
+   "lon": 9.179296426489255,
+   "operator": "Bicin"
+  },
+  {
+   "id": "citybikes_bicincitta-acquarica-del-capo",
+   "name": "Bicincittà",
+   "location": "Acquarica del Capo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-acquarica-del-capo",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.9144573,
+   "lon": 18.2450324,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-acquaviva-delle-fonti",
+   "name": "Bicincittà",
+   "location": "Acquaviva delle fonti",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-acquaviva-delle-fonti",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.9303721,
+   "lon": 16.8414374,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-alghero",
+   "name": "Bicincittà",
+   "location": "Alghero",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-alghero",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.5579517,
+   "lon": 8.319294900000001,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-assemini",
+   "name": "Bicincittà",
+   "location": "Assemini",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-assemini",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.28956306007679,
+   "lon": 9.006601555294765,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-borgarello",
+   "name": "Bicincittà",
+   "location": "Borgarello",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-borgarello",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.23963753440171,
+   "lon": 9.136150475640875,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-brancaleone",
+   "name": "Bicincittà",
+   "location": "Brancaleone",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-brancaleone",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 37.9679084,
+   "lon": 16.0757749,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-carrara",
+   "name": "Bicincittà",
+   "location": "Carrara",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-carrara",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.07731805550891,
+   "lon": 10.097172450401331,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-casaletto-spartano",
+   "name": "Bicincittà",
+   "location": "Casaletto Spartano",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-casaletto-spartano",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.1532801,
+   "lon": 15.6211479,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-cisterna-di-latina",
+   "name": "Bicincittà",
+   "location": "Cisterna di Latina",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-cisterna-di-latina",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.5754029,
+   "lon": 12.8284772,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-elmas",
+   "name": "Bicincittà",
+   "location": "Elmas",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-elmas",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.2634329,
+   "lon": 9.0515805,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-ente-parco-del-circeo",
+   "name": "Bicincittà",
+   "location": "Parco Nazionale del Circeo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-ente-parco-del-circeo",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.3151015,
+   "lon": 13.0330782,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-ente-parco-di-montemarcello-magra",
+   "name": "Bicincittà",
+   "location": "Ente Parco Montemarcello Magra",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-ente-parco-di-montemarcello-magra",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.1143897,
+   "lon": 9.9635986,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-ente-parco-san-rossore",
+   "name": "Bicincittà",
+   "location": "Parco naturale Migliarino San Rossore Massaciuccoli",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-ente-parco-san-rossore",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.723826,
+   "lon": 10.339509,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-gaeta",
+   "name": "Bicincittà",
+   "location": "Gaeta",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-gaeta",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.209620965538036,
+   "lon": 13.584335125656139,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-gallipoli",
+   "name": "Bicincittà",
+   "location": "Gallipoli",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-gallipoli",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.0558554,
+   "lon": 17.9925085,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-lavis",
+   "name": "Bicincittà",
+   "location": "Lavis",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-lavis",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.1408423,
+   "lon": 11.1124935,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-livorno",
+   "name": "Bicincittà",
+   "location": "Livorno",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-livorno",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.548473,
+   "lon": 10.3105674,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-mantova",
+   "name": "Bicincittà",
+   "location": "Mantova",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-mantova",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.15866370764634,
+   "lon": 10.783718973016335,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-mezzocorona",
+   "name": "Bicincittà",
+   "location": "Mezzocorona",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-mezzocorona",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.2339047,
+   "lon": 11.1277461,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-mezzolombardo",
+   "name": "Bicincittà",
+   "location": "Mezzolombardo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-mezzolombardo",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.21400260000001,
+   "lon": 11.0967867,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-monserrato",
+   "name": "Bicincittà",
+   "location": "Monserrato",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-monserrato",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.2560191,
+   "lon": 9.1453579,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-montecatini-terme",
+   "name": "Bicincittà",
+   "location": "Montecatini Terme",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-montecatini-terme",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.88362791665083,
+   "lon": 10.764385656591799,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-monza",
+   "name": "Bicincittà",
+   "location": "Monza",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-monza",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.5845001,
+   "lon": 9.2744485,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-morigerati",
+   "name": "Bicincittà",
+   "location": "Morigerati",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-morigerati",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.1422031,
+   "lon": 15.5298525,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-parco-dei-colli-di-bergamo",
+   "name": "Bicincittà",
+   "location": "Parco dei Colli di Bergamo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-parco-dei-colli-di-bergamo",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.72295637032245,
+   "lon": 9.649230073016383,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-parco-molentargius-saline",
+   "name": "Bicincittà",
+   "location": "Parco Naturale Molentargius - Saline",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-parco-molentargius-saline",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.2052545,
+   "lon": 9.146761099999999,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-pizzighettone-formigara",
+   "name": "Bicincittà",
+   "location": "Pizzighettone e Formigara",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-pizzighettone-formigara",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.186748819167434,
+   "lon": 9.778087948479424,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-porto-torres",
+   "name": "Bicincittà",
+   "location": "Porto Torres",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-porto-torres",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.8333682,
+   "lon": 8.402292899999999,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-rivarolo-canavese",
+   "name": "Bicincittà",
+   "location": "Rivarolo Canavese",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-rivarolo-canavese",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.306633,
+   "lon": 7.723242,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-san-donato-milanese",
+   "name": "Bicincittà",
+   "location": "San Donato Milanese",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-san-donato-milanese",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.4092402,
+   "lon": 9.2684867,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-san-michele-alladige",
+   "name": "Bicincittà",
+   "location": "San Michele All'adige",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-san-michele-alladige",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.1878653,
+   "lon": 11.1330423,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-san-teodoro",
+   "name": "Bicincittà",
+   "location": "San Teodoro",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-san-teodoro",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.7722837,
+   "lon": 9.6695458,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-scafati",
+   "name": "Bicincittà",
+   "location": "Scafati",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-scafati",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.7620174,
+   "lon": 14.5363969,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-selargius",
+   "name": "Bicincittà",
+   "location": "Selargius",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-selargius",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.2596768,
+   "lon": 9.1629372,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-siena",
+   "name": "Bicincittà",
+   "location": "Siena",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-siena",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3186,
+   "lon": 11.3306,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-tortoli",
+   "name": "Bicincittà",
+   "location": "Tortolì",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-tortoli",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.92664489852196,
+   "lon": 9.654953570777934,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-treviglio",
+   "name": "Bicincittà",
+   "location": "Treviglio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-treviglio",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.5293372,
+   "lon": 9.591435899999999,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_bicincitta-vicolungo-the-style-outlets",
+   "name": "Bicincittà",
+   "location": "Vicolungo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-vicolungo-the-style-outlets",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.47167229999999,
+   "lon": 8.4633922,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_lecco",
+   "name": "Bicincittà",
+   "location": "Lecco",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/lecco",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.8565698,
+   "lon": 9.397670399999999,
+   "operator": "Bicincittà"
+  },
+  {
+   "id": "citybikes_biella",
+   "name": "Biella",
+   "location": "Biella",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/biella",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.5775,
+   "lon": 8.051111,
+   "operator": "Biella"
+  },
+  {
+   "id": "citybikes_bigi",
+   "name": "BiGi",
+   "location": "Bergamo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bigi",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.695,
+   "lon": 9.67,
+   "operator": "BiGi"
+  },
+  {
+   "id": "citybikes_olbia-bike",
+   "name": "Olbia Bike",
+   "location": "Olbia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/olbia-bike",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.9240543,
+   "lon": 9.4994397,
+   "operator": "Bike"
+  },
+  {
+   "id": "verona-bike",
+   "name": "Verona Bike",
+   "location": "Verona",
+   "api": "gbfs",
+   "url": "https://gbfs.urbansharing.com/bikeverona.it/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bikeverona.it/en",
+   "operator": "Bike",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_monopoli-bike",
+   "name": "Monopoli BIKE",
+   "location": "Monopoli",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/monopoli-bike",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.94519109440738,
+   "lon": 17.311687995336918,
+   "operator": "BIKE"
+  },
+  {
+   "id": "milan-bikemi",
+   "name": "Milan Bikemi",
+   "location": "Milan",
+   "api": "gbfs",
+   "url": "https://gbfs.urbansharing.com/bikemi.com/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bikemi.com/en",
+   "operator": "Bikemi",
+   "priority": 2
+  },
+  {
+   "id": "bird-florence",
+   "name": "Bird Florence",
+   "location": "Florence",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/florence/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-it-torino",
+   "name": "Bird torino",
+   "operator": "Bird",
+   "location": "torino",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/torino/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "bird_direct"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "bird-milan",
+   "name": "Bird Milan",
+   "location": "Milan",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/milan/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-rome",
+   "name": "Bird Rome",
+   "location": "Rome",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/rome/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bicincitta-trieste",
+   "name": "BiTS",
+   "location": "Trieste",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-trieste",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.6495,
+   "lon": 13.7768,
+   "operator": "BiTS"
+  },
+  {
+   "id": "citybikes_brindisi",
+   "name": "BrindisiByBike",
+   "location": "Brindisi",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/brindisi",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.637580319936106,
+   "lon": 17.940774547082572,
+   "operator": "ByBike"
+  },
+  {
+   "id": "citybikes_cagliari",
+   "name": "Cagliari",
+   "location": "Cagliari",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cagliari",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.220817,
+   "lon": 9.121399,
+   "operator": "Cagliari"
+  },
+  {
+   "id": "citybikes_carbonia",
+   "name": "Carbonia",
+   "location": "Carbonia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/carbonia",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.167222,
+   "lon": 8.522222,
+   "operator": "Carbonia"
+  },
+  {
+   "id": "citybikes_cassano-d-adda",
+   "name": "Cassano d'Adda",
+   "location": "Cassano d'Adda",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cassano-d-adda",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.5309616,
+   "lon": 9.5155813,
+   "operator": "Cassano d'Adda"
+  },
+  {
+   "id": "citybikes_castellucchio",
+   "name": "Castellucchio",
+   "location": "Castellucchio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/castellucchio",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.15047821582959,
+   "lon": 10.651202201843262,
+   "operator": "Castellucchio"
+  },
+  {
+   "id": "citybikes_chivasso",
+   "name": "Chivasso",
+   "location": "Chivasso",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/chivasso",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.189765,
+   "lon": 7.888935,
+   "operator": "Chivasso"
+  },
+  {
+   "id": "citybikes_ciclopi",
+   "name": "Ciclopi",
+   "location": "Pisa",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ciclopi",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.7228386,
+   "lon": 10.4016888,
+   "operator": "Ciclopi"
+  },
+  {
+   "id": "citybikes_civitavecchia",
+   "name": "Civitavecchia",
+   "location": "Civitavecchia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/civitavecchia",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.0937524,
+   "lon": 11.7922462,
+   "operator": "Civitavecchia"
+  },
+  {
+   "id": "citybikes_ossola",
+   "name": "Comunità Montana Valli dell'Ossola",
+   "location": "Santa Maria Maggiore - Malesco - Villette",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ossola",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.127196,
+   "lon": 8.499169,
+   "operator": "Comunità Montana Valli dell'Ossola"
+  },
+  {
+   "id": "milan",
+   "name": "Cooltra Milan",
+   "location": "Milan",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/milan/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Cooltra",
+   "priority": 2
+  },
+  {
+   "id": "rome",
+   "name": "Cooltra Rome",
+   "location": "Rome",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/rome/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Cooltra",
+   "priority": 2
+  },
+  {
+   "id": "turin",
+   "name": "Cooltra Turin",
+   "location": "Turin",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/turin/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com/",
+   "operator": "Cooltra",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bicincitta-costa-blu",
+   "name": "Costa Blu",
+   "location": "Montesilvano",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-costa-blu",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.5009,
+   "lon": 14.1282,
+   "operator": "Costa Blu"
+  },
+  {
+   "id": "citybikes_cuneo",
+   "name": "Cuneo",
+   "location": "Cuneo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cuneo",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.384238,
+   "lon": 7.541428,
+   "operator": "Cuneo"
+  },
+  {
+   "id": "citybikes_famose",
+   "name": "Fa.Mo.Se",
+   "location": "Senigallia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/famose",
+   "gbfsHref": null,
+   "company": [
+    "Comuni di Senigallia e Mondolfo",
+    "TIER Mobility SE"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.7603,
+   "lon": 13.1139,
+   "operator": "Dott"
+  },
+  {
+   "id": "citybikes_e-motion-rovereto",
+   "name": "e.motion",
+   "location": "Rovereto",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/e-motion-rovereto",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.88710661061543,
+   "lon": 11.042242751867644,
+   "operator": "e.motion"
+  },
+  {
+   "id": "citybikes_e-motion-trento",
+   "name": "e.motion",
+   "location": "Trento",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/e-motion-trento",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.06643205823519,
+   "lon": 11.122145390351879,
+   "operator": "e.motion"
+  },
+  {
+   "id": "citybikes_enna",
+   "name": "Enna",
+   "location": "Enna",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/enna",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 37.56342572664775,
+   "lon": 14.27973747253418,
+   "operator": "Enna"
+  },
+  {
+   "id": "citybikes_free-bike-sharing",
+   "name": "FRee Bike sharing",
+   "location": "Frosinone",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/free-bike-sharing",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.645081,
+   "lon": 13.342123,
+   "operator": "FRee Bike sharing"
+  },
+  {
+   "id": "citybikes_gimme-bike",
+   "name": "Gimme Bike",
+   "location": "Varese",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/gimme-bike",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.8183902,
+   "lon": 8.823913,
+   "operator": "Gimme Bike"
+  },
+  {
+   "id": "citybikes_goodbike",
+   "name": "GoodBike",
+   "location": "Padova",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/goodbike",
+   "gbfsHref": null,
+   "company": [
+    "Bicincitta Italia S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.4064349,
+   "lon": 11.8767611,
+   "operator": "GoodBike"
+  },
+  {
+   "id": "citybikes_bicincitta-castel-guelfo-the-style-outlets",
+   "name": "Bicincittà",
+   "location": "Castel Guelfo di Bologna",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-castel-guelfo-the-style-outlets",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.4328527,
+   "lon": 11.6750857,
+   "operator": "Gülf - das Gültsteiner Lastenrad"
+  },
+  {
+   "id": "citybikes_pavia-in-bici",
+   "name": "Pavia in bici",
+   "location": "Pavia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/pavia-in-bici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.1847248,
+   "lon": 9.1582069,
+   "operator": "in bici"
+  },
+  {
+   "id": "citybikes_andria",
+   "name": "Andria in Bici",
+   "location": "Andria",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/andria",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.224346932834,
+   "lon": 16.296983922753956,
+   "operator": "in Bici"
+  },
+  {
+   "id": "citybikes_bianzone-in-bici",
+   "name": "Bianzone in Bici",
+   "location": "Bianzone",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bianzone-in-bici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.188197,
+   "lon": 10.109354,
+   "operator": "in Bici"
+  },
+  {
+   "id": "citybikes_tirano-in-bici",
+   "name": "Tirano in Bici",
+   "location": "Tirano",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/tirano-in-bici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.216168,
+   "lon": 10.1696056,
+   "operator": "in Bici"
+  },
+  {
+   "id": "citybikes_notoinbici",
+   "name": "NotoinBici",
+   "location": "Noto",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/notoinbici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 36.889437754839854,
+   "lon": 15.074658393859863,
+   "operator": "inBici"
+  },
+  {
+   "id": "citybikes_lecce",
+   "name": "lecce",
+   "location": "Lecce",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/lecce",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.35040350928062,
+   "lon": 18.177824020385742,
+   "operator": "lecce"
+  },
+  {
+   "id": "lime_bari",
+   "name": "Lime Bari",
+   "location": "Bari",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/bari/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_naples",
+   "name": "Lime Naples",
+   "location": "Naples",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/naples/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_longanoinbici",
+   "name": "LonganoinBici",
+   "location": "Barcellona Pozzo di Gotto",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/longanoinbici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 38.149812517944284,
+   "lon": 15.212116241455078,
+   "operator": "LonganoinBici"
+  },
+  {
+   "id": "citybikes_manerba-in-bici",
+   "name": "Manerba in Bici",
+   "location": "Manerba del Garda",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/manerba-in-bici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.561179,
+   "lon": 10.559406,
+   "operator": "Manerba in Bici"
+  },
+  {
+   "id": "citybikes_mar-e-bici",
+   "name": "Mar e Bici",
+   "location": "Marciana Marina",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/mar-e-bici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.805855,
+   "lon": 10.196514,
+   "operator": "Mar e Bici"
+  },
+  {
+   "id": "citybikes_meglio-in-bici",
+   "name": "Meglio in Bici",
+   "location": "Cernusco sul Naviglio - Pioltello - Carugate",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/meglio-in-bici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.520541,
+   "lon": 9.341984,
+   "operator": "Meglio in Bici"
+  },
+  {
+   "id": "citybikes_bicincitta-cesena",
+   "name": "Mi Muovo in bici",
+   "location": "Cesena",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-cesena",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.1396438,
+   "lon": 12.2464292,
+   "operator": "Mi Muovo in bici"
+  },
+  {
+   "id": "citybikes_bicincitta-imola",
+   "name": "Mi Muovo in bici",
+   "location": "Imola",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-imola",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.3559128,
+   "lon": 11.7161197,
+   "operator": "Mi Muovo in bici"
+  },
+  {
+   "id": "citybikes_bicincitta-modena",
+   "name": "Mi Muovo in bici",
+   "location": "Modena",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-modena",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.647128,
+   "lon": 10.9252269,
+   "operator": "Mi Muovo in bici"
+  },
+  {
+   "id": "citybikes_bicincitta-forli",
+   "name": "Mi Muovo in Bici",
+   "location": "Forlì",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-forli",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.2227398,
+   "lon": 12.0407312,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_bicincitta-san-giovanni-in-persiceto",
+   "name": "Mi Muovo in Bici",
+   "location": "San Giovanni in Persiceto",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-san-giovanni-in-persiceto",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.6405433,
+   "lon": 11.1893053,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_bicincitta-san-lazzaro-di-savena",
+   "name": "Mi Muovo in Bici",
+   "location": "San Lazzaro di Savena",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-san-lazzaro-di-savena",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.4702725,
+   "lon": 11.409399,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_bicincitta-scandiano",
+   "name": "Mi Muovo in Bici",
+   "location": "Scandiano",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-scandiano",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.5982342,
+   "lon": 10.6909273,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_mimuovofe",
+   "name": "Mi Muovo in Bici",
+   "location": "Ferrara",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/mimuovofe",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.8350382,
+   "lon": 11.6240562,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_parma",
+   "name": "Mi Muovo in Bici",
+   "location": "Parma",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/parma",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.801485,
+   "lon": 10.3279036,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_piacenza",
+   "name": "Mi Muovo in Bici",
+   "location": "Piacenza",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/piacenza",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.0473754,
+   "lon": 9.6865813,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_reggio-emilia",
+   "name": "Mi Muovo in Bici",
+   "location": "Reggio Emilia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/reggio-emilia",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.6989932,
+   "lon": 10.6296859,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_rimini",
+   "name": "Mi Muovo in Bici",
+   "location": "Rimini",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/rimini",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.0570817,
+   "lon": 12.5646003,
+   "operator": "Mi Muovo in Bici"
+  },
+  {
+   "id": "citybikes_rietinbici",
+   "name": "Rietinbici",
+   "location": "Rieti",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/rietinbici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.40262397383167,
+   "lon": 12.86099910736084,
+   "operator": "nbici"
+  },
+  {
+   "id": "citybikes_jesinbici",
+   "name": "JesinBici",
+   "location": "Jesi",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/jesinbici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.522601,
+   "lon": 13.244448,
+   "operator": "nBici"
+  },
+  {
+   "id": "citybikes_nextbike-bergamo",
+   "name": "nextbike Bergamo",
+   "location": "Bergamo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-bergamo",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.6986,
+   "lon": 9.67567,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_nomago-gorizia",
+   "name": "GO2GO - Gorizia",
+   "location": "Gorizia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nomago-gorizia",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.9469,
+   "lon": 13.6208,
+   "operator": "nextbike"
+  },
+  {
+   "id": "nextbike_fa",
+   "name": "Fa.Mo.Se",
+   "location": "Senigallia, IT",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_fa/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.comune.senigallia.an.it/aree-tematiche/mobilita/bike-sharing-fa-mo-se/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ib",
+   "name": "nextbike Bergamo",
+   "location": "Bergamo",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ib/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.it/bergamo/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_novara",
+   "name": "Novara",
+   "location": "Novara",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/novara",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.44574,
+   "lon": 8.622165,
+   "operator": "Novara"
+  },
+  {
+   "id": "citybikes_parkinbici",
+   "name": "Parkinbici",
+   "location": "Parco Nazionale del Gargano",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/parkinbici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 41.7817081,
+   "lon": 15.8516421,
+   "operator": "Parkinbici"
+  },
+  {
+   "id": "citybikes_pinerolo",
+   "name": "Pinerolo",
+   "location": "Pinerolo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/pinerolo",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.8850256,
+   "lon": 7.3499953,
+   "operator": "Pinerolo"
+  },
+  {
+   "id": "citybikes_bicincitta-pista",
+   "name": "PisTA!",
+   "location": "Taranto",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-pista",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 40.4351,
+   "lon": 17.2096,
+   "operator": "PisTA!"
+  },
+  {
+   "id": "citybikes_pordenone",
+   "name": "Pordenone",
+   "location": "Pordenone",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/pordenone",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.94790101663391,
+   "lon": 12.674491020251475,
+   "operator": "Pordenone"
+  },
+  {
+   "id": "citybikes_portofino-park-and-bike",
+   "name": "Portofino Park and Bike",
+   "location": "Santa Margherita Ligure - Portofino - Camogli",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/portofino-park-and-bike",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.335084,
+   "lon": 9.211264,
+   "operator": "Portofino Park and Bike"
+  },
+  {
+   "id": "citybikes_prata-camportaccio",
+   "name": "Prata Camportaccio",
+   "location": "Prata Camportaccio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/prata-camportaccio",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.3042146,
+   "lon": 9.3964914,
+   "operator": "Prata Camportaccio"
+  },
+  {
+   "id": "citybikes_saluzzo",
+   "name": "Saluzzo",
+   "location": "Saluzzo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/saluzzo",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.6445404,
+   "lon": 7.492735499999999,
+   "operator": "Saluzzo"
+  },
+  {
+   "id": "citybikes_savigliano",
+   "name": "Savigliano",
+   "location": "Savigliano",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/savigliano",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.6470327,
+   "lon": 7.662463499999999,
+   "operator": "Savigliano"
+  },
+  {
+   "id": "citybikes_savona",
+   "name": "Savona",
+   "location": "Savona",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/savona",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.29516444397244,
+   "lon": 8.463126708984431,
+   "operator": "Savona"
+  },
+  {
+   "id": "citybikes_scegli-in-bici",
+   "name": "Scegli in Bici",
+   "location": "Cremona",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/scegli-in-bici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.134914104864116,
+   "lon": 10.0222648619018,
+   "operator": "Scegli in Bici"
+  },
+  {
+   "id": "citybikes_sellero",
+   "name": "Sellero",
+   "location": "Sellero",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/sellero",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.06304765446406,
+   "lon": 10.353434085845947,
+   "operator": "Sellero"
+  },
+  {
+   "id": "citybikes_bicincitta-monteriggioni",
+   "name": "Sipedala",
+   "location": "Monteriggioni",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bicincitta-monteriggioni",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3896,
+   "lon": 11.2236,
+   "operator": "Sipedala"
+  },
+  {
+   "id": "citybikes_sondrio",
+   "name": "Sondrio",
+   "location": "Sondrio",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/sondrio",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.1698583,
+   "lon": 9.8787674,
+   "operator": "Sondrio"
+  },
+  {
+   "id": "citybikes_speziainbici",
+   "name": "Speziainbici",
+   "location": "La Spezia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/speziainbici",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.1024504,
+   "lon": 9.824082599999999,
+   "operator": "Speziainbici"
+  },
+  {
+   "id": "citybikes_terni",
+   "name": "Terni",
+   "location": "Terni",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/terni",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.5636168,
+   "lon": 12.6426604,
+   "operator": "Terni"
+  },
+  {
+   "id": "citybikes_tigullionbike",
+   "name": "Tigullionbike",
+   "location": "Sestri Levante - Lavagna",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/tigullionbike",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.272554,
+   "lon": 9.395714,
+   "operator": "Tigullionbike"
+  },
+  {
+   "id": "citybikes_tradate",
+   "name": "Tradate",
+   "location": "Tradate",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/tradate",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.70938576720161,
+   "lon": 8.915993391601548,
+   "operator": "Tradate"
+  },
+  {
+   "id": "citybikes_treviso",
+   "name": "Treviso",
+   "location": "Treviso",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/treviso",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.6669011,
+   "lon": 12.243039,
+   "operator": "Treviso"
+  },
+  {
+   "id": "citybikes_udine",
+   "name": "Udine",
+   "location": "Udine",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/udine",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.0710668,
+   "lon": 13.2345794,
+   "operator": "Udine"
+  },
+  {
+   "id": "citybikes_ugento",
+   "name": "Ugento",
+   "location": "Ugento",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ugento",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 39.9273518,
+   "lon": 18.1582962,
+   "operator": "Ugento"
+  },
+  {
+   "id": "citybikes_ustica",
+   "name": "Ustica",
+   "location": "Ustica",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ustica",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 38.7031179,
+   "lon": 13.1682675,
+   "operator": "Ustica"
+  },
+  {
+   "id": "citybikes_venezia",
+   "name": "Venezia",
+   "location": "Venezia",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/venezia",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.4408474,
+   "lon": 12.3155151,
+   "operator": "Venezia"
+  },
+  {
+   "id": "citybikes_vercelli",
+   "name": "Vercelli",
+   "location": "Vercelli",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/vercelli",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.32022720000001,
+   "lon": 8.418573499999999,
+   "operator": "Vercelli"
+  },
+  {
+   "id": "citybikes_we-love-bike",
+   "name": "We Love bike",
+   "location": "Lodi",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/we-love-bike",
+   "gbfsHref": null,
+   "company": [
+    "Comunicare S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.3097228,
+   "lon": 9.503715999999999,
+   "operator": "We Love bike"
+  },
+  {
+   "id": "citybikes_zena-by-bike",
+   "name": "Zena By Bike",
+   "location": "Genova",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/zena-by-bike",
+   "gbfsHref": null,
+   "company": [
+    "Bicincitta Italia S.r.l."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.40430089372731,
+   "lon": 8.92908986230462,
+   "operator": "Zena By Bike"
+  },
+  {
+   "id": "zeus_anzio",
+   "name": "Zeus Anzio",
+   "location": "Anzio",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/anzio/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com/",
+   "operator": "Zeus",
+   "priority": 2
+  },
+  {
+   "id": "zeus_augusta",
+   "name": "Zeus Augusta",
+   "location": "Augusta",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/augusta/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com",
+   "operator": "Zeus",
+   "priority": 2
+  },
+  {
+   "id": "zeus_mazara",
+   "name": "Zeus Mazara",
+   "location": "Mazara",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/mazara/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com/",
+   "operator": "Zeus",
+   "priority": 2
+  }
+ ]
+}

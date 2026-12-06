@@ -1,0 +1,1 @@
+{"at":1796576673743,"days":7,"sources":{"27":{"runs":512,"live":137,"delayed":0,"stale":0,"err":375,"latencyAvg":1004,"days":8},"citybikes_sixt-riga":{"runs":512,"live":511,"delayed":0,"stale":0,"err":1,"latencyAvg":408,"days":8},"nextbike_lv":{"runs":512,"live":511,"delayed":0,"stale":0,"err":1,"latencyAvg":1291,"days":8}}}

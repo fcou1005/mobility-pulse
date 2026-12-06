@@ -1,0 +1,1 @@
+{"version":1,"month":"2026-12","fields":["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"],"events":[[1796169486376,"collect","MEVO","92024437",54.34827,18.47887,5,{"ebike":5}],[1796420796237,"deploy","MEVO","92024437",54.34834,18.65391,6,{"ebike":6}],[1796431849505,"collect","MEVO","96578419",54.49964,18.5323,9,{"bike":7,"ebike":2}]],"updatedAt":1796431849505}

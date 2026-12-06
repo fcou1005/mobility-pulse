@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08317096.xml</id>
+  <title>Mobility Pulse – Offenburg</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-11-30T16:13:26Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08317096.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08317096#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08317096:-:1796055206745</id>
+    <title>ÖPNV in Offenburg gestört</title>
+    <updated>2026-11-30T16:13:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08317096#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 300 Halte mit Echtzeit aus, 51 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 265 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08317096:-:1795881691181</id>
+    <title>ÖPNV in Offenburg gestört</title>
+    <updated>2026-11-28T16:01:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08317096#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 198 Halte mit Echtzeit aus, 58 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 271 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08317096:-:1795870875036</id>
+    <title>ÖPNV in Offenburg gestört</title>
+    <updated>2026-11-28T13:01:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08317096#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 13 und 14 Uhr fielen 0 % der 164 Halte mit Echtzeit aus, 58 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 271 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08317096:-:1795785598715</id>
+    <title>ÖPNV in Offenburg gestört</title>
+    <updated>2026-11-27T13:19:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08317096#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 13 und 14 Uhr fielen 1 % der 302 Halte mit Echtzeit aus, 54 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 260 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94790234-fleet.xml</id>
+  <title>Mobility Pulse – Ajaccio: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-02T00:20:58Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94790234-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94790234#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94790234:Bird:1796170858932</id>
+    <title>Bird: Flotte gewachsen in Ajaccio</title>
+    <updated>2026-12-02T00:20:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94790234#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94790234:Bird:1796169486457</id>
+    <title>Bird: Flotte geschrumpft in Ajaccio</title>
+    <updated>2026-12-01T23:58:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94790234#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 99 Fahrzeuge im Feed seit dem vorigen Lauf (−68).</summary>
+  </entry>
+</feed>

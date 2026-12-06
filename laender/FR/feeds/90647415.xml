@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90647415.xml</id>
+  <title>Mobility Pulse – Toulouse</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-04T16:39:49Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90647415.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90647415#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90647415:V%C3%A9l%C3%94:1796402389320</id>
+    <title>VélÔ: Flotte gewachsen in Toulouse</title>
+    <updated>2026-12-04T16:39:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90647415#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2.156 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+2.156).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90647415:V%C3%A9l%C3%94:1796401118486</id>
+    <title>VélÔ: Flotte geschrumpft in Toulouse</title>
+    <updated>2026-12-04T16:18:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90647415#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 2.389 Fahrzeuge im Feed seit dem vorigen Lauf (−2.389).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90647415:-:1796361386939</id>
+    <title>Nachfrage in Toulouse deutlich über Plan (+56 %)</title>
+    <updated>2026-12-04T05:16:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90647415#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.867 Fahrtbeginne statt geplant 1.193 (+56 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90647415:V%C3%A9l%C3%94:1796224241408</id>
+    <title>VélÔ: Flotte gewachsen in Toulouse</title>
+    <updated>2026-12-02T15:10:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90647415#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2.603 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+2.603).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90647415:V%C3%A9l%C3%94:1796222935325</id>
+    <title>VélÔ: Flotte geschrumpft in Toulouse</title>
+    <updated>2026-12-02T14:48:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90647415#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 2.737 Fahrzeuge im Feed seit dem vorigen Lauf (−2.737).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90647415:Citiz:1796141873933</id>
+    <title>Citiz: Preise geändert</title>
+    <updated>2026-12-01T16:17:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90647415#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle citiz_occitanie); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

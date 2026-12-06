@@ -1,0 +1,1205 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-06T12:59:32.087Z",
+ "count": 55,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "zem_ch",
+   "name": "2EM Car Sharing",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/zem_ch/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.2em.ch",
+   "operator": "2EM Car Sharing",
+   "priority": 2
+  },
+  {
+   "id": "bird-basel",
+   "name": "Bird Basel",
+   "location": "Basel",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/basel/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-biel",
+   "name": "Bird Biel",
+   "location": "Biel",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/biel/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-bulle",
+   "name": "Bird Bulle",
+   "location": "Bulle",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/bulle/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-grenchen",
+   "name": "Bird Grenchen",
+   "location": "Grenchen",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/grenchen/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-kloten",
+   "name": "Bird Kloten",
+   "location": "Kloten",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/kloten/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-schaffhausen",
+   "name": "Bird Schaffhausen",
+   "location": "Schaffhausen",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/schaffhausen/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-uster",
+   "name": "Bird Uster",
+   "location": "Uster",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/uster/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-winterthur",
+   "name": "Bird Winterthur",
+   "location": "Winterthur",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/winterthur/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-zurich",
+   "name": "Bird Zurich",
+   "location": "Zurich",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/zurich/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bolt_basel",
+   "name": "Bolt Technology OÜ",
+   "location": "Basel",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_basel/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "bolt_zurich",
+   "name": "Bolt Technology OÜ",
+   "location": "Zurich",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/bolt_zurich/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "carvelo2go_ch",
+   "name": "carvelo eCargo-Bike Sharing",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/carvelo2go_ch/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.carvelo.ch",
+   "operator": "carvelo eCargo-Bike Sharing",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_neuchatelroule",
+   "name": "Neuchâtelroule",
+   "location": "Neuchâtel",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/neuchatelroule",
+   "gbfsHref": "https://stables.donkey.bike/api/public/gbfs/2/donkey_neuchatel/gbfs.json",
+   "company": [
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.9916,
+   "lon": 6.9269,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "citybikes_regivelo-kreuzlingen",
+   "name": "Regivelo",
+   "location": "Kreuzlingen",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/regivelo-kreuzlingen",
+   "gbfsHref": "https://stables.donkey.bike/api/public/gbfs/2/donkey_kreuzlingen/gbfs.json",
+   "company": [
+    "Regivelo",
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.646,
+   "lon": 9.1716,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "citybikes_thun",
+   "name": "Donkey Republic Thun",
+   "location": "Thun",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/thun",
+   "gbfsHref": "https://stables.donkey.bike/api/public/gbfs/2/donkey_thun/gbfs.json",
+   "company": [
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.7576,
+   "lon": 7.6287,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "citybikes_velopartage-geneve",
+   "name": "VéloPartage",
+   "location": "Genève",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velopartage-geneve",
+   "gbfsHref": "https://stables.donkey.bike/api/public/gbfs/2/donkey_ge/gbfs.json",
+   "company": [
+    "Genèveroule",
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.2021,
+   "lon": 6.1457,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "citybikes_yverdon-les-bains",
+   "name": "Donkey Republic Yverdon-les-Bains",
+   "location": "Yverdon-les-Bains",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/yverdon-les-bains",
+   "gbfsHref": "https://stables.donkey.bike/api/public/gbfs/2/donkey_yverdon-les-bains/gbfs.json",
+   "company": [
+    "Donkey Republic"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.7788,
+   "lon": 6.6414,
+   "operator": "Donkey Republic"
+  },
+  {
+   "id": "donkey_ge",
+   "name": "Donkey Republic Geneva",
+   "location": "Geneva",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_ge/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-geneva/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_kreuzlingen",
+   "name": "Donkey Republic Kreuzlingen",
+   "location": "Kreuzlingen",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_kreuzlingen/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-kreuzlingen/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_neuchatel",
+   "name": "Donkey Republic Neuchâtel",
+   "location": "Neuchâtel",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_neuchatel/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-neuchatel/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_sion",
+   "name": "Donkey Republic Sion",
+   "location": "Sion",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_sion/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-sion/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_thun",
+   "name": "Donkey Republic Thun",
+   "location": "Thun",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_thun/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-thun/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_yverdon-les-bains",
+   "name": "Donkey Republic Yverdon-les-Bains",
+   "location": "Yverdon Les Bains",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_yverdon-les-bains/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-yverdon-les-bains/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "epfl_lausanne",
+   "name": "Donkey EPFL - Lausanne",
+   "location": "Lausanne",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/epfl_lausanne/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "dott-basel",
+   "name": "Dott Basel",
+   "location": "Basel",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/basel/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-romanshorn",
+   "name": "Dott Romanshorn",
+   "location": "Romanshorn",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/romanshorn/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-rorschach",
+   "name": "Dott Rorschach",
+   "location": "Rorschach",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/rorschach/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-st.-gallen",
+   "name": "Dott St. Gallen",
+   "location": "St. Gallen",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/st.-gallen/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-zurich",
+   "name": "Dott Zurich",
+   "location": "Zurich",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/zurich/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "edrivecarsharing_ch",
+   "name": "edrive carsharing",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/edrivecarsharing_ch/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.edrivecarsharing.ch/",
+   "operator": "edrive carsharing",
+   "priority": 2
+  },
+  {
+   "id": "lime_basel",
+   "name": "Lime Basel",
+   "location": "Basel",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/lime_basel/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_opfikon",
+   "name": "Lime Opfikon",
+   "location": "Opfikon",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/opfikon/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_uster",
+   "name": "Lime Uster",
+   "location": "Uster",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/lime_uster/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_wetzikon",
+   "name": "Lime Wetzikon",
+   "location": "Wetzikon",
+   "api": "gbfs",
+   "url": "https://gbfs.prod.sharedmobility.ch/v2/gbfs/lime_wetzikon/gbfs",
+   "versions": [
+    "2.3"
+   ],
+   "auth": {
+    "type": "2",
+    "param": "Authorization",
+    "info": "https://github.com/SFOE/sharedmobility/blob/main/Access%20the%20data.md"
+   },
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "disabled": "Zugangsdaten erforderlich (2)",
+   "priority": 2
+  },
+  {
+   "id": "lime_winterthur",
+   "name": "Lime Winterthur",
+   "location": "Winterthur",
+   "api": "gbfs",
+   "url": "https://gbfs.prod.sharedmobility.ch/v2/gbfs/lime_winterthur/gbfs",
+   "versions": [
+    "2.3"
+   ],
+   "auth": {
+    "type": "2",
+    "param": "Authorization",
+    "info": "https://github.com/SFOE/sharedmobility/blob/main/Access%20the%20data.md"
+   },
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "disabled": "Zugangsdaten erforderlich (2)",
+   "priority": 2
+  },
+  {
+   "id": "lime_zug",
+   "name": "Lime Zug",
+   "location": "Zug",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/zug/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_zurich",
+   "name": "Lime Zurich",
+   "location": "Zurich",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/lime_zurich/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "mobility_ch",
+   "name": "Mobility",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/mobility_ch/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility.ch",
+   "operator": "Mobility",
+   "priority": 2
+  },
+  {
+   "id": "mybuxi_ch",
+   "name": "MyBuxi",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/mybuxi_ch/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://mybuxi.ch/",
+   "operator": "MyBuxi",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ch",
+   "name": "nextbike Switzerland",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ch/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.ch/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ms",
+   "name": "invia BikeShare",
+   "location": "Chur",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ms/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mooinz.ch/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_pickebike-aubonne",
+   "name": "PickeBike Aubonne",
+   "location": "Aubonne",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/pickebike-aubonne",
+   "gbfsHref": "https://gbfs.prod.sharedmobility.ch/v2/gbfs/pickebike_aubonne/gbfs",
+   "company": [
+    "PickeBike"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.4949,
+   "lon": 6.3963,
+   "operator": "PickeBike"
+  },
+  {
+   "id": "citybikes_pickebike-basel",
+   "name": "PickeBike Basel",
+   "location": "Basel",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/pickebike-basel",
+   "gbfsHref": "https://gbfs.prod.sharedmobility.ch/v2/gbfs/pickebike_basel/gbfs",
+   "company": [
+    "PickeBike"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.5579,
+   "lon": 7.5902,
+   "operator": "PickeBike"
+  },
+  {
+   "id": "citybikes_pickebike-fribourg",
+   "name": "PickeBike Fribourg",
+   "location": "Fribourg",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/pickebike-fribourg",
+   "gbfsHref": "https://gbfs.prod.sharedmobility.ch/v2/gbfs/pickebike_fribourg/gbfs",
+   "company": [
+    "PickeBike"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.8039,
+   "lon": 7.1505,
+   "operator": "PickeBike"
+  },
+  {
+   "id": "pickebike_aubonne",
+   "name": "PickeBike Aubonne",
+   "location": "Aubonne",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/pickebike_aubonne/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.pickebike.ch/de/",
+   "operator": "PickeBike",
+   "priority": 2
+  },
+  {
+   "id": "pickebike_basel",
+   "name": "PickeBike Basel",
+   "location": "Basel",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/pickebike_basel/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.pickebike.ch/de/",
+   "operator": "PickeBike",
+   "priority": 2
+  },
+  {
+   "id": "pickebike_fribourg",
+   "name": "PickeBike Fribourg",
+   "location": "Fribourg",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/pickebike_fribourg/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.pickebike.ch/de/",
+   "operator": "PickeBike",
+   "priority": 2
+  },
+  {
+   "id": "publibike",
+   "name": "PubliBike",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.publibike.ch/v1/gbfs/v2/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.publibike.ch",
+   "operator": "PubliBike",
+   "priority": 2
+  },
+  {
+   "id": "quickrent.ch",
+   "name": "QuickRent",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://quickrent.ch/sbb/api/v1/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.quickrent.ch/",
+   "operator": "QuickRent",
+   "priority": 2
+  },
+  {
+   "id": "share_birrer_ch",
+   "name": "Share Birrer",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://www.share-birrer.ch/gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.share-birrer.ch/",
+   "operator": "Share Birrer",
+   "priority": 2
+  },
+  {
+   "id": "sharedmobility.ch",
+   "name": "sharedmobility.ch",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://www.sharedmobility.ch/gbfs.json",
+   "versions": [
+    "2.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.sharedmobility.ch/info",
+   "operator": "sharedmobility.ch",
+   "priority": 3,
+   "aggregator": true
+  },
+  {
+   "id": "sponti",
+   "name": "Sponti-Car",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://gbfs.prod.sharedmobility.ch/v2/gbfs/sponti/gbfs",
+   "versions": [
+    "2.3"
+   ],
+   "auth": {
+    "type": "2",
+    "param": "Authorization",
+    "info": "https://github.com/SFOE/sharedmobility/blob/main/Access%20the%20data.md"
+   },
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.sponti-car.ch/en/sponti-car-locations/",
+   "operator": "Sponti-Car",
+   "disabled": "Zugangsdaten erforderlich (2)",
+   "priority": 2
+  },
+  {
+   "id": "velospot_ch",
+   "name": "Velospot",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/velospot_ch/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velospot.info/customer/public",
+   "operator": "Velospot",
+   "priority": 2
+  },
+  {
+   "id": "voi_ch",
+   "name": "Voi Switzerland",
+   "location": "Switzerland",
+   "api": "gbfs",
+   "url": "https://api.mobidata-bw.de/sharing/gbfs/v3/voi_ch/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  }
+ ]
+}

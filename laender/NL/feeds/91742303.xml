@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91742303.xml</id>
+  <title>Mobility Pulse – Amsterdam</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-06T13:20:51Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91742303.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796563251174</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Amsterdam</title>
+    <updated>2026-12-06T13:20:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.100 statt 1.831 Fahrzeuge im Feed seit dem vorigen Lauf (−731).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.831 statt 1.091 Fahrzeuge im Feed seit dem vorigen Lauf (+740).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Amsterdam</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">771 statt 1.681 Fahrzeuge im Feed seit dem vorigen Lauf (−910).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.681 statt 803 Fahrzeuge im Feed seit dem vorigen Lauf (+878).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.720 statt 770 Fahrzeuge im Feed seit dem vorigen Lauf (+950).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">976 statt 741 Fahrzeuge im Feed seit dem vorigen Lauf (+235).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796113764153</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Amsterdam</title>
+    <updated>2026-12-01T08:29:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">431 statt 623 Fahrzeuge im Feed seit dem vorigen Lauf (−192).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796112389075</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Amsterdam</title>
+    <updated>2026-12-01T08:06:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">623 statt 993 Fahrzeuge im Feed seit dem vorigen Lauf (−370).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.751 statt 881 Fahrzeuge im Feed seit dem vorigen Lauf (+870).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.889 statt 1.409 Fahrzeuge im Feed seit dem vorigen Lauf (+480).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.844 statt 1.295 Fahrzeuge im Feed seit dem vorigen Lauf (+549).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Amsterdam</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">712 statt 1.565 Fahrzeuge im Feed seit dem vorigen Lauf (−853).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91742303:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Amsterdam</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.565 statt 544 Fahrzeuge im Feed seit dem vorigen Lauf (+1.021).</summary>
+  </entry>
+</feed>

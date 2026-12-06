@@ -1,0 +1,1 @@
+{"schemaVersion":"1.12","ags":"91183244","at":1796576716139,"feedAt":1796576785000,"aheadMin":70,"license":"CC BY 4.0","attribution":"Echtzeit, Fahrplan und Haltestellen: Renfe Cercanías (data.renfe.com, CC BY 4.0)","fields":["linie","art","verspaetung_s","weg","ausgefallene_halte","ziel","halte","quelle"],"trips":[],"names":[],"ausfall":null}

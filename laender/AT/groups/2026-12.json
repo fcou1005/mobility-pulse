@@ -1,0 +1,1 @@
+{"version":1,"month":"2026-12","fields":["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"],"events":[[1796190835091,"deploy","nextbike","93272509",47.80697,16.27237,6,{"ebike":2,"bike":4}],[1796458973052,"collect","nextbike","97667185",48.20425,16.3518,5,{"ebike":5}]],"updatedAt":1796458973052}

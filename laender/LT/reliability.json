@@ -1,0 +1,1 @@
+{"at":1796576713215,"days":7,"sources":{"citybikes_vilnius-cyclocity":{"runs":512,"live":472,"delayed":38,"stale":2,"err":0,"latencyAvg":419,"days":8},"vilnius":{"runs":512,"live":0,"delayed":0,"stale":511,"err":1,"latencyAvg":726,"days":8}}}
