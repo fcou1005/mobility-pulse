@@ -126,5 +126,9 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
   assert(d7?.mask === (7 << 10) && d7.vh === 240 && d7.share === 0.8, `stundenweise: 10–12 Uhr mit 20 % → 240 Fahrzeugstunden fehlen, Anteil 0,8 (${JSON.stringify(d7)})`);
   assert(!g.some(x => x.op === 'Klein') && !g.some(x => x.op === 'Roller') && !g.some(x => x.day <= day(3)), 'nicht: Anbieter unter 20 Fahrzeugen, Rückgang auf 62 %, Tage ohne drei Bezugstage');
   assert(!FC.dataGaps(docs, { today: day(7) }).some(x => x.day === day(8)), 'Tage nach heute zählen nicht');
+  // anhaltender Ausfall (RegioRad Stuttgart seit 2.12.2026): Bezug aus den Tagen davor mit ersetzten Ausfallstunden, sonst wäre er ab Tag 4 weg
+  const long = Array.from({ length: 12 }, (_, i) => ({ day: day(i + 1), obsP: full(60), groups: i >= 4 ? {} : { 'A|Rad|bike': { vmin: full(100 * 60) } } }));
+  const gl = FC.dataGaps(long, { today: day(12) }).filter(x => x.scope === 'DE');
+  assert(gl.length === 8 && gl.every(x => x.mask === 0xffffff) && gl[0].day === day(5) && gl[7].day === day(12), `anhaltender Ausfall bleibt sichtbar: Tage 5–12 ganztags (${gl.map(x => x.day.slice(8)).join(',')})`);
 }
 console.log(`\n${ok} ok, ${bad} Fehler`); if (bad) process.exitCode = 1;
