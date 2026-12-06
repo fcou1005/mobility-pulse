@@ -103,7 +103,7 @@ export async function run(ctx) {
           if (io.left() <= 0) break;
           const res = await VS.scanVenue(v, auto[v.id], io), id = `auto:${v.id}`;
           auto[v.id] = res.state;
-          if (res.rows.length) { const dayStart = CX.berlinUtc(T.dayOf(now), 0, 0); rows = [...res.rows.filter(x => x[2] >= dayStart), ...rows.filter(x => !(String(x[0]).startsWith(`${id}|`) && x[2] >= now))]; }
+          if (res.rows.length || res.read) { const dayStart = CX.berlinUtc(T.dayOf(now), 0, 0); rows = [...res.rows.filter(x => x[2] >= dayStart), ...rows.filter(x => !(String(x[0]).startsWith(`${id}|`) && x[2] >= now))]; }
           slines.push(`${v.name} ${res.state.n || res.state.err}`);
         }
         for (const k of Object.keys(auto)) if (!venues.some(v => v.id === k)) delete auto[k]; // Ort nicht mehr in Wikidata: Stand weg

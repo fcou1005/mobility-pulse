@@ -60,4 +60,12 @@ assert(r2.rows.length === 1 && seen.join() === 'https://z.example/agenda' && r2.
 seen.length = 0; const r3 = await VS.scanVenue(venues[2], null, io(0));
 assert(!r3.rows.length && r3.state.n === 0 && /Zeit/.test(r3.state.err) && !seen.length, 'Scanner: ohne Zeitbudget kein Abruf, Stand mit Grund');
 const r4 = await VS.scanVenue({ ...venues[2], web: 'https://none.example/' }, null, io());
-assert(!r4.rows.length && /HTTP 404/.test(r4.state.err), `Scanner: Startseite nicht erreichbar → Grund im Stand (${r4.state.err})`);
+assert(!r4.rows.length && /HTTP 404/.test(r4.state.err) && !r4.read, `Scanner: Startseite nicht erreichbar → Grund im Stand, alte Termine bleiben (${r4.state.err})`);
+pages['https://e.example/'] = '<html>Willkommen</html>'; const r5 = await VS.scanVenue({ ...venues[2], web: 'https://e.example/' }, { at: now - 86400e3, url: 'https://e.example/x', how: 'ld', n: 3, foundAt: now - 86400e3 }, io());
+assert(r5.read && !r5.rows.length && r5.state.n === 0, 'Scanner: Seite gelesen, keine Termine mehr → read (frühere Termine des Orts fallen weg)');
+
+// 6.12.2026 abends (erster Lauf): Vereinskalender (Wankdorf) mit Auswärtsspielen ohne Ort, Google-Kalender „private-…“, HTML-Entitäten im Namen
+const ics = 'BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Servette - YB\r\nDTSTART:20261220T143000Z\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nSUMMARY:Konzert &amp; Show\r\nLOCATION:Stadion Wankdorf\r\nDTSTART:20261221T190000Z\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+assert(VS.icsItems(ics, today, true).map(e => e.name).join() === 'Konzert & Show' && VS.icsItems(ics, today).length === 2, 'Stadion: Kalendertermine nur mit Ort (Auswärtsspiele ohne Ort entfallen), Entitäten aufgelöst');
+assert(VS.calLinks(htmlTree('<a href="https://www.google.com/calendar/ical/x%40group.calendar.google.com/private-8f93/basic.ics">Kalender</a><a href="/public.ics">ICS</a>'), 'https://v.example/').join() === 'https://v.example/public.ics', 'geheime Kalender-Adressen (private-…) werden nicht gelesen');
+assert(VS.pageItems(`<script type="application/ld+json">${JSON.stringify({ '@type': 'Event', name: 'Karol G &#8211; Tropitour', startDate: '2026-12-20' })}</script>`, 'https://v.example/', { today }).items[0]?.name === 'Karol G – Tropitour', 'schema.org-Namen: HTML-Entitäten aufgelöst');
