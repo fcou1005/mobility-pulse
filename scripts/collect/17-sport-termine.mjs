@@ -62,6 +62,17 @@ export async function run(ctx) {
       let venues = Array.isArray(prev?.venues) ? prev.venues : [], venuesAt = prev?.venuesAt ?? null, venuesTriedAt = prev?.venuesTriedAt ?? null, rows = Array.isArray(prev?.events) && prev.version >= 2 ? prev.events : [];
       const fetched = { ...(prev?.version >= 2 ? prev.fetched || {} : {}) }, robots = { ...(prev?.robots || {}) }, V = CX.VENUES, wd = process.env.WIKIDATA_URL ?? 'https://query.wikidata.org/sparql';
       const get = async (url, ms, accept = 'application/json') => { const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), ms); try { return await fetch(url, { headers: { 'User-Agent': UA, accept }, signal: ctrl.signal, redirect: 'follow' }); } finally { clearTimeout(tm); } };
+      // Text mit Zeitlimit für Kopf und Inhalt und Größengrenze (6.12.2026: vorher lief das Limit nur bis zu den Kopfzeilen – eine Seite, die den Inhalt
+      // nicht zu Ende schickt, hielt den Lauf an)
+      const getText = async (url, ms, accept, max = VS.SCAN.maxBytes) => {
+        const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), ms);
+        try {
+          const r = await fetch(url, { headers: { 'User-Agent': UA, accept }, signal: ctrl.signal, redirect: 'follow' }); if (!r.ok) { r.body?.cancel().catch(() => {}); return { ok: false, status: r.status, text: '' }; }
+          const dec = new TextDecoder(); let text = '';
+          for await (const part of r.body) { text += dec.decode(part, { stream: true }); if (text.length >= max) { ctrl.abort(); break; } }
+          return { ok: true, status: r.status, text: text.slice(0, max) };
+        } finally { clearTimeout(tm); }
+      };
       // Orte je Land (lib/pulse-venue-scan.js venueQuery, 6.12.2026: vorher nur Deutschland); nach einem Fehlschlag erst nach VS.SCAN.venueRetryH Stunden neu
       if (wd && (!venuesAt || now - venuesAt > V.refreshDays * 86400e3) && !(venuesTriedAt && now - venuesTriedAt < VS.SCAN.venueRetryH * 3600e3)) {
         venuesTriedAt = now;
@@ -78,10 +89,10 @@ export async function run(ctx) {
         if (Date.now() - t0 > 60e3) break;
         const u = new URL(q.url), host = u.origin;
         try {
-          if (!robots[host] || now - robots[host].at > 7 * 86400e3) { let txt = ''; try { const r = await get(`${host}/robots.txt`, 10e3, 'text/plain'); if (r.ok) txt = (await r.text()).slice(0, 20e3); } catch { /* ohne robots.txt: erlaubt */ } robots[host] = { at: now, txt }; }
+          if (!robots[host] || now - robots[host].at > 7 * 86400e3) { let txt = ''; try { const r = await getText(`${host}/robots.txt`, 10e3, 'text/plain', 20e3); if (r.ok) txt = r.text; } catch { /* ohne robots.txt: erlaubt */ } robots[host] = { at: now, txt }; }
           if (!CX.robotsAllowed(robots[host].txt, u.pathname + u.search)) { fetched[q.id] = { at: now, error: 'robots.txt verbietet den Abruf' }; lines.push(`${q.name || host}: robots.txt`); continue; }
-          const r = await get(q.url, 20e3, q.art === 'ics' ? 'text/calendar' : 'text/html'); if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const body = (await r.text()).slice(0, V.maxBytes), got = CX.calendarRows(body, q);
+          const r = await getText(q.url, 20e3, q.art === 'ics' ? 'text/calendar' : 'text/html', V.maxBytes); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const body = r.text, got = CX.calendarRows(body, q);
           // Neues ersetzt Gespeichertes dieser Quelle für die Zukunft (verschobene, abgesagte Termine verschwinden); Begonnenes bleibt, auch wenn die
           // Seite es schon entfernt hat. Neu aufgenommen wird ab heute 0 Uhr (Ortszeit), damit Termine von heute ohne Uhrzeit oder mehrtägige (Zeile
           // je Tag um 0 Uhr) beim ersten Abruf am Tag nicht fehlen; Neues steht vorn und gewinnt bei gleichem Ort und Beginn (Abgleich unten).
@@ -97,11 +108,12 @@ export async function run(ctx) {
       if (wd && process.env.VENUE_SCAN !== '0') { // WIKIDATA_URL leer (Tests, LAND_WIKIDATA leer) = auch kein Scanner
         const skip = new Set(srcs.flatMap(q => [q.ort, ...Object.values(q.orte || {})]).filter(Boolean)), s0 = Date.now(), budget = LAND === 'DE' ? VS.SCAN.budgetMsDE : VS.SCAN.budgetMs;
         const io = { now, ix: VS.placeIndex(venues), left: () => budget - (Date.now() - s0),
-          allowed: async (url) => { const u = new URL(url), host = u.origin; if (!robots[host] || now - robots[host].at > 7 * 86400e3) { let txt = ''; try { const r = await get(`${host}/robots.txt`, Math.max(1000, Math.min(5e3, io.left())), 'text/plain'); if (r.ok) txt = (await r.text()).slice(0, 20e3); } catch { /* ohne robots.txt: erlaubt */ } robots[host] = { at: now, txt }; } return CX.robotsAllowed(robots[host].txt, u.pathname + u.search); },
-          fetchText: async (url, accept) => { const r = await get(url, Math.max(1000, Math.min(VS.SCAN.timeoutMs, io.left())), accept); return { ok: r.ok, status: r.status, text: r.ok ? (await r.text()).slice(0, VS.SCAN.maxBytes) : '' }; } };
+          allowed: async (url) => { const u = new URL(url), host = u.origin; if (!robots[host] || now - robots[host].at > 7 * 86400e3) { let txt = ''; try { const r = await getText(`${host}/robots.txt`, Math.max(1000, Math.min(5e3, io.left())), 'text/plain', 20e3); if (r.ok) txt = r.text; } catch { /* ohne robots.txt: erlaubt */ } robots[host] = { at: now, txt }; } return CX.robotsAllowed(robots[host].txt, u.pathname + u.search); },
+          fetchText: (url, accept) => getText(url, Math.max(1000, Math.min(VS.SCAN.timeoutMs, io.left())), accept) };
         for (const v of VS.dueVenues(venues, auto, { now, munis, skip }).slice(0, LAND === 'DE' ? VS.SCAN.perRunDE : VS.SCAN.perRun)) {
           if (io.left() <= 0) break;
-          const res = await VS.scanVenue(v, auto[v.id], io), id = `auto:${v.id}`;
+          let res; try { res = await VS.scanVenue(v, auto[v.id], io); } catch (e) { res = { state: { at: now, n: 0, err: String(e?.message || e).slice(0, 80) }, rows: [] }; }
+          const id = `auto:${v.id}`;
           auto[v.id] = res.state;
           if (res.rows.length || res.read) { const dayStart = CX.berlinUtc(T.dayOf(now), 0, 0); rows = [...res.rows.filter(x => x[2] >= dayStart), ...rows.filter(x => !(String(x[0]).startsWith(`${id}|`) && x[2] >= now))]; }
           slines.push(`${v.name} ${res.state.n || res.state.err}`);
@@ -114,8 +126,8 @@ export async function run(ctx) {
       if (wd && orteUrl && (!wfAt || now - wfAt > VS.WF.refreshH * 3600e3)) {
         wfAt = now;
         try {
-          const r = await get(orteUrl, 30e3); if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const o = (await r.json())?.orte?.[LAND]?.venues || {}, got = VS.wfRows(o, venues, auto, { now, ix: VS.placeIndex(venues) }), ids = new Set(Object.keys(o).map(k => `wf:${k}|`));
+          const r = await getText(orteUrl, 60e3, 'application/json', 40e6); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const o = JSON.parse(r.text)?.orte?.[LAND]?.venues || {}, got = VS.wfRows(o, venues, auto, { now, ix: VS.placeIndex(venues) }), ids = new Set(Object.keys(o).map(k => `wf:${k}|`));
           rows = [...got, ...rows.filter(x => !([...ids].some(p => String(x[0]).startsWith(p)) && x[2] >= now))];
           for (const k of Object.keys(wf)) if (!o[k]) delete wf[k];
           for (const [k, x] of Object.entries(o)) wf[k] = { at: x.at, url: x.url || null, how: x.how || null, n: got.filter(r => r[3] === k).length, ...(x.err ? { err: x.err } : {}) };
