@@ -9,7 +9,8 @@ import { dataHealth, renderHeader, renderLive } from './app-lang.js';
 import { fitMap } from './app-map.js';
 import { renderCities, renderLab } from './app-energy.js';
 import { loadGroups, renderSignals } from './app-signals.js';
-import { renderCoverage, renderPricing, renderShareChart, renderSources } from './app-sources.js';
+// Quellen-Ansicht (Abdeckung, Preise, Datenvertrauen) erst beim Öffnen laden (6.12.2026: Startpaket am Budget von 180 KB)
+export const SRCM = () => import('./app-sources.js');
 import { econFor, loadCells, loadEvents, loadOnce, loadUsageIndex, renderUsage } from './app-usage.js';
 import { renderCalibPanel, GEO, geoKey, queueGeo } from './app-calib.js';
 import { renderTerms } from './app-terms.js';
@@ -80,7 +81,7 @@ export function setView(name) {
 // ---------- Ansichten zeichnen: nur die sichtbare ----------
 // Hook für weitere Module (z. B. web/report.js): VIEW_RENDER[name] = [fn, …] ergänzen; renderAll() markiert alle Ansichten als veraltet
 // und zeichnet die aktive, setView() zeichnet eine veraltete Ansicht beim Öffnen.
-export const VIEW_RENDER = { live: [() => renderLive()], lab: [() => renderLab(), () => renderPricing(), () => renderShareChart()], usage: [() => renderUsage()], ops: [() => renderOps()], signals: [() => renderSignals()], coverage: [() => renderCoverage()], sources: [() => renderSources()], status: [() => mod('st').then(m => m.renderStatus($('#st-panel'), { state, CFG, esc, fmt, getJson: getJsonShared }))] };
+export const VIEW_RENDER = { live: [() => renderLive()], lab: [() => renderLab(), () => SRCM().then(m => m.renderPricing()), () => SRCM().then(m => m.renderShareChart())], usage: [() => renderUsage()], ops: [() => renderOps()], signals: [() => renderSignals()], coverage: [() => SRCM().then(m => m.renderCoverage())], sources: [() => SRCM().then(m => m.renderSources())], status: [() => mod('st').then(m => m.renderStatus($('#st-panel'), { state, CFG, esc, fmt, getJson: getJsonShared }))] };
 export const dirty = new Set(VIEWS);
  export let dataReady = false;
 // Ein fehlerhaftes Panel darf die übrigen nicht mitreißen

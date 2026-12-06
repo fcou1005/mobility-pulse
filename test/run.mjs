@@ -44,7 +44,7 @@ assert(!existsSync('test/out/calendar.json') && d.measure?.version === 2 && !d.e
 
 // ---------- Läufe 3–5: privater Track-Zustand (TRACK_DIR), Zusatzquellen ----------
 const ex = await startExtra();
-const weltEnv = { WELT: '', WELT_CSV: `${ex.base}/welt/systems.csv`, WELT_LAENDER: 'AT,JP', WELT_BUDGET_MS: '120000', LAND_HOLIDAYS: '0', LAND_WARN: '0', LAND_POP: '0', LAND_TSFM: '', LAND_GEO: '0', FOOTBALL_URL: '', FOOTBALL_WD: '', LAND_GB: `${ex.base}/gb`, LAND_WEATHER: `${ex.base}/om`, LAND_OEPNV: '0', LAND_NICE: '0', CATALOG_PROBE: '0' }; // Länder (Phase „welt“, voller Sammler je Land)
+const weltEnv = { WELT: '', WELT_CSV: `${ex.base}/welt/systems.csv`, WELT_LAENDER: 'AT,JP', WELT_BUDGET_MS: '120000', LAND_HOLIDAYS: '0', LAND_WARN: '0', LAND_POP: '0', LAND_TSFM: '', LAND_GEO: '0', FOOTBALL_URL: '', FOOTBALL_WD: '', LAND_GB: `${ex.base}/gb`, LAND_WEATHER: `${ex.base}/om`, LAND_OEPNV: '0', LAND_NICE: '0', CATALOG_PROBE: '0', LAND_WIKIDATA: '' }; // Länder (Phase „welt“, voller Sammler je Land)
 const tmp = await mkdtemp(path.join(tmpdir(), 'mp-test-'));
 const TRACK_DIR = path.join(tmp, 'track');
 const cat = JSON.parse(await readFile('test/sources.json', 'utf8'));
@@ -246,10 +246,14 @@ if (TR.trainReady(ydM, Date.now())) {
   assert(sp.unknown.join() === 'Unbekannt FC' && sp.matches.length === 2 && sp.fetched.bl1?.n === 3 && sp.fetched.bl2?.n === 0 && sp.fetched.bl3?.error && ex.log.filter(x => x.path.startsWith('/getmatchdata/')).length === 6,
     'Sport: unbekannter Heimverein gemeldet, altes Spiel und Spiel ohne Anstoß entfallen, Liga mit Fehler protokolliert');
   const vraw = await readFile('test/out/veranstaltungen.json', 'utf8'), vd = JSON.parse(vraw), ev = vd.events[0] || [];
-  assert(vd.venues.length === 1 && vd.venues[0].id === 'Q1' && vd.venues[0].cap === 8000 && vd.venues[0].ags === '08416041' && vd.venues[0].web === 'https://testarena.example/' && Number.isFinite(vd.venuesAt),
-    'Veranstaltungsorte aus Wikidata: Arena ab 5.000 Plätzen mit Gemeinde, Friedhof und kleine Halle entfallen, deutsche Website bevorzugt');
+  assert(vd.venues.length === 2 && vd.venues[0].id === 'Q4' && vd.venues[1].id === 'Q1' && vd.venues[1].cap === 8000 && vd.venues[1].ags === '08416041' && vd.venues[1].web === 'https://testarena.example/' && Number.isFinite(vd.venuesAt),
+    'Veranstaltungsorte aus Wikidata: Arenen ab 5.000 Plätzen mit Gemeinde, Friedhof und kleine Halle entfallen, deutsche Website bevorzugt');
+  const sc = vd.events.find(e => String(e[0]).startsWith('auto:Q4|'));
+  assert(vd.auto?.Q4?.n === 1 && vd.auto.Q4.how === 'ld' && vd.auto.Q4.url === `${ex.base}/kal/agenda2` && sc?.[1] === 'Scanner Konzert' && sc[3] === 'Q4' && sc[4] === 'Music' && sc[6] === `${ex.base}/kal/agenda2/konzert` && sc[7] === 0
+    && !vd.events.some(e => e[1] === 'Auswärts') && vd.quellen.some(q => q.id === 'auto:Q4' && q.auto && q.n === 1) && !vd.auto.Q1,
+    'Veranstaltungs-Scanner: Ort ohne gepflegten Kalender, Programmseite über den Link „Programm“ gefunden, schema.org-Event übernommen, Auswärtsspiel (anderer bekannter Ort) entfällt, Ort mit Kalender nicht gescannt');
   const qs = Object.fromEntries(vd.quellen.map(q => [q.name, q]));
-  assert(vd.version === 2 && vd.events.length === 3 && vd.events.some(e => e[1] === 'Band X' && e[3] === 'Q1' && e[7] === 0) && vd.events.some(e => e[1] === 'Messe Test' && e[7] === 1) && qs.Testarena?.n === 1 && qs.Messe?.n === 1 && /robots/.test(qs.Gesperrt?.error || '') && !ex.log.some(x => x.path === '/kal/geheim') && vd.entries === 3,
+  assert(vd.version === 2 && vd.events.filter(e => !String(e[0]).startsWith('auto:')).length === 3 && vd.events.some(e => e[1] === 'Band X' && e[3] === 'Q1' && e[7] === 0) && vd.events.some(e => e[1] === 'Messe Test' && e[7] === 1) && qs.Testarena?.n === 1 && qs.Messe?.n === 1 && /robots/.test(qs.Gesperrt?.error || '') && !ex.log.some(x => x.path === '/kal/geheim') && vd.entries === 3,
     'Veranstaltungskalender: Termin der Programmseite und ICS-Termin der Arena, 31-tägige Spanne entfällt, robots.txt-Sperre beachtet');
   const hz = vd.events.find(e => e[1] === 'Heute ohne Zeit');
   assert(qs.Hallen?.n === 1 && hz?.[7] === 2 && hz[6] === `${ex.base}/kal/hallen` && hz[2] === CX.berlinUtc(T.dayOf(Date.now()), 0, 0),

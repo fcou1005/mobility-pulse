@@ -241,4 +241,14 @@ export default {
   "fv.env.ptRisk": "ÖPNV-Prognose (Bus und Bahn): viele Verspätungen an Haltestellen im Geschäftsgebiet erwartet (ab 20 % verspätete Halte; aus der eigenen ÖPNV-Prognose, auch für morgen bekannt)",
   "fv.env.semfrei": "Vorlesungsfreie Zeit der Universität am Ort (Weihnachtspause, Semesterferien; aus den Seiten der Hochschulen, erster Fall 19.12.2026)",
   "fv.env.bruecke": "Brückentag im Land (Freitag nach einem Feiertag am Donnerstag, Montag vor einem am Dienstag; aus dem Feiertagskalender, erster Fall 07.05.2027)",
+  "fv.evSubLand": "Heimspiele (wo openfootball den Spielplan führt) und Termine an Orten ab 5.000 Plätzen, die der Scanner auf den Webseiten der Orte findet, 7 Tage zurück bis wählbar weit voraus, im gewählten Gebiet",
+  "fv.evNoteLand": "Plätze = Kapazität des Orts laut Wikidata, nicht verkaufte Karten. Quellen: Wikidata (CC0) für die Orte, ihre eigenen Webseiten für die Termine (Scanner: schema.org-Angaben, ICS-Kalender, Terminkarten; je Termin verlinkt, robots.txt beachtet), Spielpläne von openfootball (CC0). In die Prognose gehen sie sofort ein (Merkmal „Veranstaltung“, Stunde vor Beginn bis 3 Stunden danach; ohne Uhrzeit 17–23 Uhr).",
+  "fv.evMainNoteLand": "Alle Termine sind erfasst, im Verlauf markiert und gehen sofort in die Prognose ein. Neue Orte liest der Scanner nach und nach (je Lauf einige, jeder Ort täglich).",
+  "fv.gapMark": "Datenausfall",
+  "fv.gapLegendTip": "Stunden, in denen ein Anbieter weniger als die Hälfte seiner üblichen Fahrzeuge geliefert hat (Quelle im Fehler oder Flotte zurückgenommen): das Ist ist dort zu niedrig.",
+  "fv.gapDayTip": "Datenausfall an diesem Tag: {list}. Das Ist ist zu niedrig, die Abweichung zum Plan zum Teil Messfehler.",
+  "fv.gapAllDay": "ganztags",
+  "fv.gapHours": "{n} Std.",
+  "fv.weekFleet": "Rechnet mit rund {n} Fahrzeugen im Tagesmittel (wie zuletzt beobachtet; {d}: {seen}).",
+  "fv.weekFleetOff": "Achtung: Der Ausblick rechnet mit rund {n} Fahrzeugen im Tagesmittel, am {d} waren es {seen} ({pct}) – Flotte verändert oder Daten fehlen; die Werte liegen entsprechend daneben."
 };

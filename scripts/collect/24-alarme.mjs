@@ -31,7 +31,8 @@ export async function run(ctx) {
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
     await mkdir(path.join(DATA, 'auflagen'), { recursive: true });
     await writeFile(logFile, JSON.stringify(doc));
-    if (fresh.length) log(`Alarme: ${fresh.length} neu (${AL.KINDS.map(k => [k, fresh.filter(x => x.kind === k).length]).filter(x => x[1]).map(([k, n]) => `${AL.KIND_DE[k]} ${n}`).join(', ')})`);
+    const freshB = AL.bundleItems(fresh, name); // Sammelmeldungen je Anbieter (Push, Protokoll)
+    if (fresh.length) log(`Alarme: ${fresh.length} neu (${AL.KINDS.map(k => [k, fresh.filter(x => x.kind === k).length]).filter(x => x[1]).map(([k, n]) => `${AL.KIND_DE[k]} ${n}`).join(', ')})${freshB.length < fresh.length ? `, zusammengefasst ${freshB.length}: ${freshB.filter(x => x.ags === 'DE').map(x => x.title).join(' · ')}` : ''}`);
     // Feeds je Gemeinde mit mindestens einer Quelle; „since“ = erster Lauf mit Feeds (fester Wert, damit leere Feeds stabil bleiben)
     await mkdir(path.join(DATA, 'feeds'), { recursive: true });
     const since = prev?.feedsSince || now; doc.feedsSince = since; await writeFile(logFile, JSON.stringify(doc));
@@ -76,8 +77,8 @@ export async function run(ctx) {
       if (topic) for (const ags of pushTo) { const b = out[ags]; if (b) await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: b.text, headers: { Title: b.title, Tags: 'briefing', Priority: '2', Click: `${BASE}?scope=${ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(() => null); }
     } else await writeFile(logFile, JSON.stringify(doc));
     // Push über ntfy (frei, ohne Konto): nur wenn ein Thema gesetzt ist
-    if (topic && fresh.length) for (const x of fresh.slice(0, 20)) {
-      await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: x.title, Tags: x.kind, Priority: x.level === 'bad' ? '4' : '3', Click: `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
+    if (topic && freshB.length) for (const x of freshB.slice(0, 20)) {
+      await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: x.title, Tags: x.kind, Priority: x.level === 'bad' ? '4' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
     }
   } catch (e) { log(`Alarme: ${e.message}`); }
 }

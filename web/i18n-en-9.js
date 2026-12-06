@@ -241,4 +241,14 @@ export default {
   "fv.env.ptRisk": "transit forecast (bus and rail): many delays expected at stops in the business area (20 % of stops late or more; from our own transit forecast, known for tomorrow too)",
   "fv.env.semfrei": "lecture-free period of the local university (Christmas break, semester break; from the universities' pages, first case 19 Dec 2026)",
   "fv.env.bruecke": "bridge day in the state (Friday after a Thursday holiday, Monday before a Tuesday one; from the holiday calendar, first case 7 May 2027)",
+  "fv.evSubLand": "Home matches (where openfootball carries the fixtures) and dates at venues from 5,000 seats that the scanner finds on the venues' own websites, 7 days back to as far ahead as selected, in the selected area",
+  "fv.evNoteLand": "Seats = venue capacity according to Wikidata, not tickets sold. Sources: Wikidata (CC0) for the venues, their own websites for the dates (scanner: schema.org data, ICS calendars, event cards; each date linked, robots.txt respected), fixtures from openfootball (CC0). They enter the forecast right away (feature “event”, one hour before the start to 3 hours after; without a time 17–23).",
+  "fv.evMainNoteLand": "All dates are captured, marked in the history and enter the forecast right away. The scanner reads new venues step by step (a few per run, each venue daily).",
+  "fv.gapMark": "Data outage",
+  "fv.gapLegendTip": "Hours in which an operator delivered less than half of its usual vehicles (source failing or fleet withdrawn): the actual count is too low there.",
+  "fv.gapDayTip": "Data outage on this day: {list}. The actual count is too low; the deviation from the plan is partly a measurement error.",
+  "fv.gapAllDay": "all day",
+  "fv.gapHours": "{n} h",
+  "fv.weekFleet": "Assumes about {n} vehicles on daily average (as last observed; {d}: {seen}).",
+  "fv.weekFleetOff": "Note: the outlook assumes about {n} vehicles on daily average, on {d} there were {seen} ({pct}) – fleet changed or data missing; the values are off accordingly."
 };

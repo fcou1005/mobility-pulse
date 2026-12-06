@@ -9,7 +9,6 @@ import { boundariesReq, cached, clearNotice, getJson, hasCenters, loadBoundaries
 import { scopeGroups, scopeLabel } from './app-scope.js';
 import { currentView, dirty } from './app-router.js';
 import { rangeOnly } from './app-energy.js';
-import { renderSupplyLayer } from './app-sources.js';
 import { groupInScope, loadCells, loadOnce, loadUsageIndex, scopeState } from './app-usage.js';
 import { CELL_LAT, CELL_LON, cellCenterOf, cellsForScope } from './app-calib.js';
 import { ZONE, moreColor, themed } from './tokens.js';
@@ -140,7 +139,7 @@ export function renderMap() {
   fitMap();
   if ($('#chk-wfs').checked) loadWfs();
   renderZonesLayer();
-  if (state.supply && $('#chk-supply-on')) renderSupplyLayer();
+  if (state.supply && $('#chk-supply-on')) import('./app-sources.js').then(m => m.renderSupplyLayer()); // geladen, seit „Versorgung prüfen“ lief
 }
 // Gemeindegrenze nur auf Wunsch (lädt die 2,5-MB-Datei erst dann)
 export function renderMuniLayer() {

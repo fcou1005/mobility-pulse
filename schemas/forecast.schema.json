@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.19",
+ "x-version": "1.20",
  "$defs": {
   "latest": {
    "type": "object",
@@ -112,6 +112,22 @@
      "type": "object",
      "description": "Seit 1.7: Ausfallstunden im Trainingsfenster (lib/pulse-forecast-outage.js) – days (Tage mit Ausfall), groupHours (Gruppen-Stunden, die nicht mitlernen und in der Selbstprüfung nicht zählen)."
     },
+    "dataGaps": {
+     "type": "array",
+     "description": "Seit 1.20: Datenausfälle der letzten 8 Tage zum Anzeigen (dataGaps in lib/pulse-forecast-outage.js) – je Eintrag day, scope ('DE' = ganzes Land, sonst Gemeinde), op (Anbieter), mask (Bitmaske der Ortsstunden mit weniger als der Hälfte der üblichen Fahrzeugminuten derselben Stunde der 7 Tage davor), vh (fehlende Fahrzeugstunden), share (Anteil fehlend in diesen Stunden); höchstens 300, größte zuerst ausgewählt.",
+     "items": {
+      "type": "object",
+      "required": ["day", "scope", "op", "mask", "vh", "share"],
+      "properties": {
+       "day": { "type": "string" },
+       "scope": { "type": "string" },
+       "op": { "type": "string" },
+       "mask": { "type": "integer" },
+       "vh": { "type": "number" },
+       "share": { "type": "number" }
+      }
+     }
+    },
     "spikes": {
      "type": "object",
      "description": "Seit 1.16: Fahrt-Spitzen im Trainingsfenster (lib/pulse-forecast-outage.js spikeMasks): groupHours, starts (gezählte Fahrtbeginne darin) und list (die letzten 12 als [Tag, Ortsstunde, Gruppe, gezählt, üblich zur selben Stunde]); diese Gruppen-Stunden lernen wie Ausfallstunden nicht mit.",
@@ -137,7 +153,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht. Seit 1.18: acc = Treffsicherheit je Vorlauf { since, n, DE: [[Vergleiche, mittlere Abweichung, Verzerrung] je Vorlauf +1…+7], ty: { Art: […] } } aus den festgehaltenen Morgenständen der letzten 28 Tage gegen vollständige Tage (gezählt), null ohne Vergleich. Seit 1.19: acc.skipped = Tage mit Datenausfall (beobachtete Fahrzeugstunden um mehr als −20 %/+25 % anders als angenommen), nicht gewertet.",
+     "description": "Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht. Seit 1.18: acc = Treffsicherheit je Vorlauf { since, n, DE: [[Vergleiche, mittlere Abweichung, Verzerrung] je Vorlauf +1…+7], ty: { Art: […] } } aus den festgehaltenen Morgenständen der letzten 28 Tage gegen vollständige Tage (gezählt), null ohne Vergleich. Seit 1.19: acc.skipped = Tage mit Datenausfall (beobachtete Fahrzeugstunden um mehr als −20 %/+25 % anders als angenommen), nicht gewertet. Seit 1.20: fleet = { assumed (Fahrzeuge im Tagesmittel, mit denen der erste Tag rechnet), seen (beobachtet am letzten vollständigen Tag), seenDay }.",
      "properties": {
       "model": {
        "type": "string"

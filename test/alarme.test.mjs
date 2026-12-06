@@ -25,6 +25,15 @@ assert(AL.SRC_RUNS === 2 && ev2.length === 1 && /seit 2 Läufen/.test(ev2[0].tex
   'Quelle aus: ein Lauf Ausfall meldet nichts, zwei Läufe in Folge melden einmal, danach keine Wiederholung; alter Zustand ohne Zähler meldet nicht nach');
 assert(ev.find(x => x.kind === 'cap')?.op === 'Voi' && /470.*450/.test(ev.find(x => x.kind === 'cap').text), 'Obergrenze: Anbieter Voi, 470 bei erlaubten 450');
 assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte Quelle, nicht die Dublette');
+// 6.12.2026: Sammelmeldung – derselbe Anbieter in ≥ 3 Gemeinden im selben Lauf aus: je Gemeinde ein Eintrag mit Verweis, für Push einer
+{ const latA = { sources: [src('cambio_a', 'cambio', 'live', null, ['05111000', '05315000']), src('cambio_b', 'cambio', 'live', null, ['05913000']), src('voi_x', 'Voi', 'live', null, ['08111000'])], groups: {} };
+  const latB = { sources: latA.sources.map(r => ({ ...r, status: 'error' })), groups: {} };
+  const a = AL.snapshot({ latest: latA }), b1 = AL.snapshot({ latest: latB }), b2 = AL.snapshot({ latest: latB }); AL.detect(a, b1, { now: 10 });
+  const evS = AL.detect(b1, b2, { now: 11 }).filter(x => x.kind === 'source'), cam = evS.filter(x => x.op === 'cambio'), bund = AL.bundleItems(evS, (g) => ({ '05111000': 'Düsseldorf', '05315000': 'Köln', '05913000': 'Dortmund' })[g] || g);
+  assert(cam.length === 3 && cam.every(x => x.bundle?.munis === 3 && x.bundle.feeds === 2 && /2 weitere Gemeinden \(2 Feeds\) – Störung bei cambio/.test(x.text)) && !evS.find(x => x.op === 'Voi')?.bundle && !('src' in cam[0]),
+    'Sammelmeldung: cambio in 3 Gemeinden aus → je Gemeinde ein Eintrag mit Verweis auf die gemeinsame Störung, Voi (eine Gemeinde) einzeln');
+  assert(bund.length === 2 && bund[0].ags === 'DE' && bund[0].title === 'cambio: 2 Feeds in 3 Gemeinden nicht erreichbar' && /Düsseldorf, Köln, Dortmund/.test(bund[0].text) && bund[1].op === 'Voi',
+    `Push und Protokoll: ein Eintrag je Sammelmeldung mit den Gemeinden (${bund.map(x => x.title).join(' | ')})`); }
 assert(ev.find(x => x.kind === 'fleet')?.op === 'Lime' && !ev.some(x => x.kind === 'fleet' && x.op === 'Voi'), 'Flottensprung: Lime −120 (−40 %), Voi +70 (+17,5 %) bleibt unter der Schwelle');
 assert(AL.detect(s1, s1, { now: 4 }).filter(x => x.kind !== 'source').length === 0, 'Obergrenze bleibt überschritten: kein zweiter Alarm');
 // wiederkehrende Tarife (Lime: Wochenend- und Aktionstarif): nur ein nie gesehener Tarif löst den Alarm aus

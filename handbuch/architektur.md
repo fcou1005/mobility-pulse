@@ -106,7 +106,7 @@ liefert die Teile mit.
 ## Dashboard
 
 `scripts/build-web.mjs` bündelt `web/app.js` mit esbuild (ESM, Code-Splitting). Das Startpaket enthält die Übersicht; Disposition,
-Bericht, Ströme, Abdeckung, Vergleich, Spots, Prognose und Status kommen per `import()` beim ersten Öffnen. Die Texte liegen je Sprache
+Bericht, Ströme, Abdeckung, Vergleich, Spots, Prognose, Status und (seit 6.12.2026, `SRCM` in `web/app-router.js`) die Quellen-Ansicht `web/app-sources.js` samt Preisen und Versorgung an Haltestellen kommen per `import()` beim ersten Öffnen (Start 180 → 167 KB). Die Texte liegen je Sprache
 und Bereich in `docs/i18n/<de|en>/<bereich>.json` (Quelle `web/i18n-dict.js`). Budgets: Start höchstens 180 KB, Disposition höchstens
 270 KB gzip (`--budget`).
 

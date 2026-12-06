@@ -90,3 +90,43 @@ export function spikeMasks(docs, o = SPIKE) {
   }
   return { masks, list };
 }
+
+// Datenausfälle zum Anzeigen (6.12.2026): je Tag, Gebiet (Land bzw. Gemeinde) und Anbieter die Stunden, in denen die Fahrzeugminuten unter
+// GAPS.drop × dem Median derselben Stunde der GAPS.refDays Tage davor liegen (nur beobachtete Stunden, Bezug ≥ GAPS.minVeh Fahrzeuge). Fängt auch
+// ganztägige Ausfälle (NS OV-fiets 5.12.2026: Feed den ganzen Tag im Fehler, ~7.100 Räder), die outageMask nicht sieht (kein Wert = kein Median).
+// Kurven und Treffsicherheit zeigen sie grau an; eine Rücknahme der Flotte sieht bis zur Anpassung des Bezugs genauso aus („Ausfall oder Rückzug“).
+export const GAPS = Object.freeze({ days: 8, refDays: 7, minRef: 3, minVeh: 20, drop: 0.5, minVh: 20, minVhLand: 50, max: 300 });
+/**
+ * @param {{ day: string, obsP?: number[], hourMin?: number[], groups?: Record<string, { vmin?: number[] }> }[]} days events/<Tag>.json-Dokumente
+ * @returns {{ day: string, scope: string, op: string, mask: number, vh: number, share: number }[]} scope 'DE' = ganzes Land, sonst Gemeinde
+ */
+export function dataGaps(days, { today, gate = 50 } = /** @type {any} */ ({})) {
+  const sorted = [...(days || [])].filter(d => d?.day && (!today || d.day <= today)).sort((a, b) => a.day.localeCompare(b.day)), cache = new Map();
+  const agg = (/** @type {any} */ d) => {
+    let m = cache.get(d.day); if (m) return m; m = new Map(); cache.set(d.day, m);
+    for (const [k, g] of Object.entries(d.groups || {})) {
+      const v = /** @type {any} */ (g)?.vmin; if (!Array.isArray(v)) continue; const p = k.split('|'), ags = p[0], op = p[1];
+      for (const sc of [`DE|${op}`, `${ags}|${op}`]) { let a = m.get(sc); if (!a) m.set(sc, a = new Array(24).fill(0)); for (let h = 0; h < 24; h++) a[h] += +v[h] || 0; }
+    }
+    return m;
+  };
+  const med = (/** @type {number[]} */ a) => { const b = [...a].sort((x, y) => x - y), n = b.length; return n ? (b[(n - 1) >> 1] + b[n >> 1]) / 2 : 0; };
+  /** @type {{ day: string, scope: string, op: string, mask: number, vh: number, share: number }[]} */
+  const out = [];
+  sorted.forEach((d, i) => {
+    if (i < sorted.length - GAPS.days) return;
+    const prev = sorted.slice(Math.max(0, i - GAPS.refDays), i).map(agg); if (prev.length < GAPS.minRef) return;
+    const V = agg(d), keys = new Set(prev.flatMap(m => [...m.keys()]));
+    for (const sc of keys) {
+      let mask = 0, miss = 0, ref = 0;
+      for (let h = 0; h < 24; h++) {
+        if (!((d.obsP?.[h] ?? d.hourMin?.[h] ?? 0) >= gate)) continue; // beobachtete Minuten (obsP; hourMin steht auch für kommende Stunden auf 60)
+        const r = med(prev.map(m => m.get(sc)?.[h] ?? 0)); if (r < GAPS.minVeh * 60) continue;
+        const v = V.get(sc)?.[h] ?? 0; if (v < GAPS.drop * r) { mask |= 1 << h; miss += (r - v) / 60; ref += r / 60; }
+      }
+      const land = sc.startsWith('DE|');
+      if (mask && miss >= (land ? GAPS.minVhLand : GAPS.minVh)) out.push({ day: d.day, scope: land ? 'DE' : sc.slice(0, sc.indexOf('|')), op: sc.slice(sc.indexOf('|') + 1), mask, vh: Math.round(miss), share: +(miss / ref).toFixed(2) });
+    }
+  });
+  return out.sort((a, b) => b.vh - a.vh).slice(0, GAPS.max).sort((a, b) => a.day.localeCompare(b.day) || b.vh - a.vh);
+}

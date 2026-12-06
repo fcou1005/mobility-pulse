@@ -137,7 +137,9 @@ const env = {
   // Sperrungen in Städten, wo eine offene Quelle besteht (lib/pulse-works-land.js, 30.11.2026: Niederlande); LAND_WORKS=0 = aus
   WORKS: Object.hasOwn(WORKS_LAND, cc) && process.env.LAND_WORKS !== '0' ? '' : '0', ...(process.env.WORKS_URL ? { WORKS_URL: process.env.WORKS_URL } : {}),
   ...(process.env.FOOTBALL_URL !== undefined ? { FOOTBALL_URL: process.env.FOOTBALL_URL } : {}), ...(process.env.FOOTBALL_WD !== undefined ? { FOOTBALL_WD: process.env.FOOTBALL_WD } : {}), // Heimspiele (scripts/collect/sport-land.mjs); leer = aus
-  CALENDAR_URL: '', AUTOBAHN_URL: '', SPORT_URL: '', WIKIDATA_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '',
+  CALENDAR_URL: '', AUTOBAHN_URL: '', SPORT_URL: '', KALENDER_FILE: '', STRIKE_URL: '', TERMINE_URL: '',
+  // Veranstaltungsorte je Land aus Wikidata und ihre Termine über den Scanner (lib/pulse-venue-scan.js, 6.12.2026); LAND_WIKIDATA leer = aus
+  WIKIDATA_URL: process.env.LAND_WIKIDATA ?? 'https://query.wikidata.org/sparql',
   // Chronos-2 je Land (Workflow „Chronos-2“, Job laender → tsfm/laender/<Land>/chronos.json); LAND_TSFM leer = aus
   TSFM_URL: process.env.LAND_TSFM ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/tsfm/laender/${cc}/chronos.json`,
   // Umfeld (29.11.2026): Versorgung mit den Einwohnern aus GHS-POP (Workflow „Geo“, Teil laender) und Fahrtenden je 50-m-Zelle; LAND_GEO=0 = aus

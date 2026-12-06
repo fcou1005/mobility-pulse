@@ -108,5 +108,23 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
     && L('08416041', '2027-05-28', 9)[i] === 1 && L('11000000', '2027-05-28', 9)[i] === 0 && L('11000000', '2027-05-07', 9)[i] === 1 && L('08416041', '2027-05-06', 9)[i] === 0,
     `Brückentage 2026/27: ${b.map(e => `${e.von} (${e.gebiet.laender.length} Länder)`).join(', ')}; Fronleichnam-Brücke nicht in Berlin`); }
 
-console.log(`\n${ok} ok, ${bad} Fehler`);
-if (bad) process.exit(1);
+
+// Datenausfälle zum Anzeigen (lib/pulse-forecast-outage.js dataGaps, 6.12.2026): ganztägig (Feed im Fehler, kein Wert) und stundenweise,
+// gegen dieselbe Stunde der Tage davor; kleine Anbieter, unbeobachtete Stunden (heute nach dem Lauf) und Schwankungen unter der Hälfte nicht
+{
+  const day = (i) => `2026-12-${String(i).padStart(2, '0')}`, full = (v) => new Array(24).fill(v);
+  const docs = Array.from({ length: 8 }, (_, i) => {
+    const d = i + 1, obsP = d === 8 ? full(60).map((x, h) => (h < 14 ? 60 : 0)) : full(60), groups = { 'A|Rad|bike': { vmin: full(100 * 60) }, 'B|Klein|scooter': { vmin: full(10 * 60) }, 'A|Roller|scooter': { vmin: full(40 * 60) } };
+    if (d === 6) delete groups['A|Rad|bike']; // ganzer Tag ohne Werte
+    if (d === 7) for (const h of [10, 11, 12]) groups['A|Rad|bike'].vmin[h] = 20 * 60; // drei Stunden bei 20 %
+    if (d === 8) groups['A|Roller|scooter'].vmin = full(25 * 60); // 62 %: kein Ausfall
+    return { day: day(d), obsP, groups };
+  });
+  const g = FC.dataGaps(docs, { today: day(8) }), pick = (d, sc, op) => g.find(x => x.day === day(d) && x.scope === sc && x.op === op);
+  const d6 = pick(6, 'DE', 'Rad'), d7 = pick(7, 'A', 'Rad');
+  assert(d6?.mask === 0xffffff && d6.vh === 2400 && d6.share === 1 && pick(6, 'A', 'Rad')?.mask === 0xffffff, `ganztägiger Ausfall (keine Werte): alle 24 Stunden, 2.400 Fahrzeugstunden, Land und Gemeinde (${JSON.stringify(d6)})`);
+  assert(d7?.mask === (7 << 10) && d7.vh === 240 && d7.share === 0.8, `stundenweise: 10–12 Uhr mit 20 % → 240 Fahrzeugstunden fehlen, Anteil 0,8 (${JSON.stringify(d7)})`);
+  assert(!g.some(x => x.op === 'Klein') && !g.some(x => x.op === 'Roller') && !g.some(x => x.day <= day(3)), 'nicht: Anbieter unter 20 Fahrzeugen, Rückgang auf 62 %, Tage ohne drei Bezugstage');
+  assert(!FC.dataGaps(docs, { today: day(7) }).some(x => x.day === day(8)), 'Tage nach heute zählen nicht');
+}
+console.log(`\n${ok} ok, ${bad} Fehler`); if (bad) process.exitCode = 1;

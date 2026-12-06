@@ -5,12 +5,11 @@ import { $, $$, CFG, DEMO, DIRS, QS, STATUS, TYPE, esc, fmt, gl, isClient, state
 import { LITE_VIEWS, REQ, cached, clearNotice, fresh, getJson, loadBase, loadLatest, notice, resetCache, resetDaily } from './app-load.js';
 import { muniInfo, muniName, operatorRows, scopeLabel } from './app-scope.js';
 import { autoLive, liveFetch, setPendingLive } from './app-live.js';
-import { FILTERS, M, VIEWS, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf } from './app-router.js';
+import { FILTERS, M, SRCM, VIEWS, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf } from './app-router.js';
 import { bindLangSwitch, onLanguage, renderHeader, renderLangHint, renderLangSwitch, renderStamp } from './app-lang.js';
 import { fitMap, initMap, loadWfs, renderMap, renderZonesLayer } from './app-map.js';
 import { ENERGY, energyOfOp, renderHistory } from './app-energy.js';
 import { renderSignals, resetSignalData, setSigFilter } from './app-signals.js';
-import { MORE, MORE_RENDER, checkSupply, renderCoverage, renderSourceTable, renderSupplyLayer, toggleCovAll } from './app-sources.js';
 import { renderEcon, renderUsage, renderUsageChart, setCalibMode } from './app-usage.js';
 import { renderCalibPanel, setCalib } from './app-calib.js';
 import { firstVisit } from './app-terms.js';
@@ -145,18 +144,18 @@ export function bind() {
   $('#in-range').addEventListener('change', (e) => { state.thresholds.range = +e.target.value || 5; if (state.live) recomputeLive(); renderAll(); });
   $('#hist-days').addEventListener('click', (e) => { const b = e.target.closest('[data-day]'); if (!b) return; state.histDay = b.dataset.day; renderHistory(); markDirty('signals', 'live'); });
   // weitere Zeilen: danach Fokus auf die erste neue Zeile (der Knopf selbst verschwindet beim Neuaufbau)
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-more]'); if (!b || !MORE[b.dataset.more]) return; const key = b.dataset.more, n = MORE[key].n; MORE[key].n += 100; MORE_RENDER[key]?.(); const td = $(`#tbl-${key} tbody`)?.rows[n]?.cells[0]; if (td) { td.tabIndex = -1; td.focus(); } });
+  document.addEventListener('click', async (e) => { const b = e.target.closest('[data-more]'); if (!b) return; const { MORE, MORE_RENDER } = await SRCM(); if (!MORE[b.dataset.more]) return; const key = b.dataset.more, n = MORE[key].n; MORE[key].n += 100; MORE_RENDER[key]?.(); const td = $(`#tbl-${key} tbody`)?.rows[n]?.cells[0]; if (td) { td.tabIndex = -1; td.focus(); } });
   // Kartenlegende: Anbieter hervorheben (erneuter Klick hebt auf)
   $('#map-legend-ops').addEventListener('click', (e) => { const b = e.target.closest('[data-map-hl]'); if (!b) return; const o = b.dataset.mapHl; state.mapFocus = state.mapFocus === o ? null : o; renderMap(); $(`#map-legend-ops [data-map-hl="${CSS.escape(o)}"]`)?.focus(); });
   // Abdeckung: Gebiet aufheben bzw. wieder anwenden
-  $('#cov-sub').addEventListener('click', (e) => { if (!e.target.closest('[data-cov-all]')) return; toggleCovAll(); renderCoverage(); $('#cov-sub [data-cov-all]')?.focus(); });
+  $('#cov-sub').addEventListener('click', async (e) => { if (!e.target.closest('[data-cov-all]')) return; const m = await SRCM(); m.toggleCovAll(); m.renderCoverage(); $('#cov-sub [data-cov-all]')?.focus(); });
   // Sprung in einen Abschnitt einer anderen Ansicht (z. B. Nutzung → Quellen › Kalibrierung)
   document.addEventListener('click', (e) => { const a = e.target.closest('a[data-jump]'); if (!a) return; e.preventDefault(); location.hash = a.getAttribute('href'); setTimeout(() => { const el = document.getElementById(a.dataset.jump); if (el) { el.scrollIntoView({ block: 'start' }); el.tabIndex = -1; el.focus({ preventScroll: true }); } }, 250); });
   $('#sig-filter').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; setSigFilter(b.dataset.cat); renderSignals(); });
-  $('#cov-search').addEventListener('input', renderCoverage); $('#cov-dir').addEventListener('change', renderCoverage);
-  $('#src-search').addEventListener('input', renderSourceTable); $('#src-status').addEventListener('change', renderSourceTable);
-  $('#btn-supply').addEventListener('click', checkSupply);
-  $('#btn-supply-map').addEventListener('click', () => { renderSupplyLayer(); location.hash = '#live'; });
+  { const cov = () => SRCM().then(m => m.renderCoverage()); $('#cov-search').addEventListener('input', cov); $('#cov-dir').addEventListener('change', cov); }
+  { const tbl = () => SRCM().then(m => m.renderSourceTable()); $('#src-search').addEventListener('input', tbl); $('#src-status').addEventListener('change', tbl); }
+  $('#btn-supply').addEventListener('click', () => SRCM().then(m => m.checkSupply()));
+  $('#btn-supply-map').addEventListener('click', () => SRCM().then(m => { m.renderSupplyLayer(); location.hash = '#live'; }));
   $('#btn-csv').addEventListener('click', exportCsv);
   $('#btn-theme').addEventListener('click', () => { const cur = document.documentElement.dataset.theme; const next = cur === 'light' ? 'dark' : cur === 'dark' ? '' : 'light'; if (next) document.documentElement.dataset.theme = next; else delete document.documentElement.dataset.theme; try { localStorage.setItem('mp-theme', next); } catch {} if (dataReady) renderAll(); });
   // Anbieter- und Ebenenfarben haben je Thema eigene Stufen: bei Themenwechsel (Knopf oder System) neu zeichnen

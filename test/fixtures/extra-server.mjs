@@ -156,7 +156,8 @@ export async function startExtra() {
     if (kind === 'sparql') { // Wikidata: Arena in Tübingen (zweimal mit zwei Websites), Friedhof, zu kleine Halle
       const B = (id, l, c, p, t, w) => ({ i: { value: `http://www.wikidata.org/entity/${id}` }, l: { value: l }, c: { value: String(c) }, p: { value: p }, types: { value: t }, ...(w ? { w: { value: w } } : {}) });
       return json({ results: { bindings: [B('Q1', 'Testarena', 8000, 'Point(9.06 48.52)', 'Mehrzweckhalle', 'https://testarena.example/en/'), B('Q1', 'Testarena', 8000, 'Point(9.06 48.52)', 'Mehrzweckhalle', 'https://testarena.example/'),
-        B('Q2', 'Waldfriedhof', 20000, 'Point(9.07 48.53)', 'Friedhof'), B('Q3', 'Kleine Halle', 3000, 'Point(9.05 48.51)', 'Mehrzweckhalle')] } });
+        B('Q2', 'Waldfriedhof', 20000, 'Point(9.07 48.53)', 'Friedhof'), B('Q3', 'Kleine Halle', 3000, 'Point(9.05 48.51)', 'Mehrzweckhalle'),
+        B('Q4', 'Zweite Arena', 12000, 'Point(9.172 48.776)', 'Mehrzweckhalle', `${base}/kal/arena2`)] } }); // Q4 ohne gepflegten Kalender: Scanner (lib/pulse-venue-scan.js)
     }
     if (kind === 'robots.txt') return (res.writeHead(200, { 'content-type': 'text/plain' }), res.end('User-agent: *\nDisallow: /kal/geheim\n'));
     if (kind === 'kal') { // Programmseite der Testarena (Termin morgen 20 Uhr, mehrtägig, Tournee), ICS-Kalender, gesperrte Seite
@@ -166,6 +167,13 @@ export async function startExtra() {
       if (file === 'programm') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<html><body><div class="e"><span>${dd}, 20:00 Uhr</span><a href="/kal/detail/x">Band X</a></div><div class="e"><h3>Festival</h3><p>01.01.2030 - 31.01.2030</p><a href="/kal/detail/f">Infos</a></div></body></html>`); }
       // Sammelseite wie hallenduo.de: Termin heute ohne Uhrzeit, einziger Link führt zu einer Karte (anderer Host)
       if (file === 'hallen') { const td = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date()); res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<html><body><div class="event-item"><div class="event-date">${td}</div><div class="event-title">Heute ohne Zeit</div><span><a href="http://maps.example/?q=Halle+1">Halle 1</a></span></div></body></html>`); }
+      // Scanner: Startseite ohne Termine, Link „Programm“ → Unterseite mit schema.org-Event in 10 Tagen (und einem Auswärtsspiel an einem anderen bekannten Ort)
+      if (file === 'arena2') { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end('<html><body><h1>Zweite Arena</h1><a href="/kal/agenda2">Programm</a><a href="/kal/geheim">Intern</a></body></html>'); }
+      if (file === 'agenda2') {
+        const d10 = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(new Date(Date.now() + 10 * 86400e3));
+        const ld = [{ '@type': 'MusicEvent', name: 'Scanner Konzert', startDate: `${d10}T19:30`, location: { name: 'Zweite Arena' }, url: '/kal/agenda2/konzert' }, { '@type': 'SportsEvent', name: 'Auswärts', startDate: `${d10}T15:00`, location: { name: 'Testarena' } }];
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<html><head><script type="application/ld+json">${JSON.stringify({ '@graph': ld })}</script></head><body>Programm</body></html>`);
+      }
       if (file === 'cal.ics') { res.writeHead(200, { 'content-type': 'text/calendar' }); return res.end(`BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nSUMMARY:Messe Test\r\nDTSTART;VALUE=DATE:${ymd}\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`); }
       return json({}, 404);
     }

@@ -6,6 +6,7 @@ import path from 'node:path';
 import * as C from '../../lib/pulse-core.js';
 import * as T from '../../lib/pulse-track.js';
 import * as CX from '../../lib/pulse-context.js';
+import * as VS from '../../lib/pulse-venue-scan.js';
 import { LAND } from '../../lib/pulse-zone.js';
 import { FOOTBALL } from '../../lib/pulse-sport-land.js';
 import { runLandSport } from './sport-land.mjs';
@@ -58,12 +59,14 @@ export async function run(ctx) {
     const vf = path.join(DATA, 'veranstaltungen.json');
     try {
       const prev = existsSync(vf) ? JSON.parse(await readFile(vf, 'utf8')) : null;
-      let venues = Array.isArray(prev?.venues) ? prev.venues : [], venuesAt = prev?.venuesAt ?? null, rows = Array.isArray(prev?.events) && prev.version >= 2 ? prev.events : [];
+      let venues = Array.isArray(prev?.venues) ? prev.venues : [], venuesAt = prev?.venuesAt ?? null, venuesTriedAt = prev?.venuesTriedAt ?? null, rows = Array.isArray(prev?.events) && prev.version >= 2 ? prev.events : [];
       const fetched = { ...(prev?.version >= 2 ? prev.fetched || {} : {}) }, robots = { ...(prev?.robots || {}) }, V = CX.VENUES, wd = process.env.WIKIDATA_URL ?? 'https://query.wikidata.org/sparql';
       const get = async (url, ms, accept = 'application/json') => { const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), ms); try { return await fetch(url, { headers: { 'User-Agent': UA, accept }, signal: ctrl.signal, redirect: 'follow' }); } finally { clearTimeout(tm); } };
-      if (wd && (!venuesAt || now - venuesAt > V.refreshDays * 86400e3)) {
+      // Orte je Land (lib/pulse-venue-scan.js venueQuery, 6.12.2026: vorher nur Deutschland); nach einem Fehlschlag erst nach VS.SCAN.venueRetryH Stunden neu
+      if (wd && (!venuesAt || now - venuesAt > V.refreshDays * 86400e3) && !(venuesTriedAt && now - venuesTriedAt < VS.SCAN.venueRetryH * 3600e3)) {
+        venuesTriedAt = now;
         try {
-          const r = await get(`${wd}?format=json&query=${encodeURIComponent(CX.wikidataVenueQuery())}`, 60e3); if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const r = await get(`${wd}?format=json&query=${encodeURIComponent(VS.venueQuery(LAND))}`, LAND === 'DE' ? 60e3 : 30e3); if (!r.ok) throw new Error(`HTTP ${r.status}`);
           const list = CX.parseVenues(await r.json());
           if (list.length) { venues = list.map(v => ({ ...v, ags: ctx.index ? C.assignMunicipality(ctx.index, v.lat, v.lon)?.ags ?? null : null })); venuesAt = now; }
         } catch (e) { log(`Veranstaltungsorte (Wikidata): ${e?.message || e}`); }
@@ -89,14 +92,32 @@ export async function run(ctx) {
         await new Promise(res => setTimeout(res, 500));
       }
       if (lines.length) log(`Veranstaltungskalender: ${lines.join(' · ')}`);
+      // Scanner (lib/pulse-venue-scan.js, 6.12.2026): Orte ohne gepflegten Kalender über ihre eigene Webseite (schema.org, ICS, <time>), in allen Ländern
+      const auto = { ...(prev?.auto || {}) }, slines = [];
+      if (wd && process.env.VENUE_SCAN !== '0') { // WIKIDATA_URL leer (Tests, LAND_WIKIDATA leer) = auch kein Scanner
+        const skip = new Set(srcs.flatMap(q => [q.ort, ...Object.values(q.orte || {})]).filter(Boolean)), s0 = Date.now(), budget = LAND === 'DE' ? VS.SCAN.budgetMsDE : VS.SCAN.budgetMs;
+        const io = { now, ix: VS.placeIndex(venues), left: () => budget - (Date.now() - s0),
+          allowed: async (url) => { const u = new URL(url), host = u.origin; if (!robots[host] || now - robots[host].at > 7 * 86400e3) { let txt = ''; try { const r = await get(`${host}/robots.txt`, Math.max(1000, Math.min(5e3, io.left())), 'text/plain'); if (r.ok) txt = (await r.text()).slice(0, 20e3); } catch { /* ohne robots.txt: erlaubt */ } robots[host] = { at: now, txt }; } return CX.robotsAllowed(robots[host].txt, u.pathname + u.search); },
+          fetchText: async (url, accept) => { const r = await get(url, Math.max(1000, Math.min(VS.SCAN.timeoutMs, io.left())), accept); return { ok: r.ok, status: r.status, text: r.ok ? (await r.text()).slice(0, VS.SCAN.maxBytes) : '' }; } };
+        for (const v of VS.dueVenues(venues, auto, { now, munis, skip }).slice(0, LAND === 'DE' ? VS.SCAN.perRunDE : VS.SCAN.perRun)) {
+          if (io.left() <= 0) break;
+          const res = await VS.scanVenue(v, auto[v.id], io), id = `auto:${v.id}`;
+          auto[v.id] = res.state;
+          if (res.rows.length) { const dayStart = CX.berlinUtc(T.dayOf(now), 0, 0); rows = [...res.rows.filter(x => x[2] >= dayStart), ...rows.filter(x => !(String(x[0]).startsWith(`${id}|`) && x[2] >= now))]; }
+          slines.push(`${v.name} ${res.state.n || res.state.err}`);
+        }
+        for (const k of Object.keys(auto)) if (!venues.some(v => v.id === k)) delete auto[k]; // Ort nicht mehr in Wikidata: Stand weg
+      }
+      if (slines.length) log(`Veranstaltungs-Scanner: ${slines.join(' · ')}`);
       // Fenster; je Ort und Beginn nur eine Zeile
       const seen = new Set(); rows = rows.filter(r => r[2] >= now - V.pastDays * 86400e3 && r[2] <= now + V.aheadDays * 86400e3).sort((a, b) => a[2] - b[2] || String(a[3]).localeCompare(String(b[3]))).filter(r => { const k = `${r[3]}|${r[2]}`; if (seen.has(k)) return false; seen.add(k); return true; });
       ctx.venueCurated = CX.checkCurated({ ereignisse: CX.venueEntries(rows, venues, { now }) }).ok;
       const covered = venues.filter(v => v.ags && munis.has(v.ags));
-      await writeFile(vf, JSON.stringify({ version: 2, at: now, sources: { orte: 'Wikidata (CC0 1.0): Bauwerke in Deutschland mit Kapazität (P1083) ab ' + V.minCap + ' Plätzen', termine: 'öffentliche Programmseiten und Kalender der Orte (data/veranstaltungskalender.json), je Termin mit Link; robots.txt beachtet' },
-        venuesAt, venueFields: 'id (Wikidata), name, cap (Plätze), lat, lon, web, addr, types, ags', venues, quellen: srcs.map(q => ({ id: q.id, name: q.name || null, url: q.url, art: q.art, ...(fetched[q.id] || {}) })), fetched, robots,
+      const autoQ = venues.filter(v => auto[v.id]).map(v => { const s = auto[v.id]; return { id: `auto:${v.id}`, name: v.name, url: s.url || v.web, art: s.how === 'ics' ? 'ics' : 'seite', auto: true, at: s.at, n: s.n, ...(s.err ? { error: s.err } : {}) }; });
+      await writeFile(vf, JSON.stringify({ version: 2, at: now, sources: { orte: `Wikidata (CC0 1.0): Bauwerke ${LAND === 'DE' ? 'in Deutschland' : `im Land ${LAND}`} mit Kapazität (P1083) ab ${V.minCap} Plätzen`, termine: `${LAND === 'DE' ? 'öffentliche Programmseiten und Kalender der Orte (data/veranstaltungskalender.json) und ' : ''}die eigenen Webseiten der Orte (Scanner: schema.org-Events, ICS, Terminkarten), je Termin mit Link; robots.txt beachtet` },
+        venuesAt, venuesTriedAt, venueFields: 'id (Wikidata), name, cap (Plätze), lat, lon, web, addr, types, ags', venues, quellen: [...srcs.map(q => ({ id: q.id, name: q.name || null, url: q.url, art: q.art, ...(fetched[q.id] || {}) })), ...autoQ], fetched, auto, robots,
         eventFields: ['id', 'name', 'beginn_utc_ms', 'ort', 'art', 'genre', 'url', 'ohneZeit (0 = mit Uhrzeit, 1 = mehrtägig, 2 = ohne Uhrzeit)'], events: rows, entries: ctx.venueCurated.length }));
-      log(`Veranstaltungsorte: ${venues.length} (${covered.length} in Gemeinden mit Sharing-Daten), ${srcs.length} Kalender, ${rows.length} Termine, ${ctx.venueCurated.length} für die Prognose`);
+      log(`Veranstaltungsorte: ${venues.length} (${covered.length} in Gemeinden mit Sharing-Daten), ${srcs.length} Kalender, Scanner ${autoQ.filter(q => q.n > 0).length} von ${autoQ.length} Orten mit Terminen, ${rows.length} Termine, ${ctx.venueCurated.length} für die Prognose`);
     } catch (e) { log(`Veranstaltungen: ${e?.message || e}`); }
   }
 }
