@@ -127,12 +127,20 @@ export function planDay(R, days, di, day, wx, calendar, evals, fb = null, { mem 
  * vollen Stunde), nowH: erste Stunde der Prognose je Ortstag { [Tag]: ab Stunde }, prev: forecast/series.json des letzten Laufs.
  */
 /**
- * S2.1: Faktor von „je volle Stunde“ auf „gezählt“ für Plan und Live-Prognose im Verlauf (dort bleibt alles gezählt, die Ansicht normiert wie bisher
- * mit den Minuten des zuletzt beobachteten Tags davor): Minuten der Endstunde (obsEnd) am letzten Tag vor `day` mit ≥ 50 Minuten in Stunde h ÷ 60.
+ * S2.1: Faktor von „je volle Stunde“ auf „gezählt“ für Plan, Live-Prognose und Wochenausblick im Verlauf (dort bleibt alles gezählt): mittlere Minuten
+ * der Endstunde (obsEnd) aller voll beobachteten Stunden (hourMin ≥ 50) der letzten COUNTED.days Tage vor `day` ÷ 60, für jede Stunde gleich.
+ * Bis 6.12.2026 je Stunde h vom letzten Tag mit obsEnd ≥ 50: Welche Stunde 3 Läufe (43–48 Min.) und welche 4 (64–71) zählt, wechselt täglich mit dem
+ * Takt; die Regel übersprang die 3-Lauf-Stunden und nahm immer eine 4-Lauf-Stunde → Faktor im Mittel 1,10 statt 1,00, Plan, „Morgen erwartet“ und
+ * Wochenausblick gezählt rund 10 % über dem Ist (Deutschland 2.–5.12.: Plan ÷ Ist 1,08–1,14, Modelle je volle Stunde −2 bis −3 %).
+ * @param {{ day: string, hourMin?: number[], obsEnd?: number[] }[]} days @param {string} day @param {number} [h] (ohne Wirkung, für Aufrufe je Stunde)
  */
-export function countedFactor(days, day, h) {
-  for (let i = days.length - 1; i >= 0; i--) { const d = days[i]; if (d.day >= day) continue; const o = d.obsEnd?.[h]; if (o >= GATES.hourMinObserved) return o / 60; }
-  return 1;
+export const COUNTED = Object.freeze({ days: 7 });
+export function countedFactor(days, day, h) { // eslint-disable-line no-unused-vars
+  let s = 0, n = 0, k = 0;
+  for (let i = days.length - 1; i >= 0 && k < COUNTED.days; i--) { const d = days[i]; if (d.day >= day || !Array.isArray(d.obsEnd)) continue; let used = false;
+    for (let x = 0; x < 24; x++) if ((d.hourMin?.[x] ?? 60) >= GATES.hourMinObserved) { s += d.obsEnd[x] || 0; n++; used = true; }
+    if (used) k++; }
+  return n ? s / (60 * n) : 1;
 }
 export function buildSeries({ days, today, tomorrow, plans, live, liveFrom, prev = null, now, status, active }) {
   const cf = new Map(), toC = (day, arr) => { let f = cf.get(day); if (!f) cf.set(day, f = Array.from({ length: 24 }, (_, h) => countedFactor(days, day, h))); return arr.map((x, h) => (x == null ? x : x * f[h])); };
@@ -431,8 +439,11 @@ export function runForecast({ docs, calendar = null, weather = [], weatherFc = n
       const pick = (pre) => Object.fromEntries([...acc].filter(([sc, a]) => sc.startsWith(pre) && (pre !== 'ags:' || sum(a) >= WEEK.minAgs)).map(([sc, a]) => [sc.slice(pre.length), fit(sc, a)]));
       out.week = { model: wm, days: wd, cls: wd.map(d => clsCache.get(d)?.cls?.('') ?? null), DE: fit('DE', acc.get('DE') || new Array(WEEK.days).fill(0)), op: pick('op:'), ty: pick('ty:'), ags: pick('ags:') };
       // Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js): Morgenstand je Tag festhalten, gegen vollständige Tage prüfen
-      log.week = WA.weekRecord(prev?.week, out.week, today, hourOf(now)); const dayAt = new Map(days.map(d => [d.day, d]));
-      out.week.acc = WA.weekAccuracy(log.week, (d) => { const doc = dayAt.get(d); return doc?.complete ? WA.dayTotals(actualOfDay(doc)) : null; }, today);
+      // Fahrzeugstunden, mit denen der Ausblick rechnet (je volle Stunde), und die beobachteten: Tage mit Datenausfall zählen nicht (WEEK_ACC.fleetTol)
+      const vhW = new Array(WEEK.days).fill(0), keySet = new Set(R.keys); selW.forEach(i => { vhW[Math.floor(FW.fh[i] / 24)] += FW.e[i]; });
+      const vhOf = (/** @type {any} */ doc) => { let v = 0; const okH = Array.from({ length: 24 }, (_, h) => doc.hourMin?.[h] >= GATES.hourMinObserved), nH = okH.filter(Boolean).length; for (const [k, g] of Object.entries(doc.groups || {})) { if (!keySet.has(k) || !Array.isArray(g?.vmin)) continue; for (let h = 0; h < 24; h++) if (okH[h]) v += (g.vmin[h] || 0) / 60; } return nH ? v * 24 / nH : 0; }; // auf 24 Stunden hochgerechnet
+      log.week = WA.weekRecord(prev?.week, out.week, today, hourOf(now), vhW.map(x => Math.round(x))); const dayAt = new Map(days.map(d => [d.day, d]));
+      out.week.acc = WA.weekAccuracy(log.week, (d) => { const doc = dayAt.get(d); return doc?.complete ? WA.dayTotals(actualOfDay(doc), vhOf(doc)) : null; }, today);
     } catch (e) { out.week = null; }
     // Live-Abgleich: ausgegebene Prognose festhalten (höchstens alle issueEveryMs), später gegen die Realität prüfen
     if (issuing) {

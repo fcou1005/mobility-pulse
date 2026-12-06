@@ -122,6 +122,7 @@ export default {
   "fv.envProfileOff": "With them the forecast was more than {tol} worse, so the profile runs without them for now; once the gap drops below that, they apply again on their own.",
   "fv.weekAccCol": "Off by",
   "fv.weekAcc": "“Off by”: how far the outlook has so far been from the counted day on average, per lead time (morning issue, {n} comparisons since {since}).",
+  "fv.weekAccSkip": "{n} days with data outages (vehicle hours more than 20 % off the assumption) not counted.",
   "fv.weekAccNone": "Accuracy is measured from today: every morning issue is compared with the counted days; the first figure appears here the day after tomorrow.",
   "fv.envNow": "{on} of {all} influences now apply in the algorithm.",
   "fv.envEtaWx": "Duration depends on the weather.",

@@ -880,7 +880,12 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
     `S2.1: Rohwert springt (${Math.min(...raw)}/${Math.max(...raw)} je Stunde), je volle Stunde konstant ${n[0].toFixed(1)} Starts und ${v[0] / 60} Fahrzeuge; Ist im Verlauf bleibt gezählt`);
   const dp = F.dayFromDoc({ ...doc, pVersion: 1, obsP: new Array(24).fill(30), groups: { k: { start, vmin, startP: new Array(24).fill(12), vminP: new Array(24).fill(1500) } } }, null).groups.k;
   assert(dp.start[5] === 24 && dp.vmin[5] === 3000, 'S2.1: mit anteiligen Feldern (S1.1) startP/vminP × 60 ÷ obsP');
-  assert(F.countedFactor([{ day: '2026-11-09', obsEnd: Object.assign(new Array(24).fill(54), { 7: 72 }) }], day, 7) === 1.2 && F.countedFactor([], day, 7) === 1, 'S2.1: Plan/Live im Verlauf gezählt: × Minuten der Stunde am letzten beobachteten Tag ÷ 60');
+  // 6.12.2026: Mittel der Endstunden-Minuten aller voll beobachteten Stunden der letzten Tage ÷ 60 – Stunden mit 3 Läufen (45 Min.) und 4 Läufen
+  // (67,5) wechseln täglich; die alte Regel (je Stunde letzter Tag mit ≥ 50) nahm nur die 4-Lauf-Stunden: Plan, Live und Wochenausblick ~10 % zu hoch
+  const dd = Array.from({ length: 7 }, (_, i) => ({ day: `2026-11-0${i + 2}`, hourMin: new Array(24).fill(60), obsEnd: Array.from({ length: 24 }, (_, h) => ((h + i) % 3 === 0 ? 45 : 67.5)) }));
+  const gap = [{ day: '2026-11-08', hourMin: Object.assign(new Array(24).fill(60), { 3: 10 }), obsEnd: Object.assign(new Array(24).fill(60), { 3: 0, 4: 120 }) }];
+  assert(Math.abs(F.countedFactor(dd, '2026-11-09', 7) - 1) < 1e-9 && Math.abs(F.countedFactor(dd, '2026-11-09', 2) - 1) < 1e-9 && F.countedFactor([], day, 7) === 1 && Math.abs(F.countedFactor(gap, '2026-11-09', 0) - (23 * 60 + 60) / (23 * 60)) < 1e-9 && F.countedFactor(dd, '2026-11-02', 7) === 1,
+    'S2.1: Plan/Live im Verlauf gezählt: × mittlere Minuten der Endstunde voll beobachteter Stunden der letzten Tage ÷ 60 (3- und 4-Lauf-Stunden gemittelt = 1,0; Lückenstunden zählen nicht)');
 }
 { // S2.5: Sonntag ohne Morgenstunden im Training erbt den Wochenend-Tagesgang (Samstag), nicht den Werktag
   const G = '08416041|Voi|scooter', mk = (day, rate, hours) => { const runs = [], start = new Array(24).fill(0), vmin = new Array(24).fill(0);

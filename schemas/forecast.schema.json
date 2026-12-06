@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.18",
+ "x-version": "1.19",
  "$defs": {
   "latest": {
    "type": "object",
@@ -137,7 +137,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht. Seit 1.18: acc = Treffsicherheit je Vorlauf { since, n, DE: [[Vergleiche, mittlere Abweichung, Verzerrung] je Vorlauf +1…+7], ty: { Art: […] } } aus den festgehaltenen Morgenständen der letzten 28 Tage gegen vollständige Tage (gezählt), null ohne Vergleich.",
+     "description": "Seit 1.17: Wochenausblick – erwartete Fahrtbeginne je Tag für morgen bis +7 (days, Ortstage), model (pooledWx oder pooled, ohne KI), cls (Tagtyp je Tag: 0 Werktag, 1 Ferien-Werktag, 2 Samstag, 3 Sonn-/Feiertag), DE, op (je Anbieter), ty (je Art), ags (Gemeinden ab 140 Fahrtbeginnen in der Woche). Morgen aus der Live-Prognose, die übrigen Tage auf deren Niveau gebracht. Seit 1.18: acc = Treffsicherheit je Vorlauf { since, n, DE: [[Vergleiche, mittlere Abweichung, Verzerrung] je Vorlauf +1…+7], ty: { Art: […] } } aus den festgehaltenen Morgenständen der letzten 28 Tage gegen vollständige Tage (gezählt), null ohne Vergleich. Seit 1.19: acc.skipped = Tage mit Datenausfall (beobachtete Fahrzeugstunden um mehr als −20 %/+25 % anders als angenommen), nicht gewertet.",
      "properties": {
       "model": {
        "type": "string"
@@ -225,7 +225,7 @@
     },
     "week": {
      "type": "object",
-     "description": "Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage"
+     "description": "Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage Seit 1.19: v (2 = gezählt mit korrigiertem countedFactor; ältere Ausgaben zählen nicht) und vh (Fahrzeugstunden je Tag, mit denen der Ausblick rechnete)."
     }
    }
   },

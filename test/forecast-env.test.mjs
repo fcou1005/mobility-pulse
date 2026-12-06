@@ -78,6 +78,13 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
   assert(st['2026-11-20'].DE[0] === 100 && A.since === '2026-11-20' && A.DE[0][0] === 2 && Math.abs(A.DE[0][1] - (0.25 + 0.1) / 2) < 1e-4 && Math.abs(A.DE[0][2] - (0.25 - 0.1) / 2) < 1e-4 && A.DE[2][0] === 1 && A.DE[2][1] === 0.2 && A.DE[3][0] === 0 && A.ty.scooter[1][0] === 2 && A.n === 5
     && WA.weekAccuracy({}, actualOf, '2026-11-24') === null && JSON.stringify(WA.dayTotals(h)) === '{"ty:bike":24}',
     `Wochenausblick-Treffsicherheit: Morgenstand bleibt nach 10 Uhr, +1 Tag ±${(A.DE[0][1] * 100).toFixed(1)} % (2 Vergleiche), +3 ±20 %, Tage mit < 22 beobachteten Stunden zählen nicht`); }
+// Treffsicherheit v 2 (6.12.2026): Ausgaben ohne v 2 (alte Zählweise) zählen nicht; Tage mit Datenausfall (Fahrzeugstunden −30 %) ausgelassen
+{ const WA = await import('../lib/pulse-forecast-week.js'), days7 = Array.from({ length: 7 }, (_, k) => `2026-11-${21 + k}`);
+  let st = { '2026-11-19': { days: days7, DE: [999, 999, 999, 999, 999, 999, 999], ty: {} } }; // alte Ausgabe ohne v
+  st = WA.weekRecord(st, { days: days7, DE: [100, 100, 100, 100, 100, 100, 100], ty: {} }, '2026-11-20', 8, [1000, 1000, 1000, 1000, 1000, 1000, 1000]);
+  const A = WA.weekAccuracy(st, (d) => ({ '2026-11-21': { DE: 110, vh: 950 }, '2026-11-22': { DE: 40, vh: 300 }, '2026-11-23': { DE: 90, vh: 1300 } }[d] ?? null), '2026-11-24');
+  assert(A.n === 1 && A.DE[0][0] === 1 && Math.abs(A.DE[0][1] - 10 / 110) < 1e-4 && A.DE[1][0] === 0 && A.DE[2][0] === 0 && JSON.stringify(A.skipped) === '["2026-11-22","2026-11-23"]' && A.since === '2026-11-20' && st['2026-11-20'].v === 2,
+    `Wochenausblick v 2: alte Ausgabe ohne v ausgelassen, Tage mit −70 % und +30 % Fahrzeugstunden als Datenausfall (${A.skipped.join(', ')}), +1 Tag ±${(A.DE[0][1] * 100).toFixed(1)} %`); }
 // Kombination ohne KI (28.11.2026): Niveau je Fahrzeugart aus der Wertung des Vortags, Chronos-Bit gelöscht, bestes Modell ohne KI
 { const E = await import('../lib/pulse-forecast-ens.js'), lv = E.klassikLevel({ scooter: [0.1, 0.2, 950, 1150], bike: [0.1, 0.2, 100, 100] }), X = E.ensBases({ muP: [1, 2], mu1: [1, 2], muQ: [1, 2], muH: [1, 2], muC: [5, NaN] });
   const r = E.ensRest(X), mu = E.applyLevel([10, 10, 10], (j) => ['a|x|scooter', 'b|y|bike', 'c|z|car'][j], lv);

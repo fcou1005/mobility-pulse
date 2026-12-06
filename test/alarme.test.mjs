@@ -15,11 +15,18 @@ const caps1 = [{ ags: '08125000', ort: 'Heilbronn', status: 'ok', total: 650, li
 const s1 = AL.snapshot({ latest: lat1, caps: caps1, pricing: { plans: [{ sourceId: 'voi_hn', plans: plan(0.22) }] } });
 const ev = AL.detect(s0, s1, { now: 3, muniName: () => 'Heilbronn' });
 const kinds = ev.map(x => x.kind).sort().join(',');
-assert(kinds === 'cap,fleet,price,source,zone', `fünf Themen erkannt (${kinds})`);
+assert(kinds === 'cap,fleet,price,zone', `vier Themen erkannt, Quelle aus erst im zweiten Lauf (${kinds})`);
+// 6.12.2026: Quelle aus erst nach AL.SRC_RUNS Läufen in Folge (MOBIDROM NRW flatterte 2.–6.12. zwei- bis dreimal am Tag für einen Lauf: je 69 Meldungen)
+const s1b = AL.snapshot({ latest: lat1, caps: caps1, pricing: { plans: [{ sourceId: 'voi_hn', plans: plan(0.22) }] } }), ev2 = AL.detect(s1, s1b, { now: 4 }).filter(x => x.kind === 'source');
+const s1c = AL.snapshot({ latest: lat1, caps: caps1, pricing: { plans: [{ sourceId: 'voi_hn', plans: plan(0.22) }] } }), ev3 = AL.detect(s1b, s1c, { now: 5 }).filter(x => x.kind === 'source');
+const blip0 = AL.snapshot({ latest: lat0 }), blip1 = AL.snapshot({ latest: lat1 }), blip2 = AL.snapshot({ latest: lat0 }); AL.detect(blip0, blip1, { now: 6 }); const evB = AL.detect(blip1, blip2, { now: 7 }).filter(x => x.kind === 'source');
+const legacy = AL.snapshot({ latest: lat1 }); for (const r of Object.values(legacy.src)) delete r.down; const evL = AL.detect(legacy, AL.snapshot({ latest: lat1 }), { now: 8 }).filter(x => x.kind === 'source');
+assert(AL.SRC_RUNS === 2 && ev2.length === 1 && /seit 2 Läufen/.test(ev2[0].text) && ev3.length === 0 && evB.length === 0 && s1c.src.lime_hn.down === 3 && blip2.src.lime_hn.down === 0 && evL.length === 0,
+  'Quelle aus: ein Lauf Ausfall meldet nichts, zwei Läufe in Folge melden einmal, danach keine Wiederholung; alter Zustand ohne Zähler meldet nicht nach');
 assert(ev.find(x => x.kind === 'cap')?.op === 'Voi' && /470.*450/.test(ev.find(x => x.kind === 'cap').text), 'Obergrenze: Anbieter Voi, 470 bei erlaubten 450');
-assert(ev.filter(x => x.kind === 'source').length === 1, 'Quelle aus: nur die gezählte Quelle, nicht die Dublette');
+assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte Quelle, nicht die Dublette');
 assert(ev.find(x => x.kind === 'fleet')?.op === 'Lime' && !ev.some(x => x.kind === 'fleet' && x.op === 'Voi'), 'Flottensprung: Lime −120 (−40 %), Voi +70 (+17,5 %) bleibt unter der Schwelle');
-assert(AL.detect(s1, s1, { now: 4 }).length === 0, 'Obergrenze bleibt überschritten: kein zweiter Alarm');
+assert(AL.detect(s1, s1, { now: 4 }).filter(x => x.kind !== 'source').length === 0, 'Obergrenze bleibt überschritten: kein zweiter Alarm');
 // wiederkehrende Tarife (Lime: Wochenend- und Aktionstarif): nur ein nie gesehener Tarif löst den Alarm aus
 { const D = 86400e3, pr = (rate) => ({ plans: [{ sourceId: 'voi_hn', plans: plan(rate) }] }), snap = (rate) => AL.snapshot({ latest: lat0, caps: caps0, pricing: pr(rate) });
   const a = snap(0.19); AL.carryPriceSeen(null, a, 0);

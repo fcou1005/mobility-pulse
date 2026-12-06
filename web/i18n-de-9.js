@@ -122,6 +122,7 @@ export default {
   "fv.envProfileOff": "Mit ihnen war die Prognose um mehr als {tol} schlechter, das Profil rechnet darum vorerst ohne sie; sinkt der Unterschied darunter, greifen sie von selbst wieder.",
   "fv.weekAccCol": "Daneben",
   "fv.weekAcc": "„Daneben“: wie weit der Ausblick bisher im Mittel vom gezählten Tag abwich, je Vorlauf (Stand am Morgen, {n} Vergleiche seit {since}).",
+  "fv.weekAccSkip": "{n} Tage mit Datenausfall (Fahrzeugstunden mehr als 20 % anders als angenommen) nicht gewertet.",
   "fv.weekAccNone": "Wie gut der Ausblick trifft, wird ab heute gemessen: jeder Morgenstand wird mit den gezählten Tagen verglichen, die erste Zahl steht übermorgen hier.",
   "fv.envNow": "Im Algorithmus greifen jetzt {on} von {all} Einflüssen.",
   "fv.envEtaWx": "Dauer hängt vom Wetter ab.",
