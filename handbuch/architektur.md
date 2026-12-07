@@ -45,10 +45,10 @@ von `run` aus, veränderliche Werte (`let`) stehen nur in `ctx` und werden dort 
 | `betriebsgebiete`, `messbasis`, `obergrenzen`, `zonen-beobachtung` | Präsenz, `latest.json`, Messbasis, Obergrenzen, Zonen |
 | `kalender-wetter`, `verkehr`, `baustellen`, `oepnv` | Umgebung der Prognose |
 | `verfolgung`, `abdeckung`, `ereignisse` | Fahrten, Umsetzungen, Zellen, Ströme, Bestand je Land und Gemeinde, Daten nach Gebiet, Umgebung aus OpenStreetMap (`context/`) |
-| `sport-termine`, `streiks`, `prognose`, `training` | Termine, Streiks, Prognose, Trainingsarchiv |
+| `sport-termine`, `streiks`, `prognose`, `training` | Termine, Streiks, Prognose, Trainingsarchiv; in `sport-termine` einmal je Tag die Wirkung je Veranstaltungsort (`venue-effect.mjs`, `lib/pulse-event-places.js`) |
 | `kalibrierung`, `grenzen` | Kalibrierung, Gemeindegrenzen |
 | `gebiet` | Dateien je Gemeinde für die Disposition (`scripts/gebiet.mjs`): `latest-core.json`, `ops-input/cells`, `ops-input/area`, `ops-input/zones` |
-| `alarme` | Alarme je Gemeinde (Obergrenze, Quelle aus, Zonen, Preise, Flottensprung, ÖPNV gestört, Nachfrage weicht ab) → `auflagen/alarme.json`, Atom-Feeds `feeds/<AGS>.xml` |
+| `alarme` | Alarme je Gemeinde (Obergrenze, Quelle aus, Zonen, Preise, Flottensprung, ÖPNV gestört, Nachfrage weicht ab, liefert kaum Fahrzeuge) → `auflagen/alarme.json`, Atom-Feeds `feeds/<AGS>.xml`; montags Wochenbericht → `auflagen/wochenbericht.json` (`wochenbericht.mjs`) |
 | `datenvertraege`, `abschluss` | Formatversion, Lizenzen und `status.json` |
 
 Die Umgebung der Disposition (`context/<AGS>.json`, Abstellflächen und Haltepunkte aus Overpass) hat ein festes Zeitbudget je Lauf

@@ -590,4 +590,7 @@ export default {
   "app.stateFeedOperator": "State feed ↔ operator",
   "app.operatorStateFeed": "Operator ↔ state feed",
   "app.noConsistencyCheckYetItRuns": "<b>No consistency check yet.</b>It runs with every collector run.",
+  "app.gapsTitle": "Currently delivering hardly any vehicles (source still running)",
+  "app.gapsLine": "{op}: since {since} less than half of the usual vehicles (today {pct} % missing, {n} municipalities)",
+  "app.gapsFoot": "Empty feed or fleet withdrawn – these operators' figures are too low there. Detection: vehicle minutes against the same hour of the 7 days before; alarm “Delivering hardly any vehicles” in the municipalities' feeds."
 };

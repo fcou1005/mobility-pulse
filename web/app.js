@@ -131,7 +131,7 @@ export function bind() {
   $('#sel-mode').addEventListener('change', (e) => { state.mode = e.target.value; if (state.mode === 'live' && !state.live) liveFetch(); else renderAll(); });
   $('#btn-live').addEventListener('click', () => liveFetch());
   $('#btn-fit').addEventListener('click', () => fitMap(true));
-  ['chk-vehicles', 'chk-stations', 'chk-muni', 'sel-layer'].forEach(id => $(`#${id}`).addEventListener('change', () => renderMap()));
+  ['chk-vehicles', 'chk-stations', 'chk-muni', 'chk-events', 'sel-layer'].forEach(id => $(`#${id}`).addEventListener('change', () => renderMap()));
   $('#chk-wfs').addEventListener('change', (e) => e.target.checked ? loadWfs() : (state.layers.wfs.clearLayers(), clearNotice('wfs')));
   $('#chk-zones').addEventListener('change', () => renderZonesLayer());
   $('#chk-weather').addEventListener('change', () => renderUsage());

@@ -186,6 +186,8 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     && SL.matchClub('Manchester United FC', clubs)?.qid === 'Q18656' && SL.matchClub('Club Atlético de Madrid', clubs)?.qid === 'Q8701' && SL.matchClub('Manchester FC', clubs) === null
     && fv.venues.vereine['Tottenham Hotspur FC'].ags === '92222222' && fv.venues.vereine['Manchester United FC'].ags === '91111111' && fv.unknown.join() === 'Brentford FC',
     `openfootball: Anstoß in Ortszeit (Winter/Sommer), ohne Uhrzeit ausgelassen, Vereine über Namen und Beinamen (nicht United ↔ City), Stadion → Gemeinde (${JSON.stringify(fv.unknown)})`);
+  assert(['AT', 'BE', 'GR', 'TR'].every(c => SL.FOOTBALL.leagues[c]?.length && !SL.FOOTBALL.clubLeagues[c]) && SL.FOOTBALL.leagues.GB.includes('sco.1') && SL.FOOTBALL.leagues.ES.includes('es.2'),
+    'Fußball (7.12.2026): Österreich, Belgien, Griechenland, Türkei, Schottland und zweite Ligen; Vereine dort über die Vereinssuche');
   assert(/mwapi:search "PSV"/.test(SL.clubSearchQuery('PSV')) && /Q476028/.test(SL.clubSearchQuery('PSV')) && /\\"/.test(SL.clubSearchQuery('A "B"')), 'Vereinssuche: Name als SPARQL-Zeichenkette, nur Fußballvereine');
 }
 // Sperrungen in Städten, Niederlande (NDW DATEX II 3, 30.11.2026)

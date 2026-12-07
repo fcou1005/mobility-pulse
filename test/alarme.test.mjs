@@ -25,6 +25,23 @@ assert(AL.SRC_RUNS === 2 && ev2.length === 1 && /seit 2 Läufen/.test(ev2[0].tex
   'Quelle aus: ein Lauf Ausfall meldet nichts, zwei Läufe in Folge melden einmal, danach keine Wiederholung; alter Zustand ohne Zähler meldet nicht nach');
 assert(ev.find(x => x.kind === 'cap')?.op === 'Voi' && /470.*450/.test(ev.find(x => x.kind === 'cap').text), 'Obergrenze: Anbieter Voi, 470 bei erlaubten 450');
 assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte Quelle, nicht die Dublette');
+// 7.12.2026: Datenausfall bei laufender Quelle (dataGaps): ab 3 Stunden in Folge, einmal je Ausfall, über Mitternacht derselbe; nicht bei „Quelle aus“
+{ const lat = { sources: [src('rr', 'RegioRad Stuttgart', 'live', null, ['08111000']), src('nx', 'nextbike', 'error', null, ['08221000'])], groups: {} };
+  const gaps = (day, mask) => [{ day, scope: '08111000', op: 'RegioRad Stuttgart', mask, vh: 300, share: 0.97 }, { day, scope: 'DE', op: 'RegioRad Stuttgart', mask, vh: 300, share: 0.97 }, { day, scope: '08221000', op: 'nextbike', mask, vh: 50, share: 1 }];
+  const run = (h) => (1 << (h + 1)) - 1; // Stunden 0..h
+  const s1 = AL.snapshot({ latest: lat, gaps: gaps('2026-12-07', run(9) & ~3), today: '2026-12-07', hour: 10 }), s0 = AL.snapshot({ latest: lat, gaps: [], today: '2026-12-07', hour: 9 });
+  const e1 = AL.detect(s0, s1, { now: 100 }).filter(x => x.kind === 'gap');
+  assert(e1.length === 1 && e1[0].ags === '08111000' && /Seit 02 Uhr weniger als die Hälfte.*97 % fehlen/.test(e1[0].text) && s1.gap['08111000|RegioRad Stuttgart'].alarmed,
+    `Datenausfall: RegioRad Stuttgart seit 2 Uhr (8 Stunden) → ein Alarm; Land-Eintrag und nextbike („Quelle aus“) nicht (${e1.map(x => x.title)})`);
+  const s2 = AL.snapshot({ latest: lat, gaps: gaps('2026-12-07', run(10)), today: '2026-12-07', hour: 11 });
+  assert(!AL.detect(s1, s2, { now: 200 }).some(x => x.kind === 'gap'), 'derselbe Ausfall im nächsten Lauf: kein zweiter Alarm');
+  const s3 = AL.snapshot({ latest: lat, gaps: [], today: '2026-12-08', hour: 0 }), s4 = AL.snapshot({ latest: lat, gaps: gaps('2026-12-08', run(3)), today: '2026-12-08', hour: 4 });
+  AL.detect(s2, s3, { now: 300 }); assert(!AL.detect(s3, s4, { now: 400 }).some(x => x.kind === 'gap'), 'über Mitternacht (bis 6 Stunden ohne Eintrag) derselbe Ausfall: kein neuer Alarm');
+  const s5 = AL.snapshot({ latest: lat, gaps: gaps('2026-12-08', run(1)), today: '2026-12-08', hour: 2 });
+  assert(!AL.detect(s0, s5, { now: 500 }).some(x => x.kind === 'gap'), 'unter 3 Stunden: noch kein Alarm');
+  const many = ['08111000', '08115003', '08116019'].map(a => ({ day: '2026-12-07', scope: a, op: 'deer', mask: run(9), vh: 40, share: 1 }));
+  const bm = AL.bundleItems(AL.detect(s0, AL.snapshot({ latest: lat, gaps: many, today: '2026-12-07', hour: 10 }), { now: 600 }).filter(x => x.kind === 'gap'));
+  assert(bm.length === 1 && bm[0].title === 'deer: in 3 Gemeinden kaum Fahrzeuge' && /meldet keinen Fehler/.test(bm[0].text), `Sammelmeldung für Datenausfälle (${bm.map(x => x.title)})`); }
 // 6.12.2026: Sammelmeldung – derselbe Anbieter in ≥ 3 Gemeinden im selben Lauf aus: je Gemeinde ein Eintrag mit Verweis, für Push einer
 { const latA = { sources: [src('cambio_a', 'cambio', 'live', null, ['05111000', '05315000']), src('cambio_b', 'cambio', 'live', null, ['05913000']), src('voi_x', 'Voi', 'live', null, ['08111000'])], groups: {} };
   const latB = { sources: latA.sources.map(r => ({ ...r, status: 'error' })), groups: {} };

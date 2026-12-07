@@ -22,10 +22,10 @@ export async function runLandSport(ctx) {
       for (const lg of leagues) {
         if (fetched[lg]?.at && now - fetched[lg].at < FOOTBALL.refreshH * 3600e3 && fetched[lg].season === season) continue;
         try { const r = footballRows(await get(`${base}/${season}/${lg}.json`, 'application/json'), lg); rows = [...rows.filter(x => x[1] !== lg), ...r.rows]; fetched[lg] = { at: now, season, n: r.rows.length, noTime: r.noTime }; }
-        catch (e) { fetched[lg] = { ...(fetched[lg] || {}), failedAt: now, error: String(e?.message || e).slice(0, 80) }; log(`Sport ${lg}: ${e?.message || e}`); }
+        catch (e) { const miss = /HTTP 404/.test(String(e?.message)); fetched[lg] = { ...(fetched[lg] || {}), at: miss ? now : fetched[lg]?.at, season, failedAt: now, error: miss ? 'noch nicht veröffentlicht' : String(e?.message || e).slice(0, 80) }; if (!miss) log(`Sport ${lg}: ${e?.message || e}`); } // 404: nach refreshH wieder versuchen, ohne Meldung
       }
     }
-    if (wd && leagues.length && (!clubsAt || now - clubsAt > FOOTBALL.clubRefreshDays * 86400e3 || !clubs.length)) {
+    if (wd && leagues.length && clubLeagues.length && (!clubsAt || now - clubsAt > FOOTBALL.clubRefreshDays * 86400e3 || !clubs.length)) {
       try { const c = clubIndex(await get(`${wd}?format=json&query=${encodeURIComponent(clubQuery(clubLeagues))}`, 'application/sparql-results+json')); if (c.length) { clubs = c.map(x => ({ ...x, keys: [...x.keys] })); clubsAt = now; } }
       catch (e) { log(`Sport Vereine (Wikidata): ${e?.message || e}`); }
     }

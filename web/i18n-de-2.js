@@ -590,4 +590,7 @@ export default {
   "app.error2": "Fehler",
   "app.v2V3SameHost": "v2 ↔ v3 (gleicher Host)",
   "app.stateFeedOperator": "Landesfeed ↔ Betreiber",
+  "app.gapsTitle": "Liefern gerade kaum Fahrzeuge (Quelle läuft trotzdem)",
+  "app.gapsLine": "{op}: seit {since} weniger als die Hälfte der üblichen Fahrzeuge (heute {pct} % fehlen, {n} Gemeinden)",
+  "app.gapsFoot": "Feed leer oder Flotte abgezogen – die Zahlen dieser Anbieter sind dort zu niedrig. Erkennung: Fahrzeugminuten gegen dieselbe Stunde der 7 Tage davor; Alarm „Liefert kaum Fahrzeuge“ in den Feeds der Gemeinden."
 };

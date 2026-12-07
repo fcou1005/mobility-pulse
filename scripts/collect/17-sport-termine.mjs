@@ -10,6 +10,7 @@ import * as VS from '../../lib/pulse-venue-scan.js';
 import { LAND } from '../../lib/pulse-zone.js';
 import { FOOTBALL } from '../../lib/pulse-sport-land.js';
 import { runLandSport } from './sport-land.mjs';
+import { venueEffect } from './venue-effect.mjs';
 
 export async function run(ctx) {
   const { DATA, ROOT, UA, log, munis, now } = ctx;
@@ -83,7 +84,8 @@ export async function run(ctx) {
         } catch (e) { log(`Veranstaltungsorte (Wikidata): ${e?.message || e}`); }
       }
       const kf = process.env.KALENDER_FILE ?? path.join(ROOT, 'data', 'veranstaltungskalender.json');
-      const srcs = kf && existsSync(kf) ? (JSON.parse(await readFile(kf, 'utf8')).quellen || []).filter(q => q?.url && (q.ort || q.orte)).map(q => ({ ...q, id: q.id || q.url, art: q.art === 'ics' ? 'ics' : 'seite' })) : [];
+      // je Land (7.12.2026): Einträge mit land = ISO-Code gelten im Lauf dieses Lands, ohne land in Deutschland; im Ausland nur mit ort (ein Ort je Seite)
+      const srcs = kf && existsSync(kf) ? (JSON.parse(await readFile(kf, 'utf8')).quellen || []).filter(q => q?.url && (q.ort || (q.orte && LAND === 'DE')) && (q.land || 'DE') === LAND).map(q => ({ ...q, id: q.id || q.url, art: q.art === 'ics' ? 'ics' : 'seite' })) : [];
       const due = srcs.filter(q => !(now - (fetched[q.id]?.at || 0) < V.refreshH * 3600e3)).slice(0, V.perRun), t0 = Date.now(), lines = [];
       for (const q of due) {
         if (Date.now() - t0 > 60e3) break;
@@ -92,7 +94,9 @@ export async function run(ctx) {
           if (!robots[host] || now - robots[host].at > 7 * 86400e3) { let txt = ''; try { const r = await getText(`${host}/robots.txt`, 10e3, 'text/plain', 20e3); if (r.ok) txt = r.text; } catch { /* ohne robots.txt: erlaubt */ } robots[host] = { at: now, txt }; }
           if (!CX.robotsAllowed(robots[host].txt, u.pathname + u.search)) { fetched[q.id] = { at: now, error: 'robots.txt verbietet den Abruf' }; lines.push(`${q.name || host}: robots.txt`); continue; }
           const r = await getText(q.url, 20e3, q.art === 'ics' ? 'text/calendar' : 'text/html', V.maxBytes); if (!r.ok) throw new Error(`HTTP ${r.status}`);
-          const body = r.text, got = CX.calendarRows(body, q);
+          // Ausland: Regeln des Scanners (schema.org, ICS, <time>, Datum als Text in 14 Sprachen) statt der deutschen Datumserkennung
+          const body = r.text, vq = venues.find(v => v.id === q.ort), got = LAND === 'DE' || !vq ? CX.calendarRows(body, q)
+            : VS.autoRows(q.art === 'ics' ? VS.icsItems(body, T.dayOf(now)) : VS.pageItems(body, q.url, { today: T.dayOf(now), stadium: /stadion|stadium/i.test(vq.types || '') }).items, vq, q.id, { now, ix: VS.placeIndex(venues) });
           // Neues ersetzt Gespeichertes dieser Quelle für die Zukunft (verschobene, abgesagte Termine verschwinden); Begonnenes bleibt, auch wenn die
           // Seite es schon entfernt hat. Neu aufgenommen wird ab heute 0 Uhr (Ortszeit), damit Termine von heute ohne Uhrzeit oder mehrtägige (Zeile
           // je Tag um 0 Uhr) beim ersten Abruf am Tag nicht fehlen; Neues steht vorn und gewinnt bei gleichem Ort und Beginn (Abgleich unten).
@@ -140,9 +144,11 @@ export async function run(ctx) {
       const covered = venues.filter(v => v.ags && munis.has(v.ags));
       const autoQ = venues.filter(v => auto[v.id]).map(v => { const s = auto[v.id]; return { id: `auto:${v.id}`, name: v.name, url: s.url || v.web, art: s.how === 'ics' ? 'ics' : 'seite', auto: true, at: s.at, n: s.n, ...(s.err ? { error: s.err } : {}) }; });
       const wfQ = venues.filter(v => wf[v.id] && !(auto[v.id]?.n > 0)).map(v => { const s = wf[v.id]; return { id: `wf:${v.id}`, name: v.name, url: s.url || v.web, art: s.how === 'ics' ? 'ics' : 'seite', auto: true, dargestellt: true, at: s.at, n: s.n, ...(s.err && !s.n ? { error: s.err } : {}) }; });
+      // Wirkung je Ort (7.12.2026): Fahrtbeginne ≤ 500 m um den Ort im Fenster gegen Tage ohne Termin, einmal je Tag (scripts/collect/venue-effect.mjs)
+      const wirkung = await venueEffect(ctx, { venues, events: rows, prev: prev?.wirkung ?? null });
       await writeFile(vf, JSON.stringify({ version: 2, at: now, sources: { orte: `Wikidata (CC0 1.0): Bauwerke ${LAND === 'DE' ? 'in Deutschland' : `im Land ${LAND}`} mit Kapazität (P1083) ab ${V.minCap} Plätzen`, termine: `${LAND === 'DE' ? 'öffentliche Programmseiten und Kalender der Orte (data/veranstaltungskalender.json) und ' : ''}die eigenen Webseiten der Orte (Scanner: schema.org-Events, ICS, Terminkarten), je Termin mit Link; robots.txt beachtet` },
         venuesAt, venuesTriedAt, venueFields: 'id (Wikidata), name, cap (Plätze), lat, lon, web, addr, types, ags', venues, quellen: [...srcs.map(q => ({ id: q.id, name: q.name || null, url: q.url, art: q.art, ...(fetched[q.id] || {}) })), ...autoQ, ...wfQ], fetched, auto, wf, wfAt, robots,
-        eventFields: ['id', 'name', 'beginn_utc_ms', 'ort', 'art', 'genre', 'url', 'ohneZeit (0 = mit Uhrzeit, 1 = mehrtägig, 2 = ohne Uhrzeit)'], events: rows, entries: ctx.venueCurated.length }));
+        eventFields: ['id', 'name', 'beginn_utc_ms', 'ort', 'art', 'genre', 'url', 'ohneZeit (0 = mit Uhrzeit, 1 = mehrtägig, 2 = ohne Uhrzeit)'], events: rows, entries: ctx.venueCurated.length, ...(wirkung ? { wirkung } : {}) }));
       log(`Veranstaltungsorte: ${venues.length} (${covered.length} in Gemeinden mit Sharing-Daten), ${srcs.length} Kalender, Scanner ${autoQ.filter(q => q.n > 0).length} von ${autoQ.length} Orten mit Terminen, Workflow ${wfQ.filter(q => q.n > 0).length}, ${rows.length} Termine, ${ctx.venueCurated.length} für die Prognose`);
     } catch (e) { log(`Veranstaltungen: ${e?.message || e}`); }
   }

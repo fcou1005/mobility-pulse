@@ -20,7 +20,7 @@ export function initMap() {
   const map = L.map('map', { preferCanvas: true, zoomControl: true, zoomAnimation: !REDUCED(), fadeAnimation: !REDUCED(), markerZoomAnimation: !REDUCED() }).setView([51.1, 10.4], 6);
   state.tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: t('app.openstreetmapContributors') }).addTo(map);
   state.map = map; mapKeys(map); // Tastatur: N/P durch die Objekte im Ausschnitt, Enter wie Klick (web/mapkeys.js)
-  state.layers = { vehicles: L.layerGroup().addTo(map), stations: L.layerGroup().addTo(map), muni: L.layerGroup().addTo(map), wfs: L.layerGroup().addTo(map), supply: L.layerGroup().addTo(map), bubbles: L.layerGroup().addTo(map), grid: L.layerGroup().addTo(map), zones: L.layerGroup().addTo(map) };
+  state.layers = { vehicles: L.layerGroup().addTo(map), stations: L.layerGroup().addTo(map), muni: L.layerGroup().addTo(map), wfs: L.layerGroup().addTo(map), supply: L.layerGroup().addTo(map), events: L.layerGroup().addTo(map), bubbles: L.layerGroup().addTo(map), grid: L.layerGroup().addTo(map), zones: L.layerGroup().addTo(map) };
   map.on('moveend', () => { if ($('#chk-wfs').checked) loadWfs(); });
 }
 export function livePoints() {
@@ -50,6 +50,11 @@ export function collectorPoints() {
   const f = (x) => x.ags === state.scope && (state.operator === 'all' || x.operator === state.operator);
   return { at: doc.at, vehicles: doc.vehicles.filter(v => f(v) && (state.type === 'all' || v.type === state.type)), stations: doc.stations.filter(f) };
 }
+// Veranstaltungen in den nächsten 48 h mit Hinweis zur Disposition (7.12.2026): eigener Teil, erst geladen, wenn „Veranstaltungen“ angehakt ist
+export function renderEvents(/** @type {any[]|null} */ vehicles) {
+  if (!$('#chk-events')?.checked) { state.layers?.events?.clearLayers(); $('#map-legend [data-ev]')?.remove(); return; }
+  import('./map-events.js').then(m => m.renderEventLayer({ vehicles })).catch(() => {});
+}
 // F33 Zeitraffer: eigener Teil, erst bei Wahl der Ebene geladen (Zeitgeber stoppt bei jedem Neuzeichnen)
 let ZT = /** @type {any} */ (null);
 export function renderMap() {
@@ -67,6 +72,7 @@ export function renderMap() {
     if (layerMode === 'timelapse') import('./map-zeitraffer.js').then(m => { ZT = m; return m.renderTimelapse({ state, $, fmt, tok, notice, clearNotice, loadUsageIndex, loadCells, scopeState, CELL_LAT, CELL_LON, cellCenterOf, muniName: (/** @type {string} */ a) => state.latest?.municipalities?.[a]?.name || a }); }).catch(() => notice(() => t('app.noCellDataYet'), '', 'flow'));
     else (layerMode === 'flow' ? renderFlowLayer : layerMode === 'served' ? renderServedLayer : renderIdleLayer)();
     renderOpLegend([]);
+    renderEvents(null);
     return;
   }
   clearNotice('flow');
@@ -135,6 +141,7 @@ export function renderMap() {
   renderMuniLayer();
   $('#map-legend').innerHTML = legend.join('');
   renderOpLegend(vehicles);
+  renderEvents(src ? vehicles : null);
   $('#map-sub').textContent = src ? t('app.vehiclesStations', { length: fmt(vehicles.length), length2: fmt(stations.length), v2: src === live ? `Live ${timeText(state.live.at)}` : `${cl(t('app.collectorSnapshot'), t('app.asOf2'))} ${timeText(coll.at)}` }) : t('app.vehiclesAndStations');
   fitMap();
   if ($('#chk-wfs').checked) loadWfs();

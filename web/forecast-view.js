@@ -2,6 +2,7 @@
 import * as FC from './pulse-forecast.js';
 import * as CX from './pulse-context.js';
 import { icsCalendar } from './pulse-ics.js';
+import { effectText } from './pulse-event-places.js';
 import { LAND } from './pulse-zone.js';
 import * as SP from './pulse-spots.js';
 import { DEFAULTS as OPS } from './pulse-ops.js';
@@ -436,6 +437,10 @@ async function fillEventsMain(box, ctx, sel, S0) {
   const pastRows = past.slice(0, scope ? 10 : 12).map(e => ({ e, f: evEffect(S0, e) }));
   html += `<div class="fv-ev-h">${t('fv.evPast')}</div>`;
   html += pastRows.length ? `<div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evPast'))}"><table><thead><tr><th>${t('fv.evColWhat')}</th><th class="n" title="${esc(t('fv.evColEffTip'))}">${t('fv.evColEff')}</th></tr></thead><tbody>${pastRows.map(({ e, f }) => `<tr><td class="wrap"><span class="lv">${evWhat(ctx, e)}</span><span class="lvs">${esc([evWhen(e), withWhere ? muni(e.ags[0]) : '', e.ort || evKind(e)].filter(Boolean).join(', '))}</span></td><td class="n">${effCell(f)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="fv-sub">${t('fv.evNonePast')}</p>`;
+  // Wirkung je Ort (7.12.2026, Sammler: veranstaltungen.json wirkung): Fahrtbeginne ≤ 500 m im Fenster gegen Tage ohne Termin, letzte 14 Tage
+  { const W = ev?.vd?.wirkung, vAgs = new Map((ev?.vd?.venues || []).map((/** @type {any} */ v) => [v.id, v.ags]));
+    const wr = Object.entries(W?.orte || {}).map(([k, w]) => ({ k, w, ags: vAgs.get(k) || null })).filter(x => !scope || x.ags === scope).sort((a, b) => b.w[0] - a.w[0] || b.w[1] - a.w[1]);
+    if (wr.length) html += `<div class="fv-ev-h">${t('fv.evWkTitle', { r: n0(W.radiusM || 500) })}</div><div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evWkTitle', { r: n0(W.radiusM || 500) }))}"><table><thead><tr><th>${t('fv.evColVenue')}</th>${withWhere ? `<th class="mh">${t('fv.evColWhere')}</th>` : ''}<th class="n">${t('fv.evWkN')}</th><th class="n">${t('fv.evWkEff')}</th><th class="n mh">${t('fv.evWkTrips')}</th></tr></thead><tbody>${wr.slice(0, 10).map(x => `<tr><td class="wrap">${esc(W.namen?.[x.k] || x.k)}</td>${withWhere ? `<td class="mh">${esc(x.ags ? muni(x.ags) : '–')}</td>` : ''}<td class="n">${n0(x.w[0])}</td><td class="n"><span class="fv-eff ${x.w[1] >= 0.05 ? 'up' : x.w[1] <= -0.05 ? 'down' : ''}">${esc(effectText(x.w[1], n0))}</span></td><td class="n mh">${n0(x.w[3])} / ${n0(Math.round(x.w[4]))}</td></tr>`).join('')}</tbody></table></div><p class="fv-sub">${t('fv.evWkNote', { a: esc(W.tage?.[0] ? dayTxt(W.tage[0]) : '–'), b: esc(W.tage?.[1] ? dayTxt(W.tage[1]) : '–') })}</p>`; }
   const later = list.filter(e => e.beginn > now + 14 * 864e5 && (scope || known(e)));
   if (later.length) html += `<p class="fv-sub">${t('fv.evLater', { n: n0(evRuns(later).length), d: esc(dateFmt({ day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).format(new Date(later[later.length - 1].beginn))) })}</p>`;
   const icsList = list.filter(e => endMs(e) >= now && (scope || known(e)));
@@ -508,9 +513,12 @@ async function fillEvents(box, ctx, sel, S0 = null) {
   // Länder (6.12.2026): Orte und Termine aus Wikidata und dem Scanner, ohne gepflegte Liste und Lernphase
   const notes = [LAND === 'DE' ? t('fv.evNote', { from: activeFromTxt(ev?.cu, sp) }) : t('fv.evNoteLand'), nSrc ? t('fv.evSrc', { ok: okSrc, n: nSrc }) : '', LAND === 'DE' ? t('fv.evCur', { n: n0(nCur) }) : '', nAuto ? t('fv.evAutoN', { n: n0(nAuto) }) : ''].filter(Boolean).join(' ');
   const shown = list.slice(0, EV_RANGE > 14 ? 400 : 80);
+  // größte Orte ohne lesbares Programm (Scanner und Workflow fanden nichts): Hinweis, was sich in data/veranstaltungskalender.json nachtragen lässt (7.12.2026)
+  const unread = (vd?.venues || []).filter(v => v.web && v.cap >= 5000 && vd.auto?.[v.id] && !(vd.auto[v.id].n > 0) && !(vd.wf?.[v.id]?.n > 0)).sort((a, b) => b.cap - a.cap).slice(0, 6);
+  const unreadTxt = unread.length ? `<p class="fv-sub">${t('fv.evUnread', { list: unread.map(v => `<a href="${esc(v.web)}" rel="noopener" target="_blank">${esc(v.name)}</a> (${n0(v.cap)})`).join(', '), land: esc(LAND) })}</p>` : '';
   box.innerHTML = tog + (shown.length ? `<div class="tbl fv-tbl full" tabindex="0" role="region" aria-label="${esc(t('fv.evTitle'))}"><table><thead><tr><th>${t('fv.evColWhen')}</th><th>${t('fv.evColWhere')}</th><th>${t('fv.evColWhat')}</th><th class="mh">${t('fv.evColVenue')}</th><th class="n">${t('fv.evColCap')}</th><th class="mh">${t('fv.evColKind')}</th><th class="n" title="${esc(t('fv.evColEffTip'))}">${t('fv.evColEff')}</th></tr></thead><tbody>`
     + shown.map(e => `<tr${e.beginn < now ? ' class="muted"' : ''}><td>${esc(evWhen(e))}</td><td>${esc(e.all ? t('fc.scopeDE') : e.laender.length ? e.laender.join(', ') : (ctx.muniName?.(e.ags[0]) || e.ags[0] || '–'))}</td><td class="wrap">${evWhat(ctx, e)}</td><td class="mh">${esc(e.ort || '–')}</td><td class="n">${e.cap ? n0(e.cap) : '–'}</td><td class="mh">${esc(evKind(e))}</td><td class="n">${e.beginn < now ? effCell(evEffect(S0, e)) : ''}</td></tr>`).join('')
-    + `</tbody></table></div>` : `<p class="fv-sub">${t('fv.evNone')}</p>`) + `<p class="fv-sub">${list.length > shown.length ? `${t('fv.evMore', { n: list.length - shown.length })} ` : ''}${notes}</p>`;
+    + `</tbody></table></div>` : `<p class="fv-sub">${t('fv.evNone')}</p>`) + `<p class="fv-sub">${list.length > shown.length ? `${t('fv.evMore', { n: list.length - shown.length })} ` : ''}${notes}</p>` + unreadTxt;
   box.querySelectorAll('[data-evr]').forEach(b => b.addEventListener('click', () => { EV_RANGE = +b.dataset.evr; fillEvents(box, ctx, sel, S0); }));
 }
 

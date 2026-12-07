@@ -13,6 +13,7 @@ import { hourOf } from './app-calib.js';
 import { opTypeIndex } from './app.js';
 import { chartSpec, tableButton } from './charttip.js';
 import { LAND } from './pulse-zone.js';
+import { dayOf, hourOf as hourAt } from './pulse-track.js';
 
 // ---------- Abdeckung ----------
 // Abdeckung folgt dem Gebiet und dem Anbieter oben; „Ganz Deutschland“ hebt die Gebietswahl für diese Tabelle auf (gilt, bis das Gebiet wechselt)
@@ -79,6 +80,7 @@ export function renderSources() {
      <div class="card warn"><div class="k">${t('app.notUsed')}</div>${t('app.dbApiMarketplaceVoiPartner')}<p>${t('app.bothRequirePersonal')}</p><div class="foot">${t('app.noPartnerAccess')}</div></div>`
       : `<div class="card info"><div class="k">${t('app.basis')}</div>${t('app.municipalBoundariesGeo')}<p>${t('app.licenceGeoGpsDecides', { v0: `<span translate="no">${esc(state.latest?.boundaries?.attribution || 'geoBoundaries')}</span>` })}</p><div class="foot">${t('app.municipalitiesGeoSource', { v0: fmt(state.latest?.boundaries?.count) })}</div></div>`); // Länder: geoBoundaries (Lizenz steht in der Quellangabe), DB/Voi-Hinweis nur für Deutschland
   loadOnce('reliability', 'reliability.json').then(() => renderSourceTable());
+  loadOnce('fcLatest', 'forecast/latest.json').then(renderGaps).catch(() => {});
   renderConsistency(); renderMonitor().catch(e => console.error('Monitor', e)); renderQuality(); renderLicenses();
   // S4.8: Dateinamen nicht ladbarer Dateien stehen nur hier (unter „Prüfen“), die übrigen Ansichten nennen Grund und Handlung
   { const box = $('#failed-files'); if (box) { const list = [...FAILED].filter(([file]) => !/^incidents\//.test(file)); box.hidden = !list.length;
@@ -86,6 +88,25 @@ export function renderSources() {
   // Methodik eingeklappt wie in der Disposition: sichtbar bleibt ein Satz, geöffnet bleibt geöffnet
   const mOpen = $('#method details')?.open;
   $('#method').innerHTML = `<h2>${t('app.analysisInDetail')}</h2><p>${t('app.methodLead')}</p><details class="more"${mOpen ? ' open' : ''}><summary>${t('app.methodSummary')}</summary>${METHOD()}</details>`;
+}
+// Anbieter, die gerade kaum Fahrzeuge liefern, obwohl ihre Quelle läuft (7.12.2026, forecast latest.dataGaps, lib/pulse-forecast-outage.js): heute
+// mindestens 3 Stunden in Folge bis höchstens 2 Stunden vor jetzt; „seit“ = erster Tag der ununterbrochenen Folge von Tagen mit Eintrag
+export function gapsNow(L, now = Date.now()) {
+  const gs = L?.dataGaps || [], today = dayOf(now), hour = hourAt(now), out = [];
+  for (const g of gs.filter(x => x.day === today && x.scope === 'DE')) {
+    let top = -1; for (let h = Math.min(23, hour); h >= Math.max(0, hour - 2); h--) if ((g.mask >> h) & 1) { top = h; break; }
+    let run = 0; for (let h = top; h >= 0 && ((g.mask >> h) & 1); h--) run++; if (run < 3) continue;
+    const days = new Set(gs.filter(x => x.scope === 'DE' && x.op === g.op).map(x => x.day)); let since = today;
+    for (let d = dayOf(Date.parse(`${today}T12:00:00Z`) - 86400e3); days.has(d); d = dayOf(Date.parse(`${d}T12:00:00Z`) - 86400e3)) since = d;
+    out.push({ op: g.op, since, share: g.share, munis: new Set(gs.filter(x => x.day === today && x.scope !== 'DE' && x.op === g.op).map(x => x.scope)).size });
+  }
+  return out.sort((a, b) => a.since.localeCompare(b.since) || b.share - a.share);
+}
+function renderGaps() {
+  const box = $('#src-gaps'); if (!box) return; const list = gapsNow(state.usage.fcLatest);
+  box.hidden = !list.length; if (!list.length) { box.innerHTML = ''; return; }
+  const d = (s) => new Date(`${s}T12:00:00Z`).toLocaleDateString(fmtLocale(), { day: 'numeric', month: 'numeric' });
+  box.innerHTML = `<div class="card warn"><div class="k">${t('app.gapsTitle')}</div><ul>${list.map(g => `<li>${t('app.gapsLine', { op: `<b>${esc(g.op)}</b>`, since: esc(d(g.since)), pct: fmt(Math.round(g.share * 100)), n: fmt(g.munis) })}</li>`).join('')}</ul><div class="foot">${t('app.gapsFoot')}</div></div>`;
 }
 // ---------- Datenvertrauen: Sammler-Monitor, Datenqualität, Lizenzen ----------
 export const TRIGGER = { get schedule() { return t('app.scheduled'); }, get workflow_dispatch() { return t('app.manual'); }, get lokal() { return t('app.local'); }, push: 'Push' };

@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import * as AL from '../../lib/pulse-alarme.js';
 import * as BR from '../../lib/pulse-briefing.js';
+import { weeklyReport } from './wochenbericht.mjs';
 import * as CX from '../../lib/pulse-context.js';
 import { dayOf, hourOf } from '../../lib/pulse-track.js';
 import * as SV from '../../lib/pulse-schema.js';
@@ -25,7 +26,7 @@ export async function run(ctx) {
     const name = (ags) => munis[ags]?.name || ags;
     // Nachfrage gegen Plan (lib/pulse-alarme.js DEMAND): nur mit aktiver Prognose der Mikromobilität
     const fcL = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), fcS = fcL?.status === 'active' ? await rd(path.join(DATA, 'forecast', 'series.json')).catch(() => null) : null;
-    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null });
+    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now) });
     const fresh = AL.detect(prev?.state || null, cur, { now, muniName: name });
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
@@ -76,6 +77,8 @@ export async function run(ctx) {
       const pushTo = (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim()).filter(Boolean);
       if (topic) for (const ags of pushTo) { const b = out[ags]; if (b) await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: b.text, headers: { Title: b.title, Tags: 'briefing', Priority: '2', Click: `${BASE}?scope=${ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(() => null); }
     } else await writeFile(logFile, JSON.stringify(doc));
+    // Wochenbericht am Montag (7.12.2026, scripts/collect/wochenbericht.mjs): gleiche Push-Gemeinden wie das Briefing
+    await weeklyReport(ctx, { agsList, name, items: doc.items || [], topic, pushTo: (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim()).filter(Boolean), base: BASE });
     // Push über ntfy (frei, ohne Konto): nur wenn ein Thema gesetzt ist
     if (topic && freshB.length) for (const x of freshB.slice(0, 20)) {
       await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: x.title, Tags: x.kind, Priority: x.level === 'bad' ? '4' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));

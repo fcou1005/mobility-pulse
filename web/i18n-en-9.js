@@ -250,5 +250,6 @@ export default {
   "fv.gapAllDay": "all day",
   "fv.gapHours": "{n} h",
   "fv.weekFleet": "Assumes about {n} vehicles on daily average (as last observed; {d}: {seen}).",
-  "fv.weekFleetOff": "Note: the outlook assumes about {n} vehicles on daily average, on {d} there were {seen} ({pct}) – fleet changed or data missing; the values are off accordingly."
+  "fv.weekFleetOff": "Note: the outlook assumes about {n} vehicles on daily average, on {d} there were {seen} ({pct}) – fleet changed or data missing; the values are off accordingly.",
+  "fv.evUnread": "Without a readable programme (largest venues, seats): {list}. An entry in data/veranstaltungskalender.json (with \"land\": \"{land}\" and ort = Wikidata ID) adds a programme page."
 };

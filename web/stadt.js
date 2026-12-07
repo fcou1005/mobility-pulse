@@ -47,7 +47,7 @@ export async function renderStadt(el, ctx) {
   if (!ags) { clearAnswer(el); pickCity(el, ctx, 'sd.pick'); return; }
   const name = ctx.muniName?.(ags) || ags, latest = ctx.state.latest;
   el.innerHTML = `<div class="muted small">${t('sd.loading')}</div>`;
-  const [ref, ledger, alarms, idle, pricing, feeds] = await Promise.all([load(ctx, `${ctx.CFG.MAIN}reference.json`), ledgerOf(ctx), load(ctx, `${ctx.CFG.DATA}auflagen/alarme.json`), load(ctx, `${ctx.CFG.DATA}idle.json`), load(ctx, `${ctx.CFG.DATA}pricing.json`), load(ctx, `${ctx.CFG.DATA}feeds/index.json`)]);
+  const [ref, ledger, alarms, idle, pricing, feeds, weekDoc] = await Promise.all([load(ctx, `${ctx.CFG.MAIN}reference.json`), ledgerOf(ctx), load(ctx, `${ctx.CFG.DATA}auflagen/alarme.json`), load(ctx, `${ctx.CFG.DATA}idle.json`), load(ctx, `${ctx.CFG.DATA}pricing.json`), load(ctx, `${ctx.CFG.DATA}feeds/index.json`), load(ctx, `${ctx.CFG.DATA}auflagen/wochenbericht.json`)]);
   if (ctx.state.scope !== ags) return;
   // Bestand gegen amtliche Obergrenze (E-Scooter, wie der Bericht)
   const cap = ref ? (R.capsCheck(ref, latest?.groups || {}, { ags }) || []).find(c => c.ags === ags) : null;
@@ -73,7 +73,10 @@ export async function renderStadt(el, ctx) {
   // F32: Tagesbriefing des Sammlers (heute ab 6 Uhr, auflagen/alarme.json briefings; Text deutsch wie die Feeds)
   const br = alarms?.briefings?.[ags], brOk = br && alarms?.briefingDay === new Intl.DateTimeFormat('sv-SE', { timeZone: ZONE }).format(new Date());
   const brief = brOk ? `<div class="panel c12" id="sd-briefing"><div class="panel-head"><div><h2>${t('sd.briefTitle')}</h2><div class="sub">${t('sd.briefSub', { time: stamp(br.at) })}</div></div></div><ul class="sd-brief">${String(br.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul></div>` : '';
-  el.innerHTML = `<div class="grid">${brief}
+  // Wochenbericht vom Montag (7.12.2026, auflagen/wochenbericht.json, lib/pulse-weekly.js): bis zum nächsten Montag sichtbar
+  const wb = weekDoc?.gemeinden?.[ags], wbOk = wb && Date.now() - (weekDoc.at || 0) < 7 * 864e5;
+  const weekly = wbOk ? `<div class="panel c12" id="sd-weekly"><div class="panel-head"><div><h2>${ctx.esc(wb.title)}</h2><div class="sub">${t('sd.weekSub', { time: stamp(weekDoc.at) })}</div></div></div><ul class="sd-brief">${String(wb.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul></div>` : '';
+  el.innerHTML = `<div class="grid">${brief}${weekly}
     <div class="panel c8"><div class="panel-head"><div><h2>${t('sd.alarmsTitle')}</h2><div class="sub">${t('sd.alarmsSub')}</div></div></div>${alarmList}
       <div class="sd-links"><a class="chip" href="#bericht">${t('sd.toReport')}</a><a class="chip" href="#auflagen">${t('sd.toAuflagen')}</a><a class="chip" href="#ausschreibungen">${t('sd.toTenders')}</a></div></div>
     <div class="panel c4 sd-noprint"><div class="panel-head"><div><h2>${t('sd.feedsTitle')}</h2><div class="sub">${t('sd.feedsSub')}</div></div></div>

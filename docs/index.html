@@ -198,6 +198,7 @@ section.view{display:none;flex-direction:column;gap:var(--s4)}section.view.activ
 .toolbar .tog:hover{color:var(--fg)}
 .toolbar .tog:has(input:checked){background:var(--thumb);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line-2)}
 .toolbar .sep{width:1px;align-self:stretch;background:var(--line);margin:var(--s1) var(--s1)}
+.ev-mk{background:none;border:0}.ev-key svg{width:1rem;height:1rem;vertical-align:-.2em;margin-right:var(--s1)}.ev-list{margin:var(--s1) 0;padding-left:1.1rem}
 .map-legend{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:.75rem;color:var(--fg-2);margin-top:var(--s2);align-items:center}.map-legend:empty{display:none}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.sq{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:2px solid var(--fg-2)}
 
@@ -460,6 +461,7 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
           <label class="tog"><input type="checkbox" id="chk-stations" checked> <span data-i18n="html.stations">Stationen</span></label>
           <label data-i18n-title="html.showBoundaryOfChosen" class="tog" title="Grenze der gewählten Gemeinde einblenden"><input type="checkbox" id="chk-muni"> <span data-i18n="html.municipalBoundary">Gemeindegrenze</span></label>
           <label data-i18n-title="html.operatingZonesFromOperators" class="tog" title="Betriebszonen aus den GBFS-Feeds der Anbieter"><input type="checkbox" id="chk-zones"> <span data-i18n="html.operatingZones">Betriebszonen</span></label>
+          <label data-i18n-title="html.eventsLayerTitle" class="tog" title="Orte mit Terminen in den nächsten 48 Stunden, mit Fahrzeugen im Umkreis von 500 m"><input type="checkbox" id="chk-events"> <span data-i18n="html.eventsLayer">Veranstaltungen</span></label>
           <label data-i18n-title="html.addOfficialMobidataBwMap" class="tog" title="Offizielle MobiData-BW-Kartenebene ergänzen (nur Baden-Württemberg)"><input type="checkbox" id="chk-wfs"> MobiData BW</label>
         </div>
         <div data-i18n-aria-label="html.mapOfVehiclesAndStations" id="map" role="region" aria-label="Karte der Fahrzeuge und Stationen; Werte je Anbieter auch in der Tabelle „Anbieter vor Ort“"></div>
@@ -651,6 +653,7 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
     <p class="note" id="failed-files" hidden></p>
     <div class="panel"><div class="panel-head"><div><h2 data-i18n="html.collectorMonitor">Sammler-Monitor</h2><div data-i18n="html.monitorSub" class="sub" id="mon-sub">Läuft der Sammler regelmäßig, und wie viele Quellen liefern aktuelle Daten? Letzte 7 Tage</div></div></div><div data-i18n-empty="html.loadingMonitor" id="monitor" data-empty="Monitor wird geladen …"></div></div>
     <div class="tiles" id="src-tiles"></div>
+    <div id="src-gaps" hidden></div>
     <div class="grid">
       <div class="panel c6"><div class="panel-head"><div><h2 data-i18n="html.dataQuality">Datenqualität</h2><div data-i18n="html.cleanUpInLastCollectorRunAll" class="sub">Bereinigung im letzten Sammler-Lauf, alle Quellen</div></div></div><div data-i18n-empty="html.loading" id="quality" data-empty="Wird geladen …"></div></div>
       <div class="panel c6"><div class="panel-head"><div><h2 data-i18n="html.licences">Lizenzen</h2><div data-i18n="html.sourcesByLicenceStatedInFeed" class="sub">Quellen je Lizenzangabe im Feed</div></div></div><div data-i18n-empty="html.loading" id="licenses" data-empty="Wird geladen …"></div></div>
@@ -717,6 +720,6 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mxcc30pf"></script>
+<script type="module" src="app.js?v=mxdstpvj"></script>
 </body>
 </html>

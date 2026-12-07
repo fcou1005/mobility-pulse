@@ -250,5 +250,6 @@ export default {
   "fv.gapAllDay": "ganztags",
   "fv.gapHours": "{n} Std.",
   "fv.weekFleet": "Rechnet mit rund {n} Fahrzeugen im Tagesmittel (wie zuletzt beobachtet; {d}: {seen}).",
-  "fv.weekFleetOff": "Achtung: Der Ausblick rechnet mit rund {n} Fahrzeugen im Tagesmittel, am {d} waren es {seen} ({pct}) – Flotte verändert oder Daten fehlen; die Werte liegen entsprechend daneben."
+  "fv.weekFleetOff": "Achtung: Der Ausblick rechnet mit rund {n} Fahrzeugen im Tagesmittel, am {d} waren es {seen} ({pct}) – Flotte verändert oder Daten fehlen; die Werte liegen entsprechend daneben.",
+  "fv.evUnread": "Ohne lesbares Programm (größte Orte, Plätze): {list}. Ein Eintrag in data/veranstaltungskalender.json (mit \"land\": \"{land}\" und ort = Wikidata-ID) holt eine Programmseite dazu."
 };
