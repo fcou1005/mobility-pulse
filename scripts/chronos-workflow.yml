@@ -139,3 +139,23 @@ jobs:
           cd pub && git init -q && git checkout -q --orphan tsfm && git add -A
           git -c user.name='mobility-pulse-bot' -c user.email='bot@users.noreply.github.com' commit -qm "Chronos-2 $(date -u +%FT%TZ)"
           git push -f -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" tsfm:tsfm
+  # Dritte Prüfung der Lauf-Ketten (8.12.2026, scripts/kette.mjs pruefen): hängt oder fehlt Sammler oder Wächter, neu anstoßen – unabhängig von
+  # beiden Ketten, weil Chronos über den Zeitplan startet
+  kette:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/kette.mjs
+            lib/pulse-kette.js
+          sparse-checkout-cone-mode: false
+      - name: Sammler und Wächter prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/kette.mjs pruefen

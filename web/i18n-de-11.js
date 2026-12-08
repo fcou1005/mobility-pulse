@@ -191,4 +191,10 @@ export default {
   "fv.evWkNote": "Gemessen {a} bis {b}: Fahrtbeginne in den 250-m-Zellen um den Ort in den Tageszeit-Bändern um den Termin (Beginn − 1 h bis Ende + 1 h), gegen den Median derselben Bänder an Werktagen bzw. Wochenenden ohne Termin an diesem Ort. Die Bänder sind 3–6 Stunden breit, kleine Zellwerte sind unterdrückt, und ohne Fahrzeuge vor Ort kann keine Fahrt beginnen – eine niedrige Wirkung kann also auch fehlendes Angebot sein. Ein einzelner Termin ist ein Hinweis, keine Regel.",
   "sd.weekSub": "Erstellt {time}: Fahrten der Woche gegen die Vorwoche, Alarme und was diese Woche ansteht; montags per Push wie das Tagesbriefing",
   "sd.kind_gap": "Liefert kaum Fahrzeuge",
+  "fv.evTypical": "übliche Zeit an diesem Ort, geschätzt",
+  "app.evTypical": "übliche Zeit hier",
+  "fv.envArt.veranstaltung-gross": "große Veranstaltung",
+  "sd.kind_event": "Veranstaltung ohne Fahrzeuge",
+  "ops.evTarget": "Veranstaltung: {n} Fahrzeuge bis etwa {at} zum Ort {place} ({title}; dort zuletzt rund {need} Fahrten mehr als an Tagen ohne Termin).",
+  "ops.noteEvent": "Veranstaltung {name}",
 };

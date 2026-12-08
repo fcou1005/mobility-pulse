@@ -643,6 +643,12 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
   assert(e1?.von === '2026-11-07T19:00' && e1.bis === '2026-11-07T23:00' && /15500 Plätze/.test(e1.titel) && e2?.von === '2026-11-09T17:00' && e2.bis === '2026-11-09T23:00' && !ent.some(e => e.von.startsWith('2026-11-11')),
     `Einträge: Beginn 20 Uhr → 19–23 Uhr; ohne Uhrzeit 17–23 Uhr; nur bis 3 Tage voraus (${ent.map(e => e.von).join()})`);
   assert(CX.venueEntries(rows, vA.map(v => ({ ...v, cap: 4000 })), { now: Date.parse('2026-11-06T12:00:00Z') }).length === 0 && CX.venueEntries(rows, vs, { now: Date.parse('2026-11-06T12:00:00Z') }).length === 0, 'Einträge: nur Orte ab 5.000 Plätzen und mit Gemeinde');
+  // übliche Anfangszeit am Ort (8.12.2026): zwei Termine mit Uhrzeit um 19:30 → Termin ohne Uhrzeit dort 18:00–22:30 statt 17–23 Uhr
+  { const L = (s) => CX.localMs(s), ty = [['t1', 'A', L('2026-11-01T19:30'), 'QV', null, null, 'u', 0], ['t2', 'B', L('2026-11-03T19:30'), 'QV', null, null, 'u', 0], ['t0', 'Z', L('2026-11-02T00:00'), 'QV', null, null, 'u', 0], ['t3', 'Konzert Nord', L('2026-11-07T00:00'), 'QV', null, null, 'u', 2]];
+    const tv = [{ id: 'QV', name: 'Halle', cap: 9000, ags: '08111000' }], te = CX.venueEntries(ty, tv, { now: L('2026-11-06T12:00') }).find(e => e.id === 't3');
+    assert(CX.typicalStarts(ty).get('QV') === 19 * 60 + 30 && te?.von === '2026-11-07T18:00' && te.bis === '2026-11-07T22:30' && te.geschaetzt === 1 && te.ganztags === 0
+      && CX.eventList({ venues: { venues: tv, events: ty }, now: L('2026-11-06T12:00'), pastDays: 0, aheadDays: 3 }).find(e => e.id === 't3')?.noTime === 3,
+    `Termin ohne Uhrzeit: übliche Zeit am Ort (Median 19:30, „0:00“ zählt nicht) → 18:00–22:30, noTime 3 (${te?.von}–${te?.bis})`); }
   assert(CX.robotsAllowed('User-agent: *\nDisallow: /intern\nAllow: /intern/frei', '/intern/x') === false && CX.robotsAllowed('User-agent: *\nDisallow: /intern\nAllow: /intern/frei', '/intern/frei/y') && CX.robotsAllowed('User-agent: other\nDisallow: /', '/x') && CX.robotsAllowed('', '/x'), 'robots.txt: Disallow, längeres Allow, fremder User-agent, leer');
 }
 // ---------- Veranstaltungsliste fürs Dashboard und gemessene Wirkung (lib/pulse-context.js eventList, eventEffect)

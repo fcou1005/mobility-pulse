@@ -191,4 +191,10 @@ export default {
   "fv.evWkNote": "Measured {a} to {b}: trip starts in the 250 m cells around the venue in the time-of-day bands around the event (start − 1 h to end + 1 h), against the median of the same bands on weekdays or weekends without an event at that venue. Bands are 3–6 hours wide, small cell values are suppressed, and without vehicles on site no trip can start – so a low effect can also mean missing supply. A single event is a hint, not a rule.",
   "sd.weekSub": "Created {time}: trips of the week against the week before, alarms and what is coming up this week (text in German, as in the feeds); pushed on Mondays like the daily briefing",
   "sd.kind_gap": "Hardly any vehicles delivered",
+  "fv.evTypical": "usual time at this venue, estimated",
+  "app.evTypical": "usual time here",
+  "fv.envArt.veranstaltung-gross": "large event",
+  "sd.kind_event": "Event without vehicles",
+  "ops.evTarget": "Event: {n} vehicles to {place} by about {at} ({title}; recently about {need} more trips there than on days without an event).",
+  "ops.noteEvent": "event {name}",
 };

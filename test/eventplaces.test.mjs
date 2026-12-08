@@ -52,3 +52,7 @@ assert(s.n === 2 && s.ops.A === 1 && s.ops.B === 1 && s.ref === 7.9 && s.low, `U
 // eventList → placeEvents mit echtem Aufbau (Spielort-Zeile)
 const el = CX.eventList({ venues: { venues: venues.venues, events: [['https://x|1796500000000|Q3', 'Show', 1796500000000, 'Q3', null, null, 'https://x', 0]] }, now: 1796500000000 - 3600e3, pastDays: 1, aheadDays: 2 });
 assert(EP.placeEvents(el, { venues: { venues: venues.venues, events: [['https://x|1796500000000|Q3', 'Show', 1796500000000, 'Q3', null, null, 'https://x', 0]] } })[0]?.key === 'Q3', 'Termin aus eventList findet seinen Spielort');
+// Merkmal je Termin aus der gemessenen Wirkung (8.12.2026)
+assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 'd']) === 'none' && EP.effectClass([2, 0.1, 0.2, 50, 48, 'd']) === 'event'
+  && EP.effectClass([2, 2.5, 4, 120, 30, 'd']) === 'big' && EP.effectClass([1, 30, 30, 190, 5, 'd']) === 'event',
+  'ohne Wirkung ab 3 Terminen kein Merkmal, ab ×3 bei 2 Terminen wie ein Heimspiel, ein einzelner Termin entscheidet nichts');

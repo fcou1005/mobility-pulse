@@ -1,0 +1,47 @@
+// Lauf-Ketten (lib/pulse-kette.js, scripts/kette.mjs, 8.12.2026): Fehlstart nach Minuten, hängende Läufe, Partnerkette
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as K from '../lib/pulse-kette.js';
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+let bad = 0; const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); bad++; } else console.log('ok:', m); };
+const now = Date.parse('2026-12-08T12:00:00Z'), iso = (x) => new Date(x).toISOString();
+
+// Lage: laufend, frisch wartend, hängend (wartet über 10 Min. ohne Start), eigener und älterer Lauf zählen nicht
+const rs = [{ id: 9, status: 'queued', conclusion: null, created_at: iso(now - 20 * 60e3) }, { id: 8, status: 'queued', conclusion: null, created_at: iso(now - 2 * 60e3) },
+  { id: 7, status: 'in_progress', conclusion: null, created_at: iso(now - 5 * 60e3), run_started_at: iso(now - 4 * 60e3) }, { id: 5, status: 'completed', conclusion: 'success', created_at: iso(now - 30 * 60e3), updated_at: iso(now - 20 * 60e3) }];
+const s = K.chainState(rs, { now, self: 6 });
+assert(s.active.map(r => r.id).join() === '8,7' && s.stuck.map(r => r.id).join() === '9' && s.lastOk === now - 20 * 60e3, `Lage: 8 wartet frisch, 7 läuft, 9 hängt (${JSON.stringify(s.active.map(r => r.id))})`);
+assert(K.startState(null, { now, t0: now - 30e3 }) === 'wartet' && K.startState(null, { now, t0: now - 120e3 }) === 'keiner'
+  && K.startState({ id: 1, status: 'completed', conclusion: 'startup_failure', created_at: iso(now - 150e3) }, { now, t0: now - 160e3 }) === 'fehlstart'
+  && K.startState({ id: 1, status: 'queued', conclusion: null, created_at: iso(now - 400e3) }, { now, t0: now - 410e3 }) === 'haengt'
+  && K.startState({ id: 1, status: 'queued', conclusion: null, created_at: iso(now - 60e3) }, { now, t0: now - 70e3 }) === 'wartet'
+  && K.startState({ id: 1, status: 'in_progress', conclusion: null, created_at: iso(now - 60e3) }, { now, t0: now - 70e3 }) === 'ok', 'Start: wartet, keiner, Fehlstart, hängt (über 6 Min.), läuft');
+assert(K.partnerNeeds([{ id: 3, status: 'queued', conclusion: null, created_at: iso(now - 3 * 3600e3) }], { now, staleMin: 40 }).kick && K.partnerNeeds([{ id: 3, status: 'queued', conclusion: null, created_at: iso(now - 3 * 3600e3) }], { now, staleMin: 40 }).cancel[0] === 3
+  && !K.partnerNeeds(rs, { now, staleMin: 40 }).kick && K.partnerNeeds([{ id: 2, status: 'completed', conclusion: 'success', created_at: iso(now - 50 * 60e3) }], { now, staleMin: 40 }).kick
+  && !K.partnerNeeds([{ id: 2, status: 'completed', conclusion: 'success', created_at: iso(now - 20 * 60e3) }], { now, staleMin: 40 }).kick, 'Partner: nur hängender Lauf → abbrechen und anstoßen; aktiv → nichts; 50 Min. still → anstoßen; vor 20 Min. → nichts');
+assert(JSON.stringify(K.taktOf('10', '2026-12-09', '2026-12-08')) === '{"takt":10,"bis":"2026-12-09","waitS":300}' && K.taktOf('10', '2026-12-07', '2026-12-08').takt === 20 && K.taktOf('3', '2026-12-09', '2026-12-08').takt === 5
+  && K.taktOf('', '', '2026-12-08').waitS === 900 && K.taktOf('x', 'kaputt', '2026-12-08').takt === 20, 'Takt wie bisher im Workflow: Vorgabe 20 Min., eigener Takt bis zum Datum, mindestens 5');
+
+// Ablauf gegen eine gespielte API
+const run = (cmd, scenario) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'kette-')), log = path.join(dir, 'api.log');
+  let out = '', code = 0;
+  try { out = execFileSync(process.execPath, [path.join(ROOT, 'scripts/kette.mjs'), cmd], { env: { ...process.env, KETTE_FAKE: path.join(ROOT, 'test/kette-fake.mjs'), KETTE_FAKE_LOG: log, KETTE_SCENARIO: scenario, GITHUB_RUN_ID: '500', GITHUB_REPOSITORY: 'x/y', GH_TOKEN: '' }, encoding: 'utf8' }); }
+  catch (e) { out = String(e.stdout || ''); code = e.status; }
+  return { out, code, api: existsSync(log) ? readFileSync(log, 'utf8').trim().split('\n') : [] };
+};
+const disp = (r, wf) => r.api.filter(l => l === `POST /actions/workflows/${wf}/dispatches`).length;
+{ const r = run('sammler', 'ok'); assert(r.code === 0 && disp(r, 'collect.yml') === 1 && disp(r, 'waechter.yml') === 0 && /Takt 20 Min.*warte 900 s/.test(r.out) && /Partnerkette waechter.yml: aktiv/.test(r.out), `Sammler normal: ein Anstoß, Wächter aktiv (${r.out.split('\n').filter(Boolean).slice(-3).join(' | ')})`); }
+{ const r = run('sammler', 'fehlstart'); assert(r.code === 0 && disp(r, 'collect.yml') === 2 && /collect.yml: fehlstart/.test(r.out), `Fehlstart erst nach 2 Min. erkannt → zweiter Anstoß (${disp(r, 'collect.yml')})`); }
+{ const r = run('sammler', 'haengt'); assert(r.code === 0 && disp(r, 'collect.yml') === 2 && r.api.some(l => /^POST \/actions\/runs\/\d+\/cancel$/.test(l)) && /collect.yml: haengt/.test(r.out), 'hängender neuer Lauf: abbrechen, neu anstoßen'); }
+{ const r = run('sammler', 'wdeadhang'); assert(r.code === 0 && disp(r, 'waechter.yml') === 1 && r.api.includes('POST /actions/runs/300/cancel') && /Partnerkette waechter.yml: hängt/.test(r.out), 'Wächter hängt seit Stunden in der Warteschlange: Sammler bricht ihn ab und stößt einen neuen an'); }
+{ const r = run('waechter', 'ok'); assert(r.code === 0 && disp(r, 'waechter.yml') === 1 && disp(r, 'collect.yml') === 0 && /Kette intakt/.test(r.out), 'Wächter: Sammler-Kette intakt, nächste Prüfung angestoßen'); }
+{ const r = run('pruefen', 'wdeadhang'); assert(r.code === 0 && disp(r, 'waechter.yml') === 1 && disp(r, 'collect.yml') === 0, 'Prüfung aus einer dritten Kette: hängenden Wächter ersetzen, Sammler läuft'); }
+// Vorlagen rufen das Skript auf
+const tpl = (f) => readFileSync(path.join(ROOT, 'scripts', f), 'utf8');
+assert(/node scripts\/kette\.mjs sammler/.test(tpl('collect-workflow.yml')) && /node scripts\/kette\.mjs waechter/.test(tpl('waechter-workflow.yml')) && /node scripts\/kette\.mjs pruefen/.test(tpl('chronos-workflow.yml')),
+  'Vorlagen: Sammler, Wächter und Chronos rufen scripts/kette.mjs');
+console.log(`\n${bad ? `${bad} Fehler` : 'alle ok'}`); if (bad) process.exitCode = 1;

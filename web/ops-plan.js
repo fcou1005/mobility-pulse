@@ -93,11 +93,11 @@ export async function computePlan() {
     const params = { topN, spacing, share, horizonH, van: num('#ops-van', 20), common: { depot, maxRuns: num('#ops-maxruns', 6), horizonH, maxRunMin: Math.round(num('#ops-maxh', 4) * 60), prioLambda: prioLambda() }, swapCapacity: Math.min(50, num('#ops-swapcap', 50)), swapThreshold: num('#ops-swapthr', 20), swapRangeKm: num('#ops-swaprange', 5) };
     // Prognose-Faktor des Bands (lib/pulse-ops-extern.js): skaliert die Nachfrage aller Spots und Zellen; ÖPNV-Ziele nach dem Spot-Ranking
     const fc0 = fcDoc ? O.forecastFactor(fcDoc, ags, band === 'day' ? 'day' : O.BANDS.find(x => x.id === band) || 'day') : null, fc = fc0 ? { ...fc0, days: fcDoc.baseDays?.length || 0 } : null;
-    const plan = { ags, op, type, noDemand, band, bandNote, model, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcEv: fcDoc?.events?.[ags] || [], fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
+    const plan = { ags, op, type, noDemand, band, bandNote, model, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcEv: fcDoc?.events?.[ags] || [], fcVenues: fcDoc?.venues?.[ags] || [], fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
-      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); }],
+      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); }],
       [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); }],
       [t('ops.runsBatterySwap'), () => { plan.swaps = swapsFor(plan); }],
       [t('ops.runsWorkshop'), () => { plan.workshop = workshopFor(plan); }],
@@ -124,9 +124,11 @@ function scoreFor(p, osm) {
   if (!p.fleet.vehicles.length || p.noDemand) spots.spots = [];
   return spots;
 }
-const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : p.ptSpots || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
+const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.evSpots || [])], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
 // nur Stationen im Geschäftsgebiet sind Bedarf (19.11.2026, lib/pulse-oepnv-gebiet.js): Pfrondorf oder Kilchberg sind keine Ziele für Tübingens Flotte
 const ptSpotsFor = (p) => (p.noDemand || !p.ptDoc?.jetzt?.rows?.length || !p.fleet.vehicles.length ? [] : O.oepnvSpots(p.ptDoc.jetzt.rows.filter((/** @type {any[]} */ r) => GB.gebietFilter(p.ptDoc).keepId(r[0])), { vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: p.spots.spots.length + 1 }));
+// Veranstaltungs-Ziele (8.12.2026, lib/pulse-ops-extern.js eventSpots): gemessener Mehrbedarf am Ort × Anteil des Anbieters, Termine der nächsten 6 Stunden
+const evSpotsFor = (p) => (p.noDemand || !p.fcVenues?.length ? [] : O.eventSpots(p.fcVenues, { share: p.share, firstRank: p.spots.spots.length + (p.ptSpots?.length || 0) + 1 }));
 const swapsFor = (p) => O.planSwaps({ vehicles: akkuVehicles(p, p.fleet.vehicles.filter(v => !v.reserved)), model: p.model, swapCapacity: p.params.swapCapacity, swapThreshold: p.params.swapThreshold, swapRangeKm: p.params.swapRangeKm, ...p.params.common });
 const workshopFor = (p) => O.planWorkshop({ vehicles: p.fleet.vehicles, workshopCapacity: p.params.van, ...p.params.common });
 const stationFor = (p) => { const sb = p.fleet.stations.length ? O.planStationBalance({ stations: p.fleet.stations, vanCapacity: p.params.van, ...p.params.common }) : null; return sb?.stations ? sb : null; };
@@ -157,7 +159,10 @@ function extNote(p) {
   // Angekündigtes im Horizont (forecast/dispo.json events, 30.11.2026): Spiel, Messe, Streik in der Gemeinde, die Prognose rechnet sie schon ein
   const hm = (/** @type {string} */ v) => (v.length > 10 ? v.slice(11, 16) : ''), ev = (p.fcEv || []).map((/** @type {string[]} */ [v, , ti]) => `${X.esc(ti)}${hm(v) && !/\d{1,2}:\d{2}/.test(ti) ? ` (${new Date(`${v.slice(0, 10)}T12:00:00Z`).toLocaleDateString(fmtLocale(), { weekday: 'short', timeZone: 'UTC' })} ${hm(v)})` : ''}`);
   const e = ev.length ? ` ${t('ops.fcEvents', { list: ev.join(', ') })}` : '';
-  return a || b || k || e ? `.${a}${k}${b}${e}` : '';
+  // Veranstaltungs-Ziele: Auftrag je Ort (Fahrzeuge bis zum Ende des Termins dorthin)
+  const clock = (/** @type {number} */ ms) => new Date(ms).toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
+  const g = (p.evSpots || []).map((/** @type {any} */ s) => ` ${t('ops.evTarget', { n: X.fmt(s.target), place: X.esc(s.event.place), at: clock(s.event.beginn + 2 * 3600e3), title: X.esc(s.event.title), need: X.fmt(s.event.need) })}`).join('');
+  return a || b || k || e || g ? `.${a}${k}${b}${e}${g}` : '';
 }
 export function planStatus(p) {
   const osm = p.osm, loading = $('#ops-osm').checked && !osm && S.osm[p.ags]?.state === 'loading';
@@ -392,7 +397,7 @@ function whyText(s) {
 // Stoppliste: Art, Anzahl, Spot/Station, Priorität mit Rang in der Tour, Grund, Strecke vom Depot bis hierher
 function stopItem(s, r) {
   const f = X.fmt, esc = X.esc, why = whyText(s);
-  const base = `${STOP_LABEL[s.type]} ${f(s.count)}${s.station ? `, ${esc(s.station)} (${esc(s.fill)})` : ''}${s.oepnv ? `, ${t('ops.noteOepnv', { name: esc(s.oepnv) })}` : s.spotRank ? `, ${t('ops.spot2', { spotRank: s.spotRank, v1: s.need != null ? `, ${t('ops.shortfallNeedFleet', { need: f(s.need), target: f(s.target), have: f(s.have) })}` : '' })}` : ''}`;
+  const base = `${STOP_LABEL[s.type]} ${f(s.count)}${s.station ? `, ${esc(s.station)} (${esc(s.fill)})` : ''}${s.oepnv ? `, ${t('ops.noteOepnv', { name: esc(s.oepnv) })}` : s.event ? `, ${t('ops.noteEvent', { name: esc(s.event) })}` : s.spotRank ? `, ${t('ops.spot2', { spotRank: s.spotRank, v1: s.need != null ? `, ${t('ops.shortfallNeedFleet', { need: f(s.need), target: f(s.target), have: f(s.have) })}` : '' })}` : ''}`;
   if (s.prio == null) return `<li>${base}${s.battery?.length ? `, ${t('ops.battery2', { v0: s.battery.slice(0, 6).join('/') })}` : ''}${s.idleMaxH ? `, ${idleHText(s.idleMaxH)}` : ''}</li>`;
   const all = s.count > 1 && s.battery?.length > 1 ? `, ${t('ops.battery2', { v0: s.battery.slice(0, 6).join('/') })}` : '';
   const pr = t('ops.stopPrio', { prio: f(s.prio, 2), rank: s.rank, n: r.stops.length });

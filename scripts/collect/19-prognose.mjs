@@ -17,6 +17,7 @@ import { LAND } from '../../lib/pulse-zone.js';
 import { WARN_LAND } from '../../lib/pulse-warn-land.js';
 import { FOOTBALL } from '../../lib/pulse-sport-land.js';
 import { WORKS_LAND } from '../../lib/pulse-works-land.js';
+import { venueTargets } from './event-supply.mjs';
 const SPORT_OK = process.env.FOOTBALL_URL !== '' && Object.hasOwn(FOOTBALL.leagues, LAND); // Heimspiele aus openfootball (scripts/collect/sport-land.mjs)
 const WORKS_OK = process.env.WORKS !== '0' && Object.hasOwn(WORKS_LAND, LAND); // Sperrungen in Städten (lib/pulse-works-land.js, Niederlande)
 const WARN_OK = !!process.env.WARN_LAND && !!WARN_LAND.slug[/** @type {keyof typeof WARN_LAND.slug} */ (process.env.WARN_LAND)]; // Länder mit MeteoAlarm
@@ -86,10 +87,12 @@ export async function run(ctx) {
         for (const fam of FC.FAMILIES) {
           try {
             const fdocs = FC.familyDocs(docs, fam); if (fam !== 'micro' && !FC.familyHasData(fdocs)) continue;
+            // Fahrzeuge je Gemeinde und Anbieter im letzten Lauf: am laufenden Tag fehlende Gruppen sind keine Lieferlücke (lib/pulse-forecast-outage.js dataGaps)
+            const present = new Map(); for (const [ags, m] of Object.entries(latest.municipalities || {})) for (const [op, o] of Object.entries(/** @type {any} */ (m).operators || {})) { const n = +(/** @type {any} */ (o).total ?? 0); present.set(`${ags}|${op}`, (present.get(`${ags}|${op}`) || 0) + n); present.set(`DE|${op}`, (present.get(`DE|${op}`) || 0) + n); }
             const fdir = path.join(DATA, FC.FAMILY_DIR[fam]), fL = path.join(fdir, 'latest.json'), fG = path.join(fdir, 'log.json'), fS = path.join(fdir, 'series.json');
             // Länder (scripts/land.mjs → MEMORY_SEED_DIR): Gelerntes der deutschen Prognose derselben Familie als Vorwissen (lib/pulse-forecast-seed.js)
             const seed = process.env.MEMORY_SEED_DIR ? (await rd(path.join(process.env.MEMORY_SEED_DIR, FC.FAMILY_DIR[fam], 'log.json')).catch(() => null))?.memory ?? null : null;
-            const t0 = Date.now(), res = FC.runForecast({ docs: fdocs, calendar, weather, weatherFc, breaks: calibBreaks, incidents, curated: curatedAll, prevLog: await rd(fG), prevSeries: await rd(fS), now, exclude: red, ext, pending, pendingFrom, family: fam === 'micro' ? null : fam, pt: ptIn, outages, ptRisk, seed });
+            const t0 = Date.now(), res = FC.runForecast({ docs: fdocs, present, calendar, weather, weatherFc, breaks: calibBreaks, incidents, curated: curatedAll, prevLog: await rd(fG), prevSeries: await rd(fS), now, exclude: red, ext, pending, pendingFrom, family: fam === 'micro' ? null : fam, pt: ptIn, outages, ptRisk, seed });
             // Länder: Einflüsse ohne Quelle im Land (nur Deutschland) – die Seite zeigt sie als „nicht erfasst“ statt als 0 Stunden, 0 Tage, 0 %
             if (LAND !== 'DE') res.latest.env = { ...res.latest.env, na: [...FC.DE_ONLY_CTX.filter(k => !(k === 'warn' && WARN_OK) && !(k === 'sport' && SPORT_OK) && !(k === 'works' && WORKS_OK)), ...(process.env.OEPNV === '0' ? ['ptOut', 'ptRisk'] : [])] };
             // Fahrt-Spitzen der Familie (Format 1.16): Zahl, Fahrtbeginne, die letzten 12 als [Tag, Ortsstunde, Gruppe, gezählt, üblich] für Grundlagen & Kontrolle
@@ -100,7 +103,7 @@ export async function run(ctx) {
             await writeFile(fL, JSON.stringify(SV.withSchema('forecast', res.latest))); await writeFile(fG, JSON.stringify(SV.withSchema('forecast', res.log))); await writeFile(fS, JSON.stringify(SV.withSchema('forecast', res.series)));
             if (res.model) await writeFile(path.join(fdir, 'model.json'), JSON.stringify(res.model)); // vortrainiertes Modell zum Mitnehmen (tools/prognose-modell.mjs)
             // Disposition: Prognose und gemessenes Mittel je Gemeinde und Horizont-Stunde (lib/pulse-ops-extern.js), nur Mikromobilität
-            if (fam === 'micro' && res.latest.status === 'active') { const dp = OX.dispoForecast(res.latest, res.series, { inScope: CX.upcomingInScope }); await writeFile(path.join(fdir, 'dispo.json'), JSON.stringify(SV.withSchema('forecast', dp))); }
+            if (fam === 'micro' && res.latest.status === 'active') { const dp = OX.dispoForecast(res.latest, res.series, { inScope: CX.upcomingInScope }); const vt = await venueTargets(ctx); if (Object.keys(vt).length) /** @type {any} */ (dp).venues = vt; await writeFile(path.join(fdir, 'dispo.json'), JSON.stringify(SV.withSchema('forecast', dp))); }
             // Wo fehlen Fahrzeuge (lib/pulse-fehlbestand.js): Spot-Bewertung wie Prognose › Spots für alle Gemeinden mit Prognose, nur Mikromobilität
             if (fam === 'micro') { try { const t1 = Date.now(), rows = await gapRows(DATA, latest, res.latest.groups || {}, rd); await writeFile(path.join(fdir, 'fehlbestand.json'), JSON.stringify(SV.withSchema('forecast', { generatedAt: new Date(now).toISOString(), forecastAt: res.latest.generatedAt ?? null, rows })));
               log(`Fehlbestand: ${rows.length} Gemeinde-Anbieter mit Lücke, ${rows.reduce((a, r) => a + r.missing, 0)} Fahrzeuge (${((Date.now() - t1) / 1000).toFixed(1)} s)`); } catch (e) { log(`Fehlbestand: ${e.message} – übersprungen`); } }

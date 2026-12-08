@@ -374,6 +374,8 @@ const evWhen = (e, until = null) => {
   if (until) return `${d(e.beginn, day)}–${d(CX.localMs(until), { day: '2-digit', month: '2-digit' })}`;
   // ohne Uhrzeit: angenommenes Fenster nennen, mit dem Verlauf und Prognose rechnen (lib/pulse-context.js VENUES, pulse-termine.js)
   const win = Number.isFinite(e.von) && Number.isFinite(e.bis) ? ` (${t('fv.evAssumed', { a: d(e.von, { hour: '2-digit', minute: '2-digit' }), b: d(e.bis, { hour: '2-digit', minute: '2-digit' }) })})` : '';
+  // 3 = Uhrzeit geschätzt: übliche Anfangszeit an diesem Ort (8.12.2026, lib/pulse-context.js typicalStarts)
+  if (e.noTime === 3) return `${d(e.beginn, { ...day, hour: '2-digit', minute: '2-digit' })} (${t('fv.evTypical')})`;
   return e.noTime ? `${d(e.beginn, day)}, ${t(e.noTime === 1 ? 'fv.evAllDay' : 'fv.evNoTime')}${win}` : d(e.beginn, { ...day, hour: '2-digit', minute: '2-digit' });
 };
 const evKind = (e) => (e.src === 'sport' ? `${t('fv.evSport')}, ${LIGA[e.liga] || e.liga || ''}` : e.src === 'liste' ? `${e.kind ? t(`fv.evKind.${e.kind}`) : t('fv.evListe')}${e.auto ? `, ${t('fv.evAuto')}` : ''}` : e.kind || t('fv.evVenue'));

@@ -130,5 +130,11 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
   const long = Array.from({ length: 12 }, (_, i) => ({ day: day(i + 1), obsP: full(60), groups: i >= 4 ? {} : { 'A|Rad|bike': { vmin: full(100 * 60) } } }));
   const gl = FC.dataGaps(long, { today: day(12) }).filter(x => x.scope === 'DE');
   assert(gl.length === 8 && gl.every(x => x.mask === 0xffffff) && gl[0].day === day(5) && gl[7].day === day(12), `anhaltender Ausfall bleibt sichtbar: Tage 5–12 ganztags (${gl.map(x => x.day.slice(8)).join(',')})`);
+  // 8.12.2026: am laufenden Tag fehlt eine Gruppe ohne Fahrt im veröffentlichten Stand – zeigt der letzte Lauf die Flotte, ist es keine Lücke
+  const early = docs.map(d => (d.day === day(8) ? { ...d, groups: { 'A|Roller|scooter': d.groups['A|Roller|scooter'] } } : d));
+  const pres = (n) => new Map([['A|Rad', n], ['DE|Rad', n]]);
+  assert(!FC.dataGaps(early, { today: day(8), present: pres(95) }).some(x => x.day === day(8) && x.op === 'Rad') && FC.dataGaps(early, { today: day(8), present: pres(10) }).some(x => x.day === day(8) && x.scope === 'A' && x.op === 'Rad')
+    && FC.dataGaps(early, { today: day(8) }).some(x => x.day === day(8) && x.op === 'Rad') && FC.dataGaps(early, { today: day(8), present: pres(95) }).some(x => x.day === day(6) && x.op === 'Rad'),
+    'heute: fehlende Gruppe mit Flotte im letzten Lauf keine Lücke, ohne Flotte schon; frühere Tage unberührt');
 }
 console.log(`\n${ok} ok, ${bad} Fehler`); if (bad) process.exitCode = 1;

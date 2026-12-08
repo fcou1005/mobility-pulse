@@ -38,8 +38,8 @@ export async function renderEventLayer({ vehicles }) {
     const s = vehicles ? EP.supplyNear(g, avail, { areaKm2: muni?.areaKm2 ?? null, inScope: avail.length }) : null;
     if (s?.low) lows.push(g.place);
     n++;
-    const rows = g.ev.slice(0, 4).map((/** @type {any} */ e) => `<li>${esc(e.noTime ? `${day(e.von)}, ${t('app.evNoTime')}` : `${day(e.von)} ${clock(e.beginn)}`)}: ${esc(title(e))}</li>`).join('');
-    const last = g.ev.filter((/** @type {any} */ e) => !e.noTime).sort((/** @type {any} */ a, /** @type {any} */ b) => (b.endMs ?? 0) - (a.endMs ?? 0))[0];
+    const rows = g.ev.slice(0, 4).map((/** @type {any} */ e) => `<li>${esc(e.noTime === 3 ? `${day(e.von)} ≈ ${clock(e.beginn)} (${t('app.evTypical')})` : e.noTime ? `${day(e.von)}, ${t('app.evNoTime')}` : `${day(e.von)} ${clock(e.beginn)}`)}: ${esc(title(e))}</li>`).join('');
+    const last = g.ev.filter((/** @type {any} */ e) => !e.noTime || e.noTime === 3).sort((/** @type {any} */ a, /** @type {any} */ b) => (b.endMs ?? 0) - (a.endMs ?? 0))[0];
     const sup = !vehicles ? `<p>${t('app.evNoPositions')}</p>`
       : `<p>${t(s?.low ? 'app.evSupplyLow' : 'app.evSupply', { n: `<b>${fmt(s?.n ?? 0)}</b>`, r: fmt(EP.PLACES.radiusM), ops: Object.entries(s?.ops || {}).sort((a, b) => b[1] - a[1]).map(([o, k]) => `${esc(o)} ${fmt(k)}`).join(' · ') || '–', ref: s?.ref == null ? '–' : fmt(Math.round(s.ref)) })}</p>`;
     const end = last ? `<p>${t('app.evLeave', { at: esc(last.bis.slice(11, 16)) })}</p>` : '';

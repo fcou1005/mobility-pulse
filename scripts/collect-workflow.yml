@@ -172,38 +172,14 @@ jobs:
           path: track-state
           key: track-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Nächsten Lauf anstoßen (hält genau eine Kette am Leben, egal ob der Zeitplan anspringt)
+      - name: Nächsten Lauf anstoßen (hält genau eine Kette am Leben, egal ob der Zeitplan anspringt; prüft auch den Wächter)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           TAKT_IN: ${{ inputs.takt }}
           BIS_IN: ${{ inputs.takt_bis }}
+        # scripts/kette.mjs (8.12.2026, Regeln in lib/pulse-kette.js): angestoßen heißt erst „läuft“ (Fehlstart kam am 7.12. erst nach Minuten,
+        # ein Wächter hing ohne Job in der Warteschlange, beide Ketten standen 20:17–0:50 Uhr); hängende Läufe abbrechen; danach den Wächter prüfen.
+        # Ohne Skript (Checkout fehlgeschlagen) wie früher einfach anstoßen.
         run: |
-          # nur Läufe, die NACH diesem erstellt wurden (größere Run-ID): der Lauf, der diesen angestoßen hat, steht bei GitHub oft noch Minuten auf
-          # „läuft“ – bis 6.11.2026 hielt ihn der neue Lauf für eine zweite Kette und hörte auf (Lücke 4.11. 16:53–18:58 Uhr)
-          andere() { gh run list -R "$GITHUB_REPOSITORY" -w collect.yml -L 10 --json databaseId,status -q "[.[] | select(.databaseId > $GITHUB_RUN_ID and .status != \"completed\")] | length" || echo 0; }
-          if [ "$(andere)" -gt 0 ]; then echo "Ein anderer Lauf ist aktiv oder wartet, keine zweite Kette"; exit 0; fi
-          TAKT="$TAKT_IN"; BIS="$BIS_IN"
-          case "$TAKT" in ''|*[!0-9]*) TAKT=20 ;; esac
-          if ! [[ "$BIS" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then BIS=''; fi
-          if [ -n "$BIS" ] && [[ "$(TZ=Europe/Berlin date +%F)" > "$BIS" ]]; then TAKT=20; BIS=''; fi
-          if [ -z "$BIS" ]; then TAKT=20; fi
-          if [ "$TAKT" -lt 5 ]; then TAKT=5; fi
-          WARTEN=$(( TAKT * 60 - 300 )); if [ "$WARTEN" -lt 30 ]; then WARTEN=30; fi
-          echo "Takt ${TAKT} Min. (bis ${BIS:-unbegrenzt}), warte ${WARTEN} s"
-          sleep "$WARTEN"
-          if [ "$(andere)" -gt 0 ]; then echo "Inzwischen läuft ein anderer Lauf, keine zweite Kette"; exit 0; fi
-          anstossen() { if [ "$TAKT" != 20 ]; then gh workflow run collect.yml -R "$GITHUB_REPOSITORY" --ref main -f takt="$TAKT" -f takt_bis="$BIS"; else gh workflow run collect.yml -R "$GITHUB_REPOSITORY" --ref main; fi; }
-          # Angestoßen heißt nicht gestartet: am 11.11.2026 21:22–22:00 Uhr endeten angestoßene Läufe sofort mit „Startup failure“ (GitHub-Fehler),
-          # beide Ketten rissen ab. Daher nach 60 s prüfen, ob der neue Lauf läuft oder wartet; sonst erneut anstoßen (bis zu 10-mal).
-          neu() { gh run list -R "$GITHUB_REPOSITORY" -w collect.yml -L 5 --json databaseId,status,conclusion -q "[.[] | select(.databaseId > $GITHUB_RUN_ID)] | sort_by(.databaseId) | last | if . == null then \"keiner\" elif .conclusion == \"startup_failure\" then \"fehlstart\" else \"ok\" end" || echo ok; }
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            if anstossen; then
-              sleep 60; z=$(neu); echo "Neuer Lauf: $z"
-              if [ "$z" = ok ]; then echo "Nächster Lauf angestoßen"; exit 0; fi
-              echo "::warning::Angestoßener Lauf startet nicht ($z), neuer Versuch"
-            else echo "Anstoßen fehlgeschlagen (Versuch $i)"; fi
-            sleep 30
-            if [ "$(andere)" -gt 0 ]; then echo "Inzwischen wartet ein neuerer Lauf, keine zweite Kette"; exit 0; fi
-          done
-          exit 1
+          if [ -f scripts/kette.mjs ]; then node scripts/kette.mjs sammler; else sleep 900; gh workflow run collect.yml -R "$GITHUB_REPOSITORY" --ref main; fi

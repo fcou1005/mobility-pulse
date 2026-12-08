@@ -42,6 +42,17 @@ assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte 
   const many = ['08111000', '08115003', '08116019'].map(a => ({ day: '2026-12-07', scope: a, op: 'deer', mask: run(9), vh: 40, share: 1 }));
   const bm = AL.bundleItems(AL.detect(s0, AL.snapshot({ latest: lat, gaps: many, today: '2026-12-07', hour: 10 }), { now: 600 }).filter(x => x.kind === 'gap'));
   assert(bm.length === 1 && bm[0].title === 'deer: in 3 Gemeinden kaum Fahrzeuge' && /meldet keinen Fehler/.test(bm[0].text), `Sammelmeldung für Datenausfälle (${bm.map(x => x.title)})`); }
+// 8.12.2026: Veranstaltung ohne Fahrzeuge – weniger verfügbare Fahrzeuge ≤ 500 m als zuletzt gemessene zusätzliche Fahrten, einmal je Termin bis zu seinem Ende
+{ const lat = { sources: [], groups: {} }, t0 = Date.parse('2026-12-09T18:00:00Z');
+  const ev = (avail, need = 70) => [{ key: 'Q1|1', ags: '08111000', place: 'MHPArena', title: 'VfB – Lille', beginn: t0, endMs: t0 + 4 * 3600e3, bis: '23:00', avail, ops: { Lime: avail }, need, ist: 82, base: 11.5 }];
+  const s0 = AL.snapshot({ latest: lat, events: [] }), s1 = AL.snapshot({ latest: lat, events: ev(23) });
+  const e1 = AL.detect(s0, s1, { now: t0 - 2 * 3600e3 }).filter(x => x.kind === 'event');
+  assert(e1.length === 1 && e1[0].op === 'MHPArena' && e1[0].title === 'MHPArena: wenig Fahrzeuge vor VfB – Lille' && /Beginn 19:00 Uhr.*23 verfügbare Fahrzeuge \(Lime 23\).*82 statt 12 Fahrten – rund 70 mehr.*≈ 23:00/.test(e1[0].text),
+    `Alarm vor der Veranstaltung mit Bedarf und Bestand (${e1.map(x => x.text)})`);
+  const s2 = AL.snapshot({ latest: lat, events: ev(20) }), s3 = AL.snapshot({ latest: lat, events: [] });
+  assert(!AL.detect(s1, s2, { now: t0 - 3600e3 }).some(x => x.kind === 'event') && (AL.detect(s2, s3, { now: t0 }), s3.ev['Q1|1']?.alarmed), 'derselbe Termin: kein zweiter Alarm; gemeldet bleibt bis zum Ende im Zustand');
+  assert(!AL.detect(s0, AL.snapshot({ latest: lat, events: ev(80) }), { now: 1 }).some(x => x.kind === 'event') && !AL.detect(s0, AL.snapshot({ latest: lat, events: ev(5, 10) }), { now: 1 }).some(x => x.kind === 'event'),
+    'genug Fahrzeuge oder kleiner Bedarf (unter 20 Fahrten): kein Alarm'); }
 // 6.12.2026: Sammelmeldung – derselbe Anbieter in ≥ 3 Gemeinden im selben Lauf aus: je Gemeinde ein Eintrag mit Verweis, für Push einer
 { const latA = { sources: [src('cambio_a', 'cambio', 'live', null, ['05111000', '05315000']), src('cambio_b', 'cambio', 'live', null, ['05913000']), src('voi_x', 'Voi', 'live', null, ['08111000'])], groups: {} };
   const latB = { sources: latA.sources.map(r => ({ ...r, status: 'error' })), groups: {} };
