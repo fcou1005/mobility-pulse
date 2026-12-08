@@ -7,6 +7,7 @@ import path from 'node:path';
 import * as T from '../../lib/pulse-track.js';
 import * as CX from '../../lib/pulse-context.js';
 import * as EP from '../../lib/pulse-event-places.js';
+import * as SL from '../../lib/pulse-sport-land.js';
 
 const readJson = async (/** @type {string} */ f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 
@@ -27,7 +28,8 @@ export async function venueEffect(ctx, { venues, events, prev }) {
     if (!names.length && !hourly.size) return prev ?? null;
     const [sport, cu, cal] = await Promise.all([readJson(path.join(DATA, 'sport.json')), readJson(path.join(DATA, 'ereignisse.json')), readJson(path.join(DATA, 'calendar.json'))]);
     const first = [names[0], ...hourly.keys()].filter(Boolean).sort()[0], span = Math.ceil((now - Date.parse(`${first}T00:00:00Z`)) / 86400e3) + 1;
-    const list = CX.eventList({ sport, venues: { venues, events }, curated: cu?.ereignisse || [], now, pastDays: span, aheadDays: 0 }).filter(e => (e.endMs ?? 0) < now);
+    // Länder: Spiele ohne Uhrzeit (openfootball) zusätzlich, Fenster 12–23 Uhr, nur für die Wirkung am Stadion (8.12.2026)
+    const list = [...CX.eventList({ sport, venues: { venues, events }, curated: cu?.ereignisse || [], now, pastDays: span, aheadDays: 0 }), ...SL.dateOnlyEvents(sport, { now, pastDays: span })].filter(e => (e.endMs ?? 0) < now);
     const placed = EP.placeEvents(list, { sport, venues: { venues, events } });
     if (!placed.length) return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [names[0], names[names.length - 1]], fields: EP.EFFECT_FIELDS, orte: {}, namen: {} };
     /** @type {Array<{ day: string, munis: any }>} */ const days = [];
@@ -46,14 +48,15 @@ export async function venueEffect(ctx, { venues, events, prev }) {
       if (zd?.items?.length) { const items = EP.matchTargets(zd.items, details, today), n = items.filter((x, i) => x.measured && !zd.items[i].measured).length; if (n) { await writeFile(zf, JSON.stringify({ ...zd, items })); log(`Veranstaltungsziele: ${n} Termine abgeglichen`); } } }
     log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen, ${hourly.size} Tage stündlich (${Date.now() - t0} ms)`);
     // Abreisekurve je Ort (8.12.2026): wann nach dem Ende die meisten zusätzlichen Fahrten beginnen und wie lange (nur stündliche Tage)
-    const kurven = EP.departureCurves(placed, hourly, { holidays }), anreise = EP.arrivalEffects(placed, hourlyEnd, { holidays }); // Anreise: Fahrtenden vor Beginn
+    const kurven = EP.departureCurves(placed, hourly, { holidays }), anreise = EP.arrivalEffects(placed, hourlyEnd, { holidays, hourly }); // Anreise: Fahrtenden vor Beginn
     for (const e of placed) if (kurven[e.key] && !namen[e.key]) namen[e.key] = e.place;
     // Orte nach Nutzen (8.12.2026): zusätzliche Fahrten je Termin × Termine der nächsten 30 Tage
-    let nutzen = {}; try { const up = EP.placeEvents(CX.eventList({ sport, venues: { venues, events }, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: EP.VALUE_DAYS }).filter(e => e.beginn >= now), { sport, venues: { venues, events } });
+    let nutzen = {}; try { const up = EP.placeEvents([...CX.eventList({ sport, venues: { venues, events }, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: EP.VALUE_DAYS }), ...SL.dateOnlyEvents(sport, { now, pastDays: 0, aheadDays: EP.VALUE_DAYS })].filter(e => e.beginn >= now), { sport, venues: { venues, events } });
       nutzen = EP.venueValue(orte, up); for (const e of up) if (nutzen[e.key] && !namen[e.key]) namen[e.key] = e.place; } catch (e) { log(`Orte nach Nutzen: ${/** @type {any} */ (e)?.message || e}`); }
     return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [days[0]?.day ?? null, days[days.length - 1]?.day ?? null], stundenTage: hourly.size, fields: EP.EFFECT_FIELDS, orte, namen,
       kurven, kurveFelder: ['termine', 'spitzeMinNachEnde', 'dauerH', `profil ab Endstunde −${EP.CURVE.before} h`],
       nutzen, nutzenFelder: [`termine nächste ${EP.VALUE_DAYS} Tage`, 'zusätzliche Fahrten je Termin', 'zusammen'],
-      anreise, anreiseFelder: ['termine', `zusätzliche Fahrtenden ${EP.ARRIVAL.beforeH} h vor Beginn bis vor der Endstunde`] };
+      anreise, anreiseFelder: ['termine', `zusätzliche Fahrtenden ${EP.ARRIVAL.beforeH} h vor Beginn bis vor der Endstunde`, `Überhang = Anreise − zusätzliche Fahrtbeginne Endstunde bis +${EP.ARRIVAL.afterH} h`,
+        `Profil Fahrtbeginne ab Endstunde −${EP.ARRIVAL.profBefore} h`, `Profil Fahrtenden ab Endstunde −${EP.ARRIVAL.profBefore} h`] };
   } catch (e) { log(`Wirkung je Ort: ${/** @type {any} */ (e)?.message || e}`); return prev ?? null; }
 }

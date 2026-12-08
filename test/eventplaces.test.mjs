@@ -140,3 +140,27 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   await publishVenueHours(DATA, { day: '2026-12-08', h, e: h, runs: 3 }); await publishVenueHours(DATA, { day: '2026-12-09', h, e: h, eFull: true, runs: 3 });
   const a = JSON.parse(readFileSync(path.join(DATA, 'cells-orte', '2026-12-08.json'), 'utf8')), b = JSON.parse(readFileSync(path.join(DATA, 'cells-orte', '2026-12-09.json'), 'utf8'));
   assert(!a.ankunft && a.venues.Q1[20] === 9 && b.ankunft?.Q1?.[20] === 9, 'angebrochener Tag ohne Fahrtenden, voller Tag mit'); }
+// Spiele ohne Uhrzeit (dateOnly) zählen in der Wirkung, aber nicht in Abreisekurve und Anreise
+{ const base = Array.from({ length: 24 }, () => 4), hourly = new Map(); for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) hourly.set(d, { V1: base.slice() });
+  const a = base.slice(); a[20] = 40; hourly.set('2026-12-09', { V1: a });
+  const e = { key: 'Q1', vid: 'V1', von: '2026-12-09T12:00', bis: '2026-12-09T23:00', place: 'X', dateOnly: true };
+  assert(!Object.keys(EP.departureCurves([e], hourly)).length && !Object.keys(EP.arrivalEffects([e], hourly)).length && EP.windowBands(e)?.length, 'dateOnly: Wirkung im Fenster 12–23 Uhr ja, Kurven nein'); }
+// Veranstaltungsziel je Anbieter (8.12.2026): (Bedarf − Anreise) × Flottenanteil, kleine Anbieter (< 5 %) draußen, nach Lücke geordnet
+{ const T = EP.opTargets({ need: 90, inflow: 30, ops: { Voi: 5, Bolt: 20 } }, { Voi: { total: 400 }, Bolt: { total: 300 }, Lime: { total: 280 }, Flinkster: { total: 20 } });
+  assert(JSON.stringify(T) === '[["Voi",5,24],["Lime",0,17],["Bolt",20,18]]' && !EP.opTargets({ need: 20, inflow: 30 }, { Voi: { total: 1 } }).length,
+    `Ziel je Anbieter nach Flottenanteil (${JSON.stringify(T)})`); }
+// Überhang nach dem Termin und Stundenprofil (8.12.2026): Anreise − zusätzliche Beginne Endstunde bis +3 h, Profil ab Endstunde −6 h
+{ const base = Array.from({ length: 24 }, () => 2), ends = new Map(), starts = new Map();
+  for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) { ends.set(d, { V1: base.slice() }); starts.set(d, { V1: base.slice() }); }
+  const a = base.slice(); a[18] = 22; a[19] = 32; ends.set('2026-12-09', { V1: a }); // Anreise 20 + 30 = 50
+  const s = base.slice(); s[22] = 22; s[23] = 12; starts.set('2026-12-09', { V1: s }); // Abreise 20 + 10 = 30 → Überhang 20
+  const A = EP.arrivalEffects([{ key: 'Q1', vid: 'V1', von: '2026-12-09T19:30', bis: '2026-12-09T22:00', place: 'X' }], ends, { hourly: starts });
+  assert(A.Q1?.[1] === 50 && A.Q1[2] === 20 && A.Q1[3].length === 10 && A.Q1[3][6] === 20 && A.Q1[3][7] === 10 && A.Q1[4][2] === 20 && A.Q1[4][3] === 30,
+    `Überhang 50 − 30 = 20, Profile ab 16 Uhr (${JSON.stringify(A.Q1)})`); }
+// Überhang in der Disposition (8.12.2026, dispo venuesAfter): Termin vor ein paar Stunden zu Ende, Ort mit Überhang ≥ 10
+{ const { venuesAfter } = await import('../scripts/collect/event-supply.mjs'), { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), path = await import('node:path');
+  const DATA = mkdtempSync(path.join(tmpdir(), 'va-')), now = Date.parse('2026-12-09T23:30:00Z'), b = Date.parse('2026-12-09T18:30:00Z');
+  writeFileSync(path.join(DATA, 'veranstaltungen.json'), JSON.stringify({ venues: [{ id: 'Q1', name: 'Lanxess Arena', cap: 18000, lat: 50.938, lon: 6.983, ags: '05315000', types: 'Arena' }, { id: 'Q2', name: 'Halle', cap: 9000, lat: 50.9, lon: 6.9, ags: '05315000', types: 'Halle' }],
+    events: [['a', 'Kölner Haie – Krefeld', b, 'Q1', null, null, null, 0], ['b', 'Konzert', b, 'Q2', null, null, null, 0]], wirkung: { orte: {}, anreise: { Q1: [3, 50, 22, null, []], Q2: [2, 10, 4, null, []] } } }));
+  const V = await venuesAfter({ DATA, now, log: () => {} }), V2 = await venuesAfter({ DATA, now: now + 13 * 3600e3, log: () => {} });
+  assert(V['05315000']?.length === 1 && V['05315000'][0][2] === 'Lanxess Arena' && V['05315000'][0][5] === 22 && !Object.keys(V2).length, `Überhang nach dem Termin nur bis 12 h danach und ab 10 Fahrzeugen (${JSON.stringify(V)})`); }

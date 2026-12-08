@@ -12,7 +12,7 @@ import { dayOf } from '../../lib/pulse-track.js';
 
 const rd = async (/** @type {string} */ f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 
-/** @param {{ DATA: string, now: number, allVehicles?: any[], allStations?: any[], log: (s: string) => void }} ctx */
+/** @param {{ DATA: string, now: number, allVehicles?: any[], allStations?: any[], latest?: any, log: (s: string) => void }} ctx */
 export async function upcomingSupply(ctx) {
   const { DATA, now } = ctx;
   try {
@@ -27,6 +27,7 @@ export async function upcomingSupply(ctx) {
       const s = EP.supplyNear(e, ctx.allVehicles || [], { stations: ctx.allStations || [] }), needBase = Math.max(0, Math.round(w[3] - w[4]));
       out.push({ key: `${e.key}|${e.beginn}`, pk: e.key, ags: e.ags[0], place: e.place, title: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), beginn: e.beginn, endMs: e.endMs ?? e.beginn + 4 * 3600e3,
         bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.round(needBase * (L?.f ?? 1)), needBase, ist: w[3], base: w[4], ...(L ? { learned: L } : {}), ...(vd.wirkung.kurven?.[e.key] ? { curve: vd.wirkung.kurven[e.key].slice(0, 3) } : {}), ...(vd.wirkung.anreise?.[e.key]?.[1] > 0 ? { inflow: vd.wirkung.anreise[e.key][1] } : {}) });
+      const x = /** @type {any} */ (out[out.length - 1]), og = EP.opTargets(x, ctx.latest?.municipalities?.[x.ags]?.operators); if (og.length) x.opTargets = og; // je Anbieter (8.12.2026)
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungen mit Bedarf: ${/** @type {any} */ (e)?.message || e}`); return []; }
@@ -55,6 +56,27 @@ export async function venueTargets(ctx, aheadH = 8) {
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); return {}; }
+}
+
+/**
+ * Überhang nach dem Termin (8.12.2026, forecast/dispo.json venuesAfter, Format 1.25): Termine, die in den letzten backH Stunden geendet haben, an Orten,
+ * an denen meist mehr Fahrzeuge ankommen als danach abfahren (wirkung.anreise Überhang ≥ EP.OVERHANG_MIN) → { AGS: [[lat, lon, Ort, Titel, Ende ms, Überhang]] }.
+ * Die Disposition nennt sie zum Einsammeln.
+ * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx
+ */
+export async function venuesAfter(ctx, backH = 12) {
+  const { DATA, now } = ctx;
+  try {
+    const [vd, sp, cu] = await Promise.all(['veranstaltungen.json', 'sport.json', 'ereignisse.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
+    const A = vd?.wirkung?.anreise || {}, out = /** @type {Record<string, any[][]>} */ ({}); if (!Object.keys(A).length) return out;
+    const list = CX.eventList({ sport: sp, venues: vd, curated: cu?.ereignisse || [], now, pastDays: 1, aheadDays: 0 }).filter(e => !e.noTime && (e.endMs ?? Infinity) <= now && e.endMs >= now - backH * 3600e3);
+    const seen = new Set();
+    for (const e of EP.placeEvents(list, { sport: sp, venues: vd })) {
+      const ov = A[e.key]?.[2], ags = e.ags[0]; if (!(ov >= EP.OVERHANG_MIN) || !ags || seen.has(e.key)) continue; seen.add(e.key);
+      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.endMs, ov]);
+    }
+    return out;
+  } catch (e) { ctx.log(`Überhang nach Terminen: ${/** @type {any} */ (e)?.message || e}`); return {}; }
 }
 
 /**

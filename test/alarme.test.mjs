@@ -53,6 +53,8 @@ assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte 
   assert(!AL.detect(s1, s2, { now: t0 - 3600e3 }).some(x => x.kind === 'event') && (AL.detect(s2, s3, { now: t0 }), s3.ev['Q1|1']?.alarmed), 'derselbe Termin: kein zweiter Alarm; gemeldet bleibt bis zum Ende im Zustand');
   assert(!AL.detect(s0, AL.snapshot({ latest: lat, events: ev(80) }), { now: 1 }).some(x => x.kind === 'event') && !AL.detect(s0, AL.snapshot({ latest: lat, events: ev(5, 10) }), { now: 1 }).some(x => x.kind === 'event'),
     'genug Fahrzeuge oder kleiner Bedarf (unter 20 Fahrten): kein Alarm');
+  const ox = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], opTargets: [['Lime', 0, 17], ['Voi', 5, 24]] }] }), { now: 1 }).find(x => x.kind === 'event');
+  assert(/ Je Anbieter \(Ziel nach Flottenanteil in der Stadt\): Lime 0 von 17, Voi 5 von 24\. Fahrzeuge/.test(ox?.text || ''), `Lücke je Anbieter im Alarm (${ox?.text})`);
   const ix = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], inflow: 70 }] }), { now: 1 }).filter(x => x.kind === 'event');
   const iy = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], inflow: 30 }] }), { now: 1 }).find(x => x.kind === 'event');
   assert(!ix.length && /stehen 23 verfügbare Fahrzeuge.*, mit den Gästen kommen meist rund 30 dazu;/.test(iy?.text || ''), `Anreise zählt zum Angebot (23 + 70 ≥ 91: kein Alarm; 23 + 30: Alarm mit Hinweis) (${iy?.text})`);

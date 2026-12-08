@@ -81,3 +81,10 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   writeFileSync(path.join(DATA, 'laender', 'JP', 'auflagen', 'wochenbericht.json'), JSON.stringify({ woche: { key: '2026-W49', kw: 49, von: '2026-11-30', bis: '2026-12-06' }, gemeinden: { a: { title: 'Wochenbericht Tokyo, KW 49', fahrten: 9, tage: 7 } } }));
   const a = await landsWeekPush({ DATA, log: () => {} }, ['JP', 'AT']), b = await landsWeekPush({ DATA, log: () => {} }, ['JP', 'AT']), f = JSON.parse(readFileSync(path.join(DATA, 'welt', 'wochenpush.json'), 'utf8'));
   assert(a?.key === '2026-W49' && b === null && f.key === '2026-W49' && f.pushed === false, 'Länder-Wochenpush einmal je Woche, gemerkt in welt/wochenpush.json'); }
+// Aufsteiger im Länder-Push (8.12.2026): größtes Plus je Fahrzeug gegen die Vorwoche, ab +10 %, nicht die größte Stadt selbst
+{ const wk = { key: '2026-W49', kw: 49, von: '2026-11-30', bis: '2026-12-06' };
+  const g = (t, f) => ({ title: `Wochenbericht ${t}, KW 49`, fahrten: f, tage: 7, jeFahrzeug: 2 });
+  const v = (p0, p1, n = 5000) => [['2026-W48', 48, '2026-11-23', n, p0], ['2026-W49', 49, '2026-11-30', n, p1]];
+  /** @type {Array<[string, any]>} */ const docs = [['FR', { woche: wk, gemeinden: { p: g('Paris', 90000), l: g('Lyon', 9000), m: g('Marseille', 8000) }, verlauf: { p: v(2, 3), l: v(2, 2.6), m: v(2, 2.1) } }]];
+  const m = W.landsWeekly(docs);
+  assert(/^Frankreich · Paris: 90\.000 Fahrten, 2,0 je Fahrzeug und Tag; Aufsteiger Lyon \+30 % \(2,6\)$/.test(m?.text || ''), `Aufsteiger je Land (${m?.text})`); }

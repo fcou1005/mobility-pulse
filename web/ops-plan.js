@@ -93,7 +93,7 @@ export async function computePlan() {
     const params = { topN, spacing, share, horizonH, van: num('#ops-van', 20), common: { depot, maxRuns: num('#ops-maxruns', 6), horizonH, maxRunMin: Math.round(num('#ops-maxh', 4) * 60), prioLambda: prioLambda() }, swapCapacity: Math.min(50, num('#ops-swapcap', 50)), swapThreshold: num('#ops-swapthr', 20), swapRangeKm: num('#ops-swaprange', 5) };
     // Prognose-Faktor des Bands (lib/pulse-ops-extern.js): skaliert die Nachfrage aller Spots und Zellen; ÖPNV-Ziele nach dem Spot-Ranking
     const fc0 = fcDoc ? O.forecastFactor(fcDoc, ags, band === 'day' ? 'day' : O.BANDS.find(x => x.id === band) || 'day') : null, fc = fc0 ? { ...fc0, days: fcDoc.baseDays?.length || 0 } : null;
-    const plan = { ags, op, type, noDemand, band, bandNote, model, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcEv: fcDoc?.events?.[ags] || [], fcVenues: fcDoc?.venues?.[ags] || [], fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
+    const plan = { ags, op, type, noDemand, band, bandNote, model, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcEv: fcDoc?.events?.[ags] || [], fcVenues: fcDoc?.venues?.[ags] || [], fcAfter: fcDoc?.venuesAfter?.[ags] || [], fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
@@ -162,7 +162,9 @@ function extNote(p) {
   // Veranstaltungs-Ziele: Auftrag je Ort (Fahrzeuge bis zum Ende des Termins dorthin)
   const clock = (/** @type {number} */ ms) => new Date(ms).toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
   const g = (p.evSpots || []).map((/** @type {any} */ s) => ` ${t('ops.evTarget', { n: X.fmt(s.target), place: X.esc(s.event.place), at: clock(s.event.ready ?? s.event.beginn + 2 * 3600e3), title: X.esc(s.event.title), need: X.fmt(s.event.need) })}${s.event.factor && s.event.factor !== 1 ? ` ${t('ops.evLearned', { f: X.fmt(s.event.factor, 2) })}` : ''}${s.event.inflow > 0 ? ` ${t('ops.evInflow', { n: X.fmt(s.event.inflow) })}` : ''}${s.event.peakMin != null ? ` ${t(s.event.peakMin >= 0 ? 'ops.evPeak' : 'ops.evPeakBefore', { m: X.fmt(Math.abs(s.event.peakMin)), d: X.fmt(s.event.durH, 1), end: clock(s.event.end) })}` : ''}`).join('');
-  return a || b || k || e || g ? `.${a}${k}${b}${e}${g}` : '';
+  // Überhang nach dem Termin (8.12.2026, dispo venuesAfter): dort stehen meist mehr Fahrzeuge als danach gebraucht – beim Einsammeln mitnehmen
+  const h = (p.fcAfter || []).map((/** @type {any[]} */ r) => ` ${t('ops.evAfter', { place: X.esc(r[2]), title: X.esc(r[3]), at: clock(r[4]), n: X.fmt(r[5]) })}`).join('');
+  return a || b || k || e || g || h ? `.${a}${k}${b}${e}${g}${h}` : '';
 }
 export function planStatus(p) {
   const osm = p.osm, loading = $('#ops-osm').checked && !osm && S.osm[p.ags]?.state === 'loading';

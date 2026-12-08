@@ -186,6 +186,10 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     && SL.matchClub('Manchester United FC', clubs)?.qid === 'Q18656' && SL.matchClub('Club Atlético de Madrid', clubs)?.qid === 'Q8701' && SL.matchClub('Manchester FC', clubs) === null
     && fv.venues.vereine['Tottenham Hotspur FC'].ags === '92222222' && fv.venues.vereine['Manchester United FC'].ags === '91111111' && fv.unknown.join() === 'Brentford FC',
     `openfootball: Anstoß in Ortszeit (Winter/Sommer), ohne Uhrzeit ausgelassen, Vereine über Namen und Beinamen (nicht United ↔ City), Stadion → Gemeinde (${JSON.stringify(fv.unknown)})`);
+  // Spiele ohne Uhrzeit (8.12.2026): nur zum Messen am Stadion, Fenster 12–23 Uhr Ortszeit
+  const D = SL.dateOnlyEvents({ ohneZeit: r.dateOnly }, { now: Date.UTC(2026, 11, 8), pastDays: 14, tz: 'Europe/London' }), D0 = SL.dateOnlyEvents({ ohneZeit: r.dateOnly }, { now: Date.UTC(2026, 11, 30), pastDays: 14, tz: 'Europe/London' });
+  assert(r.dateOnly.length === 1 && r.dateOnly[0][2] === '2026-12-05' && D.length === 1 && D[0].dateOnly && D[0].von === '2026-12-05T12:00' && D[0].bis === '2026-12-05T23:00' && D[0].beginn === Date.UTC(2026, 11, 5, 12) && D[0].titel === 'Arsenal FC – Everton FC' && !D0.length,
+    `Spiel ohne Uhrzeit als Termin 12–23 Uhr zum Messen, nur im Zeitraum (${JSON.stringify(D[0])})`);
   assert(['AT', 'BE', 'GR', 'TR'].every(c => SL.FOOTBALL.leagues[c]?.length && !SL.FOOTBALL.clubLeagues[c]) && SL.FOOTBALL.leagues.GB.includes('sco.1') && SL.FOOTBALL.leagues.ES.includes('es.2'),
     'Fußball (7.12.2026): Österreich, Belgien, Griechenland, Türkei, Schottland und zweite Ligen; Vereine dort über die Vereinssuche');
   assert(/mwapi:search "PSV"/.test(SL.clubSearchQuery('PSV')) && /Q476028/.test(SL.clubSearchQuery('PSV')) && /\\"/.test(SL.clubSearchQuery('A "B"')), 'Vereinssuche: Name als SPARQL-Zeichenkette, nur Fußballvereine');
