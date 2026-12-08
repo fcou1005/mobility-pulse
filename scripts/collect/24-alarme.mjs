@@ -30,9 +30,12 @@ export async function run(ctx) {
     // Nachfrage gegen Plan (lib/pulse-alarme.js DEMAND): nur mit aktiver Prognose der Mikromobilität
     const fcL = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), fcS = fcL?.status === 'active' ? await rd(path.join(DATA, 'forecast', 'series.json')).catch(() => null) : null;
     // Veranstaltungen in den nächsten 2,5 h mit gemessener Wirkung: Bedarf gegen Fahrzeuge ≤ 500 m (8.12.2026, event-supply.mjs; auch für die Disposition)
-    ctx.eventSupply = await upcomingSupply(ctx); await recordTargets(ctx, ctx.eventSupply);
+    ctx.eventSupply = await upcomingSupply(ctx);
     const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now), events: ctx.eventSupply });
-    const fresh = AL.detect(prev?.state || null, cur, { now, muniName: name });
+    const fresh0 = AL.detect(prev?.state || null, cur, { now, muniName: name });
+    // Ziele festhalten (mit Alarm-Kennung), Ergebnisse gemeldeter Termine als Nachtrag (8.12.2026, follow: nicht als Alarm gezählt, Push leise)
+    const results = await recordTargets(ctx, ctx.eventSupply, { alarmed: new Set(fresh0.filter(x => x.kind === 'event' && x.ref).map(x => /** @type {string} */ (x.ref))) });
+    const fresh = [...fresh0, ...(results || [])];
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
     // Einmalig bis 15.12.2026: die Fehlalarme „liefert kaum Fahrzeuge“ vom 8.12. vor 10 Uhr (fehlende Gruppen ohne Fahrt im Tagesstand, behoben mit
@@ -90,7 +93,7 @@ export async function run(ctx) {
     await weeklyReport(ctx, { agsList, name, items: doc.items || [], topic, pushTo: (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim()).filter(Boolean), base: BASE, dataBase: DATA_BASE, since });
     // Push über ntfy (frei, ohne Konto): nur wenn ein Thema gesetzt ist
     if (topic && freshB.length) for (const x of freshB.slice(0, 20)) {
-      await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: latin1(x.title), Tags: x.kind, Priority: x.level === 'bad' ? '4' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
+      await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: latin1(x.title), Tags: x.kind, Priority: x.level === 'bad' ? '4' : x.follow ? '2' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
     }
   } catch (e) { log(`Alarme: ${e.message}`); }
 }

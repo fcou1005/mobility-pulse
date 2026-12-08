@@ -161,7 +161,7 @@ function extNote(p) {
   const e = ev.length ? ` ${t('ops.fcEvents', { list: ev.join(', ') })}` : '';
   // Veranstaltungs-Ziele: Auftrag je Ort (Fahrzeuge bis zum Ende des Termins dorthin)
   const clock = (/** @type {number} */ ms) => new Date(ms).toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
-  const g = (p.evSpots || []).map((/** @type {any} */ s) => ` ${t('ops.evTarget', { n: X.fmt(s.target), place: X.esc(s.event.place), at: clock(s.event.beginn + 2 * 3600e3), title: X.esc(s.event.title), need: X.fmt(s.event.need) })}${s.event.factor && s.event.factor !== 1 ? ` ${t('ops.evLearned', { f: X.fmt(s.event.factor, 2) })}` : ''}`).join('');
+  const g = (p.evSpots || []).map((/** @type {any} */ s) => ` ${t('ops.evTarget', { n: X.fmt(s.target), place: X.esc(s.event.place), at: clock(s.event.ready ?? s.event.beginn + 2 * 3600e3), title: X.esc(s.event.title), need: X.fmt(s.event.need) })}${s.event.factor && s.event.factor !== 1 ? ` ${t('ops.evLearned', { f: X.fmt(s.event.factor, 2) })}` : ''}${s.event.peakMin != null ? ` ${t(s.event.peakMin >= 0 ? 'ops.evPeak' : 'ops.evPeakBefore', { m: X.fmt(Math.abs(s.event.peakMin)), d: X.fmt(s.event.durH, 1), end: clock(s.event.end) })}` : ''}`).join('');
   return a || b || k || e || g ? `.${a}${k}${b}${e}${g}` : '';
 }
 export function planStatus(p) {

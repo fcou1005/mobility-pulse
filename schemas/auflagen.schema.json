@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/auflagen.schema.json",
  "title": "auflagen/ – Datenauflagen-Check und Alarme",
  "description": "Jahresbuch der Feed-Verfügbarkeit je Quelle (auflagen/verfuegbarkeit-<Jahr>.json, S5.1) und Alarmprotokoll je Gemeinde (auflagen/alarme.json, S5.2; daraus die Atom-Feeds feeds/<AGS>.xml).",
- "x-version": "1.6",
+ "x-version": "1.7",
  "$defs": {
   "ledger": {
    "type": "object",
@@ -171,6 +171,14 @@
          "bad"
         ],
         "description": "Schwere"
+       },
+       "ref": {
+        "type": "string",
+        "description": "Seit 1.7 (8.12.2026): bei event der Termin (Ort|Beginn ms), für die Ergebnis-Meldung nach dem Termin"
+       },
+       "follow": {
+        "type": "boolean",
+        "description": "Seit 1.7: Nachtrag zu einem früheren Alarm (event: Ergebnis nach dem Termin, lib/pulse-event-places.js targetResults) – zählt im Wochenbericht nicht als Alarm"
        },
        "bundle": {
         "type": "object",

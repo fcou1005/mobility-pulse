@@ -161,7 +161,9 @@ export function bind() {
   // Anbieter- und Ebenenfarben haben je Thema eigene Stufen: bei Themenwechsel (Knopf oder System) neu zeichnen
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (dataReady && !document.documentElement.dataset.theme) renderAll(); });
   document.addEventListener('click', (e) => { const a = e.target.closest('.pick-muni'); if (!a) return; e.preventDefault(); $('#sel-scope').value = a.dataset.ags; $('#sel-scope').dispatchEvent(new Event('change')); location.hash = '#live'; window.scrollTo({ top: 0 }); });
-  window.addEventListener('hashchange', () => setView(location.hash.slice(1)));
+  // Ziel aus dem Ereignis, nicht aus location.hash: ein syncUrl() zwischen Wechsel und Ereignis (replaceState mit der alten Ansicht, z. B. nach dem
+  // Laden des Datenstands) würde den Wechsel sonst verschlucken (8.12.2026, Browser-Test „alte Links: #lab → view-live“)
+  window.addEventListener('hashchange', (e) => { let h = location.hash; try { h = new URL(/** @type {HashChangeEvent} */ (e).newURL).hash || h; } catch { /* alte Browser */ } setView(h.slice(1)); });
 }
 export function recomputeLive() { if (!state.live) return; state.live.groups = C.aggregateGroups(state.live.vehicles, state.live.stations, { chargeThreshold: state.thresholds.charge, rangeThreshold: state.thresholds.range }); }
 export function exportCsv() {

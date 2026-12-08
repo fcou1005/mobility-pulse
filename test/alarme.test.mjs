@@ -47,7 +47,7 @@ assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte 
   const ev = (avail, need = 70) => [{ key: 'Q1|1', ags: '08111000', place: 'MHPArena', title: 'VfB – Lille', beginn: t0, endMs: t0 + 4 * 3600e3, bis: '23:00', avail, ops: { Lime: avail }, need, ist: 82, base: 11.5 }];
   const s0 = AL.snapshot({ latest: lat, events: [] }), s1 = AL.snapshot({ latest: lat, events: ev(23) });
   const e1 = AL.detect(s0, s1, { now: t0 - 2 * 3600e3 }).filter(x => x.kind === 'event');
-  assert(e1.length === 1 && e1[0].op === 'MHPArena' && e1[0].title === 'MHPArena: wenig Fahrzeuge vor VfB – Lille' && /Beginn 19:00 Uhr.*23 verfügbare Fahrzeuge \(Lime 23\).*82 statt 12 Fahrten – rund 70 mehr.*≈ 23:00/.test(e1[0].text),
+  assert(e1.length === 1 && e1[0].ref === 'Q1|1' && e1[0].op === 'MHPArena' && e1[0].title === 'MHPArena: wenig Fahrzeuge vor VfB – Lille' && /Beginn 19:00 Uhr.*23 verfügbare Fahrzeuge \(Lime 23\).*82 statt 12 Fahrten – rund 70 mehr.*≈ 23:00/.test(e1[0].text),
     `Alarm vor der Veranstaltung mit Bedarf und Bestand (${e1.map(x => x.text)})`);
   const s2 = AL.snapshot({ latest: lat, events: ev(20) }), s3 = AL.snapshot({ latest: lat, events: [] });
   assert(!AL.detect(s1, s2, { now: t0 - 3600e3 }).some(x => x.kind === 'event') && (AL.detect(s2, s3, { now: t0 }), s3.ev['Q1|1']?.alarmed), 'derselbe Termin: kein zweiter Alarm; gemeldet bleibt bis zum Ende im Zustand');

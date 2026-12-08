@@ -3,7 +3,7 @@
 // Teil des Berichtsmoduls (report.js ist die Fassade); Gemeinde anklicken wählt sie als Gebiet.
 import { weekRanking } from './pulse-weekly.js';
 import { t } from './i18n.js';
-import { head, bindOnce } from './report-core.js';
+import { head, bindOnce, typeName } from './report-core.js';
 import { bindCity, cityCell } from './report-avail.js';
 
 const S = new WeakMap();
@@ -33,9 +33,11 @@ export async function renderWeekRanking(el, ctx) {
 
 /** @param {HTMLElement} el */
 function draw(el) {
-  const s = S.get(el), ctx = s.ctx, { esc, fmt } = ctx, R = weekRanking(s.doc);
-  el.hidden = !R?.rows.length; // ohne Bericht (vor dem ersten Montag, Länder ohne Wochenbericht) kein leeres Panel
-  if (!R?.rows.length) { el.innerHTML = ''; return; }
+  // Fahrzeugart aus der Filterleiste (8.12.2026): je Art aus verlaufArt, sonst alle zusammen; einzelne Art ab 350 Fahrten in der Woche
+  const s = S.get(el), ctx = s.ctx, { esc, fmt } = ctx, ty = ctx.state?.type && ctx.state.type !== 'all' ? ctx.state.type : null;
+  const R = weekRanking(s.doc, ty ? { type: ty, minTrips: 350 } : {});
+  el.hidden = !R?.rows.length && !(ty && s.doc?.verlauf); // ohne Bericht (vor dem ersten Montag) kein leeres Panel
+  if (!R?.rows.length) { el.innerHTML = el.hidden ? '' : head(t('rep.wrTitle'), t(s.doc?.verlaufArt ? 'rep.wrTypeNone' : 'rep.wrTypeLater', { type: esc(typeName(ty)) })); return; }
   const scope = ctx.state?.scope && ctx.state.scope !== 'DE' ? ctx.state.scope : null, dm = (/** @type {string} */ d) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`;
   const end = new Date(Date.parse(`${R.mon}T12:00:00Z`) + 6 * 864e5).toISOString().slice(0, 10);
   const rows = s.sort === 'rank' ? R.rows : R.rows.filter(r => r.chg != null).sort((a, b) => (s.sort === 'up' ? b.chg - a.chg : a.chg - b.chg));
@@ -46,7 +48,7 @@ function draw(el) {
   const tr = (/** @type {any} */ r) => `<tr${r.ags === scope ? ' class="rp-sel" aria-current="true"' : ''}><td class="n">${fmt(r.rank)}</td><td class="n">${move(r)}</td><td>${cityCell(ctx, r.ags, ctx.muniName?.(r.ags) || r.ags, null)}</td>`
     + `<td class="n"><b>${fmt(r.perVeh, 2)}</b></td><td class="n">${r.prev == null ? '—' : fmt(r.prev, 2)}</td><td class="n">${pct(r.chg)}</td><td class="n mh">${fmt(r.trips)}</td></tr>`;
   const btn = (/** @type {string} */ k) => `<button type="button" class="chip${s.sort === k ? ' on' : ''}" data-wr="${k}" aria-pressed="${s.sort === k}">${t(`rep.wrSort_${k}`)}</button>`;
-  el.innerHTML = head(t('rep.wrTitle'), t('rep.wrSub', { kw: R.kw, from: dm(R.mon), to: dm(end), n: fmt(R.rows.length) }), `<div class="rp-ctl rp-noprint">${SORTS.map(btn).join('')}</div>`)
+  el.innerHTML = head(t('rep.wrTitle'), t(ty ? 'rep.wrSubType' : 'rep.wrSub', { kw: R.kw, from: dm(R.mon), to: dm(end), n: fmt(R.rows.length), type: esc(typeName(ty)) }), `<div class="rp-ctl rp-noprint">${SORTS.map(btn).join('')}</div>`)
     + `<div class="tbl" tabindex="0" role="region" aria-label="${esc(t('rep.wrTitle'))}"><table><thead><tr><th class="n">${t('rep.wrColRank')}</th><th class="n">${t('rep.wrColMove')}</th><th>${t('rep.wrColCity')}</th><th class="n">${t('rep.wrColPerVeh')}</th><th class="n">${t('rep.wrColPrev')}</th><th class="n">${t('rep.wrColChg')}</th><th class="n mh">${t('rep.wrColTrips')}</th></tr></thead>`
     + `<tbody>${show.map(tr).join('')}${mine ? tr(mine) : ''}</tbody></table></div>`
     + `${rows.length > show.length ? `<button type="button" class="chip" data-wr="more">${t('rep.wrMore', { n: fmt(Math.min(20, rows.length - show.length)) })}</button>` : ''}<p class="muted small">${t('rep.wrNote')}</p>`;

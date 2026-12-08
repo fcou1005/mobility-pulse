@@ -94,6 +94,13 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
 { const { eventSpots } = await import('../lib/pulse-ops-extern.js'), now = Date.parse('2026-12-09T15:00:00Z');
   const S = eventSpots([[48.79, 9.23, 'MHPArena', 'VfB – Lille', now + 3 * 3600e3, 91, 1.3], [48.8, 9.2, 'Alt', 'ohne Faktor', now + 3600e3, 20], [48.8, 9.2, 'Fern', 'zu spät', now + 9 * 3600e3, 99]], { now, share: 0.5 });
   assert(S.length === 2 && S[0].target === 25 && S[0].event.factor === 1.3 && S[1].target === 10 && S[1].event.factor === 1, `Ziele mit Anteil des Anbieters, höchstens 25, Faktor mit Standard 1 (${JSON.stringify(S.map(x => [x.target, x.event.factor]))})`); }
+// Uhrzeit aus der Abreisekurve (8.12.2026, Format 1.23): 30 min vor der Spitze, nicht nach dem Ende; im Plan bis zur Spitze
+{ const { eventSpots, eventReadyAt } = await import('../lib/pulse-ops-extern.js'), b = Date.parse('2026-12-09T19:30:00Z'), end = b + 110 * 60e3;
+  assert(eventReadyAt({ beginn: b, end, peakMin: 25 }) === end - 5 * 60e3 && eventReadyAt({ beginn: b, end, peakMin: -10 }) === end - 40 * 60e3 && eventReadyAt({ beginn: b, end, peakMin: 70 }) === end
+    && eventReadyAt({ beginn: b, end }) === end && eventReadyAt({ beginn: b }) === b + 2 * 3600e3, 'bereit 30 min vor der Spitze, spätestens zum Ende, ohne Kurve zum Ende, ohne Ende Beginn + 2 h');
+  const row = [48.79, 9.23, 'MHPArena', 'VfB – Lille', b, 60, 1, end, 40, 1.5];
+  const S1 = eventSpots([row], { now: end + 30 * 60e3 }), S2 = eventSpots([row], { now: end + 50 * 60e3 }), S3 = eventSpots([row.slice(0, 7)], { now: b + 2.5 * 3600e3 });
+  assert(S1.length === 1 && S1[0].event.ready === end && S1[0].event.peakMin === 40 && S1[0].event.durH === 1.5 && !S2.length && !S3.length, 'Ziel bleibt bis zur Spitze der Abreise im Plan (ohne Ende bis Beginn + 2 h)'); }
 // Abreisekurve je Ort (8.12.2026): Spitze nach dem Ende aus cells-orte, gegen Tage derselben Art ohne Termin
 { const base = Array.from({ length: 24 }, () => 4), hourly = new Map();
   for (const d of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-08']) hourly.set(d, { V1: base.slice() });
@@ -104,3 +111,13 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   assert(K.Q1?.[0] === 2 && K.Q1[1] === 25 && K.Q1[2] === 1.5 && K.Q1[3].length === 7 && K.Q1[3][3] === 20,
     `Spitze im Median 25 min nach dem Ende (+10 und +40), 1,5 Stunden, Profil ab Endstunde −3 (${JSON.stringify(K)})`);
   assert(Object.keys(EP.departureCurves([e('2026-12-09', '20:30', '22:20')], new Map([['2026-12-09', { V1: ev1 }]]))).length === 0, 'ohne Vergleichstage keine Kurve'); }
+// Ergebnis nach dem Termin (8.12.2026): nur für Termine mit Alarm, einmal; Bilanz für den Wochenbericht
+{ const t0 = Date.parse('2026-12-09T18:00:00Z'), e = { key: 'Q1|x', ags: '08111000', place: 'MHPArena', title: 'VfB – Lille', beginn: t0, need: 70, avail: 23 };
+  let L = EP.recordTarget([], e, { now: t0 - 2 * 3600e3, day: '2026-12-09', pk: 'Q1', alarmed: new Set(['Q1|x']) });
+  L = EP.recordTarget(L, { ...e, key: 'Q2|y', avail: 90 }, { now: t0 - 2 * 3600e3, day: '2026-12-09', pk: 'Q2', alarmed: new Set() });
+  L = EP.matchTargets(L, [['Q1', '2026-12-09', 40, 12, 'h'], ['Q2', '2026-12-09', 80, 10, 'h']], '2026-12-10');
+  const R1 = EP.targetResults(L, { now: t0 + 86400e3 }), R2 = EP.targetResults(R1.items, { now: t0 + 90000e3 });
+  assert(L[0].alarmAt === t0 - 2 * 3600e3 && !L[1].alarmAt && R1.results.length === 1 && R1.results[0].follow && R1.results[0].kind === 'event' && /28 Fahrten mehr.*40 statt 12.*rund 70.*23 verfügbare.*Angebot war die Grenze/.test(R1.results[0].text) && !R2.results.length,
+    `Ergebnis-Meldung nur für den gemeldeten Termin, einmal (${R1.results.map(x => x.text)})`);
+  const S = EP.targetSummary(R1.items, '08111000', '2026-12-07', '2026-12-13');
+  assert(S.n === 2 && S.limited === 1 && S.hit === 1 && EP.targetVerdict(R1.items[1]) === 'hit', `Bilanz der Woche: 2 Termine, 1 getroffen, 1 vom Angebot begrenzt (${JSON.stringify(S)})`); }

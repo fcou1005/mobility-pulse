@@ -34,8 +34,8 @@ export async function upcomingSupply(ctx) {
 
 /**
  * Für forecast/dispo.json venues (Disposition, lib/pulse-ops-extern.js eventSpots): je Gemeinde Orte mit Termin von now bis now + aheadH Stunden und
- * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf, Faktor]] (Mehrbedarf = Ist − Grundlinie, Median, × gelernter Faktor aus den
- * Treffern, EP.targetFactors; 1 = ungelernt); ohne solche Orte leer.
+ * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf, Faktor, Ende ms|null, Spitze min nach Ende|null, Dauer h|null]] (Mehrbedarf =
+ * Ist − Grundlinie, Median, × gelernter Faktor aus den Treffern, EP.targetFactors; 1 = ungelernt; Spitze/Dauer aus wirkung.kurven); ohne solche Orte leer.
  * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {number} [aheadH]
  */
 export async function venueTargets(ctx, aheadH = 8) {
@@ -49,7 +49,8 @@ export async function venueTargets(ctx, aheadH = 8) {
     for (const e of EP.placeEvents(list, { sport: sp, venues: vd }).sort((a, b) => a.beginn - b.beginn)) {
       const w = eff[e.key], ags = e.ags[0]; if (!w || !ags || seen.has(e.key)) continue; seen.add(e.key);
       const f = fac[e.key]?.f ?? 1, need = Math.round(Math.max(0, Math.round(w[3] - w[4])) * f); if (!need) continue;
-      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need, f]);
+      const k = vd.wirkung.kurven?.[e.key]; // Abreisekurve: Ende, Spitze in Minuten nach dem Ende, Dauer (8.12.2026, Format 1.23)
+      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need, f, e.endMs ?? null, k ? k[1] : null, k ? k[2] : null]);
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); return {}; }
@@ -57,16 +58,20 @@ export async function venueTargets(ctx, aheadH = 8) {
 
 /**
  * Protokoll der Veranstaltungsziele (auflagen/veranstaltungsziele.json, 8.12.2026): je Termin Bedarf und Fahrzeuge im Umkreis vor Beginn;
- * den Abgleich mit dem Ergebnis trägt die Phase sport-termine nach (venue-effect.mjs).
- * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {any[]} supply
+ * den Abgleich mit dem Ergebnis trägt die Phase sport-termine nach (venue-effect.mjs). alarmed = Termine (Ort|Beginn) mit Alarm in diesem Lauf;
+ * Rückgabe die Ergebnis-Meldungen gemeldeter Termine, die jetzt gemessen sind (targetResults).
+ * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {any[]} supply @param {{ alarmed?: Set<string>|null }} [o]
  */
-export async function recordTargets(ctx, supply) {
-  if (!supply?.length) return;
+export async function recordTargets(ctx, supply, { alarmed = null } = /** @type {{ alarmed?: Set<string>|null }} */ ({})) {
   const f = path.join(ctx.DATA, 'auflagen', 'veranstaltungsziele.json');
   try {
     const doc = (await rd(f).catch(() => null)) || { version: 1, items: [] }; let items = doc.items || [];
-    for (const e of supply) items = EP.recordTarget(items, e, { now: ctx.now, day: dayOf(e.beginn), pk: e.pk });
+    // Ergebnis nach dem Termin für gemeldete Ziele (8.12.2026): Nachtrag im Alarm-Protokoll und Feed, einmal je Termin
+    const R = EP.targetResults(items, { now: ctx.now }); items = R.items;
+    if (!supply?.length && !R.results.length) return [];
+    for (const e of supply || []) items = EP.recordTarget(items, e, { now: ctx.now, day: dayOf(e.beginn), pk: e.pk, alarmed });
     await mkdir(path.dirname(f), { recursive: true });
-    await writeFile(f, JSON.stringify({ version: 1, at: ctx.now, hinweis: 'Veranstaltungsziele: Bedarf (zuletzt gemessene zusätzliche Fahrtbeginne ≤ 500 m) und verfügbare Fahrzeuge im Umkreis vor Beginn; measured nach dem Termin (lib/pulse-event-places.js matchTargets)', items }));
-  } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); }
+    await writeFile(f, JSON.stringify({ version: 1, at: ctx.now, hinweis: 'Veranstaltungsziele: Bedarf (zuletzt gemessene zusätzliche Fahrtbeginne ≤ 500 m) und verfügbare Fahrzeuge im Umkreis vor Beginn; measured nach dem Termin (lib/pulse-event-places.js matchTargets); alarmAt = Alarm gegeben, reportedAt = Ergebnis gemeldet', items }));
+    return R.results;
+  } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); return []; }
 }
