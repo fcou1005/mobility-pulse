@@ -2,7 +2,7 @@
 import * as FC from './pulse-forecast.js';
 import * as CX from './pulse-context.js';
 import { icsCalendar } from './pulse-ics.js';
-import { effectText } from './pulse-event-places.js';
+import { effectText, targetFactors } from './pulse-event-places.js';
 import { LAND } from './pulse-zone.js';
 import * as SP from './pulse-spots.js';
 import { DEFAULTS as OPS } from './pulse-ops.js';
@@ -11,8 +11,9 @@ import { dayType } from './pulse-econ.js';
 import { t, tMap, dateFmt, numFmt, fcReason } from './i18n.js';
 import { weatherFor, weatherSvg } from './weather.js';
 import { chartExtra } from './charttip.js';
+import { markGaps, markPauses } from './forecast-bands.js';
 import { putAnswer } from './answer.js';
-import { FAM, LAST_RATED, TZ, accRows, accuracyPanel, gapsFor, addDays, badge, berlinNow, blendTxt, ensTxt, corrNote, corrPanel, css, dayStats, dayTxt, gateTxt, famFile, famNow, fj, head, learnPanel, memo, modelName, n0, n1, pc, pickScope, raceOf, scopePanel, seriesOf, sg, st, sum, tile, timeline } from './forecast-data.js';
+import { FAM, LAST_RATED, TZ, accRows, accuracyPanel, addDays, badge, berlinNow, blendTxt, ensTxt, corrNote, corrPanel, css, dayStats, dayTxt, gateTxt, famFile, famNow, fj, head, learnPanel, memo, modelName, n0, n1, pc, pickScope, raceOf, scopePanel, seriesOf, sg, st, sum, tile, timeline } from './forecast-data.js';
 import { NOT_KEYS, NOT_STATE, bindDl, bindTop, csvBtn, curvePanel, dlRow, download, envHtml, fileTag, fillGaps, gapsShell, gradeOf, gradePanel, verdictMain, verdictMore, judge, paintSpots, paramRows, spotsPanelShell, topBar } from './forecast-parts.js';
 
 // ---------- Hauptansicht ----------
@@ -139,7 +140,7 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   el.querySelectorAll('.fv-norm button').forEach(b => b.addEventListener('click', () => { s.norm = b.dataset.n === '1'; try { localStorage.setItem('fv-norm', s.norm ? '1' : '0'); } catch {} renderForecastView(el, ctx, { part: 'verlauf' }); }));
   el.querySelector('a.fv-gdet')?.addEventListener('click', (e) => { e.preventDefault(); el.querySelector('#fv-grade')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if (!noSeries) fillWx(el.querySelector('.fv-wx'), ctx, rows, sel, el.clientWidth - 40);
-  if (!noSeries) { markEvents(el, ctx, rows, sel); markGaps(el, ctx, rows, sel, L); }
+  if (!noSeries) { markEvents(el, ctx, rows, sel); markGaps(el, ctx, rows, sel, L); markPauses(el, ctx, rows, L); }
   fillEventsMain(el.querySelector('#fv-ev-main .fv-ev-body'), ctx, sel, S0);
   fillWeekWx(el.querySelector('#fv-week'), ctx, L, sel);
   fillGaps(el.querySelector('#fv-gaps .fv-gaps-body'), ctx, sel);
@@ -441,12 +442,17 @@ async function fillEventsMain(box, ctx, sel, S0) {
   html += pastRows.length ? `<div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evPast'))}"><table><thead><tr><th>${t('fv.evColWhat')}</th><th class="n" title="${esc(t('fv.evColEffTip'))}">${t('fv.evColEff')}</th></tr></thead><tbody>${pastRows.map(({ e, f }) => `<tr><td class="wrap"><span class="lv">${evWhat(ctx, e)}</span><span class="lvs">${esc([evWhen(e), withWhere ? muni(e.ags[0]) : '', e.ort || evKind(e)].filter(Boolean).join(', '))}</span></td><td class="n">${effCell(f)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="fv-sub">${t('fv.evNonePast')}</p>`;
   // Wirkung je Ort (7.12.2026, Sammler: veranstaltungen.json wirkung): Fahrtbeginne ≤ 500 m im Fenster gegen Tage ohne Termin, letzte 14 Tage
   { const W = ev?.vd?.wirkung, vAgs = new Map((ev?.vd?.venues || []).map((/** @type {any} */ v) => [v.id, v.ags]));
+    // Abreisekurve (8.12.2026): Spitze der zusätzlichen Fahrten in Minuten nach dem Ende, Dauer in Stunden
+    const curveCell = (/** @type {any[]|undefined} */ k) => (k ? esc(t('fv.evWkCurveVal', { m: `${k[1] >= 0 ? '+' : '−'}${n0(Math.abs(k[1]))}`, d: numFmt(1).format(k[2]) })) : '–');
     const wr = Object.entries(W?.orte || {}).map(([k, w]) => ({ k, w, ags: vAgs.get(k) || null })).filter(x => !scope || x.ags === scope).sort((a, b) => b.w[0] - a.w[0] || b.w[1] - a.w[1]);
-    if (wr.length) html += `<div class="fv-ev-h">${t('fv.evWkTitle', { r: n0(W.radiusM || 500) })}</div><div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evWkTitle', { r: n0(W.radiusM || 500) }))}"><table><thead><tr><th>${t('fv.evColVenue')}</th>${withWhere ? `<th class="mh">${t('fv.evColWhere')}</th>` : ''}<th class="n">${t('fv.evWkN')}</th><th class="n">${t('fv.evWkEff')}</th><th class="n mh">${t('fv.evWkTrips')}</th></tr></thead><tbody>${wr.slice(0, 10).map(x => `<tr><td class="wrap">${esc(W.namen?.[x.k] || x.k)}</td>${withWhere ? `<td class="mh">${esc(x.ags ? muni(x.ags) : '–')}</td>` : ''}<td class="n">${n0(x.w[0])}</td><td class="n"><span class="fv-eff ${x.w[1] >= 0.05 ? 'up' : x.w[1] <= -0.05 ? 'down' : ''}">${esc(effectText(x.w[1], n0))}</span></td><td class="n mh">${n0(x.w[3])} / ${n0(Math.round(x.w[4]))}</td></tr>`).join('')}</tbody></table></div><p class="fv-sub">${t('fv.evWkNote', { a: esc(W.tage?.[0] ? dayTxt(W.tage[0]) : '–'), b: esc(W.tage?.[1] ? dayTxt(W.tage[1]) : '–') })}</p>`; }
+    if (wr.length) html += `<div class="fv-ev-h">${t('fv.evWkTitle', { r: n0(W.radiusM || 500) })}</div><div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evWkTitle', { r: n0(W.radiusM || 500) }))}"><table><thead><tr><th>${t('fv.evColVenue')}</th>${withWhere ? `<th class="mh">${t('fv.evColWhere')}</th>` : ''}<th class="n">${t('fv.evWkN')}</th><th class="n">${t('fv.evWkEff')}</th><th class="n mh">${t('fv.evWkTrips')}</th><th class="n mh" title="${esc(t('fv.evWkCurveTip'))}">${t('fv.evWkCurve')}</th></tr></thead><tbody>${wr.slice(0, 10).map(x => `<tr><td class="wrap">${esc(W.namen?.[x.k] || x.k)}</td>${withWhere ? `<td class="mh">${esc(x.ags ? muni(x.ags) : '–')}</td>` : ''}<td class="n">${n0(x.w[0])}</td><td class="n"><span class="fv-eff ${x.w[1] >= 0.05 ? 'up' : x.w[1] <= -0.05 ? 'down' : ''}">${esc(effectText(x.w[1], n0))}</span></td><td class="n mh">${n0(x.w[3])} / ${n0(Math.round(x.w[4]))}</td><td class="n mh">${curveCell(W.kurven?.[x.k])}</td></tr>`).join('')}</tbody></table></div><p class="fv-sub">${t('fv.evWkNote', { a: esc(W.tage?.[0] ? dayTxt(W.tage[0]) : '–'), b: esc(W.tage?.[1] ? dayTxt(W.tage[1]) : '–') })}</p>`; }
   // Treffer der Veranstaltungsziele (8.12.2026, auflagen/veranstaltungsziele.json): Bedarf und Fahrzeuge vor dem Termin gegen das Ergebnis
   { const Z = (ev?.zt?.items || []).filter((/** @type {any} */ z) => z.measured && (!scope || z.ags === scope)).sort((/** @type {any} */ a, /** @type {any} */ b) => b.beginn - a.beginn).slice(0, 8);
     const verdict = (/** @type {any} */ z) => (z.measured.limited ? 'fv.evZtLimited' : z.measured.extra >= 0.7 * z.need && z.measured.extra <= 1.3 * z.need ? 'fv.evZtHit' : z.measured.extra < z.need ? 'fv.evZtLess' : 'fv.evZtMore');
-    if (Z.length) html += `<div class="fv-ev-h">${t('fv.evZtTitle')}</div><div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evZtTitle'))}"><table><thead><tr><th>${t('fv.evZtWhen')}</th><th>${t('fv.evColVenue')}</th><th class="n">${t('fv.evZtNeed')}</th><th class="n">${t('fv.evZtAvail')}</th><th class="n">${t('fv.evZtExtra')}</th><th class="mh">${t('fv.evZtVerdict')}</th></tr></thead><tbody>${Z.map((/** @type {any} */ z) => `<tr><td>${esc(evWhen({ beginn: z.beginn, noTime: 0 }))}</td><td class="wrap">${esc(z.place)} · ${esc(z.title)}</td><td class="n">${n0(z.need)}</td><td class="n">${n0(z.availLast)}</td><td class="n">${n0(z.measured.extra)}</td><td class="mh">${t(verdict(z))}</td></tr>`).join('')}</tbody></table></div><p class="fv-sub">${t('fv.evZtFoot')}</p>`; }
+    if (Z.length) html += `<div class="fv-ev-h">${t('fv.evZtTitle')}</div><div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evZtTitle'))}"><table><thead><tr><th>${t('fv.evZtWhen')}</th><th>${t('fv.evColVenue')}</th><th class="n">${t('fv.evZtNeed')}</th><th class="n">${t('fv.evZtAvail')}</th><th class="n">${t('fv.evZtExtra')}</th><th class="mh">${t('fv.evZtVerdict')}</th></tr></thead><tbody>${Z.map((/** @type {any} */ z) => `<tr><td>${esc(evWhen({ beginn: z.beginn, noTime: 0 }))}</td><td class="wrap">${esc(z.place)} · ${esc(z.title)}</td><td class="n">${n0(z.need)}</td><td class="n">${n0(z.availLast)}</td><td class="n">${n0(z.measured.extra)}</td><td class="mh">${t(verdict(z))}</td></tr>`).join('')}</tbody></table></div><p class="fv-sub">${t('fv.evZtFoot')}</p>`;
+    // gelernt (8.12.2026, targetFactors): Faktor auf den Bedarf je Ort, früherer Alarm, wo das Angebot mehrfach nicht reichte
+    const L = Object.entries(targetFactors(ev?.zt?.items)).filter(([pk]) => !scope || (ev.zt.items || []).some((/** @type {any} */ z) => z.pk === pk && z.ags === scope)), pl = (/** @type {string} */ pk) => (ev.zt.items || []).find((/** @type {any} */ z) => z.pk === pk)?.place || pk;
+    if (L.length) html += `<p class="fv-sub">${t('fv.evZtLearned', { list: L.map(([pk, x]) => t(x.earlierH ? 'fv.evZtLearnedLim' : 'fv.evZtLearnedOne', { place: esc(pl(pk)), f: numFmt(2).format(x.f), n: n0(x.n), lim: n0(x.lim) })).join('; ') })}</p>`; }
   const later = list.filter(e => e.beginn > now + 14 * 864e5 && (scope || known(e)));
   if (later.length) html += `<p class="fv-sub">${t('fv.evLater', { n: n0(evRuns(later).length), d: esc(dateFmt({ day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).format(new Date(later[later.length - 1].beginn))) })}</p>`;
   const icsList = list.filter(e => endMs(e) >= now && (scope || known(e)));
@@ -458,26 +464,6 @@ async function fillEventsMain(box, ctx, sel, S0) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' })); a.download = `termine_${scope || 'DE'}.ics`; a.style.display = 'none';
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
   });
-}
-// Datenausfälle im Stundenverlauf (6.12.2026): graues Band unten über den Stunden, in denen ein Anbieter weniger als die Hälfte seiner üblichen
-// Fahrzeuge geliefert hat (latest.dataGaps) – dort ist das Ist zu niedrig, Abweichungen vom Plan sind zum Teil Messfehler
-function markGaps(el, ctx, rows, sel, L) {
-  const svg = el.querySelector('.fv-chart svg[data-pl]'); if (!svg) return;
-  const gs = gapsFor(L, sel); if (!gs.length) return;
-  const pl = +svg.dataset.pl, bw = +svg.dataset.bw, pt = +svg.dataset.pt, ph = +svg.dataset.ph;
-  const at = rows.map(r => gs.filter(g => g.day === r.day && (g.mask >> r.h) & 1).map(g => g.op));
-  let html = '', labels = '';
-  for (let i = 0; i < at.length; i++) {
-    if (!at[i].length || at[i - 1]?.length) continue;
-    let j = i; while (j + 1 < at.length && at[j + 1].length) j++;
-    const x0 = pl + i * bw, w = (j - i + 1) * bw, ops = [...new Set(at.slice(i, j + 1).flat())];
-    html += `<rect class="gap-band" x="${x0.toFixed(1)}" y="${pt}" width="${w.toFixed(1)}" height="${ph}"/><rect class="gap-bar" x="${x0.toFixed(1)}" y="${(pt + ph - 2).toFixed(1)}" width="${w.toFixed(1)}" height="2"/>`;
-    if (w > 70) labels += `<text class="gap-t" x="${(x0 + 3).toFixed(1)}" y="${(pt + ph - 6).toFixed(1)}">${ctx.esc(t('fv.gapMark'))}: ${ctx.esc(ops.slice(0, 2).join(', '))}${ops.length > 2 ? ' …' : ''}</text>`;
-  }
-  if (!html) return;
-  svg.insertAdjacentHTML('afterbegin', html); if (labels) svg.insertAdjacentHTML('beforeend', labels); // Name über den Säulen (mit Rand in Panel-Farbe lesbar)
-  at.forEach((ops, i) => { if (ops.length) chartExtra(svg, i, { label: `⚠ ${t('fv.gapMark')}: ${ops.join(', ')}`, value: '' }); });
-  el.querySelector('.fv-legend')?.insertAdjacentHTML('beforeend', `<span title="${ctx.esc(t('fv.gapLegendTip'))}"><i class="k-gap"></i>${t('fv.gapMark')}</span>`);
 }
 // Veranstaltungen im Stundenverlauf: Band über den Stunden des Zeitfensters (wie es die Prognose sieht), Name oben, im Tooltip der Stunde
 async function markEvents(el, ctx, rows, sel) {

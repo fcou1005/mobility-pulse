@@ -18,6 +18,8 @@ import { WARN_LAND } from '../../lib/pulse-warn-land.js';
 import { FOOTBALL } from '../../lib/pulse-sport-land.js';
 import { WORKS_LAND } from '../../lib/pulse-works-land.js';
 import { venueTargets } from './event-supply.mjs';
+import { runPauses, pauseHours, withoutPauses } from '../../lib/pulse-kette.js';
+import { dayOf as dayLocal, hourOf as hourLocal } from '../../lib/pulse-track.js';
 const SPORT_OK = process.env.FOOTBALL_URL !== '' && Object.hasOwn(FOOTBALL.leagues, LAND); // Heimspiele aus openfootball (scripts/collect/sport-land.mjs)
 const WORKS_OK = process.env.WORKS !== '0' && Object.hasOwn(WORKS_LAND, LAND); // Sperrungen in Städten (lib/pulse-works-land.js, Niederlande)
 const WARN_OK = !!process.env.WARN_LAND && !!WARN_LAND.slug[/** @type {keyof typeof WARN_LAND.slug} */ (process.env.WARN_LAND)]; // Länder mit MeteoAlarm
@@ -84,6 +86,13 @@ export async function run(ctx) {
         ctx.trainCtx = { curated: curatedAll, pending };
         // Störungskorrektur (angezeigt, nach Freigabe eingerechnet): letzte volle Stunde je Gemeinde (Phase oepnv) und belegte Wirkung (oepnv/wirkung.json)
         let ptIn = null; try { const w = ctx.ptNow ? await rd(path.join(DATA, 'oepnv', 'wirkung.json')) : null; if (w?.learn) ptIn = { now: ctx.ptNow, effect: Object.fromEntries(Object.entries(w.learn.cities || {}).map(([a, r]) => [a, r[1]])), pooled: w.learn.pooled?.effect ?? 0, since: w.learn.since, until: w.learn.until }; } catch { ptIn = null; }
+        // Sammler-Pausen (8.12.2026, lib/pulse-kette.js): Stunden ohne Lauf aus runs.json (7 Tage) und diesem Lauf, mit den bisherigen bis 8 Tage zusammengeführt
+        let pauses = /** @type {any[]|null} */ (null);
+        try { const rj = await rd(path.join(DATA, 'runs.json')), ats = (rj?.runs || []).map((/** @type {any[]} */ r) => r[0]).filter(Number.isFinite); if (ats.length >= 2) {
+          const from = Math.min(...ats), fresh = pauseHours(runPauses([...ats, now]), { dayOf: dayLocal, hourOf: hourLocal, from }), d0 = FC.shiftDay(FC.dayOfLocal(now), -8), first = dayLocal(from);
+          const by = new Map((prevLatest?.pauses || []).filter((/** @type {any} */ p) => p.day >= d0 && p.day <= first).map((/** @type {any} */ p) => [p.day, p]));
+          for (const p of fresh) { const o = by.get(p.day); by.set(p.day, p.day === first && o ? { day: p.day, mask: o.mask | p.mask, min: Math.max(o.min, p.min) } : p); } // erster Tag von runs.json nur teilweise
+          pauses = [...by.values()].filter(p => p.day >= d0).sort((a, b) => a.day.localeCompare(b.day)); } } catch (e) { log(`Sammler-Pausen: ${/** @type {any} */ (e)?.message || e}`); }
         for (const fam of FC.FAMILIES) {
           try {
             const fdocs = FC.familyDocs(docs, fam); if (fam !== 'micro' && !FC.familyHasData(fdocs)) continue;
@@ -97,6 +106,7 @@ export async function run(ctx) {
             if (LAND !== 'DE') res.latest.env = { ...res.latest.env, na: [...FC.DE_ONLY_CTX.filter(k => !(k === 'warn' && WARN_OK) && !(k === 'sport' && SPORT_OK) && !(k === 'works' && WORKS_OK)), ...(process.env.OEPNV === '0' ? ['ptOut', 'ptRisk'] : [])] };
             // Fahrt-Spitzen der Familie (Format 1.16): Zahl, Fahrtbeginne, die letzten 12 als [Tag, Ortsstunde, Gruppe, gezählt, üblich] für Grundlagen & Kontrolle
             { const fl = spikes.list.filter(x => fdocs.some(d => d.groups?.[x[2]])); res.latest.spikes = { groupHours: fl.length, starts: fl.reduce((a, x) => a + x[3], 0), list: fl.slice(-12) }; }
+            if (pauses) { res.latest.pauses = pauses; res.latest.dataGaps = withoutPauses(res.latest.dataGaps, pauses); } // Pausen grau, Lieferlücken ohne Pausenstunden
             if (chronos) CH.chronosSeries(res.series, chronos); // Linie „Chronos-2“ im Verlauf (Feld c)
             if (chronos) res.latest.external = { chronos: { model: chronos.model, package: chronos.package ?? null, at: chronos.at, ranAt: chronos.ranAt ?? null, runSec: chronos.runSec ?? null, from: chronos.from, hours: chronos.hours, groups: Object.keys(chronos.groups).length, minStarts: CH.CHRONOS.minStarts } };
             await mkdir(fdir, { recursive: true });

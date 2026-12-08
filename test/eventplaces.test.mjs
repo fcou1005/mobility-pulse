@@ -83,3 +83,24 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const M = EP.matchTargets(L, [['Q1', '2026-12-09', 40, 12, 'h']], '2026-12-10');
   assert(M[0].measured?.extra === 28 && M[0].measured.limited && M[0].measured.how === 'h' && EP.matchTargets(L, [['Q1', '2026-12-09', 40, 12, 'h']], '2026-12-09')[0].measured === null,
     `Abgleich am Folgetag: 28 Fahrten mehr bei 31 Fahrzeugen und Bedarf 70 → durch das Angebot begrenzt (${JSON.stringify(M[0].measured)})`); }
+// Ziele aus den Treffern lernen (8.12.2026): Median zusätzliche Fahrten / Bedarf ab 2 Terminen, mindestens ×1,3 und früher, wo das Angebot 2-mal nicht reichte
+{ const z = (pk, need, extra, limited = false, needBase) => ({ pk, need, ...(needBase ? { needBase } : {}), measured: { extra, limited } });
+  const F = EP.targetFactors([z('A', 100, 50), z('A', 100, 70), z('B', 40, 30, true), z('B', 40, 35, true), z('C', 50, 200), z('C', 50, 150), z('D', 60, 60), z('E', 52, 26, false, 40), z('E', 40, 40)]);
+  assert(F.A?.f === 0.6 && F.A.n === 2 && F.A.earlierH === 0 && F.B?.f === 1.3 && F.B.lim === 2 && F.B.earlierH === 1.5 && F.C?.f === 1.5 && !F.D && F.E?.f === 0.82,
+    `Faktor je Ort: begrenzt auf 0,6…1,5, Angebot zu knapp → mindestens 1,3 und 1,5 Stunden früher, ab 2 Terminen, Bezug ohne frühere Anpassung (${JSON.stringify(F)})`);
+  const R = EP.recordTarget([], { key: 'B|1', ags: '1', place: 'X', title: 'Y', beginn: 1e12, need: 52, needBase: 40, avail: 3 }, { now: 1e12 - 3600e3, day: '2026-12-10', pk: 'B' });
+  assert(R[0].need === 52 && R[0].needBase === 40, 'Protokoll hält den Bedarf vor der Anpassung fest (kein Lernen auf schon Gelerntem)'); }
+// Disposition: Ziele an Veranstaltungsorten (lib/pulse-ops-extern.js eventSpots), Faktor seit forecast 1.22 mitgeführt
+{ const { eventSpots } = await import('../lib/pulse-ops-extern.js'), now = Date.parse('2026-12-09T15:00:00Z');
+  const S = eventSpots([[48.79, 9.23, 'MHPArena', 'VfB – Lille', now + 3 * 3600e3, 91, 1.3], [48.8, 9.2, 'Alt', 'ohne Faktor', now + 3600e3, 20], [48.8, 9.2, 'Fern', 'zu spät', now + 9 * 3600e3, 99]], { now, share: 0.5 });
+  assert(S.length === 2 && S[0].target === 25 && S[0].event.factor === 1.3 && S[1].target === 10 && S[1].event.factor === 1, `Ziele mit Anteil des Anbieters, höchstens 25, Faktor mit Standard 1 (${JSON.stringify(S.map(x => [x.target, x.event.factor]))})`); }
+// Abreisekurve je Ort (8.12.2026): Spitze nach dem Ende aus cells-orte, gegen Tage derselben Art ohne Termin
+{ const base = Array.from({ length: 24 }, () => 4), hourly = new Map();
+  for (const d of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-08']) hourly.set(d, { V1: base.slice() });
+  const ev1 = base.slice(); ev1[19] = 10; ev1[22] = 44; ev1[23] = 26; hourly.set('2026-12-09', { V1: ev1 }); // Spiel 20:30–22:20: Spitze 22–23 Uhr, 23 Uhr noch über der Hälfte
+  const ev2 = base.slice(); ev2[21] = 34; ev2[22] = 12; hourly.set('2026-12-10', { V1: ev2 }); // Ende 20:50: Spitze 21–22 Uhr
+  const e = (day, von, bis) => ({ key: 'Q1', vid: 'V1', von: `${day}T${von}`, bis: `${day}T${bis}`, place: 'MHPArena' });
+  const K = EP.departureCurves([e('2026-12-09', '20:30', '22:20'), e('2026-12-10', '18:30', '20:50'), { ...e('2026-12-11', '19:00', '21:00'), noTime: 3 }], hourly);
+  assert(K.Q1?.[0] === 2 && K.Q1[1] === 25 && K.Q1[2] === 1.5 && K.Q1[3].length === 7 && K.Q1[3][3] === 20,
+    `Spitze im Median 25 min nach dem Ende (+10 und +40), 1,5 Stunden, Profil ab Endstunde −3 (${JSON.stringify(K)})`);
+  assert(Object.keys(EP.departureCurves([e('2026-12-09', '20:30', '22:20')], new Map([['2026-12-09', { V1: ev1 }]]))).length === 0, 'ohne Vergleichstage keine Kurve'); }

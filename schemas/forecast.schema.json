@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.21",
+ "x-version": "1.22",
  "$defs": {
   "latest": {
    "type": "object",
@@ -125,6 +125,19 @@
        "mask": { "type": "integer" },
        "vh": { "type": "number" },
        "share": { "type": "number" }
+      }
+     }
+    },
+    "pauses": {
+     "type": "array",
+     "description": "Seit 1.22 (8.12.2026): Sammler-Pausen der letzten 8 Tage (lib/pulse-kette.js pauseHours aus runs.json) – je Ortstag mask (Bitmaske der Ortsstunden mit mindestens 30 Minuten ohne Lauf) und min (Pausenminuten des Tages, über 20-Minuten-Takt hinaus); gilt für alle Gebiete und Anbieter, die Stunden fehlen in dataGaps.",
+     "items": {
+      "type": "object",
+      "required": ["day", "mask", "min"],
+      "properties": {
+       "day": { "type": "string" },
+       "mask": { "type": "integer" },
+       "min": { "type": "number" }
       }
      }
     },
@@ -433,8 +446,8 @@
     },
     "venues": {
      "type": "object",
-     "description": "Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als [lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie]; lib/pulse-ops-extern.js eventSpots",
-     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 6 } }
+     "description": "Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als [lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie]; lib/pulse-ops-extern.js eventSpots. Seit 1.22 als 7. Wert der Faktor aus den Treffern früherer Ziele (lib/pulse-event-places.js targetFactors, 1 = ungelernt), im Mehrbedarf schon enthalten",
+     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 7 } }
     }
    }
   },

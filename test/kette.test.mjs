@@ -49,4 +49,12 @@ assert(/node scripts\/kette\.mjs sammler/.test(tpl('collect-workflow.yml')) && /
 { const T0 = Date.parse('2026-12-07T18:00:00Z'), m = 60e3, ats = [T0, T0 + 20 * m, T0 + 40 * m, T0 + 340 * m, T0 + 360 * m];
   const p = K.runPauses(ats); const by = K.pauseMinutesByDay(p, ['2026-12-07', '2026-12-08'], (t) => new Date(t + 3600e3).toISOString().slice(0, 10), (d) => Date.parse(`${d}T00:00:00Z`) - 3600e3);
   assert(p.length === 1 && p[0].min === 280 && by["2026-12-07"] === 240 && by['2026-12-08'] === 40, `Pause von 20:00 (Lauf 19:40 + Takt) bis 0:40 Ortszeit: 280 Min., 240 am 7., 40 am 8. (${JSON.stringify(by)})`); }
+// Sammler-Pausen je Ortsstunde für die Prognose (latest.pauses) und Lieferlücken ohne diese Stunden
+{ const T0 = Date.parse('2026-12-07T18:00:00Z'), m = 60e3, ats = [T0, T0 + 20 * m, T0 + 40 * m, T0 + 340 * m, T0 + 360 * m];
+  const dOf = (t) => new Date(t + 3600e3).toISOString().slice(0, 10), hOf = (t) => new Date(t + 3600e3).getUTCHours();
+  const P = K.pauseHours(K.runPauses(ats), { dayOf: dOf, hourOf: hOf });
+  assert(P.length === 2 && P[0].day === '2026-12-07' && P[0].mask === (0b1111 << 20) && P[0].min === 240 && P[1].mask === 1 && P[1].min === 40,
+    `Pause 20:00–0:40 Ortszeit: Stunden 20–23 am 7., Stunde 0 am 8. (40 Min. ≥ 30) (${JSON.stringify(P)})`);
+  const G = K.withoutPauses([{ day: '2026-12-07', mask: (1 << 19) | (1 << 20), op: 'x' }, { day: '2026-12-08', mask: 1, op: 'y' }, { day: '2026-12-06', mask: 4, op: 'z' }], P);
+  assert(G.length === 2 && G[0].mask === 1 << 19 && G[1].day === '2026-12-06', 'Lieferlücke ohne die Stunden der Sammler-Pause, ganz verdeckte entfallen'); }
 console.log(`\n${bad ? `${bad} Fehler` : 'alle ok'}`); if (bad) process.exitCode = 1;

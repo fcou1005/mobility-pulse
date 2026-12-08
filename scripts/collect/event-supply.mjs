@@ -16,16 +16,17 @@ const rd = async (/** @type {string} */ f) => (existsSync(f) ? JSON.parse(await 
 export async function upcomingSupply(ctx) {
   const { DATA, now } = ctx;
   try {
-    const [vd, sp, cu] = await Promise.all(['veranstaltungen.json', 'sport.json', 'ereignisse.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
+    const [vd, sp, cu, zt] = await Promise.all(['veranstaltungen.json', 'sport.json', 'ereignisse.json', 'auflagen/veranstaltungsziele.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
     const eff = vd?.wirkung?.orte || {}; if (!Object.keys(eff).length) return [];
+    const fac = EP.targetFactors(zt?.items); // gelernt aus den Treffern (8.12.2026): Faktor auf den Bedarf, früherer Alarm, wo das Angebot nicht reichte
     const list = CX.eventList({ sport: sp, venues: vd, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: 1 })
-      .filter(e => (!e.noTime || e.noTime === 3) && e.beginn >= now && e.beginn - now <= EVENT.leadH * 3600e3);
+      .filter(e => (!e.noTime || e.noTime === 3) && e.beginn >= now && e.beginn - now <= (EVENT.leadH + EP.LEARN.earlierH) * 3600e3);
     const out = [], seen = new Set();
     for (const e of EP.placeEvents(list, { sport: sp, venues: vd }).sort((a, b) => a.beginn - b.beginn)) {
-      const w = eff[e.key]; if (!w || seen.has(e.key)) continue; seen.add(e.key);
-      const s = EP.supplyNear(e, ctx.allVehicles || [], { stations: ctx.allStations || [] });
+      const w = eff[e.key], L = fac[e.key]; if (!w || seen.has(e.key) || e.beginn - now > (EVENT.leadH + (L?.earlierH || 0)) * 3600e3) continue; seen.add(e.key);
+      const s = EP.supplyNear(e, ctx.allVehicles || [], { stations: ctx.allStations || [] }), needBase = Math.max(0, Math.round(w[3] - w[4]));
       out.push({ key: `${e.key}|${e.beginn}`, pk: e.key, ags: e.ags[0], place: e.place, title: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), beginn: e.beginn, endMs: e.endMs ?? e.beginn + 4 * 3600e3,
-        bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.max(0, Math.round(w[3] - w[4])), ist: w[3], base: w[4] });
+        bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.round(needBase * (L?.f ?? 1)), needBase, ist: w[3], base: w[4], ...(L ? { learned: L } : {}), ...(vd.wirkung.kurven?.[e.key] ? { curve: vd.wirkung.kurven[e.key].slice(0, 3) } : {}) });
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungen mit Bedarf: ${/** @type {any} */ (e)?.message || e}`); return []; }
@@ -33,21 +34,22 @@ export async function upcomingSupply(ctx) {
 
 /**
  * Für forecast/dispo.json venues (Disposition, lib/pulse-ops-extern.js eventSpots): je Gemeinde Orte mit Termin von now bis now + aheadH Stunden und
- * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf]] (Mehrbedarf = Ist − Grundlinie, Median); ohne solche Orte leer.
+ * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf, Faktor]] (Mehrbedarf = Ist − Grundlinie, Median, × gelernter Faktor aus den
+ * Treffern, EP.targetFactors; 1 = ungelernt); ohne solche Orte leer.
  * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {number} [aheadH]
  */
 export async function venueTargets(ctx, aheadH = 8) {
   const { DATA, now } = ctx;
   try {
-    const [vd, sp, cu] = await Promise.all(['veranstaltungen.json', 'sport.json', 'ereignisse.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
-    const eff = vd?.wirkung?.orte || {}, out = /** @type {Record<string, any[][]>} */ ({}); if (!Object.keys(eff).length) return out;
+    const [vd, sp, cu, zt] = await Promise.all(['veranstaltungen.json', 'sport.json', 'ereignisse.json', 'auflagen/veranstaltungsziele.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
+    const eff = vd?.wirkung?.orte || {}, out = /** @type {Record<string, any[][]>} */ ({}), fac = EP.targetFactors(zt?.items); if (!Object.keys(eff).length) return out;
     const list = CX.eventList({ sport: sp, venues: vd, curated: cu?.ereignisse || [], now, pastDays: 1, aheadDays: 1 })
       .filter(e => (!e.noTime || e.noTime === 3) && e.beginn <= now + aheadH * 3600e3 && (e.endMs ?? e.beginn) >= now);
     const seen = new Set();
     for (const e of EP.placeEvents(list, { sport: sp, venues: vd }).sort((a, b) => a.beginn - b.beginn)) {
       const w = eff[e.key], ags = e.ags[0]; if (!w || !ags || seen.has(e.key)) continue; seen.add(e.key);
-      const need = Math.max(0, Math.round(w[3] - w[4])); if (!need) continue;
-      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need]);
+      const f = fac[e.key]?.f ?? 1, need = Math.round(Math.max(0, Math.round(w[3] - w[4])) * f); if (!need) continue;
+      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need, f]);
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); return {}; }

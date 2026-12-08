@@ -213,7 +213,7 @@ export function opsCtx() { return { state, CFG, getJson: getJsonShared, esc, fmt
 // rp(k, Funktion, Element): Modul k laden (S3.4), dann Funktion(Element, Kontext)
 export const rp = (k, fn, id) => () => { const el = document.getElementById(id); if (el) return mod(k).then(m => m[fn](el, rpCtx())); };
 VIEW_RENDER.bericht = [rp('rp', 'renderReport', 'rp-report'), rp('rp', 'renderForecast', 'rp-fc'), rp('rp', 'renderRegulationProfile', 'rp-reg'), rp('rp', 'renderCaps', 'rp-caps'), rp('rp', 'renderZoneWatch', 'rp-zones'), rp('rp', 'renderFeeCalculator', 'rp-fees'), rp('rp', 'renderWeekHeatmap', 'rp-week'), rp('rp', 'renderHotspotStability', 'rp-hot')];
-VIEW_RENDER.staedte = [() => renderCities(), rp('rp', 'renderAvailability', 'rp-avail'), rp('rp', 'renderCityRanking', 'rp-rank'), rp('rp', 'renderDensityScatter', 'rp-scatter')];
+VIEW_RENDER.staedte = [() => renderCities(), rp('rp', 'renderAvailability', 'rp-avail'), rp('rp', 'renderCityRanking', 'rp-rank'), rp('rp', 'renderWeekRanking', 'rp-weekrank'), rp('rp', 'renderDensityScatter', 'rp-scatter')];
 VIEW_RENDER.usage.push(rp('fl', 'renderFlows', 'fl-panel'));
 VIEW_RENDER.vergleich = [rp('cmp', 'renderCompare', 'cmp-panel')];
 VIEW_RENDER.laender = [rp('wl', 'renderWelt', 'welt-panel')]; // Länder: Europa und Japan, Tokio im Detail (28.11.2026)

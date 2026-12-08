@@ -42,8 +42,8 @@ const CSS = `
 .fv-legend .k-p{width:18px;height:0;border-top:2.5px solid var(--info);margin-bottom:3px;vertical-align:middle}
 .fv-legend .k-u{width:10px;height:10px;border:1px dashed color-mix(in srgb,var(--fg) 45%,transparent);box-sizing:border-box}.fv-gline{margin:var(--s2) 0 0;font-size:.875rem}.fv-gline a{font-weight:600;margin-left:4px}.fv-stale{margin:var(--s2) 0 0;font-size:.75rem}
 .fv-legend .k-c{width:18px;height:0;border-top:2px dashed ${MODEL.chronos};margin-bottom:3px;vertical-align:middle}
-.fv-legend .k-ev{width:12px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--fg) 9%,transparent);border-top:3px solid var(--fg-2)}.fv-legend .k-gap{width:12px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--warn) 14%,transparent);border-bottom:2px solid var(--warn)}
-.fv-chart .ev-band{fill:color-mix(in srgb,var(--fg) 7%,transparent)}.fv-chart .ev-bar{fill:var(--fg-2)}.fv-chart .gap-band{fill:color-mix(in srgb,var(--warn) 12%,transparent)}.fv-chart .gap-bar{fill:var(--warn)}.fv-chart .gap-t{font-size:.625rem;fill:var(--fg-2);paint-order:stroke;stroke:var(--panel);stroke-width:3px}.fv-gapm{color:var(--warn);cursor:help}
+.fv-legend .k-ev{width:12px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--fg) 9%,transparent);border-top:3px solid var(--fg-2)}.fv-legend .k-gap{width:12px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--warn) 14%,transparent);border-bottom:2px solid var(--warn)}.fv-legend .k-pause{width:12px;height:12px;border-radius:2px;background:color-mix(in srgb,var(--fg) 13%,transparent);border-bottom:2px solid var(--fg-2)}
+.fv-chart .ev-band{fill:color-mix(in srgb,var(--fg) 7%,transparent)}.fv-chart .ev-bar{fill:var(--fg-2)}.fv-chart .gap-band{fill:color-mix(in srgb,var(--warn) 12%,transparent)}.fv-chart .gap-bar{fill:var(--warn)}.fv-chart .gap-t{font-size:.625rem;fill:var(--fg-2);paint-order:stroke;stroke:var(--panel);stroke-width:3px}.fv-gapm{color:var(--warn);cursor:help}.fv-chart .pause-band{fill:color-mix(in srgb,var(--fg) 13%,transparent)}.fv-chart .pause-bar{fill:var(--fg-2)}.fv-pausem{color:var(--fg-2);cursor:help}
 .fv-chart text.ev-t{fill:var(--fg);font-size:10.5px;font-weight:600;paint-order:stroke;stroke:var(--panel);stroke-width:3px;stroke-linejoin:round}
 .fv-ev-sum{margin:0 0 var(--s3);font-size:.875rem;color:var(--fg-2)}.fv-ev-sum b{color:var(--fg)}
 .fv-ev-cities{display:flex;flex-wrap:wrap;gap:var(--s1);margin:0 0 var(--s3)}
@@ -303,10 +303,17 @@ export function gapMark(ctx, L, sel, day) {
   const tip = t('fv.gapDayTip', { list: gs.slice(0, 4).map(g => `${g.op} (${bitsOf(g.mask) === 24 ? t('fv.gapAllDay') : t('fv.gapHours', { n: bitsOf(g.mask) })})`).join(', ') });
   return ` <span class="fv-gapm" title="${ctx.esc(tip)}" aria-label="${ctx.esc(tip)}">⚠</span>`;
 }
+// Sammler-Pausen (8.12.2026, latest.pauses = [{ day, mask, min }], lib/pulse-kette.js pauseHours): gelten für alle Gebiete, Mark in der Treffsicherheit ab 30 Minuten
+export const pausesFor = (L, day = null) => (L?.pauses || []).filter(p => day == null || p.day === day);
+export function pauseMark(ctx, L, day) {
+  const p = pausesFor(L, day)[0]; if (!p || !(p.min >= 30)) return '';
+  const tip = t('fv.pauseDayTip', { m: n0(p.min), h: n0(bitsOf(p.mask)) });
+  return ` <span class="fv-pausem" title="${ctx.esc(tip)}" aria-label="${ctx.esc(tip)}">⏸</span>`;
+}
 export function accuracyPanel(ctx, S0, sel, G, L) {
   const rows = accRows(S0, sel, G);
   const maxW = Math.max(0.01, ...rows.map(r => Math.max(r.wape, r.naive ?? 0)));
-  const body = rows.length ? rows.slice().reverse().map(r => `<tr><td>${ctx.esc(dayTxt(r.d))}${gapMark(ctx, L, sel, r.d)}</td><td class="n mh">${n0(r.ist)}</td><td class="n mh">${n0(r.plan)}</td><td class="n mh">${sg(r.bias, 1)}</td>`
+  const body = rows.length ? rows.slice().reverse().map(r => `<tr><td>${ctx.esc(dayTxt(r.d))}${gapMark(ctx, L, sel, r.d)}${pauseMark(ctx, L, r.d)}</td><td class="n mh">${n0(r.ist)}</td><td class="n mh">${n0(r.plan)}</td><td class="n mh">${sg(r.bias, 1)}</td>`
     + `<td class="n bars"><span class="t">${pc(r.wape)}</span><span class="fv-bar" style="width:${Math.round(r.wape / maxW * 110)}px"></span></td><td class="n bars"><span class="t">${pc(r.naive)}</span>${r.naive == null ? '' : `<span class="fv-bar n" style="width:${Math.round(r.naive / maxW * 110)}px"></span>`}</td><td class="n mh">${r.chronos == null ? '–' : pc(r.chronos)}</td><td class="n mh">${r.skill == null ? '–' : sg(r.skill)}</td><td class="n mh">${r.train == null ? '–' : n0(r.train)}</td></tr>`).join('') : '';
   const table = rows.length ? `<div class="tbl fv-tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('fv.accTitle'))}"><table><thead><tr><th>${t('fv.colDay')}</th><th class="n mh">${t('fv.colIst')}</th><th class="n mh">${t('fv.colPlan')}</th><th class="n mh">${t('fv.colBias')}</th><th class="n">${t('fv.colErr')}</th><th class="n">${t('fv.colNaive')}</th><th class="n mh" title="${ctx.esc(t('fv.colChronosTip'))}">${t('fv.chronos')}</th><th class="n mh">${t('fv.colSkill')}</th><th class="n mh">${t('fv.colTrain')}</th></tr></thead><tbody>${body}</tbody></table></div>`
     : `<div class="empty"><b>${t('fv.accNone')}</b>${t('fv.accNoneHint')}</div>`;
