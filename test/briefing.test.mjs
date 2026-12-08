@@ -17,6 +17,8 @@ assert(b.title === 'Briefing Stuttgart, 19.11.2026' && /Prognose: 5\.700 Fahrtbe
   && /ÖPNV: gestern 90 % pünktlich; nächste 3 Stunden erwartet 6,0 % verspätet, 1,0 % ausgefallen \(am stärksten: S4, S5, U6\)\./.test(b.text) && /PITBULL \(Hanns-Martin-Schleyer-Halle, 15\.500 Plätze\)/.test(b.text) && /Obergrenze: 4\.906 von 6\.000 E-Scootern \(82 %\)\./.test(b.text),
   `Text mit allen Teilen:\n${b.text}`);
 assert(BR.briefingText({ name: 'X', day: '2026-11-19' }) === null, 'ohne Daten kein Briefing');
+{ const r = BR.briefingText({ name: 'Köln', day: '2026-12-09', review: [{ place: 'Lanxess Arena', v: 'limited', extra: 28.4, need: 60 }, { place: 'RheinEnergieStadion', v: 'hit', extra: -3, need: 20 }] });
+  assert(r?.text === 'Gestern: Lanxess Arena Angebot zu knapp (28 statt rund 60 zusätzliche Fahrten); RheinEnergieStadion getroffen (0 statt rund 20 zusätzliche Fahrten).', `Rückblick auf die Veranstaltungsziele von gestern (${r?.text})`); }
 assert(!BR.briefingDue(null, '2026-11-19', 5) && BR.briefingDue(null, '2026-11-19', 6) && !BR.briefingDue('2026-11-19', '2026-11-19', 9) && BR.briefingDue('2026-11-18', '2026-11-19', 7), 'einmal je Ortstag ab 6 Uhr');
 console.log(`${bad ? '✗' : '✓'} briefing: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

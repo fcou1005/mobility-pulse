@@ -5,6 +5,7 @@
 // zuletzt gemessene Laufzeit noch in die Frist passt; was nicht drankommt, steht im nächsten Lauf vorn (ältester Stand zuerst).
 // WELT=0 schaltet ab; WELT_LAENDER=FR,JP beschränkt (Tests); WELT_BUDGET_MS überschreibt die Frist; WELT_CSV: systems.csv (Datei oder URL).
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
+import { landsWeekPush } from './wochenbericht.mjs';
 import { existsSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
@@ -78,6 +79,7 @@ export async function run(ctx) {
     } catch { /* ohne deutschen Stand: Überblick ohne Deutschland */ }
     const ran = job.results.filter((/** @type {any} */ x) => !x.skipped), errs = ran.filter((/** @type {any} */ x) => x.code !== 0);
     await writeFile(path.join(dir, 'index.json'), JSON.stringify(SV.withSchema('welt', { version: W.WELT.version, at: Date.now(), source: W.WELT.csvUrl, ms: Date.now() - job.t0, ran: ran.length, failedProcs: errs.length, countries })));
+    await landsWeekPush(ctx, Object.keys(job.cat)); // Wochenberichte der Länder als ein Push (8.12.2026)
     log(`Länder: ${ran.length} von ${Object.keys(job.cat).length} gelaufen${errs.length ? `, ${errs.length} mit Fehler (${errs.map((/** @type {any} */ x) => x.land).join(', ')})` : ''}, ${countries.reduce((a, c) => a + (c.avail || 0), 0)} Fahrzeuge verfügbar`);
   } catch (e) { log('Länder: Index nicht geschrieben:', e.message); }
 }

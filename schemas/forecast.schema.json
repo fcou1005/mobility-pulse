@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.23",
+ "x-version": "1.24",
  "$defs": {
   "latest": {
    "type": "object",
@@ -446,8 +446,8 @@
     },
     "venues": {
      "type": "object",
-     "description": "Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als [lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie]; lib/pulse-ops-extern.js eventSpots. Seit 1.22 als 7. Wert der Faktor aus den Treffern früherer Ziele (lib/pulse-event-places.js targetFactors, 1 = ungelernt), im Mehrbedarf schon enthalten. Seit 1.23 dazu Ende (UTC ms oder null), Spitze der Abreise in Minuten nach dem Ende und Dauer in Stunden (veranstaltungen.json wirkung.kurven, sonst null) – die Disposition setzt daraus die Uhrzeit (lib/pulse-ops-extern.js eventReadyAt)",
-     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 10 } }
+     "description": "Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als [lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie]; lib/pulse-ops-extern.js eventSpots. Seit 1.22 als 7. Wert der Faktor aus den Treffern früherer Ziele (lib/pulse-event-places.js targetFactors, 1 = ungelernt), im Mehrbedarf schon enthalten. Seit 1.23 dazu Ende (UTC ms oder null), Spitze der Abreise in Minuten nach dem Ende und Dauer in Stunden (veranstaltungen.json wirkung.kurven, sonst null) – die Disposition setzt daraus die Uhrzeit (lib/pulse-ops-extern.js eventReadyAt). Seit 1.24 als 11. Wert die Anreise (zusätzliche Fahrtenden vor Beginn, veranstaltungen.json wirkung.anreise, sonst 0) – Ziel der Disposition = (Mehrbedarf − Anreise) × Anteil",
+     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 11 } }
     }
    }
   },

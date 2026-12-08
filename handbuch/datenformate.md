@@ -16,7 +16,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [ops](#ops) | 1.4 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
 | [calib](#calib) | 1.0 | `calib.json` |
-| [forecast](#forecast) | 1.23 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
+| [forecast](#forecast) | 1.24 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
 | [auflagen](#auflagen) | 1.7 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
 | [markt](#markt) | 1.2 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.3 | `akku/<AGS>.json`, `akku/bewertung.json` |
@@ -346,7 +346,7 @@ Version 1.0 · Schema: [schemas/calib.schema.json](../schemas/calib.schema.json)
 
 forecast/ – Prognose. latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.
 
-Version 1.23 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
+Version 1.24 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
 
 ### forecast · latest
 
@@ -422,7 +422,7 @@ Für die Disposition (seit 1.1): je Gemeinde die Prognose der nächsten 24 Stund
 | `ptRisk` |  | object / null – Seit 1.9: Einfluss der ÖPNV-Prognose (Merkmal ptRisk) für den Reiter ÖPNV: state on (im Modell) oder off, b gelernte Wirkung auf die Nachfrage (log, Faktor exp(b), wie memory.effects), n Fälle wie in der Einflüsse-Tabelle; null, solange die Prognose das Merkmal nicht kennt |
 | `events` |  | object – Seit 1.15: Angekündigtes im Horizont je Gemeinde (Spiel, Messe, Streik; aus latest.env.sources.upcoming, nach Gebiet gefiltert), höchstens 3 je Gemeinde als \[von, bis, Titel\] in Ortszeit; die Disposition nennt sie unter dem Plan. |
 | `week` |  | object / null – Seit 1.18: Wochenausblick für den Schichtplan: days (Ortstage ab morgen), today, ags\[AGS\] = erwartete Fahrtbeginne je Tag (latest.week.ags, gezählt), todayTotal\[AGS\] = heute insgesamt (gezählt bis jetzt, danach Live-Prognose) |
-| `venues` |  | object – Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als \[lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie\]; lib/pulse-ops-extern.js eventSpots. Seit 1.22 als 7. Wert der Faktor aus den Treffern früherer Ziele (lib/pulse-event-places.js targetFactors, 1 = ungelernt), im Mehrbedarf schon enthalten. Seit 1.23 dazu Ende (UTC ms oder null), Spitze der Abreise in Minuten nach dem Ende und Dauer in Stunden (veranstaltungen.json wirkung.kurven, sonst null) – die Disposition setzt daraus die Uhrzeit (lib/pulse-ops-extern.js eventReadyAt) |
+| `venues` |  | object – Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als \[lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie\]; lib/pulse-ops-extern.js eventSpots. Seit 1.22 als 7. Wert der Faktor aus den Treffern früherer Ziele (lib/pulse-event-places.js targetFactors, 1 = ungelernt), im Mehrbedarf schon enthalten. Seit 1.23 dazu Ende (UTC ms oder null), Spitze der Abreise in Minuten nach dem Ende und Dauer in Stunden (veranstaltungen.json wirkung.kurven, sonst null) – die Disposition setzt daraus die Uhrzeit (lib/pulse-ops-extern.js eventReadyAt). Seit 1.24 als 11. Wert die Anreise (zusätzliche Fahrtenden vor Beginn, veranstaltungen.json wirkung.anreise, sonst 0) – Ziel der Disposition = (Mehrbedarf − Anreise) × Anteil |
 
 ### forecast · fehlbestand
 

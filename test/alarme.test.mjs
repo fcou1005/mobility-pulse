@@ -53,6 +53,9 @@ assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte 
   assert(!AL.detect(s1, s2, { now: t0 - 3600e3 }).some(x => x.kind === 'event') && (AL.detect(s2, s3, { now: t0 }), s3.ev['Q1|1']?.alarmed), 'derselbe Termin: kein zweiter Alarm; gemeldet bleibt bis zum Ende im Zustand');
   assert(!AL.detect(s0, AL.snapshot({ latest: lat, events: ev(80) }), { now: 1 }).some(x => x.kind === 'event') && !AL.detect(s0, AL.snapshot({ latest: lat, events: ev(5, 10) }), { now: 1 }).some(x => x.kind === 'event'),
     'genug Fahrzeuge oder kleiner Bedarf (unter 20 Fahrten): kein Alarm');
+  const ix = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], inflow: 70 }] }), { now: 1 }).filter(x => x.kind === 'event');
+  const iy = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], inflow: 30 }] }), { now: 1 }).find(x => x.kind === 'event');
+  assert(!ix.length && /stehen 23 verfügbare Fahrzeuge.*, mit den Gästen kommen meist rund 30 dazu;/.test(iy?.text || ''), `Anreise zählt zum Angebot (23 + 70 ≥ 91: kein Alarm; 23 + 30: Alarm mit Hinweis) (${iy?.text})`);
   const lx = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], needBase: 70, learned: { n: 3, lim: 2, f: 1.3, earlierH: 1.5 }, curve: [4, 25, 1.5] }] }), { now: 1 }).find(x => x.kind === 'event');
   assert(/rund 70 mehr\. Nach 3 gemessenen Terminen hier angehoben auf rund 91 – 2-mal reichte das Angebot nicht, daher früher gewarnt\..*beginnen dort 25 Minuten nach dem Ende, für etwa 1,5 Stunden \(4 Termine gemessen\)\./.test(lx?.text || ''), `gelernter Bedarf und Abreisekurve im Text (${lx?.text})`); }
 // 6.12.2026: Sammelmeldung – derselbe Anbieter in ≥ 3 Gemeinden im selben Lauf aus: je Gemeinde ein Eintrag mit Verweis, für Push einer

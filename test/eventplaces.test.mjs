@@ -68,13 +68,13 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const DATA = mkdtempSync(path.join(tmpdir(), 'os-d-')), TRACK_DIR = mkdtempSync(path.join(tmpdir(), 'os-t-')), log = () => {};
   writeFileSync(path.join(DATA, 'veranstaltungen.json'), JSON.stringify({ venues: [{ id: 'Q1', name: 'Arena', cap: 60000, lat: 48.79, lon: 9.23 }, { id: 'Q9', name: 'Klein', cap: 900, lat: 48.7, lon: 9.1 }] }));
   const c0 = `${Math.round(48.79 / CELL_LAT)}:${Math.round(9.23 / CELL_LON)}`, c1 = `${Math.round(48.79 / CELL_LAT) + 1}:${Math.round(9.23 / CELL_LON)}`, far = `${Math.round(48.9 / CELL_LAT)}:${Math.round(9.23 / CELL_LON)}`;
-  const tr = (day, hour, starts) => ({ day, hour, gap: false, cells: new Map([['08111000', new Map(Object.entries(starts).map(([c, n]) => [c, [n, 0, 0, 0]]))]]) });
-  await venueHours({ DATA, TRACK_DIR, log }, { tr: tr('2026-12-05', 17, { [c0]: 20, [c1]: 5, [far]: 99 }) });
+  const tr = (day, hour, starts, ends = {}) => ({ day, hour, gap: false, cells: new Map([['08111000', new Map([...new Set([...Object.keys(starts), ...Object.keys(ends)])].map(c => [c, [starts[c] || 0, ends[c] || 0, 0, 0]]))]]) });
+  await venueHours({ DATA, TRACK_DIR, log }, { tr: tr('2026-12-05', 17, { [c0]: 20, [c1]: 5, [far]: 99 }, { [c0]: 9, [far]: 50 }) });
   await venueHours({ DATA, TRACK_DIR, log }, { tr: tr('2026-12-05', 20, { [c0]: 2 }) });
   const before = existsSync(path.join(DATA, 'cells-orte', '2026-12-05.json'));
   await venueHours({ DATA, TRACK_DIR, log }, { tr: tr('2026-12-06', 0, {}) });
   const pub = JSON.parse(readFileSync(path.join(DATA, 'cells-orte', '2026-12-05.json'), 'utf8'));
-  assert(!before && pub.venues.Q1[17] === 25 && pub.venues.Q1[20] === 0 && pub.hidden === 2 && !pub.venues.Q9 && pub.runs === 2, `Orte je Stunde: 25 Fahrtbeginne 17 Uhr (Zellen ≤ 500 m), 2 um 20 Uhr unterdrückt, erst nach Tagesende öffentlich (${JSON.stringify(pub.venues.Q1)})`); }
+  assert(!before && pub.venues.Q1[17] === 25 && pub.venues.Q1[20] === 0 && pub.hidden === 2 && !pub.venues.Q9 && pub.runs === 2 && pub.ankunft?.Q1?.[17] === 9, `Orte je Stunde: 25 Fahrtbeginne 17 Uhr (Zellen ≤ 500 m), 2 um 20 Uhr unterdrückt, erst nach Tagesende öffentlich (${JSON.stringify(pub.venues.Q1)})`); }
 // Treffer der Veranstaltungsziele (8.12.2026): Schätzung vor dem Termin, Abgleich danach, Angebot als Grenze
 { const t0 = Date.parse('2026-12-09T18:00:00Z'), e = { key: 'Q1|x', ags: '08111000', place: 'MHPArena', title: 'VfB – Lille', beginn: t0, need: 70, avail: 23 };
   let L = EP.recordTarget([], e, { now: t0 - 2 * 3600e3, day: '2026-12-09', pk: 'Q1' });
@@ -121,3 +121,16 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
     `Ergebnis-Meldung nur für den gemeldeten Termin, einmal (${R1.results.map(x => x.text)})`);
   const S = EP.targetSummary(R1.items, '08111000', '2026-12-07', '2026-12-13');
   assert(S.n === 2 && S.limited === 1 && S.hit === 1 && EP.targetVerdict(R1.items[1]) === 'hit', `Bilanz der Woche: 2 Termine, 1 getroffen, 1 vom Angebot begrenzt (${JSON.stringify(S)})`); }
+// Orte nach Nutzen (8.12.2026): zusätzliche Fahrten je Termin × kommende Termine
+{ const V = EP.venueValue({ A: [3, 0.5, 1, 90, 30, 0.4, 0], B: [4, 0.1, 0.2, 40, 38, 0.1, 0], C: [2, -0.2, 0, 20, 25, -0.2, 0] },
+    [{ key: 'A', beginn: 1 }, { key: 'A', beginn: 2 }, { key: 'A', beginn: 2 }, { key: 'B', beginn: 3 }, { key: 'B', beginn: 4 }, { key: 'B', beginn: 5 }, { key: 'C', beginn: 6 }, { key: 'D', beginn: 7 }]);
+  assert(JSON.stringify(V) === '{"A":[2,60,120],"B":[3,2,6]}', `A: 2 Termine × 60 = 120, B: 3 × 2, C ohne Mehrfahrten und D ohne Wirkung draußen (${JSON.stringify(V)})`); }
+// Anreise je Ort (8.12.2026): zusätzliche Fahrtenden 3 h vor Beginn bis vor der Endstunde; Disposition bringt nur den Rest
+{ const base = Array.from({ length: 24 }, () => 2), ends = new Map();
+  for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) ends.set(d, { V1: base.slice() });
+  const a = base.slice(); a[17] = 6; a[18] = 22; a[19] = 32; a[20] = 4; a[22] = 30; ends.set('2026-12-09', { V1: a }); // Beginn 19:30, Ende 22:00: 17–21 Uhr = 4+20+30+2+0 = 56
+  const A = EP.arrivalEffects([{ key: 'Q1', vid: 'V1', von: '2026-12-09T19:30', bis: '2026-12-09T22:00', place: 'X' }], ends);
+  assert(A.Q1?.[0] === 1 && A.Q1[1] === 56, `Anreise: 56 zusätzliche Fahrtenden von 16 bis 22 Uhr, die Abreise um 22 Uhr zählt nicht (${JSON.stringify(A)})`);
+  const { eventSpots } = await import('../lib/pulse-ops-extern.js'), b = Date.parse('2026-12-09T18:30:00Z');
+  const S = eventSpots([[48.79, 9.23, 'MHPArena', 'VfB', b, 60, 1, b + 9e6, null, null, 40], [48.8, 9.2, 'Halle', 'Konzert', b, 30, 1, b + 9e6, null, null, 0]], { now: b - 3600e3 });
+  assert(S.length === 2 && S[0].event.place === 'Halle' && S[0].target === 25 && S[1].target === 20 && S[1].event.inflow === 40, `Ziel = Mehrbedarf − Anreise, danach geordnet (${JSON.stringify(S.map(x => [x.event.place, x.target]))})`); }

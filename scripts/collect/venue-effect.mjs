@@ -22,8 +22,8 @@ export async function venueEffect(ctx, { venues, events, prev }) {
   try {
     const dir = path.join(DATA, 'cells'), names = existsSync(dir) ? (await readdir(dir)).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < today).sort().slice(-EP.PLACES.days) : [];
     // stündliche Werte um die Orte (cells-orte/<Tag>.json, seit 8.12.2026, bis 30 Tage): Wirkung stundengenau, wo vorhanden
-    const hdir = path.join(DATA, 'cells-orte'), hourly = new Map();
-    if (existsSync(hdir)) for (const f of (await readdir(hdir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) < today)) { const d = await readJson(path.join(hdir, f)); if (d?.venues) hourly.set(f.slice(0, 10), d.venues); }
+    const hdir = path.join(DATA, 'cells-orte'), hourly = new Map(), hourlyEnd = new Map(); // hourlyEnd: Fahrtenden (ankunft, seit 8.12.2026)
+    if (existsSync(hdir)) for (const f of (await readdir(hdir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) < today)) { const d = await readJson(path.join(hdir, f)); if (d?.venues) hourly.set(f.slice(0, 10), d.venues); if (d?.ankunft) hourlyEnd.set(f.slice(0, 10), d.ankunft); }
     if (!names.length && !hourly.size) return prev ?? null;
     const [sport, cu, cal] = await Promise.all([readJson(path.join(DATA, 'sport.json')), readJson(path.join(DATA, 'ereignisse.json')), readJson(path.join(DATA, 'calendar.json'))]);
     const first = [names[0], ...hourly.keys()].filter(Boolean).sort()[0], span = Math.ceil((now - Date.parse(`${first}T00:00:00Z`)) / 86400e3) + 1;
@@ -46,9 +46,14 @@ export async function venueEffect(ctx, { venues, events, prev }) {
       if (zd?.items?.length) { const items = EP.matchTargets(zd.items, details, today), n = items.filter((x, i) => x.measured && !zd.items[i].measured).length; if (n) { await writeFile(zf, JSON.stringify({ ...zd, items })); log(`Veranstaltungsziele: ${n} Termine abgeglichen`); } } }
     log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen, ${hourly.size} Tage stündlich (${Date.now() - t0} ms)`);
     // Abreisekurve je Ort (8.12.2026): wann nach dem Ende die meisten zusätzlichen Fahrten beginnen und wie lange (nur stündliche Tage)
-    const kurven = EP.departureCurves(placed, hourly, { holidays });
+    const kurven = EP.departureCurves(placed, hourly, { holidays }), anreise = EP.arrivalEffects(placed, hourlyEnd, { holidays }); // Anreise: Fahrtenden vor Beginn
     for (const e of placed) if (kurven[e.key] && !namen[e.key]) namen[e.key] = e.place;
+    // Orte nach Nutzen (8.12.2026): zusätzliche Fahrten je Termin × Termine der nächsten 30 Tage
+    let nutzen = {}; try { const up = EP.placeEvents(CX.eventList({ sport, venues: { venues, events }, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: EP.VALUE_DAYS }).filter(e => e.beginn >= now), { sport, venues: { venues, events } });
+      nutzen = EP.venueValue(orte, up); for (const e of up) if (nutzen[e.key] && !namen[e.key]) namen[e.key] = e.place; } catch (e) { log(`Orte nach Nutzen: ${/** @type {any} */ (e)?.message || e}`); }
     return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [days[0]?.day ?? null, days[days.length - 1]?.day ?? null], stundenTage: hourly.size, fields: EP.EFFECT_FIELDS, orte, namen,
-      kurven, kurveFelder: ['termine', 'spitzeMinNachEnde', 'dauerH', `profil ab Endstunde −${EP.CURVE.before} h`] };
+      kurven, kurveFelder: ['termine', 'spitzeMinNachEnde', 'dauerH', `profil ab Endstunde −${EP.CURVE.before} h`],
+      nutzen, nutzenFelder: [`termine nächste ${EP.VALUE_DAYS} Tage`, 'zusätzliche Fahrten je Termin', 'zusammen'],
+      anreise, anreiseFelder: ['termine', `zusätzliche Fahrtenden ${EP.ARRIVAL.beforeH} h vor Beginn bis vor der Endstunde`] };
   } catch (e) { log(`Wirkung je Ort: ${/** @type {any} */ (e)?.message || e}`); return prev ?? null; }
 }

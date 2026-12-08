@@ -56,3 +56,28 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   const wk = W.weeklyDue(null, '2026-12-07', 7), mk = (vNow) => ({ days, fields: ['start', 'end', 'reloc', 'swap', 'vmin'], groups: { '08111000|Voi|scooter': days.map(() => [200, 200, 0, 0, 100 * 1440]), '08111000|Bolt|scooter': days.map(d => (d >= '2026-11-30' ? [60, 60, 0, 0, vNow * 1440] : [100, 100, 0, 0, 100 * 1440])) } });
   const a = W.weeklyText({ name: 'S', week: wk, fig: W.weekFigures(mk(105), '08111000', wk) }).text, b = W.weeklyText({ name: 'S', week: wk, fig: W.weekFigures(mk(50), '08111000', wk) }).text;
   assert(/^Auffällig: Bolt 0,6 statt 1,0 Fahrten je Fahrzeug und Tag \(−43 %\) bei gleicher Flotte \(≈ 105 Fahrzeuge\)/m.test(a) && !/Auffällig/.test(b), `Hinweis bei fallender Auslastung und gleicher Flotte, nicht bei kleinerer Flotte:\n${a}`); }
+// je Anbieter (8.12.2026): verlaufOp, der Anbieter-Filter geht vor der Fahrzeugart
+{ const days = []; for (let d = 23; d <= 30; d++) days.push(`2026-11-${d}`); for (let d = 1; d <= 6; d++) days.push(`2026-12-0${d}`);
+  const sum = { days, fields: ['start', 'end', 'reloc', 'swap', 'vmin'], groups: { '08111000|Voi|scooter': days.map(() => [200, 200, 0, 0, 100 * 1440]), '08111000|Bolt|scooter': days.map(() => [150, 150, 0, 0, 50 * 1440]) } };
+  const idx = W.groupsByAgs(sum), v = W.weekHistory(sum, '08111000', [], idx, null, 'Voi'), b = W.weekHistory(sum, '08111000', [], idx, null, 'Bolt');
+  assert(W.opsOf(idx, '08111000').join() === 'Bolt,Voi' && v.at(-1)[4] === 2 && b.at(-1)[4] === 3, `je Anbieter: Voi 2, Bolt 3 Fahrten je Fahrzeug und Tag (${JSON.stringify([v.at(-1), b.at(-1)])})`);
+  const doc = { verlauf: {}, verlaufArt: { A: { bike: v } }, verlaufOp: { A: { Bolt: b }, B: { Bolt: v } } };
+  const R = W.weekRanking(doc, { op: 'Bolt', type: 'bike', minTrips: 350 });
+  assert(R.rows.map(r => r.ags).join() === 'A,B' && R.rows[0].perVeh === 3, 'Anbieter-Filter geht vor der Fahrzeugart'); }
+// Wochenberichte der Länder als ein Push (8.12.2026): größte Gemeinde je Land, fällig bei 80 % der Länder mit derselben Woche
+{ const wk = { key: '2026-W49', kw: 49, von: '2026-11-30', bis: '2026-12-06' }, old = { ...wk, key: '2026-W48', kw: 48 };
+  const doc = (w, g) => ({ woche: w, gemeinden: g });
+  /** @type {Array<[string, any]>} */ const docs = [['JP', doc(wk, { a: { title: 'Wochenbericht Tokyo, KW 49 (30.11. bis 06.12.)', fahrten: 294232, vorwoche: 280000, tage: 7, tageVorwoche: 7, jeFahrzeug: 2.51 }, b: { title: 'Wochenbericht Osaka, KW 49', fahrten: 44563, tage: 7, jeFahrzeug: 1.9 } })],
+    ['AT', doc(wk, { w: { title: 'Wochenbericht Wien, KW 49', fahrten: 11535, vorwoche: 9000, tage: 7, tageVorwoche: 3, jeFahrzeug: null } })], ['XX', doc(wk, {})]];
+  const m = W.landsWeekly(docs);
+  assert(m?.key === '2026-W49' && m.title === 'Wochenberichte der Länder, KW 49 (30.11. bis 06.12.)' && m.text === 'Japan · Tokyo: 294.232 Fahrten (+5 %), 2,5 je Fahrzeug und Tag\nÖsterreich · Wien: 11.535 Fahrten',
+    `je Land die größte Gemeinde, Veränderung nur bei gleich vielen Tagen (${m?.text})`);
+  /** @type {Array<[string, any]>} */ const more = [['FR', doc(old, { p: { title: 'Wochenbericht Paris, KW 48', fahrten: 1 } })], ['ES', doc(old, { p: { title: 'x', fahrten: 1 } })]];
+  assert(W.landsWeekly([...docs, ...more]) === null && W.landsWeekly([]) === null,
+    'erst fällig, wenn mindestens 80 % der Länder die neue Woche haben'); }
+{ const { mkdtempSync, mkdirSync, writeFileSync, readFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), path = await import('node:path');
+  const { landsWeekPush } = await import('../scripts/collect/wochenbericht.mjs'); delete process.env.NTFY_TOPIC;
+  const DATA = mkdtempSync(path.join(tmpdir(), 'lw-')); mkdirSync(path.join(DATA, 'welt')); mkdirSync(path.join(DATA, 'laender', 'JP', 'auflagen'), { recursive: true });
+  writeFileSync(path.join(DATA, 'laender', 'JP', 'auflagen', 'wochenbericht.json'), JSON.stringify({ woche: { key: '2026-W49', kw: 49, von: '2026-11-30', bis: '2026-12-06' }, gemeinden: { a: { title: 'Wochenbericht Tokyo, KW 49', fahrten: 9, tage: 7 } } }));
+  const a = await landsWeekPush({ DATA, log: () => {} }, ['JP', 'AT']), b = await landsWeekPush({ DATA, log: () => {} }, ['JP', 'AT']), f = JSON.parse(readFileSync(path.join(DATA, 'welt', 'wochenpush.json'), 'utf8'));
+  assert(a?.key === '2026-W49' && b === null && f.key === '2026-W49' && f.pushed === false, 'Länder-Wochenpush einmal je Woche, gemerkt in welt/wochenpush.json'); }

@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import * as AL from '../../lib/pulse-alarme.js';
 import * as BR from '../../lib/pulse-briefing.js';
+import * as EP from '../../lib/pulse-event-places.js';
 import { weeklyReport } from './wochenbericht.mjs';
 import { upcomingSupply, recordTargets } from './event-supply.mjs';
 // HTTP-Kopfzeilen nur Latin-1: „–“ in Titeln (Heim – Gast) ließ fetch scheitern, der Push fiel still aus (8.12.2026)
@@ -73,14 +74,15 @@ export async function run(ctx) {
     doc.briefings = prev?.briefings || {}; doc.briefingDay = prev?.briefingDay || null;
     if (BR.briefingDue(doc.briefingDay, bDay, hourOf(now))) {
       const fc = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), yday = dayOf(now - 86400e3);
-      const [sp, vd, cu] = await Promise.all(['sport.json', 'veranstaltungen.json', 'ereignisse.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
+      const [sp, vd, cu, zt] = await Promise.all(['sport.json', 'veranstaltungen.json', 'ereignisse.json', 'auflagen/veranstaltungsziele.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
       let evs = []; try { evs = CX.eventList({ sport: sp, venues: vd, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: 1 }).filter((/** @type {any} */ e) => dayOf(e.beginn) === bDay); } catch { evs = []; }
       const hhmm = (/** @type {number} */ ms) => new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(ms);
       const out = {};
       for (const ags of agsList) {
         const [pt, ak] = await Promise.all([rd(path.join(DATA, 'oepnv', `${ags}.json`)).catch(() => null), rd(path.join(DATA, 'akku', `${ags}.json`)).catch(() => null)]);
         const cap = (ctx.caps || []).find(c => c.ags === ags), ev = evs.filter((/** @type {any} */ e) => (e.ags || []).includes(ags)).sort((a, b) => (b.cap || 0) - (a.cap || 0)).map((/** @type {any} */ e) => ({ titel: e.titel, ort: e.ort, cap: e.cap, zeit: e.noTime ? null : hhmm(e.beginn) }));
-        const b = BR.briefingText({ name: name(ags), day: bDay, fc: BR.dayForecast(fc, ags, bDay), akku: ak?.totals || null, pt: BR.ptBrief(pt, yday), events: ev, cap: cap ? { total: cap.total, limit: cap.limit } : null });
+        const b = BR.briefingText({ name: name(ags), day: bDay, fc: BR.dayForecast(fc, ags, bDay), akku: ak?.totals || null, pt: BR.ptBrief(pt, yday), events: ev, cap: cap ? { total: cap.total, limit: cap.limit } : null,
+          review: (zt?.items || []).filter((/** @type {any} */ z) => z.ags === ags && z.day === yday && z.measured && z.need > 0).sort((a, b) => b.need - a.need).map((/** @type {any} */ z) => ({ place: z.place, v: EP.targetVerdict(z), extra: z.measured.extra, need: z.need })) });
         if (b) out[ags] = { id: `briefing:${ags}:${bDay}`, at: now, ags, kind: 'briefing', op: null, level: 'info', ...b };
       }
       doc.briefings = out; doc.briefingDay = bDay; await writeFile(logFile, JSON.stringify(doc));

@@ -26,7 +26,7 @@ export async function upcomingSupply(ctx) {
       const w = eff[e.key], L = fac[e.key]; if (!w || seen.has(e.key) || e.beginn - now > (EVENT.leadH + (L?.earlierH || 0)) * 3600e3) continue; seen.add(e.key);
       const s = EP.supplyNear(e, ctx.allVehicles || [], { stations: ctx.allStations || [] }), needBase = Math.max(0, Math.round(w[3] - w[4]));
       out.push({ key: `${e.key}|${e.beginn}`, pk: e.key, ags: e.ags[0], place: e.place, title: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), beginn: e.beginn, endMs: e.endMs ?? e.beginn + 4 * 3600e3,
-        bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.round(needBase * (L?.f ?? 1)), needBase, ist: w[3], base: w[4], ...(L ? { learned: L } : {}), ...(vd.wirkung.kurven?.[e.key] ? { curve: vd.wirkung.kurven[e.key].slice(0, 3) } : {}) });
+        bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.round(needBase * (L?.f ?? 1)), needBase, ist: w[3], base: w[4], ...(L ? { learned: L } : {}), ...(vd.wirkung.kurven?.[e.key] ? { curve: vd.wirkung.kurven[e.key].slice(0, 3) } : {}), ...(vd.wirkung.anreise?.[e.key]?.[1] > 0 ? { inflow: vd.wirkung.anreise[e.key][1] } : {}) });
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungen mit Bedarf: ${/** @type {any} */ (e)?.message || e}`); return []; }
@@ -34,7 +34,7 @@ export async function upcomingSupply(ctx) {
 
 /**
  * Für forecast/dispo.json venues (Disposition, lib/pulse-ops-extern.js eventSpots): je Gemeinde Orte mit Termin von now bis now + aheadH Stunden und
- * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf, Faktor, Ende ms|null, Spitze min nach Ende|null, Dauer h|null]] (Mehrbedarf =
+ * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf, Faktor, Ende ms|null, Spitze min nach Ende|null, Dauer h|null, Anreise]] (Mehrbedarf =
  * Ist − Grundlinie, Median, × gelernter Faktor aus den Treffern, EP.targetFactors; 1 = ungelernt; Spitze/Dauer aus wirkung.kurven); ohne solche Orte leer.
  * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {number} [aheadH]
  */
@@ -50,7 +50,8 @@ export async function venueTargets(ctx, aheadH = 8) {
       const w = eff[e.key], ags = e.ags[0]; if (!w || !ags || seen.has(e.key)) continue; seen.add(e.key);
       const f = fac[e.key]?.f ?? 1, need = Math.round(Math.max(0, Math.round(w[3] - w[4])) * f); if (!need) continue;
       const k = vd.wirkung.kurven?.[e.key]; // Abreisekurve: Ende, Spitze in Minuten nach dem Ende, Dauer (8.12.2026, Format 1.23)
-      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need, f, e.endMs ?? null, k ? k[1] : null, k ? k[2] : null]);
+      const inflow = vd.wirkung.anreise?.[e.key]?.[1] || 0; // Anreise (8.12.2026, Format 1.24): kommen mit den Gästen, die Disposition bringt nur den Rest
+      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need, f, e.endMs ?? null, k ? k[1] : null, k ? k[2] : null, inflow]);
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); return {}; }
