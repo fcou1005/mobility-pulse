@@ -35,6 +35,10 @@ export async function run(ctx) {
     const fresh = AL.detect(prev?.state || null, cur, { now, muniName: name });
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
+    // Einmalig bis 15.12.2026: die Fehlalarme „liefert kaum Fahrzeuge“ vom 8.12. vor 10 Uhr (fehlende Gruppen ohne Fahrt im Tagesstand, behoben mit
+    // dataGaps present) aus Protokoll und Feeds nehmen – sonst zählt sie der Wochenbericht KW 50 als Alarme. Echte Lücken desselben Tags bleiben.
+    if (now < Date.parse('2026-12-15T00:00:00Z')) { const real = new Set((fcL?.dataGaps || []).filter(g => g.day === '2026-12-08').map(g => `${g.scope}|${g.op}`)), a0 = Date.parse('2026-12-07T23:00:00Z'), a1 = Date.parse('2026-12-08T09:00:00Z'), n0 = doc.items.length;
+      doc.items = doc.items.filter(x => !(x.kind === 'gap' && x.at >= a0 && x.at < a1 && !real.has(`${x.ags}|${x.op}`))); if (doc.items.length < n0) log(`Alarme: ${n0 - doc.items.length} Fehlalarme „liefert kaum Fahrzeuge“ vom 8.12. entfernt`); }
     await mkdir(path.join(DATA, 'auflagen'), { recursive: true });
     await writeFile(logFile, JSON.stringify(doc));
     const freshB = AL.bundleItems(fresh, name); // Sammelmeldungen je Anbieter (Push, Protokoll)
