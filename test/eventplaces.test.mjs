@@ -134,3 +134,9 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const { eventSpots } = await import('../lib/pulse-ops-extern.js'), b = Date.parse('2026-12-09T18:30:00Z');
   const S = eventSpots([[48.79, 9.23, 'MHPArena', 'VfB', b, 60, 1, b + 9e6, null, null, 40], [48.8, 9.2, 'Halle', 'Konzert', b, 30, 1, b + 9e6, null, null, 0]], { now: b - 3600e3 });
   assert(S.length === 2 && S[0].event.place === 'Halle' && S[0].target === 25 && S[1].target === 20 && S[1].event.inflow === 40, `Ziel = Mehrbedarf − Anreise, danach geordnet (${JSON.stringify(S.map(x => [x.event.place, x.target]))})`); }
+// Fahrtenden erst ab einem vollen Tag veröffentlichen (Arbeitsdatei vom 8.12. ohne e): angebrochener Tag ohne ankunft
+{ const { publishVenueHours } = await import('../scripts/collect/orte-stunden.mjs'), { mkdtempSync, readFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), path = await import('node:path');
+  const DATA = mkdtempSync(path.join(tmpdir(), 'os-p-')), h = { Q1: Array.from({ length: 24 }, (_, i) => (i === 20 ? 9 : 0)) };
+  await publishVenueHours(DATA, { day: '2026-12-08', h, e: h, runs: 3 }); await publishVenueHours(DATA, { day: '2026-12-09', h, e: h, eFull: true, runs: 3 });
+  const a = JSON.parse(readFileSync(path.join(DATA, 'cells-orte', '2026-12-08.json'), 'utf8')), b = JSON.parse(readFileSync(path.join(DATA, 'cells-orte', '2026-12-09.json'), 'utf8'));
+  assert(!a.ankunft && a.venues.Q1[20] === 9 && b.ankunft?.Q1?.[20] === 9, 'angebrochener Tag ohne Fahrtenden, voller Tag mit'); }

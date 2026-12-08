@@ -19,7 +19,7 @@ export async function publishVenueHours(DATA, w) {
     return out; };
   const venues = pub(w.h), ankunft = pub(w.e); // ankunft = Fahrtenden je Ortsstunde (seit 8.12.2026, Anreise je Ort)
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, `${w.day}.json`), JSON.stringify({ day: w.day, radiusM: EP.PLACES.radiusM, minCount: CELL_MIN, hidden, runs: w.runs || 0, hinweis: 'Fahrtbeginne (venues) und Fahrtenden (ankunft) je Ortsstunde im Umkreis des Veranstaltungsorts (Summe der 250-m-Zellen); Stunden unter minCount unterdrückt (Summe in hidden)', venues, ...(w.e ? { ankunft } : {}) }));
+  await writeFile(path.join(dir, `${w.day}.json`), JSON.stringify({ day: w.day, radiusM: EP.PLACES.radiusM, minCount: CELL_MIN, hidden, runs: w.runs || 0, hinweis: 'Fahrtbeginne (venues) und Fahrtenden (ankunft) je Ortsstunde im Umkreis des Veranstaltungsorts (Summe der 250-m-Zellen); Stunden unter minCount unterdrückt (Summe in hidden)', venues, ...(w.e && w.eFull ? { ankunft } : {}) }));
   for (const f of (await readdir(dir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(0, -ORTE_STUNDEN.keepDays)) await rm(path.join(dir, f));
 }
 
@@ -36,9 +36,9 @@ export async function venueHours(ctx, { tr }) {
     if (!w) {
       const vf = path.join(DATA, 'veranstaltungen.json'), vd = existsSync(vf) ? JSON.parse(await readFile(vf, 'utf8')) : null, cells = /** @type {Record<string, string[]>} */ ({});
       for (const v of vd?.venues || []) if (Number.isFinite(v.lat) && Number.isFinite(v.lon) && (v.cap || 0) >= ORTE_STUNDEN.minCap) cells[v.id] = EP.cellsNear(v.lat, v.lon);
-      w = { day: tr.day, cells, h: {}, e: {}, runs: 0 };
+      w = { day: tr.day, cells, h: {}, e: {}, eFull: true, runs: 0 };
     }
-    w.e ??= {}; // Fahrtenden seit 8.12.2026 (Arbeitsdatei vom Vormittag ohne)
+    w.e ??= {}; // Fahrtenden seit 8.12.2026; ein angebrochener Tag (Arbeitsdatei ohne e, eFull fehlt) erscheint ohne ankunft – sonst zöge er die Grundlinie herunter
     if (!tr.gap) {
       const starts = new Map(), ends = new Map(); for (const m of tr.cells?.values?.() || []) for (const [c, a] of m) { if (a?.[0] > 0) starts.set(c, (starts.get(c) || 0) + a[0]); if (a?.[1] > 0) ends.set(c, (ends.get(c) || 0) + a[1]); }
       if (starts.size || ends.size) for (const [vid, cs] of Object.entries(w.cells)) { let s = 0, n = 0; for (const c of cs) { s += starts.get(c) || 0; n += ends.get(c) || 0; }
