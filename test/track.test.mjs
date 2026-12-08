@@ -845,6 +845,10 @@ const cnt = (o) => Object.values(o).reduce((a, m) => a + Object.values(m).reduce
   assert(!mid.groups['A|Bolt|scooter'] && mid.groups['A|Voi|scooter'].start[9] === 5 && T.PUB_WITHHELD.every(f => !(f in mid.groups['A|Voi|scooter'])) && mid.withheld.groups === 1
     && fin.groups['A|Bolt|scooter'].tripDurN === 1 && fin.groups['A|Bolt|scooter'].rest?.start === 1 && fin.groups['A|Bolt|scooter'].start[9] === 0 && full.groups['A|Bolt|scooter'].start[9] === 1 && full.groups['A|Voi|scooter'].tripDurN === 5,
     'S1.7: Zwischenstand ohne Dauer-/Distanzsummen und ohne Gruppen unter 3 Fahrtbeginnen; Tagesend-Stand vollständig, Arbeitsstand unverändert');
+  // 8.12.2026: Bestand der Kleinstgruppe (verfügbare Fahrzeugminuten) im Zwischenstand als vminSmall, ohne Fahrtwerte; im Tagesend-Stand nicht nötig
+  { const gb = { ...g(1), vmin: Object.assign(new Array(24).fill(0), { 8: 120.4, 9: 300 }) }, m2 = T.publicEventsDoc({ day, runs: [], groups: { 'A|Bolt|scooter': gb } }, false);
+    assert(!m2.groups['A|Bolt|scooter'] && m2.vminSmall?.['A|Bolt|scooter']?.[8] === 120 && m2.vminSmall['A|Bolt|scooter'][9] === 300 && Object.keys(m2.vminSmall).length === 1
+      && !('vminSmall' in T.publicEventsDoc({ day, runs: [], groups: { 'A|Bolt|scooter': gb } }, true)), 'Zwischenstand: Kleinstgruppe nur mit Bestand (vminSmall), keine Fahrten; Tagesend-Stand ohne vminSmall'); }
   // Differenz zweier Stundenstände: kein Feld, aus dem Dauer oder Distanz einer Einzelfahrt folgt
   const later = T.publicEventsDoc({ ...full, groups: { ...full.groups, 'A|Voi|scooter': g(6) } }, false);
   assert(Object.keys(later.groups['A|Voi|scooter']).every(f => !/^trip(Dur|Dist)/.test(f)), 'S1.7: Differenz zweier Zwischenstände verrät keine Dauer oder Distanz einer Fahrt');

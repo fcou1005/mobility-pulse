@@ -33,7 +33,8 @@ for (const DIR of DIRS) {
     const parts = eventsByState(doc, stateOf);
     const keys = [...parts.values()].flatMap(p => Object.keys(p.groups)).sort();
     check(same(keys, Object.keys(doc.groups).sort()), `${tag} ${doc.day}: ${parts.size} Länder, jede Gruppe genau einmal`);
-    const p0 = [...parts.values()][0], { groups: _g, state: _s, ...h0 } = p0, { groups: _G, ...H } = doc;
+    const p0 = [...parts.values()][0], { groups: _g, state: _s, vminSmall: _v, ...h0 } = p0, { groups: _G, vminSmall: _V, ...H } = doc;
+    check(same([...parts.values()].flatMap(p => Object.keys(p.vminSmall || {})).sort(), Object.keys(doc.vminSmall || {}).sort()), `${tag} ${doc.day}: Bestand der Kleinstgruppen (vminSmall) je Land genau einmal`);
     check(same(h0, H), `${tag} ${doc.day}: Kopf (runs, hourMin, published …) gleich`);
     check([...parts].every(([st, p]) => Object.keys(p.groups).every(k => (stateOf(k.split('|')[0]) || 'XX') === st)), `${tag} ${doc.day}: Gruppen im richtigen Land`);
   }

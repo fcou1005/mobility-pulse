@@ -7,7 +7,7 @@ import path from 'node:path';
 import * as AL from '../../lib/pulse-alarme.js';
 import * as BR from '../../lib/pulse-briefing.js';
 import { weeklyReport } from './wochenbericht.mjs';
-import { upcomingSupply } from './event-supply.mjs';
+import { upcomingSupply, recordTargets } from './event-supply.mjs';
 // HTTP-Kopfzeilen nur Latin-1: „–“ in Titeln (Heim – Gast) ließ fetch scheitern, der Push fiel still aus (8.12.2026)
 const latin1 = (/** @type {string} */ t) => String(t).replace(/[–—]/g, '-').replace(/[„“”]/g, '"').replace(/[‚‘’]/g, "'").replace(/[^\x20-\xff]/g, '');
 import * as CX from '../../lib/pulse-context.js';
@@ -30,7 +30,7 @@ export async function run(ctx) {
     // Nachfrage gegen Plan (lib/pulse-alarme.js DEMAND): nur mit aktiver Prognose der Mikromobilität
     const fcL = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), fcS = fcL?.status === 'active' ? await rd(path.join(DATA, 'forecast', 'series.json')).catch(() => null) : null;
     // Veranstaltungen in den nächsten 2,5 h mit gemessener Wirkung: Bedarf gegen Fahrzeuge ≤ 500 m (8.12.2026, event-supply.mjs; auch für die Disposition)
-    ctx.eventSupply = await upcomingSupply(ctx);
+    ctx.eventSupply = await upcomingSupply(ctx); await recordTargets(ctx, ctx.eventSupply);
     const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now), events: ctx.eventSupply });
     const fresh = AL.detect(prev?.state || null, cur, { now, muniName: name });
     AL.carryPriceSeen(prev?.state || null, cur, now);
@@ -87,7 +87,7 @@ export async function run(ctx) {
       if (topic) for (const ags of pushTo) { const b = out[ags]; if (b) await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: b.text, headers: { Title: latin1(b.title), Tags: 'briefing', Priority: '2', Click: `${BASE}?scope=${ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(() => null); }
     } else await writeFile(logFile, JSON.stringify(doc));
     // Wochenbericht am Montag (7.12.2026, scripts/collect/wochenbericht.mjs): gleiche Push-Gemeinden wie das Briefing
-    await weeklyReport(ctx, { agsList, name, items: doc.items || [], topic, pushTo: (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim()).filter(Boolean), base: BASE });
+    await weeklyReport(ctx, { agsList, name, items: doc.items || [], topic, pushTo: (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim()).filter(Boolean), base: BASE, dataBase: DATA_BASE, since });
     // Push über ntfy (frei, ohne Konto): nur wenn ein Thema gesetzt ist
     if (topic && freshB.length) for (const x of freshB.slice(0, 20)) {
       await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: latin1(x.title), Tags: x.kind, Priority: x.level === 'bad' ? '4' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));

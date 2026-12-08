@@ -1,7 +1,7 @@
 // Sammler, Teil der Phase „sport-termine“ (7.12.2026): Wirkung je Veranstaltungsort aus den Zellen der letzten 14 vollständigen Tage
 // (lib/pulse-event-places.js venueEffects) → veranstaltungen.json wirkung. Einmal je Tag (Ortszeit); sonst bleibt der letzte Stand.
 // Kosten: alle cells/<Tag>/*.json einlesen (Deutschland ≈ 35 MB, ≈ 10 s) – deshalb nur beim ersten Lauf des Tages. VENUE_EFFECT=0 = aus.
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import * as T from '../../lib/pulse-track.js';
@@ -21,9 +21,12 @@ export async function venueEffect(ctx, { venues, events, prev }) {
   const t0 = Date.now();
   try {
     const dir = path.join(DATA, 'cells'), names = existsSync(dir) ? (await readdir(dir)).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d < today).sort().slice(-EP.PLACES.days) : [];
-    if (!names.length) return prev ?? null;
+    // stündliche Werte um die Orte (cells-orte/<Tag>.json, seit 8.12.2026, bis 30 Tage): Wirkung stundengenau, wo vorhanden
+    const hdir = path.join(DATA, 'cells-orte'), hourly = new Map();
+    if (existsSync(hdir)) for (const f of (await readdir(hdir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) < today)) { const d = await readJson(path.join(hdir, f)); if (d?.venues) hourly.set(f.slice(0, 10), d.venues); }
+    if (!names.length && !hourly.size) return prev ?? null;
     const [sport, cu, cal] = await Promise.all([readJson(path.join(DATA, 'sport.json')), readJson(path.join(DATA, 'ereignisse.json')), readJson(path.join(DATA, 'calendar.json'))]);
-    const span = Math.ceil((now - Date.parse(`${names[0]}T00:00:00Z`)) / 86400e3) + 1;
+    const first = [names[0], ...hourly.keys()].filter(Boolean).sort()[0], span = Math.ceil((now - Date.parse(`${first}T00:00:00Z`)) / 86400e3) + 1;
     const list = CX.eventList({ sport, venues: { venues, events }, curated: cu?.ereignisse || [], now, pastDays: span, aheadDays: 0 }).filter(e => (e.endMs ?? 0) < now);
     const placed = EP.placeEvents(list, { sport, venues: { venues, events } });
     if (!placed.length) return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [names[0], names[names.length - 1]], fields: EP.EFFECT_FIELDS, orte: {}, namen: {} };
@@ -36,9 +39,12 @@ export async function venueEffect(ctx, { venues, events, prev }) {
     // Feiertage, die in mindestens der Hälfte der Länder bzw. Regionen gelten, zählen wie Wochenende
     const st = Object.values(cal?.states || {}), hol = new Map(); for (const s of st) for (const [d, k] of Object.entries(s || {})) if (k === 'H') hol.set(d, (hol.get(d) || 0) + 1);
     const holidays = new Set([...hol].filter(([, n]) => n * 2 >= st.length).map(([d]) => d));
-    const orte = EP.venueEffects(placed, days, { holidays }), namen = /** @type {Record<string, string>} */ ({});
+    const details = /** @type {any[]} */ ([]), orte = EP.venueEffects(placed, days, { holidays, hourly, details }), namen = /** @type {Record<string, string>} */ ({});
     for (const e of placed) if (orte[e.key] && !namen[e.key]) namen[e.key] = e.place;
-    log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen (${Date.now() - t0} ms)`);
-    return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [days[0]?.day ?? null, days[days.length - 1]?.day ?? null], fields: EP.EFFECT_FIELDS, orte, namen };
+    // Treffer der Veranstaltungsziele: gemessenes Ergebnis zu den Schätzungen vor dem Termin (auflagen/veranstaltungsziele.json)
+    { const zf = path.join(DATA, 'auflagen', 'veranstaltungsziele.json'), zd = await readJson(zf).catch(() => null);
+      if (zd?.items?.length) { const items = EP.matchTargets(zd.items, details, today), n = items.filter((x, i) => x.measured && !zd.items[i].measured).length; if (n) { await writeFile(zf, JSON.stringify({ ...zd, items })); log(`Veranstaltungsziele: ${n} Termine abgeglichen`); } } }
+    log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen, ${hourly.size} Tage stündlich (${Date.now() - t0} ms)`);
+    return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [days[0]?.day ?? null, days[days.length - 1]?.day ?? null], stundenTage: hourly.size, fields: EP.EFFECT_FIELDS, orte, namen };
   } catch (e) { log(`Wirkung je Ort: ${/** @type {any} */ (e)?.message || e}`); return prev ?? null; }
 }

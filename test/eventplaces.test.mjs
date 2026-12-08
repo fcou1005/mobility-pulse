@@ -56,3 +56,30 @@ assert(EP.placeEvents(el, { venues: { venues: venues.venues, events: [['https://
 assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 'd']) === 'none' && EP.effectClass([2, 0.1, 0.2, 50, 48, 'd']) === 'event'
   && EP.effectClass([2, 2.5, 4, 120, 30, 'd']) === 'big' && EP.effectClass([1, 30, 30, 190, 5, 'd']) === 'event',
   'ohne Wirkung ab 3 Terminen kein Merkmal, ab ×3 bei 2 Terminen wie ein Heimspiel, ein einzelner Termin entscheidet nichts');
+// stundengenau (8.12.2026): cells-orte statt Bändern – Fenster 13–18 Uhr (Beginn 14, Ende 18 Uhr), Grundlinie nur aus Tagen mit Stundenwerten
+{ const h = (vals) => { const a = new Array(24).fill(0); for (const [k, v] of Object.entries(vals)) a[k] = v; return a; };
+  const hourly = new Map([['2026-11-22', { Q1: h({ 14: 2, 15: 3, 20: 50 }) }], ['2026-11-29', { Q1: h({ 13: 4, 16: 2 }) }], ['2026-11-26', { Q1: h({ 15: 6 }) }], ['2026-12-05', { Q1: h({ 13: 10, 17: 80, 18: 40, 19: 30 }) }]]);
+  assert(EP.windowHours({ von: '2026-12-05T14:00', bis: '2026-12-05T18:00' }).join() === '13,14,15,16,17,18' && EP.windowHours({ von: '2026-12-05T20:30', bis: '2026-12-06T00:30' }).join() === '19,20,21,22,23', 'Fensterstunden: Beginn − 1 h bis Ende + 1 h, über Mitternacht bis 23 Uhr');
+  const Wh = EP.venueEffects(P.filter(e => e.key === 'Q1'), [], { hourly });
+  assert(Wh.Q1?.[3] === 130 && Wh.Q1[4] === 5.5 && Wh.Q1[6] === 1 && Wh.Q1[0] === 1, `stundengenau: 130 statt 5,5 (Abendspitze 20 Uhr am Vergleichstag zählt nicht, Werktag 26.11. nicht in der Grundlinie) (${JSON.stringify(Wh.Q1)})`); }
+// Sammler: Fahrtbeginne je Stunde um die Orte (scripts/collect/orte-stunden.mjs) – privat am laufenden Tag, nach Tagesende mit Unterdrückung unter 3
+{ const { mkdtempSync, writeFileSync, readFileSync, existsSync } = await import('node:fs'), { tmpdir } = await import('node:os'), path = await import('node:path');
+  const { venueHours } = await import('../scripts/collect/orte-stunden.mjs');
+  const DATA = mkdtempSync(path.join(tmpdir(), 'os-d-')), TRACK_DIR = mkdtempSync(path.join(tmpdir(), 'os-t-')), log = () => {};
+  writeFileSync(path.join(DATA, 'veranstaltungen.json'), JSON.stringify({ venues: [{ id: 'Q1', name: 'Arena', cap: 60000, lat: 48.79, lon: 9.23 }, { id: 'Q9', name: 'Klein', cap: 900, lat: 48.7, lon: 9.1 }] }));
+  const c0 = `${Math.round(48.79 / CELL_LAT)}:${Math.round(9.23 / CELL_LON)}`, c1 = `${Math.round(48.79 / CELL_LAT) + 1}:${Math.round(9.23 / CELL_LON)}`, far = `${Math.round(48.9 / CELL_LAT)}:${Math.round(9.23 / CELL_LON)}`;
+  const tr = (day, hour, starts) => ({ day, hour, gap: false, cells: new Map([['08111000', new Map(Object.entries(starts).map(([c, n]) => [c, [n, 0, 0, 0]]))]]) });
+  await venueHours({ DATA, TRACK_DIR, log }, { tr: tr('2026-12-05', 17, { [c0]: 20, [c1]: 5, [far]: 99 }) });
+  await venueHours({ DATA, TRACK_DIR, log }, { tr: tr('2026-12-05', 20, { [c0]: 2 }) });
+  const before = existsSync(path.join(DATA, 'cells-orte', '2026-12-05.json'));
+  await venueHours({ DATA, TRACK_DIR, log }, { tr: tr('2026-12-06', 0, {}) });
+  const pub = JSON.parse(readFileSync(path.join(DATA, 'cells-orte', '2026-12-05.json'), 'utf8'));
+  assert(!before && pub.venues.Q1[17] === 25 && pub.venues.Q1[20] === 0 && pub.hidden === 2 && !pub.venues.Q9 && pub.runs === 2, `Orte je Stunde: 25 Fahrtbeginne 17 Uhr (Zellen ≤ 500 m), 2 um 20 Uhr unterdrückt, erst nach Tagesende öffentlich (${JSON.stringify(pub.venues.Q1)})`); }
+// Treffer der Veranstaltungsziele (8.12.2026): Schätzung vor dem Termin, Abgleich danach, Angebot als Grenze
+{ const t0 = Date.parse('2026-12-09T18:00:00Z'), e = { key: 'Q1|x', ags: '08111000', place: 'MHPArena', title: 'VfB – Lille', beginn: t0, need: 70, avail: 23 };
+  let L = EP.recordTarget([], e, { now: t0 - 2 * 3600e3, day: '2026-12-09', pk: 'Q1' });
+  L = EP.recordTarget(L, { ...e, avail: 31 }, { now: t0 - 1800e3, day: '2026-12-09', pk: 'Q1' }); L = EP.recordTarget(L, { ...e, avail: 5 }, { now: t0 + 600e3, day: '2026-12-09', pk: 'Q1' });
+  assert(L.length === 1 && L[0].avail === 23 && L[0].availLast === 31, 'Ziel: einmal je Termin, Bestand bei der ersten Schätzung und zuletzt vor Beginn');
+  const M = EP.matchTargets(L, [['Q1', '2026-12-09', 40, 12, 'h']], '2026-12-10');
+  assert(M[0].measured?.extra === 28 && M[0].measured.limited && M[0].measured.how === 'h' && EP.matchTargets(L, [['Q1', '2026-12-09', 40, 12, 'h']], '2026-12-09')[0].measured === null,
+    `Abgleich am Folgetag: 28 Fahrten mehr bei 31 Fahrzeugen und Bedarf 70 → durch das Angebot begrenzt (${JSON.stringify(M[0].measured)})`); }

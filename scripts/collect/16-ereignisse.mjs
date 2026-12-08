@@ -14,6 +14,7 @@ import * as SV from '../../lib/pulse-schema.js';
 import * as SP from '../../lib/pulse-split.js';
 import * as AU from '../../lib/pulse-auflagen.js';
 import { gzipSync } from 'node:zlib';
+import { venueHours } from './orte-stunden.mjs';
 
 export async function run(ctx) {
   const { DATA, HISTORY_DAYS, ROOT, RULE, TRACK_DIR, UA, ds, dv, hist, incidentDir, latest, log, muniOut, now, readState, sourceOut, stateFile, tr, vkey } = ctx;
@@ -153,6 +154,7 @@ export async function run(ctx) {
     }
     const cellDoc = T.mergeCells(cellWorkFile ? cellWork : existsSync(cellFile) ? JSON.parse(await readFile(cellFile, 'utf8')) : null, tr.cells, muniOut, tr.day, { dt: tr.dt, hour: tr.hour, gap: tr.gap, runs: evDoc.runs, at: now });
     cellDoc.lastAt = now;
+    await venueHours(ctx, { tr }); // Fahrtbeginne je Stunde um die Veranstaltungsorte (8.12.2026, orte-stunden.mjs)
     if (cellWorkFile) {
       await writeFile(cellWorkFile, gzipSync(JSON.stringify(cellDoc)));
       for (const f of (await readdir(cellsDir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))) await rm(path.join(cellsDir, f)); // Tagesdateien nicht mehr öffentlich

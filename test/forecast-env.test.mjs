@@ -136,5 +136,7 @@ assert(big?.[0] === FC.ENV_REL.max && FC.envRelFactor({ beta, ctx: [], weather: 
   assert(!FC.dataGaps(early, { today: day(8), present: pres(95) }).some(x => x.day === day(8) && x.op === 'Rad') && FC.dataGaps(early, { today: day(8), present: pres(10) }).some(x => x.day === day(8) && x.scope === 'A' && x.op === 'Rad')
     && FC.dataGaps(early, { today: day(8) }).some(x => x.day === day(8) && x.op === 'Rad') && FC.dataGaps(early, { today: day(8), present: pres(95) }).some(x => x.day === day(6) && x.op === 'Rad'),
     'heute: fehlende Gruppe mit Flotte im letzten Lauf keine Lücke, ohne Flotte schon; frühere Tage unberührt');
+  const small = early.map(d => (d.day === day(8) ? { ...d, vminSmall: { 'A|Rad|bike': full(95 * 60) } } : d));
+  assert(!FC.dataGaps(small, { today: day(8) }).some(x => x.day === day(8) && x.op === 'Rad'), 'heute: Bestand der Kleinstgruppe (vminSmall) zählt – keine Lücke auch ohne Abgleich mit dem letzten Lauf');
 }
 console.log(`\n${ok} ok, ${bad} Fehler`); if (bad) process.exitCode = 1;

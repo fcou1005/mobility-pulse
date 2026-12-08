@@ -110,7 +110,8 @@ export function dataGaps(days, { today, gate = 50, present = null } = /** @type 
   const sorted = [...(days || [])].filter(d => d?.day && (!today || d.day <= today)).sort((a, b) => a.day.localeCompare(b.day));
   const agg = (/** @type {any} */ d) => {
     const m = new Map();
-    for (const [k, g] of Object.entries(d.groups || {})) {
+    // vminSmall (seit 8.12.2026): Bestand der Kleinstgruppen im Zwischenstand des laufenden Tags
+    for (const [k, g] of /** @type {[string, any][]} */ ([...Object.entries(d.groups || {}), ...Object.entries(d.vminSmall || {}).map(([k2, v]) => [k2, { vmin: v }])])) {
       const v = /** @type {any} */ (g)?.vmin; if (!Array.isArray(v)) continue; const p = k.split('|'), ags = p[0], op = p[1];
       for (const sc of [`DE|${op}`, `${ags}|${op}`]) { let a = m.get(sc); if (!a) m.set(sc, a = new Array(24).fill(0)); for (let h = 0; h < 24; h++) a[h] += +v[h] || 0; }
     }

@@ -5,6 +5,8 @@ import { t, dateFmt } from './i18n.js';
 import { BUDGET, levelOf, runtimeTrend } from './pulse-status.js';
 import { chartSpec, tableButton } from './charttip.js';
 import { ZONE } from './pulse-zone.js';
+import { runPauses, pauseMinutesByDay } from './pulse-kette.js';
+import { smallBars } from './bars-small.js';
 
 const TZ = ZONE;
 const lvlCls = { ok: 'ok', warn: 'warn', fail: 'bad' };
@@ -23,6 +25,19 @@ function phaseBars(ctx, phases) {
       + `<rect x="${lw}" y="${y + 3}" width="${w.toFixed(1)}" height="14" rx="3" style="fill:var(--accent)"/>`
       + `<text x="${(lw + w + 6).toFixed(1)}" y="${y + 13}" font-size="12" fill="currentColor" opacity=".8">${ctx.fmt(ms / 1000, ms < 10e3 ? 1 : 0)} s</text>`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-width:${W}px" role="img" aria-label="${ctx.esc(t('st.phasesAria', { n: rows.length }))}">${bars}</svg>`;
+}
+
+/** Ausfallzeiten (8.12.2026): Minuten ohne Lauf je Ortstag aus den Laufbeginnen der letzten 7 Tage (Pausen über 30 Min., abzüglich 20-Min.-Takt), längste Pausen */
+function pauseChart(ctx, runs) {
+  if (runs.length < 2) return '';
+  const P = runPauses(runs.map(r => r[0])), dOf = (/** @type {number} */ ms) => dateFmt({ year: 'numeric', month: '2-digit', day: '2-digit', timeZone: TZ }).formatToParts(new Date(ms)).reduce((/** @type {any} */ o, p) => ({ ...o, [p.type]: p.value }), {}), day = (/** @type {number} */ ms) => { const p = dOf(ms); return `${p.year}-${p.month}-${p.day}`; };
+  const days = []; for (let t0 = runs[0][0]; day(t0) <= day(Date.now()); t0 += 864e5) { const d = day(t0); if (!days.includes(d)) days.push(d); }
+  // Ortstag-Beginn: Mitternacht in TZ (Offset aus der Zeit des Tages um 12 Uhr UTC)
+  const start = (/** @type {string} */ d) => { const u = Date.parse(`${d}T12:00:00Z`), p = dOf(u), h = +new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: TZ }).format(new Date(u)); return Date.parse(`${p.year}-${p.month}-${p.day}T00:00:00Z`) - (h - 12) * 3600e3; };
+  const by = pauseMinutesByDay(P, days, day, start), tot = Object.values(by).reduce((a, b) => a + b, 0), lab = (/** @type {string} */ d) => `${d.slice(8)}.${d.slice(5, 7)}.`;
+  const hm = dateFmt({ weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: TZ }), top = [...P].sort((a, b) => b.min - a.min).slice(0, 3);
+  const list = top.length ? `<ul class="small">${top.map(p => `<li>${ctx.esc(hm.format(new Date(p.from)))} – ${ctx.esc(dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: TZ }).format(new Date(p.to)))}: ${t('st.pauseMin', { m: ctx.fmt(p.min) })}</li>`).join('')}</ul>` : `<p class="muted small">${t('st.pauseNone')}</p>`;
+  return `<div class="panel c12"><div class="panel-head"><div><h2>${t('st.pauseTitle')}</h2><div class="sub">${t('st.pauseSub', { m: ctx.fmt(tot), n: ctx.fmt(P.length) })}</div></div></div>${tot ? smallBars({ labels: days.map(lab), values: days.map(d => by[d]), fmt: (v) => ctx.fmt(v), unit: ' min', label: t('st.pauseAria', { m: ctx.fmt(tot) }), colHead: t('ct.dayCol'), col: t('st.pauseCol') }) : ''}${list}</div>`;
 }
 
 /** Laufzeit je Lauf über 7 Tage als Punkte, Linien für Warn- und Fehlergrenze */
@@ -63,6 +78,7 @@ export async function renderStatus(el, ctx) {
     <div class="grid" style="margin-top:var(--s4)">
       <div class="panel c6"><div class="panel-head"><div><h2>${t('st.phasesTitle')}</h2><div class="sub">${v2 ? t('st.phasesSub', { s: fmt(runMs / 1000) }) : t('st.oldStatus')}</div></div></div>${phaseBars(ctx, phases)}</div>
       <div class="panel c6"><div class="panel-head"><div><h2>${t('st.runsTitle')}</h2><div class="sub">${t('st.runsSub', { n: fmt(runs.length), w: BUDGET.warnS, f: BUDGET.failS })}</div></div></div>${runChart(ctx, runs)}</div>
+      ${pauseChart(ctx, runs)}
     </div>
     <p class="muted small">${t('st.how', { w: BUDGET.warnS, f: BUDGET.failS, n: BUDGET.recentRuns, d: BUDGET.baseDays, x: fmt(BUDGET.factor, 1), m: BUDGET.staleMin })}</p>`;
 }

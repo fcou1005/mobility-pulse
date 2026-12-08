@@ -2,12 +2,13 @@
 // Wirkung, je Ort Bedarf (zuletzt gemessene zusätzliche Fahrtbeginne im Fenster) und verfügbare Fahrzeuge ≤ 500 m aus diesem Lauf
 // (ctx.allVehicles, Stationen ohne Fahrzeugliste mit ihren buchbaren Rädern) → AL.snapshot events → Alarm „Veranstaltung ohne Fahrzeuge“.
 // Auch für die Disposition (scripts/collect/… ops-input) nutzbar: dieselbe Liste steht in ctx.eventSupply.
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import * as CX from '../../lib/pulse-context.js';
 import * as EP from '../../lib/pulse-event-places.js';
 import { EVENT } from '../../lib/pulse-alarme.js';
+import { dayOf } from '../../lib/pulse-track.js';
 
 const rd = async (/** @type {string} */ f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 
@@ -23,7 +24,7 @@ export async function upcomingSupply(ctx) {
     for (const e of EP.placeEvents(list, { sport: sp, venues: vd }).sort((a, b) => a.beginn - b.beginn)) {
       const w = eff[e.key]; if (!w || seen.has(e.key)) continue; seen.add(e.key);
       const s = EP.supplyNear(e, ctx.allVehicles || [], { stations: ctx.allStations || [] });
-      out.push({ key: `${e.key}|${e.beginn}`, ags: e.ags[0], place: e.place, title: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), beginn: e.beginn, endMs: e.endMs ?? e.beginn + 4 * 3600e3,
+      out.push({ key: `${e.key}|${e.beginn}`, pk: e.key, ags: e.ags[0], place: e.place, title: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), beginn: e.beginn, endMs: e.endMs ?? e.beginn + 4 * 3600e3,
         bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.max(0, Math.round(w[3] - w[4])), ist: w[3], base: w[4] });
     }
     return out;
@@ -50,4 +51,20 @@ export async function venueTargets(ctx, aheadH = 8) {
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); return {}; }
+}
+
+/**
+ * Protokoll der Veranstaltungsziele (auflagen/veranstaltungsziele.json, 8.12.2026): je Termin Bedarf und Fahrzeuge im Umkreis vor Beginn;
+ * den Abgleich mit dem Ergebnis trägt die Phase sport-termine nach (venue-effect.mjs).
+ * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {any[]} supply
+ */
+export async function recordTargets(ctx, supply) {
+  if (!supply?.length) return;
+  const f = path.join(ctx.DATA, 'auflagen', 'veranstaltungsziele.json');
+  try {
+    const doc = (await rd(f).catch(() => null)) || { version: 1, items: [] }; let items = doc.items || [];
+    for (const e of supply) items = EP.recordTarget(items, e, { now: ctx.now, day: dayOf(e.beginn), pk: e.pk });
+    await mkdir(path.dirname(f), { recursive: true });
+    await writeFile(f, JSON.stringify({ version: 1, at: ctx.now, hinweis: 'Veranstaltungsziele: Bedarf (zuletzt gemessene zusätzliche Fahrtbeginne ≤ 500 m) und verfügbare Fahrzeuge im Umkreis vor Beginn; measured nach dem Termin (lib/pulse-event-places.js matchTargets)', items }));
+  } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); }
 }

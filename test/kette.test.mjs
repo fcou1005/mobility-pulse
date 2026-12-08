@@ -44,4 +44,9 @@ const disp = (r, wf) => r.api.filter(l => l === `POST /actions/workflows/${wf}/d
 const tpl = (f) => readFileSync(path.join(ROOT, 'scripts', f), 'utf8');
 assert(/node scripts\/kette\.mjs sammler/.test(tpl('collect-workflow.yml')) && /node scripts\/kette\.mjs waechter/.test(tpl('waechter-workflow.yml')) && /node scripts\/kette\.mjs pruefen/.test(tpl('chronos-workflow.yml')),
   'Vorlagen: Sammler, Wächter und Chronos rufen scripts/kette.mjs');
+
+// Pausen des Sammlers für die Status-Seite
+{ const T0 = Date.parse('2026-12-07T18:00:00Z'), m = 60e3, ats = [T0, T0 + 20 * m, T0 + 40 * m, T0 + 340 * m, T0 + 360 * m];
+  const p = K.runPauses(ats); const by = K.pauseMinutesByDay(p, ['2026-12-07', '2026-12-08'], (t) => new Date(t + 3600e3).toISOString().slice(0, 10), (d) => Date.parse(`${d}T00:00:00Z`) - 3600e3);
+  assert(p.length === 1 && p[0].min === 280 && by["2026-12-07"] === 240 && by['2026-12-08'] === 40, `Pause von 20:00 (Lauf 19:40 + Takt) bis 0:40 Ortszeit: 280 Min., 240 am 7., 40 am 8. (${JSON.stringify(by)})`); }
 console.log(`\n${bad ? `${bad} Fehler` : 'alle ok'}`); if (bad) process.exitCode = 1;

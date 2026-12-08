@@ -1,7 +1,7 @@
 // Sammler, Teil der Phase „alarme“ (7.12.2026): Wochenbericht am Montag ab 6 Uhr Ortszeit (lib/pulse-weekly.js) → auflagen/wochenbericht.json
 // (alle Gemeinden mit Feed und mindestens WEEKLY.minTrips Fahrten) und per ntfy an dieselben Gemeinden wie das Tagesbriefing (BRIEFING_AGS).
 // Einmal je Woche: der Schlüssel der Berichtswoche steht in der Datei; fällt der Montag aus, kommt der Bericht am Dienstag.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import * as W from '../../lib/pulse-weekly.js';
@@ -9,18 +9,20 @@ import * as CX from '../../lib/pulse-context.js';
 import * as EP from '../../lib/pulse-event-places.js';
 import { dayOf, hourOf } from '../../lib/pulse-track.js';
 import { ZONE } from '../../lib/pulse-zone.js';
+import * as AL from '../../lib/pulse-alarme.js';
 
 const rd = async (/** @type {string} */ f) => (existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null);
 
 /**
  * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx
- * @param {{ agsList: string[], name: (ags: string) => string, items: any[], topic?: string|null, pushTo?: string[], base: string }} o
+ * @param {{ agsList: string[], name: (ags: string) => string, items: any[], topic?: string|null, pushTo?: string[], base: string, dataBase?: string, since?: number }} o
  */
-export async function weeklyReport(ctx, { agsList, name, items, topic = null, pushTo = [], base }) {
+export async function weeklyReport(ctx, { agsList, name, items, topic = null, pushTo = [], base, dataBase = '', since = 0 }) {
   const { DATA, now, log } = ctx, file = path.join(DATA, 'auflagen', 'wochenbericht.json');
   try {
     const prev = await rd(file).catch(() => null), week = W.weeklyDue(prev?.woche?.key ?? null, dayOf(now), hourOf(now));
-    if (!week) return;
+    // Verlauf und Feed (8.12.2026): fehlt der Verlauf, einmal sofort nachtragen (ohne neuen Bericht und ohne Push)
+    if (!week) { if (prev && !prev.verlauf) await historyAndFeeds(ctx, prev, { name, base, dataBase, since, file }); return; }
     const [sum, sp, vd, cu] = await Promise.all(['events/daily-summary.json', 'sport.json', 'veranstaltungen.json', 'ereignisse.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
     if (!sum) { log('Wochenbericht: events/daily-summary.json fehlt'); return; }
     // Alarme der Woche je Gemeinde und Art (Bündel zählen bei ihren Gemeinden nicht doppelt: nur Einträge mit Gemeinde-Kennziffer)
@@ -38,8 +40,30 @@ export async function weeklyReport(ctx, { agsList, name, items, topic = null, pu
       const b = W.weeklyText({ name: name(ags), week, fig, alarms: al[ags] || {}, events: mine, nextCount: allEv.filter(e => e.ags.includes(ags)).length });
       if (b) out[ags] = { ...b, fahrten: fig.trips, vorwoche: fig.prevTrips, tage: fig.days, jeFahrzeug: fig.perVeh == null ? null : +fig.perVeh.toFixed(2), anbieter: fig.ops.slice(0, 6), alarme: al[ags] || {} };
     }
-    await writeFile(file, JSON.stringify({ version: 1, at: now, woche: { key: week.key, kw: week.kw, von: week.von, bis: week.bis }, hinweis: 'Wochenbericht je Gemeinde (lib/pulse-weekly.js): Fahrten aus events/daily-summary.json, Alarme aus auflagen/alarme.json, Termine aus veranstaltungen.json/sport.json/ereignisse.json', gemeinden: out }));
+    const doc = { version: 1, at: now, woche: { key: week.key, kw: week.kw, von: week.von, bis: week.bis }, hinweis: 'Wochenbericht je Gemeinde (lib/pulse-weekly.js): Fahrten aus events/daily-summary.json, Alarme aus auflagen/alarme.json, Termine aus veranstaltungen.json/sport.json/ereignisse.json; verlauf je Gemeinde [Woche, KW, Montag, Fahrten, je Fahrzeug und Tag]; archiv = letzte Berichte für feeds/<AGS>-woche.xml', gemeinden: out, verlauf: prev?.verlauf || {}, archiv: prev?.archiv || {} };
+    await historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, sum });
     log(`Wochenbericht KW ${week.kw}: ${Object.keys(out).length} Gemeinden`);
     if (topic) for (const ags of pushTo) { const b = out[ags]; if (b) await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: b.text, headers: { Title: b.title, Tags: 'calendar', Priority: '2', Click: `${base}?scope=${ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(() => {}); }
   } catch (e) { log(`Wochenbericht: ${/** @type {any} */ (e)?.message || e}`); }
+}
+
+/**
+ * Verlauf je Gemeinde (WEEKLY.keepWeeks Wochen aus events/daily-summary.json, mit dem bisherigen zusammengeführt), Archiv der letzten
+ * WEEKLY.feedItems Berichte und Atom-Feed feeds/<AGS>-woche.xml; schreibt die Datei.
+ * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {any} doc @param {{ name: (a: string) => string, base: string, dataBase: string, since: number, file: string, sum?: any }} o
+ */
+async function historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, sum = null }) {
+  const { DATA, log } = ctx;
+  sum ??= await rd(path.join(DATA, 'events', 'daily-summary.json')).catch(() => null); if (!sum) return;
+  const idx = W.groupsByAgs(sum), verlauf = { ...(doc.verlauf || {}) }, archiv = { ...(doc.archiv || {}) };
+  for (const [ags, b] of Object.entries(doc.gemeinden || {})) {
+    verlauf[ags] = W.weekHistory(sum, ags, verlauf[ags] || [], idx);
+    const it = { id: `woche:${ags}:${doc.woche.key}`, at: doc.at, ags, kind: 'woche', op: null, level: 'info', title: b.title, text: b.text };
+    archiv[ags] = [it, ...(archiv[ags] || []).filter((/** @type {any} */ x) => x.id !== it.id)].slice(0, W.WEEKLY.feedItems);
+  }
+  doc.verlauf = verlauf; doc.archiv = archiv;
+  await writeFile(file, JSON.stringify(doc));
+  await mkdir(path.join(DATA, 'feeds'), { recursive: true });
+  for (const [ags, list] of Object.entries(archiv)) await writeFile(path.join(DATA, 'feeds', `${ags}-woche.xml`), AL.atomFeed({ ags, name: name(ags), kind: 'woche', items: list, base, dataBase, since: since || doc.at }));
+  log(`Wochenbericht: Verlauf und Feed für ${Object.keys(archiv).length} Gemeinden`);
 }

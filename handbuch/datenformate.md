@@ -11,7 +11,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [latest](#latest) | 1.1 | `latest.json` |
 | [sources](#sources) | 1.0 | `sources.json` |
 | [history](#history) | 1.0 | `history/index.json`, `history/<Tag>.json` |
-| [events](#events) | 1.1 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
+| [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
 | [cells](#cells) | 1.1 | `cells/<Tag>/<Land>.json` |
 | [ops](#ops) | 1.4 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
@@ -113,7 +113,7 @@ Version 1.0 · Schema: [schemas/history.schema.json](../schemas/history.schema.j
 
 events/ – Ereignisse je Tag. index.json listet Tage mit Ereignissen und Zellen; &lt;Tag&gt;.json hat Läufe und je Gruppe Stundenreihen (Fahrtbeginne, Umsetzungen, …), nur abgeschlossene Stunden. Ab 1.1 (S3.8) zusätzlich &lt;Tag&gt;/&lt;Land&gt;.json (nur Gruppen des Landes, Feld state), hour-totals.json und daily-summary.json.
 
-Version 1.1 · Schema: [schemas/events.schema.json](../schemas/events.schema.json)
+Version 1.2 · Schema: [schemas/events.schema.json](../schemas/events.schema.json)
 
 ### events · index
 
@@ -134,6 +134,7 @@ Version 1.1 · Schema: [schemas/events.schema.json](../schemas/events.schema.jso
 | `runs` | ja | array von array |
 | `groups` | ja | object |
 | `hourMin` |  | array |
+| `vminSmall` |  | object – Seit 1.2 (8.12.2026): nur im Zwischenstand des laufenden Tags – verfügbare Fahrzeugminuten je Stunde der Gruppen, die noch unter 3 Fahrtbeginnen liegen und darum in groups fehlen (lib/pulse-track-publish.js publicEventsDoc). Keine Fahrten, nur Bestand; damit erkennt dataGaps frühmorgens keine Scheinlücken. |
 | `published` |  | object – Veröffentlichungsstand; fehlt in Dateien vor dem 2. November 2026 |
 | `state` |  | string (Muster `^[A-Z]{2}$`) |
 

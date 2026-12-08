@@ -127,9 +127,10 @@ export function poolSmall(arr, gap = null, min = PUB_MIN_STARTS) {
 export function publicEventsDoc(doc, complete) {
   if (!doc?.groups) return doc;
   const gap = new Array(24).fill(false); for (const h of doc.gapHours || []) if (h >= 0 && h < 24) gap[h] = true;
-  const groups = {}; let small = 0, moved = 0, rest = 0;
+  const groups = {}, vminSmall = /** @type {Record<string, number[]>} */ ({}); let small = 0, moved = 0, rest = 0;
   for (const [k, g] of Object.entries(doc.groups)) {
-    if (!complete && (g.start || []).reduce((a, b) => a + (b || 0), 0) + (g.rest?.start || 0) < PUB_MIN_STARTS) { small++; continue; }
+    // Kleinstgruppe (unter 3 Fahrten): keine Fahrtwerte, aber der Bestand (verfügbare Fahrzeugminuten) – sonst fehlt frühmorgens die halbe Flotte (8.12.2026)
+    if (!complete && (g.start || []).reduce((a, b) => a + (b || 0), 0) + (g.rest?.start || 0) < PUB_MIN_STARTS) { small++; if (Array.isArray(g.vmin) && g.vmin.some(x => x > 0)) vminSmall[k] = g.vmin.map(x => Math.round(+x || 0)); continue; }
     const o = { ...g }; if (!complete) for (const f of PUB_WITHHELD) delete o[f];
     const rs = { ...(g.rest || {}) }, rg = { ...(g.restGap || {}) }, add = (m, f, v) => { if (v) m[f] = Math.round(((m[f] || 0) + v) * 1000) / 1000; };
     for (const f of POOL_FIELDS) if (Array.isArray(g[f])) { const p = poolSmall(g[f], gap); o[f] = p.out; moved += p.moved; add(rs, f, p.rest); add(rg, f, p.restGap); if (f === 'start') rest += p.rest; }
@@ -137,7 +138,7 @@ export function publicEventsDoc(doc, complete) {
     if (Object.keys(rg).length) o.restGap = rg; else delete o.restGap;
     groups[k] = o;
   }
-  return { ...doc, groups, withheld: { minStarts: PUB_MIN_STARTS, fields: complete ? [] : PUB_WITHHELD, groups: small, pooled: Math.round(moved), restStarts: rest } };
+  return { ...doc, groups, ...(Object.keys(vminSmall).length ? { vminSmall } : {}), withheld: { minStarts: PUB_MIN_STARTS, fields: complete ? [] : PUB_WITHHELD, groups: small, pooled: Math.round(moved), restStarts: rest } };
 }
 // ---------- Altläufe in Zellendateien (vor der Lückenregel gezählt) ----------
 // Die Lückenregel steht in events/ nachträglich (Flag 0, gapHours), Zellen sind dagegen Tagessummen ohne Laufbezug: Ein Lauf nach > 45 Min.,
