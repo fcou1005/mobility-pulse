@@ -281,4 +281,5 @@ export default {
   "fv.evHiCell": "{hit} von {n}",
   "fv.evHiLim": "{lim}× zu knapp",
   "fv.evHiFoot": "Je Kalenderwoche: gemessene Termine und davon getroffen (±30 %), wie oft das Angebot die Grenze war, darunter der Faktor auf den Bedarf nach dieser Woche (ab 2 gemessenen Terminen eines Orts; ab zweimal zu knapp mindestens ×1,30).",
+  "sd.feedOps": "Je Anbieter:",
 };

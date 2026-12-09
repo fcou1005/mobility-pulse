@@ -281,4 +281,5 @@ export default {
   "fv.evHiCell": "{hit} of {n}",
   "fv.evHiLim": "{lim}× too few",
   "fv.evHiFoot": "Per calendar week: measured events and how many were hit (±30 %), how often supply was the limit, below it the factor on demand after that week (from 2 measured events at a venue; at least ×1.30 once supply was the limit twice).",
+  "sd.feedOps": "Per operator:",
 };
