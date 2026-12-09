@@ -124,7 +124,7 @@ assert(!empty.includes('<entry>') && empty.includes(`<updated>${new Date(1794500
 { const items = [{ id: 'a', at: 2, ags: '08111000', kind: 'gap', op: 'Voi', title: 'Voi: liefert kaum Fahrzeuge', text: 't', level: 'warn' }, { id: 'b', at: 1, ags: '08111000', kind: 'event', op: 'MHPArena', ops: ['Bolt', 'Voi'], title: 'MHPArena', text: 't', level: 'warn' },
     { id: 'c', at: 1, ags: '08111000', kind: 'gap', op: 'Lime', title: 'Lime', text: 't', level: 'warn' }];
   const x = AL.atomFeed({ ags: '08111000', name: 'Stuttgart', op: 'Voi', items, base: 'https://x/', dataBase: 'https://d/', since: 1 }), y = AL.atomFeed({ ags: '08111000', name: 'Stuttgart', op: 'Call a Bike', items, base: 'https://x/', dataBase: 'https://d/', since: 1 });
-  assert(AL.opSlug('Call a Bike') === 'call-a-bike' && AL.opSlug('Tier–Dott ÖPNV') === 'tier-dott-opnv' && (x.match(/<entry>/g) || []).length === 2 && x.includes('Mobility Pulse – Stuttgart: Voi') && x.includes('08111000-op-voi.xml') && !y.includes('<entry>'),
-    'Feed je Anbieter: eigene Ausfälle und Veranstaltungslücken, Name als Kurzform'); }
+  assert(AL.opSlug('Call a Bike') === 'call-a-bike' && AL.opSlug('Tier–Dott ÖPNV') === 'tier-dott-opnv' && (x.match(/<entry>/g) || []).length === 2 && x.includes('Mobility Pulse – Stuttgart: Voi') && x.includes('08111000-op-voi.xml') && !y.includes('<entry>') && x.includes('href="https://x/?scope=08111000&amp;op=Voi#live"') && y.includes('op=Call%20a%20Bike#live'),
+    'Feed je Anbieter: eigene Ausfälle und Veranstaltungslücken, Name als Kurzform, Links auf die Lage mit Filter auf den Anbieter'); }
 console.log(`${bad ? '✗' : '✓'} alarme: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

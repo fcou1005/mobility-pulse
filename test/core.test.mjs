@@ -386,3 +386,7 @@ assert(sys.ghosts === 1 && sys.vehicles.length === 2 && sys.vehicles.some(v => v
   const clean = '{"msg":"Reichweite 13 km < 25 km","a":[1,2]}';
   assert(JSON.stringify(C.parseJsonSafe(clean)) === JSON.stringify(JSON.parse(clean)), 'parseJsonSafe: ohne Tag-Anfang identisch mit JSON.parse');
 }
+// Inhalts-Fingerabdruck (9.12.2026, contentHash): Reihenfolge egal, jede Bewegung, Buchung oder Akkuänderung ändert ihn
+{ const V = [{ rawId: 'a', lat: 48.77, lon: 9.18, reserved: false, disabled: false, batteryPct: 80, rangeKm: 40 }, { rawId: 'b', lat: 48.78, lon: 9.19, reserved: false, disabled: false, batteryPct: 60, rangeKm: null }];
+  const h = C.contentHash(V), mv = C.contentHash([{ ...V[0], lat: 48.7701 }, V[1]]), rs = C.contentHash([{ ...V[0], reserved: true }, V[1]]), bt = C.contentHash([V[0], { ...V[1], batteryPct: 59 }]);
+  assert(h === C.contentHash([V[1], V[0]]) && new Set([h, mv, rs, bt]).size === 4 && C.FROZEN.minVehicles === 20 && C.FROZEN.ms === 864e5, 'contentHash: gleiche Liste in anderer Reihenfolge gleich, Bewegung/Reservierung/Akku ändern ihn; eingefroren ab 20 Fahrzeugen und 24 h'); }

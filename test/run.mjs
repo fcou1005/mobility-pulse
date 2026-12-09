@@ -489,7 +489,7 @@ assert(ev5.runs.slice(-1)[0][2] === 0 && ev5.gapHours.length >= 1 && h5.f.slice(
     const lat = JSON.parse(await readFile('test/out/latest.json', 'utf8'));
     const fi = existsSync('test/out/ops-input/fleet/index.json') ? JSON.parse(await readFile('test/out/ops-input/fleet/index.json', 'utf8')) : null;
     const fl = fi?.ags?.length ? JSON.parse(await readFile(`test/out/ops-input/fleet/${fi.ags[0]}.json`, 'utf8')) : null;
-    assert(lat.schemaVersion === '1.1' && full.schemaVersion === SV.SCHEMA.events && parts.length >= 1 && nG === Object.keys(full.groups).length && ht.days[d0]?.startsH?.length === 24 && ds.days.includes(d0)
+    assert(lat.schemaVersion === SV.SCHEMA.latest && full.schemaVersion === SV.SCHEMA.events && parts.length >= 1 && nG === Object.keys(full.groups).length && ht.days[d0]?.startsH?.length === 24 && ds.days.includes(d0)
       && oi && one?.schemaVersion === SV.SCHEMA.ops && one.cells.every(c => Object.keys(c.munis).length <= 1)
       && fl?.ags === fi.ags[0] && fl.vehicles.every(r => fl.munis[r[8]] === fl.ags) && fl.ops.length >= 1,
       `S3.7/S3.8: schemaVersion vorn, events/${d0}/ je Land (${parts.join(', ')}, ${nG} Gruppen), hour-totals, daily-summary, ops-input für ${oi?.ags?.length ?? 0} Gemeinde(n), Bestand je Gemeinde für ${fi?.ags?.length ?? 0}`);

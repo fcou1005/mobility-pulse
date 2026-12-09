@@ -287,6 +287,9 @@ export default {
   "fv.evKickFixed": "Matches without a time: {n} kick-offs estimated from the departure peak, assumed {m} min after kick-off (too few matches with a time to measure yet: {g}).",
   "fv.evKickCal": "At stadiums the departure peak is a median {m} min after kick-off (measured at {g} matches, middle half {lo}–{hi} min); matches without a time are placed by it.",
   "ops.evAfterSoon": "Noted: from {at} pick up about {n} of this operator’s vehicles at {place} (surplus after {title}) – they join the plan once departures are over.",
-  "ops.shiftAfterSoon": "Noted for this shift: {list}. Recalculate the plan from then so the pickup gets into the runs.",
-  "ops.shiftAfterSoonOne": "from {at} {place}, about {n} vehicles (surplus after {title})",
+  "ops.shiftAfterSoon": "Noted for this shift (collect surplus after events and take it to the depot): {list}.",
+  "ops.shiftAfterSoonOne": "from {at} {place}, about {n} vehicles – {where}",
+  "fv.evKickBands": "Split by time of day: afternoon {a} min, evening (kick-off from 5 pm) {b} min.",
+  "ops.shiftAfterPlanned": "planned for {d} at {at}",
+  "ops.shiftAfterUnplanned": "not placed (not enough time or capacity)",
 };

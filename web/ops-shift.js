@@ -99,17 +99,19 @@ function runShift() {
   const n = Math.max(1, Math.min(12, +(/** @type {HTMLInputElement} */ ($('#ops-shift-n')).value) || 2));
   const from = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-from')).value, 360), to0 = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-to')).value, 840), to = to0 <= from ? to0 + 1440 : to0;
   // ÖPNV-Ziele gelten für die nächsten Stunden: beginnt die Schicht später als 2 Stunden nach dem Plan, ist die Störung bis dahin meist vorbei
-  const pr = p.params || {}, all = O.shiftJobs(p), late = shiftLater(from, p.at), jobs = late ? all.filter(j => !j.d?.oepnv) : all, dropped = all.length - jobs.length;
+  // vorgemerkte Abholungen (9.12.2026, afterSoon → afterJobs): Überhang nach Terminen als Einsammeln ins Depot mit frühester Uhrzeit
+  const minOfDay = (/** @type {number} */ ms) => { const q = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: ZONE }).formatToParts(new Date(ms)); return +(q.find(x => x.type === 'hour')?.value || 0) * 60 + +(q.find(x => x.type === 'minute')?.value || 0); };
+  const timed = O.afterJobs(p.afterSoon, { minOf: minOfDay, startMin: from, endMin: to });
+  const pr = p.params || {}, all = O.shiftJobs(p), late = shiftLater(from, p.at), jobs = [...(late ? all.filter(j => !j.d?.oepnv) : all), ...timed], dropped = all.length + timed.length - jobs.length;
   if (!jobs.length) { out.innerHTML = `<p class="muted">${t('ops.shiftNoJobs')}</p>`; return; }
   const sp = O.planShift(jobs, { drivers: n, startMin: from, endMin: to, depot: p.depot, vanCapacity: pr.van ?? O.DEFAULTS.vanCapacity, swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity });
   SH.plan = sp; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = false;
   const f = X.fmt, esc = X.esc, LBL = { depot: t('ops.depot'), pickup: t('ops.pickUp'), drop: t('ops.dropOff'), swap: t('ops.swapBattery'), pickup_disabled: t('ops.shiftWorkshop') };
   const head = t('ops.shiftSummary', { planned: f(sp.planned), jobs: f(sp.jobs), km: f(sp.km, 1), base: f(sp.baselineKm, 1), save: f(Math.max(0, sp.savingKm), 1), drivers: f(n), from: hm(from), to: hm(to) });
   const warn = (sp.unplanned.length ? ` <span class="warn-text">${t('ops.shiftUnplanned', { n: f(sp.unplanned.length) })}</span>` : '') + (dropped ? ` ${t('ops.shiftPtDropped', { n: f(dropped) })}` : '');
-  // vorgemerkt (9.12.2026, afterSoon): Überhang nach Terminen, abholbar erst ab Ende + 2 h – fällt der Zeitpunkt in die Schicht, steht er hier
-  const minOfDay = (/** @type {number} */ ms) => { const q = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: ZONE }).formatToParts(new Date(ms)); return +(q.find(x => x.type === 'hour')?.value || 0) * 60 + +(q.find(x => x.type === 'minute')?.value || 0); };
-  const soon = (p.afterSoon || []).filter((/** @type {any} */ a) => { const m = minOfDay(a.at); return (m >= from && m <= to) || (m + 1440 >= from && m + 1440 <= to); });
-  const pre = soon.length ? `<p class="small">${t('ops.shiftAfterSoon', { list: soon.map((/** @type {any} */ a) => t('ops.shiftAfterSoonOne', { at: hm(minOfDay(a.at)), place: esc(a.place), n: f(a.n), title: esc(a.title) })).join('; ') })}</p>` : '';
+  // vorgemerkt in dieser Schicht: eingeplant (Fahrer, Uhrzeit) oder nicht untergebracht
+  const where = (/** @type {any} */ j) => { for (const d of sp.drivers) { const st = d.stops.find(x => x.job === j.id); if (st) return t('ops.shiftAfterPlanned', { d: esc(d.id), at: hm(st.eta) }); } return t('ops.shiftAfterUnplanned'); };
+  const pre = timed.length ? `<p class="small">${t('ops.shiftAfterSoon', { list: timed.map(j => t('ops.shiftAfterSoonOne', { at: hm(j.notBefore), place: esc(j.p.afterEvent), n: f(j.count), where: where(j) })).join('; ') })}</p>` : '';
   out.innerHTML = `<p>${head}${warn}</p>${pre}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;

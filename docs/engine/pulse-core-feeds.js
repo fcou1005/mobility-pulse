@@ -366,6 +366,13 @@ export function fingerprint(sys) {
   return hashStr([sys.url, sys.version, feedNames, types, sys.vehicleListPresent ? 'veh' : 'st'].join('|'));
 }
 
+/** Inhalts-Fingerabdruck der Fahrzeugliste (9.12.2026): Kennung, Position auf 5 Stellen, reserviert/gesperrt, Akku, Reichweite – sortiert, FNV-1a. */
+export function contentHash(vehicles) {
+  return hashStr(vehicles.map(v => `${v.id ?? v.rawId}:${Number(v.lat).toFixed(5)}:${Number(v.lon).toFixed(5)}:${v.reserved ? 1 : 0}${v.disabled ? 1 : 0}:${v.batteryPct ?? ''}:${v.rangeKm ?? ''}`).sort().join('|'));
+}
+/** Ab so vielen Fahrzeugen und so lange unverändert gilt eine Fahrzeugliste als eingefroren (02-auswertung: Hinweis frozenSince). */
+export const FROZEN = Object.freeze({ minVehicles: 20, ms: 24 * 3600e3 });
+
 // Frische nur aus den Status-Dateien (statische Dateien wie system_information haben lange ttl und alte last_updated);
 // Energie nur über E-Fahrzeuge bewerten; reine Stationszähler (ohne Fahrzeugpositionen) bekommen 0 für Positionen.
 const STATUS_FEEDS = ['vehicle_status', 'free_bike_status', 'station_status'];

@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/latest.schema.json",
  "title": "latest.json – Bestand des letzten Laufs",
  "description": "Quellen mit Status und Lizenz, Gemeinden, Gruppen je Gemeinde|Anbieter|Art, Summen und Messbasis. latest-core.json (S3.8 Rest): gleiche Datei mit Quellen nur aus den Kernfeldern und leeren groups (lite nennt sie), Start der Disposition.",
- "x-version": "1.1",
+ "x-version": "1.2",
  "type": "object",
  "required": [
   "schemaVersion",
@@ -164,6 +164,9 @@
        }
       ]
      },
+     "contentHash": { "type": "string", "description": "Seit 1.2 (9.12.2026): Fingerabdruck des Inhalts der Fahrzeugliste (Kennung, Position, reserviert/gesperrt, Akku, Reichweite)." },
+     "sameSince": { "type": "number", "description": "Seit 1.2: seit wann (ms) dieser Inhalt unverändert ist." },
+     "frozenSince": { "type": "number", "description": "Seit 1.2: Fahrzeugliste ab 20 Fahrzeugen seit mindestens 24 Stunden unverändert, vermutlich an der Quelle eingefroren (stella Nov./Dez. 2026); Status bleibt, Hinweis in checks." },
      "counts": {
       "anyOf": [
        {

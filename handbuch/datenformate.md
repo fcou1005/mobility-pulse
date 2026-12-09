@@ -8,7 +8,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | Familie | Version | Dateien |
 | --- | --- | --- |
 | [status](#status) | 2.0 | `status.json` |
-| [latest](#latest) | 1.1 | `latest.json` |
+| [latest](#latest) | 1.2 | `latest.json` |
 | [sources](#sources) | 1.0 | `sources.json` |
 | [history](#history) | 1.0 | `history/index.json`, `history/<Tag>.json` |
 | [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
@@ -50,7 +50,7 @@ Version 2.0 · Schema: [schemas/status.schema.json](../schemas/status.schema.jso
 
 latest.json – Bestand des letzten Laufs. Quellen mit Status und Lizenz, Gemeinden, Gruppen je Gemeinde|Anbieter|Art, Summen und Messbasis. latest-core.json (S3.8 Rest): gleiche Datei mit Quellen nur aus den Kernfeldern und leeren groups (lite nennt sie), Start der Disposition.
 
-Version 1.1 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.json)
+Version 1.2 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.json)
 
 | Feld | Pflicht | Typ |
 | --- | --- | --- |

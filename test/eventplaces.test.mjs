@@ -202,3 +202,16 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const two = EP.targetStreaks([mk('2026-11-25', false), mk('2026-11-28', true), mk('2026-12-02', true)], { now: 1 });
   assert(S.results.length === 1 && r.kind === 'event' && r.ops.join() === 'Voi,Lime,Dott' && r.text.includes('Voi 5 von 24, Lime 0 von 17') && r.text.includes('im Mittel 40 Fahrten') && S.items[3].streakAt === 1 && !again.results.length && more.results.length === 1 && !two.results.length,
     `Dauerhaft zu knapp: „${r.title}“ an ${r.ops.join(', ')}; nicht zweimal, wieder nach drei weiteren; zwei reichen nicht`); }
+// Nachtrag an die Anbieter mit Lücke (9.12.2026, targetResults ops aus opsLast): erscheint in deren Feeds, Text nennt die Lücke
+{ const z = { key: 'Q1|x', pk: 'Q1', ags: '05315000', place: 'Lanxess Arena', title: 'Haie – Krefeld', beginn: 5, need: 60, avail: 30, availLast: 30, alarmAt: 1, opsLast: [['Voi', 5, 24], ['Bolt', 9, 8]], measured: { ist: 100, base: 60, extra: 40, limited: true } };
+  const r = EP.targetResults([z, { ...z, pk: 'Q2', opsLast: undefined }], { now: 9 }).results, al = await import('../lib/pulse-alarme.js');
+  assert(r[0].ops?.join() === 'Voi' && r[0].text.includes('Lücke je Anbieter vor Beginn: Voi 5 von 24.') && !r[1].ops && al.forOp(r[0], 'Voi') && !al.forOp(r[0], 'Bolt'), 'Nachtrag nach dem Termin: an Voi (5 von 24), nicht an Bolt (9 von 8), ohne gespeicherte Lücke an niemanden'); }
+// Anstoß-Eichung nach Tageszeit (9.12.2026, kickCalib band, estimateKickoffs eveningMin): Abendspiele 150 min, Nachmittag 105 min getrennt
+{ const base = Array.from({ length: 24 }, () => 4), hourly = new Map(); for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) hourly.set(d, { V1: base.slice() });
+  const mk = (/** @type {string} */ d, /** @type {string} */ k, /** @type {number} */ ph) => { const a = base.slice(); a[ph] = 30; hourly.set(d, { V1: a }); const [hh, mm] = k.split(':').map(Number), b = Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), hh - 1, mm), km = hh * 60 + mm + 180;
+    return { key: 'V1', vid: 'V1', src: 'sport', von: `${d}T${String(hh - 1).padStart(2, '0')}:00`, bis: `${d}T${String(Math.floor(km / 60) % 24).padStart(2, '0')}:${String(km % 60).padStart(2, '0')}`, beginn: b, endMs: b + 180 * 60e3, place: 'Stadion' }; };
+  const placed = [mk('2026-11-17', '20:30', 22), mk('2026-11-18', '20:30', 22), mk('2026-11-19', '15:00', 16), mk('2026-11-24', '15:00', 16), mk('2026-11-25', '14:00', 15)];
+  const t = EP.kickCalib(placed, hourly, { band: 'tag' }), a = EP.kickCalib(placed, hourly, { band: 'abend' }), all = EP.kickCalib(placed, hourly);
+  const dOnly = (/** @type {number} */ ph) => { const d = '2026-12-09', x = base.slice(); x[ph] = 30; hourly.set(d, { V1: x }); return EP.estimateKickoffs([{ key: 'V1', vid: 'V1', von: `${d}T12:00`, bis: `${d}T23:00`, beginn: Date.UTC(2026, 11, 9, 11), endMs: Date.UTC(2026, 11, 9, 22), place: 'Stadion', dateOnly: true }], hourly, { kickToPeakMin: 90, eveningMin: 120 }).list[0].estKick; };
+  assert(t[0] === 3 && t[1] === 90 && a[0] === 2 && a[1] === 120 && all[0] === 5 && dOnly(22) === '20:30' && dOnly(17) === '16:00',
+    `Anstoß nach Tageszeit: nachmittags ${t[1]} min (${t[0]} Spiele), abends ${a[1]} min (${a[0]}); Spitze 22 Uhr → Anstoß 20:30, Spitze 17 Uhr → 16:00`); }

@@ -803,3 +803,12 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   assert(s.length === 2 && s[0].place === 'Lanxess Arena' && s[0].at === endB + 2 * 3600e3 && s[0].n === 15 && s[1].place === 'MHPArena' && s[1].n === 11 && s[1].at === endA + 2 * 3600e3 && !s2.length && !O.afterSoon(venues, [], { now, share: 0.1 }).length,
     `Überhang vorgemerkt: ${s.map(x => `${x.place} ab ${new Date(x.at).toISOString().slice(11, 16)} rund ${x.n}`).join(', ')}; ab Ende + 2 h nicht mehr vorgemerkt (dann Abholpunkt), unter 3 nicht`);
 }
+// Schichtplan mit Zeitfenstern (9.12.2026, afterJobs + planShift notBefore): Überhang einsammeln frühestens ab 00:15, ins Depot; außerhalb der Schicht nicht
+{
+  const depot = { lat: 48.78, lon: 9.18 }, minOf = (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, soon = [{ place: 'MHPArena', title: 'VfB – Lille', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }, { place: 'Halle', title: 'x', lat: 48.8, lon: 9.2, at: 600 * 60e3, n: 5 }];
+  const tj = O.afterJobs(soon, { minOf, startMin: 22 * 60, endMin: 30 * 60 }), mv = { id: 'J1', kind: 'move', run: 'R1', count: 2, prio: 3, p: { lat: 48.77, lon: 9.17, type: 'pickup' }, d: { lat: 48.775, lon: 9.175, type: 'drop' } };
+  const sp = O.planShift([mv, ...tj], { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot }), st = sp.drivers[0].stops, c = st.find(s => s.job === 'A1'), i = st.indexOf(/** @type {any} */ (c));
+  const tight = O.planShift(tj, { drivers: 1, startMin: 22 * 60, endMin: 24 * 60 + 10, depot });
+  assert(tj.length === 1 && tj[0].notBefore === 1455 && sp.planned === 2 && c?.type === 'pickup' && c.eta >= 1455 && c.info.afterEvent === 'MHPArena' && st[i + 1]?.type === 'depot' && sp.drivers[0].waitMin > 0 && tight.planned === 0 && tight.unplanned.length === 1,
+    `Zeitfenster: Einsammeln an der MHPArena um ${O.minText(c?.eta ?? 0)} (frühestens 00:15), danach Depot, ${sp.drivers[0].waitMin} min Warten; Schicht bis 00:10 nimmt es nicht`);
+}
