@@ -126,5 +126,12 @@ assert(!empty.includes('<entry>') && empty.includes(`<updated>${new Date(1794500
   const x = AL.atomFeed({ ags: '08111000', name: 'Stuttgart', op: 'Voi', items, base: 'https://x/', dataBase: 'https://d/', since: 1 }), y = AL.atomFeed({ ags: '08111000', name: 'Stuttgart', op: 'Call a Bike', items, base: 'https://x/', dataBase: 'https://d/', since: 1 });
   assert(AL.opSlug('Call a Bike') === 'call-a-bike' && AL.opSlug('Tier–Dott ÖPNV') === 'tier-dott-opnv' && (x.match(/<entry>/g) || []).length === 2 && x.includes('Mobility Pulse – Stuttgart: Voi') && x.includes('08111000-op-voi.xml') && !y.includes('<entry>') && x.includes('href="https://x/?scope=08111000&amp;op=Voi#live"') && y.includes('op=Call%20a%20Bike#live'),
     'Feed je Anbieter: eigene Ausfälle und Veranstaltungslücken, Name als Kurzform, Links auf die Lage mit Filter auf den Anbieter'); }
+// Feed eingefroren (9.12.2026): einmal beim Übergang, an Gemeinde und Anbieter; kein Flotten-Rückgang und kein „liefert kaum Fahrzeuge“ dazu
+{ const now = 1e12, fr = { ...src('stella', 'stella', 'stale', null, ['08111000']), frozenSince: now - 25 * 3600e3, counts: { vehicles: 169 } };
+  const a0 = AL.snapshot({ latest: { sources: [src('stella', 'stella', 'live', null, ['08111000']), src('voi', 'stella', 'live', null, ['08111000'])], groups: { '08111000|stella|moped': { total: 200 } } } });
+  const a1 = AL.snapshot({ latest: { sources: [fr, src('voi', 'stella', 'live', null, ['08111000'])], groups: { '08111000|stella|moped': { total: 31 } } }, gaps: [{ day: '2026-12-09', scope: '08111000', op: 'stella', mask: 0b111111, share: 0.84 }], today: '2026-12-09', hour: 5 });
+  const e1 = AL.detect(a0, a1, { now }), again = AL.detect(a1, a1, { now: now + 1 }), x = e1.find(y => y.kind === 'source');
+  assert(e1.length === 1 && x?.title === 'stella: Feed eingefroren' && x.text.includes('seit 25 Stunden dieselben 169 Fahrzeuge') && x.op === 'stella' && AL.forOp(x, 'stella') && !again.some(y => y.kind === 'source'),
+    `Feed eingefroren: „${x?.title}“ einmal, ohne Flotten- und Lückenalarm dazu (${e1.map(y => y.kind).join(', ')})`); }
 console.log(`${bad ? '✗' : '✓'} alarme: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

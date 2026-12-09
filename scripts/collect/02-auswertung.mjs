@@ -78,15 +78,17 @@ export async function run(ctx) {
     const q = C.qualityScore(sys, now); rec.quality = q.score;
     const prevRec = prevSources.get(src.id);
     rec.sourceChanged = !!(prevRec?.fingerprint && prevRec.fingerprint !== rec.fingerprint);
-    // Inhalt eingefroren (9.12.2026): stella lieferte 3 Wochen lang dieselben 169 Mopeds an denselben Stellen mit frischem Zeitstempel – 0 Fahrten
-    // messbar. Inhalts-Fingerabdruck über Kennung, Position, reserviert/gesperrt, Akku und Reichweite; ab C.FROZEN.minVehicles Fahrzeugen und
-    // C.FROZEN.ms unverändert ein Hinweis an der Quelle (Status bleibt, die Fahrzeuge zählen weiter als Bestand).
+    // Inhalt eingefroren (9.12.2026, C.contentState): stella lieferte 3 Wochen lang dieselben 169 Mopeds an denselben Stellen mit frischem Zeitstempel –
+    // 0 Fahrten messbar. Free-Floating: Status stale, die Fahrzeuge zählen nicht (wie bei altem Zeitstempel; keine Scheinfahrten, wenn sie wegfallen),
+    // Alarm „Feed eingefroren“. An Stationen (Carsharing-Bestandslisten): nur Hinweis, sie zählen weiter.
     if (sys.vehicles.length) {
-      rec.contentHash = C.contentHash(sys.vehicles);
-      rec.sameSince = prevRec?.contentHash === rec.contentHash ? (prevRec.sameSince ?? now) : now;
-      if (sys.vehicles.length >= C.FROZEN.minVehicles && now - rec.sameSince >= C.FROZEN.ms) {
-        rec.frozenSince = rec.sameSince;
-        addCheck(rec, `Inhalt seit ${Math.round((now - rec.sameSince) / 3600e3)} Stunden unverändert: dieselben ${sys.vehicles.length} Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich eingefroren an der Quelle, Fahrten nicht messbar`);
+      const cs = C.contentState(sys.vehicles, prevRec, now); rec.contentHash = cs.contentHash; rec.sameSince = cs.sameSince;
+      if (cs.frozenSince) {
+        rec.frozenSince = cs.frozenSince; if (rec.status === 'live' || rec.status === 'delayed') rec.status = 'stale';
+        addCheck(rec, `Inhalt seit ${cs.hours} Stunden unverändert: dieselben ${sys.vehicles.length} Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich eingefroren an der Quelle; die Fahrzeuge zählen nicht, bis sich der Inhalt wieder ändert`);
+      } else if (cs.inventorySince) {
+        rec.inventorySince = cs.inventorySince;
+        addCheck(rec, `Inhalt seit ${cs.hours} Stunden unverändert, die Fahrzeuge stehen an Stationen: vermutlich eine Bestandsliste ohne Live-Verfügbarkeit – sie zählen als Bestand, Fahrten sind nicht messbar`);
       }
     }
     rec.vehicleTypes = [...new Set([...Object.values(sys.vehicleTypes).map(t => t.type), ...sys.vehicles.map(v => v.type)])];

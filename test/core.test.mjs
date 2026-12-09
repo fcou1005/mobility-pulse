@@ -390,3 +390,11 @@ assert(sys.ghosts === 1 && sys.vehicles.length === 2 && sys.vehicles.some(v => v
 { const V = [{ rawId: 'a', lat: 48.77, lon: 9.18, reserved: false, disabled: false, batteryPct: 80, rangeKm: 40 }, { rawId: 'b', lat: 48.78, lon: 9.19, reserved: false, disabled: false, batteryPct: 60, rangeKm: null }];
   const h = C.contentHash(V), mv = C.contentHash([{ ...V[0], lat: 48.7701 }, V[1]]), rs = C.contentHash([{ ...V[0], reserved: true }, V[1]]), bt = C.contentHash([V[0], { ...V[1], batteryPct: 59 }]);
   assert(h === C.contentHash([V[1], V[0]]) && new Set([h, mv, rs, bt]).size === 4 && C.FROZEN.minVehicles === 20 && C.FROZEN.ms === 864e5, 'contentHash: gleiche Liste in anderer Reihenfolge gleich, Bewegung/Reservierung/Akku ändern ihn; eingefroren ab 20 Fahrzeugen und 24 h'); }
+// Eingefroren oder Bestandsliste (9.12.2026, contentState): 24 h gleich ab 20 Fahrzeugen; frei stehend → frozenSince, an Stationen → inventorySince
+{ const ff = Array.from({ length: 25 }, (_, i) => ({ rawId: `m${i}`, lat: 48.7 + i * 1e-3, lon: 9.1, reserved: false, disabled: false, batteryPct: 70, rangeKm: null, stationId: null })), st = ff.map(v => ({ ...v, stationId: 's1' }));
+  const t0 = 1e12, a = C.contentState(ff, null, t0), b = C.contentState(ff, a, t0 + 23 * 3600e3), c = C.contentState(ff, { ...b, sameSince: a.sameSince }, t0 + 25 * 3600e3), d = C.contentState(st, { contentHash: C.contentHash(st), sameSince: t0 }, t0 + 25 * 3600e3);
+  const moved = C.contentState([{ ...ff[0], lat: 48.71 }, ...ff.slice(1)], c, t0 + 26 * 3600e3), few = C.contentState(ff.slice(0, 10), { contentHash: C.contentHash(ff.slice(0, 10)), sameSince: t0 }, t0 + 48 * 3600e3);
+  assert(!b.frozenSince && c.frozenSince === t0 && c.hours === 25 && !c.inventorySince && d.inventorySince === t0 && !d.frozenSince && moved.sameSince === t0 + 26 * 3600e3 && !moved.frozenSince && !few.frozenSince && !few.inventorySince,
+    'contentState: nach 25 h gleich frei stehend eingefroren, an Stationen Bestandsliste; eine Bewegung setzt zurück; unter 20 Fahrzeugen nie');
+  const cars = ff.map(v => ({ ...v, type: 'car' })), ch = C.contentHash(cars);
+  assert(!C.contentState(cars, { contentHash: ch, sameSince: t0 }, t0 + 25 * 3600e3).frozenSince && C.contentState(cars, { contentHash: ch, sameSince: t0 }, t0 + 73 * 3600e3).frozenSince === t0, 'contentState: nur Autos/Lastenräder erst nach 72 h'); }

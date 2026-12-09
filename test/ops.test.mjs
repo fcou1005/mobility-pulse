@@ -812,3 +812,21 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   assert(tj.length === 1 && tj[0].notBefore === 1455 && sp.planned === 2 && c?.type === 'pickup' && c.eta >= 1455 && c.info.afterEvent === 'MHPArena' && st[i + 1]?.type === 'depot' && sp.drivers[0].waitMin > 0 && tight.planned === 0 && tight.unplanned.length === 1,
     `Zeitfenster: Einsammeln an der MHPArena um ${O.minText(c?.eta ?? 0)} (frühestens 00:15), danach Depot, ${sp.drivers[0].waitMin} min Warten; Schicht bis 00:10 nimmt es nicht`);
 }
+// Überhang zu Spots mit Fehlmenge (9.12.2026, afterJobs needs, planRebalance needs.left): erst Spot mit größter Restfehlmenge in 4 km, Rest ins Depot
+{
+  const depot = { lat: 48.78, lon: 9.18 }, minOf = (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, soon = [{ place: 'MHPArena', title: 'VfB – Lille', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }];
+  const needs = [{ rank: 1, cell: 'a', left: 4, lat: 48.79, lon: 9.22 }, { rank: 2, cell: 'b', left: 6, lat: 48.8, lon: 9.24 }, { rank: 3, cell: 'c', left: 9, lat: 48.6, lon: 9.0 }, { rank: 4, cell: 'd', left: 0, lat: 48.792, lon: 9.232 }];
+  const tj = O.afterJobs(soon, { minOf, startMin: 22 * 60, endMin: 30 * 60, needs }), sp = O.planShift(tj, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot }), drops = sp.drivers[0].stops.filter(s => s.type === 'drop');
+  const spots = [{ cell: 's1', rank: 1, lat: 48.7812, lon: 9.232, target: 6, score: 1 }], pr = O.planRebalance({ spots, vehicles: [{ id: 'x', lat: 48.7815, lon: 9.233, battery: 80, idleMin: 10 }, { id: 'y', lat: 48.79, lon: 9.25, battery: 80, idleMin: 3000 }], model: { cells: new Map() }, depot });
+  assert(tj.map(j => `${j.kind}:${j.count}:${j.d?.spotRank ?? '-'}`).join() === 'move:6:2,move:4:1,collect:1:-' && tj.every(j => j.notBefore === 1455) && sp.planned === 3 && drops.every(s => s.eta >= 1455) && needs[1].left === 6
+    && pr.needs[0].left === 4 && pr.needs[0].need === 5 && pr.needs[0].lat === 48.7812,
+    `Überhang zu Spots: 6 zu Spot 2, 4 zu Spot 1, 1 ins Depot (Spot 3 zu weit); Restfehlmenge nach dem Umsetzen ${pr.needs[0].left} von ${pr.needs[0].need}`);
+}
+// Schicht als Kalender mit „frühestens“ (9.12.2026, planShift notBefore/wait am Stopp, icsShift)
+{
+  const depot = { lat: 48.78, lon: 9.18 }, tj = O.afterJobs([{ place: 'MHPArena', title: 'VfB – Lille', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }], { minOf: (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, startMin: 22 * 60, endMin: 30 * 60 });
+  const sp = O.planShift(tj, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot }), st = sp.drivers[0].stops.find(s => s.notBefore != null), { icsShift } = await import('../lib/pulse-ics.js');
+  const base = Date.UTC(2026, 11, 9, 23), ics = icsShift(sp, { msOf: (m) => base + m * 60e3, title: 'Stuttgart · Voi', now: base, note: (s) => (s.info?.afterEvent ? `Überhang nach ${s.info.afterEvent}` : ''), label: () => 'Abholen' });
+  assert(st?.notBefore === 1455 && st.wait > 0 && (ics.match(/BEGIN:VEVENT/g) || []).length === 2 && ics.includes('DTSTART:20261210T231500Z') && ics.includes('SUMMARY:F1: Abholen × 11 frühestens 00:15') && ics.includes('Überhang nach MHPArena') && ics.includes('DTSTART:20261210T210000Z'),
+    `Kalender: Schicht F1 22:00 und eigener Eintrag „frühestens 00:15“, Stopp mit ${st?.wait} min Warten`);
+}

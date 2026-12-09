@@ -7,6 +7,7 @@ import { $, DAY_BERLIN, S, X, allRuns, download, slug } from './ops-data.js';
 import { renderAkku } from './ops-akku.js';
 import { renderPlanCheck } from './ops-check.js';
 import { ZONE } from './pulse-zone.js';
+import { icsShift } from './pulse-ics.js';
 
 const SH = { plan: null, soll: null, forPlan: null };
 const minOf = (v, d) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : d; };
@@ -24,6 +25,7 @@ function ensurePanels() {
       <label>${t('ops.shiftTo')}<input type="time" id="ops-shift-to" value="14:00"></label>
       <button class="primary" id="ops-shift-run" type="submit">${t('ops.shiftRun')}</button>
       <button id="ops-shift-csv" type="button" disabled>${t('ops.shiftCsv')}</button>
+      <button id="ops-shift-ics" type="button" disabled>${t('ops.shiftIcs')}</button>
     </form></div>
     <div id="ops-shift-out" aria-live="polite"></div><div id="ops-shift-week"></div></div>
   <div class="panel c12" id="ops-soll-panel"><div class="panel-head"><div><h2>${t('ops.sollTitle')}</h2><div class="sub" id="ops-soll-sub"></div></div>
@@ -36,6 +38,10 @@ function ensurePanels() {
     <p class="muted small">${t('ops.driverHint')}</p></dialog>`);
   $('#ops-shift-form').addEventListener('submit', (e) => { e.preventDefault(); runShift(); });
   $('#ops-shift-csv').addEventListener('click', () => SH.plan && download(`schicht_${slug()}.csv`, O.shiftCsv(SH.plan, { lang: lang() }), 'text/csv'));
+  // Schicht als Kalender (9.12.2026, lib/pulse-ics.js icsShift): Minuten ab Mitternacht Ortszeit des Plans → Zeitpunkt
+  $('#ops-shift-ics').addEventListener('click', () => { if (!SH.plan) return; const at = S.plan?.at || Date.now(), base = at - (minOfDay(at) * 60e3 + (at % 60e3));
+    const LB = { pickup: t('ops.pickUp'), drop: t('ops.dropOff'), swap: t('ops.swapBattery'), pickup_disabled: t('ops.shiftWorkshop') };
+    download(`schicht_${slug()}.ics`, icsShift(SH.plan, { msOf: (m) => base + m * 60e3, title: titleOf(), note: noteOf, label: (s) => LB[/** @type {keyof typeof LB} */ (s.type)] || s.type }), 'text/calendar'); });
   $('#ops-soll-band').addEventListener('change', renderSoll);
   $('#ops-soll-spots').addEventListener('click', () => SH.soll && download(`soll_${slug()}_band${SH.soll.band}.csv`, O.sollSpotsCsv(SH.soll, { name: lang() === 'en' ? 'Target' : 'Soll' }), 'text/csv'));
   $('#ops-soll-csv').addEventListener('click', () => SH.soll && download(`soll_auswertung_${slug()}_band${SH.soll.band}.csv`, O.sollCsv(SH.soll, { lang: lang() }), 'text/csv'));
@@ -48,12 +54,14 @@ function ensurePanels() {
 /** nach jedem Plan: Soll neu, Schichtplan zurücksetzen (er gehört zum alten Plan) */
 export function renderShiftPanels() {
   ensurePanels(); if (!$('#ops-shift-panel')) return;
-  if (SH.forPlan !== S.plan) { SH.forPlan = S.plan; SH.plan = null; $('#ops-shift-out').innerHTML = ''; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = true; }
+  if (SH.forPlan !== S.plan) { SH.forPlan = S.plan; SH.plan = null; $('#ops-shift-out').innerHTML = ''; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = true; /** @type {HTMLButtonElement} */ ($('#ops-shift-ics')).disabled = true; }
   renderSoll(); renderWeekShift().catch(e => console.error(e));
   renderAkku().catch(e => console.error(e));
   renderPlanCheck();
 }
 
+/** Minuten ab Mitternacht Ortszeit (9.12.2026, Zeitfenster im Schichtplan) */
+const minOfDay = (/** @type {number} */ ms) => { const q = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: ZONE }).formatToParts(new Date(ms)); return +(q.find(x => x.type === 'hour')?.value || 0) * 60 + +(q.find(x => x.type === 'minute')?.value || 0); };
 // Veranstaltung mit Uhrzeit (8.12.2026, lib/pulse-ops-extern.js eventReadyAt): bis wann die Fahrzeuge dort stehen sollen
 const evNote = (/** @type {string} */ name, /** @type {number|undefined} */ at) => (at ? t('ops.noteEventAt', { name, at: new Date(at).toLocaleTimeString(lang() === 'en' ? 'en-GB' : 'de-DE', { hour: '2-digit', minute: '2-digit', timeZone: ZONE }) }) : t('ops.noteEvent', { name }));
 function noteOf(s) {
@@ -61,7 +69,9 @@ function noteOf(s) {
   if (s.type === 'drop') return i.oepnv ? t('ops.noteOepnv', { name: i.oepnv }) : i.event ? evNote(i.event, i.eventAt) : i.spotRank != null ? `Spot ${i.spotRank}` : '';
   if (s.type === 'swap') return i.battery?.length ? t('ops.noteBattery', { v0: i.battery.slice(0, 4).join('/') }) : '';
   if (s.type === 'pickup_disabled') return i.idleMaxH != null ? t('ops.noteLocked', { v0: X.fmt(i.idleMaxH) }) : '';
-  return i.afterEvent ? t('ops.noteAfter', { name: i.afterEvent }) : i.idleMaxH ? t('ops.noteIdle', { v0: X.fmt(i.idleMaxH) }) : '';
+  // frühestens (9.12.2026): Überhang nach Terminen, vorher warten
+  const nb = s.notBefore != null ? `, ${t('ops.noteNotBefore', { at: hm(s.notBefore) })}${s.wait > 0 ? ` ${t('ops.noteWait', { m: X.fmt(s.wait) })}` : ''}` : '';
+  return i.afterEvent ? `${t('ops.noteAfter', { name: i.afterEvent })}${nb}` : i.idleMaxH ? t('ops.noteIdle', { v0: X.fmt(i.idleMaxH) }) : '';
 }
 const titleOf = () => `${X.muniName(S.plan.ags)} · ${S.plan.op}`;
 function shiftTour(id) {
@@ -99,18 +109,18 @@ function runShift() {
   const n = Math.max(1, Math.min(12, +(/** @type {HTMLInputElement} */ ($('#ops-shift-n')).value) || 2));
   const from = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-from')).value, 360), to0 = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-to')).value, 840), to = to0 <= from ? to0 + 1440 : to0;
   // ÖPNV-Ziele gelten für die nächsten Stunden: beginnt die Schicht später als 2 Stunden nach dem Plan, ist die Störung bis dahin meist vorbei
-  // vorgemerkte Abholungen (9.12.2026, afterSoon → afterJobs): Überhang nach Terminen als Einsammeln ins Depot mit frühester Uhrzeit
-  const minOfDay = (/** @type {number} */ ms) => { const q = new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: ZONE }).formatToParts(new Date(ms)); return +(q.find(x => x.type === 'hour')?.value || 0) * 60 + +(q.find(x => x.type === 'minute')?.value || 0); };
-  const timed = O.afterJobs(p.afterSoon, { minOf: minOfDay, startMin: from, endMin: to });
+  // vorgemerkte Abholungen (9.12.2026, afterSoon → afterJobs): Überhang nach Terminen mit frühester Uhrzeit
+  const timed = O.afterJobs(p.afterSoon, { minOf: minOfDay, startMin: from, endMin: to, needs: p.rebalance?.needs || [] });
   const pr = p.params || {}, all = O.shiftJobs(p), late = shiftLater(from, p.at), jobs = [...(late ? all.filter(j => !j.d?.oepnv) : all), ...timed], dropped = all.length + timed.length - jobs.length;
   if (!jobs.length) { out.innerHTML = `<p class="muted">${t('ops.shiftNoJobs')}</p>`; return; }
   const sp = O.planShift(jobs, { drivers: n, startMin: from, endMin: to, depot: p.depot, vanCapacity: pr.van ?? O.DEFAULTS.vanCapacity, swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity });
-  SH.plan = sp; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = false;
+  SH.plan = sp; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = false; /** @type {HTMLButtonElement} */ ($('#ops-shift-ics')).disabled = false;
   const f = X.fmt, esc = X.esc, LBL = { depot: t('ops.depot'), pickup: t('ops.pickUp'), drop: t('ops.dropOff'), swap: t('ops.swapBattery'), pickup_disabled: t('ops.shiftWorkshop') };
   const head = t('ops.shiftSummary', { planned: f(sp.planned), jobs: f(sp.jobs), km: f(sp.km, 1), base: f(sp.baselineKm, 1), save: f(Math.max(0, sp.savingKm), 1), drivers: f(n), from: hm(from), to: hm(to) });
   const warn = (sp.unplanned.length ? ` <span class="warn-text">${t('ops.shiftUnplanned', { n: f(sp.unplanned.length) })}</span>` : '') + (dropped ? ` ${t('ops.shiftPtDropped', { n: f(dropped) })}` : '');
   // vorgemerkt in dieser Schicht: eingeplant (Fahrer, Uhrzeit) oder nicht untergebracht
-  const where = (/** @type {any} */ j) => { for (const d of sp.drivers) { const st = d.stops.find(x => x.job === j.id); if (st) return t('ops.shiftAfterPlanned', { d: esc(d.id), at: hm(st.eta) }); } return t('ops.shiftAfterUnplanned'); };
+  const where = (/** @type {any} */ j) => { const to = j.kind === 'move' ? t('ops.shiftAfterToSpot', { rank: f(j.d.spotRank) }) : t('ops.shiftAfterToDepot');
+    for (const d of sp.drivers) { const st = d.stops.find(x => x.job === j.id); if (st) return `${to}, ${t('ops.shiftAfterPlanned', { d: esc(d.id), at: hm(st.eta) })}`; } return `${to}, ${t('ops.shiftAfterUnplanned')}`; };
   const pre = timed.length ? `<p class="small">${t('ops.shiftAfterSoon', { list: timed.map(j => t('ops.shiftAfterSoonOne', { at: hm(j.notBefore), place: esc(j.p.afterEvent), n: f(j.count), where: where(j) })).join('; ') })}</p>` : '';
   out.innerHTML = `<p>${head}${warn}</p>${pre}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>

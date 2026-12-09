@@ -370,8 +370,22 @@ export function fingerprint(sys) {
 export function contentHash(vehicles) {
   return hashStr(vehicles.map(v => `${v.id ?? v.rawId}:${Number(v.lat).toFixed(5)}:${Number(v.lon).toFixed(5)}:${v.reserved ? 1 : 0}${v.disabled ? 1 : 0}:${v.batteryPct ?? ''}:${v.rangeKm ?? ''}`).sort().join('|'));
 }
-/** Ab so vielen Fahrzeugen und so lange unverändert gilt eine Fahrzeugliste als eingefroren (02-auswertung: Hinweis frozenSince). */
-export const FROZEN = Object.freeze({ minVehicles: 20, ms: 24 * 3600e3 });
+/** Ab so vielen Fahrzeugen und so lange unverändert gilt eine Fahrzeugliste als eingefroren (02-auswertung: Hinweis frozenSince); minFreeShare: Anteil ohne
+ * Station, ab dem es ein Free-Floating-Feed ist (eingefroren → Status stale, Fahrzeuge zählen nicht), sonst eine Bestandsliste an Stationen (inventorySince, zählt). */
+export const FROZEN = Object.freeze({ minVehicles: 20, ms: 24 * 3600e3, slowMs: 72 * 3600e3, slowTypes: ['car', 'cargo'], minFreeShare: 0.8 }); // slowMs: nur Autos/Lastenräder (stehen auch mal einen Tag)
+/**
+ * Inhalt der Fahrzeugliste gegen den vorigen Lauf (9.12.2026): { contentHash, sameSince, frozenSince?, inventorySince?, hours }. Eingefroren heißt: ab
+ * FROZEN.minVehicles Fahrzeugen FROZEN.ms unverändert (nur Autos und Lastenräder: FROZEN.slowMs) und mindestens FROZEN.minFreeShare ohne Station (stella: 169 Mopeds drei Wochen gleich, 0 Fahrten);
+ * an Stationen (Carsharing, z. B. Die Grüne Flotte, teilAuto) dagegen eine Bestandsliste ohne Live-Verfügbarkeit.
+ * @param {any[]} vehicles @param {any} prev voriger Quellen-Eintrag (latest.json sources) @param {number} now
+ */
+export function contentState(vehicles, prev, now) {
+  const h = contentHash(vehicles), sameSince = prev?.contentHash === h ? (prev.sameSince ?? now) : now, base = { contentHash: h, sameSince, hours: Math.round((now - sameSince) / 3600e3) };
+  const ms = vehicles.every(v => FROZEN.slowTypes.includes(v.type)) ? FROZEN.slowMs : FROZEN.ms;
+  if (vehicles.length < FROZEN.minVehicles || now - sameSince < ms) return base;
+  const free = vehicles.filter(v => v.stationId == null).length / vehicles.length;
+  return free >= FROZEN.minFreeShare ? { ...base, frozenSince: sameSince } : { ...base, inventorySince: sameSince };
+}
 
 // Frische nur aus den Status-Dateien (statische Dateien wie system_information haben lange ttl und alte last_updated);
 // Energie nur über E-Fahrzeuge bewerten; reine Stationszähler (ohne Fahrzeugpositionen) bekommen 0 für Positionen.

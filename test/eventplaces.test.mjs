@@ -215,3 +215,10 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const dOnly = (/** @type {number} */ ph) => { const d = '2026-12-09', x = base.slice(); x[ph] = 30; hourly.set(d, { V1: x }); return EP.estimateKickoffs([{ key: 'V1', vid: 'V1', von: `${d}T12:00`, bis: `${d}T23:00`, beginn: Date.UTC(2026, 11, 9, 11), endMs: Date.UTC(2026, 11, 9, 22), place: 'Stadion', dateOnly: true }], hourly, { kickToPeakMin: 90, eveningMin: 120 }).list[0].estKick; };
   assert(t[0] === 3 && t[1] === 90 && a[0] === 2 && a[1] === 120 && all[0] === 5 && dOnly(22) === '20:30' && dOnly(17) === '16:00',
     `Anstoß nach Tageszeit: nachmittags ${t[1]} min (${t[0]} Spiele), abends ${a[1]} min (${a[0]}); Spitze 22 Uhr → Anstoß 20:30, Spitze 17 Uhr → 16:00`); }
+// Prüfung der Anstoß-Schätzung (9.12.2026, kickBacktest): je Spiel mit Uhrzeit so getan, als fehle sie – Fehler gegen den echten Anstoß
+{ const base = Array.from({ length: 24 }, () => 4), hourly = new Map(); for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) hourly.set(d, { V1: base.slice() });
+  const mk = (/** @type {string} */ d, /** @type {string} */ k, /** @type {number} */ ph) => { const a = base.slice(); a[ph] = 30; hourly.set(d, { V1: a }); const [hh, mm] = k.split(':').map(Number), b = Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), hh - 1, mm), km = hh * 60 + mm + 180;
+    return { key: 'V1', vid: 'V1', src: 'sport', von: `${d}T${String(hh - 1).padStart(2, '0')}:00`, bis: `${d}T${String(Math.floor(km / 60) % 24).padStart(2, '0')}:${String(km % 60).padStart(2, '0')}`, beginn: b, endMs: b + 180 * 60e3, place: 'Stadion' }; };
+  const placed = [mk('2026-11-17', '20:30', 22), mk('2026-11-18', '20:30', 22), mk('2026-11-19', '20:45', 22), mk('2026-11-24', '18:30', 21), mk('2026-11-25', '20:30', 22)];
+  const B = EP.kickBacktest(placed, hourly);
+  assert(B?.[0] === 5 && B[1] === 0 && B[2] === 60 && B[3] === 0.8 && EP.kickBacktest(placed.slice(0, 2), hourly) === null, `Anstoß-Prüfung: ${B?.[0]} Spiele, Median ${B?.[1]} min daneben, 90 % ≤ ${B?.[2]} min, ${Math.round((B?.[3] ?? 0) * 100)} % ≤ 30 min; unter 3 Spielen keine`); }
