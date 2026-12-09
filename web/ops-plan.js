@@ -97,7 +97,7 @@ export async function computePlan() {
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
-      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.afterEv = afterFor(plan); }],
+      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share }); }],
       [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); }],
       [t('ops.runsBatterySwap'), () => { plan.swaps = swapsFor(plan); }],
       [t('ops.runsWorkshop'), () => { plan.workshop = workshopFor(plan); }],
@@ -167,9 +167,11 @@ function extNote(p) {
   // Überhang nach dem Termin (8.12.2026, dispo venuesAfter): dort stehen meist mehr Fahrzeuge als danach gebraucht – beim Einsammeln mitnehmen
   // seit 9.12.2026 als Abholpunkte im Plan (afterPickups), sobald die Abreise vorbei ist; der Satz nennt, wie viele davon in den Touren sind
   const inRuns = (/** @type {string} */ place) => (p.rebalance?.runs || []).reduce((a, r) => a + r.stops.filter((/** @type {any} */ s) => s.type === 'pickup' && s.afterEvent === place).reduce((b, s) => b + s.count, 0), 0);
-  const h = (p.fcAfter || []).map((/** @type {any[]} */ r) => { const a = (p.afterEv || []).find((/** @type {any} */ x) => x.place === r[2] && x.endMs === r[4]);
+  // vorgemerkt (9.12.2026, afterSoon): Abholung ab Ende + 2 h, bis dahin nur angekündigt
+  const v = (p.afterSoon || []).map((/** @type {any} */ a) => ` ${t('ops.evAfterSoon', { at: clock(a.at), place: X.esc(a.place), n: X.fmt(a.n), title: X.esc(a.title) })}`).join('');
+  const h = (p.fcAfter || []).filter((/** @type {any[]} */ r) => !(p.afterSoon || []).some((/** @type {any} */ a) => a.place === r[2] && a.endMs === r[4])).map((/** @type {any[]} */ r) => { const a = (p.afterEv || []).find((/** @type {any} */ x) => x.place === r[2] && x.endMs === r[4]);
     return ` ${t('ops.evAfter', { place: X.esc(r[2]), title: X.esc(r[3]), at: clock(r[4]), n: X.fmt(r[5]) })}${a ? ` ${t('ops.evAfterPlan', { n: X.fmt(a.n), k: X.fmt(inRuns(r[2])) })}` : ''}`; }).join('');
-  return a || b || k || e || g || h ? `.${a}${k}${b}${e}${g}${h}` : '';
+  return a || b || k || e || g || h || v ? `.${a}${k}${b}${e}${g}${h}${v}` : '';
 }
 export function planStatus(p) {
   const osm = p.osm, loading = $('#ops-osm').checked && !osm && S.osm[p.ags]?.state === 'loading';

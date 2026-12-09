@@ -794,3 +794,12 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
     && pk.filter(s => s.afterEvent === 'MHPArena').reduce((x, s) => x + s.count, 0) === 6 && !base.some(s => s.afterEvent) && O.runsCsv(pr.runs, { lat: 48.78, lon: 9.2 }).includes('Überhang nach MHPArena'),
     `Überhang als Abholpunkt: 10 Fahrzeuge am Stadion (20 × 0,5), erst ab 2 h nach dem Ende, nicht solange Ziel, ab 3; der Spot bekommt die 6 vom Stadion statt der näheren (${pk.map(s => `${s.count}${s.afterEvent ? ' Überhang' : ''}`).join(', ')})`);
 }
+// Überhang vormerken (9.12.2026, afterSoon): laufender Termin mit Überhang (dispo venues 12. Wert) und gerade geendeter (venuesAfter) – ab Ende + 2 h
+{
+  const now = Date.UTC(2026, 11, 9, 20), endA = now + 30 * 60e3, endB = now - 3600e3;
+  const venues = [[48.79, 9.23, 'MHPArena', 'VfB – Lille', now - 3600e3, 40, 1, endA, 25, 1.5, 20, 22], [48.8, 9.2, 'Halle', 'Konzert', now, 10, 1, endA, null, null, 0, null]];
+  const after = [[50.94, 6.98, 'Lanxess Arena', 'Haie – Krefeld', endB, 30], [50.94, 6.98, 'Lanxess Arena', 'früher', now - 3 * 3600e3, 30]];
+  const s = O.afterSoon(venues, after, { now, share: 0.5 }), s2 = O.afterSoon(venues, after, { now: endA + 2 * 3600e3 + 1, share: 0.5 });
+  assert(s.length === 2 && s[0].place === 'Lanxess Arena' && s[0].at === endB + 2 * 3600e3 && s[0].n === 15 && s[1].place === 'MHPArena' && s[1].n === 11 && s[1].at === endA + 2 * 3600e3 && !s2.length && !O.afterSoon(venues, [], { now, share: 0.1 }).length,
+    `Überhang vorgemerkt: ${s.map(x => `${x.place} ab ${new Date(x.at).toISOString().slice(11, 16)} rund ${x.n}`).join(', ')}; ab Ende + 2 h nicht mehr vorgemerkt (dann Abholpunkt), unter 3 nicht`);
+}

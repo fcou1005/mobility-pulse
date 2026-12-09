@@ -177,3 +177,28 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const H = EP.targetHistory([mk('X', '2026-11-24', 40, 42), mk('X', '2026-11-28', 40, 20, 1), mk('X', '2026-12-02', 40, 30, 1), mk('Y', '2026-12-03', 20, 25), { pk: 'Z', need: 5 }]), x = H.rows[0];
   assert(H.weeks.join() === '2026-W48,2026-W49' && x.pk === 'X' && x.n === 3 && x.cells['2026-W48'].hit === 1 && x.cells['2026-W48'].lim === 1 && x.cells['2026-W48'].f === 0.78 && x.cells['2026-W49'].f === 1.3 && H.rows[1].cells['2026-W49'].f === null && H.rows.length === 2
     && EP.targetHistory([mk('X', '2026-12-02', 40, 40)], { weeks: 1 }).weeks.length === 1, `Lernverlauf: KW 48 1 von 2, Faktor ×0,78, KW 49 zweimal zu knapp → ×1,30; ungemessene zählen nicht`); }
+// Eichung der Anstoß-Schätzung (9.12.2026, kickCalib): Spiele mit Uhrzeit, Spitze 105–150 min nach Anstoß → Median 120; Konzert und Spitze vor dem Anstoß zählen nicht
+{ const base = Array.from({ length: 24 }, () => 4), hourly = new Map(); for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) hourly.set(d, { V1: base.slice() });
+  const games = [['2026-11-17', '18:30', 20], ['2026-11-18', '20:45', 22], ['2026-11-19', '18:30', 20], ['2026-11-24', '19:00', 21], ['2026-11-25', '18:00', 20], ['2026-11-26', '20:00', 14]];
+  const mk = ([d, k, ph], src = 'sport') => { const a = base.slice(); a[ph] = 30; hourly.set(d, { V1: a }); const [hh, mm] = k.split(':').map(Number), b = Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10), hh - 1, mm), e = b + 180 * 60e3, km = hh * 60 + mm + 180;
+    return { key: 'V1', vid: 'V1', src, von: `${d}T${String(hh - 1).padStart(2, '0')}:00`, bis: `${d}T${String(Math.floor(km / 60) % 24).padStart(2, '0')}:${String(km % 60).padStart(2, '0')}`, beginn: b, endMs: e, place: 'Stadion' }; };
+  const placed = games.map(g => mk(/** @type {any} */ (g))), cal = EP.kickCalib([...placed, mk(/** @type {any} */ (['2026-11-27', '20:00', 22]), 'venue')], hourly);
+  const dOnly = { key: 'V1', vid: 'V1', von: '2026-12-09T12:00', bis: '2026-12-09T23:00', beginn: Date.UTC(2026, 11, 9, 11), endMs: Date.UTC(2026, 11, 9, 22), place: 'Stadion', dateOnly: true }; const a9 = base.slice(); a9[17] = 30; hourly.set('2026-12-09', { V1: a9 });
+  const est = EP.estimateKickoffs([dOnly], hourly, { kickToPeakMin: cal[1] });
+  assert(cal[0] === 5 && cal[1] === 120 && cal[2] === 120 && cal[3] === 150 && est.list[0].estKick === '15:30' && EP.estimateKickoffs([dOnly], hourly, { kickToPeakMin: 150 }).list[0].estKick === '15:00' && EP.kickCalib([], hourly) === null,
+    `Anstoß-Eichung: 5 Spiele, Spitze im Median ${cal[1]} min nach Anstoß (${cal[2]}–${cal[3]}); mit 150 min schätzt der Ort 15:00 statt 15:30`); }
+// Überhang im Ziel der Disposition (9.12.2026, dispo venues 12. Wert, Format 1.26): vor dem Termin schon bekannt, damit die Abholung vorgemerkt wird
+{ const { venueTargets } = await import('../scripts/collect/event-supply.mjs'), { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), path = await import('node:path');
+  const DATA = mkdtempSync(path.join(tmpdir(), 'vt-')), now = Date.parse('2026-12-09T16:30:00Z'), b = Date.parse('2026-12-09T18:30:00Z');
+  writeFileSync(path.join(DATA, 'veranstaltungen.json'), JSON.stringify({ venues: [{ id: 'Q1', name: 'Lanxess Arena', cap: 18000, lat: 50.938, lon: 6.983, ags: '05315000', types: 'Arena' }, { id: 'Q2', name: 'Halle', cap: 9000, lat: 50.9, lon: 6.9, ags: '05315000', types: 'Halle' }],
+    events: [['a', 'Kölner Haie – Krefeld', b, 'Q1', null, null, null, 0], ['b', 'Konzert', b, 'Q2', null, null, null, 0]],
+    wirkung: { orte: { Q1: [3, 1, 2, 80, 20, '2026-12-05', 3], Q2: [3, 1, 2, 40, 20, '2026-12-05', 3] }, anreise: { Q1: [3, 50, 22, null, []], Q2: [2, 10, 4, null, []] } } }));
+  const T = (await venueTargets({ DATA, now, log: () => {} }))['05315000'] || [], q1 = T.find(r => r[2] === 'Lanxess Arena'), q2 = T.find(r => r[2] === 'Halle');
+  assert(q1?.length === 12 && q1[11] === 22 && q1[10] === 50 && q2?.[11] === null, `Disposition: Ziel mit Überhang 22 als 12. Wert, unter 10 null (${JSON.stringify(T.map(r => r.slice(2, 3).concat(r.slice(10))))})`); }
+// Dauerhaft zu knapp (9.12.2026, targetStreaks): drei gemessene Termine in Folge vom Angebot begrenzt → ein Alarm an die Anbieter mit der größten Lücke, einmal
+{ const mk = (d, lim, extra = 40, opsLast = null) => ({ key: `Q1|${d}`, pk: 'Q1', ags: '05315000', place: 'Lanxess Arena', title: `Spiel ${d.slice(8)}`, day: d, beginn: Date.parse(`${d}T18:30:00Z`), need: 60, avail: 30, availLast: 30, ...(opsLast ? { opsLast } : {}), measured: { ist: 100, base: 60, extra, limited: lim } });
+  const ops = [['Voi', 5, 24], ['Lime', 0, 17], ['Bolt', 9, 8], ['Dott', 2, 6]], L = [mk('2026-11-20', false), mk('2026-11-25', true), mk('2026-11-28', true, 35), mk('2026-12-02', true, 42, ops), { pk: 'Q2', measured: null }];
+  const S = EP.targetStreaks(L, { now: 1 }), r = S.results[0], again = EP.targetStreaks(S.items, { now: 2 }), more = EP.targetStreaks([...S.items, mk('2026-12-05', true), mk('2026-12-06', true), mk('2026-12-08', true)], { now: 3 });
+  const two = EP.targetStreaks([mk('2026-11-25', false), mk('2026-11-28', true), mk('2026-12-02', true)], { now: 1 });
+  assert(S.results.length === 1 && r.kind === 'event' && r.ops.join() === 'Voi,Lime,Dott' && r.text.includes('Voi 5 von 24, Lime 0 von 17') && r.text.includes('im Mittel 40 Fahrten') && S.items[3].streakAt === 1 && !again.results.length && more.results.length === 1 && !two.results.length,
+    `Dauerhaft zu knapp: „${r.title}“ an ${r.ops.join(', ')}; nicht zweimal, wieder nach drei weiteren; zwei reichen nicht`); }

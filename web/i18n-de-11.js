@@ -282,4 +282,11 @@ export default {
   "fv.evHiLim": "{lim}× zu knapp",
   "fv.evHiFoot": "Je Kalenderwoche: gemessene Termine und davon getroffen (±30 %), wie oft das Angebot die Grenze war, darunter der Faktor auf den Bedarf nach dieser Woche (ab 2 gemessenen Terminen eines Orts; ab zweimal zu knapp mindestens ×1,30).",
   "sd.feedOps": "Je Anbieter:",
+  "fv.evKickOwn": "Spiele ohne Uhrzeit: {n} Anstoßzeiten aus der Spitze der Abreise geschätzt, die hier im Median {m} min nach dem Anstoß liegt (gemessen an {g} Spielen mit Uhrzeit, Hälfte zwischen {lo} und {hi} min).",
+  "fv.evKickDe": "Spiele ohne Uhrzeit: {n} Anstoßzeiten aus der Spitze der Abreise geschätzt, {m} min nach dem Anstoß wie an deutschen Stadien gemessen.",
+  "fv.evKickFixed": "Spiele ohne Uhrzeit: {n} Anstoßzeiten aus der Spitze der Abreise geschätzt, angenommen {m} min nach dem Anstoß (noch zu wenig Spiele mit Uhrzeit zum Messen: {g}).",
+  "fv.evKickCal": "Die Spitze der Abreise liegt an Stadien im Median {m} min nach dem Anstoß (gemessen an {g} Spielen, Hälfte zwischen {lo} und {hi} min); danach werden Spiele ohne Uhrzeit eingeordnet.",
+  "ops.evAfterSoon": "Vorgemerkt: ab {at} an {place} rund {n} Fahrzeuge dieses Anbieters abholen (Überhang nach {title}) – sie kommen in den Plan, sobald die Abreise vorbei ist.",
+  "ops.shiftAfterSoon": "Vorgemerkt in dieser Schicht: {list}. Den Plan ab dann neu berechnen, damit die Abholung in die Touren kommt.",
+  "ops.shiftAfterSoonOne": "ab {at} {place}, rund {n} Fahrzeuge (Überhang nach {title})",
 };

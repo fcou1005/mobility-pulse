@@ -22,7 +22,7 @@ export async function weeklyReport(ctx, { agsList, name, items, topic = null, pu
   try {
     const prev = await rd(file).catch(() => null), week = W.weeklyDue(prev?.woche?.key ?? null, dayOf(now), hourOf(now));
     // Verlauf und Feed (8.12.2026): fehlt der Verlauf, einmal sofort nachtragen (ohne neuen Bericht und ohne Push)
-    if (!week) { if (prev && (!prev.verlauf || !prev.verlaufArt || !prev.verlaufOp)) await historyAndFeeds(ctx, prev, { name, base, dataBase, since, file }); return; }
+    if (!week) { if (prev && (!prev.verlauf || !prev.verlaufArt || !prev.verlaufOp || !prev.archivOp)) await historyAndFeeds(ctx, prev, { name, base, dataBase, since, file }); return; }
     const [sum, sp, vd, cu, zt] = await Promise.all(['events/daily-summary.json', 'sport.json', 'veranstaltungen.json', 'ereignisse.json', 'auflagen/veranstaltungsziele.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
     if (!sum) { log('Wochenbericht: events/daily-summary.json fehlt'); return; }
     // Alarme der Woche je Gemeinde und Art (Bündel zählen bei ihren Gemeinden nicht doppelt: nur Einträge mit Gemeinde-Kennziffer; Nachträge follow nicht)
@@ -55,7 +55,7 @@ export async function weeklyReport(ctx, { agsList, name, items, topic = null, pu
 async function historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, sum = null }) {
   const { DATA, log } = ctx;
   sum ??= await rd(path.join(DATA, 'events', 'daily-summary.json')).catch(() => null); if (!sum) return;
-  const idx = W.groupsByAgs(sum), verlauf = { ...(doc.verlauf || {}) }, verlaufArt = { ...(doc.verlaufArt || {}) }, verlaufOp = { ...(doc.verlaufOp || {}) }, archiv = { ...(doc.archiv || {}) };
+  const idx = W.groupsByAgs(sum), verlauf = { ...(doc.verlauf || {}) }, verlaufArt = { ...(doc.verlaufArt || {}) }, verlaufOp = { ...(doc.verlaufOp || {}) }, archiv = { ...(doc.archiv || {}) }, archivOp = /** @type {Record<string, Record<string, any[]>>} */ ({ ...(doc.archivOp || {}) });
   for (const [ags, b] of Object.entries(doc.gemeinden || {})) {
     verlauf[ags] = W.weekHistory(sum, ags, verlauf[ags] || [], idx);
     // je Fahrzeugart (8.12.2026): Städtevergleich nach Art, E-Scooter und Stationsräder nicht gemischt
@@ -63,8 +63,11 @@ async function historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, su
     const vo = { ...(verlaufOp[ags] || {}) }; for (const op of W.opsOf(idx, ags)) { const h = W.weekHistory(sum, ags, vo[op] || [], idx, null, op); if (h.length) vo[op] = h; } verlaufOp[ags] = vo; // je Anbieter (8.12.2026)
     const it = { id: `woche:${ags}:${doc.woche.key}`, at: doc.at, ags, kind: 'woche', op: null, level: 'info', title: b.title, text: b.text };
     archiv[ags] = [it, ...(archiv[ags] || []).filter((/** @type {any} */ x) => x.id !== it.id)].slice(0, W.WEEKLY.feedItems);
+    // je Anbieter (9.12.2026): Wochen-Eintrag für dessen Feed (feeds/<AGS>-op-<Anbieter>.xml, Phase alarme liest archivOp)
+    const ao = { ...(archivOp[ags] || {}) }; for (const x of W.opWeekItems({ ags, name: name(ags), week: doc.woche, b, at: doc.at })) ao[/** @type {string} */ (x.op)] = [x, ...(ao[/** @type {string} */ (x.op)] || []).filter((/** @type {any} */ y) => y.id !== x.id)].slice(0, W.WEEKLY.feedItems);
+    archivOp[ags] = ao;
   }
-  doc.verlauf = verlauf; doc.verlaufArt = verlaufArt; doc.verlaufOp = verlaufOp; doc.archiv = archiv;
+  doc.verlauf = verlauf; doc.verlaufArt = verlaufArt; doc.verlaufOp = verlaufOp; doc.archiv = archiv; doc.archivOp = archivOp;
   await writeFile(file, JSON.stringify(doc));
   await mkdir(path.join(DATA, 'feeds'), { recursive: true });
   for (const [ags, list] of Object.entries(archiv)) await writeFile(path.join(DATA, 'feeds', `${ags}-woche.xml`), AL.atomFeed({ ags, name: name(ags), kind: 'woche', items: list, base, dataBase, since: since || doc.at }));

@@ -66,10 +66,10 @@ export async function run(ctx) {
     // (sonst fehlte der Feed gerade bei „Quelle aus“ und Stationsanbietern ohne Fahrzeugliste: 144 von 273 Anbietern mit Alarm) – nur Alarme, die ihn betreffen
     const opsOf = /** @type {Record<string, Record<string, number>>} */ ({}); for (const [k, g] of Object.entries(latest?.groups || {})) { const [a, op] = k.split('|'); if (op) ((opsOf[a] ??= {})[op] = (opsOf[a][op] || 0) + (g.total || 0)); }
     for (const x of doc.items) for (const op of [x.op, ...(x.ops || [])]) if (op && x.ags) { const o = (opsOf[x.ags] ??= {}); o[op] = Math.max(o[op] || 0, minFeed - 0.5); } // mit Alarm: zählt, hinter den Flotten
-    const opFeeds = /** @type {Record<string, string[][]>} */ ({});
+    const opFeeds = /** @type {Record<string, string[][]>} */ ({}), weekOp = (await rd(path.join(DATA, 'auflagen', 'wochenbericht.json')).catch(() => null))?.archivOp || {}; // Wochen-Einträge je Anbieter (9.12.2026)
     for (const ags of agsList) for (const [op, n] of Object.entries(opsOf[ags] || {}).sort((a, b) => b[1] - a[1])) {
       if (n < minFeed - 0.5 || opFeeds[ags]?.some(r => r[1] === AL.opSlug(op))) continue; (opFeeds[ags] ??= []).push([op, AL.opSlug(op)]);
-      const f = path.join(DATA, 'feeds', `${ags}-op-${AL.opSlug(op)}.xml`), xml = AL.atomFeed({ ags, name: name(ags), op, items: doc.items, base: BASE, dataBase: DATA_BASE, since });
+      const f = path.join(DATA, 'feeds', `${ags}-op-${AL.opSlug(op)}.xml`), xml = AL.atomFeed({ ags, name: name(ags), op, items: [...doc.items, ...(weekOp[ags]?.[op] || [])].sort((a, b) => b.at - a.at), base: BASE, dataBase: DATA_BASE, since });
       if (existsSync(f) && (await readFile(f, 'utf8')) === xml) continue;
       await writeFile(f, xml); written++;
     }

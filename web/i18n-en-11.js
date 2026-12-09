@@ -282,4 +282,11 @@ export default {
   "fv.evHiLim": "{lim}× too few",
   "fv.evHiFoot": "Per calendar week: measured events and how many were hit (±30 %), how often supply was the limit, below it the factor on demand after that week (from 2 measured events at a venue; at least ×1.30 once supply was the limit twice).",
   "sd.feedOps": "Per operator:",
+  "fv.evKickOwn": "Matches without a time: {n} kick-offs estimated from the departure peak, which here is a median {m} min after kick-off (measured at {g} matches with a time, middle half {lo}–{hi} min).",
+  "fv.evKickDe": "Matches without a time: {n} kick-offs estimated from the departure peak, {m} min after kick-off as measured at German stadiums.",
+  "fv.evKickFixed": "Matches without a time: {n} kick-offs estimated from the departure peak, assumed {m} min after kick-off (too few matches with a time to measure yet: {g}).",
+  "fv.evKickCal": "At stadiums the departure peak is a median {m} min after kick-off (measured at {g} matches, middle half {lo}–{hi} min); matches without a time are placed by it.",
+  "ops.evAfterSoon": "Noted: from {at} pick up about {n} of this operator’s vehicles at {place} (surplus after {title}) – they join the plan once departures are over.",
+  "ops.shiftAfterSoon": "Noted for this shift: {list}. Recalculate the plan from then so the pickup gets into the runs.",
+  "ops.shiftAfterSoonOne": "from {at} {place}, about {n} vehicles (surplus after {title})",
 };

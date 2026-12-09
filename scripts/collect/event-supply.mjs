@@ -35,7 +35,7 @@ export async function upcomingSupply(ctx) {
 
 /**
  * Für forecast/dispo.json venues (Disposition, lib/pulse-ops-extern.js eventSpots): je Gemeinde Orte mit Termin von now bis now + aheadH Stunden und
- * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf, Faktor, Ende ms|null, Spitze min nach Ende|null, Dauer h|null, Anreise]] (Mehrbedarf =
+ * gemessener Wirkung → [[lat, lon, Ort, Titel, Beginn ms, Mehrbedarf, Faktor, Ende ms|null, Spitze min nach Ende|null, Dauer h|null, Anreise, Überhang|null]] (Mehrbedarf =
  * Ist − Grundlinie, Median, × gelernter Faktor aus den Treffern, EP.targetFactors; 1 = ungelernt; Spitze/Dauer aus wirkung.kurven); ohne solche Orte leer.
  * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {number} [aheadH]
  */
@@ -52,7 +52,8 @@ export async function venueTargets(ctx, aheadH = 8) {
       const f = fac[e.key]?.f ?? 1, need = Math.round(Math.max(0, Math.round(w[3] - w[4])) * f); if (!need) continue;
       const k = vd.wirkung.kurven?.[e.key]; // Abreisekurve: Ende, Spitze in Minuten nach dem Ende, Dauer (8.12.2026, Format 1.23)
       const inflow = vd.wirkung.anreise?.[e.key]?.[1] || 0; // Anreise (8.12.2026, Format 1.24): kommen mit den Gästen, die Disposition bringt nur den Rest
-      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need, f, e.endMs ?? null, k ? k[1] : null, k ? k[2] : null, inflow]);
+      const ov = vd.wirkung.anreise?.[e.key]?.[2]; // Überhang (9.12.2026, Format 1.26): bleibt nach dem Ende stehen, die Disposition merkt die Abholung vor
+      (out[ags] ??= []).push([+e.lat.toFixed(5), +e.lon.toFixed(5), e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80), e.beginn, need, f, e.endMs ?? null, k ? k[1] : null, k ? k[2] : null, inflow, ov >= EP.OVERHANG_MIN ? ov : null]);
     }
     return out;
   } catch (e) { ctx.log(`Veranstaltungsziele: ${/** @type {any} */ (e)?.message || e}`); return {}; }
@@ -91,6 +92,8 @@ export async function recordTargets(ctx, supply, { alarmed = null } = /** @type 
     const doc = (await rd(f).catch(() => null)) || { version: 1, items: [] }; let items = doc.items || [];
     // Ergebnis nach dem Termin für gemeldete Ziele (8.12.2026): Nachtrag im Alarm-Protokoll und Feed, einmal je Termin
     const R = EP.targetResults(items, { now: ctx.now }); items = R.items;
+    // dreimal in Folge vom Angebot begrenzt (9.12.2026): Alarm an die Anbieter mit der größten Lücke
+    const S = EP.targetStreaks(items, { now: ctx.now }); items = S.items; R.results.push(...S.results);
     if (!supply?.length && !R.results.length) return [];
     for (const e of supply || []) items = EP.recordTarget(items, e, { now: ctx.now, day: dayOf(e.beginn), pk: e.pk, alarmed });
     await mkdir(path.dirname(f), { recursive: true });

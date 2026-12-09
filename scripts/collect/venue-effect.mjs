@@ -42,13 +42,17 @@ export async function venueEffect(ctx, { venues, events, prev }) {
     const st = Object.values(cal?.states || {}), hol = new Map(); for (const s of st) for (const [d, k] of Object.entries(s || {})) if (k === 'H') hol.set(d, (hol.get(d) || 0) + 1);
     const holidays = new Set([...hol].filter(([, n]) => n * 2 >= st.length).map(([d]) => d));
     // Spiele ohne Uhrzeit (Länder): Anstoß aus der Spitze der Abreise schätzen, dann Fenster wie mit Uhrzeit (9.12.2026)
-    const est = EP.estimateKickoffs(placed, hourly, { holidays, beforeMin: CX.SPORT.beforeMin, afterMin: CX.SPORT.afterMin }); placed = est.list;
+    // geeicht (9.12.2026, kickCalib): Abstand Anstoß → Spitze an Spielen mit Uhrzeit, ab KICK.minCalib Spielen; Länder ohne eigene Uhrzeiten nehmen
+    // die Eichung aus Deutschland (MEMORY_SEED_DIR = deutscher Datenstand), sonst fest KICK.kickToPeakMin
+    const calib = EP.kickCalib(placed, hourly, { holidays }), deCalib = !(calib?.[0] >= EP.KICK.minCalib) && process.env.MEMORY_SEED_DIR && path.resolve(process.env.MEMORY_SEED_DIR) !== path.resolve(DATA) ? (await readJson(path.join(process.env.MEMORY_SEED_DIR, 'veranstaltungen.json')).catch(() => null))?.wirkung?.anstoss?.gemessen ?? null : null;
+    const used = calib?.[0] >= EP.KICK.minCalib ? [calib[1], 'eigen'] : deCalib?.[0] >= EP.KICK.minCalib ? [deCalib[1], 'DE'] : [EP.KICK.kickToPeakMin, 'fest'];
+    const est = EP.estimateKickoffs(placed, hourly, { holidays, beforeMin: CX.SPORT.beforeMin, afterMin: CX.SPORT.afterMin, kickToPeakMin: used[0] }); placed = est.list;
     const details = /** @type {any[]} */ ([]), orte = EP.venueEffects(placed, days, { holidays, hourly, details }), namen = /** @type {Record<string, string>} */ ({});
     for (const e of placed) if (orte[e.key] && !namen[e.key]) namen[e.key] = e.place;
     // Treffer der Veranstaltungsziele: gemessenes Ergebnis zu den Schätzungen vor dem Termin (auflagen/veranstaltungsziele.json)
     { const zf = path.join(DATA, 'auflagen', 'veranstaltungsziele.json'), zd = await readJson(zf).catch(() => null);
       if (zd?.items?.length) { const items = EP.matchTargets(zd.items, details, today), n = items.filter((x, i) => x.measured && !zd.items[i].measured).length; if (n) { await writeFile(zf, JSON.stringify({ ...zd, items })); log(`Veranstaltungsziele: ${n} Termine abgeglichen`); } } }
-    log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen, ${hourly.size} Tage stündlich${est.n ? `, ${est.n} Anstoßzeiten geschätzt` : ''} (${Date.now() - t0} ms)`);
+    log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen, ${hourly.size} Tage stündlich${est.n ? `, ${est.n} Anstoßzeiten geschätzt` : ''}, Abreise-Spitze ${used[0]} min nach Anstoß (${used[1]}${calib ? `, gemessen an ${calib[0]} Spielen ${calib[2]}–${calib[3]} min` : ''}) (${Date.now() - t0} ms)`);
     // Abreisekurve je Ort (8.12.2026): wann nach dem Ende die meisten zusätzlichen Fahrten beginnen und wie lange (nur stündliche Tage)
     const kurven = EP.departureCurves(placed, hourly, { holidays }), anreise = EP.arrivalEffects(placed, hourlyEnd, { holidays, hourly }); // Anreise: Fahrtenden vor Beginn
     for (const e of placed) if (kurven[e.key] && !namen[e.key]) namen[e.key] = e.place;
@@ -57,6 +61,7 @@ export async function venueEffect(ctx, { venues, events, prev }) {
       nutzen = EP.venueValue(orte, up); for (const e of up) if (nutzen[e.key] && !namen[e.key]) namen[e.key] = e.place; } catch (e) { log(`Orte nach Nutzen: ${/** @type {any} */ (e)?.message || e}`); }
     return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [days[0]?.day ?? null, days[days.length - 1]?.day ?? null], stundenTage: hourly.size, fields: EP.EFFECT_FIELDS, orte, namen,
       kurven, kurveFelder: ['termine', 'spitzeMinNachEnde', 'dauerH', `profil ab Endstunde −${EP.CURVE.before} h`],
+      anstoss: { gemessen: calib, genutzt: used, felder: ['Spiele', 'Median min Anstoß → Spitze der Fahrtbeginne', '25 %', '75 %'], geschaetzt: est.n },
       nutzen, nutzenFelder: [`termine nächste ${EP.VALUE_DAYS} Tage`, 'zusätzliche Fahrten je Termin', 'zusammen'],
       anreise, anreiseFelder: ['termine', `zusätzliche Fahrtenden ${EP.ARRIVAL.beforeH} h vor Beginn bis vor der Endstunde`, `Überhang = Anreise − zusätzliche Fahrtbeginne Endstunde bis +${EP.ARRIVAL.afterH} h`,
         `Profil Fahrtbeginne ab Endstunde −${EP.ARRIVAL.profBefore} h`, `Profil Fahrtenden ab Endstunde −${EP.ARRIVAL.profBefore} h`] };

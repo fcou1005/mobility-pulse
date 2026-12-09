@@ -86,6 +86,12 @@ const docs = days12.map(d => makeDoc(d)), WX = wxDocs(addDays(DAY0, -1), addDays
   // A13: die synthetische Welt regnet immer mit genau 1 mm/h – Stufe „≥ 0,1“ und „≥ 1“ fallen zusammen, zählt also ihre Summe
   assert(Math.abs(e.cold - TRUE.cold) < 0.1 && Math.abs(e.warm - TRUE.warm) < 0.1 && Math.abs(Math.log(e.rain) + Math.log(e.rain1) - TRUE.rain) < 0.1 && Math.abs(Math.log(e.rain4)) < 0.05 && Math.abs(Math.log(e.rainPrev)) < 0.1,
     `Wetterwirkung gelernt: kalt ${e.cold.toFixed(2)} (0,3), warm ${e.warm.toFixed(2)} (0,2), Regen bei 1 mm/h ×${(e.rain * e.rain1).toFixed(2)} (×${Math.exp(TRUE.rain).toFixed(2)}), Vorstunde ×${e.rainPrev.toFixed(2)} (×1)`);
+  // 9.12.2026: Familie ohne Fahrten (Mopeds) mit Gedächtnis-Wert Wind 75,8 bei Präzision 0,00006 – Startwert begrenzt, keine NaN, Prognose ≈ 0
+  { const docs0 = docs.map(d0 => { const doc = structuredClone(d0); for (const k of Object.keys(doc.groups)) doc.groups[k].start = doc.groups[k].start.map(() => 0); return doc; });
+    const R0 = F.buildRows(F.assignEras(docs0.map(d => F.dayFromDoc(d, null))), F.wxLookup(WX)), all0 = Array.from({ length: R0.n }, (_, i) => i), b = new Array(F.NE).fill(0), P = new Array(F.NE * F.NE).fill(0);
+    const ci = F.EFFECTS.indexOf('rain'), wa = F.EFFECTS.indexOf('warm'); b[ci] = 75.8; P[ci * F.NE + ci] = 6e-5; b[wa] = 9; P[wa * F.NE + wa] = 40; // wie Wind bei den Mopeds (Regen kommt in den Testdaten vor, Wind nicht)
+    const m0 = F.fitPooled(R0, all0, { weather: true, prior: { b, P } }), mu0 = F.predictPooled(m0, R0, all0);
+    assert(R0.n > 0 && [...m0.beta].every(Number.isFinite) && mu0.every(Number.isFinite) && Math.max(...mu0) < 1, `ohne Fahrten und mit ausgerissenem Gedächtnis (Regen ×e^75,8 bei Präzision 0,00006): Modell endlich, höchstens ${Math.max(...mu0).toFixed(3)} Fahrten je Stunde`); }
   // Vorzeichen fest (WX_SIGN): zeigen die Daten bei Frost mehr Fahrten, bleibt die Frost-Wirkung 0 statt „Frost hilft“
   { const docsF = docs.map(d0 => { const doc = structuredClone(d0), d = d0.day; for (const gg of groups) { const s = doc.groups[gg[0]].start; for (let h = 0; h < 24; h++) { const [t] = wxOf(d, h); if (t < 0) s[h] = Math.round(trueMu(gg, d, h) * Math.exp(-0.8 * t / 10)); } } return doc; }); // ohne pois: der Zufallsstrom der übrigen Tests bleibt gleich
     const dsF = F.assignEras(docsF.map(d => F.dayFromDoc(d, null))), RF = F.buildRows(dsF, F.wxLookup(WX)), eF = F.wxEffects(F.fitPooled(RF, Array.from({ length: RF.n }, (_, i) => i), { weather: true }));

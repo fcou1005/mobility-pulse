@@ -88,3 +88,10 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   /** @type {Array<[string, any]>} */ const docs = [['FR', { woche: wk, gemeinden: { p: g('Paris', 90000), l: g('Lyon', 9000), m: g('Marseille', 8000) }, verlauf: { p: v(2, 3), l: v(2, 2.6), m: v(2, 2.1) } }]];
   const m = W.landsWeekly(docs);
   assert(/^Frankreich · Paris: 90\.000 Fahrten, 2,0 je Fahrzeug und Tag; Aufsteiger Lyon \+30 % \(2,6\)$/.test(m?.text || ''), `Aufsteiger je Land (${m?.text})`); }
+// Wochen-Einträge je Anbieter (9.12.2026, opWeekItems): Fahrten, Anteil und Rang, Fahrten je Fahrzeug mit Rang, Veränderung nur bei gleich vielen Tagen
+{ const b = { fahrten: 50085, tage: 7, tageVorwoche: 7, anbieter: [['Voi', 18856, 18030, 2.1, 1.9, 1250, 1200], ['Bolt', 13217, 11712, 1.6, 1.5, 1100, 1000], ['Lime', 11967, 11109], ['Dott', 5825, 6073, 2.3, 2.4, 360, 360]] };
+  const it = W.opWeekItems({ ags: 'A', name: 'Stuttgart', week: { key: '2026-W49', kw: 49, von: '2026-11-30', bis: '2026-12-06' }, b, at: 5 }), v = it[0], d = it[3];
+  const short = W.opWeekItems({ ags: 'A', name: 'Stuttgart', week: { key: '2026-W49', kw: 49, von: '2026-11-30', bis: '2026-12-06' }, b: { ...b, tageVorwoche: 6 }, at: 5 });
+  assert(it.length === 4 && v.op === 'Voi' && v.kind === 'woche' && v.title === 'Voi in Stuttgart, KW 49 (30.11. bis 06.12.)' && v.text.startsWith('Fahrten: 18.856 (+5 %), Anteil 38 % aller Fahrten in Stuttgart (Rang 1 von 4).')
+    && v.text.includes('Je verfügbares Fahrzeug und Tag 2,1 (Vorwoche 1,9), Rang 2 von 3; Flotte im Mittel ≈ 1.250 Fahrzeuge') && d.text.includes('Rang 1 von 3') && !it[2].text.includes('je verfügbares') && !short[0].text.includes('(+5 %)'),
+    `Wochen-Eintrag je Anbieter: ${v.text.replace('\n', ' / ')}`); }

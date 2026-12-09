@@ -80,6 +80,7 @@ export const WX_EFF = WX_NAMES.map(n => EFFECTS.indexOf(n)); // Wirkung je Wette
 /** Vorzeichen der neuen Wetterwirkungen (+1: Steigung ≥ 0, −1: ≤ 0): Frost (Merkmal ≤ 0) senkt, Schnee und Hitze senken; nach jedem Newton-Schritt erzwungen */
 export const WX_SIGN = Object.freeze({ [EFFECTS.indexOf('frost')]: 1, [EFFECTS.indexOf('snow')]: -1, [EFFECTS.indexOf('heat')]: -1, [EFFECTS.indexOf('wind')]: -1, [EFFECTS.indexOf('dark')]: -1, [EFFECTS.indexOf('warm20')]: -1 });
 export const pos = (e) => (e < 3 + NCTX ? I_WX + e : I_WX2 + (e - 3 - NCTX)); // Stelle einer Wirkung im Parametervektor
+export const PRIOR_START = Object.freeze({ minP: 1, max: 2 }); // Startwerte aus dem Gedächtnis: Präzision ≥ 1 (sd ≤ 1), |b| ≤ 2
 const LAMBDA = (j) => (j < I_CLS ? 1e-3 : j < I_ERA ? 20 : j < I_WX ? 5 : j < I_TH ? 8 : j < I_WE ? 20 : j < I_WX2 ? 2 : 8);
 export const Z80 = 1.2816, ALPHA = 4;
 // S2.7 (A12): adaptives konformes 80-%-Band je Tageszeit-Band (Gibbs & Candès 2021, ACI auf den Skalenfaktor): Band = k_b · Z80 · √(φ·μ) + 0,5;
@@ -238,7 +239,9 @@ export function fitPooled(R, sel, { weather = false, ctx = [], prior = null, out
     beta0[I_HOUR + h] = (lr((h - dp + 24) % 24) * dn + lr((h + dn) % 24) * dp) / (dp + dn);
   }
   beta.set(beta0);
-  if (prior) for (const e of act) beta[pos(e)] = prior.b[e] ?? 0;
+  // Startwert aus dem Gedächtnis nur bei belastbarer Präzision und begrenzt (9.12.2026): eine Familie fast ohne Fahrten (Mopeds, stella) hatte für Wind
+  // b = 75,8 bei Präzision 0,00006 gelernt – als Startwert sprengte exp(η) die erste Newton-Iteration (NaN im Wochenausblick)
+  if (prior) for (const e of act) beta[pos(e)] = (prior.P?.[e * NE + e] ?? 0) >= PRIOR_START.minP ? Math.max(-PRIOR_START.max, Math.min(PRIOR_START.max, prior.b[e] ?? 0)) : 0;
   const idx = new Int32Array(16), val = new Float64Array(16);
   for (let o = 0; o < outer; o++) {
     for (let it = 0; it < newton; it++) {
