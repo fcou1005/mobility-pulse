@@ -15,7 +15,7 @@ const caps1 = [{ ags: '08125000', ort: 'Heilbronn', status: 'ok', total: 650, li
 const s1 = AL.snapshot({ latest: lat1, caps: caps1, pricing: { plans: [{ sourceId: 'voi_hn', plans: plan(0.22) }] } });
 const ev = AL.detect(s0, s1, { now: 3, muniName: () => 'Heilbronn' });
 const kinds = ev.map(x => x.kind).sort().join(',');
-assert(kinds === 'cap,fleet,price,zone', `vier Themen erkannt, Quelle aus erst im zweiten Lauf (${kinds})`);
+assert(kinds === 'cap,price,zone', `drei Themen erkannt, Quelle aus erst im zweiten Lauf, kein Flottenalarm für Lime, solange seine Quelle aus ist (${kinds})`);
 // 6.12.2026: Quelle aus erst nach AL.SRC_RUNS Läufen in Folge (MOBIDROM NRW flatterte 2.–6.12. zwei- bis dreimal am Tag für einen Lauf: je 69 Meldungen)
 const s1b = AL.snapshot({ latest: lat1, caps: caps1, pricing: { plans: [{ sourceId: 'voi_hn', plans: plan(0.22) }] } }), ev2 = AL.detect(s1, s1b, { now: 4 }).filter(x => x.kind === 'source');
 const s1c = AL.snapshot({ latest: lat1, caps: caps1, pricing: { plans: [{ sourceId: 'voi_hn', plans: plan(0.22) }] } }), ev3 = AL.detect(s1b, s1c, { now: 5 }).filter(x => x.kind === 'source');
@@ -69,7 +69,8 @@ assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte 
     'Sammelmeldung: cambio in 3 Gemeinden aus → je Gemeinde ein Eintrag mit Verweis auf die gemeinsame Störung, Voi (eine Gemeinde) einzeln');
   assert(bund.length === 2 && bund[0].ags === 'DE' && bund[0].title === 'cambio: 2 Feeds in 3 Gemeinden nicht erreichbar' && /Düsseldorf, Köln, Dortmund/.test(bund[0].text) && bund[1].op === 'Voi',
     `Push und Protokoll: ein Eintrag je Sammelmeldung mit den Gemeinden (${bund.map(x => x.title).join(' | ')})`); }
-assert(ev.find(x => x.kind === 'fleet')?.op === 'Lime' && !ev.some(x => x.kind === 'fleet' && x.op === 'Voi'), 'Flottensprung: Lime −120 (−40 %), Voi +70 (+17,5 %) bleibt unter der Schwelle');
+{ const evL = AL.detect(s0, AL.snapshot({ latest: { ...lat1, sources: lat1.sources.map(r => (r.operator === 'Lime' ? { ...r, status: 'live' } : r)) } }), { now: 3 });
+  assert(evL.find(x => x.kind === 'fleet')?.op === 'Lime' && !evL.some(x => x.kind === 'fleet' && x.op === 'Voi'), 'Flottensprung (Quellen laufen): Lime −120 (−40 %), Voi +70 (+17,5 %) bleibt unter der Schwelle'); }
 assert(AL.detect(s1, s1, { now: 4 }).filter(x => x.kind !== 'source').length === 0, 'Obergrenze bleibt überschritten: kein zweiter Alarm');
 // wiederkehrende Tarife (Lime: Wochenend- und Aktionstarif): nur ein nie gesehener Tarif löst den Alarm aus
 { const D = 86400e3, pr = (rate) => ({ plans: [{ sourceId: 'voi_hn', plans: plan(rate) }] }), snap = (rate) => AL.snapshot({ latest: lat0, caps: caps0, pricing: pr(rate) });
@@ -133,5 +134,15 @@ assert(!empty.includes('<entry>') && empty.includes(`<updated>${new Date(1794500
   const e1 = AL.detect(a0, a1, { now }), again = AL.detect(a1, a1, { now: now + 1 }), x = e1.find(y => y.kind === 'source');
   assert(e1.length === 1 && x?.title === 'stella: Feed eingefroren' && x.text.includes('seit 25 Stunden dieselben 169 Fahrzeuge') && x.op === 'stella' && AL.forOp(x, 'stella') && !again.some(y => y.kind === 'source'),
     `Feed eingefroren: „${x?.title}“ einmal, ohne Flotten- und Lückenalarm dazu (${e1.map(y => y.kind).join(', ')})`); }
+// Quelle aus (10.12.2026): eine von zwei Quellen des Anbieters fällt aus – kein „Flotte geschrumpft“ und bei der Rückkehr kein „gewachsen“
+{ const L = (/** @type {string} */ st, /** @type {number} */ n) => ({ sources: [src('voi_a', 'Voi', st, null, ['08111000']), src('voi_b', 'Voi', 'live', null, ['08111000'])], groups: { '08111000|Voi|scooter': { total: n } } });
+  const a = AL.snapshot({ latest: L('live', 1000) }), b = AL.snapshot({ latest: L('error', 400) }), c = AL.snapshot({ latest: L('live', 1000) }), d = AL.snapshot({ latest: L('live', 400) });
+  const e1 = AL.detect(a, b, { now: 1 }), e2 = AL.detect(b, c, { now: 2 }), e3 = AL.detect(a, d, { now: 3 });
+  assert(!e1.some(x => x.kind === 'fleet') && !e2.some(x => x.kind === 'fleet') && e3.some(x => x.kind === 'fleet'), 'Quelle aus: kein Flottenalarm beim Ausfall und bei der Rückkehr, ohne Ausfall weiter „geschrumpft“'); }
+// Feed läuft wieder (10.12.2026): eingefroren → live einmal „läuft wieder“ mit Dauer; eingefroren → error nicht
+{ const now = 1e12, fz = { ...src('stella', 'stella', 'stale', null, ['08111000']), frozenSince: now - 30 * 3600e3, counts: { vehicles: 169 } };
+  const a = AL.snapshot({ latest: { sources: [fz], groups: {} } }), b = AL.snapshot({ latest: { sources: [src('stella', 'stella', 'live', null, ['08111000'])], groups: { '08111000|stella|moped': { total: 150 } } } }), c = AL.snapshot({ latest: { sources: [src('stella', 'stella', 'error', null, ['08111000'])], groups: {} } });
+  const e = AL.detect(a, b, { now }).filter(x => x.kind === 'source'), f = AL.detect(a, c, { now }).filter(x => x.kind === 'source');
+  assert(e.length === 1 && e[0].title === 'stella: Feed läuft wieder' && e[0].level === 'info' && e[0].text.includes('seit gut 30 Stunden') && !f.some(x => /läuft wieder/.test(x.title)), `Feed läuft wieder: „${e[0]?.title}“, nicht bei Wechsel auf Fehler`); }
 console.log(`${bad ? '✗' : '✓'} alarme: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

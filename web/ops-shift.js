@@ -122,7 +122,9 @@ function runShift() {
   const where = (/** @type {any} */ j) => { const to = j.kind === 'move' ? t('ops.shiftAfterToSpot', { rank: f(j.d.spotRank) }) : t('ops.shiftAfterToDepot');
     for (const d of sp.drivers) { const st = d.stops.find(x => x.job === j.id); if (st) return `${to}, ${t('ops.shiftAfterPlanned', { d: esc(d.id), at: hm(st.eta) })}`; } return `${to}, ${t('ops.shiftAfterUnplanned')}`; };
   const pre = timed.length ? `<p class="small">${t('ops.shiftAfterSoon', { list: timed.map(j => t('ops.shiftAfterSoonOne', { at: hm(j.notBefore), place: esc(j.p.afterEvent), n: f(j.count), where: where(j) })).join('; ') })}</p>` : '';
-  out.innerHTML = `<p>${head}${warn}</p>${pre}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
+  // lange Wartezeit (10.12.2026, shiftWaitHints): später beginnen oder Leerlauf für weitere Aufträge
+  const wh = O.shiftWaitHints(sp).map(h => t(h.later ? 'ops.shiftWaitLater' : 'ops.shiftWaitIdle', { d: esc(h.driver), m: f(h.wait), at: hm(h.at) })).join(' ');
+  out.innerHTML = `<p>${head}${warn}</p>${pre}${wh ? `<p class="small">${wh}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;
   renderWeekShift().catch(e => console.error(e));

@@ -222,3 +222,7 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const placed = [mk('2026-11-17', '20:30', 22), mk('2026-11-18', '20:30', 22), mk('2026-11-19', '20:45', 22), mk('2026-11-24', '18:30', 21), mk('2026-11-25', '20:30', 22)];
   const B = EP.kickBacktest(placed, hourly);
   assert(B?.[0] === 5 && B[1] === 0 && B[2] === 60 && B[3] === 0.8 && EP.kickBacktest(placed.slice(0, 2), hourly) === null, `Anstoß-Prüfung: ${B?.[0]} Spiele, Median ${B?.[1]} min daneben, 90 % ≤ ${B?.[2]} min, ${Math.round((B?.[3] ?? 0) * 100)} % ≤ 30 min; unter 3 Spielen keine`); }
+// Hürde der Anstoß-Schätzung (10.12.2026, kickGate): eigene Prüfung zuerst, deutsche nur, wenn deren Eichung gilt; ohne Prüfung ungeprüft weiter
+{ const own = { tag: [120, 'eigen'], abend: [135, 'eigen'] }, de = { tag: [120, 'DE'], abend: [135, 'eigen'] };
+  const a = EP.kickGate({ check: [8, 15, 60, 0.75], band: own }), b = EP.kickGate({ check: [8, 45, 90, 0.5], band: own }), c = EP.kickGate({ check: null, de: { pruefung: [20, 50, 120, 0.4] }, band: de }), d = EP.kickGate({ check: null, de: { pruefung: [20, 50, 120, 0.4] }, band: own }), e = EP.kickGate({ check: null, band: own });
+  assert(a.pass && !b.pass && b.gate?.[1] === 'eigen' && !c.pass && c.gate?.[1] === 'DE' && d.pass && d.gate === null && e.pass, 'Anstoß-Hürde: 75 % geschätzt, 50 % nicht, deutsche Prüfung nur mit deutscher Eichung, ohne Prüfung weiter'); }

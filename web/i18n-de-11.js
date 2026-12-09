@@ -298,4 +298,8 @@ export default {
   "ops.noteNotBefore": "frühestens {at}",
   "ops.noteWait": "(vorher {m} min warten)",
   "fv.evKickCheck": "Geprüft an {n} Spielen mit Uhrzeit, so getan, als fehle sie: im Mittel {mae} min daneben, 9 von 10 höchstens {p90} min, {share} % höchstens 30 min.",
+  "fv.evKickGate": "Anstoßzeiten ohne Uhrzeit werden nicht geschätzt: bei der Prüfung lagen nur {share} % der Spiele höchstens 30 min daneben (verlangt {min} %); Spiele ohne Uhrzeit zählen mit dem Fenster 12–23 Uhr.",
+  "ops.shiftWaitLater": "{d} wartet vor dem ersten Auftrag {m} min bis {at} – die Schicht kann so viel später beginnen.",
+  "ops.shiftWaitIdle": "{d} wartet vor {at} {m} min – Platz für weitere Aufträge (Plan mit mehr Spots oder höherem Bedarf neu berechnen).",
+  "app.inventoryOnly": "{n} aus Bestandslisten ohne Live-Verfügbarkeit (nicht als verfügbar gezählt)",
 };

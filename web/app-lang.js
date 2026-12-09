@@ -166,7 +166,7 @@ export function renderLive() {
   const en = energyFor(), lowE = !en.pending && en.known ? en.low / en.known : null;
   const dockKnown = st.stationsEmptyDock != null;
   $('#live-tiles').innerHTML = [
-    tile(t('app.availableBookable'), fmt(st.available), t('app.reportedReserved', { total: fmt(st.total), reserved: fmt(st.reserved) })),
+    tile(t('app.availableBookable'), fmt(st.available), `${t('app.reportedReserved', { total: fmt(st.total), reserved: fmt(st.reserved) })}${st.inventory ? `, ${t('app.inventoryOnly', { n: fmt(st.inventory) })}` : ''}`),
     tile(t('app.disabled2'), fmt(st.disabled), `${st.total ? t('app.ofFleet', { disabled: pctf(st.disabled, st.total) }) : t('app.noVehicleData')}${ghostsInScope() ? `, ${t('app.orphaned', { ghostsInScope: fmt(ghostsInScope()) })}` : ''}`, st.total && st.disabled / st.total > 0.15 ? 'warn' : ''),
     tile(t('app.stationsWithVehicles'), `${fmt(st.stationsRenting - st.stationsEmpty)} <small>/ ${fmt(st.stations)}</small>`, st.stations ? t('app.emptyFull', { stationsEmpty: fmt(st.stationsEmpty), v1: dockKnown ? ` ${t('app.docksZonesParen', { docks: fmt(st.stationsEmptyDock), zones: fmt(st.stationsEmptyVirtual) })}` : '', stationsFull: fmt(st.stationsFull) }) : t('app.noStationsInArea'), '', st.stations ? emptyTip(st) : ''),
     tile(t('app.lowEnergy'), energyVal(en), energySub(en), lowE > 0.3 ? 'warn' : ''),

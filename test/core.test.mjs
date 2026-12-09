@@ -398,3 +398,6 @@ assert(sys.ghosts === 1 && sys.vehicles.length === 2 && sys.vehicles.some(v => v
     'contentState: nach 25 h gleich frei stehend eingefroren, an Stationen Bestandsliste; eine Bewegung setzt zurück; unter 20 Fahrzeugen nie');
   const cars = ff.map(v => ({ ...v, type: 'car' })), ch = C.contentHash(cars);
   assert(!C.contentState(cars, { contentHash: ch, sameSince: t0 }, t0 + 25 * 3600e3).frozenSince && C.contentState(cars, { contentHash: ch, sameSince: t0 }, t0 + 73 * 3600e3).frozenSince === t0, 'contentState: nur Autos/Lastenräder erst nach 72 h'); }
+// Bestandsliste in der Lage (10.12.2026, addVehicle/sumStats inventory): zählt im Bestand, nicht als verfügbar; Feld nur, wenn > 0
+{ const a = C.emptyStats(), b = C.emptyStats(); C.addVehicle(a, { inventory: true }); C.addVehicle(a, {}); C.addVehicle(b, {}); const s = C.sumStats([a, b]);
+  assert(a.total === 2 && a.available === 1 && a.inventory === 1 && !('inventory' in b) && s.total === 3 && s.available === 2 && s.inventory === 1 && !('inventory' in C.sumStats([b])), 'Bestandsliste: im Bestand, nicht verfügbar, Summe trägt inventory mit'); }

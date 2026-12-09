@@ -8,7 +8,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | Familie | Version | Dateien |
 | --- | --- | --- |
 | [status](#status) | 2.0 | `status.json` |
-| [latest](#latest) | 1.3 | `latest.json` |
+| [latest](#latest) | 1.4 | `latest.json` |
 | [sources](#sources) | 1.0 | `sources.json` |
 | [history](#history) | 1.0 | `history/index.json`, `history/<Tag>.json` |
 | [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
@@ -50,7 +50,7 @@ Version 2.0 · Schema: [schemas/status.schema.json](../schemas/status.schema.jso
 
 latest.json – Bestand des letzten Laufs. Quellen mit Status und Lizenz, Gemeinden, Gruppen je Gemeinde|Anbieter|Art, Summen und Messbasis. latest-core.json (S3.8 Rest): gleiche Datei mit Quellen nur aus den Kernfeldern und leeren groups (lite nennt sie), Start der Disposition.
 
-Version 1.3 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.json)
+Version 1.4 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.json)
 
 | Feld | Pflicht | Typ |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Version 1.3 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.jso
 | `energy` |  | object |
 | `sources` | ja | array von object |
 | `municipalities` | ja | object |
-| `groups` | ja | object |
+| `groups` | ja | object – Je Gemeinde\|Anbieter\|Art die Zähler (emptyStats). Seit 1.4 (10.12.2026) inventory: Fahrzeuge aus Bestandslisten ohne Live-Verfügbarkeit (Quelle mit inventorySince) – im total, nicht in available; nur, wenn &gt; 0. |
 | `totals` |  | object |
 | `measure` |  | object |
 | `presence` |  | object |

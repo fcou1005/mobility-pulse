@@ -830,3 +830,10 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   assert(st?.notBefore === 1455 && st.wait > 0 && (ics.match(/BEGIN:VEVENT/g) || []).length === 2 && ics.includes('DTSTART:20261210T231500Z') && ics.includes('SUMMARY:F1: Abholen × 11 frühestens 00:15') && ics.includes('Überhang nach MHPArena') && ics.includes('DTSTART:20261210T210000Z'),
     `Kalender: Schicht F1 22:00 und eigener Eintrag „frühestens 00:15“, Stopp mit ${st?.wait} min Warten`);
 }
+// Lange Wartezeit (10.12.2026, shiftWaitHints): nur der Überhang → später beginnen; mit Auftrag davor → Leerlauf mitten in der Schicht
+{
+  const depot = { lat: 48.78, lon: 9.18 }, tj = O.afterJobs([{ place: 'MHPArena', title: 'x', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }], { minOf: (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, startMin: 22 * 60, endMin: 30 * 60 });
+  const mv = { id: 'J1', kind: 'move', run: 'R1', count: 2, prio: 3, p: { lat: 48.77, lon: 9.17, type: 'pickup' }, d: { lat: 48.775, lon: 9.175, type: 'drop' } };
+  const a = O.shiftWaitHints(O.planShift(tj, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot })), b = O.shiftWaitHints(O.planShift([mv, ...tj], { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot })), c = O.shiftWaitHints(O.planShift([mv], { drivers: 1, depot }));
+  assert(a.length === 1 && a[0].later && a[0].wait > 100 && a[0].at === 1455 && b.length === 1 && !b[0].later && !c.length, `Wartezeit: nur Überhang → ${a[0]?.wait} min später beginnen; mit Auftrag davor ${b[0]?.wait} min Leerlauf; ohne Zeitfenster nichts`);
+}

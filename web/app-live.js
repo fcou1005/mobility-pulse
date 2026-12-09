@@ -70,7 +70,8 @@ export async function liveFetch() {
   // Zusammenführen
   const vehicles = [], stations = [];
   for (const [id, sys] of systems) {
-    const rec = recsOut.get(id); const usable = rec.status === 'live' || rec.status === 'delayed';
+    // Stand des Sammlers (10.12.2026): eingefroren → nicht zählen, Bestandsliste → nicht verfügbar (latest.json sources frozenSince / inventorySince)
+    const rec = recsOut.get(id), lr = recs.find(x => x.id === id), usable = (rec.status === 'live' || rec.status === 'delayed') && !lr?.frozenSince;
     if (!usable) continue;
     const src = cat.find(s => s.id === id) || recs.find(r => r.id === id) || {};
     const agsSet = new Set();
@@ -78,7 +79,7 @@ export async function liveFetch() {
       if (v.geoStatus !== 'ok') continue;
       const m = state.bIndex ? C.assignMunicipality(state.bIndex, v.lat, v.lon) : null;
       const ags = m?.ags || t('app.unknown'); agsSet.add(ags);
-      vehicles.push({ ...v, operator: rec.operator, sourceId: id, priority: src.priority ?? 2, ags, feedAgeMs: rec.vehicleFeedAgeMs });
+      vehicles.push({ ...v, operator: rec.operator, sourceId: id, priority: src.priority ?? 2, ags, feedAgeMs: rec.vehicleFeedAgeMs, ...(lr?.inventorySince ? { inventory: true } : {}) });
     }
     for (const s of sys.stations) {
       if (!C.validLatLon(s.lat, s.lon)) continue;

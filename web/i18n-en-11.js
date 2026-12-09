@@ -298,4 +298,8 @@ export default {
   "ops.noteNotBefore": "not before {at}",
   "ops.noteWait": "(wait {m} min before)",
   "fv.evKickCheck": "Checked at {n} matches with a time, treated as if it were missing: a median {mae} min off, 9 in 10 within {p90} min, {share} % within 30 min.",
+  "fv.evKickGate": "Kick-off times are not estimated: in the check only {share} % of matches were within 30 min (required {min} %); matches without a time count with the 12:00–23:00 window.",
+  "ops.shiftWaitLater": "{d} waits {m} min before the first job until {at} – the shift can start that much later.",
+  "ops.shiftWaitIdle": "{d} waits {m} min before {at} – room for more jobs (recalculate with more spots or higher demand).",
+  "app.inventoryOnly": "{n} from inventory lists without live availability (not counted as available)",
 };

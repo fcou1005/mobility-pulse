@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/latest.schema.json",
  "title": "latest.json – Bestand des letzten Laufs",
  "description": "Quellen mit Status und Lizenz, Gemeinden, Gruppen je Gemeinde|Anbieter|Art, Summen und Messbasis. latest-core.json (S3.8 Rest): gleiche Datei mit Quellen nur aus den Kernfeldern und leeren groups (lite nennt sie), Start der Disposition.",
- "x-version": "1.3",
+ "x-version": "1.4",
  "type": "object",
  "required": [
   "schemaVersion",
@@ -193,6 +193,7 @@
   },
   "groups": {
    "type": "object",
+   "description": "Je Gemeinde|Anbieter|Art die Zähler (emptyStats). Seit 1.4 (10.12.2026) inventory: Fahrzeuge aus Bestandslisten ohne Live-Verfügbarkeit (Quelle mit inventorySince) – im total, nicht in available; nur, wenn > 0.",
    "propertyNames": {
     "pattern": "^\\d{8}\\|[^|]+\\|[a-z]+$"
    },

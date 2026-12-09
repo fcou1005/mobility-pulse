@@ -110,7 +110,7 @@ export async function run(ctx) {
       if (!m) { counts.unassigned++; continue; }
       counts.assigned++; agsSet.add(m.ags);
       if (!muniInfo.has(m.ags)) muniInfo.set(m.ags, { ags: m.ags, name: m.name, state: m.state, pop: m.pop });
-      if (usable) ctx.allVehicles.push({ ...v, operator: src.operator, sourceId: src.id, priority: src.priority ?? 2, ags: m.ags, feedAgeMs: rec.vehicleFeedAgeMs });
+      if (usable) ctx.allVehicles.push({ ...v, operator: src.operator, sourceId: src.id, priority: src.priority ?? 2, ags: m.ags, feedAgeMs: rec.vehicleFeedAgeMs, ...(rec.inventorySince ? { inventory: true } : {}) });
     }
     for (const s of sys.stations) {
       if (!C.validLatLon(s.lat, s.lon)) continue;
