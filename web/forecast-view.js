@@ -2,7 +2,7 @@
 import * as FC from './pulse-forecast.js';
 import * as CX from './pulse-context.js';
 import { icsCalendar } from './pulse-ics.js';
-import { effectText, targetFactors, targetVerdict } from './pulse-event-places.js';
+import { effectText, targetFactors, targetHistory, targetVerdict } from './pulse-event-places.js';
 import { LAND } from './pulse-zone.js';
 import * as SP from './pulse-spots.js';
 import { DEFAULTS as OPS } from './pulse-ops.js';
@@ -456,7 +456,11 @@ async function fillEventsMain(box, ctx, sel, S0) {
     if (Z.length) html += `<div class="fv-ev-h">${t('fv.evZtTitle')}</div><div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evZtTitle'))}"><table><thead><tr><th>${t('fv.evZtWhen')}</th><th>${t('fv.evColVenue')}</th><th class="n">${t('fv.evZtNeed')}</th><th class="n">${t('fv.evZtAvail')}</th><th class="n">${t('fv.evZtExtra')}</th><th class="mh">${t('fv.evZtVerdict')}</th></tr></thead><tbody>${Z.map((/** @type {any} */ z) => `<tr><td>${esc(evWhen({ beginn: z.beginn, noTime: 0 }))}</td><td class="wrap">${esc(z.place)} · ${esc(z.title)}</td><td class="n">${n0(z.need)}</td><td class="n">${n0(z.availLast)}</td><td class="n">${n0(z.measured.extra)}</td><td class="mh">${t(verdict(z))}</td></tr>`).join('')}</tbody></table></div><p class="fv-sub">${t('fv.evZtFoot')}</p>`;
     // gelernt (8.12.2026, targetFactors): Faktor auf den Bedarf je Ort, früherer Alarm, wo das Angebot mehrfach nicht reichte
     const L = Object.entries(targetFactors(ev?.zt?.items)).filter(([pk]) => !scope || (ev.zt.items || []).some((/** @type {any} */ z) => z.pk === pk && z.ags === scope)), pl = (/** @type {string} */ pk) => (ev.zt.items || []).find((/** @type {any} */ z) => z.pk === pk)?.place || pk;
-    if (L.length) html += `<p class="fv-sub">${t('fv.evZtLearned', { list: L.map(([pk, x]) => t(x.earlierH ? 'fv.evZtLearnedLim' : 'fv.evZtLearnedOne', { place: esc(pl(pk)), f: numFmt(2).format(x.f), n: n0(x.n), lim: n0(x.lim) })).join('; ') })}</p>`; }
+    if (L.length) html += `<p class="fv-sub">${t('fv.evZtLearned', { list: L.map(([pk, x]) => t(x.earlierH ? 'fv.evZtLearnedLim' : 'fv.evZtLearnedOne', { place: esc(pl(pk)), f: numFmt(2).format(x.f), n: n0(x.n), lim: n0(x.lim) })).join('; ') })}</p>`;
+    // Lernverlauf je Ort (9.12.2026, targetHistory): je Kalenderwoche gemessen, getroffen, zu knapp und der Faktor danach; Orte ab 2 gemessenen Terminen
+    const H = targetHistory(ev?.zt?.items), hr = H.rows.filter(r => r.n >= 2 && (!scope || r.ags === scope)).slice(0, 8);
+    if (hr.length && H.weeks.length) html += `<div class="fv-ev-h">${t('fv.evHiTitle')}</div><div class="tbl fv-tbl full" data-csv="0" tabindex="0" role="region" aria-label="${esc(t('fv.evHiTitle'))}"><table><thead><tr><th>${t('fv.evColVenue')}</th>${H.weeks.map(w => `<th class="n">${esc(t('fv.evHiWeek', { kw: String(+w.slice(6)) }))}</th>`).join('')}</tr></thead><tbody>${hr.map(r => `<tr><td class="wrap">${esc(r.place)}</td>${H.weeks.map(w => { const c = r.cells[w];
+      return `<td class="n">${c ? `${esc(t('fv.evHiCell', { hit: n0(c.hit), n: n0(c.n) }))}${c.lim ? `<br><span class="warn-text">${esc(t('fv.evHiLim', { lim: n0(c.lim) }))}</span>` : ''}${c.f != null ? `<br><span class="muted">×${numFmt(2).format(c.f)}</span>` : ''}` : '–'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="fv-sub">${t('fv.evHiFoot')}</p>`; }
   const later = list.filter(e => e.beginn > now + 14 * 864e5 && (scope || known(e)));
   if (later.length) html += `<p class="fv-sub">${t('fv.evLater', { n: n0(evRuns(later).length), d: esc(dateFmt({ day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).format(new Date(later[later.length - 1].beginn))) })}</p>`;
   const icsList = list.filter(e => endMs(e) >= now && (scope || known(e)));

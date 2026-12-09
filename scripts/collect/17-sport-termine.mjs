@@ -21,6 +21,8 @@ export async function run(ctx) {
   ctx.sportCurated = []; ctx.sportPending = []; ctx.sportFrom = null; // Pending: gesammelt, aber erst ab aktivAb in der Prognose (nur gezählt)
   // Länder mit Ligen in openfootball (GB, ES, FR, IT, NL, PT; 30.11.2026): eigene Quelle, greift ohne Lernphase-Datum (scripts/collect/sport-land.mjs)
   if (LAND !== 'DE' && Object.hasOwn(FOOTBALL.leagues, LAND)) await runLandSport(ctx);
+  // Länder ohne offene Spielplan-Quelle (JP, CH, DK, PL …, 9.12.2026): keine Abfrage deutscher Ligen bei OpenLigaDB (bisher je Land 6 Abrufe alle 6 h, ohne Treffer)
+  else if (LAND !== 'DE') await writeFile(path.join(DATA, 'sport.json'), JSON.stringify({ version: 1, at: now, source: null, leagues: [], hinweis: 'Für dieses Land gibt es keine offene Spielplan-Quelle ohne Registrierung (openfootball, OpenLigaDB); Sport nur über Veranstaltungsorte.', matches: [], entries: [], fetched: {} }));
   else {
     const base = process.env.SPORT_URL ?? 'https://api.openligadb.de', sf = path.join(DATA, 'sport.json');
     try {

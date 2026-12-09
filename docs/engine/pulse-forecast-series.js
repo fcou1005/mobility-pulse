@@ -439,6 +439,8 @@ export function runForecast({ docs, present = null, calendar = null, weather = [
       const fit = (sc, a) => { const lt = liveT.get(sc), k = lt > 0 && a[0] > 0 ? Math.min(WEEK.calib[1], Math.max(WEEK.calib[0], lt / a[0])) : 1; return a.map((x, di) => Math.round(di === 0 && lt > 0 ? lt : x * k)); };
       const pick = (pre) => Object.fromEntries([...acc].filter(([sc, a]) => sc.startsWith(pre) && (pre !== 'ags:' || sum(a) >= WEEK.minAgs)).map(([sc, a]) => [sc.slice(pre.length), fit(sc, a)]));
       out.week = { model: wm, days: wd, cls: wd.map(d => clsCache.get(d)?.cls?.('') ?? null), DE: fit('DE', acc.get('DE') || new Array(WEEK.days).fill(0)), op: pick('op:'), ty: pick('ty:'), ags: pick('ags:') };
+      // Familie zu klein (Mopeds 9.12.2026, status small): das Wochenmodell lieferte NaN, im JSON null gegen das Schema – dann kein Ausblick
+      if (!out.week.DE.every(Number.isFinite)) throw new Error('Wochenausblick ohne Zahlen');
       // Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js): Morgenstand je Tag festhalten, gegen vollständige Tage prüfen
       // Fahrzeugstunden, mit denen der Ausblick rechnet (je volle Stunde), und die beobachteten: Tage mit Datenausfall zählen nicht (WEEK_ACC.fleetTol)
       const vhW = new Array(WEEK.days).fill(0), keySet = new Set(R.keys); selW.forEach(i => { vhW[Math.floor(FW.fh[i] / 24)] += FW.e[i]; });

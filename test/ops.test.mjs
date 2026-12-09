@@ -780,3 +780,17 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   assert(ws[0].jobs === 40 && ws[0].drivers === 3 && ws[0].hours === 24 && ws[1].jobs === 60 && ws[1].factor === 1.5 && ws[1].drivers === 4 && ws[2].jobs === 0 && ws[2].drivers === 0 && no === null && O.weekShift({ days: ['x'], trips: [10], todayTrips: 10, jobs: 5 })[0].drivers === null
     && wk.todayTotal.A === 62 && wk.todayTotal.B === undefined && wk.ags.B[0] === 80 && dx.dispoWeek({}, {}, 'x') === null,
     'Wochen-Schichtplan: 40 Aufträge heute, ×1,5 Fahrten → 60 Aufträge, 4 Fahrer bei 18 je Schicht; ohne Schichtplan keine Fahrerzahl; heute insgesamt = gezählt + Live'); }
+// Überhang nach Terminen als Abholpunkte (9.12.2026, afterPickups + planRebalance afterEvent): Stadion 1,2 km vom Spot, andere Fahrzeuge 500 m daneben
+{
+  const now = Date.UTC(2026, 11, 9, 12), end = now - 3 * 3600e3, V = [48.792, 9.232], spot = [{ cell: 's', rank: 1, lat: 48.7812, lon: 9.232, target: 6, score: 1 }];
+  const atV = Array.from({ length: 10 }, (_, i) => ({ id: `v${i}`, lat: V[0] + (i - 5) * 0.0004, lon: V[1], battery: 80, idleMin: 60 }));
+  const other = Array.from({ length: 6 }, (_, i) => ({ id: `o${i}`, lat: 48.7857, lon: 9.232 + (i - 3) * 0.0003, battery: 80, idleMin: 2000 }));
+  const rows = [[V[0], V[1], 'MHPArena', 'VfB – Lille', end, 20]];
+  const a = O.afterPickups(rows, { now, share: 0.5, vehicles: [...atV, ...other] }), early = O.afterPickups(rows, { now: end + 3600e3, share: 0.5, vehicles: atV });
+  const ex = O.afterPickups(rows, { now, share: 0.5, vehicles: atV, exclude: [{ lat: V[0], lon: V[1] }] }), small = O.afterPickups(rows, { now, share: 0.1, vehicles: atV });
+  const pr = O.planRebalance({ spots: spot, vehicles: [...atV, ...other], model: { cells: new Map() }, depot: { lat: 48.78, lon: 9.2 }, afterEvent: a }), pk = pr.runs.flatMap(r => r.stops).filter(s => s.type === 'pickup');
+  const base = O.planRebalance({ spots: spot, vehicles: [...atV, ...other], model: { cells: new Map() }, depot: { lat: 48.78, lon: 9.2 } }).runs.flatMap(r => r.stops).filter(s => s.type === 'pickup');
+  assert(a.length === 1 && a[0].n === 10 && a[0].vehicles.every(v => atV.includes(v)) && !early.length && !ex.length && !small.length
+    && pk.filter(s => s.afterEvent === 'MHPArena').reduce((x, s) => x + s.count, 0) === 6 && !base.some(s => s.afterEvent) && O.runsCsv(pr.runs, { lat: 48.78, lon: 9.2 }).includes('Überhang nach MHPArena'),
+    `Überhang als Abholpunkt: 10 Fahrzeuge am Stadion (20 × 0,5), erst ab 2 h nach dem Ende, nicht solange Ziel, ab 3; der Spot bekommt die 6 vom Stadion statt der näheren (${pk.map(s => `${s.count}${s.afterEvent ? ' Überhang' : ''}`).join(', ')})`);
+}

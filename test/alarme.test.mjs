@@ -54,7 +54,7 @@ assert(ev2.length === 1 && ev2[0].op === 'Lime', 'Quelle aus: nur die gezählte 
   assert(!AL.detect(s0, AL.snapshot({ latest: lat, events: ev(80) }), { now: 1 }).some(x => x.kind === 'event') && !AL.detect(s0, AL.snapshot({ latest: lat, events: ev(5, 10) }), { now: 1 }).some(x => x.kind === 'event'),
     'genug Fahrzeuge oder kleiner Bedarf (unter 20 Fahrten): kein Alarm');
   const ox = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], opTargets: [['Lime', 0, 17], ['Voi', 5, 24]] }] }), { now: 1 }).find(x => x.kind === 'event');
-  assert(/ Je Anbieter \(Ziel nach Flottenanteil in der Stadt\): Lime 0 von 17, Voi 5 von 24\. Fahrzeuge/.test(ox?.text || ''), `Lücke je Anbieter im Alarm (${ox?.text})`);
+  assert(/ Je Anbieter \(Ziel nach Flottenanteil in der Stadt\): Lime 0 von 17, Voi 5 von 24\. Fahrzeuge/.test(ox?.text || '') && /** @type {any} */ (ox)?.ops?.join() === 'Lime,Voi', `Lücke je Anbieter im Alarm (${ox?.text})`);
   const ix = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], inflow: 70 }] }), { now: 1 }).filter(x => x.kind === 'event');
   const iy = AL.detect(s0, AL.snapshot({ latest: lat, events: [{ ...ev(23, 91)[0], inflow: 30 }] }), { now: 1 }).find(x => x.kind === 'event');
   assert(!ix.length && /stehen 23 verfügbare Fahrzeuge.*, mit den Gästen kommen meist rund 30 dazu;/.test(iy?.text || ''), `Anreise zählt zum Angebot (23 + 70 ≥ 91: kein Alarm; 23 + 30: Alarm mit Hinweis) (${iy?.text})`);
@@ -120,5 +120,11 @@ assert(!empty.includes('<entry>') && empty.includes(`<updated>${new Date(1794500
   const e1 = AL.detect(s0, s1, { now: 10, muniName: (a) => a }), s2 = AL.snapshot({ ...base, dem: AL.demandNow(ser, 12) }), e2 = AL.detect(s1, s2, { now: 11, muniName: (a) => a });
   assert(d10.A?.ist === 300 && d10.A?.plan === 600 && d10.A?.hours === 10 && !d3.A && !d10.C && e1.length === 1 && e1[0].kind === 'demand' && e1[0].ags === 'A' && /−50 %/.test(e1[0].title) && e2.length === 0,
     `Nachfrage-Alarm: A −50 % einmal am Tag, B −8 % nicht, C zu klein, unter 6 Stunden nichts (${e1.map(x => x.title).join('; ')})`); }
+// Feeds je Anbieter (9.12.2026): nur Alarme mit diesem Anbieter (op) oder seiner Lücke bei einer Veranstaltung (ops)
+{ const items = [{ id: 'a', at: 2, ags: '08111000', kind: 'gap', op: 'Voi', title: 'Voi: liefert kaum Fahrzeuge', text: 't', level: 'warn' }, { id: 'b', at: 1, ags: '08111000', kind: 'event', op: 'MHPArena', ops: ['Bolt', 'Voi'], title: 'MHPArena', text: 't', level: 'warn' },
+    { id: 'c', at: 1, ags: '08111000', kind: 'gap', op: 'Lime', title: 'Lime', text: 't', level: 'warn' }];
+  const x = AL.atomFeed({ ags: '08111000', name: 'Stuttgart', op: 'Voi', items, base: 'https://x/', dataBase: 'https://d/', since: 1 }), y = AL.atomFeed({ ags: '08111000', name: 'Stuttgart', op: 'Call a Bike', items, base: 'https://x/', dataBase: 'https://d/', since: 1 });
+  assert(AL.opSlug('Call a Bike') === 'call-a-bike' && AL.opSlug('Tier–Dott ÖPNV') === 'tier-dott-opnv' && (x.match(/<entry>/g) || []).length === 2 && x.includes('Mobility Pulse – Stuttgart: Voi') && x.includes('08111000-op-voi.xml') && !y.includes('<entry>'),
+    'Feed je Anbieter: eigene Ausfälle und Veranstaltungslücken, Name als Kurzform'); }
 console.log(`${bad ? '✗' : '✓'} alarme: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

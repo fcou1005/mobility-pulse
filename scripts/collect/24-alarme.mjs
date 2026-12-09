@@ -1,5 +1,5 @@
 // Sammler, Phase „alarme“ (S5.2, F3): Ereignisse je Gemeinde aus dem Vergleich mit dem vorigen Lauf (lib/pulse-alarme.js) → auflagen/alarme.json
-// und Atom-Feeds feeds/<AGS>.xml (alle Themen) und feeds/<AGS>-<Thema>.xml. Feeds werden nur neu geschrieben, wenn sich ihr Inhalt ändert.
+// und Atom-Feeds feeds/<AGS>.xml (alle Themen), feeds/<AGS>-<Thema>.xml und feeds/<AGS>-op-<Anbieter>.xml (9.12.2026). Feeds werden nur neu geschrieben, wenn sich ihr Inhalt ändert.
 // Optional Push über ntfy (NTFY_TOPIC, z. B. aus einer Repository-Variable im Workflow): höchstens 20 neue Alarme je Lauf.
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -62,10 +62,19 @@ export async function run(ctx) {
       if (existsSync(f) && (await readFile(f, 'utf8')) === xml) continue;
       await writeFile(f, xml); written++;
     }
-    await writeFile(path.join(DATA, 'feeds', 'index.json'), JSON.stringify({ at: since, kinds: AL.KINDS, municipalities: agsList }));
+    // Feeds je Anbieter (9.12.2026): feeds/<AGS>-op-<slug>.xml für Anbieter mit mindestens minFeed Fahrzeugen in der Gemeinde – nur Alarme, die ihn betreffen
+    const opsOf = /** @type {Record<string, Record<string, number>>} */ ({}); for (const [k, g] of Object.entries(latest?.groups || {})) { const [a, op] = k.split('|'); if (op) ((opsOf[a] ??= {})[op] = (opsOf[a][op] || 0) + (g.total || 0)); }
+    const opFeeds = /** @type {Record<string, string[][]>} */ ({});
+    for (const ags of agsList) for (const [op, n] of Object.entries(opsOf[ags] || {}).sort((a, b) => b[1] - a[1])) {
+      if (n < minFeed) continue; (opFeeds[ags] ??= []).push([op, AL.opSlug(op)]);
+      const f = path.join(DATA, 'feeds', `${ags}-op-${AL.opSlug(op)}.xml`), xml = AL.atomFeed({ ags, name: name(ags), op, items: doc.items, base: BASE, dataBase: DATA_BASE, since });
+      if (existsSync(f) && (await readFile(f, 'utf8')) === xml) continue;
+      await writeFile(f, xml); written++;
+    }
+    await writeFile(path.join(DATA, 'feeds', 'index.json'), JSON.stringify({ at: since, kinds: AL.KINDS, municipalities: agsList, operators: opFeeds }));
     // Feeds von Gemeinden, die nicht mehr dazugehören, entfernen – höchstens 600 je Lauf: der Datenstand-Schutz (scripts/data-guard.mjs)
     // bricht ab, wenn ein Lauf weniger als 90 % der bisherigen Dateien hat (rund 13.600 Dateien → Abbau über mehrere Läufe)
-    const keep = new Set(agsList), drop = (await readdir(path.join(DATA, 'feeds'))).filter(f => { const m = /^(\d{8})(?:-[a-z]+)?\.xml$/.exec(f); return m && !keep.has(m[1]); }).sort();
+    const keep = new Set(agsList), drop = (await readdir(path.join(DATA, 'feeds'))).filter(f => { const m = /^(\d{8})(?:-[a-z0-9-]+)?\.xml$/.exec(f); return m && (!keep.has(m[1]) || (f.startsWith(`${m[1]}-op-`) && !opFeeds[m[1]]?.some(r => f === `${m[1]}-op-${r[1]}.xml`))); }).sort(); // dazu Feeds von Anbietern, die weg sind
     for (const f of drop.slice(0, FEED_DROP_MAX)) await rm(path.join(DATA, 'feeds', f));
     if (drop.length) log(`Feeds: ${Math.min(drop.length, FEED_DROP_MAX)} Dateien kleiner Gemeinden entfernt${drop.length > FEED_DROP_MAX ? `, ${drop.length - FEED_DROP_MAX} folgen in den nächsten Läufen` : ''}`);
     if (written) log(`Feeds: ${written} geschrieben (${agsList.length} Gemeinden × ${AL.KINDS.length + 1})`);

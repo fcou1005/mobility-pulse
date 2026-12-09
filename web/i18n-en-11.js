@@ -273,4 +273,12 @@ export default {
   "rep.wrTypeNone": "{type}: no municipality with at least 350 trips in the last complete week.",
   "rep.wrTypeLater": "{type}: this comparison arrives with the next collector run (the weekly report is being extended).",
   "rep.wrSubOp": "Week {kw} ({from} to {to}): {type} – trips per available vehicle and day, all of the operator’s vehicle types, {n} municipalities with at least 350 trips in the week",
+  "sd.feedOpTip": "Only alerts about {op}: delivery gaps, fleet, prices and gaps before events",
+  "ops.evAfterPlan": "{n} of this operator’s vehicles are still there, {k} are pickups in the runs.",
+  "ops.noteAfter": "Surplus after {name}",
+  "fv.evHiTitle": "Learning per venue",
+  "fv.evHiWeek": "Wk {kw}",
+  "fv.evHiCell": "{hit} of {n}",
+  "fv.evHiLim": "{lim}× too few",
+  "fv.evHiFoot": "Per calendar week: measured events and how many were hit (±30 %), how often supply was the limit, below it the factor on demand after that week (from 2 measured events at a venue; at least ×1.30 once supply was the limit twice).",
 };

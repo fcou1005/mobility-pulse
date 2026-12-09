@@ -30,7 +30,7 @@ export async function venueEffect(ctx, { venues, events, prev }) {
     const first = [names[0], ...hourly.keys()].filter(Boolean).sort()[0], span = Math.ceil((now - Date.parse(`${first}T00:00:00Z`)) / 86400e3) + 1;
     // Länder: Spiele ohne Uhrzeit (openfootball) zusätzlich, Fenster 12–23 Uhr, nur für die Wirkung am Stadion (8.12.2026)
     const list = [...CX.eventList({ sport, venues: { venues, events }, curated: cu?.ereignisse || [], now, pastDays: span, aheadDays: 0 }), ...SL.dateOnlyEvents(sport, { now, pastDays: span })].filter(e => (e.endMs ?? 0) < now);
-    const placed = EP.placeEvents(list, { sport, venues: { venues, events } });
+    let placed = EP.placeEvents(list, { sport, venues: { venues, events } });
     if (!placed.length) return { at: now, day: today, radiusM: EP.PLACES.radiusM, tage: [names[0], names[names.length - 1]], fields: EP.EFFECT_FIELDS, orte: {}, namen: {} };
     /** @type {Array<{ day: string, munis: any }>} */ const days = [];
     for (const d of names) {
@@ -41,12 +41,14 @@ export async function venueEffect(ctx, { venues, events, prev }) {
     // Feiertage, die in mindestens der Hälfte der Länder bzw. Regionen gelten, zählen wie Wochenende
     const st = Object.values(cal?.states || {}), hol = new Map(); for (const s of st) for (const [d, k] of Object.entries(s || {})) if (k === 'H') hol.set(d, (hol.get(d) || 0) + 1);
     const holidays = new Set([...hol].filter(([, n]) => n * 2 >= st.length).map(([d]) => d));
+    // Spiele ohne Uhrzeit (Länder): Anstoß aus der Spitze der Abreise schätzen, dann Fenster wie mit Uhrzeit (9.12.2026)
+    const est = EP.estimateKickoffs(placed, hourly, { holidays, beforeMin: CX.SPORT.beforeMin, afterMin: CX.SPORT.afterMin }); placed = est.list;
     const details = /** @type {any[]} */ ([]), orte = EP.venueEffects(placed, days, { holidays, hourly, details }), namen = /** @type {Record<string, string>} */ ({});
     for (const e of placed) if (orte[e.key] && !namen[e.key]) namen[e.key] = e.place;
     // Treffer der Veranstaltungsziele: gemessenes Ergebnis zu den Schätzungen vor dem Termin (auflagen/veranstaltungsziele.json)
     { const zf = path.join(DATA, 'auflagen', 'veranstaltungsziele.json'), zd = await readJson(zf).catch(() => null);
       if (zd?.items?.length) { const items = EP.matchTargets(zd.items, details, today), n = items.filter((x, i) => x.measured && !zd.items[i].measured).length; if (n) { await writeFile(zf, JSON.stringify({ ...zd, items })); log(`Veranstaltungsziele: ${n} Termine abgeglichen`); } } }
-    log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen, ${hourly.size} Tage stündlich (${Date.now() - t0} ms)`);
+    log(`Wirkung je Ort: ${Object.keys(orte).length} Orte aus ${placed.length} Terminen an ${days.length} Tagen, ${hourly.size} Tage stündlich${est.n ? `, ${est.n} Anstoßzeiten geschätzt` : ''} (${Date.now() - t0} ms)`);
     // Abreisekurve je Ort (8.12.2026): wann nach dem Ende die meisten zusätzlichen Fahrten beginnen und wie lange (nur stündliche Tage)
     const kurven = EP.departureCurves(placed, hourly, { holidays }), anreise = EP.arrivalEffects(placed, hourlyEnd, { holidays, hourly }); // Anreise: Fahrtenden vor Beginn
     for (const e of placed) if (kurven[e.key] && !namen[e.key]) namen[e.key] = e.place;

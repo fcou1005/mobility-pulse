@@ -97,7 +97,7 @@ export async function computePlan() {
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
-      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); }],
+      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.afterEv = afterFor(plan); }],
       [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); }],
       [t('ops.runsBatterySwap'), () => { plan.swaps = swapsFor(plan); }],
       [t('ops.runsWorkshop'), () => { plan.workshop = workshopFor(plan); }],
@@ -124,11 +124,13 @@ function scoreFor(p, osm) {
   if (!p.fleet.vehicles.length || p.noDemand) spots.spots = [];
   return spots;
 }
-const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.evSpots || [])], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
+const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.evSpots || [])], afterEvent: p.afterEv || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
 // nur Stationen im Geschäftsgebiet sind Bedarf (19.11.2026, lib/pulse-oepnv-gebiet.js): Pfrondorf oder Kilchberg sind keine Ziele für Tübingens Flotte
 const ptSpotsFor = (p) => (p.noDemand || !p.ptDoc?.jetzt?.rows?.length || !p.fleet.vehicles.length ? [] : O.oepnvSpots(p.ptDoc.jetzt.rows.filter((/** @type {any[]} */ r) => GB.gebietFilter(p.ptDoc).keepId(r[0])), { vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: p.spots.spots.length + 1 }));
 // Veranstaltungs-Ziele (8.12.2026, lib/pulse-ops-extern.js eventSpots): gemessener Mehrbedarf am Ort × Anteil des Anbieters, Termine der nächsten 6 Stunden
 const evSpotsFor = (p) => (p.noDemand || !p.fcVenues?.length ? [] : O.eventSpots(p.fcVenues, { share: p.share, firstRank: p.spots.spots.length + (p.ptSpots?.length || 0) + 1 }));
+// Überhang nach Terminen als Abholpunkte (9.12.2026, lib/pulse-ops-extern.js afterPickups): ab 2 Stunden nach dem Ende, nicht solange der Ort noch Ziel ist
+const afterFor = (p) => (!p.fcAfter?.length ? [] : O.afterPickups(p.fcAfter, { share: p.share, vehicles: p.fleet.vehicles.filter(O.isAvailable), exclude: p.evSpots || [] }));
 const swapsFor = (p) => O.planSwaps({ vehicles: akkuVehicles(p, p.fleet.vehicles.filter(v => !v.reserved)), model: p.model, swapCapacity: p.params.swapCapacity, swapThreshold: p.params.swapThreshold, swapRangeKm: p.params.swapRangeKm, ...p.params.common });
 const workshopFor = (p) => O.planWorkshop({ vehicles: p.fleet.vehicles, workshopCapacity: p.params.van, ...p.params.common });
 const stationFor = (p) => { const sb = p.fleet.stations.length ? O.planStationBalance({ stations: p.fleet.stations, vanCapacity: p.params.van, ...p.params.common }) : null; return sb?.stations ? sb : null; };
@@ -163,7 +165,10 @@ function extNote(p) {
   const clock = (/** @type {number} */ ms) => new Date(ms).toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
   const g = (p.evSpots || []).map((/** @type {any} */ s) => ` ${t('ops.evTarget', { n: X.fmt(s.target), place: X.esc(s.event.place), at: clock(s.event.ready ?? s.event.beginn + 2 * 3600e3), title: X.esc(s.event.title), need: X.fmt(s.event.need) })}${s.event.factor && s.event.factor !== 1 ? ` ${t('ops.evLearned', { f: X.fmt(s.event.factor, 2) })}` : ''}${s.event.inflow > 0 ? ` ${t('ops.evInflow', { n: X.fmt(s.event.inflow) })}` : ''}${s.event.peakMin != null ? ` ${t(s.event.peakMin >= 0 ? 'ops.evPeak' : 'ops.evPeakBefore', { m: X.fmt(Math.abs(s.event.peakMin)), d: X.fmt(s.event.durH, 1), end: clock(s.event.end) })}` : ''}`).join('');
   // Überhang nach dem Termin (8.12.2026, dispo venuesAfter): dort stehen meist mehr Fahrzeuge als danach gebraucht – beim Einsammeln mitnehmen
-  const h = (p.fcAfter || []).map((/** @type {any[]} */ r) => ` ${t('ops.evAfter', { place: X.esc(r[2]), title: X.esc(r[3]), at: clock(r[4]), n: X.fmt(r[5]) })}`).join('');
+  // seit 9.12.2026 als Abholpunkte im Plan (afterPickups), sobald die Abreise vorbei ist; der Satz nennt, wie viele davon in den Touren sind
+  const inRuns = (/** @type {string} */ place) => (p.rebalance?.runs || []).reduce((a, r) => a + r.stops.filter((/** @type {any} */ s) => s.type === 'pickup' && s.afterEvent === place).reduce((b, s) => b + s.count, 0), 0);
+  const h = (p.fcAfter || []).map((/** @type {any[]} */ r) => { const a = (p.afterEv || []).find((/** @type {any} */ x) => x.place === r[2] && x.endMs === r[4]);
+    return ` ${t('ops.evAfter', { place: X.esc(r[2]), title: X.esc(r[3]), at: clock(r[4]), n: X.fmt(r[5]) })}${a ? ` ${t('ops.evAfterPlan', { n: X.fmt(a.n), k: X.fmt(inRuns(r[2])) })}` : ''}`; }).join('');
   return a || b || k || e || g || h ? `.${a}${k}${b}${e}${g}${h}` : '';
 }
 export function planStatus(p) {
@@ -399,7 +404,7 @@ function whyText(s) {
 // Stoppliste: Art, Anzahl, Spot/Station, Priorität mit Rang in der Tour, Grund, Strecke vom Depot bis hierher
 function stopItem(s, r) {
   const f = X.fmt, esc = X.esc, why = whyText(s);
-  const base = `${STOP_LABEL[s.type]} ${f(s.count)}${s.station ? `, ${esc(s.station)} (${esc(s.fill)})` : ''}${s.oepnv ? `, ${t('ops.noteOepnv', { name: esc(s.oepnv) })}` : s.event ? `, ${t('ops.noteEvent', { name: esc(s.event) })}` : s.spotRank ? `, ${t('ops.spot2', { spotRank: s.spotRank, v1: s.need != null ? `, ${t('ops.shortfallNeedFleet', { need: f(s.need), target: f(s.target), have: f(s.have) })}` : '' })}` : ''}`;
+  const base = `${STOP_LABEL[s.type]} ${f(s.count)}${s.station ? `, ${esc(s.station)} (${esc(s.fill)})` : ''}${s.oepnv ? `, ${t('ops.noteOepnv', { name: esc(s.oepnv) })}` : s.event ? `, ${t('ops.noteEvent', { name: esc(s.event) })}` : s.afterEvent ? `, ${t('ops.noteAfter', { name: esc(s.afterEvent) })}` : s.spotRank ? `, ${t('ops.spot2', { spotRank: s.spotRank, v1: s.need != null ? `, ${t('ops.shortfallNeedFleet', { need: f(s.need), target: f(s.target), have: f(s.have) })}` : '' })}` : ''}`;
   if (s.prio == null) return `<li>${base}${s.battery?.length ? `, ${t('ops.battery2', { v0: s.battery.slice(0, 6).join('/') })}` : ''}${s.idleMaxH ? `, ${idleHText(s.idleMaxH)}` : ''}</li>`;
   const all = s.count > 1 && s.battery?.length > 1 ? `, ${t('ops.battery2', { v0: s.battery.slice(0, 6).join('/') })}` : '';
   const pr = t('ops.stopPrio', { prio: f(s.prio, 2), rank: s.rank, n: r.stops.length });

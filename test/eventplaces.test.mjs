@@ -164,3 +164,16 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
     events: [['a', 'Kölner Haie – Krefeld', b, 'Q1', null, null, null, 0], ['b', 'Konzert', b, 'Q2', null, null, null, 0]], wirkung: { orte: {}, anreise: { Q1: [3, 50, 22, null, []], Q2: [2, 10, 4, null, []] } } }));
   const V = await venuesAfter({ DATA, now, log: () => {} }), V2 = await venuesAfter({ DATA, now: now + 13 * 3600e3, log: () => {} });
   assert(V['05315000']?.length === 1 && V['05315000'][0][2] === 'Lanxess Arena' && V['05315000'][0][5] === 22 && !Object.keys(V2).length, `Überhang nach dem Termin nur bis 12 h danach und ab 10 Fahrzeugen (${JSON.stringify(V)})`); }
+// Anstoß für Spiele ohne Uhrzeit schätzen (9.12.2026): Spitze der Abreise 17–18 Uhr → Anstoß 15:30, Fenster wie mit Uhrzeit
+{ const base = Array.from({ length: 24 }, () => 4), hourly = new Map(); for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) hourly.set(d, { V1: base.slice() });
+  const a = base.slice(); a[17] = 40; a[18] = 12; hourly.set('2026-12-09', { V1: a }); const b12 = Date.UTC(2026, 11, 9, 11);
+  const e = { key: 'club:Q1', vid: 'V1', von: '2026-12-09T12:00', bis: '2026-12-09T23:00', beginn: b12, endMs: b12 + 11 * 3600e3, place: 'Mestalla', dateOnly: true };
+  const R = EP.estimateKickoffs([e, { ...e, vid: 'V2' }], hourly, { beforeMin: 60, afterMin: 180 });
+  assert(R.n === 1 && R.list[0].estKick === '15:30' && R.list[0].von === '2026-12-09T14:00' && R.list[0].bis === '2026-12-09T18:30' && R.list[0].beginn === b12 + 210 * 60e3 && R.list[0].dateOnly && R.list[1] === R.list[1],
+    `Anstoß 15:30 geschätzt, Fenster 14:00–18:30 (${JSON.stringify(R.list[0])})`);
+  const flat = EP.estimateKickoffs([{ ...e, von: '2026-12-02T12:00' }], hourly); assert(flat.n === 0, 'ohne erkennbare Spitze keine Schätzung'); }
+// Lernverlauf je Ort (9.12.2026, targetHistory): Woche 48 zwei Termine (1 getroffen, 1 zu knapp), Woche 49 noch einmal zu knapp → Faktor 0,78 → 1,30
+{ const mk = (pk, day, need, extra, lim) => ({ pk, place: pk, ags: 'A', day, beginn: Date.parse(`${day}T18:00:00Z`), need, needBase: need, measured: { extra, limited: !!lim } });
+  const H = EP.targetHistory([mk('X', '2026-11-24', 40, 42), mk('X', '2026-11-28', 40, 20, 1), mk('X', '2026-12-02', 40, 30, 1), mk('Y', '2026-12-03', 20, 25), { pk: 'Z', need: 5 }]), x = H.rows[0];
+  assert(H.weeks.join() === '2026-W48,2026-W49' && x.pk === 'X' && x.n === 3 && x.cells['2026-W48'].hit === 1 && x.cells['2026-W48'].lim === 1 && x.cells['2026-W48'].f === 0.78 && x.cells['2026-W49'].f === 1.3 && H.rows[1].cells['2026-W49'].f === null && H.rows.length === 2
+    && EP.targetHistory([mk('X', '2026-12-02', 40, 40)], { weeks: 1 }).weeks.length === 1, `Lernverlauf: KW 48 1 von 2, Faktor ×0,78, KW 49 zweimal zu knapp → ×1,30; ungemessene zählen nicht`); }

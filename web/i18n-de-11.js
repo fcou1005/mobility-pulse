@@ -273,4 +273,12 @@ export default {
   "rep.wrTypeNone": "{type}: keine Gemeinde mit mindestens 350 Fahrten in der letzten vollständigen Woche.",
   "rep.wrTypeLater": "{type}: dieser Vergleich kommt mit dem nächsten Lauf des Sammlers (Wochenbericht wird ergänzt).",
   "rep.wrSubOp": "KW {kw} ({from} bis {to}): {type} – Fahrten je verfügbares Fahrzeug und Tag, alle Fahrzeugarten des Anbieters, {n} Gemeinden mit mindestens 350 Fahrten in der Woche",
+  "sd.feedOpTip": "Nur Alarme zu {op}: Lieferlücken, Flotte, Preise und Lücken vor Veranstaltungen",
+  "ops.evAfterPlan": "Davon stehen {n} Fahrzeuge dieses Anbieters noch dort, {k} sind als Abholung in den Touren.",
+  "ops.noteAfter": "Überhang nach {name}",
+  "fv.evHiTitle": "Lernverlauf je Ort",
+  "fv.evHiWeek": "KW {kw}",
+  "fv.evHiCell": "{hit} von {n}",
+  "fv.evHiLim": "{lim}× zu knapp",
+  "fv.evHiFoot": "Je Kalenderwoche: gemessene Termine und davon getroffen (±30 %), wie oft das Angebot die Grenze war, darunter der Faktor auf den Bedarf nach dieser Woche (ab 2 gemessenen Terminen eines Orts; ab zweimal zu knapp mindestens ×1,30).",
 };
