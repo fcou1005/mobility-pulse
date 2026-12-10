@@ -591,4 +591,6 @@ export default {
   "app.dataPartlyDelayed": "Daten teils verzögert",
   "app.dataIncomplete": "Daten lückenhaft",
   "app.noSources": "keine Quellen",
+  "html.srcFrozen": "Eingefroren",
+  "html.srcInventory": "Bestandsliste",
 };

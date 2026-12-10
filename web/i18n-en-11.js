@@ -302,4 +302,11 @@ export default {
   "ops.shiftWaitLater": "{d} waits {m} min before the first job until {at} – the shift can start that much later.",
   "ops.shiftWaitIdle": "{d} waits {m} min before {at} – room for more jobs (recalculate with more spots or higher demand).",
   "app.inventoryOnly": "{n} from inventory lists without live availability (not counted as available)",
+  "ops.shiftLaterBtn": "Plan shift from {at}",
+  "ops.shiftLaterTip": "Sets the shift start to this time (end unchanged) and recalculates the plan; the other drivers then start later too.",
+  "app.srcFrozen": "frozen for {h} h",
+  "app.srcFrozenTip": "The same vehicles at the same places despite a fresh timestamp – they are not counted until the content changes.",
+  "app.srcInventory": "Inventory list",
+  "app.srcInventoryTip": "Vehicles at stations, content unchanged: probably without live availability – counted in the fleet, not as available.",
+  "fv.evKickSkip": "Not estimated at venues whose own check was below the threshold: {list}.",
 };

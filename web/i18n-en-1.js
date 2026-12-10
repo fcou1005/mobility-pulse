@@ -591,4 +591,6 @@ export default {
   "app.noSources": "no sources",
   "app.noData2": "no data",
   "app.anomaly": "anomaly",
+  "html.srcFrozen": "Frozen",
+  "html.srcInventory": "Inventory list",
 };

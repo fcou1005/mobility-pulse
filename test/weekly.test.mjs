@@ -95,3 +95,11 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   assert(it.length === 4 && v.op === 'Voi' && v.kind === 'woche' && v.title === 'Voi in Stuttgart, KW 49 (30.11. bis 06.12.)' && v.text.startsWith('Fahrten: 18.856 (+5 %), Anteil 38 % aller Fahrten in Stuttgart (Rang 1 von 4).')
     && v.text.includes('Je verfügbares Fahrzeug und Tag 2,1 (Vorwoche 1,9), Rang 2 von 3; Flotte im Mittel ≈ 1.250 Fahrzeuge') && d.text.includes('Rang 1 von 3') && !it[2].text.includes('je verfügbares') && !short[0].text.includes('(+5 %)'),
     `Wochen-Eintrag je Anbieter: ${v.text.replace('\n', ' / ')}`); }
+// Zuverlässigkeit der Feeds (10.12.2026, feedReliability): Anteil verfügbarer Läufe je Anbieter über seine Quellen, auch ohne aktuelle Gemeinden (coverage)
+{ const week = { von: '2026-11-30', bis: '2026-12-06' }, d = (/** @type {number[][]} */ rows) => ({ d: Object.fromEntries(rows.map((r, i) => [`2026-12-0${i + 1}`, r])) });
+  const ledgers = [{ sources: { voi: d(Array(6).fill([72, 72, 0])), lime: d([[72, 72, 0], [72, 48, 24], [72, 72, 0], [72, 72, 0], [72, 72, 0], [72, 72, 0]]), stella: d(Array(6).fill([72, 0, 0])), dup: d(Array(6).fill([72, 0, 72])) } }];
+  const F = W.feedReliability({ ledgers, srcAgs: { voi: ['A'], lime: ['A'], stella: ['A'], dup: ['A'], other: ['B'] }, ops: { voi: 'Voi', lime: 'Lime', stella: 'stella' }, ags: 'A', week });
+  const fig = { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 3000, 3000], ['Lime', 2000, 2000]], perVeh: null }, tx = W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: F })?.text || '';
+  assert(JSON.stringify(F) === '[["stella",0,144],["Lime",0.944,8],["Voi",1,0]]' && tx.includes('Feeds: stella lieferte in 0 % der Läufe (rund 144 Stunden aus), Lime lieferte in 94 % der Läufe (rund 8 Stunden aus); der übrige durchgehend.')
+    && W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: [['Voi', 1, 0]] })?.text.includes('Feed Voi: durchgehend.') && W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: [['Voi', 1, 0], ['Lime', 0.995, 1]] })?.text.includes('Feeds: alle 2 Anbieter durchgehend.'),
+    `Feed-Zuverlässigkeit: ${JSON.stringify(F)}`); }

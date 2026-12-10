@@ -45,7 +45,9 @@ function ensurePanels() {
   $('#ops-soll-band').addEventListener('change', renderSoll);
   $('#ops-soll-spots').addEventListener('click', () => SH.soll && download(`soll_${slug()}_band${SH.soll.band}.csv`, O.sollSpotsCsv(SH.soll, { name: lang() === 'en' ? 'Target' : 'Soll' }), 'text/csv'));
   $('#ops-soll-csv').addEventListener('click', () => SH.soll && download(`soll_auswertung_${slug()}_band${SH.soll.band}.csv`, O.sollCsv(SH.soll, { lang: lang() }), 'text/csv'));
-  $('#ops-shift-out').addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-shift-driver]'); if (b) openDriver(shiftTour(b.getAttribute('data-shift-driver'))); });
+  $('#ops-shift-out').addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-shift-driver]'); if (b) openDriver(shiftTour(b.getAttribute('data-shift-driver')));
+    // später beginnen (10.12.2026): Beginn um die Wartezeit verschieben (Ende bleibt) und neu rechnen
+    const l = /** @type {HTMLElement} */ (e.target).closest('[data-shift-later]'); if (l) { const i = /** @type {HTMLInputElement} */ ($('#ops-shift-from')); i.value = hm(minOf(i.value, 360) + +(l.getAttribute('data-shift-later') || 0)); runShift(); } });
   $('#ops-runs')?.addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-driver]'); if (!b) return; e.stopPropagation(); const r = allRuns().find(x => x.id === b.getAttribute('data-driver')); if (r) openDriver(runTour(r)); });
   $('#ops-driver-close').addEventListener('click', () => /** @type {HTMLDialogElement} */ ($('#ops-driver-dlg')).close());
   $('#ops-driver-copy').addEventListener('click', async () => { const i = /** @type {HTMLInputElement} */ ($('#ops-driver-url')); try { await navigator.clipboard.writeText(i.value); X.notice?.(t('ops.driverCopied')); } catch { i.select(); } });
@@ -123,8 +125,9 @@ function runShift() {
     for (const d of sp.drivers) { const st = d.stops.find(x => x.job === j.id); if (st) return `${to}, ${t('ops.shiftAfterPlanned', { d: esc(d.id), at: hm(st.eta) })}`; } return `${to}, ${t('ops.shiftAfterUnplanned')}`; };
   const pre = timed.length ? `<p class="small">${t('ops.shiftAfterSoon', { list: timed.map(j => t('ops.shiftAfterSoonOne', { at: hm(j.notBefore), place: esc(j.p.afterEvent), n: f(j.count), where: where(j) })).join('; ') })}</p>` : '';
   // lange Wartezeit (10.12.2026, shiftWaitHints): später beginnen oder Leerlauf für weitere Aufträge
-  const wh = O.shiftWaitHints(sp).map(h => t(h.later ? 'ops.shiftWaitLater' : 'ops.shiftWaitIdle', { d: esc(h.driver), m: f(h.wait), at: hm(h.at) })).join(' ');
-  out.innerHTML = `<p>${head}${warn}</p>${pre}${wh ? `<p class="small">${wh}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
+  const hints = O.shiftWaitHints(sp), wh = hints.map(h => t(h.later ? 'ops.shiftWaitLater' : 'ops.shiftWaitIdle', { d: esc(h.driver), m: f(h.wait), at: hm(h.at) })).join(' ');
+  const lat = hints.filter(h => h.later).map(h => Math.floor(h.wait / 5) * 5), shift = lat.length ? Math.min(...lat) : 0; // auf 5 min abgerundet; bei mehreren Fahrern die kleinste
+  out.innerHTML = `<p>${head}${warn}</p>${pre}${wh ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;
   renderWeekShift().catch(e => console.error(e));

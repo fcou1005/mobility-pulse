@@ -302,4 +302,11 @@ export default {
   "ops.shiftWaitLater": "{d} wartet vor dem ersten Auftrag {m} min bis {at} – die Schicht kann so viel später beginnen.",
   "ops.shiftWaitIdle": "{d} wartet vor {at} {m} min – Platz für weitere Aufträge (Plan mit mehr Spots oder höherem Bedarf neu berechnen).",
   "app.inventoryOnly": "{n} aus Bestandslisten ohne Live-Verfügbarkeit (nicht als verfügbar gezählt)",
+  "ops.shiftLaterBtn": "Schicht ab {at} rechnen",
+  "ops.shiftLaterTip": "Setzt den Schichtbeginn auf diese Uhrzeit (Ende bleibt) und rechnet den Schichtplan neu; die anderen Fahrer beginnen dann ebenfalls später.",
+  "app.srcFrozen": "eingefroren seit {h} h",
+  "app.srcFrozenTip": "Dieselben Fahrzeuge an denselben Stellen trotz frischem Zeitstempel – die Fahrzeuge zählen nicht, bis sich der Inhalt ändert.",
+  "app.srcInventory": "Bestandsliste",
+  "app.srcInventoryTip": "Fahrzeuge an Stationen, Inhalt unverändert: vermutlich ohne Live-Verfügbarkeit – im Bestand, nicht als verfügbar gezählt.",
+  "fv.evKickSkip": "Nicht geschätzt an Orten, deren eigene Prüfung unter der Hürde lag: {list}.",
 };

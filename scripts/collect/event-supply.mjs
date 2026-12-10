@@ -26,7 +26,7 @@ export async function upcomingSupply(ctx) {
       const w = eff[e.key], L = fac[e.key]; if (!w || seen.has(e.key) || e.beginn - now > (EVENT.leadH + (L?.earlierH || 0)) * 3600e3) continue; seen.add(e.key);
       const s = EP.supplyNear(e, ctx.allVehicles || [], { stations: ctx.allStations || [] }), needBase = Math.max(0, Math.round(w[3] - w[4]));
       out.push({ key: `${e.key}|${e.beginn}`, pk: e.key, ags: e.ags[0], place: e.place, title: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), beginn: e.beginn, endMs: e.endMs ?? e.beginn + 4 * 3600e3,
-        bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.round(needBase * (L?.f ?? 1)), needBase, ist: w[3], base: w[4], ...(L ? { learned: L } : {}), ...(vd.wirkung.kurven?.[e.key] ? { curve: vd.wirkung.kurven[e.key].slice(0, 3) } : {}), ...(vd.wirkung.anreise?.[e.key]?.[1] > 0 ? { inflow: vd.wirkung.anreise[e.key][1] } : {}) });
+        bis: String(e.bis || '').slice(11, 16), lat: e.lat, lon: e.lon, avail: s.n, ops: s.ops, need: Math.round(needBase * (L?.f ?? 1)), needBase, ist: w[3], base: w[4], ...(L ? { learned: L } : {}), ...(vd.wirkung.anreise?.[e.key]?.[2] >= EP.OVERHANG_MIN ? { ov: vd.wirkung.anreise[e.key][2] } : {}), ...(vd.wirkung.kurven?.[e.key] ? { curve: vd.wirkung.kurven[e.key].slice(0, 3) } : {}), ...(vd.wirkung.anreise?.[e.key]?.[1] > 0 ? { inflow: vd.wirkung.anreise[e.key][1] } : {}) });
       const x = /** @type {any} */ (out[out.length - 1]), og = EP.opTargets(x, ctx.latest?.municipalities?.[x.ags]?.operators); if (og.length) x.opTargets = og; // je Anbieter (8.12.2026)
     }
     return out;
@@ -82,9 +82,9 @@ export async function venuesAfter(ctx, backH = 12) {
 
 /**
  * Protokoll der Veranstaltungsziele (auflagen/veranstaltungsziele.json, 8.12.2026): je Termin Bedarf und Fahrzeuge im Umkreis vor Beginn;
- * den Abgleich mit dem Ergebnis trägt die Phase sport-termine nach (venue-effect.mjs). alarmed = Termine (Ort|Beginn) mit Alarm in diesem Lauf;
+ * den Abgleich mit dem Ergebnis trägt die Phase sport-termine nach (venue-effect.mjs), den vorgemerkten Überhang misst overhangChecks nach. alarmed = Termine (Ort|Beginn) mit Alarm in diesem Lauf;
  * Rückgabe die Ergebnis-Meldungen gemeldeter Termine, die jetzt gemessen sind (targetResults).
- * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {any[]} supply @param {{ alarmed?: Set<string>|null }} [o]
+ * @param {{ DATA: string, now: number, allVehicles?: any[], allStations?: any[], log: (s: string) => void }} ctx @param {any[]} supply @param {{ alarmed?: Set<string>|null }} [o]
  */
 export async function recordTargets(ctx, supply, { alarmed = null } = /** @type {{ alarmed?: Set<string>|null }} */ ({})) {
   const f = path.join(ctx.DATA, 'auflagen', 'veranstaltungsziele.json');
@@ -94,6 +94,8 @@ export async function recordTargets(ctx, supply, { alarmed = null } = /** @type 
     const R = EP.targetResults(items, { now: ctx.now }); items = R.items;
     // dreimal in Folge vom Angebot begrenzt (9.12.2026): Alarm an die Anbieter mit der größten Lücke
     const S = EP.targetStreaks(items, { now: ctx.now }); items = S.items; R.results.push(...S.results);
+    // Überhang nachmessen (10.12.2026): 2–6 h nach dem Ende die verfügbaren Fahrzeuge im Umkreis gegen den Stand vor Beginn
+    const O = EP.overhangChecks(items, { now: ctx.now, vehicles: ctx.allVehicles || [], stations: ctx.allStations || [] }); items = O.items; R.results.push(...O.results);
     if (!supply?.length && !R.results.length) return [];
     for (const e of supply || []) items = EP.recordTarget(items, e, { now: ctx.now, day: dayOf(e.beginn), pk: e.pk, alarmed });
     await mkdir(path.dirname(f), { recursive: true });

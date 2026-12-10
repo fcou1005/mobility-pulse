@@ -32,13 +32,18 @@ export async function weeklyReport(ctx, { agsList, name, items, topic = null, pu
     let allEv = /** @type {any[]} */ ([]), evs = /** @type {any[]} */ ([]);
     try { allEv = CX.eventList({ sport: sp, venues: vd, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: 7 }).filter(e => (e.endMs ?? 0) >= now); evs = EP.placeEvents(allEv, { sport: sp, venues: vd }); } catch { /* ohne Termine */ }
     const tag = (/** @type {any} */ e) => new Intl.DateTimeFormat('de-DE', { weekday: 'short', ...(e.noTime ? {} : { hour: '2-digit', minute: '2-digit' }), timeZone: ZONE }).format(e.beginn);
+    // Zuverlässigkeit der Feeds (10.12.2026): Jahresbuch der Woche (beide Jahre beim Jahreswechsel), zuletzt bekannte Gemeinden je Quelle (coverage.json)
+    const years = [...new Set([week.von.slice(0, 4), week.bis.slice(0, 4)])], ledgers = await Promise.all(years.map(y => rd(path.join(DATA, 'auflagen', `verfuegbarkeit-${y}.json`)).catch(() => null)));
+    const [cov, lat] = await Promise.all(['coverage.json', 'latest.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
+    const srcOps = /** @type {Record<string, string>} */ ({}); for (const r of lat?.sources || []) if (!r.candidate && !['duplicate', 'retired'].includes(r.status) && r.operator) srcOps[r.id] = r.operator;
     const eff = vd?.wirkung?.orte || {}, out = /** @type {Record<string, any>} */ ({});
     for (const ags of agsList) {
       const fig = W.weekFigures(sum, ags, week); if (!(fig.trips >= W.WEEKLY.minTrips)) continue;
       const said = new Set(); // gemessene Wirkung je Ort nur beim ersten Termin dort
       const mine = evs.filter(e => e.ags.includes(ags)).sort((a, b) => (b.cap || 0) - (a.cap || 0) || a.beginn - b.beginn).slice(0, W.WEEKLY.maxEvents).map(e => ({ titel: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), ort: e.place, cap: e.cap, tag: tag(e), wirkung: eff[e.key] && !said.has(e.key) && said.add(e.key) ? EP.effectText(eff[e.key][1], (n) => new Intl.NumberFormat('de-DE').format(n)) : null }));
-      const b = W.weeklyText({ name: name(ags), week, fig, alarms: al[ags] || {}, events: mine, nextCount: allEv.filter(e => e.ags.includes(ags)).length, targets: EP.targetSummary(zt?.items, ags, week.von, week.bis) });
-      if (b) out[ags] = { ...b, fahrten: fig.trips, vorwoche: fig.prevTrips, tage: fig.days, tageVorwoche: fig.prevDays, jeFahrzeug: fig.perVeh == null ? null : +fig.perVeh.toFixed(2), anbieter: fig.ops.slice(0, 6), alarme: al[ags] || {} };
+      const feeds = W.feedReliability({ ledgers, srcAgs: cov?.sourceAgs || null, ops: srcOps, ags, week });
+      const b = W.weeklyText({ name: name(ags), week, fig, alarms: al[ags] || {}, events: mine, nextCount: allEv.filter(e => e.ags.includes(ags)).length, targets: EP.targetSummary(zt?.items, ags, week.von, week.bis), feeds });
+      if (b) out[ags] = { ...b, feeds, fahrten: fig.trips, vorwoche: fig.prevTrips, tage: fig.days, tageVorwoche: fig.prevDays, jeFahrzeug: fig.perVeh == null ? null : +fig.perVeh.toFixed(2), anbieter: fig.ops.slice(0, 6), alarme: al[ags] || {} };
     }
     const doc = { version: 1, at: now, woche: { key: week.key, kw: week.kw, von: week.von, bis: week.bis }, hinweis: 'Wochenbericht je Gemeinde (lib/pulse-weekly.js): Fahrten aus events/daily-summary.json, Alarme aus auflagen/alarme.json, Termine aus veranstaltungen.json/sport.json/ereignisse.json; verlauf je Gemeinde [Woche, KW, Montag, Fahrten, je Fahrzeug und Tag], verlaufArt dasselbe je Fahrzeugart, verlaufOp je Anbieter; archiv = letzte Berichte für feeds/<AGS>-woche.xml', gemeinden: out, verlauf: prev?.verlauf || {}, verlaufArt: prev?.verlaufArt || {}, verlaufOp: prev?.verlaufOp || {}, archiv: prev?.archiv || {} };
     await historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, sum });
