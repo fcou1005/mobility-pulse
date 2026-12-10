@@ -97,7 +97,7 @@ export async function computePlan() {
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
-      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share }); }],
+      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share, op: plan.op }); }],
       [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); }],
       [t('ops.runsBatterySwap'), () => { plan.swaps = swapsFor(plan); }],
       [t('ops.runsWorkshop'), () => { plan.workshop = workshopFor(plan); }],
@@ -130,7 +130,7 @@ const ptSpotsFor = (p) => (p.noDemand || !p.ptDoc?.jetzt?.rows?.length || !p.fle
 // Veranstaltungs-Ziele (8.12.2026, lib/pulse-ops-extern.js eventSpots): gemessener Mehrbedarf am Ort × Anteil des Anbieters, Termine der nächsten 6 Stunden
 const evSpotsFor = (p) => (p.noDemand || !p.fcVenues?.length ? [] : O.eventSpots(p.fcVenues, { share: p.share, firstRank: p.spots.spots.length + (p.ptSpots?.length || 0) + 1 }));
 // Überhang nach Terminen als Abholpunkte (9.12.2026, lib/pulse-ops-extern.js afterPickups): ab 2 Stunden nach dem Ende, nicht solange der Ort noch Ziel ist
-const afterFor = (p) => (!p.fcAfter?.length ? [] : O.afterPickups(p.fcAfter, { share: p.share, vehicles: p.fleet.vehicles.filter(O.isAvailable), exclude: p.evSpots || [] }));
+const afterFor = (p) => (!p.fcAfter?.length ? [] : O.afterPickups(p.fcAfter, { share: p.share, op: p.op, vehicles: p.fleet.vehicles.filter(O.isAvailable), exclude: p.evSpots || [] }));
 const swapsFor = (p) => O.planSwaps({ vehicles: akkuVehicles(p, p.fleet.vehicles.filter(v => !v.reserved)), model: p.model, swapCapacity: p.params.swapCapacity, swapThreshold: p.params.swapThreshold, swapRangeKm: p.params.swapRangeKm, ...p.params.common });
 const workshopFor = (p) => O.planWorkshop({ vehicles: p.fleet.vehicles, workshopCapacity: p.params.van, ...p.params.common });
 const stationFor = (p) => { const sb = p.fleet.stations.length ? O.planStationBalance({ stations: p.fleet.stations, vanCapacity: p.params.van, ...p.params.common }) : null; return sb?.stations ? sb : null; };

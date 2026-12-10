@@ -862,3 +862,23 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
 { const depot = { lat: 48.78, lon: 9.18 }, j = { id: 'L1', kind: 'swap', run: 'idle', count: 1, prio: -1, onlyDriver: 1, p: { lat: 48.781, lon: 9.181, type: 'swap' } };
   const sp = O.planShift([j], { drivers: 2, depot });
   assert(sp.drivers[1].jobs === 1 && sp.drivers[0].jobs === 0, 'onlyDriver: Auftrag nur beim angegebenen Fahrer (Leerlauf füllen)'); }
+// Leerlauf auch mit Umsetzen (11.12.2026): planRebalance gibt Umsetzungen ohne Tour als spare zurück; idleFill nimmt sie (halber Mehraufwand) vor
+// den Tauschen, nur beim wartenden Fahrer; schon eingeplante Umsetzungen (jobs) nicht noch einmal
+{
+  const one = O.planRebalance({ spots: sp.spots, vehicles: fleet, model: m, share: 0.5, depot, vanCapacity: 2, maxRuns: 1 });
+  assert(one.runs.length === 1 && one.spare.length === one.unplanned && one.spare.length > 0 && one.spare.every(x => x.to && Number.isFinite(x.to.lat) && x.need > 0), `Umsetzungen ohne Tour als spare: ${one.spare.length}`);
+  const depot2 = { lat: 48.78, lon: 9.18 }, tj = O.afterJobs([{ place: 'MHPArena', title: 'x', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }], { minOf: (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, startMin: 22 * 60, endMin: 30 * 60 });
+  const mv = { id: 'J1', kind: 'move', run: 'R1', count: 2, prio: 3, p: { lat: 48.77, lon: 9.17, type: 'pickup' }, d: { lat: 48.775, lon: 9.175, type: 'drop' } }, jobs = [mv, ...tj];
+  const spare = [{ lat: 48.784, lon: 9.198, need: 2, to: { lat: 48.787, lon: 9.21, rank: 4 } }, { lat: 48.77, lon: 9.17, need: 1, to: { lat: 48.776, lon: 9.176, rank: 5 } }, { lat: 48.14, lon: 11.58, need: 3, to: { lat: 48.15, lon: 11.57, rank: 6 } }];
+  const s1 = O.planShift(jobs, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot: depot2 }), F = O.idleFill(s1, [{ id: 'a', lat: 48.785, lon: 9.2, battery: 12 }], { moves: spare, jobs }), add = F.flatMap(f => f.jobs);
+  const s2 = O.planShift([...jobs, ...add], { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot: depot2 });
+  assert(F.length === 1 && F[0].moves === 1 && F[0].swaps === 1 && add[0].kind === 'move' && add[0].d.spotRank === 4 && add[0].onlyDriver === 0 && !s2.unplanned.length && s2.drivers[0].waitMin < s1.drivers[0].waitMin,
+    `Leerlauf mit Umsetzen: ${F[0]?.moves} Umsetzung(en), ${F[0]?.swaps} Tausch, Warten ${s1.drivers[0].waitMin} → ${s2.drivers[0].waitMin} min`);
+}
+// Fahrer sparen (11.12.2026, fewerDrivers): ab der Zahl der Fahrer mit Aufträgen je einer weniger, solange nicht mehr liegen bleibt; höchstens 2 Läufe
+{ const depot = { lat: 48.78, lon: 9.18 }, few = Array.from({ length: 4 }, (_, i) => ({ id: `J${i}`, kind: 'swap', run: 'S1', count: 1, prio: 1, p: { lat: 48.78 + i * 0.002, lon: 9.18, type: 'swap' } }));
+  const many = Array.from({ length: 60 }, (_, i) => ({ id: `M${i}`, kind: 'move', run: 'R1', count: 1, prio: 1, p: { lat: 48.70 + (i % 10) * 0.02, lon: 9.05 + Math.floor(i / 10) * 0.05, type: 'pickup' }, d: { lat: 48.85 - (i % 7) * 0.02, lon: 9.3 - (i % 5) * 0.05, type: 'drop' } }));
+  const o = { startMin: 6 * 60, endMin: 14 * 60, depot }, s6 = O.planShift(few, { ...o, drivers: 6 }), r6 = O.fewerDrivers(few, o, s6), s1 = O.planShift(few, { ...o, drivers: 1 });
+  const s2 = O.planShift(many, { ...o, drivers: 2 }), r2 = O.fewerDrivers(many, o, s2);
+  assert(r6?.drivers === s6.drivers.filter(d => d.jobs > 0).length - 1 && !r6.sp.unplanned.length && O.fewerDrivers(few, o, s1) === null && r2 === null && s2.unplanned.length > 0,
+    `Fahrer sparen: 6 (davon mit Aufträgen ${s6.drivers.filter(d => d.jobs > 0).length}) → ${r6?.drivers} (höchstens 2 Läufe), 2 Fahrer bei 60 Umsetzungen → ${r2?.drivers ?? 'keiner weniger'} (liegen lassen ${s2.unplanned.length})`); }

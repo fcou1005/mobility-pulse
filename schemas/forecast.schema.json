@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.26",
+ "x-version": "1.27",
  "$defs": {
   "latest": {
    "type": "object",
@@ -446,13 +446,13 @@
     },
     "venues": {
      "type": "object",
-     "description": "Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als [lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie]; lib/pulse-ops-extern.js eventSpots. Seit 1.22 als 7. Wert der Faktor aus den Treffern früherer Ziele (lib/pulse-event-places.js targetFactors, 1 = ungelernt), im Mehrbedarf schon enthalten. Seit 1.23 dazu Ende (UTC ms oder null), Spitze der Abreise in Minuten nach dem Ende und Dauer in Stunden (veranstaltungen.json wirkung.kurven, sonst null) – die Disposition setzt daraus die Uhrzeit (lib/pulse-ops-extern.js eventReadyAt). Seit 1.24 als 11. Wert die Anreise (zusätzliche Fahrtenden vor Beginn, veranstaltungen.json wirkung.anreise, sonst 0) – Ziel der Disposition = (Mehrbedarf − Anreise) × Anteil Seit 1.26 (9.12.2026) als 12. Wert der Überhang am Ort (wirkung.anreise, ab 10 Fahrzeugen, sonst null): die Disposition merkt die Abholung ab Ende + 2 h vor. Seit 11.12.2026 × gelernter Faktor aus den Nachmessungen (auflagen/veranstaltungsziele.json after), null, wo die letzten 3 Nachmessungen „unnötig“ ergaben.",
-     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 12 } }
+     "description": "Seit 1.21 (8.12.2026): Veranstaltungs-Ziele der Disposition je Gemeinde – Orte mit Termin in den nächsten 8 Stunden und gemessener Wirkung (veranstaltungen.json wirkung) als [lat, lon, Ort, Titel, Beginn UTC ms, Mehrbedarf = gemessene Fahrtbeginne im Fenster minus Grundlinie]; lib/pulse-ops-extern.js eventSpots. Seit 1.22 als 7. Wert der Faktor aus den Treffern früherer Ziele (lib/pulse-event-places.js targetFactors, 1 = ungelernt), im Mehrbedarf schon enthalten. Seit 1.23 dazu Ende (UTC ms oder null), Spitze der Abreise in Minuten nach dem Ende und Dauer in Stunden (veranstaltungen.json wirkung.kurven, sonst null) – die Disposition setzt daraus die Uhrzeit (lib/pulse-ops-extern.js eventReadyAt). Seit 1.24 als 11. Wert die Anreise (zusätzliche Fahrtenden vor Beginn, veranstaltungen.json wirkung.anreise, sonst 0) – Ziel der Disposition = (Mehrbedarf − Anreise) × Anteil Seit 1.26 (9.12.2026) als 12. Wert der Überhang am Ort (wirkung.anreise, ab 10 Fahrzeugen, sonst null): die Disposition merkt die Abholung ab Ende + 2 h vor. Seit 11.12.2026 × gelernter Faktor aus den Nachmessungen (auflagen/veranstaltungsziele.json after), null, wo die letzten 3 Nachmessungen „unnötig“ ergaben. Seit 1.27 (11.12.2026) als 13. Wert der gelernte Anteil je Anbieter am Überhang ({ Anbieter: Anteil }, lib/pulse-event-places.js overhangOpShares, sonst null) – die Disposition teilt den Überhang danach statt nach Flottengröße.",
+     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 13 } }
     },
     "venuesAfter": {
      "type": "object",
-     "description": "Seit 1.25 (8.12.2026): Termine, die in den letzten 12 Stunden geendet haben, an Orten mit Überhang (meist mehr Fahrzeuge angekommen als danach abgefahren, veranstaltungen.json wirkung.anreise, ab 10) je AGS: [lat, lon, Ort, Titel, Ende UTC ms, Überhang] – die Disposition erinnert ans Einsammeln. Seit 11.12.2026 Überhang × gelernter Faktor (wie venues), Orte ohne Vormerkung fehlen.",
-     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 6 } }
+     "description": "Seit 1.25 (8.12.2026): Termine, die in den letzten 12 Stunden geendet haben, an Orten mit Überhang (meist mehr Fahrzeuge angekommen als danach abgefahren, veranstaltungen.json wirkung.anreise, ab 10) je AGS: [lat, lon, Ort, Titel, Ende UTC ms, Überhang] – die Disposition erinnert ans Einsammeln. Seit 11.12.2026 Überhang × gelernter Faktor (wie venues), Orte ohne Vormerkung fehlen. Seit 1.27 als 7. Wert der Anteil je Anbieter (wie venues) oder null.",
+     "additionalProperties": { "type": "array", "items": { "type": "array", "minItems": 6, "maxItems": 7 } }
     }
    }
   },

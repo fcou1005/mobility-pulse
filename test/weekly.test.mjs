@@ -97,10 +97,12 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
     `Wochen-Eintrag je Anbieter: ${v.text.replace('\n', ' / ')}`); }
 // Zuverlässigkeit der Feeds (10.12.2026, feedReliability): Anteil verfügbarer Läufe je Anbieter über seine Quellen, auch ohne aktuelle Gemeinden (coverage)
 { const week = { von: '2026-11-30', bis: '2026-12-06' }, d = (/** @type {number[][]} */ rows) => ({ d: Object.fromEntries(rows.map((r, i) => [`2026-12-0${i + 1}`, r])) });
-  const ledgers = [{ sources: { voi: d(Array(6).fill([72, 72, 0])), lime: d([[72, 72, 0], [72, 48, 24], [72, 72, 0], [72, 72, 0], [72, 72, 0], [72, 72, 0]]), stella: d(Array(6).fill([72, 0, 0])), dup: d(Array(6).fill([72, 0, 72])) } }];
+  const ledgers = [{ sources: { voi: d(Array(6).fill([72, 72, 0])), lime: d([[72, 72, 0], [72, 48, 15], [72, 72, 0], [72, 72, 0], [72, 72, 0], [72, 72, 0]]), stella: d(Array(6).fill([72, 0, 0])), dup: d(Array(6).fill([72, 0, 72])) } }];
   const F = W.feedReliability({ ledgers, srcAgs: { voi: ['A'], lime: ['A'], stella: ['A'], dup: ['A'], other: ['B'] }, ops: { voi: 'Voi', lime: 'Lime', stella: 'stella' }, ags: 'A', week });
   const fig = { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 3000, 3000], ['Lime', 2000, 2000]], perVeh: null }, tx = W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: F })?.text || '';
-  assert(JSON.stringify(F) === '[["stella",0,144],["Lime",0.944,8],["Voi",1,0]]' && tx.includes('Feeds: stella lieferte in 0 % der Läufe (rund 144 Stunden aus), Lime lieferte in 94 % der Läufe (rund 8 Stunden aus); der übrige durchgehend.')
+  // Ursache (11.12.2026, 4. Wert, downText): Lime 15 von 24 ausgefallenen Läufen mit Fehler → 5 von 8 Stunden nicht erreichbar, stella nur veraltet
+  assert(JSON.stringify(F) === '[["stella",0,144,0],["Lime",0.944,8,5],["Voi",1,0,0]]' && tx.includes('Feeds: stella lieferte in 0 % der Läufe (rund 144 Stunden aus, veraltet oder eingefroren), Lime lieferte in 94 % der Läufe (rund 8 Stunden aus: 5 nicht erreichbar, 3 veraltet oder eingefroren); der übrige durchgehend.')
+    && W.downText(['X', 0.9, 6, 6]) === 'rund 6 Stunden aus, nicht erreichbar' && W.downText(['X', 0.9, 6]) === 'rund 6 Stunden aus'
     && W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: [['Voi', 1, 0]] })?.text.includes('Feed Voi: durchgehend.') && W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: [['Voi', 1, 0], ['Lime', 0.995, 1]] })?.text.includes('Feeds: alle 2 Anbieter durchgehend.'),
     `Feed-Zuverlässigkeit: ${JSON.stringify(F)}`); }
 // Überhang nach Terminen (11.12.2026, overhangSummary): Bilanz der vorgemerkten und nachgemessenen Termine; ohne Nachmessung keine Zeile

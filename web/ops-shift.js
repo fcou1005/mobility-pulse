@@ -9,7 +9,7 @@ import { renderPlanCheck } from './ops-check.js';
 import { ZONE } from './pulse-zone.js';
 import { icsShift } from './pulse-ics.js';
 
-const SH = { plan: null, soll: null, forPlan: null, /** @type {any[]|null} */ fill: null, /** @type {any} */ fillFor: null, /** @type {any[]} */ offer: [] };
+const SH = { plan: null, soll: null, forPlan: null, /** @type {any[]|null} */ fill: null, /** @type {any} */ fillFor: null, /** @type {any[]} */ offer: [], run: 0 };
 const minOf = (v, d) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : d; };
 const hm = O.minText;
 
@@ -49,6 +49,7 @@ function ensurePanels() {
     // später beginnen (10.12.2026): Beginn um die Wartezeit verschieben (Ende bleibt) und neu rechnen
     const l = /** @type {HTMLElement} */ (e.target).closest('[data-shift-later]'); if (l) { const i = /** @type {HTMLInputElement} */ ($('#ops-shift-from')); i.value = hm(minOf(i.value, 360) + +(l.getAttribute('data-shift-later') || 0)); SH.fill = null; runShift(); }
     // Leerlauf füllen (11.12.2026, idleFill): angebotene Akkutausche zusätzlich einplanen bzw. wieder ohne rechnen
+    const dr = /** @type {HTMLElement} */ (e.target).closest('[data-shift-drivers]'); if (dr) { /** @type {HTMLInputElement} */ ($('#ops-shift-n')).value = dr.getAttribute('data-shift-drivers') || '2'; SH.fill = null; runShift(); return; }
     const fl = /** @type {HTMLElement} */ (e.target).closest('[data-shift-fill]'); if (fl) { const prev = SH.fillFor === S.plan && SH.fill ? SH.fill : []; SH.fill = fl.getAttribute('data-shift-fill') === '1' ? [...prev, ...SH.offer.map((j, i) => ({ ...j, id: `L${prev.length + i + 1}` }))] : null; SH.fillFor = S.plan; runShift(); } });
   $('#ops-runs')?.addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-driver]'); if (!b) return; e.stopPropagation(); const r = allRuns().find(x => x.id === b.getAttribute('data-driver')); if (r) openDriver(runTour(r)); });
   $('#ops-driver-close').addEventListener('click', () => /** @type {HTMLDialogElement} */ ($('#ops-driver-dlg')).close());
@@ -117,7 +118,7 @@ function runShift() {
   const timed = O.afterJobs(p.afterSoon, { minOf: minOfDay, startMin: from, endMin: to, needs: p.rebalance?.needs || [] });
   const pr = p.params || {}, all = O.shiftJobs(p), late = shiftLater(from, p.at), base = [...(late ? all.filter(j => !j.d?.oepnv) : all), ...timed], dropped = all.length + timed.length - base.length, filled = SH.fillFor === p && SH.fill?.length ? SH.fill : [], jobs = [...base, ...filled];
   if (!jobs.length) { out.innerHTML = `<p class="muted">${t('ops.shiftNoJobs')}</p>`; return; }
-  const sp = O.planShift(jobs, { drivers: n, startMin: from, endMin: to, depot: p.depot, vanCapacity: pr.van ?? O.DEFAULTS.vanCapacity, swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity });
+  const so = { startMin: from, endMin: to, depot: p.depot, vanCapacity: pr.van ?? O.DEFAULTS.vanCapacity, swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity }, sp = O.planShift(jobs, { drivers: n, ...so });
   SH.plan = sp; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = false; /** @type {HTMLButtonElement} */ ($('#ops-shift-ics')).disabled = false;
   const f = X.fmt, esc = X.esc, LBL = { depot: t('ops.depot'), pickup: t('ops.pickUp'), drop: t('ops.dropOff'), swap: t('ops.swapBattery'), pickup_disabled: t('ops.shiftWorkshop') };
   const head = t('ops.shiftSummary', { planned: f(sp.planned), jobs: f(sp.jobs), km: f(sp.km, 1), base: f(sp.baselineKm, 1), save: f(Math.max(0, sp.savingKm), 1), drivers: f(n), from: hm(from), to: hm(to) });
@@ -131,12 +132,15 @@ function runShift() {
   const lat = hints.filter(h => h.later).map(h => Math.floor(h.wait / 5) * 5), shift = lat.length ? Math.min(...lat) : 0; // auf 5 min abgerundet; bei mehreren Fahrern die kleinste
   // Leerlauf füllen (11.12.2026): Akkutausch-Kandidaten außerhalb der Touren (Akku bald fällig), die in die Wartezeit passen
   // (auch nach dem Füllen noch einmal anbieten: die Tausche landen oft früher in der Schicht, dann bleibt Warten übrig)
-  const offer = O.idleFill(sp, O.idlePool(p.fleet?.vehicles || [], jobs, { swapThreshold: pr.swapThreshold, swapRangeKm: pr.swapRangeKm }), { swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity }); SH.offer = offer.flatMap(x => x.jobs);
+  const offer = O.idleFill(sp, O.idlePool(p.fleet?.vehicles || [], jobs, { swapThreshold: pr.swapThreshold, swapRangeKm: pr.swapRangeKm }), { swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity, moves: p.rebalance?.spare || [], jobs }); SH.offer = offer.flatMap(x => x.jobs);
   const fillTxt = (filled.length ? ` ${t('ops.shiftIdleFilled', { n: f(filled.length) })} <button class="chip" type="button" data-shift-fill="0">${t('ops.shiftIdleUnfill')}</button>` : '')
-    + (offer.length ? ` ${offer.map(x => t('ops.shiftIdleFill', { d: esc(x.driver), n: f(x.jobs.length), m: f(x.fillMin) })).join(' ')} <button class="chip" type="button" data-shift-fill="1" title="${esc(t('ops.shiftIdleFillTip'))}">${t('ops.shiftIdleFillBtn')}</button>` : '');
-  out.innerHTML = `<p>${head}${warn}</p>${pre}${wh || fillTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
+    + (offer.length ? ` ${offer.map(x => t('ops.shiftIdleFill', { d: esc(x.driver), what: [x.moves ? t('ops.shiftIdleMoves', { n: f(x.moves) }) : '', x.swaps ? t('ops.shiftIdleSwaps', { n: f(x.swaps) }) : ''].filter(Boolean).join(t('ops.shiftIdleAnd')), m: f(x.fillMin) })).join(' ')} <button class="chip" type="button" data-shift-fill="1" title="${esc(t('ops.shiftIdleFillTip'))}">${t('ops.shiftIdleFillBtn')}</button>` : '');
+  out.innerHTML = `<p>${head}${warn}</p>${pre}<p class="small" id="ops-shift-save" hidden></p>${wh || fillTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;
+  // Fahrer sparen (11.12.2026, fewerDrivers): nach dem Zeichnen rechnen (bis zu 3 weitere Läufe), nur ohne Leerlauf-Zusatz
+  const run = ++SH.run; if (n > 1 && !filled.length) setTimeout(() => { if (run !== SH.run) return; const r = O.fewerDrivers(jobs, so, sp), el = /** @type {HTMLElement|null} */ (out.querySelector('#ops-shift-save')); if (!r || !el) return;
+    el.innerHTML = `${t('ops.shiftSave', { k: f(r.drivers), n: f(n), jobs: f(jobs.length - r.sp.unplanned.length), end: hm(Math.max(...r.sp.drivers.map((/** @type {any} */ d) => d.endMin))), km: f(r.sp.km, 1) })} <button class="chip" type="button" data-shift-drivers="${r.drivers}">${t('ops.shiftSaveBtn', { k: f(r.drivers) })}</button>`; el.hidden = false; }, 0);
   renderWeekShift().catch(e => console.error(e));
 }
 

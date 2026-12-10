@@ -200,7 +200,7 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
     events: [['a', 'Kölner Haie – Krefeld', b, 'Q1', null, null, null, 0], ['b', 'Konzert', b, 'Q2', null, null, null, 0]],
     wirkung: { orte: { Q1: [3, 1, 2, 80, 20, '2026-12-05', 3], Q2: [3, 1, 2, 40, 20, '2026-12-05', 3] }, anreise: { Q1: [3, 50, 22, null, []], Q2: [2, 10, 4, null, []] } } }));
   const T = (await venueTargets({ DATA, now, log: () => {} }))['05315000'] || [], q1 = T.find(r => r[2] === 'Lanxess Arena'), q2 = T.find(r => r[2] === 'Halle');
-  assert(q1?.length === 12 && q1[11] === 22 && q1[10] === 50 && q2?.[11] === null, `Disposition: Ziel mit Überhang 22 als 12. Wert, unter 10 null (${JSON.stringify(T.map(r => r.slice(2, 3).concat(r.slice(10))))})`); }
+  assert(q1?.length === 13 && q1[11] === 22 && q1[10] === 50 && q2?.[11] === null && q1[12] === null, `Disposition: Ziel mit Überhang 22 als 12. Wert, unter 10 null, ungelernt ohne Anteil je Anbieter (13. Wert, 1.27) (${JSON.stringify(T.map(r => r.slice(2, 3).concat(r.slice(10))))})`); }
 // Dauerhaft zu knapp (9.12.2026, targetStreaks): drei gemessene Termine in Folge vom Angebot begrenzt → ein Alarm an die Anbieter mit der größten Lücke, einmal
 { const mk = (d, lim, extra = 40, opsLast = null) => ({ key: `Q1|${d}`, pk: 'Q1', ags: '05315000', place: 'Lanxess Arena', title: `Spiel ${d.slice(8)}`, day: d, beginn: Date.parse(`${d}T18:30:00Z`), need: 60, avail: 30, availLast: 30, ...(opsLast ? { opsLast } : {}), measured: { ist: 100, base: 60, extra, limited: lim } });
   const ops = [['Voi', 5, 24], ['Lime', 0, 17], ['Bolt', 9, 8], ['Dott', 2, 6]], L = [mk('2026-11-20', false), mk('2026-11-25', true), mk('2026-11-28', true, 35), mk('2026-12-02', true, 42, ops), { pk: 'Q2', measured: null }];
@@ -266,3 +266,23 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const Ls = EP.recordTarget([], { ...sup, ovF: 0, ovSkip: true }, { now: b0 - 600e3, day: '2026-12-06', pk: 'S' }), Rs = EP.overhangChecks(Ls, { now: end + 150 * 60e3, vehicles: veh(30) });
   assert(Lf[0].ovF === 0.5 && Rf.results.length === 1 && Rf.items[0].after.noted === 15 && Rf.items[0].after.v === 'yes' && /rund 15 Fahrzeuge zum Einsammeln \(gelernt: 50 % des üblichen Überhangs von 30\)/.test(Rf.results[0].text)
     && Ls[0].ovSkip && !Rs.results.length && Rs.items[0].after.noted === 0 && Rs.items[0].after.v === 'yes', `Überhang gelernt angewandt: ${Rf.results[0]?.text}`); }
+// Überhang je Anbieter (11.12.2026, after.ops/overhangOpShares, Disposition op): Zuwachs je Anbieter aus den Nachmessungen statt Flottengröße
+{ const z = (/** @type {number} */ b, /** @type {Record<string, number>} */ ops) => ({ pk: 'A', ags: '08111000', beginn: b, ov: 20, after: { extra: 10, v: 'part', noted: 20, ops } });
+  // z(3) zusammen nur 5 Zuwachs (< minRise 10) zählt nicht; B nur eine Nachmessung
+  const S = EP.overhangOpShares([z(1, { Voi: 16, Lime: 4, Bolt: 0 }), z(2, { Voi: 12, Lime: 8, Bolt: 0 }), z(3, { Voi: 3, Lime: 2 }), { ...z(4, { Voi: 30 }), pk: 'B' }]);
+  const b0 = Date.UTC(2026, 11, 6, 17, 30), end = b0 + 2 * 3600e3, p = { lat: 48.79, lon: 9.23 }, veh = (/** @type {string} */ op, /** @type {number} */ n) => Array.from({ length: n }, (_, i) => ({ operator: op, lat: p.lat + i * 1e-5, lon: p.lon }));
+  const L = EP.recordTarget([], { key: 'S|1', pk: 'S', ags: '08111000', place: 'Stadion', title: 'X', beginn: b0, endMs: end, lat: p.lat, lon: p.lon, avail: 6, ops: { Voi: 4, Lime: 2 }, need: 20, ov: 30 }, { now: b0 - 600e3, day: '2026-12-06', pk: 'S' });
+  const R = EP.overhangChecks(L, { now: end + 150 * 60e3, vehicles: [...veh('Voi', 20), ...veh('Bolt', 3)] });
+  const { afterSoon, afterPickups } = await import('../lib/pulse-ops-extern.js'), now = Date.UTC(2026, 11, 6, 12), endMs = now + 3600e3;
+  const A1 = afterSoon([], [[48.79, 9.23, 'Stadion', 'X', endMs, 20, { Voi: 0.7, Lime: 0.3 }]], { now, share: 0.5, op: 'Lime' }), A2 = afterSoon([], [[48.79, 9.23, 'Stadion', 'X', endMs, 20, { Voi: 0.7, Lime: 0.3 }]], { now, share: 0.5, op: 'Bolt' }), A3 = afterSoon([], [[48.79, 9.23, 'Stadion', 'X', endMs, 20]], { now, share: 0.5, op: 'Voi' });
+  const P = afterPickups([[p.lat, p.lon, 'Stadion', 'X', now - 3 * 3600e3, 20, { Voi: 0.2 }]], { now, share: 1, op: 'Voi', vehicles: veh('Voi', 10) });
+  assert(S.A?.Voi === 0.7 && S.A.Lime === 0.3 && S.A.Bolt === 0 && !S.B && JSON.stringify(R.items[0].after.ops) === '{"Voi":16,"Bolt":3,"Lime":0}'
+    && A1[0]?.n === 6 && A2[0]?.n === 10 && A3[0]?.n === 10 && P[0]?.n === 4, `Überhang je Anbieter: ${JSON.stringify(S)} · ${JSON.stringify(R.items[0].after.ops)} · ${A1[0]?.n}/${A2[0]?.n}/${A3[0]?.n}/${P[0]?.n}`); }
+// Anstoß live nachkontrollieren (11.12.2026, kickLive): Schätzung je Spiel merken; kommt dasselbe Spiel mit Uhrzeit, Abweichung festhalten
+{ const T0 = Date.UTC(2026, 11, 5, 19, 30), est = (/** @type {string} */ id, /** @type {string} */ kick, /** @type {number} */ ms) => ({ id, von: '2026-12-05T18:00', estKick: kick, beginn: ms, dateOnly: true });
+  const d1 = EP.kickLive(null, [est('openfootball:es.1:2026-12-05:Real', '20:30', T0), est('openfootball:es.1:2026-12-05:Betis', '18:00', T0 - 150 * 60e3), { id: 'x', von: '2026-12-05T12:00', dateOnly: true }], { today: '2026-12-06' });
+  const real = (/** @type {string} */ id, /** @type {number} */ ms) => ({ id, von: '2026-12-05T19:00', beginn: ms, dateOnly: false });
+  const d2 = EP.kickLive(d1, [real('openfootball:es.1:2026-12-05:Real', T0 + 30 * 60e3), real('openfootball:es.1:2026-12-05:Betis', T0 - 150 * 60e3 - 15 * 60e3)], { today: '2026-12-07' });
+  const d3 = EP.kickLive(d2, [real('openfootball:es.1:2026-12-05:Real', T0 + 30 * 60e3)], { today: '2026-12-08' }), old = EP.kickLive(d1, [], { today: '2027-02-01' });
+  assert(d1.offen.length === 2 && d1.n === 0 && d1.mae === null && d2.offen.length === 0 && d2.n === 2 && JSON.stringify(d2.fertig[0]) === '["openfootball:es.1:2026-12-05:Real","2026-12-05","20:30","21:00",30]'
+    && d2.fertig[1][3] === '17:45' && d2.mae === 23 && d2.share === 1 && d3.n === 2 && !old.offen.length, `Anstoß live: ${JSON.stringify(d2)}`); }
