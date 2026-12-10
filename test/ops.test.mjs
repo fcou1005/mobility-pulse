@@ -882,3 +882,30 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   const s2 = O.planShift(many, { ...o, drivers: 2 }), r2 = O.fewerDrivers(many, o, s2);
   assert(r6?.drivers === s6.drivers.filter(d => d.jobs > 0).length - 1 && !r6.sp.unplanned.length && O.fewerDrivers(few, o, s1) === null && r2 === null && s2.unplanned.length > 0,
     `Fahrer sparen: 6 (davon mit Aufträgen ${s6.drivers.filter(d => d.jobs > 0).length}) → ${r6?.drivers} (höchstens 2 Läufe), 2 Fahrer bei 60 Umsetzungen → ${r2?.drivers ?? 'keiner weniger'} (liegen lassen ${s2.unplanned.length})`); }
+// Leerlauf auch mit Werkstatt (11.12.2026, Runde M): planWorkshop gibt gesperrte Fahrzeuge ohne Tour als spare zurück; idleFill nimmt sie
+// (Mehraufwand ÷ 1,5) nach Umsetzungen, vor Tauschen, höchstens workshopCapacity je Lücke; schon eingeplante nicht noch einmal
+{
+  const wsx = O.planWorkshop({ vehicles: [V(clat, clon, { disabled: true }), V(clat + 0.01, clon, { disabled: true }), V(clat + 0.02, clon, { disabled: true })], depot, workshopCapacity: 1, maxRuns: 1 });
+  assert(wsx.runs.length === 1 && wsx.spare.length === 2 && wsx.spare.length === wsx.unplanned && wsx.spare.every(x => Number.isFinite(x.lat)), `gesperrte ohne Werkstatt-Tour als spare: ${wsx.spare.length}`);
+  const depot2 = { lat: 48.78, lon: 9.18 }, tj = O.afterJobs([{ place: 'MHPArena', title: 'x', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }], { minOf: (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, startMin: 22 * 60, endMin: 30 * 60 });
+  const mv = { id: 'J1', kind: 'move', run: 'R1', count: 2, prio: 3, p: { lat: 48.77, lon: 9.17, type: 'pickup' }, d: { lat: 48.775, lon: 9.175, type: 'drop' } }, wj = { id: 'J2', kind: 'workshop', run: 'W1', count: 1, prio: 1, p: { lat: 48.771, lon: 9.171, type: 'pickup_disabled' } }, jobs = [mv, wj, ...tj];
+  const spareW = [{ lat: 48.786, lon: 9.205 }, { lat: 48.771, lon: 9.171 }, { lat: 48.14, lon: 11.58 }];
+  const s1 = O.planShift(jobs, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot: depot2 }), F = O.idleFill(s1, [{ id: 'a', lat: 48.785, lon: 9.2, battery: 12 }], { workshop: spareW, jobs, workshopCapacity: 3 }), add = F.flatMap(f => f.jobs);
+  const s2 = O.planShift([...jobs, ...add], { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot: depot2 }), F0 = O.idleFill(s1, [], { workshop: spareW, jobs, workshopCapacity: 0 });
+  assert(F.length === 1 && F[0].workshop === 1 && F[0].swaps === 1 && add.find(j => j.kind === 'workshop')?.p.type === 'pickup_disabled' && !s2.unplanned.length && s2.drivers[0].waitMin < s1.drivers[0].waitMin && !F0.length,
+    `Leerlauf mit Werkstatt: ${F[0]?.workshop} Abholung(en), ${F[0]?.swaps} Tausch, Warten ${s1.drivers[0].waitMin} → ${s2.drivers[0].waitMin} min`);
+}
+// Gestaffelter Beginn (11.12.2026, staggerHints): wer früh fertig ist, könnte später beginnen; Warten auf eine früheste Uhrzeit schluckt die
+// Verschiebung (das Ende bleibt), Puffer 10 min zum Schichtende, auf 15 min abgerundet, ab 30 min
+{ const depot = { lat: 48.78, lon: 9.18 }, few = Array.from({ length: 3 }, (_, i) => ({ id: `J${i}`, kind: 'swap', run: 'S1', count: 1, prio: 1, p: { lat: 48.78 + i * 0.002, lon: 9.18, type: 'swap' } }));
+  const sp = O.planShift(few, { drivers: 2, startMin: 6 * 60, endMin: 14 * 60, depot }), H = O.staggerHints(sp, { endMin: 14 * 60 }), d = /** @type {any} */ (sp.drivers.reduce((/** @type {any} */ a, /** @type {any} */ x) => (x.endMin > a.endMin ? x : a)));
+  const tj = O.afterJobs([{ place: 'MHPArena', title: 'x', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }], { minOf: (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, startMin: 22 * 60, endMin: 30 * 60 });
+  const st = O.planShift(tj, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot }), Ht = O.staggerHints(st, { endMin: 30 * 60 }), dt = st.drivers[0];
+  const busy = sp.drivers.filter((/** @type {any} */ x) => x.jobs > 0);
+  assert(H.length === busy.length && H.every((h, i) => h.driver === busy[i].id && h.later === Math.floor((14 * 60 - 10 - busy[i].endMin) / 15) * 15 && h.endAt === busy[i].endMin + h.later && h.endAt <= 14 * 60 - 10)
+    && Ht.length === 1 && Ht[0].later === Math.floor((dt.waitMin + 30 * 60 - 10 - dt.endMin) / 15) * 15 && Ht[0].endAt === dt.endMin + Math.max(0, Ht[0].later - dt.waitMin) && Ht[0].endAt <= 30 * 60 - 10
+    && !O.staggerHints(sp, { endMin: d.endMin + 20 }).length, `Gestaffelter Beginn: ${JSON.stringify(H)} · mit vorgemerkter Abholung ${JSON.stringify(Ht)} (Warten ${dt.waitMin})`); }
+// Schichtkosten (11.12.2026, shiftCost/staggerSaving): Fahrer mit Aufträgen × volle Schicht × €/h + km × €/km; ohne Sätze null
+{ const sp = { km: 53.4, drivers: [{ jobs: 10 }, { jobs: 4 }, { jobs: 0 }] }, c = O.shiftCost(sp, { startMin: 360, endMin: 840, perHour: 22, perKm: 0.3 }), k = O.shiftCost(sp, { startMin: 360, endMin: 840, perKm: 0.3 });
+  assert(c?.total === 368 && c.hours === 16 && c.drivers === 2 && c.hourCost === 352 && c.kmCost === 16 && k?.total === 16 && O.shiftCost(sp, { startMin: 360, endMin: 840 }) === null && O.shiftCost(sp, { startMin: 360, endMin: 840, perHour: -5 }) === null
+    && O.staggerSaving([{ later: 90 }, { later: 30 }], 22) === 44 && O.staggerSaving([{ later: 90 }], null) === 0, `Schichtkosten: ${JSON.stringify(c)}`); }

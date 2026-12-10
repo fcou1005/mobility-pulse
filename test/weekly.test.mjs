@@ -121,3 +121,7 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
     && A.length === 1 && A[0].id === 'feed-trend:08111000:Lime:2026-W50' && A[0].kind === 'source' && A[0].op === 'Lime' && A[0].level === 'warn' && A[0].title === 'Lime: Feed 2 Wochen in Folge unter 95 %'
     && /Lime lieferte in Stuttgart in KW 49 93 % und in KW 50 91 % der Läufe \(rund 12 bzw\. 15 Stunden aus\)/.test(A[0].text) && [...A[0].title].every(c => c.charCodeAt(0) < 256)
     && !B.length && !stale.length && /^2 Wochen in Folge unter 95 %: Lime \(KW 49: 93 %, KW 50: 91 %\)\.$/m.test(tx), `Ausfall-Trend: ${A[0]?.text} · ${tx.split('\n').find(l => /in Folge/.test(l))}`); }
+// Ausfall-Ursachen im Alarm (11.12.2026, Runde M): mit 4. Wert je Woche „KW 49: rund 12 Stunden aus: 5 nicht erreichbar, 7 veraltet …“
+{ const w49 = { key: '2026-W49', kw: 49, von: '2026-11-30' }, w50 = { key: '2026-W50', kw: 50, von: '2026-12-07' };
+  const h = W.feedHistory(W.feedHistory(null, w49, [['Lime', 0.93, 12, 5]]), w50, [['Lime', 0.91, 15, 15]]), A = W.feedTrendAlarms({ woche: { key: '2026-W50' }, verlaufFeeds: { '08111000': h } }, { now: 1, name: () => 'Stuttgart' });
+  assert(A.length === 1 && A[0].text.includes('der Läufe (KW 49: rund 12 Stunden aus: 5 nicht erreichbar, 7 veraltet oder eingefroren; KW 50: rund 15 Stunden aus, nicht erreichbar).') && JSON.stringify(W.weakFeeds(h)[0][1][0]) === '[49,0.93,12,5]', `Ausfall-Ursachen im Alarm: ${A[0]?.text}`); }

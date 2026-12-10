@@ -12,6 +12,14 @@ import { icsShift } from './pulse-ics.js';
 const SH = { plan: null, soll: null, forPlan: null, /** @type {any[]|null} */ fill: null, /** @type {any} */ fillFor: null, /** @type {any[]} */ offer: [], run: 0 };
 const minOf = (v, d) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : d; };
 const hm = O.minText;
+const COST_KEY = 'mp.shiftCost';
+/** Kostensätze aus dem Formular (leer → null) und merken @returns {{ perHour: number|null, perKm: number|null }} */
+function costRates() {
+  const v = (/** @type {string} */ id) => { const x = parseFloat(String(/** @type {HTMLInputElement|null} */ ($(id))?.value || '').replace(',', '.')); return Number.isFinite(x) && x > 0 ? x : null; };
+  const r = { perHour: v('#ops-shift-eh'), perKm: v('#ops-shift-ek') };
+  try { localStorage.setItem(COST_KEY, JSON.stringify({ h: r.perHour, k: r.perKm })); } catch { /* privates Fenster */ }
+  return r;
+}
 
 function ensurePanels() {
   if ($('#ops-shift-panel')) return;
@@ -23,6 +31,8 @@ function ensurePanels() {
       <label>${t('ops.shiftDrivers')}<input type="number" id="ops-shift-n" value="2" min="1" max="12" inputmode="numeric"></label>
       <label>${t('ops.shiftFrom')}<input type="time" id="ops-shift-from" value="06:00"></label>
       <label>${t('ops.shiftTo')}<input type="time" id="ops-shift-to" value="14:00"></label>
+      <label>${t('ops.shiftPerHour')}<input type="number" id="ops-shift-eh" min="0" step="0.5" inputmode="decimal" placeholder="${X.esc(t('ops.shiftPerHourPh'))}"></label>
+      <label>${t('ops.shiftPerKm')}<input type="number" id="ops-shift-ek" min="0" step="0.05" inputmode="decimal" placeholder="${X.esc(t('ops.shiftPerKmPh'))}"></label>
       <button class="primary" id="ops-shift-run" type="submit">${t('ops.shiftRun')}</button>
       <button id="ops-shift-csv" type="button" disabled>${t('ops.shiftCsv')}</button>
       <button id="ops-shift-ics" type="button" disabled>${t('ops.shiftIcs')}</button>
@@ -36,6 +46,8 @@ function ensurePanels() {
     <div id="ops-driver-qr" class="qr"></div><p><input id="ops-driver-url" readonly aria-label="${X.esc(t('ops.driverLinkTitle'))}" style="width:100%"></p>
     <div class="ops-actions"><button id="ops-driver-copy" type="button">${t('ops.driverCopy')}</button><a id="ops-driver-open" target="_blank" rel="noopener">${t('ops.driverOpen')}</a><button id="ops-driver-close" type="button">${t('ops.driverClose')}</button></div>
     <p class="muted small">${t('ops.driverHint')}</p></dialog>`);
+  // Kostensätze (11.12.2026, Runde M): nur in diesem Browser gemerkt
+  try { const c = JSON.parse(localStorage.getItem(COST_KEY) || '{}'); for (const [id, k] of [['#ops-shift-eh', 'h'], ['#ops-shift-ek', 'k']]) if (Number.isFinite(c?.[k])) /** @type {HTMLInputElement} */ ($(id)).value = String(c[k]); } catch { /* privates Fenster */ }
   $('#ops-shift-form').addEventListener('submit', (e) => { e.preventDefault(); SH.fill = null; runShift(); });
   $('#ops-shift-csv').addEventListener('click', () => SH.plan && download(`schicht_${slug()}.csv`, O.shiftCsv(SH.plan, { lang: lang() }), 'text/csv'));
   // Schicht als Kalender (9.12.2026, lib/pulse-ics.js icsShift): Minuten ab Mitternacht Ortszeit des Plans → Zeitpunkt
@@ -132,15 +144,20 @@ function runShift() {
   const lat = hints.filter(h => h.later).map(h => Math.floor(h.wait / 5) * 5), shift = lat.length ? Math.min(...lat) : 0; // auf 5 min abgerundet; bei mehreren Fahrern die kleinste
   // Leerlauf füllen (11.12.2026): Akkutausch-Kandidaten außerhalb der Touren (Akku bald fällig), die in die Wartezeit passen
   // (auch nach dem Füllen noch einmal anbieten: die Tausche landen oft früher in der Schicht, dann bleibt Warten übrig)
-  const offer = O.idleFill(sp, O.idlePool(p.fleet?.vehicles || [], jobs, { swapThreshold: pr.swapThreshold, swapRangeKm: pr.swapRangeKm }), { swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity, moves: p.rebalance?.spare || [], jobs }); SH.offer = offer.flatMap(x => x.jobs);
+  const offer = O.idleFill(sp, O.idlePool(p.fleet?.vehicles || [], jobs, { swapThreshold: pr.swapThreshold, swapRangeKm: pr.swapRangeKm }), { swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity, moves: p.rebalance?.spare || [], workshop: p.workshop?.spare || [], workshopCapacity: pr.van ?? O.DEFAULTS.workshopCapacity, jobs }); SH.offer = offer.flatMap(x => x.jobs);
+  // gestaffelter Beginn (11.12.2026, staggerHints): wer früh fertig ist, könnte später beginnen (nur Hinweis)
+  const rates = costRates(), cost = O.shiftCost(sp, { startMin: from, endMin: to, ...rates }), eur = (/** @type {number} */ x) => `${f(x)} €`;
+  const costTxt = cost ? t('ops.shiftCost', { total: eur(cost.total), d: f(cost.drivers), h: f(+((to - from) / 60).toFixed(1)), km: f(cost.km, 1) }) : '';
+  const stg = O.staggerHints(sp, { endMin: to }), stgSave = O.staggerSaving(stg, rates.perHour), stgTxt = stg.length ? ` ${t('ops.shiftStagger', { list: stg.slice(0, 4).map(h => t('ops.shiftStaggerOne', { d: esc(h.driver), at: hm(h.startAt), end: hm(h.endAt) })).join(', ') + (stg.length > 4 ? ' …' : '') })}${stgSave ? ` ${t('ops.shiftStaggerSave', { eur: eur(stgSave) })}` : ''}` : '';
   const fillTxt = (filled.length ? ` ${t('ops.shiftIdleFilled', { n: f(filled.length) })} <button class="chip" type="button" data-shift-fill="0">${t('ops.shiftIdleUnfill')}</button>` : '')
-    + (offer.length ? ` ${offer.map(x => t('ops.shiftIdleFill', { d: esc(x.driver), what: [x.moves ? t('ops.shiftIdleMoves', { n: f(x.moves) }) : '', x.swaps ? t('ops.shiftIdleSwaps', { n: f(x.swaps) }) : ''].filter(Boolean).join(t('ops.shiftIdleAnd')), m: f(x.fillMin) })).join(' ')} <button class="chip" type="button" data-shift-fill="1" title="${esc(t('ops.shiftIdleFillTip'))}">${t('ops.shiftIdleFillBtn')}</button>` : '');
-  out.innerHTML = `<p>${head}${warn}</p>${pre}<p class="small" id="ops-shift-save" hidden></p>${wh || fillTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
+    + (offer.length ? ` ${offer.map(x => t('ops.shiftIdleFill', { d: esc(x.driver), what: [x.moves ? t('ops.shiftIdleMoves', { n: f(x.moves) }) : '', x.workshop ? t('ops.shiftIdleWorkshop', { n: f(x.workshop) }) : '', x.swaps ? t('ops.shiftIdleSwaps', { n: f(x.swaps) }) : ''].filter(Boolean).join(t('ops.shiftIdleAnd')), m: f(x.fillMin) })).join(' ')} <button class="chip" type="button" data-shift-fill="1" title="${esc(t('ops.shiftIdleFillTip'))}">${t('ops.shiftIdleFillBtn')}</button>` : '');
+  out.innerHTML = `<p>${head}${warn}</p>${pre}${costTxt ? `<p class="small">${costTxt}</p>` : ''}<p class="small" id="ops-shift-save" hidden></p>${wh || fillTxt || stgTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}${stgTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;
   // Fahrer sparen (11.12.2026, fewerDrivers): nach dem Zeichnen rechnen (bis zu 3 weitere Läufe), nur ohne Leerlauf-Zusatz
   const run = ++SH.run; if (n > 1 && !filled.length) setTimeout(() => { if (run !== SH.run) return; const r = O.fewerDrivers(jobs, so, sp), el = /** @type {HTMLElement|null} */ (out.querySelector('#ops-shift-save')); if (!r || !el) return;
-    el.innerHTML = `${t('ops.shiftSave', { k: f(r.drivers), n: f(n), jobs: f(jobs.length - r.sp.unplanned.length), end: hm(Math.max(...r.sp.drivers.map((/** @type {any} */ d) => d.endMin))), km: f(r.sp.km, 1) })} <button class="chip" type="button" data-shift-drivers="${r.drivers}">${t('ops.shiftSaveBtn', { k: f(r.drivers) })}</button>`; el.hidden = false; }, 0);
+    const c2 = cost ? O.shiftCost(r.sp, { startMin: from, endMin: to, ...rates }) : null, dc = c2 && cost ? cost.total - c2.total : 0;
+    el.innerHTML = `${t('ops.shiftSave', { k: f(r.drivers), n: f(n), jobs: f(jobs.length - r.sp.unplanned.length), end: hm(Math.max(...r.sp.drivers.map((/** @type {any} */ d) => d.endMin))), km: f(r.sp.km, 1) })}${dc > 0 ? ` ${t('ops.shiftSaveEur', { eur: eur(dc) })}` : ''} <button class="chip" type="button" data-shift-drivers="${r.drivers}">${t(r.drivers === 1 ? 'ops.shiftSaveBtn1' : 'ops.shiftSaveBtn', { k: f(r.drivers) })}</button>`; el.hidden = false; }, 0);
   renderWeekShift().catch(e => console.error(e));
 }
 

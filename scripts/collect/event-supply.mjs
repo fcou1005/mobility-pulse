@@ -99,6 +99,8 @@ export async function recordTargets(ctx, supply, { alarmed = null } = /** @type 
     const O = EP.overhangChecks(items, { now: ctx.now, vehicles: ctx.allVehicles || [], stations: ctx.allStations || [] }); items = O.items; R.results.push(...O.results);
     if (!supply?.length && !R.results.length) return [];
     for (const e of supply || []) items = EP.recordTarget(items, e, { now: ctx.now, day: dayOf(e.beginn), pk: e.pk, alarmed });
+    // Überhang-Vorschau (11.12.2026, Runde M): einmal je Termin vor dem Ende, mit der erwarteten Zahl je Anbieter
+    const P = EP.overhangPreviews(items, { now: ctx.now }); items = P.items; R.results.push(...P.results);
     await mkdir(path.dirname(f), { recursive: true });
     await writeFile(f, JSON.stringify({ version: 1, at: ctx.now, hinweis: 'Veranstaltungsziele: Bedarf (zuletzt gemessene zusätzliche Fahrtbeginne ≤ 500 m) und verfügbare Fahrzeuge im Umkreis vor Beginn; measured nach dem Termin (lib/pulse-event-places.js matchTargets); alarmAt = Alarm gegeben, reportedAt = Ergebnis gemeldet', items }));
     return R.results;

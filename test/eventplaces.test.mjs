@@ -286,3 +286,13 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const d3 = EP.kickLive(d2, [real('openfootball:es.1:2026-12-05:Real', T0 + 30 * 60e3)], { today: '2026-12-08' }), old = EP.kickLive(d1, [], { today: '2027-02-01' });
   assert(d1.offen.length === 2 && d1.n === 0 && d1.mae === null && d2.offen.length === 0 && d2.n === 2 && JSON.stringify(d2.fertig[0]) === '["openfootball:es.1:2026-12-05:Real","2026-12-05","20:30","21:00",30]'
     && d2.fertig[1][3] === '17:45' && d2.mae === 23 && d2.share === 1 && d3.n === 2 && !old.offen.length, `Anstoß live: ${JSON.stringify(d2)}`); }
+// Überhang-Vorschau (11.12.2026, overhangPreviews): einmal je Termin vor dem Ende, Zahl je Anbieter gelernt oder nach den Fahrzeugen am Ort
+{ const b0 = Date.UTC(2026, 11, 12, 17, 30), end = b0 + 2 * 3600e3, base = { key: 'S|1', pk: 'S', ags: '08111000', place: 'Stadion', title: 'VfB – Gast', beginn: b0, endMs: end, lat: 48.79, lon: 9.23, avail: 6, need: 20, ov: 30 };
+  const L = EP.recordTarget([], { ...base, ops: { Voi: 6, Lime: 3, Bolt: 1 } }, { now: b0 - 3600e3, day: '2026-12-12', pk: 'S' });
+  const P1 = EP.overhangPreviews(L, { now: b0 - 3600e3 }), P2 = EP.overhangPreviews(P1.items, { now: b0 - 1800e3 }), late = EP.overhangPreviews(L, { now: end + 60e3 });
+  const learn = [...[1, 2].map(i => ({ pk: 'S', ags: '08111000', beginn: i, ov: 30, after: { extra: 15, v: 'part', noted: 30, ops: { Voi: 4, Lime: 16 } } })), ...EP.recordTarget([], { ...base, ops: { Voi: 6, Lime: 3 }, ovF: 0.5 }, { now: b0 - 3600e3, day: '2026-12-12', pk: 'S' })];
+  const PL = EP.overhangPreviews(learn, { now: b0 - 3600e3 }), skip = EP.overhangPreviews(EP.recordTarget([], { ...base, ops: { Voi: 6 }, ovF: 0, ovSkip: true }, { now: b0 - 3600e3, day: '2026-12-12', pk: 'S' }), { now: b0 - 3600e3 });
+  const r = P1.results[0], q = PL.results[0];
+  assert(P1.results.length === 1 && r.id === `event-ov:08111000:S:${b0}` && r.follow && r.ops.join() === 'Voi,Lime,Bolt' && /gegen 20:30\) bleiben dort meist rund 30 Fahrzeuge/.test(r.text) && /Voi rund 18, Lime rund 9, Bolt rund 3 \(nach den Fahrzeugen am Ort vor Beginn\)/.test(r.text) && /ab 22:30 vor/.test(r.text)
+    && !P2.results.length && P1.items[0].previewed && !late.results.length && q && /rund 15 Fahrzeuge mehr stehen als abfahren \(aus den Nachmessungen gelernt\)/.test(q.text) && /Lime rund 12, Voi rund 3 \(nach dem Zuwachs bei früheren Terminen\)/.test(q.text) && q.ops.join() === 'Lime,Voi' && !skip.results.length,
+    `Überhang-Vorschau: ${r?.text} · ${q?.text}`); }
