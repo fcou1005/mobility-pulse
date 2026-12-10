@@ -103,3 +103,19 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   assert(JSON.stringify(F) === '[["stella",0,144],["Lime",0.944,8],["Voi",1,0]]' && tx.includes('Feeds: stella lieferte in 0 % der Läufe (rund 144 Stunden aus), Lime lieferte in 94 % der Läufe (rund 8 Stunden aus); der übrige durchgehend.')
     && W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: [['Voi', 1, 0]] })?.text.includes('Feed Voi: durchgehend.') && W.weeklyText({ name: 'X', week: { ...week, kw: 49 }, fig, feeds: [['Voi', 1, 0], ['Lime', 0.995, 1]] })?.text.includes('Feeds: alle 2 Anbieter durchgehend.'),
     `Feed-Zuverlässigkeit: ${JSON.stringify(F)}`); }
+// Überhang nach Terminen (11.12.2026, overhangSummary): Bilanz der vorgemerkten und nachgemessenen Termine; ohne Nachmessung keine Zeile
+{ const fig = { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null }, week = { kw: 50, von: '2026-12-07', bis: '2026-12-13' };
+  const a = W.weeklyText({ name: 'S', week, fig, overhang: { n: 3, yes: 2, part: 0, no: 1 } })?.text || '', b = W.weeklyText({ name: 'S', week, fig, overhang: { n: 1, yes: 0, part: 1, no: 0 } })?.text || '', c = W.weeklyText({ name: 'S', week, fig, overhang: { n: 0, yes: 0, part: 0, no: 0 } })?.text || '';
+  assert(/^Überhang nach Terminen: 3 Termine nachgemessen – 2 stand wirklich da, 1 kaum Überhang\.$/m.test(a) && /^Überhang nach Terminen: 1 Termin nachgemessen – 1 teilweise\.$/m.test(b) && !/Überhang/.test(c), `Wochenbericht Überhang-Bilanz: ${a.split('\n').find(l => /Überhang/.test(l))}`); }
+// Ausfall-Trend (11.12.2026, feedHistory/weakFeeds/feedTrendAlarms): zwei aufeinanderfolgende Wochen unter 95 % → Zeile im Bericht und ein Alarm
+// je Gemeinde und Anbieter, einmal je Woche; Lücke zwischen den Wochen oder einmal darüber → nichts
+{ const w49 = { key: '2026-W49', kw: 49, von: '2026-11-30' }, w50 = { key: '2026-W50', kw: 50, von: '2026-12-07' }, w52 = { key: '2026-W52', kw: 52, von: '2026-12-21' };
+  let h = W.feedHistory(null, w49, [['Lime', 0.93, 12], ['Voi', 0.99, 2], ['Bolt', 0.9, 17]]); h = W.feedHistory(h, w50, [['Lime', 0.912, 15], ['Voi', 0.94, 10], ['Bolt', 0.97, 5]]);
+  const again = W.feedHistory(h, w50, [['Lime', 0.912, 15]]), weak = W.weakFeeds(h), gap = W.weakFeeds(W.feedHistory(W.feedHistory(null, w49, [['Lime', 0.9, 20]]), w52, [['Lime', 0.9, 20]]));
+  const doc = { woche: { key: '2026-W50', kw: 50 }, verlaufFeeds: { '08111000': h, '05315000': W.feedHistory(null, w50, [['Lime', 0.5, 80]]) } };
+  const A = W.feedTrendAlarms(doc, { now: 7, name: () => 'Stuttgart' }), B = W.feedTrendAlarms(doc, { now: 8, seen: new Set(A.map(x => x.id)) }), stale = W.feedTrendAlarms({ ...doc, woche: { key: '2026-W51' } }, { now: 9 });
+  const fig = { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null }, tx = W.weeklyText({ name: 'S', week: { kw: 50, von: '2026-12-07', bis: '2026-12-13' }, fig, weak })?.text || '';
+  assert(h.length === 2 && again.length === 2 && again[1][3].length === 1 && JSON.stringify(weak) === '[["Lime",[[49,0.93,12],[50,0.912,15]]]]' && !gap.length
+    && A.length === 1 && A[0].id === 'feed-trend:08111000:Lime:2026-W50' && A[0].kind === 'source' && A[0].op === 'Lime' && A[0].level === 'warn' && A[0].title === 'Lime: Feed 2 Wochen in Folge unter 95 %'
+    && /Lime lieferte in Stuttgart in KW 49 93 % und in KW 50 91 % der Läufe \(rund 12 bzw\. 15 Stunden aus\)/.test(A[0].text) && [...A[0].title].every(c => c.charCodeAt(0) < 256)
+    && !B.length && !stale.length && /^2 Wochen in Folge unter 95 %: Lime \(KW 49: 93 %, KW 50: 91 %\)\.$/m.test(tx), `Ausfall-Trend: ${A[0]?.text} · ${tx.split('\n').find(l => /in Folge/.test(l))}`); }

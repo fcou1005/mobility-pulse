@@ -96,7 +96,7 @@ export async function renderAuflagen(el, ctx) {
   const ags = ctx.state.scope && ctx.state.scope !== 'DE' ? ctx.state.scope : null;
   if (!ags) { clearAnswer(el); pickCity(el, ctx, 'aufl.pick'); return; }
   const name = ctx.muniName?.(ags) || ags;
-  const [ledger, pricing] = await Promise.all([ledgerOf(ctx), load(ctx, `${ctx.CFG.DATA}pricing.json`)]);
+  const [ledger, pricing, weekDoc] = await Promise.all([ledgerOf(ctx), load(ctx, `${ctx.CFG.DATA}pricing.json`), load(ctx, `${ctx.CFG.DATA}auflagen/wochenbericht.json`)]);
   if (ctx.state.scope !== ags) return;
   const rows = AU.obligations(ctx.state.latest, ledger, { ags, pricing }), month = DAY.format(new Date()).slice(0, 7);
   const ok = rows.filter(r => r.level === 'ok').length, judged = rows.filter(r => r.level !== 'unknown').length, worst = rows.filter(r => r.avail != null).sort((a, b) => a.avail - b.avail)[0];
@@ -111,9 +111,12 @@ export async function renderAuflagen(el, ctx) {
     how: t('aufl.how', { target: pct(ctx, AU.AVAIL_TARGET), from: dayTxt(from) }), asOf: stamp(ledger?.at || ctx.state.latest?.at) });
   const yes = (b) => (b ? `<span class="sd-lvl ok"><i aria-hidden="true">✓</i>${t('aufl.yes')}</span>` : `<span class="sd-lvl bad"><i aria-hidden="true">✕</i>${t('aufl.no')}</span>`);
   const age = (ms) => (ms == null ? '–' : ms < 3600e3 ? t('aufl.min', { n: ctx.fmt(Math.round(ms / 60e3)) }) : t('aufl.h', { n: ctx.fmt(ms / 3600e3, 1) }));
+  // letzte Wochen (11.12.2026, wochenbericht.json verlaufFeeds): Anteil verfügbarer Läufe je Kalenderwoche, unter 95 % fett
+  const vf = (weekDoc?.verlaufFeeds?.[ags] || []).slice(-4), wk = (/** @type {string} */ op) => { const xs = vf.map((/** @type {any[]} */ e) => [e[1], (e[3] || []).find((/** @type {any[]} */ f) => f[0] === op)]).filter((/** @type {any[]} */ x) => x[1]);
+    return xs.length ? `<div class="sub-line" title="${ctx.esc(xs.map((/** @type {any[]} */ x) => `KW ${x[0]}: ${pct(ctx, x[1][1], 1)}`).join(', '))}">${t('aufl.weeks', { list: xs.map((/** @type {any[]} */ x) => (x[1][1] < 0.95 ? `<b>${ctx.fmt(Math.floor(x[1][1] * 100))}</b>` : ctx.fmt(Math.floor(x[1][1] * 100)))).join(' · ') })}</div>` : ''; };
   const body = rows.map(r => { const m = r.sources.map(id => AU.monthAvailability(ledger, id, month)).filter(Boolean).reduce((a, x) => ({ runs: a.runs + x.runs, ok: a.ok + x.ok }), { runs: 0, ok: 0 });
     return `<tr><td><b>${ctx.esc(r.op)}</b><div class="sub-line mono">${r.sources.map(ctx.esc).join(', ')}</div></td><td>${yes(r.feed)}</td><td class="n">${age(r.ageMs)}</td>
-      <td class="n">${r.avail == null ? '–' : lvlChip(r.level, pct(ctx, r.avail, 1))}<div class="sub-line">${t('aufl.runs', { n: ctx.fmt(r.runs) })}</div></td><td class="n">${m.runs ? pct(ctx, m.ok / m.runs, 1) : '–'}</td>
+      <td class="n">${r.avail == null ? '–' : lvlChip(r.level, pct(ctx, r.avail, 1))}<div class="sub-line">${t('aufl.runs', { n: ctx.fmt(r.runs) })}</div></td><td class="n">${m.runs ? pct(ctx, m.ok / m.runs, 1) : '–'}${wk(r.op)}</td>
       <td>${yes(r.zones)}</td><td>${yes(r.prices)}</td><td>${ctx.esc(r.license || '–')}</td><td>${ctx.esc(r.version ? `${(r.api || 'gbfs').toUpperCase()} ${r.version}` : (r.api || '–').toUpperCase())}</td></tr>`; }).join('');
   el.innerHTML = `<div class="panel-head"><div><h2>${t('aufl.title', { name: ctx.esc(name) })}</h2><div class="sub">${t('aufl.sub', { year: ledger?.year ?? yearNow(), from: dayTxt(from) })}</div></div>
     <div class="sd-noprint"><button type="button" data-sd-print>${t('aufl.print', { month: dateFmt({ month: 'long', year: 'numeric', timeZone: TZ }).format(new Date()) })}</button></div></div>

@@ -837,3 +837,28 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   const a = O.shiftWaitHints(O.planShift(tj, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot })), b = O.shiftWaitHints(O.planShift([mv, ...tj], { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot })), c = O.shiftWaitHints(O.planShift([mv], { drivers: 1, depot }));
   assert(a.length === 1 && a[0].later && a[0].wait > 100 && a[0].at === 1455 && b.length === 1 && !b[0].later && !c.length, `Wartezeit: nur Überhang → ${a[0]?.wait} min später beginnen; mit Auftrag davor ${b[0]?.wait} min Leerlauf; ohne Zeitfenster nichts`);
 }
+// Leerlauf füllen (11.12.2026, idlePool + idleFill): Akkutausch-Kandidaten außerhalb der Touren füllen die Wartezeit vor der vorgemerkten Abholung,
+// ohne sie zu verschieben; zu weit, voll geladen oder schon als Tausch eingeplant bleibt draußen
+{
+  const depot = { lat: 48.78, lon: 9.18 }, tj = O.afterJobs([{ place: 'MHPArena', title: 'x', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }], { minOf: (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, startMin: 22 * 60, endMin: 30 * 60 });
+  const mv = { id: 'J1', kind: 'move', run: 'R1', count: 2, prio: 3, p: { lat: 48.77, lon: 9.17, type: 'pickup' }, d: { lat: 48.775, lon: 9.175, type: 'drop' } }, sw = { id: 'J2', kind: 'swap', run: 'S1', count: 1, prio: 2, p: { lat: 48.776, lon: 9.172, type: 'swap' } };
+  const veh = [{ id: 'a', lat: 48.785, lon: 9.2, battery: 12 }, { id: 'b', lat: 48.787, lon: 9.21, battery: 25 }, { id: 'c', lat: 48.789, lon: 9.22, battery: 8 }, { id: 'far', lat: 48.14, lon: 11.58, battery: 5 },
+    { id: 'full', lat: 48.786, lon: 9.205, battery: 90 }, { id: 'near', lat: 48.7761, lon: 9.1721, battery: 6 }, { id: 'res', lat: 48.786, lon: 9.206, battery: 5, reserved: true }];
+  const jobs = [mv, sw, ...tj], sp = O.planShift(jobs, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot }), pool = O.idlePool(veh, jobs, { swapThreshold: 20, swapRangeKm: 5 });
+  const F = O.idleFill(sp, pool), add = F.flatMap(f => f.jobs), sp2 = O.planShift([...jobs, ...add], { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot });
+  const tStop = (/** @type {any} */ x) => x.drivers[0].stops.find((/** @type {any} */ s) => s.notBefore != null);
+  assert(pool.map(v => v.id).join() === 'far,c,a,b' && F.length === 1 && F[0].driver === 'F1' && add.length === 3 && add.every(j => j.kind === 'swap' && j.prio === -1 && j.p.idle && j.p.lat > 48.7) && F[0].fillMin <= F[0].wait - 5
+    && !sp2.unplanned.length && sp2.drivers[0].waitMin < sp.drivers[0].waitMin && tStop(sp2).eta === tStop(sp).eta && tStop(sp).eta === 1455 && !O.idleFill(O.planShift(tj, { drivers: 1, startMin: 22 * 60, endMin: 30 * 60, depot }), pool).length,
+    `Leerlauf füllen: ${add.length} Tausche in ${F[0]?.fillMin} von ${F[0]?.wait} min, Warten ${sp.drivers[0].waitMin} → ${sp2.drivers[0].waitMin} min, Abholung bleibt ${tStop(sp2)?.eta}`);
+}
+// Verteilen auf die Fahrer (11.12.2026): Warten zählt nicht als Arbeitszeit, weniger Warten macht die Einfügung billiger – der Fahrer mit der
+// vorgemerkten Abholung bekommt die Aufträge in seine Wartezeit (vorher: 117 min Warten, ein zweiter Fahrer fuhr alles)
+{
+  const depot = { lat: 48.78, lon: 9.18 }, tj = O.afterJobs([{ place: 'MHPArena', title: 'x', lat: 48.792, lon: 9.232, at: 15 * 60e3, n: 11 }], { minOf: (/** @type {number} */ ms) => Math.round(ms / 60e3) % 1440, startMin: 22 * 60, endMin: 30 * 60 });
+  const mv = Array.from({ length: 6 }, (_, i) => ({ id: `J${i}`, kind: 'move', run: 'R1', count: 1, prio: i % 3, p: { lat: 48.76 + (i % 6) * 0.006, lon: 9.15 + Math.floor(i / 6) * 0.012, type: 'pickup' }, d: { lat: 48.79 - (i % 5) * 0.005, lon: 9.2 - (i % 4) * 0.01, type: 'drop' } }));
+  const sp = O.planShift([...mv, ...tj], { drivers: 3, startMin: 22 * 60, endMin: 30 * 60, depot }), w = sp.drivers.find((/** @type {any} */ d) => d.stops.some((/** @type {any} */ s) => s.notBefore != null));
+  assert(w && w.waitMin < 30 && w.jobs === 7 && !sp.unplanned.length, `Fahrer mit vorgemerkter Abholung füllt sein Warten: ${w?.id} ${w?.jobs} Aufträge, ${w?.waitMin} min Warten`);
+}
+{ const depot = { lat: 48.78, lon: 9.18 }, j = { id: 'L1', kind: 'swap', run: 'idle', count: 1, prio: -1, onlyDriver: 1, p: { lat: 48.781, lon: 9.181, type: 'swap' } };
+  const sp = O.planShift([j], { drivers: 2, depot });
+  assert(sp.drivers[1].jobs === 1 && sp.drivers[0].jobs === 0, 'onlyDriver: Auftrag nur beim angegebenen Fahrer (Leerlauf füllen)'); }

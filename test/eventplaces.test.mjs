@@ -163,7 +163,13 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   writeFileSync(path.join(DATA, 'veranstaltungen.json'), JSON.stringify({ venues: [{ id: 'Q1', name: 'Lanxess Arena', cap: 18000, lat: 50.938, lon: 6.983, ags: '05315000', types: 'Arena' }, { id: 'Q2', name: 'Halle', cap: 9000, lat: 50.9, lon: 6.9, ags: '05315000', types: 'Halle' }],
     events: [['a', 'Kölner Haie – Krefeld', b, 'Q1', null, null, null, 0], ['b', 'Konzert', b, 'Q2', null, null, null, 0]], wirkung: { orte: {}, anreise: { Q1: [3, 50, 22, null, []], Q2: [2, 10, 4, null, []] } } }));
   const V = await venuesAfter({ DATA, now, log: () => {} }), V2 = await venuesAfter({ DATA, now: now + 13 * 3600e3, log: () => {} });
-  assert(V['05315000']?.length === 1 && V['05315000'][0][2] === 'Lanxess Arena' && V['05315000'][0][5] === 22 && !Object.keys(V2).length, `Überhang nach dem Termin nur bis 12 h danach und ab 10 Fahrzeugen (${JSON.stringify(V)})`); }
+  assert(V['05315000']?.length === 1 && V['05315000'][0][2] === 'Lanxess Arena' && V['05315000'][0][5] === 22 && !Object.keys(V2).length, `Überhang nach dem Termin nur bis 12 h danach und ab 10 Fahrzeugen (${JSON.stringify(V)})`);
+  // gelernt (11.12.2026): Faktor 0,5 aus zwei Nachmessungen → 11; dreimal unnötig → nicht mehr vorgemerkt
+  const { mkdirSync } = await import('node:fs'), zt = (/** @type {number[]} */ ex) => ({ items: ex.map((x, i) => ({ pk: 'Q1', ags: '05315000', beginn: i, ov: 22, after: { extra: x, v: x >= 15 ? 'yes' : x >= 7 ? 'part' : 'no', noted: 22 } })) });
+  mkdirSync(path.join(DATA, 'auflagen'), { recursive: true }); writeFileSync(path.join(DATA, 'auflagen', 'veranstaltungsziele.json'), JSON.stringify(zt([11, 11])));
+  const Vf = await venuesAfter({ DATA, now, log: () => {} }); writeFileSync(path.join(DATA, 'auflagen', 'veranstaltungsziele.json'), JSON.stringify(zt([1, 0, 2])));
+  const Vs = await venuesAfter({ DATA, now, log: () => {} });
+  assert(Vf['05315000']?.[0]?.[5] === 11 && !Object.keys(Vs).length, `Überhang nach dem Termin × gelernter Faktor (${JSON.stringify(Vf)} · ${JSON.stringify(Vs)})`); }
 // Anstoß für Spiele ohne Uhrzeit schätzen (9.12.2026): Spitze der Abreise 17–18 Uhr → Anstoß 15:30, Fenster wie mit Uhrzeit
 { const base = Array.from({ length: 24 }, () => 4), hourly = new Map(); for (const d of ['2026-12-01', '2026-12-02', '2026-12-03']) hourly.set(d, { V1: base.slice() });
   const a = base.slice(); a[17] = 40; a[18] = 12; hourly.set('2026-12-09', { V1: a }); const b12 = Date.UTC(2026, 11, 9, 11);
@@ -245,3 +251,18 @@ assert(EP.effectClass(null) === 'event' && EP.effectClass([3, 0.1, 0.3, 50, 48, 
   const r = R.results[0], z = R.items[0];
   assert(L[0].ov === 30 && L[0].availLast === 8 && L[0].opsAvailLast.Voi === 5 && !early.results.length && R.results.length === 1 && z.after.extra === 28 && z.after.v === 'yes' && r.follow && r.kind === 'event' && r.ops.join() === 'Voi,Lime' && /Voi \+25, Lime \+3/.test(r.text) && /vor Beginn 8 \(\+28/.test(r.text)
     && !again.results.length && no.items[0].after.v === 'no' && /unnötig/.test(no.results[0].text) && !noOv.results.length && !noOv.items[0].ov, `Überhang nachmessen: ${r?.text}`); }
+// Überhang lernen (11.12.2026, overhangFactors/overhangNoted): Median extra/ov der letzten 5 ab 2 Nachmessungen; dreimal „unnötig“ → skip;
+// vorgemerkt = ov × f; skip still gemessen (kein Nachtrag), ein Treffer hebt skip auf; Bilanz je Gemeinde (overhangSummary)
+{ const z = (/** @type {string} */ pk, /** @type {number} */ b, /** @type {number} */ extra, /** @type {string} */ v, noted = 20) => ({ pk, ags: '08111000', day: '2026-12-0' + b, beginn: b, ov: 20, after: { extra, v, noted } });
+  const F = EP.overhangFactors([z('A', 1, 10, 'part'), z('A', 2, 14, 'yes'), z('A', 3, 8, 'part'), z('B', 1, 1, 'no'), z('B', 2, 0, 'no'), z('B', 3, -2, 'no'), z('C', 1, 40, 'yes'), z('D', 1, 60, 'yes'), z('D', 2, 80, 'yes')]);
+  const back = EP.overhangFactors([z('B', 1, 1, 'no'), z('B', 2, 0, 'no'), z('B', 3, -2, 'no'), z('B', 4, 18, 'yes', 0)]);
+  const sum = EP.overhangSummary([z('A', 1, 10, 'part'), z('A', 2, 14, 'yes'), z('B', 3, -2, 'no'), z('B', 4, 18, 'yes', 0), { ...z('A', 5, 9, 'yes'), ags: '05315000' }], '08111000', '2026-12-01', '2026-12-07');
+  assert(F.A.f === 0.5 && F.A.n === 3 && !F.A.skip && F.B.skip && F.B.f === 0 && !F.C && F.D.f === 1.5 && !back.B.skip
+    && EP.overhangNoted(30, F.A) === 15 && EP.overhangNoted(30, F.B) === null && EP.overhangNoted(8, F.A) === null && EP.overhangNoted(30, undefined) === 30 && EP.overhangNoted(30, { f: 0 }) === null
+    && sum.n === 3 && sum.yes === 1 && sum.part === 1 && sum.no === 1, `Überhang lernen: ${JSON.stringify(F)} · ${JSON.stringify(sum)}`);
+  const b0 = Date.UTC(2026, 11, 6, 17, 30), end = b0 + 2 * 3600e3, p = { lat: 48.79, lon: 9.23 }, veh = (/** @type {number} */ n) => Array.from({ length: n }, (_, i) => ({ operator: 'Voi', lat: p.lat + i * 1e-5, lon: p.lon }));
+  const sup = { key: 'S|1', pk: 'S', ags: '08111000', place: 'Stadion', title: 'VfB – Gast', beginn: b0, endMs: end, lat: p.lat, lon: p.lon, avail: 6, ops: { Voi: 6 }, need: 20, ov: 30 };
+  const Lf = EP.recordTarget([], { ...sup, ovF: 0.5 }, { now: b0 - 600e3, day: '2026-12-06', pk: 'S' }), Rf = EP.overhangChecks(Lf, { now: end + 150 * 60e3, vehicles: veh(18) });
+  const Ls = EP.recordTarget([], { ...sup, ovF: 0, ovSkip: true }, { now: b0 - 600e3, day: '2026-12-06', pk: 'S' }), Rs = EP.overhangChecks(Ls, { now: end + 150 * 60e3, vehicles: veh(30) });
+  assert(Lf[0].ovF === 0.5 && Rf.results.length === 1 && Rf.items[0].after.noted === 15 && Rf.items[0].after.v === 'yes' && /rund 15 Fahrzeuge zum Einsammeln \(gelernt: 50 % des üblichen Überhangs von 30\)/.test(Rf.results[0].text)
+    && Ls[0].ovSkip && !Rs.results.length && Rs.items[0].after.noted === 0 && Rs.items[0].after.v === 'yes', `Überhang gelernt angewandt: ${Rf.results[0]?.text}`); }

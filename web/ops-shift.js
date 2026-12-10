@@ -9,7 +9,7 @@ import { renderPlanCheck } from './ops-check.js';
 import { ZONE } from './pulse-zone.js';
 import { icsShift } from './pulse-ics.js';
 
-const SH = { plan: null, soll: null, forPlan: null };
+const SH = { plan: null, soll: null, forPlan: null, /** @type {any[]|null} */ fill: null, /** @type {any} */ fillFor: null, /** @type {any[]} */ offer: [] };
 const minOf = (v, d) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : d; };
 const hm = O.minText;
 
@@ -36,7 +36,7 @@ function ensurePanels() {
     <div id="ops-driver-qr" class="qr"></div><p><input id="ops-driver-url" readonly aria-label="${X.esc(t('ops.driverLinkTitle'))}" style="width:100%"></p>
     <div class="ops-actions"><button id="ops-driver-copy" type="button">${t('ops.driverCopy')}</button><a id="ops-driver-open" target="_blank" rel="noopener">${t('ops.driverOpen')}</a><button id="ops-driver-close" type="button">${t('ops.driverClose')}</button></div>
     <p class="muted small">${t('ops.driverHint')}</p></dialog>`);
-  $('#ops-shift-form').addEventListener('submit', (e) => { e.preventDefault(); runShift(); });
+  $('#ops-shift-form').addEventListener('submit', (e) => { e.preventDefault(); SH.fill = null; runShift(); });
   $('#ops-shift-csv').addEventListener('click', () => SH.plan && download(`schicht_${slug()}.csv`, O.shiftCsv(SH.plan, { lang: lang() }), 'text/csv'));
   // Schicht als Kalender (9.12.2026, lib/pulse-ics.js icsShift): Minuten ab Mitternacht Ortszeit des Plans → Zeitpunkt
   $('#ops-shift-ics').addEventListener('click', () => { if (!SH.plan) return; const at = S.plan?.at || Date.now(), base = at - (minOfDay(at) * 60e3 + (at % 60e3));
@@ -47,7 +47,9 @@ function ensurePanels() {
   $('#ops-soll-csv').addEventListener('click', () => SH.soll && download(`soll_auswertung_${slug()}_band${SH.soll.band}.csv`, O.sollCsv(SH.soll, { lang: lang() }), 'text/csv'));
   $('#ops-shift-out').addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-shift-driver]'); if (b) openDriver(shiftTour(b.getAttribute('data-shift-driver')));
     // später beginnen (10.12.2026): Beginn um die Wartezeit verschieben (Ende bleibt) und neu rechnen
-    const l = /** @type {HTMLElement} */ (e.target).closest('[data-shift-later]'); if (l) { const i = /** @type {HTMLInputElement} */ ($('#ops-shift-from')); i.value = hm(minOf(i.value, 360) + +(l.getAttribute('data-shift-later') || 0)); runShift(); } });
+    const l = /** @type {HTMLElement} */ (e.target).closest('[data-shift-later]'); if (l) { const i = /** @type {HTMLInputElement} */ ($('#ops-shift-from')); i.value = hm(minOf(i.value, 360) + +(l.getAttribute('data-shift-later') || 0)); SH.fill = null; runShift(); }
+    // Leerlauf füllen (11.12.2026, idleFill): angebotene Akkutausche zusätzlich einplanen bzw. wieder ohne rechnen
+    const fl = /** @type {HTMLElement} */ (e.target).closest('[data-shift-fill]'); if (fl) { const prev = SH.fillFor === S.plan && SH.fill ? SH.fill : []; SH.fill = fl.getAttribute('data-shift-fill') === '1' ? [...prev, ...SH.offer.map((j, i) => ({ ...j, id: `L${prev.length + i + 1}` }))] : null; SH.fillFor = S.plan; runShift(); } });
   $('#ops-runs')?.addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-driver]'); if (!b) return; e.stopPropagation(); const r = allRuns().find(x => x.id === b.getAttribute('data-driver')); if (r) openDriver(runTour(r)); });
   $('#ops-driver-close').addEventListener('click', () => /** @type {HTMLDialogElement} */ ($('#ops-driver-dlg')).close());
   $('#ops-driver-copy').addEventListener('click', async () => { const i = /** @type {HTMLInputElement} */ ($('#ops-driver-url')); try { await navigator.clipboard.writeText(i.value); X.notice?.(t('ops.driverCopied')); } catch { i.select(); } });
@@ -113,7 +115,7 @@ function runShift() {
   // ÖPNV-Ziele gelten für die nächsten Stunden: beginnt die Schicht später als 2 Stunden nach dem Plan, ist die Störung bis dahin meist vorbei
   // vorgemerkte Abholungen (9.12.2026, afterSoon → afterJobs): Überhang nach Terminen mit frühester Uhrzeit
   const timed = O.afterJobs(p.afterSoon, { minOf: minOfDay, startMin: from, endMin: to, needs: p.rebalance?.needs || [] });
-  const pr = p.params || {}, all = O.shiftJobs(p), late = shiftLater(from, p.at), jobs = [...(late ? all.filter(j => !j.d?.oepnv) : all), ...timed], dropped = all.length + timed.length - jobs.length;
+  const pr = p.params || {}, all = O.shiftJobs(p), late = shiftLater(from, p.at), base = [...(late ? all.filter(j => !j.d?.oepnv) : all), ...timed], dropped = all.length + timed.length - base.length, filled = SH.fillFor === p && SH.fill?.length ? SH.fill : [], jobs = [...base, ...filled];
   if (!jobs.length) { out.innerHTML = `<p class="muted">${t('ops.shiftNoJobs')}</p>`; return; }
   const sp = O.planShift(jobs, { drivers: n, startMin: from, endMin: to, depot: p.depot, vanCapacity: pr.van ?? O.DEFAULTS.vanCapacity, swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity });
   SH.plan = sp; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = false; /** @type {HTMLButtonElement} */ ($('#ops-shift-ics')).disabled = false;
@@ -127,7 +129,12 @@ function runShift() {
   // lange Wartezeit (10.12.2026, shiftWaitHints): später beginnen oder Leerlauf für weitere Aufträge
   const hints = O.shiftWaitHints(sp), wh = hints.map(h => t(h.later ? 'ops.shiftWaitLater' : 'ops.shiftWaitIdle', { d: esc(h.driver), m: f(h.wait), at: hm(h.at) })).join(' ');
   const lat = hints.filter(h => h.later).map(h => Math.floor(h.wait / 5) * 5), shift = lat.length ? Math.min(...lat) : 0; // auf 5 min abgerundet; bei mehreren Fahrern die kleinste
-  out.innerHTML = `<p>${head}${warn}</p>${pre}${wh ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
+  // Leerlauf füllen (11.12.2026): Akkutausch-Kandidaten außerhalb der Touren (Akku bald fällig), die in die Wartezeit passen
+  // (auch nach dem Füllen noch einmal anbieten: die Tausche landen oft früher in der Schicht, dann bleibt Warten übrig)
+  const offer = O.idleFill(sp, O.idlePool(p.fleet?.vehicles || [], jobs, { swapThreshold: pr.swapThreshold, swapRangeKm: pr.swapRangeKm }), { swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity }); SH.offer = offer.flatMap(x => x.jobs);
+  const fillTxt = (filled.length ? ` ${t('ops.shiftIdleFilled', { n: f(filled.length) })} <button class="chip" type="button" data-shift-fill="0">${t('ops.shiftIdleUnfill')}</button>` : '')
+    + (offer.length ? ` ${offer.map(x => t('ops.shiftIdleFill', { d: esc(x.driver), n: f(x.jobs.length), m: f(x.fillMin) })).join(' ')} <button class="chip" type="button" data-shift-fill="1" title="${esc(t('ops.shiftIdleFillTip'))}">${t('ops.shiftIdleFillBtn')}</button>` : '');
+  out.innerHTML = `<p>${head}${warn}</p>${pre}${wh || fillTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;
   renderWeekShift().catch(e => console.error(e));

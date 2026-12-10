@@ -42,10 +42,10 @@ export async function weeklyReport(ctx, { agsList, name, items, topic = null, pu
       const said = new Set(); // gemessene Wirkung je Ort nur beim ersten Termin dort
       const mine = evs.filter(e => e.ags.includes(ags)).sort((a, b) => (b.cap || 0) - (a.cap || 0) || a.beginn - b.beginn).slice(0, W.WEEKLY.maxEvents).map(e => ({ titel: String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, ''), ort: e.place, cap: e.cap, tag: tag(e), wirkung: eff[e.key] && !said.has(e.key) && said.add(e.key) ? EP.effectText(eff[e.key][1], (n) => new Intl.NumberFormat('de-DE').format(n)) : null }));
       const feeds = W.feedReliability({ ledgers, srcAgs: cov?.sourceAgs || null, ops: srcOps, ags, week });
-      const b = W.weeklyText({ name: name(ags), week, fig, alarms: al[ags] || {}, events: mine, nextCount: allEv.filter(e => e.ags.includes(ags)).length, targets: EP.targetSummary(zt?.items, ags, week.von, week.bis), feeds });
+      const b = W.weeklyText({ name: name(ags), week, fig, alarms: al[ags] || {}, events: mine, nextCount: allEv.filter(e => e.ags.includes(ags)).length, targets: EP.targetSummary(zt?.items, ags, week.von, week.bis), feeds, overhang: EP.overhangSummary(zt?.items, ags, week.von, week.bis), weak: W.weakFeeds(W.feedHistory(prev?.verlaufFeeds?.[ags], week, feeds)) });
       if (b) out[ags] = { ...b, feeds, fahrten: fig.trips, vorwoche: fig.prevTrips, tage: fig.days, tageVorwoche: fig.prevDays, jeFahrzeug: fig.perVeh == null ? null : +fig.perVeh.toFixed(2), anbieter: fig.ops.slice(0, 6), alarme: al[ags] || {} };
     }
-    const doc = { version: 1, at: now, woche: { key: week.key, kw: week.kw, von: week.von, bis: week.bis }, hinweis: 'Wochenbericht je Gemeinde (lib/pulse-weekly.js): Fahrten aus events/daily-summary.json, Alarme aus auflagen/alarme.json, Termine aus veranstaltungen.json/sport.json/ereignisse.json; verlauf je Gemeinde [Woche, KW, Montag, Fahrten, je Fahrzeug und Tag], verlaufArt dasselbe je Fahrzeugart, verlaufOp je Anbieter; archiv = letzte Berichte für feeds/<AGS>-woche.xml', gemeinden: out, verlauf: prev?.verlauf || {}, verlaufArt: prev?.verlaufArt || {}, verlaufOp: prev?.verlaufOp || {}, archiv: prev?.archiv || {} };
+    const doc = { version: 1, at: now, woche: { key: week.key, kw: week.kw, von: week.von, bis: week.bis }, hinweis: 'Wochenbericht je Gemeinde (lib/pulse-weekly.js): Fahrten aus events/daily-summary.json, Alarme aus auflagen/alarme.json, Termine aus veranstaltungen.json/sport.json/ereignisse.json; verlauf je Gemeinde [Woche, KW, Montag, Fahrten, je Fahrzeug und Tag], verlaufArt dasselbe je Fahrzeugart, verlaufOp je Anbieter; archiv = letzte Berichte für feeds/<AGS>-woche.xml', gemeinden: out, verlauf: prev?.verlauf || {}, verlaufArt: prev?.verlaufArt || {}, verlaufOp: prev?.verlaufOp || {}, archiv: prev?.archiv || {}, archivOp: prev?.archivOp || {}, verlaufFeeds: prev?.verlaufFeeds || {} };
     await historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, sum });
     log(`Wochenbericht KW ${week.kw}: ${Object.keys(out).length} Gemeinden`);
     if (topic) for (const ags of pushTo) { const b = out[ags]; if (b) await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: b.text, headers: { Title: b.title, Tags: 'calendar', Priority: '2', Click: `${base}?scope=${ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(() => {}); }
@@ -60,7 +60,7 @@ export async function weeklyReport(ctx, { agsList, name, items, topic = null, pu
 async function historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, sum = null }) {
   const { DATA, log } = ctx;
   sum ??= await rd(path.join(DATA, 'events', 'daily-summary.json')).catch(() => null); if (!sum) return;
-  const idx = W.groupsByAgs(sum), verlauf = { ...(doc.verlauf || {}) }, verlaufArt = { ...(doc.verlaufArt || {}) }, verlaufOp = { ...(doc.verlaufOp || {}) }, archiv = { ...(doc.archiv || {}) }, archivOp = /** @type {Record<string, Record<string, any[]>>} */ ({ ...(doc.archivOp || {}) });
+  const idx = W.groupsByAgs(sum), verlauf = { ...(doc.verlauf || {}) }, verlaufArt = { ...(doc.verlaufArt || {}) }, verlaufOp = { ...(doc.verlaufOp || {}) }, archiv = { ...(doc.archiv || {}) }, archivOp = /** @type {Record<string, Record<string, any[]>>} */ ({ ...(doc.archivOp || {}) }), verlaufFeeds = { ...(doc.verlaufFeeds || {}) };
   for (const [ags, b] of Object.entries(doc.gemeinden || {})) {
     verlauf[ags] = W.weekHistory(sum, ags, verlauf[ags] || [], idx);
     // je Fahrzeugart (8.12.2026): Städtevergleich nach Art, E-Scooter und Stationsräder nicht gemischt
@@ -71,8 +71,9 @@ async function historyAndFeeds(ctx, doc, { name, base, dataBase, since, file, su
     // je Anbieter (9.12.2026): Wochen-Eintrag für dessen Feed (feeds/<AGS>-op-<Anbieter>.xml, Phase alarme liest archivOp)
     const ao = { ...(archivOp[ags] || {}) }; for (const x of W.opWeekItems({ ags, name: name(ags), week: doc.woche, b, at: doc.at })) ao[/** @type {string} */ (x.op)] = [x, ...(ao[/** @type {string} */ (x.op)] || []).filter((/** @type {any} */ y) => y.id !== x.id)].slice(0, W.WEEKLY.feedItems);
     archivOp[ags] = ao;
+    if (b.feeds?.length) verlaufFeeds[ags] = W.feedHistory(verlaufFeeds[ags], doc.woche, b.feeds); // Ausfall-Trend (11.12.2026)
   }
-  doc.verlauf = verlauf; doc.verlaufArt = verlaufArt; doc.verlaufOp = verlaufOp; doc.archiv = archiv; doc.archivOp = archivOp;
+  doc.verlauf = verlauf; doc.verlaufArt = verlaufArt; doc.verlaufOp = verlaufOp; doc.archiv = archiv; doc.archivOp = archivOp; doc.verlaufFeeds = verlaufFeeds;
   await writeFile(file, JSON.stringify(doc));
   await mkdir(path.join(DATA, 'feeds'), { recursive: true });
   for (const [ags, list] of Object.entries(archiv)) await writeFile(path.join(DATA, 'feeds', `${ags}-woche.xml`), AL.atomFeed({ ags, name: name(ags), kind: 'woche', items: list, base, dataBase, since: since || doc.at }));

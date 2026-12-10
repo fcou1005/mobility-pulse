@@ -8,6 +8,7 @@ import * as AL from '../../lib/pulse-alarme.js';
 import * as BR from '../../lib/pulse-briefing.js';
 import * as EP from '../../lib/pulse-event-places.js';
 import { weeklyReport } from './wochenbericht.mjs';
+import { feedTrendAlarms } from '../../lib/pulse-weekly.js';
 import { upcomingSupply, recordTargets } from './event-supply.mjs';
 // HTTP-Kopfzeilen nur Latin-1: „–“ in Titeln (Heim – Gast) ließ fetch scheitern, der Push fiel still aus (8.12.2026)
 const latin1 = (/** @type {string} */ t) => String(t).replace(/[–—]/g, '-').replace(/[„“”]/g, '"').replace(/[‚‘’]/g, "'").replace(/[^\x20-\xff]/g, '');
@@ -36,7 +37,9 @@ export async function run(ctx) {
     const fresh0 = AL.detect(prev?.state || null, cur, { now, muniName: name });
     // Ziele festhalten (mit Alarm-Kennung), Ergebnisse gemeldeter Termine als Nachtrag (8.12.2026, follow: nicht als Alarm gezählt, Push leise)
     const results = await recordTargets(ctx, ctx.eventSupply, { alarmed: new Set(fresh0.filter(x => x.kind === 'event' && x.ref).map(x => /** @type {string} */ (x.ref))) });
-    const fresh = [...fresh0, ...(results || [])];
+    // Ausfall-Trend (11.12.2026): Anbieter zwei Wochen in Folge unter 95 % laut Wochenbericht, einmal je Woche
+    const trend = feedTrendAlarms(await rd(path.join(DATA, 'auflagen', 'wochenbericht.json')).catch(() => null), { now, seen: new Set((prev?.items || []).map((/** @type {any} */ x) => x.id)), name });
+    const fresh = [...fresh0, ...(results || []), ...trend];
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
     // Einmalig bis 15.12.2026: die Fehlalarme „liefert kaum Fahrzeuge“ vom 8.12. vor 10 Uhr (fehlende Gruppen ohne Fahrt im Tagesstand, behoben mit
