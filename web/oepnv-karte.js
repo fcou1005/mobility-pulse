@@ -50,7 +50,14 @@ export const KARTE_CSS = `#pt-prog .fv-bar{display:inline-block;height:.5rem;bac
 .pt-pop{font-size:.8125rem;line-height:1.4}
 .pt-pop ol{margin:4px 0 0;padding-left:0;list-style:none}
 .pt-pop li{display:flex;gap:8px}
-.pt-pop li b{font-variant-numeric:tabular-nums;min-width:3.2em}`;
+.pt-pop li b{font-variant-numeric:tabular-nums;min-width:3.2em}
+.pt-ans{margin:0;padding-left:0;list-style:none}
+.pt-ans li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pt-amp{font-weight:600;white-space:nowrap}
+.pt-amp::before{content:'●';margin-right:4px}
+.pt-amp.ok::before{color:var(--ok)}
+.pt-amp.knapp::before{color:var(--warn)}
+.pt-amp.wackelt::before{color:var(--bad)}`;
 
 export function stopTimer() { if (M.timer) { clearInterval(M.timer); M.timer = 0; } }
 /** Tafel der Karte: Schalter, Legende, Kasten, Statuszeile */

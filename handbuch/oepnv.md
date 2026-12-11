@@ -122,6 +122,15 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Selbstprüfung: jedes neue Paar vor dem Einrechnen gegen den Median (Fehler in Minuten) und gegen „Verspätung bleibt gleich“ (Änderung 0, das
   zeigt der Strom), dazu der Anteil im Band; ab 200 Paaren unter der Tafel.
 
+## Anschluss-Ampel (`lib/pulse-oepnv-anschluss.js`, seit 11.12.2026)
+
+- Unter der Abfahrtstafel einer Station: Ankunft wählen (Fahrten der nächsten 30 Minuten) und Umstiegszeit (2, 3, 5, 8 Min.); je anderer Linie und
+  Ziel die erste Abfahrt mit Chance, dass der Umstieg klappt: „klappt“ ab 90 %, „knapp“ ab 60 %, sonst „wackelt“. Arbeitsliste 11.12.2026, ÖPNV-3.
+- Rechnung: Ankunft A + Änderung A + Umstiegszeit ≤ Abfahrt B + Änderung B, beide Änderungen aus der Ankunfts-Prognose (Verteilung je Verkehrsart,
+  Verspätung jetzt, Abstand; vier Stützstellen je Klasse), als unabhängig gerechnet. Fahrten ohne Echtzeit mit Verspätung 0 jetzt.
+- Ohne Lernwerte nur der Puffer aus den gemeldeten Zeiten (ab 3 Min. „klappt“, ab 1 Min. „knapp“), als solcher vermerkt.
+- Abfahrten früher als Umstiegszeit − 1 Min. nach der Ankunft, dieselbe Linie und hier endende Fahrten stehen nicht in der Liste.
+
 ## Wirkung auf Sharing (`ptEffect`)
 
 - Je Stunde zwischen 6 und 22 Uhr: Sharing-Fahrtbeginne ÷ Prognose des Vortags − 1. Je Gemeinde und Tag ein Wert: Mittel der gestörten Stunden minus Mittel der übrigen Stunden desselben Tages.

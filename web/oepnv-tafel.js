@@ -4,6 +4,7 @@
 import * as TF from './pulse-oepnv-tafel.js';
 import * as AB from './pulse-oepnv-abfahrt.js';
 import * as AN from './pulse-oepnv-ankunft.js';
+import * as AS from './pulse-oepnv-anschluss.js';
 import { t, dateFmt } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
 
@@ -52,6 +53,29 @@ function boardHtml(ctx, live, name, city = null) {
     <p class="muted small">${t('pt.boardNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}${city?.ankunft ? ` ${t('pt.boardArrNote')}${arrEvalNote(ctx, city)}` : ''}` : ''}</p>`;
 }
 
+/** Anschluss-Ampel (11.12.2026, ÖPNV-3): Auswahl der Ankunft und der Umstiegszeit; Liste in #pt-ans-out (ansList) @param {any} ctx @param {any} live @param {string} name */
+function ansHtml(ctx, live, name) {
+  const now = Date.now(), arr = TF.departures(live, name, now, { max: 60 }).filter(d => d.at <= now + AS.ANS.maxWaitMin * 60e3).sort((a, b) => a.at - b.at);
+  if (arr.length < 2) return '';
+  return `<h3>${t('pt.ansTitle', { name: ctx.esc(name) })}</h3><p class="small"><label>${t('pt.ansArr')} <select id="pt-ans-arr">${arr.map((d, i) => `<option value="${i}">${tm(d.at)} ${ctx.esc(d.linie || t('pt.noLine'))}${d.ziel ? ` → ${ctx.esc(d.ziel)}` : ''}</option>`).join('')}</select></label>
+    <label>${t('pt.ansMinT')} <select id="pt-ans-t">${AS.ANS.choices.map(m => `<option value="${m}"${m === AS.ANS.minT ? ' selected' : ''}>${t('pt.ansMin', { n: m })}</option>`).join('')}</select></label></p><div id="pt-ans-out" aria-live="polite"></div>`;
+}
+/** @param {any} ctx @param {any} live @param {string} name @param {any} city @param {number} ai @param {number} minT */
+function ansList(ctx, live, name, city, ai, minT) {
+  const now = Date.now(), deps = TF.departures(live, name, now, { max: 60 }), arr = deps.filter(d => d.at <= now + AS.ANS.maxWaitMin * 60e3).sort((a, b) => a.at - b.at)[ai]; if (!arr) return '';
+  const L = AS.connections(city?.ankunft, deps, arr, { now, minT });
+  if (!L.length) return `<p class="small">${t('pt.ansNone', { m: AS.ANS.maxWaitMin })}</p>`;
+  const lvl = (/** @type {any} */ c) => `<span class="pt-amp ${c.level}">${t(`pt.ans_${c.level}`)}</span> ${c.p != null ? `${ctx.fmt(Math.round(c.p * 100))} %` : t('pt.ansBuf', { m: ctx.fmt(Math.round(c.slack + minT)) })}`;
+  return `<ul class="pt-ans small">${L.map(c => `<li>${lvl(c)}<span><b>${tm(c.dep.at)}</b> ${ctx.esc(c.dep.linie || t('pt.noLine'))}${c.dep.ziel ? ` → ${ctx.esc(c.dep.ziel)}` : ''}</span></li>`).join('')}</ul>
+    <p class="muted small">${t(L.some(c => c.learned) ? 'pt.ansNote' : 'pt.ansNoteBuf', { g: Math.round(AS.ANS.green * 100), y: Math.round(AS.ANS.yellow * 100) })}</p>`;
+}
+/** @param {any} ctx @param {Element} out @param {any} live @param {string} name @param {any} city */
+function bindAns(ctx, out, live, name, city) {
+  const a = /** @type {HTMLSelectElement|null} */ (out.querySelector('#pt-ans-arr')), m = /** @type {HTMLSelectElement|null} */ (out.querySelector('#pt-ans-t')), box = out.querySelector('#pt-ans-out');
+  if (!a || !m || !box) return; const draw = () => { box.innerHTML = ansList(ctx, live, name, city, +a.value, +m.value); };
+  a.addEventListener('change', draw); m.addEventListener('change', draw); draw();
+}
+
 /** Prognose einer Linie für die nächsten 12 Stunden (11.12.2026, ÖPNV-1) @param {any} ctx @param {any} live @param {string} line @param {any} city */
 function lineProgHtml(ctx, live, line, city) {
   const art = (live?.trips || []).find((/** @type {any[]} */ r) => r[0] === line)?.[1] ?? null, H = AB.lineHours(AB.abfModel(city), line, art, Date.now(), 12);
@@ -84,7 +108,7 @@ export function bindFind(ctx, el, liveOf, fleetOf, cb, cityOf = () => null) {
     const ix = TF.searchIndex(live), ln = q.startsWith(pre) ? q.slice(pre.length) : (ix.lines.find(l => l.name.toLowerCase() === q.toLowerCase())?.name ?? null);
     if (ln != null && ix.lines.some(l => l.name === ln)) { cb.onStation(null); cb.onLine(ln); out.innerHTML = lineHtml(ctx, live, ln, fleetOf(), cityOf()); }
     else { const st = ix.stations.find(s => s.name === q) || ix.stations.find(s => s.name.toLowerCase().includes(q.toLowerCase()));
-      cb.onLine(null); if (st) { cb.onStation(st); out.innerHTML = boardHtml(ctx, live, st.name, cityOf()); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
+      cb.onLine(null); if (st) { cb.onStation(st); out.innerHTML = boardHtml(ctx, live, st.name, cityOf()) + ansHtml(ctx, live, st.name); bindAns(ctx, out, live, st.name, cityOf()); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
     if (clr) clr.hidden = false;
   };
   inp.addEventListener('change', () => show(inp.value));

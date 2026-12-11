@@ -353,5 +353,19 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   assert(d3.eval?.maeMin === 0.5 && d3.eval.maeConstMin === 1 && d3.eval.band === 0.8 && d3.eval.better, `Ankunfts-Prognose Selbstprüfung: ${JSON.stringify(d3.eval)}`);
 }
 
+// Anschluss-Ampel (11.12.2026, ÖPNV-3, lib/pulse-oepnv-anschluss.js): Chance aus beiden Verteilungen, ohne Lernwerte nur der Puffer
+{
+  const AS = await import('../lib/pulse-oepnv-anschluss.js'), now = Date.parse('2026-12-11T10:00:00Z'), m = 60e3;
+  const flat = [0, 0, 0, 0, 0.5, 0.5, 0, 0, 0, 0, 0], late = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5];
+  const doc = { rows: [['bus', 1, 0, 50, 0, -0.8, 0, 0.8, 'stadt'], ['ubahn', 1, 0, 50, 0, -0.8, 0, 0.8, 'stadt'], ['bus', 3, 0, 50, 8, 5.5, 9, 14, 'stadt']], hist: [flat, flat, late] };
+  const arr = { at: now + 2 * m, art: 'bus', linie: '42', verspaetung_s: 60, ziel: 'X' }, mk = (min, o = {}) => ({ at: now + min * m, art: 'ubahn', linie: 'U6', ziel: 'Y', verspaetung_s: 0, ...o });
+  const wide = AS.connectChance(doc, arr, mk(7), { now }), tight = AS.connectChance(doc, arr, mk(5), { now }), lateA = AS.connectChance(doc, { ...arr, verspaetung_s: 360 }, mk(7), { now });
+  const none = AS.connectChance(null, arr, mk(8), { now }), noneT = AS.connectChance(null, arr, mk(6.5), { now });
+  const L = AS.connections(doc, [arr, mk(9), mk(6), mk(4, { linie: '42', art: 'bus' }), mk(6, { ziel: 'Z' }), mk(40), mk(8, { endet: true, linie: 'U1' })], arr, { now });
+  assert(wide.p === 1 && wide.level === 'ok' && tight.p > 0.3 && tight.p < 0.7 && tight.level === 'wackelt' && lateA.p === 0 && none.p === null && none.level === 'ok' && !none.learned && noneT.level === 'knapp'
+    && L.length === 2 && L[0].dep.ziel === 'Y' && L[0].dep.at === now + 6 * m && L[1].dep.ziel === 'Z',
+    `Anschluss-Ampel: 2 Min. Puffer sicher, 0 Min. wackelt (${tight.p}), Ankunft 6 Min. spät verpasst, ohne Lernwerte Puffer; je Linie und Ziel die erste, gleiche Linie, endende und zu späte nicht (${L.length})`);
+}
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;
