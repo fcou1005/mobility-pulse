@@ -75,6 +75,30 @@ export function bindSegs(ctx, el, doc, show) {
   sel.addEventListener('change', () => { out.innerHTML = segTable(ctx, rows()); });
   btn?.addEventListener('click', () => { if (show(rows())) document.querySelector('#pt-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 }
+/** Anschluss-Hotspots (12.12.2026, N-5): Stationen, an denen Umstiege am häufigsten platzen @param {any} ctx @param {any} doc @param {string} name */
+export function umsPanel(ctx, doc, name) {
+  const U = doc?.anschluss; if (!U) return '';
+  const f = ctx.fmt, pc = (/** @type {number} */ x) => `${f(Math.round(x * 1000) / 10, 1)} %`, [P, X] = U.gesamt;
+  const rows = U.rows.map((/** @type {any[]} */ r) => `<tr><td>${ctx.esc(r[0])}</td><td class="n">${pc(r[5])}</td><td class="n">${f(r[3])}</td><td>${ctx.esc((r[6] || []).map((/** @type {string} */ l) => l.replace('>', ' → ')).join(', '))}</td></tr>`).join('');
+  return `<div class="panel" id="pt-ums-panel"><div class="panel-head"><div><h2>${t('pt.umsTitle', { name })}</h2><div class="sub">${t('pt.umsSub', { a: U.minPlan, b: U.maxPlan, l: U.minLeft })}</div></div></div>
+    <p>${t('pt.umsSum', { p: pc(P ? X / P : 0), n: f(P) })} <button class="chip" type="button" id="pt-ums-map">${t('pt.umsMap')}</button></p>
+    <div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.umsTitle', { name }))}"><table><thead><tr><th>${t('pt.colStation')}</th><th class="n">${t('pt.umsShare')}</th><th class="n">${t('pt.umsPairs')}</th><th>${t('pt.umsLines')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted small">${t('pt.umsNote', { n: f(U.minPairs) })}</p></div>`;
+}
+/** Knopf „Auf der Karte“ @param {HTMLElement} el @param {any} doc @param {(rows: any[][]) => boolean} show */
+export function bindUms(el, doc, show) { el.querySelector('#pt-ums-map')?.addEventListener('click', () => { if (show(doc?.anschluss?.rows || [])) document.querySelector('#pt-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); }
+/** Fahrplanwechsel (12.12.2026, N-3): neue, entfallene und geänderte Linien, Werktage vorher gegen nachher, Wirkung auf Sharing @param {any} ctx @param {any} doc @param {string} name */
+export function fpwPanel(ctx, doc, name) {
+  const W = doc?.fahrplanwechsel; if (!W) return '';
+  const f = ctx.fmt, dd = (/** @type {string} */ d) => dateFmt({ weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)), [b, a] = W.gesamt;
+  const pc = (/** @type {number} */ x, /** @type {number} */ y) => (x ? `${y >= x ? '+' : '−'}${f(Math.abs(Math.round(((y - x) / x) * 100)))} %` : t('pt.fpwNew'));
+  const sh = W.sharing ? t('pt.fpwShare', { a: f(W.sharing.nachher), b: f(W.sharing.vorher), w: `${W.sharing.wirkung >= 0 ? '+' : '−'}${f(Math.abs(Math.round(W.sharing.wirkung * 1000) / 10), 1)} %` })
+    : t('pt.fpwShareLater', { d: dd(new Date(Date.parse(`${W.tag}T12:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10)) });
+  const rows = W.rows.map((/** @type {any[]} */ r) => `<tr><td>${ctx.esc(r[0])}</td><td>${ctx.esc(artTxt(r[1]))}</td><td class="n">${r[2] ? f(r[2]) : '–'}</td><td class="n">${r[3] ? f(r[3]) : '–'}</td><td class="n">${!r[2] ? t('pt.fpwNew') : !r[3] ? t('pt.fpwGone') : pc(r[2], r[3])}</td></tr>`).join('');
+  return `<div class="panel" id="pt-fpw-panel"><div class="panel-head"><div><h2>${t('pt.fpwTitle', { name, d: dd(W.tag) })}</h2><div class="sub">${t('pt.fpwSub', { b: W.vorher.map(dd).join(', '), a: f(W.nachher.length) })}</div></div></div>
+    <p>${t('pt.fpwSum', { a: f(a), b: f(b), p: pc(b, a), n: f(W.neu), g: f(W.weg) })} ${sh}</p>
+    ${rows ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.fpwTitle', { name, d: dd(W.tag) }))}"><table><thead><tr><th>${t('pt.colLine')}</th><th>${t('pt.fpwArt')}</th><th class="n">${t('pt.fpwBefore')}</th><th class="n">${t('pt.fpwAfter')}</th><th class="n">${t('pt.fpwChange')}</th></tr></thead><tbody>${rows}</tbody></table></div>${W.more ? `<p class="muted small">${t('pt.fpwMore', { n: f(W.more) })}</p>` : ''}` : `<p class="small">${t('pt.fpwNone')}</p>`}</div>`;
+}
 /** Taktlücken (11.12.2026, ÖPNV-9): dicht bediente Haltestellen mit über 30 Min. ohne Abfahrt, Sharing in der Lücke; Karte „Lückenfüller“ @param {any} ctx @param {any} doc @param {string} name */
 export function luePanel(ctx, doc, name) {
   const G = doc?.luecken; if (!G) return '';

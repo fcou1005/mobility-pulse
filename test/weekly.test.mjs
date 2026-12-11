@@ -125,3 +125,20 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
 { const w49 = { key: '2026-W49', kw: 49, von: '2026-11-30' }, w50 = { key: '2026-W50', kw: 50, von: '2026-12-07' };
   const h = W.feedHistory(W.feedHistory(null, w49, [['Lime', 0.93, 12, 5]]), w50, [['Lime', 0.91, 15, 15]]), A = W.feedTrendAlarms({ woche: { key: '2026-W50' }, verlaufFeeds: { '08111000': h } }, { now: 1, name: () => 'Stuttgart' });
   assert(A.length === 1 && A[0].text.includes('der Läufe (KW 49: rund 12 Stunden aus: 5 nicht erreichbar, 7 veraltet oder eingefroren; KW 50: rund 15 Stunden aus, nicht erreichbar).') && JSON.stringify(W.weakFeeds(h)[0][1][0]) === '[49,0.93,12,5]', `Ausfall-Ursachen im Alarm: ${A[0]?.text}`); }
+// ÖPNV der Woche (12.12.2026, N-4): pünktlich und ausgefallen über die Tage der Berichtswoche, unpünktlichste Linien, Abschnitte, Einschränkungen
+{ const H = { days: ['2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'], n: [], late: [], skip: [] };
+  for (let i = 0; i < 8; i++) { H.n.push(new Array(24).fill(i ? 100 : 1e6)); H.late.push(new Array(24).fill(i ? 10 : 0)); H.skip.push(new Array(24).fill(i ? 1 : 0)); }
+  const doc = { hours: H, lines: { rows: [['U6', 'ubahn', 5000, 0, 250], ['42', 'bus', 2000, 0, 400], ['7', 'tram', 100, 0, 90]] }, abschnitte: { tag: [['42', 'bus', 'Hbf', 'Uni', 0, 0, 0, 0, 30, 2.5, 75]] },
+    einschraenkungen: { tage: [['2026-12-08', 0.12, ['S1'], 0], ['2026-12-20', 0.3, [], 0], ['2026-12-09', 0.01, [], 25]] } };
+  const p = W.ptWeek(doc, wk, '2026-12-07'), tp = W.weeklyText({ name: 'Stuttgart', week: wk, fig, pt: p });
+  assert(p && Math.abs(p.punkt - 0.89) < 1e-9 && Math.abs(p.ausfall - 0.01) < 1e-9 && p.lines.map(l => l[0]).join() === '42,U6' && W.ptWeek({ hours: { ...H, n: H.n.map(() => new Array(24).fill(1)) } }, wk, '2026-12-07') === null
+    && /^ÖPNV: 89,0 % der Halte unter 5 Minuten verspätet, 1,0 % ausgefallen; am unpünktlichsten 42 \(20,0 %\), U6 \(5,0 %\); Verspätung entsteht vor allem zwischen Hbf und Uni \(42, \+2,5 min je Fahrt\)\. Angekündigt: Di 08\.12\. rund 12 % weniger Fahrten, Mi 09\.12\. Ersatzverkehr\.$/m.test(tp.text),
+    `Wochenbericht mit ÖPNV: nur Tage der Berichtswoche, Linien ab 500 Halten, Einschränkungen der nächsten 7 Tage (${tp.text.split('\n').find(l => l.startsWith('ÖPNV'))})`); }
+// Wettbewerb der Woche (12.12.2026, N-6): Führung je Zelle mit klarem Abstand, Wechsel gegenüber der Vorwoche; ohne Vorwoche keine Zeile
+{ const rows = [];
+  for (let i = 0; i < 30; i++) { const c = `c${i}`; if (i < 10) rows.push([c, 'Lime', 5, 1, null, null], [c, 'Tier', 1, 5, null, null]); else if (i < 25) rows.push([c, 'Lime', 4, 4, null, null], [c, 'Tier', 1, 1, null, null]); else rows.push([c, 'Lime', 2, 2, null, null], [c, 'Tier', 1.9, 1.9, null, null]); }
+  const doc = { days: [['2026-12-14', '2026-12-20'], ['2026-12-07', '2026-12-13']], runs: [400, 400], rows }, w = W.wbWeek(doc), none = W.wbWeek({ ...doc, runs: [400, 0] });
+  const fig = { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null }, tx = W.weeklyText({ name: 'S', week: { kw: 51, von: '2026-12-14', bis: '2026-12-20' }, fig, wb: w })?.text || '';
+  assert(w && w.both === 25 && w.changed === 10 && JSON.stringify(w.ops) === '[["Lime",25,15],["Tier",0,10]]' && JSON.stringify(w.moves) === '[["Tier","Lime",10]]' && none === null
+    && /^Wettbewerb \(Zellen à 250 m, .*\): Lime 25 \(Vorwoche 15\), Tier 0 \(Vorwoche 10\); Führung gewechselt in 10 von 25 Zellen, vor allem von Tier zu Lime \(10\)\.$/m.test(tx),
+    `Wochenbericht Wettbewerb: knappe Zellen offen, Wechsel gezählt (${tx.split('\n').find(l => l.startsWith('Wettbewerb'))})`); }

@@ -344,6 +344,15 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     assert(big.pRaw === 0.1 && Math.abs(big.cal - (1800 + 30) / (4000 + 30)) < 1e-3 && big.p === 0.075 && Math.abs(small.cal - 33 / 60) < 1e-3 && capped.cal === 0.4 && M.cal === 1
       && Math.abs(fc.p - Math.round(f42.p * 0.5 * 1000) / 1000) < 2e-3 && Math.abs(fc.pRaw - f42.pRaw) < 1e-9 && Math.abs(Number(runC[0][3]) - Number(run[0][3]) * 0.5) < 4e-3 && Math.abs(Number(runC[0][7]) - Number(run[0][7])) < 1e-9,
       `Kalibrierung: 1.800 eingetreten gegen 4.000 erwartet → ×${big.cal} (alte Zeile ohne pRaw zählt p), kleine Stadt zur 1 gezogen (×${small.cal}), Grenze 0,4; wirkt auf p, nicht auf pRaw`); }
+  // nachts und tagsüber getrennt (12.12.2026, N-9): Teile in der Selbstprüfung, Faktor je Teil ab 3.000 Halten, sonst der Stadtfaktor
+  { const night = Date.parse('2026-12-11T22:30:00Z'), rN = AB.abfEvalRun(M, [['42', 'bus', 'Hauptbahnhof', night, 400], ['42', 'bus', 'Hauptbahnhof', at, 0]]);
+    const S2 = AB.abfSummary([['2026-12-10', 1000, 50, 100, 0, 0, 0, 100], ['2026-12-11', 20000, 1100, 2000, 0, 0, 0, 2000, 5000, 400, 1000, 15000, 1000, 1000]]);
+    const Mn = AB.abfModel({ ...city, abfahrt: { eval: { cal: 1, calNacht: 0.5, calTag: null } } }), fD = AB.departureForecast(Mn, { line: '42', art: 'bus', at }), fN = AB.departureForecast(Mn, { line: '42', art: 'bus', at: night });
+    const fN1 = AB.departureForecast(M, { line: '42', art: 'bus', at: night });
+    assert(AB.isNight(night) && !AB.isNight(at) && rN[0].length === 14 && rN[0][8] === 1 && rN[0][9] === 1 && rN[0][11] === 1 && rN[0][12] === 0
+      && Math.abs(S2.calNacht - (400 + 30) / (1000 + 30)) < 1e-3 && Math.abs(S2.calTag - (1000 + 30) / (1000 + 30)) < 1e-3 && JSON.stringify(S2.teile) === '{"nacht":[5000,0.08,0.2],"tag":[15000,0.0667,0.0667]}'
+      && AB.abfSummary([['2026-12-11', 20000, 1100, 2000, 0, 0, 0, 2000, 100, 10, 10, 19900, 1090, 1990]]).calNacht === null && Math.abs(fD.p - Math.round(fD.pRaw * 1000) / 1000) < 1e-9 && Math.abs(fN.p - Math.round(fN1.pRaw * 0.5 * 1000) / 1000) < 1e-9,
+      `Kalibrierung nachts/tags: ×${S2.calNacht} nachts, ×${S2.calTag} tags (${JSON.stringify(S2.teile)})`); }
   // laufende Stunde steht nicht in next, sondern in eval.series (Befund 11.12.: nachts Tagesmittel 7,9 % statt 0,8 %)
   const cNow = { ...city, prognose: { ...city.prognose, eval: { series: [['2026-12-11', 16, 0.05, 0.04, null], ['2026-12-11', 17, 0.9, null, null]] } } };
   const fNow = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at: at - 3600e3 }), fNext = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at });

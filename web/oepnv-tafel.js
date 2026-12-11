@@ -31,7 +31,8 @@ function abfEvalNote(ctx, city) {
   const e = city?.abfahrt?.eval;
   if (!e) return t('pt.abfEvalNone');
   return t(e.better ? 'pt.abfEvalBetter' : 'pt.abfEvalNot', { d: ctx.fmt(e.days), n: ctx.fmt(e.n), late: `${ctx.fmt(Math.round(e.late * 100))} %`, p: `${ctx.fmt(Math.round(e.p * 100))} %`, gain: `${ctx.fmt(Math.round((1 - e.brier / e.brierCity) * 100))} %`, mae: ctx.fmt(e.maeMin, 1) })
-    + (e.cal != null && Math.abs(e.cal - 1) >= 0.05 ? ` ${t('pt.abfEvalCal', { raw: `${ctx.fmt(Math.round(e.pRaw * 1000) / 10, 1)} %`, cal: ctx.fmt(e.cal, 2) })}` : '');
+    + (e.cal != null && Math.abs(e.cal - 1) >= 0.05 ? ` ${t('pt.abfEvalCal', { raw: `${ctx.fmt(Math.round(e.pRaw * 1000) / 10, 1)} %`, cal: ctx.fmt(e.cal, 2) })}` : '')
+    + (e.calNacht != null && e.calTag != null && Math.abs(e.calNacht - e.calTag) >= 0.1 ? ` ${t('pt.abfEvalCalParts', { n: ctx.fmt(e.calNacht, 2), d: ctx.fmt(e.calTag, 2) })}` : ''); // nachts/tags getrennt (12.12.2026, N-9)
 }
 
 /** Satz zur Selbstprüfung der Ankunfts-Prognose (ankunft.eval, ÖPNV-2) @param {any} ctx @param {any} city */

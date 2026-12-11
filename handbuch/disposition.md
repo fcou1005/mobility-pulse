@@ -24,6 +24,22 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
 - **Korrekturen der Prognose** (seit 16.11.2026 abends, `forecast/dispo.json` `corrections`, Familie `forecast` 1.2): Ist der ÖPNV der Gemeinde gerade gestört, nennt die Statuszeile die erwartete Wirkung der Störungskorrektur in den nächsten 3 Stunden (`ptCorrectionOf`). In der Probe steht sie nur da („nicht im Bedarf“); nach Freigabe ([Prognose](prognose.md), Freigabe der Korrekturen) ist sie im Prognose-Faktor enthalten und läuft damit in Spots, Schichtplan und Fahrer-Links. Dasselbe gilt für die Tageskorrektur („Tageskorrektur eingerechnet“).
 - **Angekündigtes im Horizont** (seit 30.11.2026, `forecast/dispo.json` `events`, Familie `forecast` 1.15): Spiele, Messen, Konzerte und Streiks der Gemeinde, die in die nächsten 24 Stunden fallen, stehen in der Statuszeile unter dem Plan („Angekündigt im Horizont: …“, höchstens 3; Quelle `latest.env.sources.upcoming`, nach Gemeinde bzw. Bundesland gefiltert). Die Prognose rechnet sie bereits ein, sobald der Einfluss greift; die Zeile sagt, warum der Bedarf höher liegt und wohin Fahrzeuge gehören. Nur mit Häkchen „Prognose einbeziehen“ und aktiver Prognose (Deutschland).
 
+## Lückenfüller und Einschränkungs-Ziele (12.12.2026, `gapSpots`, `einSpots`)
+
+- Mit „ÖPNV-Störungen einplanen“ kommen zwei weitere Arten von Zielen dazu, beide nur im Geschäftsgebiet, ohne verfügbares Fahrzeug des Anbieters in
+  300 m, ohne Spot in der Nähe und höchstens 2 km vom nächsten Spot mit Nachfrage (wie die gestörten Stationen):
+  - **Lückenfüller:** Haltestellen mit Taktlücke (Tafel „Taktlücken“ im Reiter ÖPNV) der heutigen Tagesart, deren Lücke in den nächsten 3 Stunden
+    beginnt oder gerade läuft; längste Lücke zuerst, höchstens 3, je 2 Fahrzeuge.
+  - **Einschränkungs-Ziele:** Fährt heute laut Fahrplan mindestens 5 % weniger oder gibt es Ersatzverkehr (Feed „ÖPNV eingeschränkt“), werden die
+    meistbedienten Halte der betroffenen Linien Ziele (der Sammler ergänzt sie als `halte` in `einschraenkungen.tage`), höchstens 3, je 2 Fahrzeuge,
+    ab 15 % weniger Fahrten je 4.
+- Statuszeile, Touren und Schichtplan nennen den Grund („ÖPNV: Hauptbahnhof (Taktlücke 20:40–21:40)“); gestörte Stationen heißen jetzt
+  „ÖPNV: Name (gestört)“. Arbeitsliste 12.12.2026, N-1 und N-2.
+- **Wettbewerb an den Zielen** (12.12.2026, N-7, `wbHints`): Wächst in der Zelle eines Spots ein anderer Anbieter stark (letzte 7 Tage gegen die
+  7 davor mindestens 2 Fahrzeuge mehr im Mittel und jetzt mindestens das 1,5-Fache, aus `ops-input/wettbewerb/<AGS>.json`), nennt die Statuszeile
+  „Wettbewerb wächst an Zielen: Spot 1 Tier 6 statt 2 Fahrzeuge“ (höchstens 3, stärkstes Wachstum zuerst). Nur ein Hinweis: Ziele und Mengen
+  bleiben gleich.
+
 ## Standzeit-Prognose je Fahrzeug (11.12.2026, `lib/pulse-ops-standzeit.js`)
 
 - Frage: „Steht dieses Fahrzeug in 4 bzw. 12 Stunden noch hier?“ Im Fenster eines Fahrzeugs auf der Karte: Chance auf eine Ausleihe in 4 und
@@ -36,6 +52,10 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
   Fahrzeug fehlt, während seine Quelle liefert. f = −ln(1 − Anteil bewegt) ÷ mittlere Rate (ab 100 je Klasse, gedeckelt 0,1–3), Halbwertszeit
   14 Tage. `ops-input/index.json` Feld `standzeit`: Faktoren und Brier-Werte gegen „nur die Rate der Gemeinde“.
 - Grenze: Umsetzen und Einsammeln durch den Anbieter zählen als Bewegung; die Chance auf eine Ausleihe ist dadurch eher zu hoch.
+- Seit 12.12.2026 (N-8) zusätzlich eine Korrektur je Anbieter und Tageszeit-Band des Prognosebeginns (`learnOpBand`, Feld `opBand`): derselbe
+  Schätzer auf die Rate mal Klassenfaktor, ab 100 nachgesehenen Fahrzeugen je Anbieter und Band, begrenzt 0,33–3. Die Selbstprüfung in der
+  Antwort „Wie gerechnet?“ nennt dann auch den gewählten Anbieter allein („Für Lime allein: vorhergesagt 18 %, bewegt 24 %“, `evalOps`, ab 200).
+  Erst die erste Selbstprüfung (11.12., 4 Std.: vorhergesagt 13 %, bewegt 24 %) hat die Klassenfaktoren 2,0 / 1,8 / 1,8 / 1,0 geliefert.
 
 ## Spots vorfüllen (11.12.2026, `lib/pulse-ops-vorfuellen.js`)
 

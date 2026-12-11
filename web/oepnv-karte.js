@@ -68,6 +68,13 @@ export function showSegs(rows) {
   for (const r of rows) L.polyline(/** @type {any} */ ([[r[4], r[5]], [r[6], r[7]]]), { color: c, weight: 3 + 5 * (r[10] / mx), opacity: 0.9 }).bindTooltip(`${r[0]}: ${r[2]} → ${r[3]}`).addTo(M.segs);
   M.map.fitBounds(/** @type {any} */ (rows.flatMap(r => [[r[4], r[5]], [r[6], r[7]]])), { padding: [30, 30], maxZoom: 15 }); return true;
 }
+/** Anschluss-Hotspots (12.12.2026, N-5): Stationen, Größe nach Anteil geplatzter Umstiege @param {any[][]} rows */
+export function showHot(rows) {
+  if (!M.map || typeof L === 'undefined') return false; M.gaps ||= L.layerGroup().addTo(M.map); M.gaps.clearLayers(); if (!rows?.length) return true;
+  const c = getComputedStyle(document.documentElement).getPropertyValue('--bad').trim() || HIT.miss;
+  for (const r of rows) L.circleMarker([r[1], r[2]], { radius: 5 + Math.min(12, r[5] * 60), weight: 2, color: c, fillColor: c, fillOpacity: 0.45 }).bindTooltip(`${r[0]}: ${Math.round(r[5] * 1000) / 10} %`).addTo(M.gaps);
+  M.map.fitBounds(/** @type {any} */ (rows.map(r => [r[1], r[2]])), { padding: [30, 30], maxZoom: 15 }); return true;
+}
 /** Lückenfüller (11.12.2026, ÖPNV-9): Haltestellen mit Taktlücke, Farbe nach Sharing in der Lücke (grün ≥ 50 % der Läufe, rot darunter, grau unbeobachtet) @param {any[][]} rows */
 export function showGaps(rows) {
   if (!M.map || typeof L === 'undefined') return false; M.gaps ||= L.layerGroup().addTo(M.map); M.gaps.clearLayers(); if (!rows?.length) return true;

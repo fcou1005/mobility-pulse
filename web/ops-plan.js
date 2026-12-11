@@ -37,7 +37,7 @@ export async function computePlan() {
     // Standzeit-Prognose (11.12.2026, S-2): Chance auf Ausleihe in 4 und 12 Std. je Fahrzeug; Umsetzungen nehmen Ladenhüter zuerst (O.staleFirst)
     const oiDoc = await X.loadOnce('opsInputIndex', 'ops-input/index.json', 25000), RR = O.rentRates(cellDocs, ags), rentAt = fleet.at ?? Date.now();
     { const sz = oiDoc?.standzeit ?? null, at = rentAt; S.standzeit = RR ? sz : undefined;
-      for (const v of inMuni) { const ok = RR && !v.disabled && !v.reserved && v.type !== 'car', fac = O.factorOf(sz, v.idleMin); v.rent4 = ok ? O.rentChance(RR, v.lat, v.lon, at, 4, fac)?.p ?? null : null; v.rent12 = ok ? O.rentChance(RR, v.lat, v.lon, at, 12, fac)?.p ?? null : null; } }
+      for (const v of inMuni) { const ok = RR && !v.disabled && !v.reserved && v.type !== 'car', fac = O.factorOf(sz, v.idleMin, v.operator, at); v.rent4 = ok ? O.rentChance(RR, v.lat, v.lon, at, 4, fac)?.p ?? null : null; v.rent12 = ok ? O.rentChance(RR, v.lat, v.lon, at, 12, fac)?.p ?? null : null; } }
     // Anbieter mit Fahrzeugen der gewählten Art zuerst; Stationsanbieter nur bei Rädern
     const type = $('#ops-type').value;
     const typeOk = (tq) => type === 'all' || tq === type;
@@ -57,7 +57,7 @@ export async function computePlan() {
     S.locks = await akkuLocks(ags, op); // Akku-Schwelle des Anbieters (S-6), Hinweis im Block Akkutausch
     // Unwetter-Einsammeln (11.12.2026, S-7): DWD-Warnung der nächsten 12 Std.; vorher einsammeln, was bis zum Beginn vermutlich noch steht (Chance < 50 %)
     { const W = oiDoc?.unwetter?.ags?.[ags] || null, on = W?.[0]?.[2] ?? 0, h = Math.max(1, Math.ceil((on - rentAt) / 3600e3));
-      S.storm = W ? { rows: W, n: vehicles.filter(v => O.isAvailable(v) && v.type !== 'car' && (RR ? (O.rentChance(RR, v.lat, v.lon, rentAt, h, O.factorOf(oiDoc?.standzeit, v.idleMin))?.p ?? 0) < 0.5 : true)).length, learned: !!RR } : null; }
+      S.storm = W ? { rows: W, n: vehicles.filter(v => O.isAvailable(v) && v.type !== 'car' && (RR ? (O.rentChance(RR, v.lat, v.lon, rentAt, h, O.factorOf(oiDoc?.standzeit, v.idleMin, v.operator, rentAt))?.p ?? 0) < 0.5 : true)).length, learned: !!RR } : null; }
     // Carsharing und E-Roller haben kein Zellen-Nachfragemodell (die Zellen zählen Mikromobilität): keine Spots und keine Umsetzungen, nur
     // Energie und Werkstatt (Audit 11.11.2026, UXP-01; vorher z. B. 73 Auto-Umsetzungen für stationsgebundenes Carsharing)
     const noDemand = type === 'car' || type === 'moped' || (vehicles.length > 0 && vehicles.every(v => v.type === 'car' || v.type === 'moped'));
@@ -79,7 +79,7 @@ export async function computePlan() {
     status(t('ops.loadingZonesAndSurroundings'));
     const pre = O.scoreSpots(model, { topN: Math.min(80, topN * 3), minSpacingM: spacing * 0.6, bootDraws: 0 }); // Vorauswahl für Overpass: ohne Bootstrap
     const useOsm = $('#ops-osm').checked;
-    const [np, ctxDoc, official, groupRes, flowRes, fcDoc, ptDoc] = await Promise.all([
+    const [np, ctxDoc, official, groupRes, flowRes, fcDoc, ptDoc, wbDoc] = await Promise.all([
       loadNoPark(ags, op, b ? [b[0] - 0.02, b[1] - 0.02, b[2] + 0.02, b[3] + 0.02] : null),
       useOsm ? contextFor(ags) : Promise.resolve(null),
       officialData(ags),
@@ -87,6 +87,7 @@ export async function computePlan() {
       loadFlowDocs(cellDocs.map(d => d.day).filter(Boolean)),
       $('#ops-fc').checked && !noDemand ? X.loadOnce('dispoFc', 'forecast/dispo.json', 20000).catch(() => null) : Promise.resolve(null),
       $('#ops-pt').checked && !noDemand && X.state.landMeta?.features?.oepnv !== false ? X.getJson(`${X.CFG.DATA}oepnv/${ags}.json?t=${Math.floor(Date.now() / 60000)}`, { timeout: 20000 }).then(r => (r?.ok ? r.json : null)).catch(() => null) : Promise.resolve(null),
+      noDemand ? Promise.resolve(null) : X.getJson(`${X.CFG.DATA}ops-input/wettbewerb/${ags}.json?t=${Math.floor(Date.now() / 600000)}`, { timeout: 20000 }).then(r => (r?.ok && r.json?.ags === ags ? r.json : null)).catch(() => null), // Wettbewerb an den Zielen (12.12.2026, N-7); mit ?t= am geteilten Cache vorbei: fehlt die Datei, steht sie nicht unter „Nicht ladbare Dateien“
     ]);
     if (stop()) return;
     O.attachFlows(model, flowRes.docs); // Ströme als Beleg für Abfluss/Zufluss je Zelle (cell.flow, model.flow)
@@ -105,7 +106,7 @@ export async function computePlan() {
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
-      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share, op: plan.op }); }],
+      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.gapSpots = gapSpotsFor(plan); plan.einSpots = einSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.wbHints = O.wbHints(wbDoc, plan.spots.spots, op); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share, op: plan.op }); }],
       [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); plan.prefill = prefillFor(plan); }],
       [t('ops.runsBatterySwap'), () => { plan.swaps = swapsFor(plan); }],
       [t('ops.runsWorkshop'), () => { plan.workshop = workshopFor(plan); }],
@@ -138,9 +139,9 @@ function lockHint(/** @type {any} */ p) {
   return ` ${t(L[0] != null ? 'ops.lockLocks' : 'ops.lockHides', { op: X.esc(p.op), pct: X.fmt(L[0] ?? L[1]) })}${sug !== thr ? ` <button class="chip" type="button" data-lock-thr="${sug}">${t('ops.lockApply', { n: X.fmt(sug) })}</button>` : ''}`;
 }
 /** Satz zur Standzeit-Prognose mit Selbstprüfung (ops-input/index.json standzeit.eval.h4) @param {(n: number, d?: number) => string} f */
-function rentNote(f) {
-  const e = S.standzeit?.eval?.h4, pc = (/** @type {number} */ x) => `${f(Math.round(x * 100))} %`;
-  return t('ops.rentNote', { eval: e ? t('ops.rentEval', { n: f(e.n), p: pc(e.p), m: pc(e.moved), verdict: t(e.better ? 'ops.rentBetter' : 'ops.rentNot') }) : t('ops.rentNoEval') });
+function rentNote(f, op) {
+  const e = S.standzeit?.eval?.h4, o = op ? S.standzeit?.evalOps?.[op] : null, pc = (/** @type {number} */ x) => `${f(Math.round(x * 100))} %`;
+  return t('ops.rentNote', { eval: e ? t('ops.rentEval', { n: f(e.n), p: pc(e.p), m: pc(e.moved), verdict: t(e.better ? 'ops.rentBetter' : 'ops.rentNot') }) : t('ops.rentNoEval') }) + (o ? ` ${t('ops.rentEvalOp', { op: X.esc(op), n: f(o.n), p: pc(o.p), m: pc(o.moved) })}` : '');
 }
 /** Spots vorfüllen (11.12.2026, S-1): Umsetzungen für Spots, die im Band in 3 Std. knapp werden – nur für den Leerlauf (ops-shift.js idleFill) */
 function prefillFor(/** @type {any} */ p) {
@@ -149,11 +150,24 @@ function prefillFor(/** @type {any} */ p) {
   const taken = [...(p.rebalance.runs || []).flatMap((/** @type {any} */ r) => r.stops.filter((/** @type {any} */ s) => s.type === 'pickup')), ...(p.rebalance.spare || [])];
   return O.prefillMoves({ needs: p.rebalance.needs, modelNext: mNext, vehicles: p.fleet.vehicles, share: p.shareDemand ?? p.share, taken, opts: { horizonH: p.params?.horizonH ?? O.DEFAULTS.horizonH } }).map((/** @type {any} */ m) => ({ ...m, to: { ...m.to, band: nb } }));
 }
-const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.evSpots || [])], afterEvent: p.afterEv || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
+const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.gapSpots || []), ...(p.einSpots || []), ...(p.evSpots || [])], afterEvent: p.afterEv || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
 // nur Stationen im Geschäftsgebiet sind Bedarf (19.11.2026, lib/pulse-oepnv-gebiet.js): Pfrondorf oder Kilchberg sind keine Ziele für Tübingens Flotte
-const ptSpotsFor = (p) => (p.noDemand || !p.ptDoc?.jetzt?.rows?.length || !p.fleet.vehicles.length ? [] : O.oepnvSpots(p.ptDoc.jetzt.rows.filter((/** @type {any[]} */ r) => GB.gebietFilter(p.ptDoc).keepId(r[0])), { vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: p.spots.spots.length + 1 }));
+const ptSpotsFor = (p) => (p.noDemand || !p.ptDoc?.jetzt?.rows?.length || !p.fleet.vehicles.length ? [] : O.oepnvSpots(p.ptDoc.jetzt.rows.filter((/** @type {any[]} */ r) => GB.gebietFilter(p.ptDoc).keepId(r[0])), { vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: p.spots.spots.length + 1, label: (n) => t('ops.labelStoer', { name: n }) }));
+// Lückenfüller und Einschränkungs-Ziele (12.12.2026, N-1/N-2, lib/pulse-ops-extern.js gapSpots/einSpots): Taktlücke der heutigen Tagesart in den nächsten 3 Std.,
+// angekündigte Einschränkung heute; nur Haltestellen im Geschäftsgebiet, ohne Fahrzeug des Anbieters in 300 m
+const localNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { day: `${p.year}-${p.month}-${p.day}`, kind: p.weekday === 'Sat' ? 1 : p.weekday === 'Sun' ? 2 : 0, min: Number(p.hour) * 60 + Number(p.minute) }; };
+const nextRank = (p) => p.spots.spots.length + (p.ptSpots?.length || 0) + (p.gapSpots?.length || 0) + (p.einSpots?.length || 0) + 1;
+// Geschäftsgebiet: Namen der Stationen außerhalb (gebiet.outside nennt Stations-IDs, Lücken und Halte kommen mit Namen)
+const inGebiet = (p) => { const g = GB.gebietFilter(p.ptDoc); if (!g.on) return () => true; const ins = new Set(), outs = new Set();
+  for (const r of p.ptDoc.rows || []) (g.keepId(r[0]) ? ins : outs).add(r[1]); return (/** @type {any} */ s) => ins.has(s.oepnv.name) || !outs.has(s.oepnv.name); };
+const gapSpotsFor = (p) => { if (p.noDemand || !p.ptDoc?.luecken?.rows?.length || !p.fleet.vehicles.length) return []; const L = localNow(), keep = inGebiet(p);
+  return O.gapSpots(p.ptDoc.luecken, { kind: L.kind, minNow: L.min, vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: nextRank(p), label: (n, a, b) => t('ops.labelGap', { name: n, from: hm(a), to: hm(b) }) }).filter(keep); };
+const einSpotsFor = (p) => { if (p.noDemand || !p.ptDoc?.einschraenkungen?.tage?.length || !p.fleet.vehicles.length) return []; const keep = inGebiet(p);
+  return O.einSpots(p.ptDoc.einschraenkungen, { today: localNow().day, vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: nextRank(p), label: (n, sh) => t('ops.labelEin', { name: n, p: X.fmt(Math.round(sh * 100)) }) }).filter(keep); };
+const hm = (/** @type {number} */ m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 // Veranstaltungs-Ziele (8.12.2026, lib/pulse-ops-extern.js eventSpots): gemessener Mehrbedarf am Ort × Anteil des Anbieters, Termine der nächsten 6 Stunden
-const evSpotsFor = (p) => (p.noDemand || !p.fcVenues?.length ? [] : O.eventSpots(p.fcVenues, { share: p.share, firstRank: p.spots.spots.length + (p.ptSpots?.length || 0) + 1 }));
+const evSpotsFor = (p) => (p.noDemand || !p.fcVenues?.length ? [] : O.eventSpots(p.fcVenues, { share: p.share, firstRank: nextRank(p) }));
 // Überhang nach Terminen als Abholpunkte (9.12.2026, lib/pulse-ops-extern.js afterPickups): ab 2 Stunden nach dem Ende, nicht solange der Ort noch Ziel ist
 const afterFor = (p) => (!p.fcAfter?.length ? [] : O.afterPickups(p.fcAfter, { share: p.share, op: p.op, vehicles: p.fleet.vehicles.filter(O.isAvailable), exclude: p.evSpots || [] }));
 const swapsFor = (p) => O.planSwaps({ vehicles: akkuVehicles(p, p.fleet.vehicles.filter(v => !v.reserved)), model: p.model, swapCapacity: p.params.swapCapacity, swapThreshold: p.params.swapThreshold, swapRangeKm: p.params.swapRangeKm, ...p.params.common });
@@ -179,7 +193,10 @@ export async function replanRuns() {
 function extNote(p) {
   const f = p.fc, pct = f ? Math.round((f.raw - 1) * 100) : 0, when = f ? (p.band === 'day' ? t('ops.fcNext24') : t('ops.fcHours', { from: f.from, to: f.to })) : '';
   const a = f ? ` ${t(Math.abs(pct) < 3 ? 'ops.fcSame' : pct > 0 ? 'ops.fcMore' : 'ops.fcLess', { p: X.fmt(Math.abs(pct)), when, x: X.fmt(f.factor, 2), d: X.fmt(f.days || 7) })}${f.held ? ` ${t('ops.fcHeld', { p: X.fmt(Math.round((f.today - 1) * 100)) })}` : ''}` : '';
-  const b = p.ptSpots?.length ? ` ${t('ops.ptTargets', { n: X.fmt(p.ptSpots.length), names: p.ptSpots.map(s => X.esc(s.oepnv.name)).join(', ') })}` : '';
+  const b = (p.ptSpots?.length ? ` ${t('ops.ptTargets', { n: X.fmt(p.ptSpots.length), names: p.ptSpots.map(s => X.esc(s.oepnv.name)).join(', ') })}` : '')
+    + (p.gapSpots?.length ? ` ${t('ops.gapTargets', { n: X.fmt(p.gapSpots.length), names: p.gapSpots.map(s => X.esc(s.oepnv.label)).join(', ') })}` : '')
+    + (p.einSpots?.length ? ` ${t('ops.einTargets', { n: X.fmt(p.einSpots.length), p: X.fmt(Math.round(p.einSpots[0].oepnv.share * 100)), names: p.einSpots.map(s => X.esc(s.oepnv.name)).join(', ') })}` : '')
+    + (p.wbHints?.length ? ` ${t('ops.wbTargets', { list: p.wbHints.map(h => t('ops.wbHint', { rank: h.rank, op: X.esc(h.op), now: X.fmt(h.now, 1), prev: X.fmt(h.prev, 1) })).join(', ') })}` : '');
   // Korrekturen der Prognose (forecast/dispo.json corrections): eingerechnet oder in der Probe nur angezeigt
   const c = p.fcPt, sgn = (x) => `${x >= 0 ? '+' : '−'}${X.fmt(Math.abs(x * 100), 1)} %`;
   const k = `${f && p.fcNc ? ` ${t('ops.fcNcOn')}` : ''}${c && c.share != null ? ` ${t(c.on ? 'ops.fcPtOn' : 'ops.fcPtProbe', { p: sgn(c.share), h: X.fmt(c.hours) })}` : ''}`;
@@ -283,7 +300,7 @@ export function renderTiles() {
       { label: t('ops.fleet'), value: f(k.available), n: k.available, cmp: t('ans.kFleetCmp', { total: f(k.total), disabled: f(k.disabled) }) },
       { label: t('ops.runs'), value: f(runs.length), n: runs.length, cmp: t('ans.kRunsCmp', { km: f(km, 1), h: f(min / 60, 1) }) },
     ],
-    how: t('ans.opsHow', { h: f(p.params.horizonH), share: f(p.share * 100) }) + (S.standzeit !== undefined ? ` ${rentNote(f)}` : ''), asOf: `${p.hhmm}, ${t('ans.dataFrom', { at: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) })}` });
+    how: t('ans.opsHow', { h: f(p.params.horizonH), share: f(p.share * 100) }) + (S.standzeit !== undefined ? ` ${rentNote(f, p.op)}` : ''), asOf: `${p.hhmm}, ${t('ans.dataFrom', { at: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) })}` });
   // Reifegrad an Nachfrage und Deploy-Spots: belastbar ab 2 Wochen voller Messtage gleichen Regelstands (Messbasis, web/report.js mbBadge)
   { const land = X.state.latest?.municipalities?.[X.state.scope]?.state || null, b = mbBadge(mbBase(X.state, { land }), 'weeks2');
     for (const el of $('#ops-tiles').querySelectorAll('.tile')) if ([t('ops.demand'), t('ops.spots')].includes(el.querySelector('.l')?.textContent)) el.querySelector('.s')?.insertAdjacentHTML('beforeend', `<div class="mb-line">${b}</div>`); }

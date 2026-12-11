@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/oepnv.schema.json",
  "title": "ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV)",
  "description": "oepnv/<AGS>.json (Stationen und Stunden einer Gemeinde), oepnv/live/<AGS>.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.",
- "x-version": "1.18",
+ "x-version": "1.19",
  "$defs": {
   "ags": {
    "type": "object",
@@ -292,6 +292,20 @@
       "bands": { "type": "array", "minItems": 6, "maxItems": 6 }
      }
     },
+    "anschluss": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Seit 1.19 (12.12.2026, N-5): Anschluss-Hotspots (lib/pulse-oepnv-umstieg.js). Paare aus Halten zweier Linien an derselben Station mit minPlan–maxPlan Minuten geplanter Umstiegszeit, geplatzt bei weniger als minLeft Minuten nach den gemeldeten Verspätungen, abklingend gezählt (7 Tage); rows = [station, lat, lon, paare, geplatzt, anteil, linien (häufigste geplatzte Umstiege A>B)] ab minPairs Paaren, höchstens 10; gesamt = [Paare, geplatzt] der Gemeinde."
+    },
+    "fahrplanwechsel": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Seit 1.19 (12.12.2026, N-3): Fahrplanwechsel-Vergleich (lib/pulse-oepnv-fpw.js). tag = erster Tag nach dem Wechsel, vorher/nachher = verglichene Werktage, gesamt = [übliche Fahrten Mo–Fr vorher, nachher], neu/weg = Zahl der Linien, rows = [linie, art, vorher, nachher] (neue, entfallene, um mindestens 20 % geänderte ab 4 Fahrten, höchstens 30), sharing = { vorher, nachher, de, wirkung } (Fahrtbeginne 7 Tage davor und ab dem Wechsel, wirkung gegen Deutschland) oder null; bis 35 Tage nach dem Wechsel."
+    },
     "luecken": {
      "type": [
       "object",
@@ -308,7 +322,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.15 (11.12.2026, ÖPNV-6): angekündigte Einschränkungen aus dem Fahrplan des Zwischenspeichers (lib/pulse-oepnv-einschr.js, 14 Tage ab gestern, nur Stationen mit Flotte). rows: [linie, art, tag, fahrten, ueblich] – Tage ab heute, an denen die Linie höchstens halb so oft fährt wie der Median der Tage derselben Art (Mo–Fr, Sa, So) im Fenster, üblich mindestens 8 Fahrten; höchstens 40, more = weitere. sev: [linie, art, von, bis, fahrten] für Linien mit „SEV“ oder „Ersatzverkehr“ im Namen. skipped: Tage ohne Vergleich (in der Gemeinde fahren die meisten Linien deutlich weniger, oder bundesweit mehr als dreimal so viele Linien wie üblich: Feiertag, Ferien, Fahrplanwechsel, Ende oder Lücke der Daten). Vergleich mit dem Median der übrigen Tage derselben Art; Fernverkehr zählt nicht. null ohne Fahrplan. Seit 1.18 (ÖPNV-6b): tage = [Tag, Anteil weniger Fahrten der Gemeinde (fehlende Fahrten eingeschränkter Linien ÷ übliche Fahrten aller Linien), Linien mit den meisten fehlenden Fahrten (höchstens 3), Fahrten im Ersatzverkehr] für Tage mit Einschränkung oder Ersatzverkehr; daraus Feed-Eintrag „ÖPNV eingeschränkt“ und der Prognose-Kandidat „einschr“.",
+     "description": "Seit 1.15 (11.12.2026, ÖPNV-6): angekündigte Einschränkungen aus dem Fahrplan des Zwischenspeichers (lib/pulse-oepnv-einschr.js, 14 Tage ab gestern, nur Stationen mit Flotte). rows: [linie, art, tag, fahrten, ueblich] – Tage ab heute, an denen die Linie höchstens halb so oft fährt wie der Median der Tage derselben Art (Mo–Fr, Sa, So) im Fenster, üblich mindestens 8 Fahrten; höchstens 40, more = weitere. sev: [linie, art, von, bis, fahrten] für Linien mit „SEV“ oder „Ersatzverkehr“ im Namen. skipped: Tage ohne Vergleich (in der Gemeinde fahren die meisten Linien deutlich weniger, oder bundesweit mehr als dreimal so viele Linien wie üblich: Feiertag, Ferien, Fahrplanwechsel, Ende oder Lücke der Daten). Vergleich mit dem Median der übrigen Tage derselben Art; Fernverkehr zählt nicht. null ohne Fahrplan. Seit 1.18 (ÖPNV-6b): tage = [Tag, Anteil weniger Fahrten der Gemeinde (fehlende Fahrten eingeschränkter Linien ÷ übliche Fahrten aller Linien), Linien mit den meisten fehlenden Fahrten (höchstens 3), Fahrten im Ersatzverkehr] für Tage mit Einschränkung oder Ersatzverkehr; daraus Feed-Eintrag „ÖPNV eingeschränkt“ und der Prognose-Kandidat „einschr“. Seit 1.19 (12.12.2026, N-2): fünftes Feld halte = [[Name, lat, lon, Abfahrten im Fenster]] der eingeschränkten Linien und des Ersatzverkehrs, nur heute und morgen ab 5 % weniger Fahrten oder mit Ersatzverkehr (höchstens 5), für die Einschränkungs-Ziele der Disposition.",
      "properties": {
       "rows": { "type": "array", "items": { "type": "array", "minItems": 5, "maxItems": 5 } },
       "sev": { "type": "array", "items": { "type": "array", "minItems": 5, "maxItems": 5 } },
@@ -332,7 +346,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.13 (11.12.2026, ÖPNV-1): Abfahrts-Prognose je Fahrt (lib/pulse-oepnv-abfahrt.js) – rechnet im Browser aus prognose.next, lines und rows; hier nur die Selbstprüfung und die Parameter. eval: Halte mit gemeldeter Verspätung seit dem jeweils letzten Lauf gegen die Prognose aus der Datei des vorigen Laufs, letzte days Tage: n, late (Anteil ≥ 5 Min.), p (mittlere Prognose), brier, brierCity (nur Stadtwert der Stunde), better (brier mindestens 2 % kleiner), maeMin (mittlere Abweichung der Minuten); null unter 200 Halten. k (Halte, zum Stadtmittel gezogen), stationExp (Gewicht der Haltestelle). Seit 1.18 (11.12.2026, Kalibrierung je Stadt): eval.pRaw = mittlere unkalibrierte Prognose, eval.cal = (eingetreten + 30) ÷ (Σ unkalibrierte Prognose + 30) über die letzten 7 Tage, begrenzt auf 0,4–2,5; der Browser multipliziert die Prognose damit.",
+     "description": "Seit 1.13 (11.12.2026, ÖPNV-1): Abfahrts-Prognose je Fahrt (lib/pulse-oepnv-abfahrt.js) – rechnet im Browser aus prognose.next, lines und rows; hier nur die Selbstprüfung und die Parameter. eval: Halte mit gemeldeter Verspätung seit dem jeweils letzten Lauf gegen die Prognose aus der Datei des vorigen Laufs, letzte days Tage: n, late (Anteil ≥ 5 Min.), p (mittlere Prognose), brier, brierCity (nur Stadtwert der Stunde), better (brier mindestens 2 % kleiner), maeMin (mittlere Abweichung der Minuten); null unter 200 Halten. k (Halte, zum Stadtmittel gezogen), stationExp (Gewicht der Haltestelle). Seit 1.18 (11.12.2026, Kalibrierung je Stadt): eval.pRaw = mittlere unkalibrierte Prognose, eval.cal = (eingetreten + 30) ÷ (Σ unkalibrierte Prognose + 30) über die letzten 7 Tage, begrenzt auf 0,4–2,5; der Browser multipliziert die Prognose damit. Seit 1.19 (12.12.2026, N-9): eval.calNacht und eval.calTag = derselbe Faktor nur aus Halten nachts (Ortsstunde 22–6) bzw. tagsüber, null unter 3.000 Halten des Teils (dann gilt cal); eval.teile = { nacht, tag: [Halte, Anteil eingetreten, mittlere unkalibrierte Prognose] } (nur aus Tagen seit dem 12.12.2026).",
      "properties": {
       "eval": {
        "type": [
@@ -701,7 +715,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.9: Fahrplan der Live-Karte (freier Fahrplan von gtfs.de). builtAt = Stand der Tabelle (ms), feed = Stand des Fahrplans (Last-Modified), trips = Fahrten nach Fahrplan im Lauf, merged = Fahrten im Strom, deren Weg aus dem Fahrplan ergänzt wurde; null ohne Fahrplan",
+     "description": "Seit 1.9: Fahrplan der Live-Karte (freier Fahrplan von gtfs.de). builtAt = Stand der Tabelle (ms), feed = Stand des Fahrplans (Last-Modified), trips = Fahrten nach Fahrplan im Lauf, merged = Fahrten im Strom, deren Weg aus dem Fahrplan ergänzt wurde; null ohne Fahrplan. Seit 1.19 (12.12.2026, zur Fehlersuche): tabelle = [aktive Dienste, Zeilen trips.txt, davon ohne aktiven Dienst, ohne Linie, Fahrten in der Tabelle, Muster, Zeilen stop_times.txt, davon an Stationen mit Flotte] (null, wo vor dem 12.12. gebaut)",
      "properties": {
       "builtAt": {
        "type": "number"

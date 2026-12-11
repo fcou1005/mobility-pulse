@@ -1,0 +1,33 @@
+// Fahrplanwechsel-Vergleich (12.12.2026, N-3: lib/pulse-oepnv-fpw.js)
+import * as FW from '../lib/pulse-oepnv-fpw.js';
+let fails = 0, oks = 0;
+const assert = (c, m) => { if (!c) { fails++; console.error('FEHLER:', m); } else { oks++; console.log('ok:', m); } };
+
+const days = Array.from({ length: 14 }, (_, i) => new Date(Date.parse('2026-12-10T12:00:00Z') + i * 86400e3).toISOString().slice(0, 10)), aft = (d) => d >= '2026-12-13';
+const L = (f) => days.map(f);
+const lines = new Map([['A|bus', L(d => (aft(d) ? 20 : 10))], ['B|bus', L(() => 10)], ['C|tram', L(d => (aft(d) ? 12 : 0))], ['D|bus', L(d => (aft(d) ? 0 : 8))], ['ICE 5|fern', L(() => 30)], ['E|bus', L(d => (aft(d) ? 11 : 10))]]);
+const d = FW.fpwDoc(lines, '2026-12-10', new Set([13])), none = FW.fpwDoc(lines, '2026-12-13');
+assert(d.tag === '2026-12-13' && d.vorher.join() === '2026-12-10,2026-12-11' && d.nachher.length === 7 && !d.nachher.includes('2026-12-23') && d.neu === 1 && d.weg === 1
+  && JSON.stringify(d.gesamt) === JSON.stringify([38, 53]) && d.rows.map(r => r[0]).join() === 'C,A,D' && none === null,
+  `Fahrplanwechsel: A 10 → 20, C neu, D entfällt, B und E (+10 %) nicht genannt, Fernverkehr nicht; Werktage vor und nach dem 13.12. (${JSON.stringify(d.rows)}, gesamt ${d.gesamt})`);
+
+// Wirkung auf Sharing: Stadt S +20 %, Deutschland gesamt +5 % → (1,2 ÷ 1,05) − 1
+const sd = Array.from({ length: 21 }, (_, i) => new Date(Date.parse('2026-12-06T12:00:00Z') + i * 86400e3).toISOString().slice(0, 10)), i0 = sd.indexOf('2026-12-13');
+const g = (b, a) => sd.map((_, i) => [i < i0 ? b : a, 0, 0, 0, 0]);
+const daily = { days: sd, groups: { 'S|Voi|scooter': g(100, 120), 'T|Lime|scooter': g(1000, 1030) } }, sh = FW.fpwSharing(daily, '2026-12-13'), early = FW.fpwSharing({ ...daily, days: sd.slice(0, 12) }, '2026-12-13');
+const de = (120 * 7 + 1030 * 7) / (100 * 7 + 1000 * 7);
+assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) < 1e-9 && sh.get('S').vorher === 700 && early.size === 0,
+  `Wirkung auf Sharing: Stadt +20 % bei Deutschland +${Math.round((de - 1) * 1000) / 10} % → ${sh.get('S').wirkung}; vor 7 Tagen danach nichts`);
+
+// Sammler: Fahrplan rückt vor (day0 11.12. statt 10.12.) → Vergleich mit 2 Werktagen vorher bleibt, nicht durch 1 Werktag ersetzt; ohne Werktag vorher eingefroren
+{ const { fpwRun } = await import('../scripts/collect/fpw.mjs'), os = await import('node:os'), fs = await import('node:fs/promises'), path = await import('node:path');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fpw-')), logs = [], ctx = { TRACK_DIR: dir, DATA: dir, log: (m) => logs.push(m) };
+  const shift = (k) => new Map([...lines].map(([key, a]) => [key, [...a.slice(k), ...new Array(k).fill(a.at(-1))]]));
+  const r1 = await fpwRun(ctx, { einC: new Map([['S', lines]]), day0: '2026-12-10', skip: new Set(), today: '2026-12-11', sfx: '' });
+  const r2 = await fpwRun(ctx, { einC: new Map([['S', shift(1)]]), day0: '2026-12-11', skip: new Set(), today: '2026-12-12', sfx: '' });
+  const r3 = await fpwRun(ctx, { einC: new Map([['S', shift(3)]]), day0: '2026-12-13', skip: new Set(), today: '2026-12-14', sfx: '' });
+  assert(r1('S')?.vorher.length === 2 && r2('S')?.vorher.join() === '2026-12-10,2026-12-11' && r3('S')?.vorher.length === 2 && r3('X') === null && /ÖPNV-Fahrplanwechsel 2026-12-13: 1 Gemeinden/.test(logs[0]),
+    `Fahrplanwechsel-Sammler: Vergleich mit mehr Werktagen vorher bleibt (${r2('S')?.vorher})`); }
+
+console.log(`${oks} ok, ${fails} Fehler`);
+if (fails) process.exitCode = 1;

@@ -105,6 +105,7 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Tafel: Spalte „Prognose“ („+2 min · 25 %“, ▲ ab 30 %); ist für die Fahrt schon eine Verspätung ab 5 Minuten gemeldet, steht „schon gemeldet“ – die Meldung des Verkehrsbetriebs gilt.
 - Selbstprüfung (`abfEvalRun`, `abfSummary`, Feld `abfahrt.eval`, oepnv 1.13): jeder Lauf nimmt die Halte mit gemeldeter Verspätung seit dem letzten Lauf (höchstens 40 Minuten zurück, `abfCollector`) und prüft sie gegen das Modell aus der Datei des vorigen Laufs, also ohne Vorgriff. Brier-Wert (mittleres Quadrat Prognose − eingetreten) gegen „nur der Stadtwert der Stunde“, letzte 7 Tage, ab 200 Halten; „besser“ ab 2 % kleinerem Fehler. Die Tafel nennt das Ergebnis unter der Tabelle. Zustand je Gemeinde im Sammler-Zwischenspeicher (`st.abf`, 14 Tage).
 - Kalibrierung je Stadt (seit 11.12.2026 abends, oepnv 1.18): Nach dem ersten Tag lag die Prognose in vielen Städten auf falschem Niveau (Bonn 11,0 % vorhergesagt gegen 4,5 % eingetreten, Stuttgart 4,5 gegen 3,0, Berlin 5,0 gegen 6,3; bundesweit 9,8 gegen 8,1). Seitdem wird sie je Stadt mit `cal` = (eingetreten + 30) ÷ (Summe der unkalibrierten Prognosen + 30) aus den letzten 7 Tagen multipliziert, begrenzt auf 0,4–2,5; die 30 ziehen kleine Städte zu 1. Die Selbstprüfung schreibt die unkalibrierte Prognose mit (`pRaw`), damit der Faktor sich nicht selbst wegregelt; der Brier-Wert misst die kalibrierte. Die Tafel nennt den Faktor, wenn er mehr als 5 % von 1 abweicht. Entscheidung über das Lernen je Linie × Haltestelle (ÖPNV-1b) nach einer Woche damit.
+- Nachts und tagsüber getrennt (seit 12.12.2026, N-9): Die Selbstprüfung zählt Halte nachts (Ortsstunde 22–6) und tagsüber getrennt mit; sobald ein Teil in den letzten 7 Tagen mindestens 3.000 Halte hat, gilt dort sein eigener Faktor (`calNacht`, `calTag`, gleiche Formel und Grenzen), sonst der Stadtfaktor. Liegen beide Niveaus gleich, sind beide Faktoren etwa `cal`; die Tafel nennt sie erst, wenn sie um mindestens 0,1 auseinanderliegen. `teile` zeigt je Teil Halte, Anteil eingetreten und mittlere unkalibrierte Prognose.
 - Grenzen: Die Linie zählt über alle Fahrtrichtungen und Tageszeiten; eine eigene Zählung je Linie × Stunde × Tagtyp (genauer, aber Zwischenspeicher rund zehnmal so groß) ist der nächste Schritt, sobald die Selbstprüfung zeigt, wo das Modell danebenliegt.
 
 ## Ankunfts-Prognose entlang der Fahrt (`lib/pulse-oepnv-ankunft.js`, seit 11.12.2026)
@@ -170,6 +171,26 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   seit dem letzten Lauf; je Gemeinde des ersten Halts, Linie und Band, Schlüssel über die Kennung der Station, Halbwertszeit 7 Tage, höchstens
   120.000 Abschnitte im Zwischenspeicher. In der Liste ab 15 Fahrten und 0,3 Min. je Fahrt.
 - Grenze: Meldet der Strom die Verspätung nur selten neu, landet der Zuwachs gesammelt auf dem Abschnitt der nächsten Meldung.
+
+## Anschluss-Hotspots (`lib/pulse-oepnv-umstieg.js`, seit 12.12.2026)
+
+- Tafel „Anschluss-Hotspots“ im Reiter ÖPNV einer Stadt: Stationen, an denen Umstiege am häufigsten platzen, mit Anteil, Zahl der gezählten
+  Umstiege und den drei Umstiegen (Linie A → Linie B), die dort am häufigsten platzen; „Auf der Karte“ zeigt sie als rote Kreise. Arbeitsliste
+  12.12.2026, N-5.
+- Gezählt aus den Halten mit gemeldeter Verspätung seit dem letzten Lauf: je Station jedes Paar aus einem Halt der Linie A und einem späteren Halt
+  einer anderen Linie B mit 2–10 Minuten geplanter Umstiegszeit; geplatzt, wenn nach beiden Verspätungen weniger als 1 Minute bleibt. Abklingend
+  (Halbwertszeit 7 Tage) im Zwischenspeicher (`oepnv-umstieg.json.gz`), gezeigt ab 30 Umstiegen je Station, höchstens 10 (Feld `anschluss`).
+- Grenze: Jeder Halt zählt als Ankunft und Abfahrt; Richtung und Bahnsteig kennt der Strom hier nicht.
+
+## Fahrplanwechsel (`lib/pulse-oepnv-fpw.js`, seit 12.12.2026)
+
+- Tafel „Fahrplanwechsel“ im Reiter ÖPNV einer Stadt: übliche Fahrten eines Werktags (Median Mo–Fr) je Linie vor und nach dem Wechsel (zweiter
+  Sonntag im Dezember und im Juni), genannt neue, entfallene und um mindestens 20 % geänderte Linien ab 4 Fahrten, dazu die Summe aller Linien.
+  Arbeitsliste 12.12.2026, N-3.
+- Rechnen geht nur, solange das Fahrplanfenster (ab gestern, 14 Tage) Werktage auf beiden Seiten hat – beim Wechsel am 13.12.2026 bis zum 12.12.
+  Der Sammler merkt sich das letzte Ergebnis (`oepnv-fpw.json.gz` im Zwischenspeicher) und zeigt es 35 Tage nach dem Wechsel.
+- Wirkung auf Sharing: Fahrtbeginne der Gemeinde in den 7 Tagen ab dem Wechsel gegen die 7 Tage davor, geteilt durch dasselbe Verhältnis für ganz
+  Deutschland (aus `events/daily-summary.json`), ab 7 Tagen danach; ohne Bereinigung von Wetter und Ferien (Weihnachtsferien beginnen kurz danach).
 
 ## Taktlücken (`lib/pulse-oepnv-luecken.js`, seit 11.12.2026)
 
