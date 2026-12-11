@@ -138,7 +138,9 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   Tag ab heute, an dem die Linie höchstens halb so oft fährt wie der Median der Tage derselben Art im Fenster (Mo–Fr, Sa, So), bei üblich
   mindestens 8 Fahrten. Linien mit „SEV“ oder „Ersatzverkehr“ im Namen stehen mit ihren Tagen als Ersatzverkehr darüber.
 - Tage, an denen in der Gemeinde mindestens 60 % der häufigen Linien deutlich weniger fahren (Feiertag, Ende der Fahrplandaten), bleiben ohne
-  Vergleich und werden genannt. Ferienfahrpläne einzelner Linien zählen als Einschränkung.
+  Vergleich und werden genannt; ebenso Tage, an denen bundesweit mehr als dreimal so viele Linien eingeschränkt wären wie an einem üblichen Tag
+  (mindestens 0,5 %; `einNational`, nach dem ersten Live-Lauf am 11.12.: 756 Gemeinden mit Meldungen, gehäuft heute, am 19. und 23.12. –
+  Ferien, Fahrplanwechsel, Lücken im Fahrplan). Verglichen wird mit dem Median der übrigen Tage derselben Art. Fernverkehr zählt nicht.
 - Noch offen: Einfluss auf die Sharing-Prognose und ein Eintrag im Feed der Stadt (auf der Arbeitsliste als ÖPNV-6b).
 
 ## Ausweich-Empfehlung (`lib/pulse-oepnv-ausweich.js`, seit 11.12.2026)
@@ -148,6 +150,16 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   neben der Zeit, zu der die verspätete Fahrt dort wäre. Arbeitsliste 11.12.2026, ÖPNV-7.
 - Fahrzeit = Luftlinie × 1,35 ÷ Tempo (E-Scooter 15, Rad 13, E-Bike 18, Roller 25 km/h, Art ungeklärt wie Rad) + 2 Min. Entsperren. Ausgefallene
   Fahrten haben keine Stationsnamen; die Station wird über die Lage erkannt (80 m), die weiteren Halte über die Stationen der Live-Datei.
+
+## Wo entsteht Verspätung (`lib/pulse-oepnv-abschnitt.js`, seit 11.12.2026)
+
+- Tafel „Wo entsteht Verspätung“ im Reiter ÖPNV: die 10 Abschnitte zwischen zwei Halten einer Linie mit dem größten Zuwachs der gemeldeten
+  Verspätung (Summe über die Fahrten), ganzer Tag oder je Tageszeit-Band; „Auf der Karte zeigen“ zeichnet sie rot auf die Live-Karte (dicker =
+  mehr). Kandidaten für Busspuren und Vorrang an Ampeln. Arbeitsliste 11.12.2026, ÖPNV-4.
+- Gezählt wie die Ankunfts-Prognose: aufeinanderfolgende passierte Halte derselben Fahrt mit Verspätung, höchstens 20 Min. auseinander, Zielhalt
+  seit dem letzten Lauf; je Gemeinde des ersten Halts, Linie und Band, Schlüssel über die Kennung der Station, Halbwertszeit 7 Tage, höchstens
+  120.000 Abschnitte im Zwischenspeicher. In der Liste ab 15 Fahrten und 0,3 Min. je Fahrt.
+- Grenze: Meldet der Strom die Verspätung nur selten neu, landet der Zuwachs gesammelt auf dem Abschnitt der nächsten Meldung.
 
 ## Wirkung auf Sharing (`ptEffect`)
 

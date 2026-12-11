@@ -4,6 +4,7 @@
 import { t, dateFmt } from './i18n.js';
 import { modeTxt as artTxt } from './oepnv-karte.js';
 import * as TF from './pulse-oepnv-tafel.js';
+import { BANDS } from './pulse-track-rules.js';
 import { chartSpec, tableButton } from './charttip.js';
 
 const csvNum = (/** @type {number | null} */ x, d = 1) => (x == null ? '' : (+x).toFixed(d).replace('.', ','));
@@ -52,6 +53,27 @@ export function linesPanel(ctx, doc, days) {
     ${worst.length ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.lnTitle'))}"><table id="pt-lines"><thead><tr><th>${t('pt.colLine')}</th><th>${t('pt.colArt')}</th><th class="n">${t('pt.colPerDay')}</th><th class="n">${t('pt.colSkip')}</th><th class="n">${t('pt.colLate')}</th><th class="n">${t('pt.colDelay')}</th></tr></thead><tbody>
     ${worst.map((/** @type {any} */ { r }) => `<tr><td>${ctx.esc(r[0])}</td><td>${artTxt(r[1])}</td><td class="n">${f(r[2] / days)}</td><td class="n">${pct(ctx, r[3] / r[2])}</td><td class="n">${pct(ctx, r[4] / r[2])}</td><td class="n">${r[5] == null ? '–' : f(r[5], 1)}</td></tr>`).join('')}</tbody></table></div>
     <p class="muted small">${t('pt.lnNote')}</p>` : `<div class="empty">${R.length ? t('pt.lnFew') : t('pt.lnEmpty')}</div>`}</div>`;
+}
+/** Wo entsteht Verspätung (11.12.2026, ÖPNV-4): Abschnitte mit dem größten Zuwachs, je Tageszeit; Karte über showSegs (bindSegs) @param {any} ctx @param {any} doc @param {string} name */
+export function segPanel(ctx, doc, name) {
+  const A = doc?.abschnitte; if (!A) return '';
+  const opts = [`<option value="tag">${t('pt.segAllDay')}</option>`, ...BANDS.map((b, i) => `<option value="${i}">${t('pt.segBand', { from: b.from, to: b.to })}</option>`)].join('');
+  return `<div class="panel" id="pt-seg-panel"><div class="panel-head"><div><h2>${t('pt.segTitle', { name })}</h2><div class="sub">${t('pt.segSub', { n: ctx.fmt(A.minN) })}</div></div></div>
+    <p class="small"><label>${t('pt.segWhen')} <select id="pt-seg-band">${opts}</select></label> <button class="chip" type="button" id="pt-seg-map">${t('pt.segMap')}</button></p><div id="pt-seg-out">${segTable(ctx, A.tag)}</div>
+    <p class="muted small">${t('pt.segNote')}</p></div>`;
+}
+/** @param {any} ctx @param {any[][]} rows */
+function segTable(ctx, rows) {
+  const f = ctx.fmt; if (!rows?.length) return `<p class="small">${t('pt.segNone')}</p>`;
+  return `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.segTitle', { name: '' }))}"><table><thead><tr><th>${t('pt.colLine')}</th><th>${t('pt.segFromTo')}</th><th class="n">${t('pt.segPer')}</th><th class="n">${t('pt.segTrips')}</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${ctx.esc(r[0])} <span class="muted">${artTxt(r[1])}</span></td><td>${ctx.esc(r[2])} → ${ctx.esc(r[3])}</td><td class="n">+${f(r[9], 1)} min</td><td class="n">${f(r[8])}</td></tr>`).join('')}</tbody></table></div>`;
+}
+/** Auswahl der Tageszeit und Knopf „Auf der Karte“ @param {any} ctx @param {HTMLElement} el @param {any} doc @param {(rows: any[][]) => boolean} show */
+export function bindSegs(ctx, el, doc, show) {
+  const A = doc?.abschnitte, sel = /** @type {HTMLSelectElement|null} */ (el.querySelector('#pt-seg-band')), out = el.querySelector('#pt-seg-out'), btn = el.querySelector('#pt-seg-map'); if (!A || !sel || !out) return;
+  const rows = () => (sel.value === 'tag' ? A.tag : A.bands?.[+sel.value] || []);
+  sel.addEventListener('change', () => { out.innerHTML = segTable(ctx, rows()); });
+  btn?.addEventListener('click', () => { if (show(rows())) document.querySelector('#pt-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 }
 /** Angekündigte Einschränkungen (11.12.2026, ÖPNV-6): Linien mit deutlich weniger Fahrten laut Fahrplan, Ersatzverkehr @param {any} ctx @param {any} doc @param {string} name */
 export function einPanel(ctx, doc, name) {

@@ -59,6 +59,13 @@ export const KARTE_CSS = `#pt-prog .fv-bar{display:inline-block;height:.5rem;bac
 .pt-amp.knapp::before{color:var(--warn)}
 .pt-amp.wackelt::before{color:var(--bad)}`;
 
+/** Abschnitte mit Verspätungszuwachs (11.12.2026, ÖPNV-4) als rote Linien; rows = abschnitte.tag bzw. bands[b], leer = entfernen @param {any[][]} rows */
+export function showSegs(rows) {
+  if (!M.map || typeof L === 'undefined') return false; M.segs ||= L.layerGroup().addTo(M.map); M.segs.clearLayers(); if (!rows?.length) return true;
+  const c = getComputedStyle(document.documentElement).getPropertyValue('--bad').trim() || HIT.miss, mx = Math.max(...rows.map(r => r[10]));
+  for (const r of rows) L.polyline(/** @type {any} */ ([[r[4], r[5]], [r[6], r[7]]]), { color: c, weight: 3 + 5 * (r[10] / mx), opacity: 0.9 }).bindTooltip(`${r[0]}: ${r[2]} → ${r[3]}`).addTo(M.segs);
+  M.map.fitBounds(/** @type {any} */ (rows.flatMap(r => [[r[4], r[5]], [r[6], r[7]]])), { padding: [30, 30], maxZoom: 15 }); return true;
+}
 export function stopTimer() { if (M.timer) { clearInterval(M.timer); M.timer = 0; } }
 /** Tafel der Karte: Schalter, Legende, Kasten, Statuszeile */
 /** @param {any} ctx @param {string} name @param {any} live */

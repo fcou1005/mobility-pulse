@@ -377,6 +377,10 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     && E.sev.length === 1 && E.sev[0].join() === 'SEV S1,bus,2026-12-15,2026-12-15,3' && E.skipped.join() === '2026-12-23' && E.von === '2026-12-11' && EI.einschraenkungen(undefined, P.day0, '2026-12-11') === null
     && EI.dayKind('2026-12-12') === 1 && EI.dayKind('2026-12-13') === 2 && EI.dayKind('2026-12-14') === 0,
     `ÖPNV-Einschränkungen: S1 am Di 15.12. 5 statt 20 Fahrten, Ersatzverkehr genannt, Ende der Daten (alle Linien 0) ohne Vergleich (${JSON.stringify(E.rows)} · ${E.skipped})`);
+  // bundesweit: Tag, an dem viele Linien in vielen Gemeinden fehlen (Ferien, Fahrplanwechsel, Datenlücke), ohne Vergleich; eine Linie allein nicht
+  const allG = new Map(Array.from({ length: 200 }, (_, g) => [`G${g}`, new Map([['B|bus', Array.from({ length: 14 }, (_, d) => ((d === 3 && g < 150) || (d === 5 && g === 0) ? 0 : 10))], ['ICE 1|fern', Array.from({ length: 14 }, (_, d) => (d === 7 ? 0 : 10))]])]));
+  const nat = EI.einNational(allG, '2026-12-10'), Eg = EI.einschraenkungen(allG.get('G0'), '2026-12-10', '2026-12-11', nat);
+  assert([...nat].join() === '3' && Eg.rows.length === 1 && Eg.rows[0][2] === '2026-12-15' && Eg.skipped.includes('2026-12-13'), `ÖPNV-Einschränkungen bundesweit: Tag mit 75 % fehlenden Linien ohne Vergleich, einzelne Linie gemeldet, Fernverkehr nicht (${[...nat]} · ${JSON.stringify(Eg.rows)})`);
 }
 
 // Ausweich-Empfehlung (11.12.2026, ÖPNV-7, lib/pulse-oepnv-ausweich.js): Sharing im Umkreis, Fahrzeit zu den nächsten Halten
@@ -390,6 +394,21 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   assert(A.near.n === 3 && A.near.best === 'scooter' && A.items.length === 2 && A.items[0].linie === '42' && A.items[0].delayMin === 15 && A.items[0].hops.map(h => `${h.name}:${h.min}`).join() === 'B:5,C:8,D:11'
     && A.items[0].hops[0].busAt === at + 600e3 && A.items[1].cancelled && A.items[1].hops[0].name === 'C' && A.items[1].hops[0].busAt === null && none.items.length === 0,
     `Ausweichen: 3 Scooter (ohne Auto, ohne fernen), Linie 42 +15 Min. mit Fahrzeiten 5/8/11 Min., S1 fällt aus; U1 pünktlich und Fahrplan-Fahrt nicht (${JSON.stringify(A.items.map(x => [x.linie, x.hops.map(h => h.min)]))})`);
+}
+
+// Wo entsteht Verspätung (11.12.2026, ÖPNV-4, lib/pulse-oepnv-abschnitt.js): Zuwachs je Abschnitt und Band, Liste je Gemeinde
+{
+  const SG = await import('../lib/pulse-oepnv-abschnitt.js'), now = Date.parse('2026-12-11T16:30:00Z'), m = 60e3; // 17:30 Ortszeit: Band 15–19 Uhr
+  const ix = { routes: {}, ags: ['A'], st: { id: ['s0', 's1', 's2'], name: ['Hbf', 'Rathaus', 'Markt'], lat: [48, 48.01, 48.02], lon: [9, 9, 9], a: [0, 0, 0] } }, lk = new Map([['x0', 0], ['x1', 1], ['x2', 2]]);
+  const col = SG.segCollector(lk, ix, { routeOf: () => ['42', 3], from: now - 30 * m, to: now });
+  for (let i = 0; i < 20; i++) col.onTrip(`t${i}`, null, false, [{ stop: 'x0', tt: now - 25 * m, delay: 60 }, { stop: 'x1', tt: now - 20 * m, delay: 240 }, { stop: 'x2', tt: now - 15 * m, delay: 250 }, { stop: 'x2', tt: now + 5 * m, delay: 600 }]);
+  col.onTrip('old', null, false, [{ stop: 'x0', tt: now - 90 * m, delay: 0 }, { stop: 'x1', tt: now - 85 * m, delay: 900 }]); // vor dem Fenster
+  const st = SG.emptySeg(), n = SG.mergeSeg(st, col.result(), now), d = SG.segDoc(st, 'A', { idx: new Map(ix.st.id.map((id, q) => [id, q])), st: ix.st });
+  assert(n === 40 && Object.keys(st.k).length === 2 && d.tag.length === 1 && d.tag[0].slice(0, 4).join() === '42,bus,Hbf,Rathaus' && d.tag[0][8] === 20 && d.tag[0][9] === 3 && d.bands[4].length === 1 && d.bands[0].length === 0
+    && SG.segDoc(st, 'B', { idx: new Map(), st: ix.st }) === null,
+    `Abschnitte: Hbf → Rathaus +3 Min. je Fahrt (20 Fahrten, Band 15–19 Uhr), Rathaus → Markt (+0,2) unter der Schwelle, künftiger Halt und alte Fahrt nicht (${JSON.stringify(d.tag)})`);
+  const n2 = SG.mergeSeg(st, new Map(), now + 7 * 86400e3);
+  assert(n2 === 0 && st.k['A|42|bus|s0|s1'][8] === 10, `Abschnitte: Halbwertszeit 7 Tage (${st.k['A|42|bus|s0|s1'][8]})`);
 }
 
 console.log(`${oks} ok, ${fails} Fehler`);
