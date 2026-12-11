@@ -141,7 +141,8 @@ export async function run(ctx) {
       }
       const served = new Map(Object.entries(st.gebiet?.served || {}).map(([a, c]) => [a, new Set(/** @type {string[]} */ (c))])), areaAgs = GB.areaAgs(served), inArea = GB.stopAreaLookup(ix, served);
       // Abfahrts-Prognose (11.12.2026, ÖPNV-1): Halte seit dem letzten Lauf (höchstens 40 Min.) für die Selbstprüfung gegen die Datei des vorigen Laufs
-      st.abf ||= { at: null, days: {} }; const abfCol = LN.abfCollector(stLk, ix, { routeOf, from: Math.max(st.abf.at ?? 0, now - 40 * 60e3), to: now });
+      // v 2 (11.12.): Selbstprüfung einmal neu, die ersten zwei Läufe rechneten die laufende Stunde mit dem Tagesmittel
+      if (st.abf?.v !== 2) st.abf = { v: 2, at: null, days: {} }; const abfCol = LN.abfCollector(stLk, ix, { routeOf, from: Math.max(st.abf.at ?? 0, now - 40 * 60e3), to: now });
       const { by, cancel, stats } = OE.ptCounts(buf, OE.stopLookup(ix), now, { keep, timeOf, inArea, onStop: (s, t, sk, d) => { counter.onStop(s, t, sk, d); recent.onStop(s, t, sk, d); }, onTrip: (id, rid, canc, stu, date) => { paths.onTrip(id, rid, canc, stu, date); lines.onTrip(id, rid, canc, stu); abfCol.onTrip(id, rid, canc, stu); } });
       paths.planPass();
       // alle Tage laden, die addPt berührt (Fenster der Halte, ganz ausgefallene Fahrten gestern bis morgen), sonst überschriebe ein leeres Dokument die Datei
