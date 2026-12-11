@@ -132,7 +132,7 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
     einschraenkungen: { tage: [['2026-12-08', 0.12, ['S1'], 0], ['2026-12-20', 0.3, [], 0], ['2026-12-09', 0.01, [], 25]] } };
   const p = W.ptWeek(doc, wk, '2026-12-07'), tp = W.weeklyText({ name: 'Stuttgart', week: wk, fig, pt: p });
   assert(p && Math.abs(p.punkt - 0.89) < 1e-9 && Math.abs(p.ausfall - 0.01) < 1e-9 && p.lines.map(l => l[0]).join() === '42,U6' && W.ptWeek({ hours: { ...H, n: H.n.map(() => new Array(24).fill(1)) } }, wk, '2026-12-07') === null
-    && /^ÖPNV: 89,0 % der Halte unter 5 Minuten verspätet, 1,0 % ausgefallen; am unpünktlichsten 42 \(20,0 %\), U6 \(5,0 %\); Verspätung entsteht vor allem zwischen Hbf und Uni \(42, \+2,5 min je Fahrt\)\. Angekündigt: Di 08\.12\. rund 12 % weniger Fahrten, Mi 09\.12\. Ersatzverkehr\.$/m.test(tp.text),
+    && /^ÖPNV: 89,0 % der Halte pünktlich \(unter 5 Minuten Verspätung\), 1,0 % ausgefallen; am unpünktlichsten 42 \(20,0 %\), U6 \(5,0 %\); Verspätung entsteht vor allem zwischen Hbf und Uni \(42, \+2,5 min je Fahrt\)\. Angekündigt: Di 08\.12\. rund 12 % weniger Fahrten, Mi 09\.12\. Ersatzverkehr\.$/m.test(tp.text),
     `Wochenbericht mit ÖPNV: nur Tage der Berichtswoche, Linien ab 500 Halten, Einschränkungen der nächsten 7 Tage (${tp.text.split('\n').find(l => l.startsWith('ÖPNV'))})`); }
 // Wettbewerb der Woche (12.12.2026, N-6): Führung je Zelle mit klarem Abstand, Wechsel gegenüber der Vorwoche; ohne Vorwoche keine Zeile
 { const rows = [];
