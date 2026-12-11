@@ -106,6 +106,22 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Selbstprüfung (`abfEvalRun`, `abfSummary`, Feld `abfahrt.eval`, oepnv 1.13): jeder Lauf nimmt die Halte mit gemeldeter Verspätung seit dem letzten Lauf (höchstens 40 Minuten zurück, `abfCollector`) und prüft sie gegen das Modell aus der Datei des vorigen Laufs, also ohne Vorgriff. Brier-Wert (mittleres Quadrat Prognose − eingetreten) gegen „nur der Stadtwert der Stunde“, letzte 7 Tage, ab 200 Halten; „besser“ ab 2 % kleinerem Fehler. Die Tafel nennt das Ergebnis unter der Tabelle. Zustand je Gemeinde im Sammler-Zwischenspeicher (`st.abf`, 14 Tage).
 - Grenzen: Die Linie zählt über alle Fahrtrichtungen und Tageszeiten; eine eigene Zählung je Linie × Stunde × Tagtyp (genauer, aber Zwischenspeicher rund zehnmal so groß) ist der nächste Schritt, sobald die Selbstprüfung zeigt, wo das Modell danebenliegt.
 
+## Ankunfts-Prognose entlang der Fahrt (`lib/pulse-oepnv-ankunft.js`, seit 11.12.2026)
+
+- Frage: „Wann ist dieses Fahrzeug an den nächsten Halten?“ – im Fenster eines Fahrzeugs der Live-Karte je Halt „meist 12:36 (12:35–12:39)“,
+  auf der Abfahrtstafel für Fahrten mit Echtzeit statt der Prognose aus ÖPNV-1. Arbeitsliste vom 11.12.2026, Punkt ÖPNV-2.
+- Der Strom schreibt die gemeldete Verspätung meist unverändert auf alle folgenden Halte fort. Gelernt wird, wie sie sich tatsächlich entwickelt:
+  Paare aus einem passierten Halt und einem später passierten Halt derselben Fahrt (Zielhalt seit dem letzten Lauf, je Abstandsklasse nur der
+  nächstgelegene frühere Halt), je Gemeinde des früheren Halts, Verkehrsart, Verspätung jetzt (unter 0, 0–2, 2–5, 5–10, ab 10 Min.) und Abstand
+  (unter 10, 10–20, 20–40, 40–70 Min.). Gespeichert als Verteilung der Änderung in elf Klassen (Grenzen −5 … 10 Min.), Halbwertszeit 7 Tage, im
+  Zustand des Sammlers (`st.ank`).
+- `oepnv/<AGS>.json` Feld `ankunft`: Median und Band p10–p90 je Klasse; unter 30 Paaren in der Gemeinde die Werte aller Gemeinden (`quelle`
+  `land`, im Fenster vermerkt). Die Tafel rechnet „Chance auf ≥ 5 Min.“ aus den Klassenanteilen (`hist`).
+- Annahme: Die gemeldeten Zeiten künftiger Halte sind Fahrplan + Verspätung jetzt. Gibt ein Verkehrsbetrieb eigene Vorhersagen je Halt weiter,
+  zählt die gelernte Änderung dort teilweise doppelt.
+- Selbstprüfung: jedes neue Paar vor dem Einrechnen gegen den Median (Fehler in Minuten) und gegen „Verspätung bleibt gleich“ (Änderung 0, das
+  zeigt der Strom), dazu der Anteil im Band; ab 200 Paaren unter der Tafel.
+
 ## Wirkung auf Sharing (`ptEffect`)
 
 - Je Stunde zwischen 6 und 22 Uhr: Sharing-Fahrtbeginne ÷ Prognose des Vortags − 1. Je Gemeinde und Tag ein Wert: Mittel der gestörten Stunden minus Mittel der übrigen Stunden desselben Tages.

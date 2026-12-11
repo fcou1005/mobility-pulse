@@ -361,4 +361,10 @@ export default {
   "pt.lineProg": "Forecast line {l}: {list}.",
   "pt.lineProgHour": "{h}:00",
   "pt.progLive": "already reported",
+  "pt.vehArr": "likely {time} ({lo}–{hi})",
+  "pt.vehArrNote": "“Likely”: how the reported delay has recently developed for this mode up to stops this far ahead; in brackets 8 out of 10 trips.",
+  "pt.vehArrLand": "Too few trips in this city – values of all cities.",
+  "pt.arrEvalBetter": "Self-check: {n} stops, mean error {mae} min instead of {c} min for “delay stays the same”, {band} within the band.",
+  "pt.arrEvalNot": "Self-check: {n} stops, mean error {mae} min, “delay stays the same” {c} min – not better yet.",
+  "pt.boardArrNote": "Trips with real-time data: reported delay plus the learned development up to this stop.",
 };

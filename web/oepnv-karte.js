@@ -7,6 +7,7 @@
 // ohne Echtzeit nach Fahrplan (Quelle 'fahrplan', Schild gestrichelt, abschaltbar); Fahrten im Strom haben die Halte zwischen den gemeldeten aus dem Fahrplan.
 import * as NZ from './pulse-oepnv-karte.js';
 import * as WG from './pulse-oepnv-wege.js';
+import * as AN from './pulse-oepnv-ankunft.js';
 import { HIT, MODEL, seriesColor, moreColor, ptCancelColor } from './tokens.js';
 import { t, dateFmt } from './i18n.js';
 import { findHtml, bindFind } from './oepnv-tafel.js';
@@ -112,8 +113,15 @@ function vehTip(ctx, r) {
 function vehPopup(ctx, r) {
   const w = r[3], hix = r[6] || [], names = M.live?.names || [], i0 = nextIx(w), rows = [];
   if (i0 < 0) return `<div class="pt-pop">${vehHead(ctx, r)}<div class="muted small">${t('pt.vehEnd')}</div></div>`;
-  for (let i = i0; i < w.length / 3 && rows.length < 10; i++) rows.push(`<li><b>${timeTxt((M.live?.at || 0) + w[3 * i + 2] * 1000)}</b><span>${ctx.esc(names[hix[i]] ?? '?')}</span></li>`);
-  return `<div class="pt-pop">${vehHead(ctx, r)}<div class="muted small">${t(isPlan(r) ? 'pt.vehStopsPlan' : 'pt.vehStops')}</div><ol>${rows.join('')}</ol></div>`;
+  // Ankunfts-Prognose (11.12.2026, ÖPNV-2): gemeldete Zeit + gelernte Änderung der Verspätung bis zu diesem Halt, Band p10–p90; nur mit Echtzeit
+  const doc = !isPlan(r) && r[2] != null ? M.city?.ankunft : null, now = Date.now(); let land = false;
+  for (let i = i0; i < w.length / 3 && rows.length < 10; i++) {
+    const at = (M.live?.at || 0) + w[3 * i + 2] * 1000, d0 = r[2] / 60, b = doc ? AN.arrivalBand(doc, r[1], d0, (at - now) / 60e3) : null; if (b?.src === 'land') land = true;
+    const arr = b ? ` <span class="muted">${t('pt.vehArr', { time: timeTxt(at + (b.mid - d0) * 60e3), lo: timeTxt(at + (b.lo - d0) * 60e3), hi: timeTxt(at + (b.hi - d0) * 60e3) })}</span>` : '';
+    rows.push(`<li><b>${timeTxt(at)}</b><span>${ctx.esc(names[hix[i]] ?? '?')}${arr}</span></li>`);
+  }
+  const note = doc && rows.some(x => x.includes('class="muted"')) ? `<div class="muted small">${t('pt.vehArrNote')}${land ? ` ${t('pt.vehArrLand')}` : ''}</div>` : '';
+  return `<div class="pt-pop">${vehHead(ctx, r)}<div class="muted small">${t(isPlan(r) ? 'pt.vehStopsPlan' : 'pt.vehStops')}</div><ol>${rows.join('')}</ol>${note}</div>`;
 }
 /** Schildchen, Linienwege und Ausfälle aus M.live neu aufbauen (neue Meldung, Filter geändert) */
 /** @param {any} ctx */

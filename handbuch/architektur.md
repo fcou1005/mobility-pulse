@@ -80,7 +80,8 @@ Wörterbuch `web/i18n-dict.js` fügt `web/i18n-de-1…7.js` und `web/i18n-en-1�
 Keine Datei hat mehr als 600 Zeilen. Fünf große Module sind Fassaden (`export *` aus ihren Teilen, Importe bleiben gleich):
 `pulse-core.js` (`-base`, `-feeds`, `-agg`), `pulse-track.js` (`-rules`, `-run`, `-publish`), `pulse-report.js` (`-base`, `-caps`, `-city`),
 `pulse-ops.js` (`-model`, `-tours`, `-places`) und `pulse-forecast.js` (`-model`, `-select`, `-series`). Der Download der Prognose-Engine
-liefert die Teile mit.
+liefert die Teile mit. `pulse-event-places.js` reicht seit 11.12.2026 die Veranstaltungsziele und den Überhang aus
+`pulse-event-targets.js` durch (Importe weiter über `pulse-event-places.js`).
 
 | Datei | Inhalt |
 | --- | --- |

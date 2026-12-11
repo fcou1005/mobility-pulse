@@ -361,4 +361,10 @@ export default {
   "pt.lineProg": "Prognose Linie {l}: {list}.",
   "pt.lineProgHour": "{h} Uhr",
   "pt.progLive": "schon gemeldet",
+  "pt.vehArr": "meist {time} ({lo}–{hi})",
+  "pt.vehArrNote": "„meist“: so hat sich die gemeldete Verspätung bei dieser Verkehrsart zuletzt bis zu Halten in diesem Abstand entwickelt; in Klammern 8 von 10 Fahrten.",
+  "pt.vehArrLand": "Zu wenige Fahrten in dieser Stadt – Werte aller Städte.",
+  "pt.arrEvalBetter": "Selbstprüfung: {n} Halte, mittlerer Fehler {mae} Min. statt {c} Min. bei „Verspätung bleibt gleich“, {band} im Band.",
+  "pt.arrEvalNot": "Selbstprüfung: {n} Halte, mittlerer Fehler {mae} Min., bei „Verspätung bleibt gleich“ {c} Min. – noch nicht besser.",
+  "pt.boardArrNote": "Fahrten mit Echtzeit: gemeldete Verspätung plus die gelernte Entwicklung bis zu dieser Haltestelle.",
 };

@@ -3,6 +3,7 @@
 // Rechnet mit lib/pulse-oepnv-tafel.js aus der Live-Datei; Zustand der Karte (Linienfilter, Fokus) steht in M (oepnv-karte.js).
 import * as TF from './pulse-oepnv-tafel.js';
 import * as AB from './pulse-oepnv-abfahrt.js';
+import * as AN from './pulse-oepnv-ankunft.js';
 import { t, dateFmt } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
 
@@ -26,9 +27,20 @@ const progCell = (ctx, f) => (f ? `${f.p >= 0.3 ? '▲ ' : ''}${t('pt.progCell',
 function abfEvalNote(ctx, city) {
   const e = city?.abfahrt?.eval;
   if (!e) return t('pt.abfEvalNone');
-  return t(e.better ? 'pt.abfEvalBetter' : 'pt.abfEvalNot', { d: ctx.fmt(e.days), n: ctx.fmt(e.n), late: `${ctx.fmt(Math.round(e.late * 100))} %`, p: `${ctx.fmt(Math.round(e.p * 100))} %`, gain: `${ctx.fmt(Math.round((1 - e.brier / e.brierCity) * 100))} %`, mae: ctx.fmt(e.maeMin) });
+  return t(e.better ? 'pt.abfEvalBetter' : 'pt.abfEvalNot', { d: ctx.fmt(e.days), n: ctx.fmt(e.n), late: `${ctx.fmt(Math.round(e.late * 100))} %`, p: `${ctx.fmt(Math.round(e.p * 100))} %`, gain: `${ctx.fmt(Math.round((1 - e.brier / e.brierCity) * 100))} %`, mae: ctx.fmt(e.maeMin, 1) });
 }
 
+/** Satz zur Selbstprüfung der Ankunfts-Prognose (ankunft.eval, ÖPNV-2) @param {any} ctx @param {any} city */
+function arrEvalNote(ctx, city) {
+  const e = city?.ankunft?.eval; if (!e) return '';
+  return ` ${t(e.better ? 'pt.arrEvalBetter' : 'pt.arrEvalNot', { n: ctx.fmt(e.n), mae: ctx.fmt(e.maeMin, 1), c: ctx.fmt(e.maeConstMin, 1), band: `${ctx.fmt(Math.round(e.band * 100))} %` })}`;
+}
+/** Prognose-Zelle einer Abfahrt: mit Echtzeit die gemeldete Verspätung plus gelernte Entwicklung (ÖPNV-2), sonst ÖPNV-1 @param {any} ctx @param {any} d @param {any} M @param {any} city @param {string} name */
+function progOf(ctx, d, M, city, name) {
+  const b = !d.plan && d.verspaetung_s != null && city?.ankunft ? AN.arrivalBand(city.ankunft, d.art, d.verspaetung_s / 60, (d.at - Date.now()) / 60e3) : null;
+  if (b && b.p != null) return progCell(ctx, { p: b.p, min: b.mid });
+  return !d.plan && (d.verspaetung_s ?? 0) >= 300 ? t('pt.progLive') : progCell(ctx, AB.departureForecast(M, { line: d.linie, art: d.art, station: name, at: d.at }));
+}
 /** Abfahrtstafel einer Station; seit 11.12.2026 mit Prognose je Abfahrt (lib/pulse-oepnv-abfahrt.js) */
 /** @param {any} ctx @param {any} live @param {string} name @param {any} [city] */
 function boardHtml(ctx, live, name, city = null) {
@@ -36,8 +48,8 @@ function boardHtml(ctx, live, name, city = null) {
   if (!dep.length) return `<p class="small">${t('pt.boardNone', { name: ctx.esc(name) })}</p>`;
   const late = (/** @type {{ verspaetung_s: number|null, plan?: boolean }} */ d) => { const s = d.verspaetung_s; return d.plan ? t('pt.planShort') : s == null ? t('pt.noDelay') : s >= 60 ? `+${ctx.fmt(Math.round(s / 60))} min` : t('pt.onTime'); };
   return `<h3>${t('pt.boardTitle', { name: ctx.esc(name) })}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.boardTitle', { name }))}"><table><thead><tr><th>${t('pt.colTime')}</th><th>${t('pt.colLine')}</th><th>${t('pt.colDest')}</th><th class="n">${t('pt.colDelay')}</th>${M ? `<th class="n" title="${ctx.esc(t('pt.colProgTip'))}">${t('pt.colProg')}</th>` : ''}</tr></thead><tbody>
-    ${dep.map(d => `<tr><td>${tm(d.at)}</td><td>${ctx.esc(d.linie || t('pt.noLine'))}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}</td>${M ? `<td class="n">${!d.plan && (d.verspaetung_s ?? 0) >= 300 ? t('pt.progLive') : progCell(ctx, AB.departureForecast(M, { line: d.linie, art: d.art, station: name, at: d.at }))}</td>` : ''}</tr>`).join('')}</tbody></table></div>
-    <p class="muted small">${t('pt.boardNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}` : ''}</p>`;
+    ${dep.map(d => `<tr><td>${tm(d.at)}</td><td>${ctx.esc(d.linie || t('pt.noLine'))}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}</td>${M ? `<td class="n">${progOf(ctx, d, M, city, name)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+    <p class="muted small">${t('pt.boardNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}${city?.ankunft ? ` ${t('pt.boardArrNote')}${arrEvalNote(ctx, city)}` : ''}` : ''}</p>`;
 }
 
 /** Prognose einer Linie für die nächsten 12 Stunden (11.12.2026, ÖPNV-1) @param {any} ctx @param {any} live @param {string} line @param {any} city */

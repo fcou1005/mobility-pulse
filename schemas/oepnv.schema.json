@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/oepnv.schema.json",
  "title": "ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV)",
  "description": "oepnv/<AGS>.json (Stationen und Stunden einer Gemeinde), oepnv/live/<AGS>.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.",
- "x-version": "1.13",
+ "x-version": "1.14",
  "$defs": {
   "ags": {
    "type": "object",
@@ -279,6 +279,18 @@
        },
        "maxItems": 12
       }
+     }
+    },
+    "ankunft": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Seit 1.14 (11.12.2026, ÖPNV-2): Ankunfts-Prognose entlang der Fahrt (lib/pulse-oepnv-ankunft.js). Gelernt, wie sich die gemeldete Verspätung einer Fahrt bis zu späteren Halten ändert (Halbwertszeit 7 Tage), je Verkehrsart, Klasse der Verspätung jetzt (d0, Minuten-Grenzen) und Klasse des Abstands (dt, Minuten-Grenzen). rows: [art, verspaetung (Klasse), abstand (Klasse), n (Paare, abklingend), mittel, p10, p50, p90 (Änderung in Minuten), quelle ('stadt' oder 'land' = alle Gemeinden, wenn die Gemeinde unter 30 Paaren hat)]; hist je Zeile die Anteile der Änderungsklassen (Grenzen edges in Minuten). eval: Median gegen „Verspätung bleibt gleich“ an Halten seit dem letzten Lauf: n, maeMin, maeConstMin, band (Anteil in p10–p90), better (Fehler mindestens 2 % kleiner); null unter 200 Paaren. null ohne Tabelle.",
+     "properties": {
+      "rows": { "type": "array", "items": { "type": "array", "minItems": 9, "maxItems": 9 } },
+      "hist": { "type": "array" },
+      "eval": { "type": [ "object", "null" ] }
      }
     },
     "abfahrt": {

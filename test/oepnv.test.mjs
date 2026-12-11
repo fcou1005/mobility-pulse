@@ -3,6 +3,7 @@ import { inflateRawSync } from 'node:zlib';
 import * as OE from '../lib/pulse-oepnv.js';
 import * as T from '../lib/pulse-track.js';
 import * as CX from '../lib/pulse-context.js';
+import * as AN from '../lib/pulse-oepnv-ankunft.js';
 import { encodeFeed, makeZip, pbInt, pbMsg } from './fixtures/gtfs.mjs';
 
 let fails = 0, oks = 0;
@@ -169,8 +170,10 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     { id: 'b', stops: [{ stop: 'de:08111:10:1:1', t: now - 5 * m }, { stop: 'de:08111:20:0:1', t: null, skipped: true }] },
     { id: 'c', stops: [{ stop: 'de:08111:10:1:1', t: now - 5 * m, delay: 0 }] },
   ], { ts: now });
-  const sl = OE.stationLookup(ix), lines = LN.lineCounter(sl, ix, now, { routeOf: of }), paths = NZ.pathCollector(sl, ix, now, { routeOf: of }), abc = LN.abfCollector(sl, ix, { routeOf: of, from: now - 15 * m, to: now });
-  OE.ptCounts(feed, OE.stopLookup(ix), now, { onTrip: (id, rid, canc, stu) => { lines.onTrip(id, rid, canc, stu); paths.onTrip(id, rid, canc, stu); abc.onTrip(id, rid, canc, stu); } });
+  const sl = OE.stationLookup(ix), lines = LN.lineCounter(sl, ix, now, { routeOf: of }), paths = NZ.pathCollector(sl, ix, now, { routeOf: of }), abc = LN.abfCollector(sl, ix, { routeOf: of, from: now - 15 * m, to: now }), ank = AN.ankCollector(sl, ix, { routeOf: of, from: now - 15 * m, to: now });
+  OE.ptCounts(feed, OE.stopLookup(ix), now, { onTrip: (id, rid, canc, stu) => { lines.onTrip(id, rid, canc, stu); paths.onTrip(id, rid, canc, stu); abc.onTrip(id, rid, canc, stu); ank.onTrip(id, rid, canc, stu); } });
+  // Ankunfts-Prognose (ÖPNV-2): ein Paar – U6 vor 20 Min. 6,7 Min. spät (Anker), vor 10 Min. 1 Min. (im Fenster); künftiger Halt und Halte ohne Verspätung nicht
+  { const r = ank.result().get('08111000'), l = r?.get('ubahn|3|1'); assert(r?.size === 1 && l?.length === 1 && Math.abs(l[0] - (60 - 400) / 60) < 1e-9, `Ankunfts-Prognose: Paare aus vergangenen Halten derselben Fahrt (${JSON.stringify(r && [...r])})`); }
   // Abfahrts-Prognose (11.12.2026): Selbstprüfungs-Halte nur im Abschnitt seit dem letzten Lauf (U6 vor 20 Min. fällt heraus), mit Verspätungsangabe, Linie; ausgefallene und Fahrten ohne Linie nicht
   { const ev = abc.result().get('08111000') || []; assert(ev.length === 2 && ev[0].join() === `U6,ubahn,Stadtmitte,${now - 10 * m},60` && ev[1].join() === `42,bus,Hauptbahnhof,${now - 5 * m},0`, `Abfahrts-Prognose: Halte für die Selbstprüfung (${JSON.stringify(ev)})`); }
   const st = NZ.emptyNetzState(); NZ.mergeCounts(st, lines.result(), now);
@@ -332,6 +335,22 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   const cNow = { ...city, prognose: { ...city.prognose, eval: { series: [['2026-12-11', 16, 0.05, 0.04, null], ['2026-12-11', 17, 0.9, null, null]] } } };
   const fNow = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at: at - 3600e3 }), fNext = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at });
   assert(Math.abs(fNow.pCity - 0.05) < 1e-9 && Math.abs(fNext.pCity - 0.2) < 1e-9, `Abfahrts-Prognose: laufende Stunde aus eval.series (${fNow.pCity}), next hat Vorrang (${fNext.pCity})`);
+}
+
+// Ankunfts-Prognose entlang der Fahrt (11.12.2026, ÖPNV-2, lib/pulse-oepnv-ankunft.js): Verteilung, Abklingen, Selbstprüfung, Rückfall aufs Land
+{
+  const now = Date.parse('2026-12-11T10:00:00Z'), st = AN.emptyAnk(), half = AN.ANK.halfLifeDays * 86400e3;
+  const r1 = AN.mergeAnk(st, new Map([['g1', new Map([['bus|1|0', [...Array(20).fill(0.5), ...Array(20).fill(2.5)]]])]]), now), s1 = AN.histStats(st.cells.g1['bus|1|0']);
+  assert(r1.pairs === 40 && r1.checked === 0 && Math.abs(s1.p50 - 1) < 1e-9 && Math.abs(s1.p10 - 0.2) < 1e-9 && Math.abs(s1.p90 - 2.8) < 1e-9 && Math.abs(s1.mean - 1.5) < 1e-9 && AN.histAbove(st.cells.g1['bus|1|0'], 0) === 1,
+    `Ankunfts-Prognose: Verteilung aus Klassen (${JSON.stringify(s1)})`);
+  const r2 = AN.mergeAnk(st, new Map([['g1', new Map([['bus|1|0', Array(10).fill(1.5)]])]]), now + half), a = st.cells.g1['bus|1|0'], e = st.ev.g1;
+  assert(r2.checked === 10 && a[0] === 30 && e.join() === '10,5,15,10', `Ankunfts-Prognose: erst prüfen (Median 1 gegen „bleibt gleich“), dann abklingen und addieren (${a[0]}, ${e})`);
+  const nat = AN.ankNational(st), d1 = AN.ankDoc(st, nat, 'g1', ['bus', 'bus', 'tram']), d2 = AN.ankDoc(st, nat, 'g2', ['bus']), b = AN.arrivalBand(d1, 'bus', 1, 5);
+  assert(d1.rows.length === 1 && d1.rows[0].slice(0, 4).join() === 'bus,1,0,30' && d1.rows[0][8] === 'stadt' && d1.eval === null && d2.rows[0][8] === 'land' && AN.ankDoc(st, nat, 'g3', ['tram']) === null
+    && Math.abs(b.mid - 2.5) < 1e-9 && b.p === 0 && b.lo < b.mid && b.hi > b.mid && AN.arrivalBand(d1, 'tram', 1, 5) === null && AN.arrivalBand(d1, 'bus', 1, -1) === null,
+    `Ankunfts-Prognose: Tabelle je Gemeinde, Rückfall aufs Land, Band am Halt (${JSON.stringify(b)})`);
+  st.ev.g1 = [300, 150, 300, 240]; const d3 = AN.ankDoc(st, nat, 'g1', ['bus']);
+  assert(d3.eval?.maeMin === 0.5 && d3.eval.maeConstMin === 1 && d3.eval.band === 0.8 && d3.eval.better, `Ankunfts-Prognose Selbstprüfung: ${JSON.stringify(d3.eval)}`);
 }
 
 console.log(`${oks} ok, ${fails} Fehler`);
