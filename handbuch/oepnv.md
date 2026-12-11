@@ -145,6 +145,8 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Verglichen wird nur innerhalb derselben Fahrplanperiode (`fwPeriods`: Fahrplanwechsel am zweiten Sonntag im Dezember und im Juni) und mit dem
   Tagtyp der Gemeinde aus dem Kalender (Schulferien-Werktage als eigene Art). Anlass: Im ersten Lauf mit Feed (11.12.2026 abends) galt der 11.12. in
   104 Städten als eingeschränkt, weil nach dem Fahrplanwechsel am 13.12. mehr fährt; 20 Feed-Einträge daraus wurden einmalig entfernt und neu bewertet.
+- Gemeldet wird ein Tag nur mit mindestens 2 Vergleichstagen derselben Art und Periode (danach blieben am 11.12. noch 17 Städte, die den Freitag
+  nur mit dem Donnerstag verglichen).
 - Je Tag (`tage`, seit 11.12.2026 abends, ÖPNV-6b): Anteil weniger Fahrten der Gemeinde (fehlende Fahrten der eingeschränkten Linien ÷ übliche
   Fahrten aller Linien desselben Tages), die drei Linien mit den meisten fehlenden Fahrten und Fahrten im Ersatzverkehr.
 - Feed „ÖPNV eingeschränkt“ (`lib/pulse-alarme.js`, Thema `einschr`, eigener Feed je Stadt): heute oder morgen mindestens 5 % weniger Fahrten oder
