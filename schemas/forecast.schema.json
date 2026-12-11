@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.28",
+ "x-version": "1.29",
  "$defs": {
   "latest": {
    "type": "object",
@@ -92,6 +92,10 @@
     "stoerung": {
      "type": "object",
      "description": "Störungskorrektur ÖPNV: Regel, Lernstand, Live-Abgleich; seit 1.2 gate (Freigabe: on, why, n, cases, ratio, p, need), now (gerade gestörte Gemeinden: Faktor und Prognose ohne Korrektur je Wirkstunde) und applied"
+    },
+    "einschr": {
+     "type": "object",
+     "description": "Seit 1.29 (11.12.2026, ÖPNV-6b): Kandidat angekündigte ÖPNV-Einschränkung – Regel (EINADJ), Zahl der Gemeinden mit Einschränkung heute, Live-Abgleich, gate (CORR_GATE.einschr), now (Faktor und Prognose ohne Korrektur je Stunde bis Tagesende) und applied"
     },
     "nowcast": {
      "type": "object",

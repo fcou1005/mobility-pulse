@@ -104,6 +104,7 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Rechnung im Browser aus `oepnv/<AGS>.json`, kein neuer Abruf: Anteil ≥ 5 Min. verspätet = Stadtprognose der Ortsstunde (`prognose.next`; die laufende Stunde steht dort nicht, sie kommt aus `prognose.eval.series`) × Linie ÷ Stadt × (Haltestelle ÷ Stadt)^0,5. Linie (`lines.rows`) und Haltestelle (`rows`) werden zum Stadtmittel gezogen (`ABF.k` = 50 Halte); die Haltestelle zählt nur halb, weil sie oft fast nur von derselben Linie bedient wird. Erwartete Minuten: Verspätung der Linie (ebenso gezogen) × √(Stunde ÷ Stadt) × √(Haltestelle ÷ Stadt). Außerhalb davon das Mittel der Vortage. Ohne die laufende Stunde rechnete der erste Lauf am 11.12. nachts mit dem Tagesmittel (Hamburg 7,9 % statt gemessen 0,8 %); seit dem zweiten Commit vom 11.12. behoben. Linien außerhalb der 80 meistbedienten und Haltestellen außerhalb der 300 meistbedienten rechnen mit dem Stadtwert.
 - Tafel: Spalte „Prognose“ („+2 min · 25 %“, ▲ ab 30 %); ist für die Fahrt schon eine Verspätung ab 5 Minuten gemeldet, steht „schon gemeldet“ – die Meldung des Verkehrsbetriebs gilt.
 - Selbstprüfung (`abfEvalRun`, `abfSummary`, Feld `abfahrt.eval`, oepnv 1.13): jeder Lauf nimmt die Halte mit gemeldeter Verspätung seit dem letzten Lauf (höchstens 40 Minuten zurück, `abfCollector`) und prüft sie gegen das Modell aus der Datei des vorigen Laufs, also ohne Vorgriff. Brier-Wert (mittleres Quadrat Prognose − eingetreten) gegen „nur der Stadtwert der Stunde“, letzte 7 Tage, ab 200 Halten; „besser“ ab 2 % kleinerem Fehler. Die Tafel nennt das Ergebnis unter der Tabelle. Zustand je Gemeinde im Sammler-Zwischenspeicher (`st.abf`, 14 Tage).
+- Kalibrierung je Stadt (seit 11.12.2026 abends, oepnv 1.18): Nach dem ersten Tag lag die Prognose in vielen Städten auf falschem Niveau (Bonn 11,0 % vorhergesagt gegen 4,5 % eingetreten, Stuttgart 4,5 gegen 3,0, Berlin 5,0 gegen 6,3; bundesweit 9,8 gegen 8,1). Seitdem wird sie je Stadt mit `cal` = (eingetreten + 30) ÷ (Summe der unkalibrierten Prognosen + 30) aus den letzten 7 Tagen multipliziert, begrenzt auf 0,4–2,5; die 30 ziehen kleine Städte zu 1. Die Selbstprüfung schreibt die unkalibrierte Prognose mit (`pRaw`), damit der Faktor sich nicht selbst wegregelt; der Brier-Wert misst die kalibrierte. Die Tafel nennt den Faktor, wenn er mehr als 5 % von 1 abweicht. Entscheidung über das Lernen je Linie × Haltestelle (ÖPNV-1b) nach einer Woche damit.
 - Grenzen: Die Linie zählt über alle Fahrtrichtungen und Tageszeiten; eine eigene Zählung je Linie × Stunde × Tagtyp (genauer, aber Zwischenspeicher rund zehnmal so groß) ist der nächste Schritt, sobald die Selbstprüfung zeigt, wo das Modell danebenliegt.
 
 ## Ankunfts-Prognose entlang der Fahrt (`lib/pulse-oepnv-ankunft.js`, seit 11.12.2026)
@@ -141,7 +142,11 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   Vergleich und werden genannt; ebenso Tage, an denen bundesweit mehr als dreimal so viele Linien eingeschränkt wären wie an einem üblichen Tag
   (mindestens 0,5 %; `einNational`, nach dem ersten Live-Lauf am 11.12.: 756 Gemeinden mit Meldungen, gehäuft heute, am 19. und 23.12. –
   Ferien, Fahrplanwechsel, Lücken im Fahrplan). Verglichen wird mit dem Median der übrigen Tage derselben Art. Fernverkehr zählt nicht.
-- Noch offen: Einfluss auf die Sharing-Prognose und ein Eintrag im Feed der Stadt (auf der Arbeitsliste als ÖPNV-6b).
+- Je Tag (`tage`, seit 11.12.2026 abends, ÖPNV-6b): Anteil weniger Fahrten der Gemeinde (fehlende Fahrten der eingeschränkten Linien ÷ übliche
+  Fahrten aller Linien desselben Tages), die drei Linien mit den meisten fehlenden Fahrten und Fahrten im Ersatzverkehr.
+- Feed „ÖPNV eingeschränkt“ (`lib/pulse-alarme.js`, Thema `einschr`, eigener Feed je Stadt): heute oder morgen mindestens 5 % weniger Fahrten oder
+  20 Fahrten Ersatzverkehr, Gemeinden ab 50 Fahrzeugen, je Gemeinde und Tag einmal; ab 15 % als Warnung, sonst als Hinweis.
+- Sharing-Prognose: Kandidat „einschr“ (`EINADJ` in `lib/pulse-forecast-series.js`, siehe [Prognose](prognose.md)).
 
 ## Ausweich-Empfehlung (`lib/pulse-oepnv-ausweich.js`, seit 11.12.2026)
 

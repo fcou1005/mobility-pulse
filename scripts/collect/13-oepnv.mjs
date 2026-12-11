@@ -177,6 +177,7 @@ export async function run(ctx) {
         const resRows = []; for (const [ags] of byAgs) { const cd = PG.cityDays(histP, ags); if (cd.size >= 3) for (const r of PG.residualRows(cd, today, optOf(ags))) resRows.push(r); }
         const adjP = PG.learnAdj(resRows, today), adjNow = adjP.get(today);
         const ptNow = {}, hNow = T.hourOf(now - 3600e3), dNow = T.dayOf(now - 3600e3); // letzte volle Ortsstunde je Gemeinde für die Alarme (Phase alarme)
+        const einNext = /** @type {Record<string, any[][]>} */ ({}), tomorrowS = T.dayOf(now + 86400e3); // ÖPNV-6b: Tage mit Einschränkung heute und morgen (Feed, Sharing-Prognose)
         const liveDir = path.join(dir, 'live'); await mkdir(liveDir, { recursive: true });
         let gebietN = 0, abfN = 0, ankN = 0, einN = 0; const ankRun = AN.mergeAnk(st.ank, ankCol.result(), now), ankNat = AN.ankNational(st.ank);
         const segN = SG.mergeSeg(segSt, segCol.result(), now), segIx = { idx: new Map(ix.st.id.map((/** @type {string} */ id, /** @type {number} */ q) => [id, q])), st: ix.st }; let segDocs = 0; if (segFile) await writeFile(segFile, gzipSync(JSON.stringify(segSt)));
@@ -195,7 +196,7 @@ export async function run(ctx) {
           const abfEv = abfCol.result().get(ags); if (abfEv?.length) { try { const prevDoc = JSON.parse(await readFile(path.join(dir, `${ags}.json`), 'utf8')); const add = AB.abfEvalRun(AB.abfModel(prevDoc), abfEv); if (add.length) { st.abf.days[ags] = AB.mergeAbfEval(st.abf.days[ags], add); abfN += abfEv.length; } } catch { /* erste Datei der Gemeinde */ } }
           const ankunft = AN.ankDoc(st.ank, ankNat, ags, lr.map(r => r[1])); if (ankunft) ankN++;
           const abschnitte = segFile ? SG.segDoc(segSt, ags, segIx) : null; if (abschnitte) segDocs++;
-          const einschraenkungen = einC ? EI.einschraenkungen(einC.get(ags), plan.P.day0, today, einNat) : null; if (einschraenkungen?.rows.length || einschraenkungen?.sev.length) einN++;
+          const einschraenkungen = einC ? EI.einschraenkungen(einC.get(ags), plan.P.day0, today, einNat) : null; if (einschraenkungen?.rows.length || einschraenkungen?.sev.length) einN++; { const tg = (einschraenkungen?.tage || []).filter((/** @type {any[]} */ r) => r[0] <= tomorrowS); if (tg.length) einNext[ags] = tg; }
           const aN = CX.ptArea(hist.get(dNow), ags); if (aN && aN.n[hNow] >= NZ.NETZ.minHourN) ptNow[ags] = { day: dNow, hour: hNow, n: aN.n[hNow], skip: aN.skip[hNow] || 0, late: aN.late[hNow] || 0, flag: aN.flag[hNow] ? 1 : 0 }; // Alarm: nur Haltestellen im Gebiet
           await writeFile(path.join(dir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, halfLifeDays: NZ.NETZ.halfLifeDays, days: Math.round(NZ.netzDays(st, now) * 100) / 100, stations: qs.length, fields: NZ.STATION_FIELDS, rows, hours, abfahrt: { eval: AB.abfSummary(st.abf.days[ags]), k: AB.ABF.k, stationExp: AB.ABF.stationExp }, ankunft, einschraenkungen, abschnitte, luecken: lueOf(ags), lines: { fields: LN.LINE_FIELDS, rows: lr }, profile, jetzt: { windowH: LN.JETZT.windowH, minN: LN.JETZT.minN, fields: LN.JETZT_FIELDS, rows: hot.get(ags) || [] }, prognose, gebiet })));
           await writeFile(path.join(liveDir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, aheadMin: NZ.NETZ.aheadMin, license: ptLic, attribution: ptAttr, fields: NZ.LIVE_FIELDS, ...NZ.liveRows(trips, ix), ausfall: NZ.cancelDoc(pr.cancel.get(ags)) })));
@@ -210,7 +211,7 @@ export async function run(ctx) {
         log(`ÖPNV-Abfahrts-Prognose: ${abfN} Halte seit dem letzten Lauf geprüft, ${Object.keys(st.abf.days).length} Gemeinden mit Selbstprüfung`);
         log(`ÖPNV-Verspätungsprognose: ${progN} Gemeinden (Tage ${[...histP.values()].filter(d => Object.keys(d?.ags || {}).length).length}${adjNow ? `, Lage ${(adjNow.lvl * 100).toFixed(2)} pp, Regen +${(adjNow.rain * 100).toFixed(2)} pp aus ${adjNow.n} Stunden` : ', Lage noch ohne Grundlage'})`);
         // Wirkung auf Sharing: Prognose-Reihen des vorigen Laufs (forecast/series.json) gegen die Störungs-Stunden
-        ctx.ptNow = multi ? { ...(ctx.ptNow || {}), ...ptNow } : ptNow;
+        ctx.ptNow = multi ? { ...(ctx.ptNow || {}), ...ptNow } : ptNow; ctx.einNext = multi ? { ...(ctx.einNext || {}), ...einNext } : einNext;
         const { daily, ...eff } = series ? NZ.ptEffect(hist, series, { today }) : { daily: {}, rule: null, pooled: null, cities: [] };
         // passives Lernen: Tageswerte je Stadt über das 8-Tage-Fenster hinaus im Zustand, Schätzung für alle Städte (Kandidat „stoerung“ der Prognose)
         // seit 27.11.2026 nur gestörte Stunden an Haltestellen im Geschäftsgebiet: das Gelernte davor (alle Haltestellen) fällt einmal weg (learnV 2)

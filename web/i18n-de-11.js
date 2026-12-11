@@ -466,4 +466,6 @@ export default {
   "pt.lueObs": "{n} Läufe beobachtet",
   "pt.lueNone": "An diesem Tag hat keine dicht bediente Haltestelle eine Lücke über 30 Minuten.",
   "pt.lueNote": "Sharing in der Lücke: Anteil der Sammler-Läufe in der Lücke mit mindestens einem verfügbaren Fahrzeug in {r} m und mittlere Zahl, ab {n} Läufen; bis dahin steht die Zahl der Läufe da. Karte: grün = meist Sharing da, rot = meist nicht, grau = noch nicht beobachtet. Die Werte füllen sich mit den nächsten Läufen.",
+  "pt.abfEvalCal": "Ohne Anpassung lag die Prognose bei {raw}; sie wird für diese Stadt mit {cal} multipliziert (Kalibrierung aus der Selbstprüfung).",
+  "sd.kind_einschr": "ÖPNV eingeschränkt",
 };

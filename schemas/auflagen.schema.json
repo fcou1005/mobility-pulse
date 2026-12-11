@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/auflagen.schema.json",
  "title": "auflagen/ – Datenauflagen-Check und Alarme",
  "description": "Jahresbuch der Feed-Verfügbarkeit je Quelle (auflagen/verfuegbarkeit-<Jahr>.json, S5.1) und Alarmprotokoll je Gemeinde (auflagen/alarme.json, S5.2; daraus die Atom-Feeds feeds/<AGS>.xml).",
- "x-version": "1.9",
+ "x-version": "1.10",
  "$defs": {
   "ledger": {
    "type": "object",
@@ -145,9 +145,9 @@
          "fleet",
          "oepnv",
          "demand",
-         "gap", "event", "storm"
+         "gap", "event", "storm", "einschr"
         ],
-        "description": "Thema: Obergrenze, Quelle aus, Zonenänderung, Preisänderung, Flottensprung, ÖPNV gestört, seit 1.3 Nachfrage weicht vom Plan ab (demand), seit 1.5 Anbieter liefert kaum Fahrzeuge, obwohl die Quelle läuft (gap, aus forecast latest.dataGaps), seit 1.6 zu wenig Fahrzeuge im Umkreis vor einer Veranstaltung mit gemessener Wirkung (event; Anbieter-Feld = Spielort), seit 1.9 (11.12.2026, S-7) DWD-Warnung, die abgestellte Fahrzeuge gefährdet (storm; lib/pulse-unwetter.js)"
+        "description": "Thema: Obergrenze, Quelle aus, Zonenänderung, Preisänderung, Flottensprung, ÖPNV gestört, seit 1.3 Nachfrage weicht vom Plan ab (demand), seit 1.5 Anbieter liefert kaum Fahrzeuge, obwohl die Quelle läuft (gap, aus forecast latest.dataGaps), seit 1.6 zu wenig Fahrzeuge im Umkreis vor einer Veranstaltung mit gemessener Wirkung (event; Anbieter-Feld = Spielort), seit 1.9 (11.12.2026, S-7) DWD-Warnung, die abgestellte Fahrzeuge gefährdet (storm; lib/pulse-unwetter.js), seit 1.10 angekündigte ÖPNV-Einschränkung heute oder morgen (einschr, aus oepnv/<AGS>.json einschraenkungen.tage: mindestens 5 % weniger Fahrten oder 20 Fahrten Ersatzverkehr, ab 50 Fahrzeugen)"
        },
        "op": {
         "type": [

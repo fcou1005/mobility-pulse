@@ -433,6 +433,7 @@ export function ptScoreAdd(score, rec, actual, P = PTADJ) {
 export const CORR_GATE = Object.freeze({
   nowcast: Object.freeze({ minN: 12, maxRatio: 0.98, p: 0.10, recentN: 8, offRatio: 1 }),
   stoerung: Object.freeze({ minN: 7, minCases: 100, maxRatio: 0.99, p: 0.10, recentN: 7, offRatio: 1, keepDays: 21 }),
+  einschr: Object.freeze({ minN: 7, minCases: 30, maxRatio: 0.99, p: 0.10, recentN: 7, offRatio: 1, keepDays: 42 }), // ÖPNV-6b (11.12.2026): angekündigte Einschränkung, Bewertung wie stoerung
 });
 /**
  * units: [{ a: Fehler mit Korrektur, b: Fehler ohne, n?: Fälle }] zeitlich geordnet; prev: letzter Stand ({ on, since }); ready: Vorbedingung

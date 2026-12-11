@@ -1025,6 +1025,19 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
   const d12 = makeDoc(addDays(DAY0, NDAY)), later = F.runForecast({ docs: [...docs, d12], calendar: null, weather: WX, prevLog: JSON.parse(JSON.stringify(off.log)), now: NOW + 7 * 3600e3, pt });
   const sc = later.log.ptScore[addDays(DAY0, NDAY)]?.[A0];
   assert(sc && sc[3] === 3 && sc[1] > 0 && !later.log.ptPending[Object.keys(off.log.ptPending)[0]] && later.latest.stoerung.gate.n === 1 && later.latest.stoerung.gate.cases === 1, `Störungskorrektur gezielt bewertet: 3 Stunden, Fehler ohne ${sc?.[1]}, mit ${sc?.[2]}`);
+  // angekündigte ÖPNV-Einschränkung (ÖPNV-6b): gesperrt → angezeigt und vorgemerkt; freigegeben → nur bis Tagesende; nach dem Tag gezielt bewertet
+  { const today0 = addDays(DAY0, NDAY), einIn = { [A0]: [[today0, 0.1, ['S1'], 0]], [AGS[1]]: [[today0, 0.02, [], 0]] };
+    const eOff = F.runForecast({ docs, calendar: null, weather: WX, prevLog: null, now: NOW, pt, ein: einIn }), E0 = eOff.latest.einschr, L = E0.now?.local.length ?? 0;
+    assert(E0.now?.c?.[A0]?.[0] === 1.15 && !E0.now.c[AGS[1]] && L > 6 && E0.now.local.every((/** @type {any[]} */ x) => x[0] === today0) && Object.keys(eOff.log.einPending).length === 1 && !eOff.latest.corrections.includes('einschr')
+      && JSON.stringify(eOff.latest.municipalities) === JSON.stringify(off.latest.municipalities) && E0.gate.why === 'few' && E0.gate.need.minN === F.CORR_GATE.einschr.minN,
+      `Einschränkung gesperrt: 10 % weniger Fahrten → Faktor ${E0.now?.c?.[A0]?.[0]} für ${L} Stunden bis Tagesende angezeigt und vorgemerkt, 2 % nicht, Prognose unverändert`);
+    const lgE = JSON.parse(JSON.stringify(eOff.log)); lgE.gates.einschr = { on: true, since: '2026-11-01T00:00:00.000Z' };
+    const eOn = F.runForecast({ docs, calendar: null, weather: WX, prevLog: lgE, now: NOW + 3600e3, pt, ein: einIn, issueEveryMs: 1 }), eRaw = F.runForecast({ docs, calendar: null, weather: WX, prevLog: JSON.parse(JSON.stringify(eOff.log)), now: NOW + 3600e3, pt, ein: einIn, issueEveryMs: 1 });
+    const e1 = eOn.latest.municipalities, e0 = eRaw.latest.municipalities, L1 = eOn.latest.einschr.now.local.length;
+    assert(eOn.latest.corrections.includes('einschr') && Math.abs(e1[A0][0] / e0[A0][0] - 1.15) < 0.02 && Math.abs(e1[A0][L1 - 1] / e0[A0][L1 - 1] - 1.15) < 0.02 && Math.abs(e1[A0][L1 + 1] - e0[A0][L1 + 1]) < 0.11 && JSON.stringify(e1[AGS[1]]) === JSON.stringify(e0[AGS[1]]) && eOn.log.issued[NOW + 3600e3].shadow.einschr,
+      `Einschränkung freigegeben: ×${(e1[A0][0] / e0[A0][0]).toFixed(3)} bis Tagesende, morgen und in anderen Gemeinden unverändert`);
+    const eLater = F.runForecast({ docs: [...docs, makeDoc(today0)], calendar: null, weather: WX, prevLog: JSON.parse(JSON.stringify(eOff.log)), now: NOW + (L + 4) * 3600e3, pt, ein: {} }), es = eLater.log.einScore[today0]?.[A0];
+    assert(es && es[3] > 0 && !Object.keys(eLater.log.einPending).length && eLater.latest.einschr.gate.n === 1, `Einschränkung gezielt bewertet: ${es?.[3]} Stunden, Fehler ohne ${es?.[1]}, mit ${es?.[2]}`); }
   const learn = F.runForecast({ docs, calendar: null, weather: WX, prevLog: null, now: NOW, pt: { ...pt, until: '2099-01-01' } });
   assert(learn.latest.stoerung.gate.why === 'learning' && learn.latest.nowcast.gate && 'applied' in learn.latest.nowcast, 'Störungskorrektur in der Lernzeit gesperrt; Tageskorrektur mit eigener Freigabe');
   // Tageskorrektur: heute bisher 60 % mehr als üblich (bis 12 Uhr gezählt) → angezeigt; freigegeben → Rest des Tages höher, klingt ab

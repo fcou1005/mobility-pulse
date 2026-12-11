@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/oepnv.schema.json",
  "title": "ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV)",
  "description": "oepnv/<AGS>.json (Stationen und Stunden einer Gemeinde), oepnv/live/<AGS>.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.",
- "x-version": "1.17",
+ "x-version": "1.18",
  "$defs": {
   "ags": {
    "type": "object",
@@ -308,7 +308,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.15 (11.12.2026, ÖPNV-6): angekündigte Einschränkungen aus dem Fahrplan des Zwischenspeichers (lib/pulse-oepnv-einschr.js, 14 Tage ab gestern, nur Stationen mit Flotte). rows: [linie, art, tag, fahrten, ueblich] – Tage ab heute, an denen die Linie höchstens halb so oft fährt wie der Median der Tage derselben Art (Mo–Fr, Sa, So) im Fenster, üblich mindestens 8 Fahrten; höchstens 40, more = weitere. sev: [linie, art, von, bis, fahrten] für Linien mit „SEV“ oder „Ersatzverkehr“ im Namen. skipped: Tage ohne Vergleich (in der Gemeinde fahren die meisten Linien deutlich weniger, oder bundesweit mehr als dreimal so viele Linien wie üblich: Feiertag, Ferien, Fahrplanwechsel, Ende oder Lücke der Daten). Vergleich mit dem Median der übrigen Tage derselben Art; Fernverkehr zählt nicht. null ohne Fahrplan.",
+     "description": "Seit 1.15 (11.12.2026, ÖPNV-6): angekündigte Einschränkungen aus dem Fahrplan des Zwischenspeichers (lib/pulse-oepnv-einschr.js, 14 Tage ab gestern, nur Stationen mit Flotte). rows: [linie, art, tag, fahrten, ueblich] – Tage ab heute, an denen die Linie höchstens halb so oft fährt wie der Median der Tage derselben Art (Mo–Fr, Sa, So) im Fenster, üblich mindestens 8 Fahrten; höchstens 40, more = weitere. sev: [linie, art, von, bis, fahrten] für Linien mit „SEV“ oder „Ersatzverkehr“ im Namen. skipped: Tage ohne Vergleich (in der Gemeinde fahren die meisten Linien deutlich weniger, oder bundesweit mehr als dreimal so viele Linien wie üblich: Feiertag, Ferien, Fahrplanwechsel, Ende oder Lücke der Daten). Vergleich mit dem Median der übrigen Tage derselben Art; Fernverkehr zählt nicht. null ohne Fahrplan. Seit 1.18 (ÖPNV-6b): tage = [Tag, Anteil weniger Fahrten der Gemeinde (fehlende Fahrten eingeschränkter Linien ÷ übliche Fahrten aller Linien), Linien mit den meisten fehlenden Fahrten (höchstens 3), Fahrten im Ersatzverkehr] für Tage mit Einschränkung oder Ersatzverkehr; daraus Feed-Eintrag „ÖPNV eingeschränkt“ und der Prognose-Kandidat „einschr“.",
      "properties": {
       "rows": { "type": "array", "items": { "type": "array", "minItems": 5, "maxItems": 5 } },
       "sev": { "type": "array", "items": { "type": "array", "minItems": 5, "maxItems": 5 } },
@@ -332,7 +332,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.13 (11.12.2026, ÖPNV-1): Abfahrts-Prognose je Fahrt (lib/pulse-oepnv-abfahrt.js) – rechnet im Browser aus prognose.next, lines und rows; hier nur die Selbstprüfung und die Parameter. eval: Halte mit gemeldeter Verspätung seit dem jeweils letzten Lauf gegen die Prognose aus der Datei des vorigen Laufs, letzte days Tage: n, late (Anteil ≥ 5 Min.), p (mittlere Prognose), brier, brierCity (nur Stadtwert der Stunde), better (brier mindestens 2 % kleiner), maeMin (mittlere Abweichung der Minuten); null unter 200 Halten. k (Halte, zum Stadtmittel gezogen), stationExp (Gewicht der Haltestelle).",
+     "description": "Seit 1.13 (11.12.2026, ÖPNV-1): Abfahrts-Prognose je Fahrt (lib/pulse-oepnv-abfahrt.js) – rechnet im Browser aus prognose.next, lines und rows; hier nur die Selbstprüfung und die Parameter. eval: Halte mit gemeldeter Verspätung seit dem jeweils letzten Lauf gegen die Prognose aus der Datei des vorigen Laufs, letzte days Tage: n, late (Anteil ≥ 5 Min.), p (mittlere Prognose), brier, brierCity (nur Stadtwert der Stunde), better (brier mindestens 2 % kleiner), maeMin (mittlere Abweichung der Minuten); null unter 200 Halten. k (Halte, zum Stadtmittel gezogen), stationExp (Gewicht der Haltestelle). Seit 1.18 (11.12.2026, Kalibrierung je Stadt): eval.pRaw = mittlere unkalibrierte Prognose, eval.cal = (eingetreten + 30) ÷ (Σ unkalibrierte Prognose + 30) über die letzten 7 Tage, begrenzt auf 0,4–2,5; der Browser multipliziert die Prognose damit.",
      "properties": {
       "eval": {
        "type": [

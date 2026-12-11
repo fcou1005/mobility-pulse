@@ -337,6 +337,13 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   assert(run.length === 1 && run[0][1] === 4 && run[0][2] === 1 && merged[0][1] === 8 && sum1 === null && many?.n === 300 && many.late === 0.1 && many.brier === 0.08 && many.brierCity === 0.09 && many.better && many.maeMin === 1
     && AB.mergeAbfEval(Array.from({ length: 20 }, (_, i) => [`2026-11-${String(i + 1).padStart(2, '0')}`, 1, 0, 0, 0, 0, 0]), []).length === 14,
     `Abfahrts-Prognose Selbstprüfung: ${JSON.stringify(run)} · ${JSON.stringify(many)}`);
+  // Kalibrierung je Stadt (11.12.2026): Faktor aus eingetreten ÷ unkalibrierter Prognose, wirkt im nächsten Lauf; die Selbstprüfung misst weiter die unkalibrierte (kein Wegregeln)
+  { const big = AB.abfSummary([['2026-12-10', 20000, 900, 2000, 0, 0, 0], ['2026-12-11', 20000, 900, 1000, 0, 0, 0, 2000]]), small = AB.abfSummary([['2026-12-11', 300, 3, 30, 0, 0, 0, 30]]);
+    const Mc = AB.abfModel({ ...city, abfahrt: { eval: { cal: 0.5 } } }), fc = AB.departureForecast(Mc, { line: '42', art: 'bus', station: 'Hauptbahnhof', at }), runC = AB.abfEvalRun(Mc, ev);
+    const capped = AB.abfSummary([['2026-12-11', 50000, 10, 5000, 0, 0, 0, 5000]]);
+    assert(big.pRaw === 0.1 && Math.abs(big.cal - (1800 + 30) / (4000 + 30)) < 1e-3 && big.p === 0.075 && Math.abs(small.cal - 33 / 60) < 1e-3 && capped.cal === 0.4 && M.cal === 1
+      && Math.abs(fc.p - Math.round(f42.p * 0.5 * 1000) / 1000) < 2e-3 && Math.abs(fc.pRaw - f42.pRaw) < 1e-9 && Math.abs(Number(runC[0][3]) - Number(run[0][3]) * 0.5) < 4e-3 && Math.abs(Number(runC[0][7]) - Number(run[0][7])) < 1e-9,
+      `Kalibrierung: 1.800 eingetreten gegen 4.000 erwartet → ×${big.cal} (alte Zeile ohne pRaw zählt p), kleine Stadt zur 1 gezogen (×${small.cal}), Grenze 0,4; wirkt auf p, nicht auf pRaw`); }
   // laufende Stunde steht nicht in next, sondern in eval.series (Befund 11.12.: nachts Tagesmittel 7,9 % statt 0,8 %)
   const cNow = { ...city, prognose: { ...city.prognose, eval: { series: [['2026-12-11', 16, 0.05, 0.04, null], ['2026-12-11', 17, 0.9, null, null]] } } };
   const fNow = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at: at - 3600e3 }), fNext = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at });
@@ -381,7 +388,8 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   const C = EI.planDayCounts(P, (q) => (q < 2 ? 'A' : 'B')), E = EI.einschraenkungen(C.get('A'), P.day0, '2026-12-11');
   assert(C.get('A').get('S1|sbahn')[5] === 5 && C.get('A').get('S1|sbahn')[0] === 20 && C.get('B').get('42|bus')[0] === 10 && E.rows.length === 1 && E.rows[0].join() === 'S1,sbahn,2026-12-15,5,20'
     && E.sev.length === 1 && E.sev[0].join() === 'SEV S1,bus,2026-12-15,2026-12-15,3' && E.skipped.join() === '2026-12-23' && E.von === '2026-12-11' && EI.einschraenkungen(undefined, P.day0, '2026-12-11') === null
-    && EI.dayKind('2026-12-12') === 1 && EI.dayKind('2026-12-13') === 2 && EI.dayKind('2026-12-14') === 0,
+    && EI.dayKind('2026-12-12') === 1 && EI.dayKind('2026-12-13') === 2 && EI.dayKind('2026-12-14') === 0
+    && JSON.stringify(E.tage) === JSON.stringify([['2026-12-15', 0.5, ['S1'], 3]]) /* ÖPNV-6b: 15 von 30 üblichen Fahrten fehlen, 3 im Ersatzverkehr */,
     `ÖPNV-Einschränkungen: S1 am Di 15.12. 5 statt 20 Fahrten, Ersatzverkehr genannt, Ende der Daten (alle Linien 0) ohne Vergleich (${JSON.stringify(E.rows)} · ${E.skipped})`);
   // bundesweit: Tag, an dem viele Linien in vielen Gemeinden fehlen (Ferien, Fahrplanwechsel, Datenlücke), ohne Vergleich; eine Linie allein nicht
   const allG = new Map(Array.from({ length: 200 }, (_, g) => [`G${g}`, new Map([['B|bus', Array.from({ length: 14 }, (_, d) => ((d === 3 && g < 150) || (d === 5 && g === 0) ? 0 : 10))], ['ICE 1|fern', Array.from({ length: 14 }, (_, d) => (d === 7 ? 0 : 10))]])]));
