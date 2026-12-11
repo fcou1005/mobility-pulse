@@ -163,7 +163,7 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 
 ## Taktlücken (`lib/pulse-oepnv-luecken.js`, seit 11.12.2026)
 
-- Tafel „Taktlücken“ im Reiter ÖPNV einer Stadt: dicht bediente Haltestellen (tagsüber 7–19 Uhr im Mittel mindestens 4 Abfahrten je Stunde) mit
+- Tafel „Taktlücken“ im Reiter ÖPNV einer Stadt: dicht bediente Haltestellen (tagsüber 7–19 Uhr im Median der Stunden mindestens 4 Abfahrten je Stunde) mit
   mehr als 30 Minuten ohne Abfahrt zwischen 5 und 24 Uhr, je Tagesart (Mo–Fr, Sa, So), längste und dichteste zuerst. „Lückenfüller auf der
   Karte“ zeichnet die Haltestellen auf die Live-Karte. Für Städte: wo fängt Sharing den Abend, die Nacht und das Wochenende auf? Arbeitsliste
   11.12.2026, ÖPNV-9.
@@ -173,7 +173,7 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Sharing in der Lücke: jeder Sammler-Lauf, dessen Uhrzeit in einer Lücke der heutigen Tagesart liegt, zählt die verfügbaren Fahrzeuge in 300 m
   (ohne gesperrte und reservierte, dazu buchbare Räder an Stationen ohne Fahrzeugliste). Gezeigt ab 3 Läufen: Anteil der Läufe mit mindestens
   einem Fahrzeug und mittlere Zahl. Karte grün ab 50 %, rot darunter, grau unbeobachtet. Zustand 28 Tage im Zwischenspeicher
-  (`oepnv-luecken.json.gz`).
+  (`oepnv-luecken.json.gz`); die Lücken selbst werden einmal je Fahrplantag gerechnet (erster Live-Lauf: rund 60 s) und dort gemerkt.
 
 ## Meine Verbindungen (`lib/pulse-oepnv-meine.js`, seit 11.12.2026)
 

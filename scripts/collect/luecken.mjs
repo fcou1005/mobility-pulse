@@ -17,10 +17,13 @@ export async function lueRun(ctx, { plan, ix, skip, now, sfx }) {
   const none = () => null; if (!plan?.P || !ix) return none;
   const P = plan.P, today = dayOf(now), ti = Math.round((Date.parse(`${today}T12:00:00Z`) - Date.parse(`${P.day0}T12:00:00Z`)) / DAY);
   const idx = LU.repDays(P.days, ti, (i) => dayKind(addDay(P.day0, i)), skip), days = idx.map(i => (i == null ? null : addDay(P.day0, i)));
-  const gaps = LU.planGaps(P, ix, idx);
   const file = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, `oepnv-luecken${sfx}.json.gz`) : null; let st = null;
   try { st = file && existsSync(file) ? JSON.parse(gunzipSync(await readFile(file)).toString('utf8')) : null; } catch { st = null; }
   if (st?.v !== LU.LUE.version) st = LU.emptyLue();
+  // Lücken hängen nur vom Fahrplan und den gewählten Tagen ab: einmal je Tag rechnen (rund 60 s), sonst aus dem Zustand
+  const gKey = `${P.day0}|${P.builtAt ?? ''}|${days.join()}|${P.trips}`;
+  if (st.gaps?.key !== gKey) st.gaps = { key: gKey, by: [...LU.planGaps(P, ix, idx)] };
+  const gaps = new Map(/** @type {Array<[string, any[][]]>} */ (st.gaps.by));
   const loc = now + offsetMs(now), minNow = Math.floor((loc % DAY) / 60e3);
   const obs = LU.observe(st, gaps, dayKind(today), minNow, LU.nearCounter(ctx.allVehicles || [], ctx.allStations || []), today);
   LU.pruneLue(st, addDay(today, -LU.LUE.keepDays)); if (file) await writeFile(file, gzipSync(JSON.stringify(st)));

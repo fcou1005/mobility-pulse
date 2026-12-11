@@ -26,5 +26,19 @@ const ix = { ags: ['08111000'], st: { a: [0, 0, 0], name: ['Hauptbahnhof', 'Dorf
     `Sharing in der Lücke: 4 verfügbare in 300 m (gesperrt und Stationen mit Fahrzeugliste nicht), 2 von 3 Läufen mit Sharing, ⌀ 2,7; unbeobachtet null; alter Zustand raus (${JSON.stringify(r)})`);
 }
 
+// Sammler-Teil (scripts/collect/luecken.mjs): Lücken einmal je Fahrplantag gerechnet, danach aus dem Zustand; Beobachtung je Lauf
+{
+  const { lueRun } = await import('../scripts/collect/luecken.mjs'), os = await import('node:os'), fsp = await import('node:fs/promises'), dir = await fsp.mkdtemp(`${os.tmpdir()}/mp-lue-`);
+  const P2 = { ...P, day0: '2026-12-11', builtAt: 1 }, now = Date.parse('2026-12-11T21:00:00Z'), logs = []; // 22:00 Ortszeit, Freitag → Mo–Fr
+  const ctx = { TRACK_DIR: dir, allVehicles: [{ lat: 48.7801, lon: 9.1801 }], allStations: [], log: (s) => logs.push(s) };
+  const of1 = await lueRun(ctx, { plan: { P: P2 }, ix, skip: new Set(), now, sfx: '' });
+  const st1 = JSON.parse((await import('node:zlib')).gunzipSync(await fsp.readFile(`${dir}/oepnv-luecken.json.gz`)).toString('utf8'));
+  const of2 = await lueRun(ctx, { plan: { P: P2 }, ix, skip: new Set(), now: now + 20 * 60e3, sfx: '' }); // gleicher Schlüssel: Lücken aus dem Zustand
+  const d1 = of1('08111000'), d2 = of2('08111000'), r2 = d2.rows.find(r => r[4] === 1300);
+  assert(d1.rows.length === 5 && st1.gaps.by.length === 1 && r2[7] === 2 && /2 in diesem Lauf|1 in diesem Lauf/.test(logs.join(' ')) && of1('99999999') === null,
+    `Sammler: Lücken je Gemeinde, im Zustand gemerkt, Läufe in der Lücke gezählt (${JSON.stringify(r2)}; ${logs.at(-1)})`);
+  await fsp.rm(dir, { recursive: true, force: true });
+}
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;
