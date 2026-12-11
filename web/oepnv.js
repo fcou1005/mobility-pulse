@@ -130,5 +130,6 @@ export async function renderOepnv(el, ctx) {
   el.querySelector('#pt-st-csv')?.addEventListener('click', () => download(`oepnv_stationen_${ags}.csv`, ['station;name;lat;lon;halte_je_tag;ausgefallen_anteil;verspaetet_anteil;verspaetung_min;im_geschaeftsgebiet', ...(S.rows || []).map(r => [r[0], `"${String(r[1]).replace(/"/g, '""')}"`, csvNum(r[2], 5), csvNum(r[3], 5), csvNum(r[4] / days), csvNum(r[5] / r[4], 3), csvNum(r[6] / r[4], 3), csvNum(r[7]), GF.on ? (GF.keepId(r[0]) ? 1 : 0) : ''].join(';'))].join('\n') + '\n'));
   el.querySelector('#pt-hub-csv')?.addEventListener('click', () => S.hub && download(`sharing_stationen_${ags}.csv`, ['rang;station;name;lat;lon;halte_je_tag;gestoert_anteil;fahrtenden_150m;fahrzeuge_jetzt_150m;punkte', ...S.hub.rows.map((x, i) => [i + 1, x.id, `"${String(x.name).replace(/"/g, '""')}"`, csvNum(x.lat, 5), csvNum(x.lon, 5), csvNum(x.perDay), csvNum(x.stoer, 3), x.ends, x.vehicles, csvNum(x.score, 3)].join(';'))].join('\n') + '\n'));
   bindMehr(el, doc, ags, days, download, hints, ver);
+  M.city = city ? doc : null; // Abfahrts-Prognose (11.12.2026): Stadtdatei für Tafel und Linie
   if (city && live) setupMap(ctx, el, R, () => load(ctx, `${D}oepnv/live/${ags}.json?t=${Math.floor(Date.now() / 60000)}`, true));
 }

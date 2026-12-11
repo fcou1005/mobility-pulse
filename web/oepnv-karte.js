@@ -13,7 +13,7 @@ import { findHtml, bindFind } from './oepnv-tafel.js';
 import { ZONE } from './pulse-zone.js';
 
 /** Zustand der Karte; web/oepnv.js setzt live und fleet vor setupMap */
-export const M = { map: /** @type {any} */ (null), veh: /** @type {any} */ (null), share: /** @type {any} */ (null), paths: /** @type {any} */ (null), hi: /** @type {any} */ (null), timer: 0, live: /** @type {any} */ (null), fleet: /** @type {any[] | null} */ (null),
+export const M = { city: /** @type {any} */ (null), map: /** @type {any} */ (null), veh: /** @type {any} */ (null), share: /** @type {any} */ (null), paths: /** @type {any} */ (null), hi: /** @type {any} */ (null), timer: 0, live: /** @type {any} */ (null), fleet: /** @type {any[] | null} */ (null),
   hot: /** @type {any[]} */ ([]), showShare: false, showPaths: true, showCancel: true, showPlan: true, off: /** @type {Set<string>} */ (new Set()), marks: /** @type {any[]} */ ([]), status: '',
   wege: /** @type {ReturnType<typeof WG.wegeLookup> | null} */ (null), cover: /** @type {{ hit: number, miss: number } | null} */ (null), skipShare: 0.15,
   onlyLine: /** @type {string | null} */ (null), focus: /** @type {any} */ (null), fx: /** @type {any} */ (null) };
@@ -194,7 +194,7 @@ export function setupMap(ctx, el, rows, reload) {
   bindFind(ctx, el, () => M.live, () => M.fleet, {
     onLine: (l) => { M.onlyLine = l; rebuild(ctx); tick(ctx, el); },
     onStation: (st) => { M.focus = st; M.fx.clearLayers(); if (st && Number.isFinite(st.lat)) { L.circleMarker([st.lat, st.lon], { radius: 14, weight: 3, color: HIT.none, fill: false, interactive: false }).addTo(M.fx); M.map.setView([st.lat, st.lon], Math.max(M.map.getZoom(), 15)); } },
-  });
+  }, () => M.city);
   for (const c of el.querySelectorAll('#pt-modes input')) c.addEventListener('change', () => { const a = /** @type {HTMLElement} */ (c).dataset.mode || ''; if (/** @type {HTMLInputElement} */ (c).checked) M.off.delete(a); else M.off.add(a); rebuild(ctx); notes(); tick(ctx, el); });
   // Lage jede Sekunde (ruhig gestellt: alle 15 s), neue Meldung jede Minute; endet, wenn die Ansicht den Kasten nicht mehr zeigt
   let ticks = 0, busy = false; const every = still ? 15000 : 1000, ags = ctx.state.scope;

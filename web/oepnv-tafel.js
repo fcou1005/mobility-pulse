@@ -2,6 +2,7 @@
 // Mobility Pulse — Suche, Abfahrtstafel und „Linie ausgefallen? Sharing entlang der Strecke“ (18.11.2026, F29/F35) für die Live-Karte im Reiter ÖPNV.
 // Rechnet mit lib/pulse-oepnv-tafel.js aus der Live-Datei; Zustand der Karte (Linienfilter, Fokus) steht in M (oepnv-karte.js).
 import * as TF from './pulse-oepnv-tafel.js';
+import * as AB from './pulse-oepnv-abfahrt.js';
 import { t, dateFmt } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
 
@@ -19,24 +20,40 @@ export function findHtml(ctx, live, lineRows) {
     <div id="pt-find-out" aria-live="polite"></div></div>`;
 }
 
-/** Abfahrtstafel einer Station */
-/** @param {any} ctx @param {any} live @param {string} name */
-function boardHtml(ctx, live, name) {
-  const dep = TF.departures(live, name, Date.now());
+/** Prognose-Zelle (11.12.2026, ÖPNV-1): „+3 min · 25 %“, ab 30 % mit ▲ @param {any} ctx @param {{ p: number, min: number }|null} f */
+const progCell = (ctx, f) => (f ? `${f.p >= 0.3 ? '▲ ' : ''}${t('pt.progCell', { m: ctx.fmt(Math.max(0, Math.round(f.min))), p: `${ctx.fmt(Math.round(f.p * 100))} %` })}` : '–');
+/** Satz zur Selbstprüfung der Abfahrts-Prognose (oepnv/<AGS>.json abfahrt.eval) @param {any} ctx @param {any} city */
+function abfEvalNote(ctx, city) {
+  const e = city?.abfahrt?.eval;
+  if (!e) return t('pt.abfEvalNone');
+  return t(e.better ? 'pt.abfEvalBetter' : 'pt.abfEvalNot', { d: ctx.fmt(e.days), n: ctx.fmt(e.n), late: `${ctx.fmt(Math.round(e.late * 100))} %`, p: `${ctx.fmt(Math.round(e.p * 100))} %`, gain: `${ctx.fmt(Math.round((1 - e.brier / e.brierCity) * 100))} %`, mae: ctx.fmt(e.maeMin) });
+}
+
+/** Abfahrtstafel einer Station; seit 11.12.2026 mit Prognose je Abfahrt (lib/pulse-oepnv-abfahrt.js) */
+/** @param {any} ctx @param {any} live @param {string} name @param {any} [city] */
+function boardHtml(ctx, live, name, city = null) {
+  const dep = TF.departures(live, name, Date.now()), M = AB.abfModel(city);
   if (!dep.length) return `<p class="small">${t('pt.boardNone', { name: ctx.esc(name) })}</p>`;
   const late = (/** @type {{ verspaetung_s: number|null, plan?: boolean }} */ d) => { const s = d.verspaetung_s; return d.plan ? t('pt.planShort') : s == null ? t('pt.noDelay') : s >= 60 ? `+${ctx.fmt(Math.round(s / 60))} min` : t('pt.onTime'); };
-  return `<h3>${t('pt.boardTitle', { name: ctx.esc(name) })}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.boardTitle', { name }))}"><table><thead><tr><th>${t('pt.colTime')}</th><th>${t('pt.colLine')}</th><th>${t('pt.colDest')}</th><th class="n">${t('pt.colDelay')}</th></tr></thead><tbody>
-    ${dep.map(d => `<tr><td>${tm(d.at)}</td><td>${ctx.esc(d.linie || t('pt.noLine'))}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}</td></tr>`).join('')}</tbody></table></div>
-    <p class="muted small">${t('pt.boardNote')}</p>`;
+  return `<h3>${t('pt.boardTitle', { name: ctx.esc(name) })}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.boardTitle', { name }))}"><table><thead><tr><th>${t('pt.colTime')}</th><th>${t('pt.colLine')}</th><th>${t('pt.colDest')}</th><th class="n">${t('pt.colDelay')}</th>${M ? `<th class="n" title="${ctx.esc(t('pt.colProgTip'))}">${t('pt.colProg')}</th>` : ''}</tr></thead><tbody>
+    ${dep.map(d => `<tr><td>${tm(d.at)}</td><td>${ctx.esc(d.linie || t('pt.noLine'))}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}</td>${M ? `<td class="n">${!d.plan && (d.verspaetung_s ?? 0) >= 300 ? t('pt.progLive') : progCell(ctx, AB.departureForecast(M, { line: d.linie, art: d.art, station: name, at: d.at }))}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+    <p class="muted small">${t('pt.boardNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}` : ''}</p>`;
+}
+
+/** Prognose einer Linie für die nächsten 12 Stunden (11.12.2026, ÖPNV-1) @param {any} ctx @param {any} live @param {string} line @param {any} city */
+function lineProgHtml(ctx, live, line, city) {
+  const art = (live?.trips || []).find((/** @type {any[]} */ r) => r[0] === line)?.[1] ?? null, H = AB.lineHours(AB.abfModel(city), line, art, Date.now(), 12);
+  if (!H.length) return '';
+  return `<p class="small">${t('pt.lineProg', { l: ctx.esc(line), list: H.map(h => `${t('pt.lineProgHour', { h: ctx.fmt(h.hour) })} ${progCell(ctx, h)}`).join(' · ') })}</p>`;
 }
 
 /** Stationen entlang einer Linie mit Sharing-Fahrzeugen im Umkreis */
-/** @param {any} ctx @param {any} live @param {string} line @param {any[]|null} fleet */
-function lineHtml(ctx, live, line, fleet) {
+/** @param {any} ctx @param {any} live @param {string} line @param {any[]|null} fleet @param {any} [city] */
+function lineHtml(ctx, live, line, fleet, city = null) {
   const n = (live?.trips || []).filter((/** @type {any[]} */ r) => r[0] === line).length, rows = TF.alongLine(live, line, fleet || []);
   const lead = t('pt.lineLead', { l: ctx.esc(line), n: ctx.fmt(n), s: ctx.fmt(rows.length), low: ctx.fmt(rows.filter(r => r.low).length), r: TF.TAFEL.radiusM });
-  if (!rows.length) return `<p class="small">${lead}</p>`;
-  return `<h3>${t('pt.lineTitle', { l: ctx.esc(line) })}</h3><p class="small">${lead}</p>${fleet ? '' : `<p class="muted small">${t('pt.lineNoFleet')}</p>`}
+  if (!rows.length) return `<p class="small">${lead}</p>${lineProgHtml(ctx, live, line, city)}`;
+  return `<h3>${t('pt.lineTitle', { l: ctx.esc(line) })}</h3><p class="small">${lead}</p>${lineProgHtml(ctx, live, line, city)}${fleet ? '' : `<p class="muted small">${t('pt.lineNoFleet')}</p>`}
     <div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.lineTitle', { l: line }))}"><table><thead><tr><th>${t('pt.colStation')}</th><th class="n">${t('pt.colShare300')}</th><th>${t('pt.colHint')}</th></tr></thead><tbody>
     ${rows.map(r => `<tr><td>${ctx.esc(r.name || t('pt.lineStop'))}</td><td class="n">${fleet ? ctx.fmt(r.vehicles) : '–'}</td><td>${fleet && r.low ? `▲ ${t('pt.lineLow')}` : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -44,18 +61,18 @@ function lineHtml(ctx, live, line, fleet) {
 /**
  * Ereignisse binden. onLine(name|null) setzt den Linienfilter der Karte, onStation({ name, lat, lon }|null) den Fokus.
  * @param {any} ctx @param {HTMLElement} el @param {() => any} liveOf @param {() => any[]|null} fleetOf
- * @param {{ onLine: (l: string|null) => void, onStation: (s: any) => void }} cb
+ * @param {{ onLine: (l: string|null) => void, onStation: (s: any) => void }} cb @param {() => any} [cityOf] oepnv/<AGS>.json (Prognose, 11.12.2026)
  */
-export function bindFind(ctx, el, liveOf, fleetOf, cb) {
+export function bindFind(ctx, el, liveOf, fleetOf, cb, cityOf = () => null) {
   const inp = /** @type {HTMLInputElement | null} */ (el.querySelector('#pt-find')), out = el.querySelector('#pt-find-out'), clr = /** @type {HTMLElement | null} */ (el.querySelector('#pt-find-clear'));
   if (!inp || !out) return;
   const show = (/** @type {string} */ v) => {
     const live = liveOf(), q = v.trim(), pre = `${LINE_PREFIX()} `;
     if (!q) { out.innerHTML = ''; cb.onLine(null); cb.onStation(null); if (clr) clr.hidden = true; return; }
     const ix = TF.searchIndex(live), ln = q.startsWith(pre) ? q.slice(pre.length) : (ix.lines.find(l => l.name.toLowerCase() === q.toLowerCase())?.name ?? null);
-    if (ln != null && ix.lines.some(l => l.name === ln)) { cb.onStation(null); cb.onLine(ln); out.innerHTML = lineHtml(ctx, live, ln, fleetOf()); }
+    if (ln != null && ix.lines.some(l => l.name === ln)) { cb.onStation(null); cb.onLine(ln); out.innerHTML = lineHtml(ctx, live, ln, fleetOf(), cityOf()); }
     else { const st = ix.stations.find(s => s.name === q) || ix.stations.find(s => s.name.toLowerCase().includes(q.toLowerCase()));
-      cb.onLine(null); if (st) { cb.onStation(st); out.innerHTML = boardHtml(ctx, live, st.name); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
+      cb.onLine(null); if (st) { cb.onStation(st); out.innerHTML = boardHtml(ctx, live, st.name, cityOf()); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
     if (clr) clr.hidden = false;
   };
   inp.addEventListener('change', () => show(inp.value));

@@ -169,8 +169,10 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     { id: 'b', stops: [{ stop: 'de:08111:10:1:1', t: now - 5 * m }, { stop: 'de:08111:20:0:1', t: null, skipped: true }] },
     { id: 'c', stops: [{ stop: 'de:08111:10:1:1', t: now - 5 * m, delay: 0 }] },
   ], { ts: now });
-  const sl = OE.stationLookup(ix), lines = LN.lineCounter(sl, ix, now, { routeOf: of }), paths = NZ.pathCollector(sl, ix, now, { routeOf: of });
-  OE.ptCounts(feed, OE.stopLookup(ix), now, { onTrip: (id, rid, canc, stu) => { lines.onTrip(id, rid, canc, stu); paths.onTrip(id, rid, canc, stu); } });
+  const sl = OE.stationLookup(ix), lines = LN.lineCounter(sl, ix, now, { routeOf: of }), paths = NZ.pathCollector(sl, ix, now, { routeOf: of }), abc = LN.abfCollector(sl, ix, { routeOf: of, from: now - 15 * m, to: now });
+  OE.ptCounts(feed, OE.stopLookup(ix), now, { onTrip: (id, rid, canc, stu) => { lines.onTrip(id, rid, canc, stu); paths.onTrip(id, rid, canc, stu); abc.onTrip(id, rid, canc, stu); } });
+  // Abfahrts-Prognose (11.12.2026): Selbstprüfungs-Halte nur im Abschnitt seit dem letzten Lauf (U6 vor 20 Min. fällt heraus), mit Verspätungsangabe, Linie; ausgefallene und Fahrten ohne Linie nicht
+  { const ev = abc.result().get('08111000') || []; assert(ev.length === 2 && ev[0].join() === `U6,ubahn,Stadtmitte,${now - 10 * m},60` && ev[1].join() === `42,bus,Hauptbahnhof,${now - 5 * m},0`, `Abfahrts-Prognose: Halte für die Selbstprüfung (${JSON.stringify(ev)})`); }
   const st = NZ.emptyNetzState(); NZ.mergeCounts(st, lines.result(), now);
   const rows = LN.lineRows(NZ.stationTotals(st, '2026-11-16')).get('08111000');
   assert(lines.trips() === 2 && rows.length === 2 && rows[1].join() === 'U6,ubahn,2,0,1,3.8,2,0,1' && rows[0].slice(0, 5).join() === '42,bus,2,1,0',
@@ -307,6 +309,25 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     assert(L('A', '2026-11-27', 9)[i] === 0 && L('B', '2026-11-27', 9)[i] === 1 && L('A', '2026-11-26', 9)[i] === 0, 'ptOut: Gebietskennzeichen statt aller Halte; Gemeinde ohne Gebiet zählt ganz; Tag davor ohne Fall');
     const m = new Map([['2026-11-26', dOld], ['2026-11-27', dA]]), all = PG.cityDays(m, 'A'), ar = PG.cityDays(m, 'A', { area: true });
     assert(all.size === 2 && ar.size === 1 && ar.get('2026-11-27').n[9] === 200, 'ÖPNV-Prognose für ptRisk: nur Tage mit Gebietszählung'); }
+}
+
+// Abfahrts-Prognose je Fahrt (11.12.2026, lib/pulse-oepnv-abfahrt.js): relatives Risiko aus Stadt-Stunde, Linie, Haltestelle; Selbstprüfung
+{
+  const AB = await import('../lib/pulse-oepnv-abfahrt.js'), at = Date.parse('2026-12-11T16:30:00Z'); // 17:30 Ortszeit
+  const city = { prognose: { next: [['2026-12-11', 17, 0.2, 0.01, 5000], ['2026-12-11', 18, 0.1, 0.01, 4000]], mean: { late: 0.1, skip: 0.01 } },
+    lines: { rows: [['42', 'bus', 1000, 5, 300, 4, 0, 0, 0], ['U6', 'ubahn', 3000, 3, 150, 1, 0, 0, 0], ['7', 'tram', 10, 0, 8, 6, 0, 0, 0]] },
+    rows: [['a', 'Hauptbahnhof', 48.78, 9.18, 2000, 4, 400, 3, 0, 0, 0], ['b', 'Stadtmitte', 48.77, 9.17, 1000, 1, 50, 1, 0, 0, 0]] };
+  const M = AB.abfModel(city), c = 458 / 4010, f42 = AB.departureForecast(M, { line: '42', art: 'bus', station: 'Hauptbahnhof', at }), fU = AB.departureForecast(M, { line: 'U6', art: 'ubahn', station: 'Stadtmitte', at });
+  const f7 = AB.departureForecast(M, { line: '7', art: 'tram', at }), fx = AB.departureForecast(M, { line: 'X', at }), fLate = AB.departureForecast(M, { line: '42', art: 'bus', at: at + 3600e3 }), fOut = AB.departureForecast(M, { line: '42', art: 'bus', at: at + 86400e3 });
+  const rL = (300 + 50 * c) / 1050 / c, rS = Math.sqrt((400 + 50 * c) / 2050 / c), H = AB.lineHours(M, '42', 'bus', at, 12);
+  assert(Math.abs(M.c - c) < 1e-9 && Math.abs(f42.p - Math.round(0.2 * rL * rS * 1000) / 1000) < 1e-9 && f42.p > fU.p && fU.p < 0.2 && f7.p > 0.2 && f7.p < 0.2 * (8 / 10) / c && Math.abs(fx.p - 0.2) < 1e-3
+    && fLate.p < f42.p && Math.abs(fOut.p - Math.round(0.1 * rL * 1000) / 1000) < 1e-9 && f42.min > fU.min && H.length === 2 && H[0].hour === 17 && AB.abfModel({}) === null && AB.departureForecast(null, { at }) === null,
+    `Abfahrts-Prognose: Linie 42 am Hbf ${f42.p} (+${f42.min} min), U6 Stadtmitte ${fU.p}, Linie 7 mit 10 Halten zum Mittel gezogen ${f7.p}, unbekannte Linie = Stadt, ohne Stadtstunde Mittel`);
+  const ev = [['42', 'bus', 'Hauptbahnhof', at, 400], ['42', 'bus', 'Hauptbahnhof', at + 60e3, 30], ['U6', 'ubahn', 'Stadtmitte', at, 0], ['U6', 'ubahn', 'Stadtmitte', at + 3600e3, 0]];
+  const run = AB.abfEvalRun(M, ev), merged = AB.mergeAbfEval(AB.mergeAbfEval(null, run), run), sum1 = AB.abfSummary(merged), many = AB.abfSummary([['2026-12-11', 300, 30, 36, 24, 27, 300]]);
+  assert(run.length === 1 && run[0][1] === 4 && run[0][2] === 1 && merged[0][1] === 8 && sum1 === null && many?.n === 300 && many.late === 0.1 && many.brier === 0.08 && many.brierCity === 0.09 && many.better && many.maeMin === 1
+    && AB.mergeAbfEval(Array.from({ length: 20 }, (_, i) => [`2026-11-${String(i + 1).padStart(2, '0')}`, 1, 0, 0, 0, 0, 0]), []).length === 14,
+    `Abfahrts-Prognose Selbstprüfung: ${JSON.stringify(run)} · ${JSON.stringify(many)}`);
 }
 
 console.log(`${oks} ok, ${fails} Fehler`);

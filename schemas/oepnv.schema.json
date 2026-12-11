@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/oepnv.schema.json",
  "title": "ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV)",
  "description": "oepnv/<AGS>.json (Stationen und Stunden einer Gemeinde), oepnv/live/<AGS>.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.",
- "x-version": "1.12",
+ "x-version": "1.13",
  "$defs": {
   "ags": {
    "type": "object",
@@ -278,6 +278,27 @@
         "type": "string"
        },
        "maxItems": 12
+      }
+     }
+    },
+    "abfahrt": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "Seit 1.13 (11.12.2026, ÖPNV-1): Abfahrts-Prognose je Fahrt (lib/pulse-oepnv-abfahrt.js) – rechnet im Browser aus prognose.next, lines und rows; hier nur die Selbstprüfung und die Parameter. eval: Halte mit gemeldeter Verspätung seit dem jeweils letzten Lauf gegen die Prognose aus der Datei des vorigen Laufs, letzte days Tage: n, late (Anteil ≥ 5 Min.), p (mittlere Prognose), brier, brierCity (nur Stadtwert der Stunde), better (brier mindestens 2 % kleiner), maeMin (mittlere Abweichung der Minuten); null unter 200 Halten. k (Halte, zum Stadtmittel gezogen), stationExp (Gewicht der Haltestelle).",
+     "properties": {
+      "eval": {
+       "type": [
+        "object",
+        "null"
+       ]
+      },
+      "k": {
+       "type": "number"
+      },
+      "stationExp": {
+       "type": "number"
       }
      }
     },
