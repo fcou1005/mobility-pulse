@@ -9,6 +9,7 @@ import * as BR from '../../lib/pulse-briefing.js';
 import * as EP from '../../lib/pulse-event-places.js';
 import { weeklyReport } from './wochenbericht.mjs';
 import { feedTrendAlarms } from '../../lib/pulse-weekly.js';
+import { fpwAlarms } from '../../lib/pulse-oepnv-fpw.js';
 import { upcomingSupply, recordTargets } from './event-supply.mjs';
 // HTTP-Kopfzeilen nur Latin-1: „–“ in Titeln (Heim – Gast) ließ fetch scheitern, der Push fiel still aus (8.12.2026)
 const latin1 = (/** @type {string} */ t) => String(t).replace(/[–—]/g, '-').replace(/[„“”]/g, '"').replace(/[‚‘’]/g, "'").replace(/[^\x20-\xff]/g, '');
@@ -42,7 +43,10 @@ export async function run(ctx) {
     const results = await recordTargets(ctx, ctx.eventSupply, { alarmed: new Set(fresh0.filter(x => x.kind === 'event' && x.ref).map(x => /** @type {string} */ (x.ref))) });
     // Ausfall-Trend (11.12.2026): Anbieter zwei Wochen in Folge unter 95 % laut Wochenbericht, einmal je Woche
     const trend = feedTrendAlarms(await rd(path.join(DATA, 'auflagen', 'wochenbericht.json')).catch(() => null), { now, seen: new Set((prev?.items || []).map((/** @type {any} */ x) => x.id)), name });
-    const fresh = [...fresh0, ...(results || []), ...trend];
+    // Fahrplanwechsel (12.12.2026, P-1): je Gemeinde einmal, vom Tag davor bis 3 Tage danach
+    const veh = /** @type {Record<string, number>} */ ({}); for (const [k, g] of Object.entries(latest?.groups || {})) { const a = k.split('|')[0]; veh[a] = (veh[a] || 0) + (g.available ?? g.total ?? 0); }
+    const fpw = fpwAlarms(ctx.fpwAll || null, { now, today: dayOf(now), seen: new Set((prev?.items || []).map((/** @type {any} */ x) => x.id)), name, veh });
+    const fresh = [...fresh0, ...(results || []), ...trend, ...fpw];
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
     if (einFix) { const n0 = doc.items.length; doc.items = doc.items.filter((/** @type {any} */ x) => !(x.kind === 'einschr' && x.at < now)); log(`Alarme: ${n0 - doc.items.length} Einträge „ÖPNV eingeschränkt“ des ersten Laufs entfernt, neu bewertet`); }

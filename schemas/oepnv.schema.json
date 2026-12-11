@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/oepnv.schema.json",
  "title": "ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV)",
  "description": "oepnv/<AGS>.json (Stationen und Stunden einer Gemeinde), oepnv/live/<AGS>.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.",
- "x-version": "1.19",
+ "x-version": "1.20",
  "$defs": {
   "ags": {
    "type": "object",
@@ -304,7 +304,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.19 (12.12.2026, N-3): Fahrplanwechsel-Vergleich (lib/pulse-oepnv-fpw.js). tag = erster Tag nach dem Wechsel, vorher/nachher = verglichene Werktage, gesamt = [übliche Fahrten Mo–Fr vorher, nachher], neu/weg = Zahl der Linien, rows = [linie, art, vorher, nachher] (neue, entfallene, um mindestens 20 % geänderte ab 4 Fahrten, höchstens 30), sharing = { vorher, nachher, de, wirkung } (Fahrtbeginne 7 Tage davor und ab dem Wechsel, wirkung gegen Deutschland) oder null; bis 35 Tage nach dem Wechsel."
+     "description": "Seit 1.19 (12.12.2026, N-3): Fahrplanwechsel-Vergleich (lib/pulse-oepnv-fpw.js). tag = erster Tag nach dem Wechsel, vorher/nachher = verglichene Werktage, gesamt = [übliche Fahrten Mo–Fr vorher, nachher], neu/weg = Zahl der Linien, rows = [linie, art, vorher, nachher] (neue, entfallene, um mindestens 20 % geänderte ab 4 Fahrten, höchstens 30), sharing = { vorher, nachher, de, wirkung } (Fahrtbeginne 7 Tage davor und ab dem Wechsel, wirkung gegen Deutschland) oder null; bis 35 Tage nach dem Wechsel. Seit 1.20 (12.12.2026, P-2): halte = [[Name, lat, lon, Abfahrten im Fenster]] – die meistbedienten Halte (höchstens 6) der Linien, die um mindestens 20 % und 8 Fahrten je Werktag seltener fahren oder entfallen; Ziele der Disposition in den 14 Tagen ab dem Wechsel."
     },
     "luecken": {
      "type": [

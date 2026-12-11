@@ -29,5 +29,20 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
   assert(r1('S')?.vorher.length === 2 && r2('S')?.vorher.join() === '2026-12-10,2026-12-11' && r3('S')?.vorher.length === 2 && r3('X') === null && /ÖPNV-Fahrplanwechsel 2026-12-13: 1 Gemeinden/.test(logs[0]),
     `Fahrplanwechsel-Sammler: Vergleich mit mehr Werktagen vorher bleibt (${r2('S')?.vorher})`); }
 
+// Feed-Eintrag (12.12.2026, P-1): Tag davor bis 3 Tage danach, einmal je Gemeinde, ab 50 Fahrzeugen, nur Linien mit mindestens 8 Fahrten Änderung
+{ const big = new Map([...lines, ['F|bus', L(dd => (aft(dd) ? 20 : 40))], ['G|tram', L(() => 50)]]), D = FW.fpwDoc(big, '2026-12-10');
+  const a0 = FW.fpwAlarms({ S: D, T: D }, { now: 1, today: '2026-12-12', name: (x) => `Stadt ${x}`, veh: { S: 80, T: 10 } }), early = FW.fpwAlarms({ S: D }, { now: 1, today: '2026-12-11', veh: { S: 80 } });
+  const again = FW.fpwAlarms({ S: D }, { now: 2, today: '2026-12-13', veh: { S: 80 }, seen: new Set(a0.map(x => x.id)) }), late = FW.fpwAlarms({ S: D }, { now: 3, today: '2026-12-17', veh: { S: 80 } });
+  const x = a0[0], keys = [...FW.fpwCutKeys(D)].sort().join();
+  assert(a0.length === 1 && x.id === 'fpw:S:2026-12-13' && x.kind === 'fahrplan' && x.title === 'Fahrplanwechsel in Stadt S: Linien 1 neu, 1 entfallen, 1 seltener, 1 häufiger' && [...x.title].every(c => c.charCodeAt(0) < 256)
+    && /^Ab Sonntag, 13\.12\. gilt der neue Fahrplan\. Werktags \(Mo–Fr\) fahren laut Fahrplan \d/.test(x.text) && /Neu: C\. Entfallen: D\. Seltener: F \(40 → 20\)\. Häufiger: A \(10 → 20\)\./.test(x.text) && /Disposition nennt/.test(x.text)
+    && !early.length && !again.length && !late.length && keys === 'D|bus,F|bus',
+    `Fahrplanwechsel im Feed: ${x?.title} · ${x?.text} · Ziele aus ${keys}`); }
+// Halte der gekürzten Linien (P-2): stops-Rückruf bekommt nur die gekürzten Linien, Ergebnis als Feld halte
+{ const { fpwRun } = await import('../scripts/collect/fpw.mjs'), os = await import('node:os'), fs = await import('node:fs/promises'), path = await import('node:path');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fpw2-')), asked = [];
+  const r = await fpwRun({ TRACK_DIR: dir, DATA: dir, log: () => {} }, { einC: new Map([['S', lines]]), day0: '2026-12-10', skip: new Set(), today: '2026-12-11', sfx: '', stops: (want) => { asked.push([...want.get('S')].join()); return new Map([['S', [['Hbf', 48.7, 9.1, 30]]]]); } });
+  assert(asked.join() === 'D|bus' && JSON.stringify(r('S').halte) === '[["Hbf",48.7,9.1,30]]' && /** @type {any} */ (r).all.S.halte.length === 1, `Fahrplanwechsel-Halte: gefragt ${asked}, Feld halte ${JSON.stringify(r('S')?.halte)}`); }
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

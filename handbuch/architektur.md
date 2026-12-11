@@ -36,6 +36,8 @@ docs/ (GitHub Pages)  ←  web/ + lib/ gebündelt mit esbuild (scripts/build-web
 fester Reihenfolge auf. Was eine Phase für spätere braucht, legt sie in `ctx` ab: Konstanten und Funktionen packen spätere Phasen am Anfang
 von `run` aus, veränderliche Werte (`let`) stehen nur in `ctx` und werden dort gelesen und geschrieben. Die Phasennamen sind dieselben wie in
 `status.json` → `phases` und in der Statusansicht.
+Innerhalb der längsten Phasen misst das Protokoll je Teil: „ÖPNV-Zeiten der Gemeinde-Schleife“ (Phase `oepnv`, seit 12.12.2026, N-11) und
+„Ereignisse-Zeiten“ (Phase `ereignisse`, seit 12.12.2026, P-5), jeweils längster Teil zuerst.
 
 | Phase | Inhalt |
 | --- | --- |

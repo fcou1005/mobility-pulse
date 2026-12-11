@@ -142,3 +142,19 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   assert(w && w.both === 25 && w.changed === 10 && JSON.stringify(w.ops) === '[["Lime",25,15],["Tier",0,10]]' && JSON.stringify(w.moves) === '[["Tier","Lime",10]]' && none === null
     && /^Wettbewerb \(Zellen à 250 m, .*\): Lime 25 \(Vorwoche 15\), Tier 0 \(Vorwoche 10\); Führung gewechselt in 10 von 25 Zellen, vor allem von Tier zu Lime \(10\)\.$/m.test(tx),
     `Wochenbericht Wettbewerb: knappe Zellen offen, Wechsel gezählt (${tx.split('\n').find(l => l.startsWith('Wettbewerb'))})`); }
+// ÖPNV-Städtevergleich (12.12.2026, P-4): Verlauf je Woche, Rangliste nach Anteil pünktlich, Vorwoche in Prozentpunkten
+{ const w50 = { key: '2026-W50', kw: 50, von: '2026-12-07' }, w51 = { key: '2026-W51', kw: 51, von: '2026-12-14' };
+  const hA = W.ptHistory(W.ptHistory(null, w50, { n: 9000, punkt: 0.9, ausfall: 0.01 }), w51, { n: 9000, punkt: 0.95, ausfall: 0.01 }), hB = W.ptHistory(W.ptHistory(null, w50, { n: 9000, punkt: 0.97, ausfall: 0 }), w51, { n: 9000, punkt: 0.93, ausfall: 0.02 });
+  const hC = W.ptHistory(null, w51, { n: 100, punkt: 1, ausfall: 0 }), again = W.ptHistory(hA, w51, { n: 1, punkt: 0.5, ausfall: 0 }), R = W.ptRanking({ verlaufPt: { A: hA, B: hB, C: hC } });
+  assert(hA.length === 2 && again.length === 2 && again[1][4] === 0.5 && R.key === '2026-W51' && R.rows.map(r => r.ags).join() === 'A,B' && R.rows[0].prevRank === 2 && R.rows[1].prevRank === 1 && Math.abs(R.rows[0].chg - 0.05) < 1e-9 && W.ptRanking({}) === null,
+    `ÖPNV-Städtevergleich: A 95 % vor B 93 %, Vorwoche getauscht, C unter 5.000 Halten (${JSON.stringify(R.rows)})`); }
+// Wochenbericht mit Anschlüssen und Fahrplanwechsel (12.12.2026, P-3): Änderungen in der Woche des Wechsels, Wirkung in der Woche danach
+{ const H = { days: ['2026-12-07'], n: [new Array(24).fill(100)], late: [new Array(24).fill(5)], skip: [new Array(24).fill(0)] };
+  const F = { tag: '2026-12-13', gesamt: [1000, 950], rows: [['X1', 'bus', 0, 40], ['N8', 'bus', 12, 0], ['42', 'bus', 80, 100]], sharing: { wirkung: 0.034 } };
+  const doc = { hours: H, anschluss: { gesamt: [500, 60], rows: [['Hbf', 48, 9, 120, 24, 0.2, []], ['Uni', 48, 9, 40, 20, 0.5, []]] }, fahrplanwechsel: F };
+  const fig = { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null };
+  const a = W.weeklyText({ name: 'S', week: { kw: 50, von: '2026-12-07', bis: '2026-12-13' }, fig, pt: W.ptWeek(doc, { von: '2026-12-07', bis: '2026-12-13' }, '2026-12-14') })?.text || '';
+  const b = W.weeklyText({ name: 'S', week: { kw: 51, von: '2026-12-14', bis: '2026-12-20' }, fig, pt: W.ptWeek({ ...doc, hours: { ...H, days: ['2026-12-14'] } }, { von: '2026-12-14', bis: '2026-12-20' }, '2026-12-21') })?.text || '';
+  assert(/^Anschlüsse: 12,0 % von 500 gezählten Umstiegen geplatzt; am häufigsten an Hbf \(20,0 %\)\.$/m.test(a) && /^Fahrplanwechsel am 13\.12\.: werktags 950 statt 1\.000 Fahrten; neu: X1; entfallen: N8\.$/m.test(a)
+    && /^Fahrplanwechsel am 13\.12\.: Sharing-Fahrten in der Woche danach \+3,4 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland\.$/m.test(b) && !/werktags 950/.test(b),
+    `Wochenbericht Anschlüsse und Fahrplanwechsel: ${a.split('\n').filter(l => /^(Anschl|Fahrpl)/.test(l)).join(' | ')} || ${b.split('\n').find(l => l.startsWith('Fahrpl'))}`); }

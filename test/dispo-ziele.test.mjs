@@ -33,5 +33,13 @@ assert(JSON.stringify(hs) === JSON.stringify([['A', 48.1, 9.1, 3], ['B', 48.2, 9
   assert(JSON.stringify(h) === '[{"rank":1,"op":"Tier","now":6,"prev":2}]' && !O.wbHints({ ...W, runs: [400, 0] }, [{ rank: 1, lat: 48.78, lon: 9.18 }], 'Lime').length && !O.wbHints(W, [{ rank: 1, lat: 48.78, lon: 9.18 }], null).length,
     `Wettbewerb-Hinweis: stärkstes Wachstum eines anderen Anbieters an Spot 1 (${JSON.stringify(h)})`); }
 
+// Fahrplanwechsel- und Anschluss-Ziele (12.12.2026, P-2/P-3): 14 Tage ab dem Wechsel; Anschluss ab 15 % und 50 Umstiegen; Fahrzeug in 300 m schließt aus
+{ const F = { tag: '2026-12-13', halte: [['Hbf', 48.78, 9.18, 300], ['Uni', 48.781, 9.19, 200], ['Rand', 48.9, 9.4, 100]] }, sp = [{ lat: 48.78, lon: 9.17 }];
+  const f0 = O.fpwSpots(F, { today: '2026-12-12', spots: sp }), f1 = O.fpwSpots(F, { today: '2026-12-14', spots: sp, vehicles: [{ lat: 48.781, lon: 9.19 }], firstRank: 5, label: (n) => `${n}!` }), f2 = O.fpwSpots(F, { today: '2026-12-27', spots: sp });
+  const U = { rows: [['A', 48.78, 9.181, 80, 20, 0.25, ['1>2']], ['B', 48.779, 9.175, 40, 20, 0.5, []], ['C', 48.782, 9.183, 200, 20, 0.1, []]] }, u = O.umsSpots(U, { spots: sp, label: (n, x) => `${n} ${x}` });
+  assert(!f0.length && f1.length === 1 && f1[0].cell === 'fpw:Hbf' && f1[0].rank === 5 && f1[0].oepnv.label === 'Hbf!' && f1[0].target === 2 && !f2.length
+    && u.length === 1 && u[0].cell === 'ums:A' && u[0].oepnv.label === 'A 0.25' && u[0].oepnv.share === 0.25,
+    `Fahrplanwechsel-Ziele ab dem Wechsel 14 Tage, Anschluss-Ziele ab 15 % und 50 Umstiegen (${JSON.stringify([f1, u].map(x => x.map(s => s.cell)))})`); }
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

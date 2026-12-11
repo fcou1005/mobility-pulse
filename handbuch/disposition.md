@@ -39,6 +39,11 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
   7 davor mindestens 2 Fahrzeuge mehr im Mittel und jetzt mindestens das 1,5-Fache, aus `ops-input/wettbewerb/<AGS>.json`), nennt die Statuszeile
   „Wettbewerb wächst an Zielen: Spot 1 Tier 6 statt 2 Fahrzeuge“ (höchstens 3, stärkstes Wachstum zuerst). Nur ein Hinweis: Ziele und Mengen
   bleiben gleich.
+- **Fahrplanwechsel-Ziele** (12.12.2026, P-2, `fpwSpots`): in den 14 Tagen ab dem Wechsel die meistbedienten Halte entfallener oder gekürzter
+  Linien (`fahrplanwechsel.halte`), höchstens 3, je 2 Fahrzeuge („ÖPNV: Hbf (Linie seit dem Fahrplanwechsel seltener)“).
+- **Anschluss-Ziele** (12.12.2026, P-3, `umsSpots`): Stationen aus „Anschluss-Hotspots“, an denen mindestens 15 % von mindestens 50 gezählten
+  Umstiegen platzen, höchstens 2, je 2 Fahrzeuge. Beide wie die übrigen ÖPNV-Ziele nur im Geschäftsgebiet, ohne Fahrzeug des Anbieters in 300 m
+  und nicht doppelt zu Lücken- und Einschränkungs-Zielen; die Statuszeile nennt sie unter „Weitere ÖPNV-Ziele“.
 
 ## Standzeit-Prognose je Fahrzeug (11.12.2026, `lib/pulse-ops-standzeit.js`)
 

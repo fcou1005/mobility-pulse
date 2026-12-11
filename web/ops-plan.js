@@ -106,7 +106,7 @@ export async function computePlan() {
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
-      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.gapSpots = gapSpotsFor(plan); plan.einSpots = einSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.wbHints = O.wbHints(wbDoc, plan.spots.spots, op); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share, op: plan.op }); }],
+      [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.gapSpots = gapSpotsFor(plan); plan.einSpots = einSpotsFor(plan); plan.fpwSpots = fpwSpotsFor(plan); plan.umsSpots = umsSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.wbHints = O.wbHints(wbDoc, plan.spots.spots, op); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share, op: plan.op }); }],
       [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); plan.prefill = prefillFor(plan); }],
       [t('ops.runsBatterySwap'), () => { plan.swaps = swapsFor(plan); }],
       [t('ops.runsWorkshop'), () => { plan.workshop = workshopFor(plan); }],
@@ -150,14 +150,14 @@ function prefillFor(/** @type {any} */ p) {
   const taken = [...(p.rebalance.runs || []).flatMap((/** @type {any} */ r) => r.stops.filter((/** @type {any} */ s) => s.type === 'pickup')), ...(p.rebalance.spare || [])];
   return O.prefillMoves({ needs: p.rebalance.needs, modelNext: mNext, vehicles: p.fleet.vehicles, share: p.shareDemand ?? p.share, taken, opts: { horizonH: p.params?.horizonH ?? O.DEFAULTS.horizonH } }).map((/** @type {any} */ m) => ({ ...m, to: { ...m.to, band: nb } }));
 }
-const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.gapSpots || []), ...(p.einSpots || []), ...(p.evSpots || [])], afterEvent: p.afterEv || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
+const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.gapSpots || []), ...(p.einSpots || []), ...(p.fpwSpots || []), ...(p.umsSpots || []), ...(p.evSpots || [])], afterEvent: p.afterEv || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
 // nur Stationen im Geschäftsgebiet sind Bedarf (19.11.2026, lib/pulse-oepnv-gebiet.js): Pfrondorf oder Kilchberg sind keine Ziele für Tübingens Flotte
 const ptSpotsFor = (p) => (p.noDemand || !p.ptDoc?.jetzt?.rows?.length || !p.fleet.vehicles.length ? [] : O.oepnvSpots(p.ptDoc.jetzt.rows.filter((/** @type {any[]} */ r) => GB.gebietFilter(p.ptDoc).keepId(r[0])), { vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: p.spots.spots.length + 1, label: (n) => t('ops.labelStoer', { name: n }) }));
 // Lückenfüller und Einschränkungs-Ziele (12.12.2026, N-1/N-2, lib/pulse-ops-extern.js gapSpots/einSpots): Taktlücke der heutigen Tagesart in den nächsten 3 Std.,
 // angekündigte Einschränkung heute; nur Haltestellen im Geschäftsgebiet, ohne Fahrzeug des Anbieters in 300 m
 const localNow = () => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: ZONE, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
   return { day: `${p.year}-${p.month}-${p.day}`, kind: p.weekday === 'Sat' ? 1 : p.weekday === 'Sun' ? 2 : 0, min: Number(p.hour) * 60 + Number(p.minute) }; };
-const nextRank = (p) => p.spots.spots.length + (p.ptSpots?.length || 0) + (p.gapSpots?.length || 0) + (p.einSpots?.length || 0) + 1;
+const nextRank = (p) => p.spots.spots.length + (p.ptSpots?.length || 0) + (p.gapSpots?.length || 0) + (p.einSpots?.length || 0) + (p.fpwSpots?.length || 0) + (p.umsSpots?.length || 0) + 1;
 // Geschäftsgebiet: Namen der Stationen außerhalb (gebiet.outside nennt Stations-IDs, Lücken und Halte kommen mit Namen)
 const inGebiet = (p) => { const g = GB.gebietFilter(p.ptDoc); if (!g.on) return () => true; const ins = new Set(), outs = new Set();
   for (const r of p.ptDoc.rows || []) (g.keepId(r[0]) ? ins : outs).add(r[1]); return (/** @type {any} */ s) => ins.has(s.oepnv.name) || !outs.has(s.oepnv.name); };
@@ -165,6 +165,10 @@ const gapSpotsFor = (p) => { if (p.noDemand || !p.ptDoc?.luecken?.rows?.length |
   return O.gapSpots(p.ptDoc.luecken, { kind: L.kind, minNow: L.min, vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: nextRank(p), label: (n, a, b) => t('ops.labelGap', { name: n, from: hm(a), to: hm(b) }) }).filter(keep); };
 const einSpotsFor = (p) => { if (p.noDemand || !p.ptDoc?.einschraenkungen?.tage?.length || !p.fleet.vehicles.length) return []; const keep = inGebiet(p);
   return O.einSpots(p.ptDoc.einschraenkungen, { today: localNow().day, vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: nextRank(p), label: (n, sh) => t('ops.labelEin', { name: n, p: X.fmt(Math.round(sh * 100)) }) }).filter(keep); };
+// Fahrplanwechsel- und Anschluss-Ziele (12.12.2026, P-2/P-3, lib/pulse-ops-extern.js fpwSpots/umsSpots): ebenso nur im Geschäftsgebiet, nicht doppelt zu Lücken und Einschränkungen
+const xSpots = (p) => [...p.spots.spots, ...(p.ptSpots || []), ...(p.gapSpots || []), ...(p.einSpots || []), ...(p.fpwSpots || [])];
+const fpwSpotsFor = (p) => (p.noDemand || !p.ptDoc?.fahrplanwechsel?.halte?.length || !p.fleet.vehicles.length ? [] : O.fpwSpots(p.ptDoc.fahrplanwechsel, { today: localNow().day, vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: xSpots(p), firstRank: nextRank(p), label: (n) => t('ops.labelFpw', { name: n }) }).filter(inGebiet(p)));
+const umsSpotsFor = (p) => (p.noDemand || !p.ptDoc?.anschluss?.rows?.length || !p.fleet.vehicles.length ? [] : O.umsSpots(p.ptDoc.anschluss, { vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: xSpots(p), firstRank: nextRank(p), label: (n, sh) => t('ops.labelUms', { name: n, p: X.fmt(Math.round(sh * 100)) }) }).filter(inGebiet(p)));
 const hm = (/** @type {number} */ m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 // Veranstaltungs-Ziele (8.12.2026, lib/pulse-ops-extern.js eventSpots): gemessener Mehrbedarf am Ort × Anteil des Anbieters, Termine der nächsten 6 Stunden
 const evSpotsFor = (p) => (p.noDemand || !p.fcVenues?.length ? [] : O.eventSpots(p.fcVenues, { share: p.share, firstRank: nextRank(p) }));
@@ -196,6 +200,7 @@ function extNote(p) {
   const b = (p.ptSpots?.length ? ` ${t('ops.ptTargets', { n: X.fmt(p.ptSpots.length), names: p.ptSpots.map(s => X.esc(s.oepnv.name)).join(', ') })}` : '')
     + (p.gapSpots?.length ? ` ${t('ops.gapTargets', { n: X.fmt(p.gapSpots.length), names: p.gapSpots.map(s => X.esc(s.oepnv.label)).join(', ') })}` : '')
     + (p.einSpots?.length ? ` ${t('ops.einTargets', { n: X.fmt(p.einSpots.length), p: X.fmt(Math.round(p.einSpots[0].oepnv.share * 100)), names: p.einSpots.map(s => X.esc(s.oepnv.name)).join(', ') })}` : '')
+    + ([...(p.fpwSpots || []), ...(p.umsSpots || [])].length ? ` ${t('ops.moreTargets', { names: [...(p.fpwSpots || []), ...(p.umsSpots || [])].map(s => X.esc(s.oepnv.label)).join(', ') })}` : '')
     + (p.wbHints?.length ? ` ${t('ops.wbTargets', { list: p.wbHints.map(h => t('ops.wbHint', { rank: h.rank, op: X.esc(h.op), now: X.fmt(h.now, 1), prev: X.fmt(h.prev, 1) })).join(', ') })}` : '');
   // Korrekturen der Prognose (forecast/dispo.json corrections): eingerechnet oder in der Probe nur angezeigt
   const c = p.fcPt, sgn = (x) => `${x >= 0 ? '+' : '−'}${X.fmt(Math.abs(x * 100), 1)} %`;

@@ -187,8 +187,14 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Tafel „Fahrplanwechsel“ im Reiter ÖPNV einer Stadt: übliche Fahrten eines Werktags (Median Mo–Fr) je Linie vor und nach dem Wechsel (zweiter
   Sonntag im Dezember und im Juni), genannt neue, entfallene und um mindestens 20 % geänderte Linien ab 4 Fahrten, dazu die Summe aller Linien.
   Arbeitsliste 12.12.2026, N-3.
-- Rechnen geht nur, solange das Fahrplanfenster (ab gestern, 14 Tage) Werktage auf beiden Seiten hat – beim Wechsel am 13.12.2026 bis zum 12.12.
-  Der Sammler merkt sich das letzte Ergebnis (`oepnv-fpw.json.gz` im Zwischenspeicher) und zeigt es 35 Tage nach dem Wechsel.
+- Rechnen geht nur, solange das Fahrplanfenster (ab dem Tag vor dem Bau der Tabelle, 14 Tage) Werktage auf beiden Seiten hat. Der Sammler merkt sich
+  das Ergebnis (`oepnv-fpw.json.gz` im Zwischenspeicher), ersetzt es nur durch eines mit mindestens so vielen Werktagen vor dem Wechsel und zeigt es
+  35 Tage nach dem Wechsel.
+- Feed „Fahrplanwechsel“ (seit 12.12.2026, P-1, `fpwAlarms`, Art `fahrplan`): je Gemeinde ab 50 Sharing-Fahrzeugen einmal, vom Tag vor dem Wechsel
+  bis 3 Tage danach, wenn Linien neu sind, entfallen oder sich um mindestens 8 Fahrten je Werktag ändern („Fahrplanwechsel in Stuttgart: Linien
+  1 neu, 3 entfallen, …“ mit Summe und Linien).
+- Halte für die Disposition (P-2): die bis zu 6 meistbedienten Halte der Linien, die entfallen oder um mindestens 20 % und 8 Fahrten je Werktag
+  seltener fahren (Feld `halte`, oepnv 1.20).
 - Wirkung auf Sharing: Fahrtbeginne der Gemeinde in den 7 Tagen ab dem Wechsel gegen die 7 Tage davor, geteilt durch dasselbe Verhältnis für ganz
   Deutschland (aus `events/daily-summary.json`), ab 7 Tagen danach; ohne Bereinigung von Wetter und Ferien (Weihnachtsferien beginnen kurz danach).
 

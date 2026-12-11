@@ -193,7 +193,7 @@ export async function run(ctx) {
         // Taktlücken je Haltestelle (11.12.2026, ÖPNV-9): Lücken aus dem Fahrplan, Sharing in der Lücke aus diesem Lauf
         const lueOf = await lueRun(ctx, { plan, ix, skip: einNat, now, sfx }).catch((e) => { log(`ÖPNV-Taktlücken: ${e.message}`); return () => null; });
         // Fahrplanwechsel-Vergleich (12.12.2026, N-3): neue, entfallene und geänderte Linien je Gemeinde, gemerkt über den Wechsel hinaus
-        const fpwOf = await fpwRun(ctx, { einC, day0: plan?.P?.day0 ?? null, skip: einNat, today, sfx }).catch((e) => { log(`ÖPNV-Fahrplanwechsel: ${e.message}`); return () => null; });
+        const fpwOf = await fpwRun(ctx, { einC, day0: plan?.P?.day0 ?? null, skip: einNat, today, sfx, stops: plan ? (want) => EI.einStops(plan.P, ix, want, 6) : undefined }).catch((e) => { log(`ÖPNV-Fahrplanwechsel: ${e.message}`); return () => null; });
         // Einschränkungen je Gemeinde vorab (12.12.2026, N-2): Halte der eingeschränkten Linien und des Ersatzverkehrs heute und morgen für die Disposition
         const einBy = new Map(); try { if (einC) { const want = new Map(); for (const [g, lines] of einC) { const e = EI.einschraenkungen(lines, plan.P.day0, today, einNat, calendar ? PG.typeOfFor(g, calendar) : undefined); if (!e) continue; einBy.set(g, e);
           for (const r of e.tage) if (r[0] <= T.dayOf(now + 86400e3) && (r[1] >= 0.05 || r[3] > 0)) { const w = want.get(g) || new Set(); for (const k of lines.keys()) { const nm = k.split('|')[0]; if (r[2].includes(nm) || (r[3] > 0 && EI.EIN.sev.test(nm))) w.add(k); } want.set(g, w); } }
@@ -231,7 +231,7 @@ export async function run(ctx) {
         log(`ÖPNV-Abfahrts-Prognose: ${abfN} Halte seit dem letzten Lauf geprüft, ${Object.keys(st.abf.days).length} Gemeinden mit Selbstprüfung`);
         log(`ÖPNV-Verspätungsprognose: ${progN} Gemeinden (Tage ${[...histP.values()].filter(d => Object.keys(d?.ags || {}).length).length}${adjNow ? `, Lage ${(adjNow.lvl * 100).toFixed(2)} pp, Regen +${(adjNow.rain * 100).toFixed(2)} pp aus ${adjNow.n} Stunden` : ', Lage noch ohne Grundlage'})`);
         // Wirkung auf Sharing: Prognose-Reihen des vorigen Laufs (forecast/series.json) gegen die Störungs-Stunden
-        ctx.ptNow = multi ? { ...(ctx.ptNow || {}), ...ptNow } : ptNow; ctx.einNext = multi ? { ...(ctx.einNext || {}), ...einNext } : einNext;
+        ctx.ptNow = multi ? { ...(ctx.ptNow || {}), ...ptNow } : ptNow; ctx.einNext = multi ? { ...(ctx.einNext || {}), ...einNext } : einNext; ctx.fpwAll = { ...(multi ? ctx.fpwAll || {} : {}), .../** @type {any} */ (fpwOf).all };
         const { daily, ...eff } = series ? NZ.ptEffect(hist, series, { today }) : { daily: {}, rule: null, pooled: null, cities: [] };
         // passives Lernen: Tageswerte je Stadt über das 8-Tage-Fenster hinaus im Zustand, Schätzung für alle Städte (Kandidat „stoerung“ der Prognose)
         // seit 27.11.2026 nur gestörte Stunden an Haltestellen im Geschäftsgebiet: das Gelernte davor (alle Haltestellen) fällt einmal weg (learnV 2)

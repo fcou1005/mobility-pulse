@@ -27,11 +27,14 @@ export async function run(ctx) {
   const splitOk = (/** @type {string} */ ags) => !MIN_FLEET || (fleetOf.get(ags) || 0) >= MIN_FLEET;
   // ---------- Fahrzeug-Verfolgung (Fahrten, Standzeiten, Tausch, Umsetzungen, Sperren, Zellen, Stationsquote, Zuverlässigkeit) ----------
   {
+    // Zeitmessung je Teil (12.12.2026, P-5 der Arbeitsliste): Protokollzeile „Ereignisse-Zeiten“ am Ende, längste Teile zuerst
+    const tmE = /** @type {[string, number][]} */ ([]); let tlE = Date.now(); const markE = (/** @type {string} */ k) => { const n = Date.now(); tmE.push([k, (n - tlE) / 1000]); tlE = n; };
     await mkdir(path.join(DATA, 'events'), { recursive: true });
     await mkdir(path.join(DATA, 'cells'), { recursive: true });
     if (TRACK_DIR) await rm(path.join(DATA, 'track'), { recursive: true, force: true }); // Zustand liegt privat im Cache, nicht mehr auf dem Datenzweig
     else await mkdir(path.join(DATA, 'track'), { recursive: true });
     await writeFile(stateFile, gzipSync(JSON.stringify(tr.state)));
+    markE('zustand');
     // Ereignisse je Stunde (M-11 Datenschutz): mit TRACK_DIR liegt der laufende Tag privat (events-work.json.gz) und wird beim Stundenwechsel
     // veröffentlicht – vor dem Einrechnen dieses Laufs, dann sind alle enthaltenen Stunden abgeschlossen –, nach Tagesende vollständig
     // (published.complete). Ohne TRACK_DIR wie bisher je Lauf.
@@ -53,6 +56,7 @@ export async function run(ctx) {
     if (evWorkFile) await writeFile(evWorkFile, gzipSync(JSON.stringify(evDoc)));
     else { await writeFile(evFile, JSON.stringify(SV.withSchema('events', evDoc))); evPub = evDoc; evChanged.add(evDoc.day); }
     if (!evPub && existsSync(evFile)) evPub = JSON.parse(await readFile(evFile, 'utf8')); // in dieser Stunde schon veröffentlichter Stand
+    markE('ereignisse');
     // Gruppen-Ereignisse (≥ T.GROUP_MIN = 4 Fahrzeuge eines Anbieters zusammen ausgebracht/eingesammelt): dauerhaft je Monat in
     // groups/<JJJJ-MM>.json (Monat nach Europe/Berlin, nie gekürzt) mit Verzeichnis groups/index.json; groups.json (30 Tage) bleibt als
     // Rückfall für Briefing/Signale und ältere Seitenstände. Erster Lauf mit Monatsdateien übernimmt die Ereignisse aus groups.json.
@@ -84,6 +88,7 @@ export async function run(ctx) {
       if (tr.groups?.length) log(`Gruppen: ${tr.groups.filter(g => g.kind === 'deploy').length} ausgebracht, ${tr.groups.filter(g => g.kind === 'collect').length} eingesammelt (groups/: ${months.length} Monat${months.length === 1 ? '' : 'e'}, ${Object.values(counts).reduce((a, b) => a + b, 0)} Ereignisse)`);
     }
     { const s = (a) => (a || []).reduce((x, y) => x + (y || 0), 0); ctx.runEv = { start: 0, end: 0, rot: 0 }; for (const h of tr.hourly.values()) { ctx.runEv.start += s(h.start); ctx.runEv.end += s(h.end); ctx.runEv.rot += s(h.rot); } }
+    markE('gruppen');
     // Langzeit-Archiv: Tageswerte je Gemeinde|Anbieter|Art, eine Datei je Monat, wird nie gekürzt. Grundlage ist der veröffentlichte Stand der
     // Ereignisse (M-11: laufender Tag nur abgeschlossene Stunden; abgeschlossener Vortag vollständig), sonst verrieten die Tageswerte je Lauf mehr.
     {
@@ -125,6 +130,7 @@ export async function run(ctx) {
       allDays.sort();
       await writeFile(path.join(arDir, 'index.json'), JSON.stringify({ months, fields: ar.fields, days: allDays.length, firstDay: allDays[0] || null, updatedAt: now }));
     }
+    markE('archiv');
     // Zellen (M-11 Datenschutz): mit TRACK_DIR liegt der laufende Tag privat (cells-work.json.gz) und wird je Bundesland beim Wechsel des
     // Tageszeit-Bands veröffentlicht (vor dem Einrechnen dieses Laufs: nur abgeschlossene Bänder), nach Tagesende vollständig. In jeder
     // veröffentlichten Landesdatei ist Zelle × Band unter T.CELL_MIN (3) Ereignissen unterdrückt, die Summen stehen je Gemeinde in below.
@@ -156,7 +162,9 @@ export async function run(ctx) {
     }
     const cellDoc = T.mergeCells(cellWorkFile ? cellWork : existsSync(cellFile) ? JSON.parse(await readFile(cellFile, 'utf8')) : null, tr.cells, muniOut, tr.day, { dt: tr.dt, hour: tr.hour, gap: tr.gap, runs: evDoc.runs, at: now });
     cellDoc.lastAt = now;
+    markE('zellen');
     await venueHours(ctx, { tr }); // Fahrtbeginne je Stunde um die Veranstaltungsorte (8.12.2026, orte-stunden.mjs)
+    markE('orte');
     if (cellWorkFile) {
       await writeFile(cellWorkFile, gzipSync(JSON.stringify(cellDoc)));
       for (const f of (await readdir(cellsDir)).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))) await rm(path.join(cellsDir, f)); // Tagesdateien nicht mehr öffentlich
@@ -193,6 +201,7 @@ export async function run(ctx) {
         if (doc.minCount && !(doc.suppress >= T.SUPPRESS_VERSION)) { T.secondarySuppress(doc.munis, doc.below || {}, { min: doc.minCount }); doc.suppress = T.SUPPRESS_VERSION; await writeFile(fp, JSON.stringify(doc)); }
       }
     } catch (e) { log(`Zellen heute: ${e.message}`); }
+    markE('zellen-nachtrag');
     // Start-Ziel-Ströme (nur stabile Kennungen; lib/pulse-track.js publishFlows): Tagessumme privat in TRACK_DIR, veröffentlicht wird ein Tag
     // erst nach Tagesende (flows/<Tag>.json, ≥ T.FLOW_MIN = 5 Fahrten je Zeile, Top 300 je Gemeinde, 30 Tage) – ohne privates Verzeichnis keine Ströme
     if (TRACK_DIR) {
@@ -249,6 +258,7 @@ export async function run(ctx) {
         await writeFile(eIdxFile, JSON.stringify(FE.estIndex(eDays.slice(-HISTORY_DAYS).map(f => f.slice(0, 10)), { collecting: er.day, at: now, method, quality })));
       } catch (e) { log(`Ströme geschätzt: ${e.message}`); }
     }
+    markE('stroeme');
     // Flotte für die Disposition (Ops): alle deduplizierten Fahrzeuge und Stationen je Bundesland, mit Standzeit
     {
       await mkdir(path.join(DATA, 'ops'), { recursive: true });
@@ -292,6 +302,7 @@ export async function run(ctx) {
         log(`Ops-Flotte je Gemeinde: ${list.length} Dateien, ${(fbytes / 1e6).toFixed(1)} MB`);
       } catch (e) { log(`Ops-Flotte je Gemeinde: ${e.message}`); }
     }
+    markE('ops-flotte');
     // Umgebung für die Disposition: ÖPNV-Haltepunkte und Abstellflächen aus OpenStreetMap, je Gemeinde.
     // Wenige Gemeinden je Lauf (größte Flotten zuerst), gültig 7 Tage plus Streuung je Gemeinde – der Browser muss Overpass dann nicht selbst fragen.
     if (process.env.SKIP_CONTEXT !== '1') {
@@ -331,6 +342,7 @@ export async function run(ctx) {
       }
       await writeFile(idxFile, JSON.stringify(cidx));
     }
+    markE('umgebung');
     // Standzeit-Klassen (T.IDLE_BUCKETS, ab 02.11.2026 mit „> 72 h“): groups[k] = [je Klasse, Summe], censored[k] = je Klasse Mindestwerte (seit
     // trackStart unbewegt, Z6); Quellen mit unbrauchbarer Standzeit (Z5) fehlen (unusable)
     await writeFile(path.join(DATA, 'idle.json'), JSON.stringify({ at: now, version: T.IDLE_VERSION, buckets: T.IDLE_LABELS, fields: 'groups: Anzahl je Klasse, dann Summe; censored: davon Mindestwerte je Klasse', trackStart: tr.state.trackStart ?? null, groups: tr.idle, censored: tr.idleCens, unusable: Object.keys(tr.idleUnusable || {}).sort() }));
@@ -348,6 +360,7 @@ export async function run(ctx) {
       const prevL = existsSync(lf) ? JSON.parse(await readFile(lf, 'utf8').catch(() => 'null')) : null;
       await writeFile(lf, JSON.stringify(SV.withSchema('auflagen', AU.updateLedger(prevL, tr.state.rel, { today: tr.state.day, now }))));
     }
+    markE('standzeiten');
     // Ereignis- und Zellendateien: 30 bzw. 14 Tage behalten
     for (const f of (await readdir(path.join(DATA, 'events'))).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(0, -HISTORY_DAYS)) await rm(path.join(DATA, 'events', f));
     // Umgebungsereignisse wie Ereignisse (+ 2 Tage Vorschau: heute, morgen); was die Prognose daraus gelernt hat, steht im Langzeitgedächtnis
@@ -368,6 +381,7 @@ export async function run(ctx) {
     for (const f of cellDays.filter(f => !f.endsWith('.json')).slice(0, -14)) await rm(path.join(cellsDir, f), { recursive: true, force: true });
     for (const f of cellDays.filter(f => f.endsWith('.json')).slice(0, -3)) await rm(path.join(cellsDir, f));
     await writeFile(path.join(DATA, 'events', 'index.json'), JSON.stringify({ schemaVersion: SV.SCHEMA.events, days: (await readdir(path.join(DATA, 'events'))).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map(f => f.slice(0, 10)).sort(), cellDays: (await readdir(cellsDir)).filter(f => /^\d{4}-\d{2}-\d{2}$/.test(f)).sort(), updatedAt: now, first: tr.first }));
+    markE('aufraeumen');
     // S3.8 Daten nach Gebiet (lib/pulse-split.js), neben den bisherigen Dateien (die laufen bis mindestens 27.11.2026 parallel):
     // events/<Tag>/<Land>.json, events/hour-totals.json (Tagesgang ohne 14 Tagesdateien), events/daily-summary.json (Tagessummen je Gruppe).
     // Neu geteilt werden nur Tage, die dieser Lauf geschrieben hat oder denen die Teilung fehlt; Summen früherer Tage kommen aus dem Vorlauf.
@@ -393,6 +407,7 @@ export async function run(ctx) {
       await writeFile(dsFile, JSON.stringify({ schemaVersion: SV.SCHEMA.events, version: SP.SPLIT_VERSION, at: now, ...SP.dailySummary(sums) }));
       if (nSplit) log(`Daten nach Gebiet: ${nSplit} Ereignistag(e) je Land geteilt (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
     } catch (e) { log(`Daten nach Gebiet (Ereignisse): ${e.message}`); }
+    markE('gebiet-ereignisse');
     // ops-input/<AGS>.json: Nachfrage-Eingabe der Disposition (Zellen der letzten 7 Zellen-Tage nur dieser Gemeinde, Begrenzungsrahmen) –
     // statt 7 Landesdateien. Ändert sich nur, wenn ein Tageszeit-Band neu veröffentlicht wird (git speichert unveränderte Dateien nicht neu).
     try {
@@ -417,6 +432,7 @@ export async function run(ctx) {
       if (!tr.gap) await wettbewerbRun(ctx, { cellOps: tr.cellOps, day: tr.day, keep: (a) => byAgs.has(a), schemaVersion: SV.SCHEMA.ops }).catch((e) => log(`Wettbewerb je Zelle: ${e.message}`));
       log(`Daten nach Gebiet: ops-input für ${byAgs.size} Gemeinden (${days.length} Zellen-Tage, ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
     } catch (e) { log(`Daten nach Gebiet (ops-input): ${e.message}`); }
+    markE('ops-input'); log(`Ereignisse-Zeiten (s): ${tmE.sort((a, b) => b[1] - a[1]).map(([x, s]) => `${x} ${s.toFixed(1)}`).join(', ')}`);
     const ev = [...tr.hourly.values()].reduce((a, h) => { a.start += h.start.reduce((x, y) => x + y, 0); a.end += h.end.reduce((x, y) => x + y, 0); a.reloc += h.reloc.reduce((x, y) => x + y, 0); a.swap += h.swap.reduce((x, y) => x + y, 0); return a; }, { start: 0, end: 0, reloc: 0, swap: 0 });
     log(`Verfolgung: ${Object.keys(tr.state.v).length} Kennungen im Zustand${tr.first ? ' (erster Lauf)' : ` · Fahrten begonnen ${ev.start}, beendet ${ev.end}, Umsetzungen ${ev.reloc}, Akkutausch ${ev.swap}`} · lange Standzeiten ${tr.idleLong.length}`);
   }
