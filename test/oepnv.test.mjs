@@ -391,6 +391,12 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     && EI.dayKind('2026-12-12') === 1 && EI.dayKind('2026-12-13') === 2 && EI.dayKind('2026-12-14') === 0
     && JSON.stringify(E.tage) === JSON.stringify([['2026-12-15', 0.5, ['S1'], 3]]) /* ÖPNV-6b: 15 von 30 üblichen Fahrten fehlen, 3 im Ersatzverkehr */,
     `ÖPNV-Einschränkungen: S1 am Di 15.12. 5 statt 20 Fahrten, Ersatzverkehr genannt, Ende der Daten (alle Linien 0) ohne Vergleich (${JSON.stringify(E.rows)} · ${E.skipped})`);
+  // Fahrplanwechsel und Ferien (11.12.2026 abends): vor dem Wechsel am 13.12. fuhr Linie X 10-mal, danach 20-mal; in den Ferien (21.–23.12.) 8-mal
+  { const days = Array.from({ length: 14 }, (_, i) => new Date(Date.parse('2026-12-10T12:00:00Z') + i * 86400e3).toISOString().slice(0, 10)), kd = (d) => EI.dayKind(d);
+    const X = days.map(d => (kd(d) ? 12 : d < '2026-12-13' ? 10 : d >= '2026-12-21' ? 8 : 20)), lines = new Map([['X|bus', X], ['Y|bus', days.map(() => 20)], ['Z|tram', days.map(() => 30)]]), fer = (d) => (kd(d) ? kd(d) : d >= '2026-12-21' ? 'F' : 'W');
+    const Ew = EI.einschraenkungen(lines, '2026-12-10', '2026-12-10', new Set(), fer), Eo = EI.einschraenkungen(lines, '2026-12-10', '2026-12-10');
+    assert(EI.fwPeriods('2026-12-10', 14).join('') === '11122222222222' && EI.fwPeriods('2026-06-10', 8).join('') === '00001111' && Ew.rows.length === 0 && Eo.rows.every(r => r[2] >= '2026-12-21') && Eo.rows.length === 3,
+      `Einschränkungen: Tage vor dem Fahrplanwechsel nur untereinander verglichen, Ferien mit Kalender als eigene Art (ohne Kalender ${Eo.rows.map(r => String(r[2]).slice(8)).join(', ')} gemeldet)`); }
   // bundesweit: Tag, an dem viele Linien in vielen Gemeinden fehlen (Ferien, Fahrplanwechsel, Datenlücke), ohne Vergleich; eine Linie allein nicht
   const allG = new Map(Array.from({ length: 200 }, (_, g) => [`G${g}`, new Map([['B|bus', Array.from({ length: 14 }, (_, d) => ((d === 3 && g < 150) || (d === 5 && g === 0) ? 0 : 10))], ['ICE 1|fern', Array.from({ length: 14 }, (_, d) => (d === 7 ? 0 : 10))]])]));
   const nat = EI.einNational(allG, '2026-12-10'), Eg = EI.einschraenkungen(allG.get('G0'), '2026-12-10', '2026-12-11', nat);

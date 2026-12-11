@@ -33,6 +33,9 @@ export async function run(ctx) {
     const fcL = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), fcS = fcL?.status === 'active' ? await rd(path.join(DATA, 'forecast', 'series.json')).catch(() => null) : null;
     // Veranstaltungen in den nächsten 2,5 h mit gemessener Wirkung: Bedarf gegen Fahrzeuge ≤ 500 m (8.12.2026, event-supply.mjs; auch für die Disposition)
     ctx.eventSupply = await upcomingSupply(ctx);
+    // Einmalig (bis 15.12.2026): die Einträge „ÖPNV eingeschränkt“ des ersten Laufs verglichen über den Fahrplanwechsel am 13.12. hinweg (104 Städte „heute weniger“)
+    // – aus Protokoll und Feeds nehmen und mit dem behobenen Vergleich neu bewerten (gemeldete Tage vergessen)
+    const einFix = !!prev && !prev.einFix && now < Date.parse('2026-12-15T00:00:00Z'); if (einFix && prev.state) delete prev.state.ein;
     const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now), events: ctx.eventSupply, storm: ctx.storm || null, ein: ctx.einNext || null });
     const fresh0 = AL.detect(prev?.state || null, cur, { now, muniName: name });
     // Ziele festhalten (mit Alarm-Kennung), Ergebnisse gemeldeter Termine als Nachtrag (8.12.2026, follow: nicht als Alarm gezählt, Push leise)
@@ -42,6 +45,8 @@ export async function run(ctx) {
     const fresh = [...fresh0, ...(results || []), ...trend];
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
+    if (einFix) { const n0 = doc.items.length; doc.items = doc.items.filter((/** @type {any} */ x) => !(x.kind === 'einschr' && x.at < now)); log(`Alarme: ${n0 - doc.items.length} Einträge „ÖPNV eingeschränkt“ des ersten Laufs entfernt, neu bewertet`); }
+    doc.einFix = !!(prev?.einFix || einFix);
     // Einmalig bis 15.12.2026: die Fehlalarme „liefert kaum Fahrzeuge“ vom 8.12. vor 10 Uhr (fehlende Gruppen ohne Fahrt im Tagesstand, behoben mit
     // dataGaps present) aus Protokoll und Feeds nehmen – sonst zählt sie der Wochenbericht KW 50 als Alarme. Echte Lücken desselben Tags bleiben.
     if (now < Date.parse('2026-12-15T00:00:00Z')) { const real = new Set((fcL?.dataGaps || []).filter(g => g.day === '2026-12-08').map(g => `${g.scope}|${g.op}`)), a0 = Date.parse('2026-12-07T23:00:00Z'), a1 = Date.parse('2026-12-08T09:00:00Z'), n0 = doc.items.length;
