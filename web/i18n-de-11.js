@@ -378,4 +378,10 @@ export default {
   "pt.ansBuf": "Puffer {m} Min.",
   "pt.ansNote": "Chance, dass der Anschluss klappt: gemeldete Zeiten plus die gelernte Entwicklung der Verspätung beider Fahrten (Ankunfts-Prognose); „klappt“ ab {g} %, „knapp“ ab {y} %. Beide Fahrten gelten als unabhängig.",
   "pt.ansNoteBuf": "Noch ohne Lernwerte für diese Stadt: nur der Puffer aus den gemeldeten Zeiten („klappt“ ab 3 Min., „knapp“ ab 1 Min.).",
+  "ops.rentChance": "Chance auf Ausleihe: in 4 Std. {p4}, in 12 Std. {p12}",
+  "ops.rentNote": "Ladenhüter zuerst: Bei Umsetzungen gibt jede Zelle zuerst die Fahrzeuge ab, die laut Standzeit-Prognose am wenigsten wahrscheinlich in den nächsten 4 Stunden geliehen werden (Rate der Zelle je Tageszeit, Faktor je Standzeit). {eval}",
+  "ops.rentEval": "Selbstprüfung 4 Std.: {n} Fahrzeuge, vorhergesagt {p}, bewegt {m}; {verdict}.",
+  "ops.rentBetter": "genauer als die Rate der Gemeinde",
+  "ops.rentNot": "noch nicht genauer als die Rate der Gemeinde",
+  "ops.rentNoEval": "Selbstprüfung noch unter 200 Fahrzeugen.",
 };

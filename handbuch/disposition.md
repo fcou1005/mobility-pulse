@@ -24,6 +24,19 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
 - **Korrekturen der Prognose** (seit 16.11.2026 abends, `forecast/dispo.json` `corrections`, Familie `forecast` 1.2): Ist der ÖPNV der Gemeinde gerade gestört, nennt die Statuszeile die erwartete Wirkung der Störungskorrektur in den nächsten 3 Stunden (`ptCorrectionOf`). In der Probe steht sie nur da („nicht im Bedarf“); nach Freigabe ([Prognose](prognose.md), Freigabe der Korrekturen) ist sie im Prognose-Faktor enthalten und läuft damit in Spots, Schichtplan und Fahrer-Links. Dasselbe gilt für die Tageskorrektur („Tageskorrektur eingerechnet“).
 - **Angekündigtes im Horizont** (seit 30.11.2026, `forecast/dispo.json` `events`, Familie `forecast` 1.15): Spiele, Messen, Konzerte und Streiks der Gemeinde, die in die nächsten 24 Stunden fallen, stehen in der Statuszeile unter dem Plan („Angekündigt im Horizont: …“, höchstens 3; Quelle `latest.env.sources.upcoming`, nach Gemeinde bzw. Bundesland gefiltert). Die Prognose rechnet sie bereits ein, sobald der Einfluss greift; die Zeile sagt, warum der Bedarf höher liegt und wohin Fahrzeuge gehören. Nur mit Häkchen „Prognose einbeziehen“ und aktiver Prognose (Deutschland).
 
+## Standzeit-Prognose je Fahrzeug (11.12.2026, `lib/pulse-ops-standzeit.js`)
+
+- Frage: „Steht dieses Fahrzeug in 4 bzw. 12 Stunden noch hier?“ Im Fenster eines Fahrzeugs auf der Karte: Chance auf eine Ausleihe in 4 und
+  12 Std. Umsetzungen nehmen aus überbelegten Spots und Zellen zuerst die Ladenhüter (geringste Chance, sonst längste Standzeit; `staleFirst`).
+  Arbeitsliste 11.12.2026, S-2.
+- Rate je Zelle und Tageszeit-Band: Fahrtbeginne ÷ Fahrzeugstunden aus den Zelldateien der Disposition (7 Tage), zum Mittel der Gemeinde gezogen
+  (6 Fahrzeugstunden). Chance in H Stunden = 1 − exp(−f × Summe der Stundenraten); f je Standzeit-Klasse (unter 6 h, 6–24 h, 1–3 Tage, länger).
+- Lernen und Selbstprüfung im Sammler (`scripts/collect/standzeit.mjs`): je Lauf 600 zufällige verfügbare Fahrzeuge vorgemerkt (gesalzene
+  Schlüssel der Verfolgung, nur im privaten Cache), nach 4 und 12 Std. nachgesehen: bewegt, wenn die letzte Bewegung später ist oder das
+  Fahrzeug fehlt, während seine Quelle liefert. f = −ln(1 − Anteil bewegt) ÷ mittlere Rate (ab 100 je Klasse, gedeckelt 0,1–3), Halbwertszeit
+  14 Tage. `ops-input/index.json` Feld `standzeit`: Faktoren und Brier-Werte gegen „nur die Rate der Gemeinde“.
+- Grenze: Umsetzen und Einsammeln durch den Anbieter zählen als Bewegung; die Chance auf eine Ausleihe ist dadurch eher zu hoch.
+
 ## Betreiber-Paket (Sprint 6, 14.11.2026)
 
 - **Soll je Tageszeit** (Disposition, unter den Deploy-Spots; `lib/pulse-ops-soll.js`): Nachfrage je Zelle und Band = Starts ÷ Stunden mit Angebot. Seit 14.11.2026 schreibt der Sammler je Zelle und Band die Läufe mit mindestens einem verfügbaren Fahrzeug (`cells` Felder 22–27, Format 1.1); Stunden mit Angebot = Läufe mit Angebot × Laufdauer des Bands. Tage davor zählen mit der vollen Bandlänge (unzensiert). Geglättet nach Empirical Bayes: Vorwert aus den 8 Nachbarzellen (sonst Gemeinde), Gewicht 1 Stunde. Die verfügbare Flotte wird im Verhältnis der Nachfrage verteilt (größte Reste, Summe = Flotte); ausgenommen Lagerflächen (`isStorageCell`) und Zellen, deren Mitte im Abstellverbot liegt. Ausgabe als Spots-CSV im Backend-Format (`deploymentVehicles` = Soll) und als Auswertungs-CSV.

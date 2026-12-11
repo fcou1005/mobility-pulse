@@ -34,6 +34,9 @@ export async function computePlan() {
       emptyPlan(missingFile ? t('ops.noOperationsDataForThisState') : t('ops.fleetNotLoadedTryAgainAbove')); return;
     }
     const inMuni = fleet.vehicles.filter(v => v.ags === ags), stInMuni = fleet.stations.filter(s => s.ags === ags);
+    // Standzeit-Prognose (11.12.2026, S-2): Chance auf Ausleihe in 4 und 12 Std. je Fahrzeug; Umsetzungen nehmen Ladenhüter zuerst (O.staleFirst)
+    { const RR = O.rentRates(cellDocs, ags), sz = (await X.loadOnce('opsInputIndex', 'ops-input/index.json', 25000))?.standzeit ?? null, at = fleet.at ?? Date.now(); S.standzeit = RR ? sz : undefined;
+      for (const v of inMuni) { const ok = RR && !v.disabled && !v.reserved && v.type !== 'car', fac = O.factorOf(sz, v.idleMin); v.rent4 = ok ? O.rentChance(RR, v.lat, v.lon, at, 4, fac)?.p ?? null : null; v.rent12 = ok ? O.rentChance(RR, v.lat, v.lon, at, 12, fac)?.p ?? null : null; } }
     // Anbieter mit Fahrzeugen der gewählten Art zuerst; Stationsanbieter nur bei Rädern
     const type = $('#ops-type').value;
     const typeOk = (tq) => type === 'all' || tq === type;
@@ -123,6 +126,11 @@ function scoreFor(p, osm) {
   const spots = O.scoreSpots(p.model, { topN, minSpacingM: spacing, share: p.shareDemand ?? share, horizonH, noPark: p.np.geoms, mandatory: p.np.mandatory, officialNoPark: off?.noPark || [], stations: p.fleet.stations, transit: osm?.transit || null, parking });
   if (!p.fleet.vehicles.length || p.noDemand) spots.spots = [];
   return spots;
+}
+/** Satz zur Standzeit-Prognose mit Selbstprüfung (ops-input/index.json standzeit.eval.h4) @param {(n: number, d?: number) => string} f */
+function rentNote(f) {
+  const e = S.standzeit?.eval?.h4, pc = (/** @type {number} */ x) => `${f(Math.round(x * 100))} %`;
+  return t('ops.rentNote', { eval: e ? t('ops.rentEval', { n: f(e.n), p: pc(e.p), m: pc(e.moved), verdict: t(e.better ? 'ops.rentBetter' : 'ops.rentNot') }) : t('ops.rentNoEval') });
 }
 const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.evSpots || [])], afterEvent: p.afterEv || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
 // nur Stationen im Geschäftsgebiet sind Bedarf (19.11.2026, lib/pulse-oepnv-gebiet.js): Pfrondorf oder Kilchberg sind keine Ziele für Tübingens Flotte
@@ -258,7 +266,7 @@ export function renderTiles() {
       { label: t('ops.fleet'), value: f(k.available), n: k.available, cmp: t('ans.kFleetCmp', { total: f(k.total), disabled: f(k.disabled) }) },
       { label: t('ops.runs'), value: f(runs.length), n: runs.length, cmp: t('ans.kRunsCmp', { km: f(km, 1), h: f(min / 60, 1) }) },
     ],
-    how: t('ans.opsHow', { h: f(p.params.horizonH), share: f(p.share * 100) }), asOf: `${p.hhmm}, ${t('ans.dataFrom', { at: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) })}` });
+    how: t('ans.opsHow', { h: f(p.params.horizonH), share: f(p.share * 100) }) + (S.standzeit !== undefined ? ` ${rentNote(f)}` : ''), asOf: `${p.hhmm}, ${t('ans.dataFrom', { at: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) })}` });
   // Reifegrad an Nachfrage und Deploy-Spots: belastbar ab 2 Wochen voller Messtage gleichen Regelstands (Messbasis, web/report.js mbBadge)
   { const land = X.state.latest?.municipalities?.[X.state.scope]?.state || null, b = mbBadge(mbBase(X.state, { land }), 'weeks2');
     for (const el of $('#ops-tiles').querySelectorAll('.tile')) if ([t('ops.demand'), t('ops.spots')].includes(el.querySelector('.l')?.textContent)) el.querySelector('.s')?.insertAdjacentHTML('beforeend', `<div class="mb-line">${b}</div>`); }
@@ -337,7 +345,7 @@ export function drawLayers(keys) {
       const mk = st ? L.marker([v.lat, v.lon], { icon: L.divIcon({ className: `ops-glyph ${st}`, html: GLYPH[st], iconSize: [14, 14] }), keyboard: false, interactive: true })
         : L.circleMarker([v.lat, v.lon], { radius: 2.5, weight: 0, fillColor: opc, fillOpacity: .45, renderer: S.canvas.fleet });
       withPop(mk,
-        () => `<b>${esc(v.operator)}</b>, ${esc(X.TYPE[v.type] || v.type)}<br>${v.disabled ? `${t('ops.disabled')}, ` : v.reserved ? `${t('ops.reserved')}, ` : ''}${v.battery != null ? `${t('ops.battery', { battery: f(v.battery) })}, ` : ''}${v.idleMin != null ? (v.idleCensored ? t('trk.idleForAtLeast', { v0: idleCls(v.idleMin, true) }) : t('ops.idleForH', { v0: idleCls(v.idleMin) })) : ''}`).addTo(Lx.fleet);
+        () => `<b>${esc(v.operator)}</b>, ${esc(X.TYPE[v.type] || v.type)}<br>${v.disabled ? `${t('ops.disabled')}, ` : v.reserved ? `${t('ops.reserved')}, ` : ''}${v.battery != null ? `${t('ops.battery', { battery: f(v.battery) })}, ` : ''}${v.idleMin != null ? (v.idleCensored ? t('trk.idleForAtLeast', { v0: idleCls(v.idleMin, true) }) : t('ops.idleForH', { v0: idleCls(v.idleMin) })) : ''}${v.rent4 != null ? `<br>${t('ops.rentChance', { p4: `${f(Math.round(v.rent4 * 100))} %`, p12: `${f(Math.round((v.rent12 ?? v.rent4) * 100))} %` })}` : ''}`).addTo(Lx.fleet);
     }
     for (const s of p.fleet.stations) withPop(L.circleMarker([s.lat, s.lon], { radius: 5, weight: 2, color: X.opColor(s.operator), fillColor: s.bookable ? X.opColor(s.operator) : 'transparent', fillOpacity: .6, renderer: S.canvas.fleet }),
       () => t('ops.bookable', { v0: esc(stationName(s.name) || t('ops.station')), bookable: f(s.bookable), v2: s.docks != null ? t('ops.free', { docks: f(s.docks) }) : '', v3: s.capacity ? `, ${t('ops.capacity', { capacity: f(s.capacity) })}` : '' })).addTo(Lx.fleet);

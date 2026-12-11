@@ -378,4 +378,10 @@ export default {
   "pt.ansBuf": "buffer {m} min",
   "pt.ansNote": "Chance that the connection works: reported times plus the learned development of both trips’ delays (arrival forecast); “works” from {g} %, “tight” from {y} %. Both trips are treated as independent.",
   "pt.ansNoteBuf": "No learned values for this city yet: only the buffer from the reported times (“works” from 3 min, “tight” from 1 min).",
+  "ops.rentChance": "Chance of a rental: within 4 h {p4}, within 12 h {p12}",
+  "ops.rentNote": "Slow movers first: in relocations each cell first gives up the vehicles least likely to be rented within the next 4 hours according to the idle-time forecast (cell rate by time of day, factor by idle time). {eval}",
+  "ops.rentEval": "Self-check 4 h: {n} vehicles, predicted {p}, moved {m}; {verdict}.",
+  "ops.rentBetter": "more accurate than the municipal rate",
+  "ops.rentNot": "not yet more accurate than the municipal rate",
+  "ops.rentNoEval": "Self-check still below 200 vehicles.",
 };

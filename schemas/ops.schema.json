@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/ops.schema.json",
  "title": "ops/<Land>.json – Bestand für die Disposition",
  "description": "ops/<Land>.json (Bestand je Land, $defs/state); ab 1.1 (S3.8) ops-input/<AGS>.json mit der Nachfrage-Eingabe der Disposition ($defs/input) und ops-input/index.json. Ab 1.2 ops-input/fleet/<AGS>.json (Bestand einer Gemeinde im Format von $defs/state, Feld ags) und ops-input/fleet/index.json.",
- "x-version": "1.4",
+ "x-version": "1.5",
  "$defs": {
   "state": {
    "type": "object",
@@ -220,6 +220,14 @@
     "compact": {
      "type": "integer",
      "description": "S3.8 Rest: Version von ops-input/cells/<AGS>.json, wenn die spaltenweise Datei für alle Gemeinden geschrieben ist"
+    },
+    "standzeit": {
+     "type": "object",
+     "description": "Seit 1.5 (11.12.2026, S-2): Standzeit-Prognose je Fahrzeug (lib/pulse-ops-standzeit.js, scripts/collect/standzeit.mjs). factors: Faktor je Standzeit-Klasse (Grenzen cls in Minuten; null = noch unter 100 nachgesehenen Fahrzeugen, dann 1), gelernt aus der Stichprobe je Lauf (bewegt nach 4 Std. ja/nein); eval je Horizont (h4, h12): n, p (mittlere Chance), moved (Anteil bewegt), brier, brierCity (nur Rate der Gemeinde, ohne Zelle und Faktor), better; null unter 200. Bewegung zählt auch bei Umsetzen oder Einsammeln durch den Anbieter.",
+     "properties": {
+      "factors": { "type": "array" },
+      "eval": { "type": [ "object", "null" ] }
+     }
     }
    }
   },

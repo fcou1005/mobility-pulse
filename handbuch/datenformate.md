@@ -13,7 +13,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [history](#history) | 1.0 | `history/index.json`, `history/<Tag>.json` |
 | [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
 | [cells](#cells) | 1.1 | `cells/<Tag>/<Land>.json` |
-| [ops](#ops) | 1.4 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
+| [ops](#ops) | 1.5 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
 | [calib](#calib) | 1.0 | `calib.json` |
 | [forecast](#forecast) | 1.27 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
@@ -187,7 +187,7 @@ Version 1.1 · Schema: [schemas/cells.schema.json](../schemas/cells.schema.json)
 
 ops/&lt;Land&gt;.json – Bestand für die Disposition. ops/&lt;Land&gt;.json (Bestand je Land, $defs/state); ab 1.1 (S3.8) ops-input/&lt;AGS&gt;.json mit der Nachfrage-Eingabe der Disposition ($defs/input) und ops-input/index.json. Ab 1.2 ops-input/fleet/&lt;AGS&gt;.json (Bestand einer Gemeinde im Format von $defs/state, Feld ags) und ops-input/fleet/index.json.
 
-Version 1.4 · Schema: [schemas/ops.schema.json](../schemas/ops.schema.json)
+Version 1.5 · Schema: [schemas/ops.schema.json](../schemas/ops.schema.json)
 
 ### ops · state
 
@@ -228,6 +228,7 @@ Version 1.4 · Schema: [schemas/ops.schema.json](../schemas/ops.schema.json)
 | `cellDays` | ja | array von string (Muster `^\d{4}-\d{2}-\d{2}$`) |
 | `ags` | ja | array von string (Muster `^\d{8}$`) |
 | `compact` |  | integer – S3.8 Rest: Version von ops-input/cells/&lt;AGS&gt;.json, wenn die spaltenweise Datei für alle Gemeinden geschrieben ist |
+| `standzeit` |  | object – Seit 1.5 (11.12.2026, S-2): Standzeit-Prognose je Fahrzeug (lib/pulse-ops-standzeit.js, scripts/collect/standzeit.mjs). factors: Faktor je Standzeit-Klasse (Grenzen cls in Minuten; null = noch unter 100 nachgesehenen Fahrzeugen, dann 1), gelernt aus der Stichprobe je Lauf (bewegt nach 4 Std. ja/nein); eval je Horizont (h4, h12): n, p (mittlere Chance), moved (Anteil bewegt), brier, brierCity (nur Rate der Gemeinde, ohne Zelle und Faktor), better; null unter 200. Bewegung zählt auch bei Umsetzen oder Einsammeln durch den Anbieter. |
 
 ### ops · fleetIndex
 
