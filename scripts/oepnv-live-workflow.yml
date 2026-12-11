@@ -1,0 +1,67 @@
+# VORLAGE (scripts/oepnv-live-workflow.yml) – nur über die GitHub-Weboberfläche unter fcou1005 als .github/workflows/oepnv-live.yml anlegen (CLAUDE.md).
+# ÖPNV-5 der Arbeitsliste vom 11.12.2026: Live-Karte und Abfahrtstafel alle 5 statt rund 20 Minuten aktuell. Nur der Echtzeit-Strom von gtfs.de
+# (scripts/oepnv-live.mjs), kein Lernen, kein Zwischenstand. Veröffentlicht nur oepnv/live/ in den Branch oepnv-live; der Sammler und der Branch data
+# bleiben unberührt. Die Seite nimmt je Stadt die neuere Datei aus data und oepnv-live.
+# Ablauf: zweimal je Stunde startet ein Lauf und ruft den Strom 29 Minuten lang alle 5 Minuten ab (6 Abrufe), dann übernimmt der nächste Lauf.
+# Fällt ein Zeitplan-Start aus, gibt es höchstens 30 Minuten nur die Daten des Sammlers (alle 20 Min.). Öffentliches Repo: Actions-Minuten kostenlos.
+# Den Zwischenspeicher des Sammlers (Fahrt → Linie, Fahrplan) nur lesen (actions/cache/restore), nie speichern.
+name: ÖPNV live
+on:
+  schedule:
+    - cron: '2,32 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: oepnv-live
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Haltestellen-Index (Branch data)
+        run: |
+          mkdir -p in/oepnv
+          curl -fsSL --retry 3 -o in/oepnv/haltestellen.json.gz "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data/oepnv/haltestellen.json.gz"
+
+      - name: Zwischenspeicher des Sammlers (nur lesen)
+        uses: actions/cache/restore@v5
+        with:
+          path: track-state
+          key: oepnv-live-${{ github.run_id }}
+          restore-keys: |
+            track-
+
+      - name: Alle 5 Minuten abrufen und veröffentlichen (Branch oepnv-live)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DATA_DIR: in
+          TRACK_DIR: track-state
+        run: |
+          start=$(date +%s); n=0; ok=0
+          while [ $(( $(date +%s) - start )) -lt 1740 ]; do
+            t0=$(date +%s); n=$((n + 1)); rm -rf out
+            if OUT_DIR=out node scripts/oepnv-live.mjs; then
+              ( cd out && git init -q && git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" \
+                && { git fetch -q --depth 1 origin oepnv-live || true; } \
+                && git checkout -q --orphan oepnv-live && git add -A \
+                && git -c user.name='mobility-pulse-bot' -c user.email='bot@users.noreply.github.com' commit -qm "ÖPNV live $(date -u +%FT%TZ)" \
+                && git push -f -q origin oepnv-live:oepnv-live ) && ok=$((ok + 1)) || echo "::warning::Veröffentlichen gescheitert (Abruf $n)"
+            fi
+            rest=$(( 300 - ($(date +%s) - t0) )); [ $(( $(date +%s) - start + rest )) -ge 1740 ] && break
+            [ $rest -gt 0 ] && sleep $rest
+          done
+          echo "$ok von $n Abrufen veröffentlicht"
+          [ "$ok" -gt 0 ]

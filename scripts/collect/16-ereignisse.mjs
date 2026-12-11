@@ -16,6 +16,7 @@ import * as AU from '../../lib/pulse-auflagen.js';
 import { gzipSync } from 'node:zlib';
 import { venueHours } from './orte-stunden.mjs';
 import { standzeitRun } from './standzeit.mjs';
+import { wettbewerbRun } from './wettbewerb.mjs';
 
 export async function run(ctx) {
   const { DATA, HISTORY_DAYS, ROOT, RULE, TRACK_DIR, UA, ds, dv, hist, incidentDir, latest, log, muniOut, now, readState, sourceOut, stateFile, tr, vkey } = ctx;
@@ -412,6 +413,8 @@ export async function run(ctx) {
       const idleOk = (/** @type {any} */ v, /** @type {any} */ e) => !!e && !tr.idleUnusable?.[v.sourceId] && !(v.type === 'car' && tr.carTrips?.unmeasurable?.includes(v.operator));
       const standzeit = await standzeitRun(ctx, { cellsOf: (ags) => (byAgs.has(ags) ? SP.cellsSlice(byDay.map(m => m.get(byAgs.get(ags))), ags) : []), vehicles: dv.vehicles, tr, vkey, idleOk, now }).catch((e) => { log(`Standzeit-Prognose: ${e.message}`); return null; });
       await writeFile(path.join(dir, 'index.json'), JSON.stringify({ schemaVersion: SV.SCHEMA.ops, version: SP.SPLIT_VERSION, at: now, cellDays: days, ags: [...byAgs.keys()].sort(), ...(standzeit ? { standzeit } : {}), ...unwetter }));
+      // Wettbewerb je Zelle (11.12.2026, S-9): Bestand und Fahrtbeginne je Anbieter, diese Woche gegen die Woche davor (nicht in Lücken-Läufen)
+      if (!tr.gap) await wettbewerbRun(ctx, { cellOps: tr.cellOps, day: tr.day, keep: (a) => byAgs.has(a), schemaVersion: SV.SCHEMA.ops }).catch((e) => log(`Wettbewerb je Zelle: ${e.message}`));
       log(`Daten nach Gebiet: ops-input für ${byAgs.size} Gemeinden (${days.length} Zellen-Tage, ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
     } catch (e) { log(`Daten nach Gebiet (ops-input): ${e.message}`); }
     const ev = [...tr.hourly.values()].reduce((a, h) => { a.start += h.start.reduce((x, y) => x + y, 0); a.end += h.end.reduce((x, y) => x + y, 0); a.reloc += h.reloc.reduce((x, y) => x + y, 0); a.swap += h.swap.reduce((x, y) => x + y, 0); return a; }, { start: 0, end: 0, reloc: 0, swap: 0 });

@@ -11,6 +11,7 @@ import { NEUTRAL } from './tokens.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { stationName } from './ui-shared.js';
 import { ZONE } from './pulse-zone.js';
+import { cellCenter, CELL_LAT, CELL_LON } from './pulse-track-rules.js';
 
 const TYPE = tMap('type', VEHICLE_TYPE_LABEL);
 const CACHE = new Map();
@@ -149,7 +150,7 @@ function controls(ctx, res, s, types) {
 }
 function mapTools(s) {
   return `<h3 class="cmp-h3">${t('cmp.mapTitle')}</h3><div class="cmp-ctl rp-noprint">
-    <div class="cmp-tog" role="group" aria-label="${t('cmp.layer')}"><button type="button" data-cmp-mode="stations" aria-pressed="${s.mode === 'stations'}">${t('cmp.stationsLayer')}</button><button type="button" data-cmp-mode="vehicles" aria-pressed="${s.mode === 'vehicles'}">${t('cmp.vehiclesLayer')}</button></div>
+    <div class="cmp-tog" role="group" aria-label="${t('cmp.layer')}"><button type="button" data-cmp-mode="stations" aria-pressed="${s.mode === 'stations'}">${t('cmp.stationsLayer')}</button><button type="button" data-cmp-mode="vehicles" aria-pressed="${s.mode === 'vehicles'}">${t('cmp.vehiclesLayer')}</button><button type="button" data-cmp-mode="compete" aria-pressed="${s.mode === 'compete'}">${t('cmp.competeLayer')}</button></div>
     <div class="cmp-tog" role="group" aria-label="${t('cmp.filter')}"><button type="button" data-cmp-show="all" aria-pressed="${s.show === 'all'}">${t('cmp.showAll')}</button><button type="button" data-cmp-show="unique" aria-pressed="${s.show === 'unique'}">${t('cmp.showUnique')}</button><button type="button" data-cmp-show="shared" aria-pressed="${s.show === 'shared'}">${t('cmp.showShared')}</button></div>
     <button type="button" data-cmp-act="csv">↓ CSV</button></div>`;
 }
@@ -178,6 +179,23 @@ function drawMap(el, ctx, res, s) {
       L.circleMarker([x.lat, x.lon], { renderer, radius: x.unique ? 6 : 5, color: c, weight: 2.5, opacity: dim ? 0.2 : 1, fillColor: x.unique ? c : NEUTRAL.white, fillOpacity: dim ? 0.1 : x.unique ? 0.9 : 1 }).bindTooltip(tip, { className: 'cmp-tip', sticky: true }).addTo(s.layer);
       pts.push([x.lat, x.lon]);
     }
+  } else if (s.mode === 'compete') {
+    // Wettbewerb je Zelle (11.12.2026, S-9): Farbe = Anbieter mit dem meisten Bestand diese Woche, gestrichelt = Führung gewechselt
+    const C = s.comp?.ags === res.ags ? s.comp : null;
+    if (!C) { if (!s.compLoading) { s.compLoading = true; ctx.getJson(`${ctx.CFG.DATA}ops-input/wettbewerb/${res.ags}.json`, { timeout: 25000 }).then((/** @type {any} */ r) => { s.comp = r.ok && r.json?.ags === res.ags ? r.json : { ags: res.ags, rows: [] }; s.compLoading = false; if (s.mode === 'compete') draw(el, ctx, s); }); } }
+    else {
+      const by = new Map(); for (const r of C.rows) { if (s.hide.has(r[1])) continue; let l = by.get(r[0]); if (!l) by.set(r[0], l = []); l.push(r); }
+      const lead = (/** @type {any[][]} */ l, /** @type {number} */ i) => l.reduce((a, r) => ((r[i] || 0) > (a?.[i] || 0) ? r : a), null)?.[1] ?? null, mx = Math.max(1, ...[...by.values()].map(l => l.reduce((a, r) => a + (r[2] || 0), 0)));
+      s.compStat = {};
+      for (const [cell, l] of by) {
+        const [lat, lon] = cellCenter(cell), now = lead(l, 2), was = lead(l, 3), tot = l.reduce((a, r) => a + (r[2] || 0), 0); if (!now) continue;
+        for (const [op, i] of [[now, 0], [was, 1]]) if (op) { const x = (s.compStat[op] ??= [0, 0, 0, 0]); x[i]++; }
+        for (const r of l) { const x = (s.compStat[r[1]] ??= [0, 0, 0, 0]); x[2] += r[2] || 0; x[3] += r[3] || 0; }
+        const tip = `<b>${esc(now)}</b>${was && was !== now ? ` ${t('cmp.competeWas', { op: esc(was) })}` : ''}${l.sort((a, b) => (b[2] || 0) - (a[2] || 0)).map(r => `<div>${esc(r[1])}: ${t('cmp.competeRow', { n: ctx.fmt(r[2] ?? 0, 1), p: r[3] == null ? '–' : ctx.fmt(r[3], 1), st: r[4] == null ? '–' : ctx.fmt(r[4]), sp: r[5] == null ? '–' : ctx.fmt(r[5]) })}</div>`).join('')}`;
+        L.rectangle([[lat - CELL_LAT / 2, lon - CELL_LON / 2], [lat + CELL_LAT / 2, lon + CELL_LON / 2]], { renderer, color: ctx.opColor(now), weight: was && was !== now ? 2 : 0.5, dashArray: was && was !== now ? '4 3' : undefined, fillColor: ctx.opColor(now), fillOpacity: 0.15 + 0.6 * Math.min(1, tot / mx), opacity: s.focus && s.focus !== now ? 0.2 : 0.9 }).bindTooltip(tip, { className: 'cmp-tip', sticky: true }).addTo(s.layer);
+        pts.push([lat, lon]);
+      }
+    }
   } else {
     for (const v of res.vehicles) {
       if (s.hide.has(v.operator)) continue;
@@ -188,13 +206,19 @@ function drawMap(el, ctx, res, s) {
   const key = `${res.ags}|${s.mode}`;
   if (pts.length && s.fitKey !== key) { s.map.fitBounds(L.latLngBounds(pts), { padding: [24, 24], maxZoom: 15, animate: false }); s.fitKey = key; }
   setTimeout(() => s.map?.invalidateSize(), 0);
-  const ops = res.rows.filter(r => !s.hide.has(r.op) && (s.mode === 'vehicles' ? r.vehicles : r.stations));
+  const ops = res.rows.filter(r => !s.hide.has(r.op) && (s.mode === 'stations' ? r.stations : r.vehicles));
   // Legende: Klick hebt einen Anbieter hervor und blendet die übrigen ab (zweite Kodierung neben der Farbe)
   if (s.focus && !ops.some(r => r.op === s.focus)) s.focus = null;
   el.querySelector('[data-cmp-legend]').innerHTML = ops.map(r => `<button type="button" class="cmp-hl" data-cmp-hl="${ctx.esc(r.op)}" aria-pressed="${s.focus === r.op}" title="${ctx.esc(t('cmp.highlightTip', { op: r.op }))}">${opCell(ctx, r.op)}</button>`).join('')
-    + (s.mode === 'stations' ? `<span><i class="fill"></i>${t('cmp.legendUnique', { r: s.radius })}</span><span><i></i>${t('cmp.legendShared')}</span>` : `<span>${t('cmp.legendVehicles')}</span>`);
+    + (s.mode === 'stations' ? `<span><i class="fill"></i>${t('cmp.legendUnique', { r: s.radius })}</span><span><i></i>${t('cmp.legendShared')}</span>` : s.mode === 'compete' ? competeLegend(ctx, s) : `<span>${t('cmp.legendVehicles')}</span>`);
 }
 
+/** Wer gewinnt wo (S-9): je Anbieter Zellen mit Führung und Bestand, diese Woche gegen die Woche davor @param {any} ctx @param {any} s */
+function competeLegend(ctx, s) {
+  const C = s.comp; if (!C) return `<span>${t('cmp.competeLoading')}</span>`; if (!C.rows?.length) return `<span>${t('cmp.competeNone')}</span>`;
+  const f = ctx.fmt, rows = Object.entries(s.compStat || {}).sort((a, b) => b[1][0] - a[1][0]);
+  return `<span>${t('cmp.competeLegend')}</span>${rows.map(([op, x]) => `<span>${ctx.esc(op)}: ${t('cmp.competeOp', { lead: f(x[0]), leadPrev: f(x[1]), n: f(x[2], 0), p: f(x[3], 0) })}</span>`).join('')}`;
+}
 function download(name, text) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' })); a.download = name; a.style.display = 'none';
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);

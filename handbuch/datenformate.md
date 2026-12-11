@@ -13,7 +13,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [history](#history) | 1.0 | `history/index.json`, `history/<Tag>.json` |
 | [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
 | [cells](#cells) | 1.1 | `cells/<Tag>/<Land>.json` |
-| [ops](#ops) | 1.6 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
+| [ops](#ops) | 1.7 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
 | [calib](#calib) | 1.0 | `calib.json` |
 | [forecast](#forecast) | 1.28 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
@@ -21,7 +21,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [markt](#markt) | 1.2 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.4 | `akku/<AGS>.json`, `akku/bewertung.json` |
 | [geo](#geo) | 1.3 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
-| [oepnv](#oepnv) | 1.16 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
+| [oepnv](#oepnv) | 1.17 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
@@ -187,7 +187,7 @@ Version 1.1 · Schema: [schemas/cells.schema.json](../schemas/cells.schema.json)
 
 ops/&lt;Land&gt;.json – Bestand für die Disposition. ops/&lt;Land&gt;.json (Bestand je Land, $defs/state); ab 1.1 (S3.8) ops-input/&lt;AGS&gt;.json mit der Nachfrage-Eingabe der Disposition ($defs/input) und ops-input/index.json. Ab 1.2 ops-input/fleet/&lt;AGS&gt;.json (Bestand einer Gemeinde im Format von $defs/state, Feld ags) und ops-input/fleet/index.json.
 
-Version 1.6 · Schema: [schemas/ops.schema.json](../schemas/ops.schema.json)
+Version 1.7 · Schema: [schemas/ops.schema.json](../schemas/ops.schema.json)
 
 ### ops · state
 
@@ -230,6 +230,16 @@ Version 1.6 · Schema: [schemas/ops.schema.json](../schemas/ops.schema.json)
 | `compact` |  | integer – S3.8 Rest: Version von ops-input/cells/&lt;AGS&gt;.json, wenn die spaltenweise Datei für alle Gemeinden geschrieben ist |
 | `unwetter` |  | object – Seit 1.6 (11.12.2026, S-7): DWD-Warnungen der nächsten 12 Std., die abgestellte Fahrzeuge gefährden (lib/pulse-unwetter.js: Sturm ab Sturmböen, Glätte/Glatteis, Schnee ab markant, Gewitter ab unwetterartig), je Gemeinde mit Disposition: ags { AGS: \[\[art, text, beginn (ms), ende (ms), stufe 1–4\]\] }; at = Abruf. Fehlt, wenn in diesem Lauf keine Warnungen abgerufen wurden. |
 | `standzeit` |  | object – Seit 1.5 (11.12.2026, S-2): Standzeit-Prognose je Fahrzeug (lib/pulse-ops-standzeit.js, scripts/collect/standzeit.mjs). factors: Faktor je Standzeit-Klasse (Grenzen cls in Minuten; null = noch unter 100 nachgesehenen Fahrzeugen, dann 1), gelernt aus der Stichprobe je Lauf (bewegt nach 4 Std. ja/nein); eval je Horizont (h4, h12): n, p (mittlere Chance), moved (Anteil bewegt), brier, brierCity (nur Rate der Gemeinde, ohne Zelle und Faktor), better; null unter 200. Bewegung zählt auch bei Umsetzen oder Einsammeln durch den Anbieter. |
+
+### ops · competition
+
+Seit 1.7 (11.12.2026, S-9): Wettbewerb je Zelle (ops-input/wettbewerb/&lt;AGS&gt;.json, scripts/collect/wettbewerb.mjs). days: \[\[von, bis\] diese Woche, \[von, bis\] Woche davor\] (je bis zu 7 Ortstage), runs: Läufe je Woche; rows: \[zelle, anbieter, bestand (verfügbare Fahrzeuge im Mittel der Läufe), bestand_vorwoche, starts (Fahrtbeginne, unter 3 null), starts_vorwoche\]; ohne Autos, Zellen ab 1 Fahrzeug im Mittel, höchstens 400 je Gemeinde.
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) |
+| `ags` | ja | string (Muster `^\d{8}$`) |
+| `rows` | ja | array von array |
 
 ### ops · fleetIndex
 
@@ -748,7 +758,7 @@ Seit 1.3: Übersicht der Streckenverläufe je Stadt (Verbindungen, mit Verlauf, 
 
 ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV). oepnv/&lt;AGS&gt;.json (Stationen und Stunden einer Gemeinde), oepnv/live/&lt;AGS&gt;.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.
 
-Version 1.16 · Schema: [schemas/oepnv.schema.json](../schemas/oepnv.schema.json)
+Version 1.17 · Schema: [schemas/oepnv.schema.json](../schemas/oepnv.schema.json)
 
 ### oepnv · ags
 
@@ -773,6 +783,7 @@ Stationen einer Gemeinde mit Flotte (höchstens 300, nach Halten) und Halte je S
 | `jetzt` |  | object – Stationen, die in den letzten windowH Stunden gestört waren (ab minN Halten, mindestens 30 % ausgefallen oder verspätet oder 15 % ausgefallen); seit 1.3 |
 | `gebiet` |  | object / null – Seit 1.8 (19.11.2026): Geschäftsgebiet der Sharing-Anbieter – Zellen (≈ 280 × 250 m), in denen in den letzten days Tagen ein verfügbares Fahrzeug stand, plus ring Zellen Rand. outside = Station-IDs der Gemeinde außerhalb (sichtbar, aber kein Bedarf an Sharing-Fahrzeugen: Jetzt gestört, Stationsvorschläge, Disposition), names = bis zu 12 davon mit den meisten Halten. null bei unter 10 bedienten Zellen (dann zählt jede Station). |
 | `abschnitte` |  | object / null – Seit 1.16 (11.12.2026, ÖPNV-4): wo Verspätung entsteht (lib/pulse-oepnv-abschnitt.js). Zuwachs der gemeldeten Verspätung zwischen zwei aufeinanderfolgenden Halten einer Linie (höchstens 20 Min. auseinander), Halbwertszeit 7 Tage. tag: die 10 Abschnitte mit dem größten Zuwachs in Summe über den Tag, bands: dasselbe je Tageszeit-Band (0–6, 6–9, 9–12, 12–15, 15–19, 19–24 Uhr). Zeile: \[linie, art, von, nach, latVon, lonVon, latNach, lonNach, fahrten (abklingend), zuwachs_min (je Fahrt), summe_min\]; nur ab minN Fahrten und 0,3 Min. je Fahrt. null ohne Liste. |
+| `luecken` |  | object / null – Seit 1.17 (11.12.2026, ÖPNV-9): Taktlücken je Haltestelle (lib/pulse-oepnv-luecken.js). Je Tagesart (0 Mo–Fr, 1 Sa, 2 So; days: Fahrplantag je Art) Zeiten mit mehr als gapMin Minuten ohne Abfahrt zwischen 5 und 24 Uhr an Stationen mit tagsüber (7–19 Uhr) mindestens denseH Abfahrten je Stunde; rows: \[station, lat, lon, tagesart, von, bis (Minuten ab Mitternacht), dichte (Abfahrten je Stunde tagsüber), beobachtet (Sammler-Läufe in der Lücke), mit_sharing (Anteil dieser Läufe mit mindestens einem verfügbaren Fahrzeug in radiusM, ab minObs Läufen, sonst null), fahrzeuge (Mittel, ab minObs)\]; höchstens 80 Zeilen. |
 | `einschraenkungen` |  | object / null – Seit 1.15 (11.12.2026, ÖPNV-6): angekündigte Einschränkungen aus dem Fahrplan des Zwischenspeichers (lib/pulse-oepnv-einschr.js, 14 Tage ab gestern, nur Stationen mit Flotte). rows: \[linie, art, tag, fahrten, ueblich\] – Tage ab heute, an denen die Linie höchstens halb so oft fährt wie der Median der Tage derselben Art (Mo–Fr, Sa, So) im Fenster, üblich mindestens 8 Fahrten; höchstens 40, more = weitere. sev: \[linie, art, von, bis, fahrten\] für Linien mit „SEV“ oder „Ersatzverkehr“ im Namen. skipped: Tage ohne Vergleich (in der Gemeinde fahren die meisten Linien deutlich weniger, oder bundesweit mehr als dreimal so viele Linien wie üblich: Feiertag, Ferien, Fahrplanwechsel, Ende oder Lücke der Daten). Vergleich mit dem Median der übrigen Tage derselben Art; Fernverkehr zählt nicht. null ohne Fahrplan. |
 | `ankunft` |  | object / null – Seit 1.14 (11.12.2026, ÖPNV-2): Ankunfts-Prognose entlang der Fahrt (lib/pulse-oepnv-ankunft.js). Gelernt, wie sich die gemeldete Verspätung einer Fahrt bis zu späteren Halten ändert (Halbwertszeit 7 Tage), je Verkehrsart, Klasse der Verspätung jetzt (d0, Minuten-Grenzen) und Klasse des Abstands (dt, Minuten-Grenzen). rows: \[art, verspaetung (Klasse), abstand (Klasse), n (Paare, abklingend), mittel, p10, p50, p90 (Änderung in Minuten), quelle ('stadt' oder 'land' = alle Gemeinden, wenn die Gemeinde unter 30 Paaren hat)\]; hist je Zeile die Anteile der Änderungsklassen (Grenzen edges in Minuten). eval: Median gegen „Verspätung bleibt gleich“ an Halten seit dem letzten Lauf: n, maeMin, maeConstMin, band (Anteil in p10–p90), better (Fehler mindestens 2 % kleiner); null unter 200 Paaren. null ohne Tabelle. |
 | `abfahrt` |  | object / null – Seit 1.13 (11.12.2026, ÖPNV-1): Abfahrts-Prognose je Fahrt (lib/pulse-oepnv-abfahrt.js) – rechnet im Browser aus prognose.next, lines und rows; hier nur die Selbstprüfung und die Parameter. eval: Halte mit gemeldeter Verspätung seit dem jeweils letzten Lauf gegen die Prognose aus der Datei des vorigen Laufs, letzte days Tage: n, late (Anteil ≥ 5 Min.), p (mittlere Prognose), brier, brierCity (nur Stadtwert der Stunde), better (brier mindestens 2 % kleiner), maeMin (mittlere Abweichung der Minuten); null unter 200 Halten. k (Halte, zum Stadtmittel gezogen), stationExp (Gewicht der Haltestelle). |

@@ -161,6 +161,30 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   120.000 Abschnitte im Zwischenspeicher. In der Liste ab 15 Fahrten und 0,3 Min. je Fahrt.
 - Grenze: Meldet der Strom die Verspätung nur selten neu, landet der Zuwachs gesammelt auf dem Abschnitt der nächsten Meldung.
 
+## Taktlücken (`lib/pulse-oepnv-luecken.js`, seit 11.12.2026)
+
+- Tafel „Taktlücken“ im Reiter ÖPNV einer Stadt: dicht bediente Haltestellen (tagsüber 7–19 Uhr im Mittel mindestens 4 Abfahrten je Stunde) mit
+  mehr als 30 Minuten ohne Abfahrt zwischen 5 und 24 Uhr, je Tagesart (Mo–Fr, Sa, So), längste und dichteste zuerst. „Lückenfüller auf der
+  Karte“ zeichnet die Haltestellen auf die Live-Karte. Für Städte: wo fängt Sharing den Abend, die Nacht und das Wochenende auf? Arbeitsliste
+  11.12.2026, ÖPNV-9.
+- Fahrplan aus dem Zwischenspeicher (`lib/pulse-oepnv-plan.js`, nur Gemeinden mit Flotte): je Tagesart der erste Fahrplantag ab heute dieser Art,
+  der nicht bundesweit auffällig ist (wie bei den Einschränkungen). Bahnsteige mit gleichem Namen in der Gemeinde zählen als eine Station; hier
+  endende Fahrten zählen nicht als Abfahrt. Höchstens 80 Lücken je Stadt (Feld `luecken` in `oepnv/<AGS>.json`).
+- Sharing in der Lücke: jeder Sammler-Lauf, dessen Uhrzeit in einer Lücke der heutigen Tagesart liegt, zählt die verfügbaren Fahrzeuge in 300 m
+  (ohne gesperrte und reservierte, dazu buchbare Räder an Stationen ohne Fahrzeugliste). Gezeigt ab 3 Läufen: Anteil der Läufe mit mindestens
+  einem Fahrzeug und mittlere Zahl. Karte grün ab 50 %, rot darunter, grau unbeobachtet. Zustand 28 Tage im Zwischenspeicher
+  (`oepnv-luecken.json.gz`).
+
+## Meine Verbindungen (`lib/pulse-oepnv-meine.js`, seit 11.12.2026)
+
+- ☆ neben der Linie in der Abfahrtstafel merkt Station, Linie und Abfahrtszeit als Pendelstrecke; die Liste „Meine Verbindungen“ steht über der
+  Suche im Reiter ÖPNV (höchstens 10, nur in diesem Browser gespeichert, nichts geht an einen Server). Arbeitsliste 11.12.2026, ÖPNV-8.
+- Je Eintrag zwei Ampeln. Jetzt: die Abfahrt dieser Linie an der Station höchstens 30 Min. von der gemerkten Uhrzeit in der Live-Datei; mit
+  gemeldeter Verspätung unter 2 Min. „klappt“, unter 5 Min. „knapp“, sonst „wackelt“ (dazu die Chance aus der Ankunfts-Prognose), ohne Echtzeit
+  nach der Prognose je Fahrt. Morgen: Prognose je Fahrt zur gemerkten Uhrzeit, Chance auf ≥ 5 Min. Verspätung unter 15 % „klappt“, unter 30 %
+  „knapp“, sonst „wackelt“.
+- Benachrichtigung (Push) folgt später; dafür bräuchte es einen Dienst, der die gemerkten Strecken kennt.
+
 ## Wirkung auf Sharing (`ptEffect`)
 
 - Je Stunde zwischen 6 und 22 Uhr: Sharing-Fahrtbeginne ÷ Prognose des Vortags − 1. Je Gemeinde und Tag ein Wert: Mittel der gestörten Stunden minus Mittel der übrigen Stunden desselben Tages.

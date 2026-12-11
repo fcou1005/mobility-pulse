@@ -11,6 +11,7 @@ import * as AN from './pulse-oepnv-ankunft.js';
 import { HIT, MODEL, seriesColor, moreColor, ptCancelColor } from './tokens.js';
 import { t, dateFmt } from './i18n.js';
 import { findHtml, bindFind } from './oepnv-tafel.js';
+import { bindMeine } from './oepnv-meine.js';
 import { ZONE } from './pulse-zone.js';
 
 /** Zustand der Karte; web/oepnv.js setzt live und fleet vor setupMap */
@@ -57,7 +58,8 @@ export const KARTE_CSS = `#pt-prog .fv-bar{display:inline-block;height:.5rem;bac
 .pt-amp::before{content:'●';margin-right:4px}
 .pt-amp.ok::before{color:var(--ok)}
 .pt-amp.knapp::before{color:var(--warn)}
-.pt-amp.wackelt::before{color:var(--bad)}`;
+.pt-amp.wackelt::before{color:var(--bad)}
+.pt-save{border:0;background:none;color:var(--accent);cursor:pointer;font-size:1em;padding:0 2px;min-width:24px;min-height:24px}`;
 
 /** Abschnitte mit Verspätungszuwachs (11.12.2026, ÖPNV-4) als rote Linien; rows = abschnitte.tag bzw. bands[b], leer = entfernen @param {any[][]} rows */
 export function showSegs(rows) {
@@ -65,6 +67,14 @@ export function showSegs(rows) {
   const c = getComputedStyle(document.documentElement).getPropertyValue('--bad').trim() || HIT.miss, mx = Math.max(...rows.map(r => r[10]));
   for (const r of rows) L.polyline(/** @type {any} */ ([[r[4], r[5]], [r[6], r[7]]]), { color: c, weight: 3 + 5 * (r[10] / mx), opacity: 0.9 }).bindTooltip(`${r[0]}: ${r[2]} → ${r[3]}`).addTo(M.segs);
   M.map.fitBounds(/** @type {any} */ (rows.flatMap(r => [[r[4], r[5]], [r[6], r[7]]])), { padding: [30, 30], maxZoom: 15 }); return true;
+}
+/** Lückenfüller (11.12.2026, ÖPNV-9): Haltestellen mit Taktlücke, Farbe nach Sharing in der Lücke (grün ≥ 50 % der Läufe, rot darunter, grau unbeobachtet) @param {any[][]} rows */
+export function showGaps(rows) {
+  if (!M.map || typeof L === 'undefined') return false; M.gaps ||= L.layerGroup().addTo(M.map); M.gaps.clearLayers(); if (!rows?.length) return true;
+  const css = (/** @type {string} */ v, /** @type {string} */ fb) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb, seen = new Set();
+  for (const r of rows) { const k = `${r[1]},${r[2]}`; if (seen.has(k)) continue; seen.add(k); const c = r[8] == null ? HIT.none : r[8] >= 0.5 ? css('--ok', HIT.ok) : css('--bad', HIT.miss);
+    L.circleMarker([r[1], r[2]], { radius: 7, weight: 2, color: c, fillColor: c, fillOpacity: 0.5 }).bindTooltip(`${r[0]}: ${String(Math.floor(r[4] / 60)).padStart(2, '0')}:${String(r[4] % 60).padStart(2, '0')}–${String(Math.floor(r[5] / 60) % 24).padStart(2, '0')}:${String(r[5] % 60).padStart(2, '0')}`).addTo(M.gaps); }
+  M.map.fitBounds(/** @type {any} */ (rows.map(r => [r[1], r[2]])), { padding: [30, 30], maxZoom: 15 }); return true;
 }
 export function stopTimer() { if (M.timer) { clearInterval(M.timer); M.timer = 0; } }
 /** Tafel der Karte: Schalter, Legende, Kasten, Statuszeile */
@@ -78,6 +88,7 @@ export function mapPanel(ctx, name, live, lineRows = []) {
     <div class="pt-bar"><label><input type="checkbox" id="pt-paths"${M.showPaths ? ' checked' : ''}> ${t('pt.pathsToggle')}</label><label><input type="checkbox" id="pt-cancel"${M.showCancel ? ' checked' : ''}> ${t('pt.cancelToggle')}</label>${nPlan ? `<label><input type="checkbox" id="pt-plan"${M.showPlan ? ' checked' : ''}> ${t('pt.planToggle', { n: ctx.fmt(nPlan) })}</label>` : ''}<label><input type="checkbox" id="pt-share"${M.showShare ? ' checked' : ''}${M.fleet ? '' : ' disabled'}> ${t('pt.shareToggle')}</label></div>
     <div class="pt-legend" style="--x:${cc}"><span class="small muted">${t('pt.legDelay')}</span><span><i style="background:${HIT.ok}"></i>${t('pt.legOk')}</span><span><i style="background:${MODEL.blend}"></i>${t('pt.legLate2')}</span><span><i style="background:${HIT.miss}"></i>${t('pt.legLate5')}</span><span><i style="background:${HIT.none}"></i>${t('pt.legNone')}</span>${nPlan ? `<span><i class="plan" style="--c:${HIT.none}"></i>${t('pt.legPlan')}</span>` : ''}<span><i style="background:transparent;border:2px solid ${HIT.miss}"></i>${t('pt.legHotLate')}</span></div>
     <div class="pt-legend" style="--x:${cc};margin-top:var(--s2)"><span class="small muted">${t('pt.legCancelHead')}</span><span><b class="x" aria-hidden="true">×</b>${t('pt.legSkipStop')}</span><span><i class="ring"></i>${t('pt.legSkipVeh')}</span><span><i class="dash"></i>${t('pt.legCancel')}</span><span><i class="ring"></i>${t('pt.legHotSkip')}</span><span><i class="sq" style="background:${HIT.over}"></i>${t('pt.legShare')}</span></div>
+    <div id="pt-meine" aria-live="polite"></div>
     ${findHtml(ctx, live, lineRows)}
     <div id="pt-map" class="pt-map" role="application" aria-label="${ctx.esc(t('pt.mapTitle', { name }))}"></div><p class="small" id="pt-map-status" aria-live="polite"></p>
     <p class="small" id="pt-cancel-sum">${cancelSummary(ctx, live)}</p>
@@ -195,7 +206,7 @@ function drawShare() { if (!M.share) return; M.share.clearLayers(); if (M.showSh
 /** @param {any} ctx @param {HTMLElement} el @param {any[][]} rows @param {() => Promise<any>} reload */
 export function setupMap(ctx, el, rows, reload) {
   const box = /** @type {HTMLElement | null} */ (el.querySelector('#pt-map')); if (!box || typeof L === 'undefined') return;
-  M.map?.remove(); M.map = null; M.status = '';
+  M.map?.remove(); M.map = null; M.status = ''; M.segs = null; M.gaps = null; // Ebenen der alten Karte (Abschnitte, Lückenfüller) nicht weiterverwenden
   const still = reduced();
   M.map = L.map(box, { zoomControl: false, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still, preferCanvas: true });
   L.control.zoom({ zoomInTitle: t('common.zoomIn'), zoomOutTitle: t('common.zoomOut') }).addTo(M.map);
@@ -206,7 +217,8 @@ export function setupMap(ctx, el, rows, reload) {
   const far = () => { box.classList.toggle('pt-far', M.map.getZoom() < 13); box.classList.toggle('pt-near', M.map.getZoom() >= 15); }; M.map.on('zoomend', far);
   const pts = /** @type {any[]} */ ((rows || []).slice(0, 60).map(r => [r[2], r[3]]));
   if (pts.length) M.map.fitBounds(L.latLngBounds(pts).pad(0.05)); else M.map.setView([51.2, 10.4], 6);
-  const notes = () => { const a = el.querySelector('#pt-cancel-sum'), b = el.querySelector('#pt-paths-note'), nm = ctx.muniName?.(ctx.state.scope) || ctx.state.scope; if (a) a.innerHTML = cancelSummary(ctx, M.live); if (b) b.textContent = pathsNote(ctx, nm); };
+  const meine = bindMeine(ctx, el, () => M.live, () => M.city); // Meine Verbindungen (11.12.2026, ÖPNV-8)
+  const notes = () => { const a = el.querySelector('#pt-cancel-sum'), b = el.querySelector('#pt-paths-note'), nm = ctx.muniName?.(ctx.state.scope) || ctx.state.scope; if (a) a.innerHTML = cancelSummary(ctx, M.live); if (b) b.textContent = pathsNote(ctx, nm); meine(); };
   far(); rebuild(ctx); notes(); drawShare(); tick(ctx, el); stopTimer();
   el.querySelector('#pt-share')?.addEventListener('change', (e) => { M.showShare = /** @type {HTMLInputElement} */ (e.target).checked; drawShare(); tick(ctx, el); });
   el.querySelector('#pt-paths')?.addEventListener('change', (e) => { M.showPaths = /** @type {HTMLInputElement} */ (e.target).checked; rebuild(ctx); tick(ctx, el); });

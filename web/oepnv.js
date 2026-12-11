@@ -13,12 +13,21 @@ import * as Z from './pulse-zones.js';
 import { decodeFleet, ptCorrectionOf } from './pulse-ops.js';
 import { t, dateFmt, landName } from './i18n.js';
 import { putAnswer } from './answer.js';
-import { linesPanel, profilePanel, nowPanel, lastMilePanel, bindMehr, atStopsPanel, progPanel, einPanel, segPanel, bindSegs } from './oepnv-mehr.js';
-import { M, KARTE_CSS, mapPanel as mapPanelHtml, setupMap, stopTimer, showSegs } from './oepnv-karte.js';
+import { linesPanel, profilePanel, nowPanel, lastMilePanel, bindMehr, atStopsPanel, progPanel, einPanel, segPanel, bindSegs, luePanel, bindLue } from './oepnv-mehr.js';
+import { M, KARTE_CSS, mapPanel as mapPanelHtml, setupMap, stopTimer, showSegs, showGaps } from './oepnv-karte.js';
 import { LAND, ZONE } from './pulse-zone.js';
 
 const cache = new Map(), S = { run: 0, fleet: null, hub: null, rows: null };
 const load = (ctx, url, fresh = false) => { if (fresh || !cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
+// Häufigerer Abruf (11.12.2026, ÖPNV-5): ein eigener Lauf schreibt oepnv/live/ alle 5 Minuten in den Branch oepnv-live (scripts/oepnv-live.mjs).
+// Liegt der Datenstand im Branch data auf GitHub, nimmt die Seite je Stadt die neuere Datei; fehlt der Branch, wird er auf dieser Seite nicht mehr gefragt.
+const FAST = { off: false };
+const fastBase = (/** @type {string} */ D) => (!FAST.off && LAND === 'DE' && /^https:\/\/raw\.githubusercontent\.com\/[\w.-]+\/[\w.-]+\/data\/$/.test(D) ? D.replace(/\/data\/$/, '/oepnv-live/') : null);
+const loadLive = async (ctx, D, ags, q = '') => {
+  const F = fastBase(D), [a, b] = await Promise.all([load(ctx, `${D}oepnv/live/${ags}.json${q}`, true), F ? load(ctx, `${F}oepnv/live/${ags}.json${q}`, true) : null]);
+  if (F && !b && !(await load(ctx, `${F}oepnv/live/index.json`))) FAST.off = true;
+  return b?.at > (a?.at ?? 0) ? b : a;
+};
 const pct = (ctx, x, d = 0) => (x == null || !Number.isFinite(x) ? '–' : `${ctx.fmt(x * 100, d)} %`);
 const osm = (lat, lon, text) => `<a href="https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=17/${lat.toFixed(5)}/${lon.toFixed(5)}" target="_blank" rel="noopener">${text}</a>`;
 const dayTxt = (d) => (d ? dateFmt({ weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : '');
@@ -44,7 +53,7 @@ export async function renderOepnv(el, ctx) {
   // Länder ohne Feed (land.json features.oepnv, seit 1.12.2026): gar nicht erst abrufen (vorher je Aufruf zwei 404)
   const noFeed = LAND !== 'DE' && ctx.state.landMeta?.features?.oepnv === false;
   const [idx, wirk] = noFeed ? [null, null] : await Promise.all(['oepnv/index.json', 'oepnv/wirkung.json'].map(x => load(ctx, D + x)));
-  const [doc, live, abs, fleetDoc, zIdx, ver, fcDoc, wege] = city ? await Promise.all([load(ctx, `${D}oepnv/${ags}.json`), load(ctx, `${D}oepnv/live/${ags}.json`, true), load(ctx, `${D}abstell/${ags}.json`), load(ctx, `${D}ops-input/fleet/${ags}.json`), load(ctx, `${D}zones/index.json`), load(ctx, `${D}versorgung/${ags}.json`), load(ctx, `${D}forecast/dispo.json`), load(ctx, `${D}wege/${ags}.json`)]) : [null, null, null, null, null, null, null, null];
+  const [doc, live, abs, fleetDoc, zIdx, ver, fcDoc, wege] = city ? await Promise.all([load(ctx, `${D}oepnv/${ags}.json`), loadLive(ctx, D, ags), load(ctx, `${D}abstell/${ags}.json`), load(ctx, `${D}ops-input/fleet/${ags}.json`), load(ctx, `${D}zones/index.json`), load(ctx, `${D}versorgung/${ags}.json`), load(ctx, `${D}forecast/dispo.json`), load(ctx, `${D}wege/${ags}.json`)]) : [null, null, null, null, null, null, null, null];
   if (run !== S.run) return;
   // Länder ohne offenen Echtzeit-Feed (lib/pulse-land.js OEPNV_LAND): kein Index – statt „füllt sich mit dem nächsten Lauf“ sagen, warum es leer bleibt (30.11.2026)
   if (LAND !== 'DE' && !idx) { el.innerHTML = `<div class="panel"><div class="empty">${t('pt.noFeedLand', { land: ctx.esc(landName()) })}</div></div>`; return; }
@@ -125,11 +134,11 @@ export async function renderOepnv(el, ctx) {
   const cityList = !city ? `<div class="panel"><div class="panel-head"><div><h2>${t('pt.listTitle')}</h2><div class="sub">${t('pt.listSub')}</div></div></div>${idx?.cities && Object.keys(idx.cities).length ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.listTitle'))}"><table><thead><tr><th>${t('pt.city')}</th><th class="n">${t('pt.colStops')}</th><th class="n">${t('pt.colOk')}</th><th class="n">${t('pt.colSkip')}</th><th class="n">${t('pt.colLate')}</th><th class="n">${t('pt.kLive')}</th></tr></thead><tbody>
     ${Object.entries(idx.cities).sort((a, b) => b[1][1] - a[1][1]).slice(0, 40).map(([a, r]) => `<tr><td><button type="button" class="chip" data-ags="${a}">${ctx.esc(ctx.muniName(a))}</button></td><td class="n">${f(r[1])}</td><td class="n">${pct(ctx, r[1] ? (r[1] - r[2] - r[3]) / r[1] : null)}</td><td class="n">${pct(ctx, r[1] ? r[2] / r[1] : null, 1)}</td><td class="n">${pct(ctx, r[1] ? r[3] / r[1] : null, 1)}</td><td class="n">${f(r[4])}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${t('pt.listEmpty')}</div>`}</div>` : '';
 
-  el.innerHTML = `${mapPanel}${gebietNote}${city ? nowPanel(ctx, doc, name, hints, mine, fcDoc ? ptCorrectionOf(fcDoc, ags) : null) : ''}${city ? progPanel(ctx, doc, name, fcDoc) : ''}${city ? einPanel(ctx, doc, name) : ''}${city ? segPanel(ctx, doc, name) : ''}${city ? atStopsPanel(ctx, doc, live, M.fleet, name) : ''}${cityList}${dash}${stPanel}${city ? linesPanel(ctx, doc, days) : ''}${effPanel}${city ? profilePanel(ctx, doc, name) : ''}${city ? lastMilePanel(ctx, ver, name) : ''}${hubPanel}<p class="muted small">${t('pt.source', { attr: ctx.esc(doc?.attribution || idx?.attribution || NZ.NETZ_ATTRIBUTION) })}</p>`;
+  el.innerHTML = `${mapPanel}${gebietNote}${city ? nowPanel(ctx, doc, name, hints, mine, fcDoc ? ptCorrectionOf(fcDoc, ags) : null) : ''}${city ? progPanel(ctx, doc, name, fcDoc) : ''}${city ? einPanel(ctx, doc, name) : ''}${city ? segPanel(ctx, doc, name) : ''}${city ? luePanel(ctx, doc, name) : ''}${city ? atStopsPanel(ctx, doc, live, M.fleet, name) : ''}${cityList}${dash}${stPanel}${city ? linesPanel(ctx, doc, days) : ''}${effPanel}${city ? profilePanel(ctx, doc, name) : ''}${city ? lastMilePanel(ctx, ver, name) : ''}${hubPanel}<p class="muted small">${t('pt.source', { attr: ctx.esc(doc?.attribution || idx?.attribution || NZ.NETZ_ATTRIBUTION) })}</p>`;
   for (const b of el.querySelectorAll('button[data-ags]')) b.addEventListener('click', () => { const sel = /** @type {HTMLSelectElement | null} */ (document.querySelector('#sel-scope')); if (sel) { sel.value = /** @type {HTMLElement} */ (b).dataset.ags || ''; sel.dispatchEvent(new Event('change', { bubbles: true })); } });
   el.querySelector('#pt-st-csv')?.addEventListener('click', () => download(`oepnv_stationen_${ags}.csv`, ['station;name;lat;lon;halte_je_tag;ausgefallen_anteil;verspaetet_anteil;verspaetung_min;im_geschaeftsgebiet', ...(S.rows || []).map(r => [r[0], `"${String(r[1]).replace(/"/g, '""')}"`, csvNum(r[2], 5), csvNum(r[3], 5), csvNum(r[4] / days), csvNum(r[5] / r[4], 3), csvNum(r[6] / r[4], 3), csvNum(r[7]), GF.on ? (GF.keepId(r[0]) ? 1 : 0) : ''].join(';'))].join('\n') + '\n'));
   el.querySelector('#pt-hub-csv')?.addEventListener('click', () => S.hub && download(`sharing_stationen_${ags}.csv`, ['rang;station;name;lat;lon;halte_je_tag;gestoert_anteil;fahrtenden_150m;fahrzeuge_jetzt_150m;punkte', ...S.hub.rows.map((x, i) => [i + 1, x.id, `"${String(x.name).replace(/"/g, '""')}"`, csvNum(x.lat, 5), csvNum(x.lon, 5), csvNum(x.perDay), csvNum(x.stoer, 3), x.ends, x.vehicles, csvNum(x.score, 3)].join(';'))].join('\n') + '\n'));
-  bindMehr(el, doc, ags, days, download, hints, ver); if (city) bindSegs(ctx, el, doc, showSegs);
+  bindMehr(el, doc, ags, days, download, hints, ver); if (city) { bindSegs(ctx, el, doc, showSegs); bindLue(ctx, el, doc, showGaps); }
   M.city = city ? doc : null; // Abfahrts-Prognose (11.12.2026): Stadtdatei für Tafel und Linie
-  if (city && live) setupMap(ctx, el, R, () => load(ctx, `${D}oepnv/live/${ags}.json?t=${Math.floor(Date.now() / 60000)}`, true));
+  if (city && live) setupMap(ctx, el, R, () => loadLive(ctx, D, ags, `?t=${Math.floor(Date.now() / 60000)}`));
 }

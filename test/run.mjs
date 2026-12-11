@@ -503,6 +503,13 @@ assert(ev5.runs.slice(-1)[0][2] === 0 && ev5.gapHours.length >= 1 && h5.f.slice(
       && stj.phases.some(([n]) => n === 'gebiet'),
       `S3.8 Rest: latest-core.json (${core.sources.length} Quellen, ohne groups), ops-input/cells und ops-input/area für ${a0}, Phase „gebiet“`);
   }
+  // Wettbewerb je Zelle (11.12.2026, S-9): je Gemeinde mit Bestand eine Datei, Woche ohne Vorwoche
+  {
+    const oi = JSON.parse(await readFile('test/out/ops-input/index.json', 'utf8')), a0 = oi.ags?.[0], f = `test/out/ops-input/wettbewerb/${a0}.json`;
+    const w = a0 && existsSync(f) ? JSON.parse(await readFile(f, 'utf8')) : null;
+    assert(w?.ags === a0 && w.rows.length > 0 && w.rows.every((/** @type {any[]} */ r) => r.length === 6 && r[3] === null && (r[4] === null || r[4] >= 3)) && w.runs[0] > 0 && w.runs[1] === 0,
+      `S-9: ops-input/wettbewerb/${a0}.json (${w?.rows.length ?? 0} Zeilen, ${w?.runs?.[0] ?? 0} Läufe, Vorwoche leer, Fahrtbeginne unter 3 als null)`);
+  }
   assert(!lic.includes('Einzelne Fahrzeuge oder Fahrten werden nicht veröffentlicht') && lic.includes('## Live-Bestand und Momentaufnahmen') && /nicht als gemeinfrei/.test(lic), 'DATA-LICENSE.md: Live-Bestand benannt, Quellen ohne Lizenz nicht als CC0');
 }
 // Goldene Tage (P3): Rohstände nur privat im Cache, je Lauf eine Zeile, gesalzene Kennungen

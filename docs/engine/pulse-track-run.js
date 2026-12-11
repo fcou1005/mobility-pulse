@@ -85,6 +85,8 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
   const cells = new Map();
   // Zellen (Nachfrage-Modell der Disposition, alle Arten zusammen) ohne Autos: stationsgebundene Autos stünden als Dauer-Bestand in den Zellen
   const CELL = (ags, cell, ty) => { if (gap || ty === 'car') return voidC; if (!cells.has(ags)) cells.set(ags, new Map()); const m = cells.get(ags); if (!m.has(cell)) m.set(cell, new Array(CELL_FULL).fill(0)); return m.get(cell); };
+  // Wettbewerb je Zelle (11.12.2026, S-9): [präsent, Fahrtbeginne] je Gemeinde, Zelle und Anbieter, ohne Autos (scripts/collect/wettbewerb.mjs)
+  const cellOps = new Map(), COP = (/** @type {string} */ ags, /** @type {string} */ cell, /** @type {string} */ op, /** @type {string} */ ty) => { if (gap || ty === 'car') return null; const k = `${ags}|${cell}|${op}`; let a = cellOps.get(k); if (!a) cellOps.set(k, a = [0, 0]); return a; };
   const band = bandOf(hour);
   const flows = new Map(); // Start-Ziel-Ströme (nur stabile Kennungen), siehe oben
   const est = { s: {}, e: {}, vs: {}, ve: {}, vsLate: [] }; // Zählungen je Zelle für die Schätzung (siehe oben), keine Paare
@@ -164,6 +166,7 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
     const c = CELL(v.ags, cell, ty);
     if (!v.disabled && !v.reserved) {
       c[2]++; c[10 + band]++; // präsent (verfügbar)
+      { const cp = COP(v.ags, cell, v.operator, ty); if (cp) cp[0]++; }
       if (sgrid.size) { const bk = `${v.operator}|${v.ags}`; const sb = stBound.get(bk) || [0, 0]; sb[0]++; if (nearStation(v.operator, v.lat, v.lon)) sb[1]++; stBound.set(bk, sb); }
     }
     if (dtMin) { const hh = H(v.operator, v.ags, ty); hh.vminTot[hour] += dtMin; if (!v.disabled && !v.reserved) hh.vmin[hour] += dtMin; }
@@ -280,7 +283,7 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
       const v = kmh(m);
       if (v > RU.tripMaxKmh) { L('fast', m.key, { dist: m.dist }); h.fast[hour]++; arrivals.push({ op: m.op, ty: m.ty, ags: m.ags, lat: m.lat, lon: m.lon, src: m.src, bat: m.babs }); continue; }
       if (m.dist < SHORT_TRIP_M && !(m.pbat != null && m.bat != null && m.bat < m.pbat)) { L('slow', m.key, { dist: m.dist }); h.slow[hour]++; continue; }
-      L('move', m.key, { dist: m.dist, dur: dt }); if (NX && !gapEst) SPAN(m.ty, 0, dt); /* A3: Versatz zwischen zwei Läufen, Dauer in [0, Laufabstand) */ H(m.op, m.agsOld, m.ty).start[hour]++; const co = CELL(m.agsOld, m.cellOld, m.ty); co[0]++; co[4 + band]++;
+      L('move', m.key, { dist: m.dist, dur: dt }); if (NX && !gapEst) SPAN(m.ty, 0, dt); /* A3: Versatz zwischen zwei Läufen, Dauer in [0, Laufabstand) */ H(m.op, m.agsOld, m.ty).start[hour]++; const co = CELL(m.agsOld, m.cellOld, m.ty); co[0]++; co[4 + band]++; { const cs = COP(m.agsOld, m.cellOld, m.op, m.ty); if (cs) cs[1]++; }
       h.end[hour]++; m.c[1]++; m.c[16 + band]++;
       if (!gapEst) { h.tripDistSum += m.dist; h.tripDistN++; h.tripDurSum += dt; h.tripDurN++; } // Dauer ≤ dt (Obergrenze); nach geschätzter Lücke ohne Dauer
       FLOW(m.agsOld, m.op, m.ty, m.cellOld, cellOf(m.lat, m.lon), dt, m.dist, m.ags, now);
@@ -549,7 +552,7 @@ export function trackRun(prev, { vehicles, stations, sourceRecs, now, tz = ZONE,
   if (!first && !gap) for (const [list, o] of /** @type {[any[], any][]} */ ([[estS, est.s], [estE, est.e]])) for (const [ref, op, ty, ags, cell, src] of list) if (!ref?.inGroup && !glitch.has(CS(src))) EST(o, `${op}|${ty}`, `${ags}|${cell}`);
   // S6.3: Lauf mit Angebot je Zelle und Band (mindestens ein verfügbares Fahrzeug in diesem Lauf; cells gilt nur für diesen Lauf)
   if (!gap && band >= 0) for (const m of cells.values()) for (const c of m.values()) if (c[2] > 0) c[CELL_SUPPLY + band] = 1;
-  return { state, first, dt, gap, hourly, cells, idle, idleCens, idleLong, idleUnusable, srcModes, day, hour, groups, flows, est, carTrips, ...(NX ? { modeChanges, gapEstimated: gapEst, durSpans } : {}) };
+  return { state, first, dt, gap, hourly, cells, cellOps, idle, idleCens, idleLong, idleUnusable, srcModes, day, hour, groups, flows, est, carTrips, ...(NX ? { modeChanges, gapEstimated: gapEst, durSpans } : {}) };
 }
 
 // Ab 4 Fahrzeugen (Nutzerwunsch 01.11.2026, bisher 5): kleinere Transporter-Ausbringungen werden sichtbar

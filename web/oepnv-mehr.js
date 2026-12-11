@@ -75,6 +75,30 @@ export function bindSegs(ctx, el, doc, show) {
   sel.addEventListener('change', () => { out.innerHTML = segTable(ctx, rows()); });
   btn?.addEventListener('click', () => { if (show(rows())) document.querySelector('#pt-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 }
+/** Taktlücken (11.12.2026, ÖPNV-9): dicht bediente Haltestellen mit über 30 Min. ohne Abfahrt, Sharing in der Lücke; Karte „Lückenfüller“ @param {any} ctx @param {any} doc @param {string} name */
+export function luePanel(ctx, doc, name) {
+  const G = doc?.luecken; if (!G) return '';
+  const dd = (/** @type {string|null} */ d) => (d ? dateFmt({ weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : '–');
+  const opts = [0, 1, 2].filter(k => G.rows.some((/** @type {any[]} */ r) => r[3] === k)).map(k => `<option value="${k}">${t(`pt.lueKind${k}`)} (${dd(G.days?.[k])})</option>`).join('');
+  return `<div class="panel" id="pt-lue-panel"><div class="panel-head"><div><h2>${t('pt.lueTitle', { name })}</h2><div class="sub">${t('pt.lueSub', { g: G.gapMin, d: G.denseH })}</div></div></div>
+    <p class="small"><label>${t('pt.lueWhen')} <select id="pt-lue-kind">${opts}</select></label> <button class="chip" type="button" id="pt-lue-map">${t('pt.lueMap')}</button></p><div id="pt-lue-out">${lueTable(ctx, G, Number(G.rows[0]?.[3] ?? 0))}</div>
+    <p class="muted small">${t('pt.lueNote', { r: G.radiusM, n: G.minObs })}</p></div>`;
+}
+const hm = (/** @type {number} */ m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+/** @param {any} ctx @param {any} G @param {number} kind */
+function lueTable(ctx, G, kind) {
+  const f = ctx.fmt, rows = G.rows.filter((/** @type {any[]} */ r) => r[3] === kind).slice(0, 20); if (!rows.length) return `<p class="small">${t('pt.lueNone')}</p>`;
+  const sh = (/** @type {any[]} */ r) => (r[8] == null ? `<span class="muted">${t('pt.lueObs', { n: f(r[7]) })}</span>` : `${f(Math.round(r[8] * 100))} % · ⌀ ${f(r[9], 1)}`);
+  return `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.lueTitle', { name: '' }))}"><table><thead><tr><th>${t('pt.colStation')}</th><th>${t('pt.lueGap')}</th><th class="n">${t('pt.lueDense')}</th><th class="n">${t('pt.lueShare')}</th></tr></thead><tbody>
+    ${rows.map((/** @type {any[]} */ r) => `<tr><td>${ctx.esc(r[0])}</td><td>${hm(r[4])}–${hm(r[5])} (${f(r[5] - r[4])} min)</td><td class="n">${f(r[6], 1)}</td><td class="n">${sh(r)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+/** Tagesart und Knopf „Auf der Karte“ @param {any} ctx @param {HTMLElement} el @param {any} doc @param {(rows: any[][]) => boolean} show */
+export function bindLue(ctx, el, doc, show) {
+  const G = doc?.luecken, sel = /** @type {HTMLSelectElement|null} */ (el.querySelector('#pt-lue-kind')), out = el.querySelector('#pt-lue-out'), btn = el.querySelector('#pt-lue-map'); if (!G || !sel || !out) return;
+  const rows = () => G.rows.filter((/** @type {any[]} */ r) => r[3] === Number(sel.value));
+  sel.addEventListener('change', () => { out.innerHTML = lueTable(ctx, G, Number(sel.value)); });
+  btn?.addEventListener('click', () => { if (show(rows())) document.querySelector('#pt-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+}
 /** Angekündigte Einschränkungen (11.12.2026, ÖPNV-6): Linien mit deutlich weniger Fahrten laut Fahrplan, Ersatzverkehr @param {any} ctx @param {any} doc @param {string} name */
 export function einPanel(ctx, doc, name) {
   const E = doc?.einschraenkungen, f = ctx.fmt, dd = (/** @type {string} */ d) => dateFmt({ weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));

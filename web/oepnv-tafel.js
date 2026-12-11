@@ -8,6 +8,7 @@ import * as AS from './pulse-oepnv-anschluss.js';
 import * as AU from './pulse-oepnv-ausweich.js';
 import { t, dateFmt } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
+import { saveBtn } from './oepnv-meine.js';
 
 const tm = (/** @type {number} */ ms) => dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms));
 const LINE_PREFIX = () => t('pt.findLinePrefix');
@@ -50,8 +51,8 @@ function boardHtml(ctx, live, name, city = null) {
   if (!dep.length) return `<p class="small">${t('pt.boardNone', { name: ctx.esc(name) })}</p>`;
   const late = (/** @type {{ verspaetung_s: number|null, plan?: boolean }} */ d) => { const s = d.verspaetung_s; return d.plan ? t('pt.planShort') : s == null ? t('pt.noDelay') : s >= 60 ? `+${ctx.fmt(Math.round(s / 60))} min` : t('pt.onTime'); };
   return `<h3>${t('pt.boardTitle', { name: ctx.esc(name) })}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.boardTitle', { name }))}"><table><thead><tr><th>${t('pt.colTime')}</th><th>${t('pt.colLine')}</th><th>${t('pt.colDest')}</th><th class="n">${t('pt.colDelay')}</th>${M ? `<th class="n" title="${ctx.esc(t('pt.colProgTip'))}">${t('pt.colProg')}</th>` : ''}</tr></thead><tbody>
-    ${dep.map(d => `<tr><td>${tm(d.at)}</td><td>${ctx.esc(d.linie || t('pt.noLine'))}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}</td>${M ? `<td class="n">${progOf(ctx, d, M, city, name)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
-    <p class="muted small">${t('pt.boardNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}${city?.ankunft ? ` ${t('pt.boardArrNote')}${arrEvalNote(ctx, city)}` : ''}` : ''}</p>`;
+    ${dep.map(d => `<tr><td>${tm(d.at)}</td><td>${ctx.esc(d.linie || t('pt.noLine'))}${d.endet ? '' : ` ${saveBtn(ctx, name, d)}`}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}</td>${M ? `<td class="n">${progOf(ctx, d, M, city, name)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+    <p class="muted small">${t('pt.boardNote')} ${t('pt.mySaveNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}${city?.ankunft ? ` ${t('pt.boardArrNote')}${arrEvalNote(ctx, city)}` : ''}` : ''}</p>`;
 }
 
 /** Ausweich-Empfehlung (11.12.2026, ÖPNV-7): verspätete (≥ 10 Min.) und ausgefallene Fahrten der nächsten Stunde mit Sharing im Umkreis @param {any} ctx @param {any} live @param {any} st @param {any[]|null} fleet */
@@ -110,7 +111,10 @@ function lineHtml(ctx, live, line, fleet, city = null) {
 export function bindFind(ctx, el, liveOf, fleetOf, cb, cityOf = () => null) {
   const inp = /** @type {HTMLInputElement | null} */ (el.querySelector('#pt-find')), out = el.querySelector('#pt-find-out'), clr = /** @type {HTMLElement | null} */ (el.querySelector('#pt-find-clear'));
   if (!inp || !out) return;
+  // gleiche Eingabe nicht neu zeichnen: Enter und das spätere change beim Verlassen des Feldes (Tippen auf ☆) ersetzten sonst die Tafel unter dem Finger
+  let last = /** @type {string|null} */ (null);
   const show = (/** @type {string} */ v) => {
+    if (v === last) return; last = v;
     const live = liveOf(), q = v.trim(), pre = `${LINE_PREFIX()} `;
     if (!q) { out.innerHTML = ''; cb.onLine(null); cb.onStation(null); if (clr) clr.hidden = true; return; }
     const ix = TF.searchIndex(live), ln = q.startsWith(pre) ? q.slice(pre.length) : (ix.lines.find(l => l.name.toLowerCase() === q.toLowerCase())?.name ?? null);

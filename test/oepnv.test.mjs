@@ -110,6 +110,12 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   const lr = NZ.liveRows(tr, ix);
   assert(tr[0][5] === 'Uni' && tr[0][6].join() === '0,1,2' && lr.names.join() === 'Hauptbahnhof,Stadtmitte,Uni' && lr.trips[0][6].join() === '0,1,2' && lr.trips[1][6].join() === '0,2' && lr.trips[1][5] === 'Uni',
     `Ziel ohne Fahrtziel im Fahrplan = letzter Halt im Strom; Stationen je Punkt als Index in die Namen der Datei (${JSON.stringify(lr.names)})`);
+  // Häufigerer Abruf (11.12.2026, ÖPNV-5, scripts/oepnv-live.mjs): dieselben Live-Zeilen wie die Phase oepnv, eigene Dateien je Gemeinde und index.json
+  { const { liveFiles } = await import('../scripts/oepnv-live.mjs'), os = await import('node:os'), fsp = await import('node:fs/promises'), out = await fsp.mkdtemp(`${os.tmpdir()}/mp-live-`);
+    const res = await liveFiles(feed, ix, { out, at: now }), L = JSON.parse(await fsp.readFile(`${out}/oepnv/live/08111000.json`, 'utf8')), I = JSON.parse(await fsp.readFile(`${out}/oepnv/live/index.json`, 'utf8'));
+    assert(res.files === 1 && L.at === now && L.fast === true && JSON.stringify(L.trips) === JSON.stringify(lr.trips) && L.names.join() === lr.names.join() && I.cities['08111000'] === 2 && I.everyMin === 5,
+      `ÖPNV-5: schneller Lauf schreibt oepnv/live/<AGS>.json wie der Sammler (${res.files} Gemeinde, ${res.vehicles} Fahrzeuge) und index.json`);
+    await fsp.rm(out, { recursive: true, force: true }); }
   { const P2 = NZ.pathCollector(lk, ix, now, { routeOf: (id) => (id === 'a' ? ['U6', 400, 'Uni über Stadtmitte'] : null) }); OE.ptCounts(feed, OE.stopLookup(ix), now, { onTrip: P2.onTrip });
     assert(P2.result().by.get('08111000')[0][5] === 'Uni über Stadtmitte', 'Ziel aus der Fahrten-Tabelle (trip_headsign) geht vor'); }
   assert(pr.canceled === 3 && cd.rows.length === 1 && cd.rows[0][0] === null && cd.rows[0][2].join() === '48.7842,9.1822,-600,48.776,9.173,300' && cd.lines.map(l => l.join(':')).join() === 'Stadtbus 42:bus:1:1,U6:ubahn:1:1,:sonst:1:0' && NZ.cancelDoc(undefined) === null,

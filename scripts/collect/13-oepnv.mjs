@@ -16,6 +16,7 @@ import * as AB from '../../lib/pulse-oepnv-abfahrt.js';
 import * as AN from '../../lib/pulse-oepnv-ankunft.js';
 import * as EI from '../../lib/pulse-oepnv-einschr.js';
 import * as SG from '../../lib/pulse-oepnv-abschnitt.js';
+import { lueRun } from './luecken.mjs';
 import { wxLookup } from '../../lib/pulse-forecast-select.js';
 import { Readable, pipeline } from 'node:stream';
 import { StringDecoder } from 'node:string_decoder';
@@ -181,6 +182,8 @@ export async function run(ctx) {
         const segN = SG.mergeSeg(segSt, segCol.result(), now), segIx = { idx: new Map(ix.st.id.map((/** @type {string} */ id, /** @type {number} */ q) => [id, q])), st: ix.st }; let segDocs = 0; if (segFile) await writeFile(segFile, gzipSync(JSON.stringify(segSt)));
         // Angekündigte Einschränkungen (11.12.2026, ÖPNV-6): Fahrten je Gemeinde, Linie und Tag aus dem Fahrplan des Zwischenspeichers
         let einC = null, einNat = new Set(); try { einC = plan ? EI.planDayCounts(plan.P, (q) => ix.ags[ix.st.a[q]]) : null; if (einC) einNat = EI.einNational(einC, plan.P.day0); } catch (e) { log(`ÖPNV-Einschränkungen: ${e.message}`); }
+        // Taktlücken je Haltestelle (11.12.2026, ÖPNV-9): Lücken aus dem Fahrplan, Sharing in der Lücke aus diesem Lauf
+        const lueOf = await lueRun(ctx, { plan, ix, skip: einNat, now, sfx }).catch((e) => { log(`ÖPNV-Taktlücken: ${e.message}`); return () => null; });
         const cities = {}; let files = 0, vehicles = 0;
         for (const [ags, qs] of byAgs) {
           const rows = NZ.stationRows(ix, qs, totals), hours = NZ.hoursOf(hist, ags, days8), trips = pr.by.get(ags) || [];
@@ -194,7 +197,7 @@ export async function run(ctx) {
           const abschnitte = segFile ? SG.segDoc(segSt, ags, segIx) : null; if (abschnitte) segDocs++;
           const einschraenkungen = einC ? EI.einschraenkungen(einC.get(ags), plan.P.day0, today, einNat) : null; if (einschraenkungen?.rows.length || einschraenkungen?.sev.length) einN++;
           const aN = CX.ptArea(hist.get(dNow), ags); if (aN && aN.n[hNow] >= NZ.NETZ.minHourN) ptNow[ags] = { day: dNow, hour: hNow, n: aN.n[hNow], skip: aN.skip[hNow] || 0, late: aN.late[hNow] || 0, flag: aN.flag[hNow] ? 1 : 0 }; // Alarm: nur Haltestellen im Gebiet
-          await writeFile(path.join(dir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, halfLifeDays: NZ.NETZ.halfLifeDays, days: Math.round(NZ.netzDays(st, now) * 100) / 100, stations: qs.length, fields: NZ.STATION_FIELDS, rows, hours, abfahrt: { eval: AB.abfSummary(st.abf.days[ags]), k: AB.ABF.k, stationExp: AB.ABF.stationExp }, ankunft, einschraenkungen, abschnitte, lines: { fields: LN.LINE_FIELDS, rows: lr }, profile, jetzt: { windowH: LN.JETZT.windowH, minN: LN.JETZT.minN, fields: LN.JETZT_FIELDS, rows: hot.get(ags) || [] }, prognose, gebiet })));
+          await writeFile(path.join(dir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, halfLifeDays: NZ.NETZ.halfLifeDays, days: Math.round(NZ.netzDays(st, now) * 100) / 100, stations: qs.length, fields: NZ.STATION_FIELDS, rows, hours, abfahrt: { eval: AB.abfSummary(st.abf.days[ags]), k: AB.ABF.k, stationExp: AB.ABF.stationExp }, ankunft, einschraenkungen, abschnitte, luecken: lueOf(ags), lines: { fields: LN.LINE_FIELDS, rows: lr }, profile, jetzt: { windowH: LN.JETZT.windowH, minN: LN.JETZT.minN, fields: LN.JETZT_FIELDS, rows: hot.get(ags) || [] }, prognose, gebiet })));
           await writeFile(path.join(liveDir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, aheadMin: NZ.NETZ.aheadMin, license: ptLic, attribution: ptAttr, fields: NZ.LIVE_FIELDS, ...NZ.liveRows(trips, ix), ausfall: NZ.cancelDoc(pr.cancel.get(ags)) })));
           const td = hours.days.at(-1) === today ? hours.days.length - 1 : -1, sum = (a) => (td < 0 ? 0 : a[td].reduce((x, y) => x + y, 0));
           const nPlan = trips.filter(r => r[7] === 'fahrplan').length; cities[ags] = [rows.length, sum(hours.n), sum(hours.skip), sum(hours.late), trips.length - nPlan, nPlan]; files++; vehicles += trips.length;
