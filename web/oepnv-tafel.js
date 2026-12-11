@@ -5,6 +5,7 @@ import * as TF from './pulse-oepnv-tafel.js';
 import * as AB from './pulse-oepnv-abfahrt.js';
 import * as AN from './pulse-oepnv-ankunft.js';
 import * as AS from './pulse-oepnv-anschluss.js';
+import * as AU from './pulse-oepnv-ausweich.js';
 import { t, dateFmt } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
 
@@ -53,6 +54,13 @@ function boardHtml(ctx, live, name, city = null) {
     <p class="muted small">${t('pt.boardNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}${city?.ankunft ? ` ${t('pt.boardArrNote')}${arrEvalNote(ctx, city)}` : ''}` : ''}</p>`;
 }
 
+/** Ausweich-Empfehlung (11.12.2026, ÖPNV-7): verspätete (≥ 10 Min.) und ausgefallene Fahrten der nächsten Stunde mit Sharing im Umkreis @param {any} ctx @param {any} live @param {any} st @param {any[]|null} fleet */
+function ausHtml(ctx, live, st, fleet) {
+  if (!fleet || !st) return ''; const A = AU.alternatives(live, st, fleet, Date.now()); if (!A.items.length) return '';
+  const f = ctx.fmt, types = Object.entries(A.near.by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${t(`type.${k}`)} ${f(n)}`).join(', ');
+  const li = A.items.map(x => `<li><b>${tm(x.at)}</b> ${ctx.esc(x.linie || t('pt.noLine'))}${x.ziel ? ` → ${ctx.esc(x.ziel)}` : ''}: ${x.cancelled ? t('pt.ausCancel') : t('pt.ausLate', { m: f(x.delayMin) })}${x.hops.length ? ` – ${x.hops.map(h => t(h.busAt ? 'pt.ausHop' : 'pt.ausHopNoBus', { min: f(h.min), name: ctx.esc(h.name || t('pt.ausNextStop')), bus: h.busAt ? tm(h.busAt) : '' })).join('; ')}` : ''}</li>`).join('');
+  return `<h3>${t('pt.ausTitle')}</h3><p class="small">${t('pt.ausLead', { n: f(A.near.n), r: AU.AUS.radiusM, types, best: t(`type.${A.near.best}`) })}</p><ul class="small">${li}</ul><p class="muted small">${t('pt.ausNote', { detour: f(AU.AUS.detour, 2), unlock: f(AU.AUS.unlockMin) })}</p>`;
+}
 /** Anschluss-Ampel (11.12.2026, ÖPNV-3): Auswahl der Ankunft und der Umstiegszeit; Liste in #pt-ans-out (ansList) @param {any} ctx @param {any} live @param {string} name */
 function ansHtml(ctx, live, name) {
   const now = Date.now(), arr = TF.departures(live, name, now, { max: 60 }).filter(d => d.at <= now + AS.ANS.maxWaitMin * 60e3).sort((a, b) => a.at - b.at);
@@ -108,7 +116,7 @@ export function bindFind(ctx, el, liveOf, fleetOf, cb, cityOf = () => null) {
     const ix = TF.searchIndex(live), ln = q.startsWith(pre) ? q.slice(pre.length) : (ix.lines.find(l => l.name.toLowerCase() === q.toLowerCase())?.name ?? null);
     if (ln != null && ix.lines.some(l => l.name === ln)) { cb.onStation(null); cb.onLine(ln); out.innerHTML = lineHtml(ctx, live, ln, fleetOf(), cityOf()); }
     else { const st = ix.stations.find(s => s.name === q) || ix.stations.find(s => s.name.toLowerCase().includes(q.toLowerCase()));
-      cb.onLine(null); if (st) { cb.onStation(st); out.innerHTML = boardHtml(ctx, live, st.name, cityOf()) + ansHtml(ctx, live, st.name); bindAns(ctx, out, live, st.name, cityOf()); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
+      cb.onLine(null); if (st) { cb.onStation(st); out.innerHTML = boardHtml(ctx, live, st.name, cityOf()) + ausHtml(ctx, live, st, fleetOf()) + ansHtml(ctx, live, st.name); bindAns(ctx, out, live, st.name, cityOf()); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
     if (clr) clr.hidden = false;
   };
   inp.addEventListener('change', () => show(inp.value));

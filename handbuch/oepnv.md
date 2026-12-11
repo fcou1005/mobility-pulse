@@ -131,6 +131,24 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Ohne Lernwerte nur der Puffer aus den gemeldeten Zeiten (ab 3 Min. „klappt“, ab 1 Min. „knapp“), als solcher vermerkt.
 - Abfahrten früher als Umstiegszeit − 1 Min. nach der Ankunft, dieselbe Linie und hier endende Fahrten stehen nicht in der Liste.
 
+## Angekündigte Einschränkungen (`lib/pulse-oepnv-einschr.js`, seit 11.12.2026)
+
+- Frage: „Fährt die S1 nächste Woche wie immer?“ Tafel „Angekündigte Einschränkungen“ im Reiter ÖPNV einer Stadt. Arbeitsliste 11.12.2026, ÖPNV-6.
+- Aus dem Fahrplan im Zwischenspeicher (14 Tage ab gestern, nur Stationen mit Flotte): Fahrten je Gemeinde, Linie und Tag. Eingeschränkt ist ein
+  Tag ab heute, an dem die Linie höchstens halb so oft fährt wie der Median der Tage derselben Art im Fenster (Mo–Fr, Sa, So), bei üblich
+  mindestens 8 Fahrten. Linien mit „SEV“ oder „Ersatzverkehr“ im Namen stehen mit ihren Tagen als Ersatzverkehr darüber.
+- Tage, an denen in der Gemeinde mindestens 60 % der häufigen Linien deutlich weniger fahren (Feiertag, Ende der Fahrplandaten), bleiben ohne
+  Vergleich und werden genannt. Ferienfahrpläne einzelner Linien zählen als Einschränkung.
+- Noch offen: Einfluss auf die Sharing-Prognose und ein Eintrag im Feed der Stadt (auf der Arbeitsliste als ÖPNV-6b).
+
+## Ausweich-Empfehlung (`lib/pulse-oepnv-ausweich.js`, seit 11.12.2026)
+
+- Unter der Abfahrtstafel einer Station: Fahrten der nächsten Stunde mit mindestens 10 Min. Verspätung (Echtzeit) oder ganz ausgefallen, dazu die
+  verfügbaren Sharing-Fahrzeuge in 300 m je Art und die Fahrzeit mit der schnellsten Art vor Ort zu den nächsten drei Halten der Linie (bis 25 Min.),
+  neben der Zeit, zu der die verspätete Fahrt dort wäre. Arbeitsliste 11.12.2026, ÖPNV-7.
+- Fahrzeit = Luftlinie × 1,35 ÷ Tempo (E-Scooter 15, Rad 13, E-Bike 18, Roller 25 km/h, Art ungeklärt wie Rad) + 2 Min. Entsperren. Ausgefallene
+  Fahrten haben keine Stationsnamen; die Station wird über die Lage erkannt (80 m), die weiteren Halte über die Stationen der Live-Datei.
+
 ## Wirkung auf Sharing (`ptEffect`)
 
 - Je Stunde zwischen 6 und 22 Uhr: Sharing-Fahrtbeginne ÷ Prognose des Vortags − 1. Je Gemeinde und Tag ein Wert: Mittel der gestörten Stunden minus Mittel der übrigen Stunden desselben Tages.

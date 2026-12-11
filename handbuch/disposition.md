@@ -37,6 +37,15 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
   14 Tage. `ops-input/index.json` Feld `standzeit`: Faktoren und Brier-Werte gegen „nur die Rate der Gemeinde“.
 - Grenze: Umsetzen und Einsammeln durch den Anbieter zählen als Bewegung; die Chance auf eine Ausleihe ist dadurch eher zu hoch.
 
+## Spots vorfüllen (11.12.2026, `lib/pulse-ops-vorfuellen.js`)
+
+- Hat ein Fahrer im Schichtplan Leerlauf, bietet der Plan neben Akkutausch, Umsetzungen ohne Tour und Werkstatt-Abholungen auch Vorfüll-Umsetzungen
+  an: Fahrzeuge zu Spots, die im Tageszeit-Band in 3 Stunden mehr brauchen, als jetzt dort stehen plus die Umsetzungen des Plans (höchstens 4 je
+  Spot, 20 insgesamt). Nur wenn das Band in 3 Stunden ein anderes ist als jetzt. Arbeitsliste 11.12.2026, S-1.
+- Quellen: Fahrzeuge in Zellen, die im späteren Band weniger brauchen, als dort stehen (Ladenhüter zuerst, `staleFirst`), nicht in einer Umsetzung
+  des Plans und nicht am Spot; je Spot die nächsten in Abholreichweite. Die Vorschläge kommen nie in die Touren, nur in den Leerlauf (`idleFill`,
+  im Ergebnis `prefill` gezählt).
+
 ## Betreiber-Paket (Sprint 6, 14.11.2026)
 
 - **Soll je Tageszeit** (Disposition, unter den Deploy-Spots; `lib/pulse-ops-soll.js`): Nachfrage je Zelle und Band = Starts ÷ Stunden mit Angebot. Seit 14.11.2026 schreibt der Sammler je Zelle und Band die Läufe mit mindestens einem verfügbaren Fahrzeug (`cells` Felder 22–27, Format 1.1); Stunden mit Angebot = Läufe mit Angebot × Laufdauer des Bands. Tage davor zählen mit der vollen Bandlänge (unzensiert). Geglättet nach Empirical Bayes: Vorwert aus den 8 Nachbarzellen (sonst Gemeinde), Gewicht 1 Stunde. Die verfügbare Flotte wird im Verhältnis der Nachfrage verteilt (größte Reste, Summe = Flotte); ausgenommen Lagerflächen (`isStorageCell`) und Zellen, deren Mitte im Abstellverbot liegt. Ausgabe als Spots-CSV im Backend-Format (`deploymentVehicles` = Soll) und als Auswertungs-CSV.

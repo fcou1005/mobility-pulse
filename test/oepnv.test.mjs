@@ -367,5 +367,30 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     `Anschluss-Ampel: 2 Min. Puffer sicher, 0 Min. wackelt (${tight.p}), Ankunft 6 Min. spät verpasst, ohne Lernwerte Puffer; je Linie und Ziel die erste, gleiche Linie, endende und zu späte nicht (${L.length})`);
 }
 
+// Angekündigte Einschränkungen (11.12.2026, ÖPNV-6, lib/pulse-oepnv-einschr.js): Fahrten je Linie und Tag aus dem Fahrplan, gegen Tage derselben Art
+{
+  const EI = await import('../lib/pulse-oepnv-einschr.js'), all = 0x1fff, routes = [['S1', 109, 'X'], ['42', 3, 'Z'], ['SEV S1', 3, 'Y']];
+  const tr = [...Array(15).fill([0, all & ~(1 << 5)]), ...Array(5).fill([0, all]), ...Array(10).fill([1, all]), ...Array(3).fill([2, 1 << 5])];
+  const svc = [...new Set(tr.map(x => x[1]))], P = { trips: tr.length, days: 14, day0: '2026-12-10', routes, svc, tSvc: tr.map(x => svc.indexOf(x[1])), tRoute: tr.map(x => x[0]), tPat: tr.map(() => 0), pOff: [0, 3], pQ: [0, 1, 2] };
+  const C = EI.planDayCounts(P, (q) => (q < 2 ? 'A' : 'B')), E = EI.einschraenkungen(C.get('A'), P.day0, '2026-12-11');
+  assert(C.get('A').get('S1|sbahn')[5] === 5 && C.get('A').get('S1|sbahn')[0] === 20 && C.get('B').get('42|bus')[0] === 10 && E.rows.length === 1 && E.rows[0].join() === 'S1,sbahn,2026-12-15,5,20'
+    && E.sev.length === 1 && E.sev[0].join() === 'SEV S1,bus,2026-12-15,2026-12-15,3' && E.skipped.join() === '2026-12-23' && E.von === '2026-12-11' && EI.einschraenkungen(undefined, P.day0, '2026-12-11') === null
+    && EI.dayKind('2026-12-12') === 1 && EI.dayKind('2026-12-13') === 2 && EI.dayKind('2026-12-14') === 0,
+    `ÖPNV-Einschränkungen: S1 am Di 15.12. 5 statt 20 Fahrten, Ersatzverkehr genannt, Ende der Daten (alle Linien 0) ohne Vergleich (${JSON.stringify(E.rows)} · ${E.skipped})`);
+}
+
+// Ausweich-Empfehlung (11.12.2026, ÖPNV-7, lib/pulse-oepnv-ausweich.js): Sharing im Umkreis, Fahrzeit zu den nächsten Halten
+{
+  const AU = await import('../lib/pulse-oepnv-ausweich.js'), now = Date.parse('2026-12-11T10:00:00Z'), at = now - 60e3;
+  const pt = (k, t) => [48 + 0.005 * k, 9, t], w4 = [...pt(0, 360), ...pt(1, 600), ...pt(2, 900), ...pt(3, 1200)];
+  const live = { at, names: ['A', 'B', 'C', 'D'], trips: [['42', 'bus', 900, w4, null, 'Z', [0, 1, 2, 3], 'echtzeit'], ['U1', 'ubahn', 60, w4, null, 'Y', [0, 1, 2, 3], 'echtzeit'], ['7', 'bus', 1200, w4, null, 'Q', [0, 1, 2, 3], 'fahrplan']],
+    ausfall: { rows: [['S1', 'sbahn', [...pt(0, 600), ...pt(2, 1200)], 'X']] } };
+  const fleet = [{ lat: 48.0005, lon: 9, type: 'scooter' }, { lat: 48.0006, lon: 9, type: 'scooter' }, { lat: 47.9995, lon: 9, type: 'scooter' }, { lat: 48.0005, lon: 9, type: 'car' }, { lat: 48.05, lon: 9, type: 'scooter' }];
+  const A = AU.alternatives(live, { name: 'A', lat: 48, lon: 9 }, fleet, now), none = AU.alternatives(live, { name: 'A', lat: 48, lon: 9 }, [], now);
+  assert(A.near.n === 3 && A.near.best === 'scooter' && A.items.length === 2 && A.items[0].linie === '42' && A.items[0].delayMin === 15 && A.items[0].hops.map(h => `${h.name}:${h.min}`).join() === 'B:5,C:8,D:11'
+    && A.items[0].hops[0].busAt === at + 600e3 && A.items[1].cancelled && A.items[1].hops[0].name === 'C' && A.items[1].hops[0].busAt === null && none.items.length === 0,
+    `Ausweichen: 3 Scooter (ohne Auto, ohne fernen), Linie 42 +15 Min. mit Fahrzeiten 5/8/11 Min., S1 fällt aus; U1 pünktlich und Fahrplan-Fahrt nicht (${JSON.stringify(A.items.map(x => [x.linie, x.hops.map(h => h.min)]))})`);
+}
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

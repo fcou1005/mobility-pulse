@@ -101,7 +101,7 @@ export async function computePlan() {
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
       [t('ops.scoringSpots'), () => { plan.spots = scoreFor(plan, osm); plan.ptSpots = ptSpotsFor(plan); plan.evSpots = evSpotsFor(plan); plan.afterEv = afterFor(plan); plan.afterSoon = O.afterSoon(plan.fcVenues, plan.fcAfter, { share: plan.share, op: plan.op }); }],
-      [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); }],
+      [t('ops.runsRebalancing'), () => { plan.rebalance = rebalanceFor(plan); plan.prefill = prefillFor(plan); }],
       [t('ops.runsBatterySwap'), () => { plan.swaps = swapsFor(plan); }],
       [t('ops.runsWorkshop'), () => { plan.workshop = workshopFor(plan); }],
       [t('ops.runsStations'), () => { plan.station = stationFor(plan); }],
@@ -132,6 +132,13 @@ function rentNote(f) {
   const e = S.standzeit?.eval?.h4, pc = (/** @type {number} */ x) => `${f(Math.round(x * 100))} %`;
   return t('ops.rentNote', { eval: e ? t('ops.rentEval', { n: f(e.n), p: pc(e.p), m: pc(e.moved), verdict: t(e.better ? 'ops.rentBetter' : 'ops.rentNot') }) : t('ops.rentNoEval') });
 }
+/** Spots vorfüllen (11.12.2026, S-1): Umsetzungen für Spots, die im Band in 3 Std. knapp werden – nur für den Leerlauf (ops-shift.js idleFill) */
+function prefillFor(/** @type {any} */ p) {
+  const nb = p.noDemand ? null : O.nextBand(p.at ?? Date.now()); if (nb == null || !p.rebalance?.needs?.length || !p.cellDocs?.length) return [];
+  const mNext = O.buildDemandModel(p.cellDocs, p.ags, /** @type {any} */ (nb)); if (!(mNext.hours >= 0.5)) return [];
+  const taken = [...(p.rebalance.runs || []).flatMap((/** @type {any} */ r) => r.stops.filter((/** @type {any} */ s) => s.type === 'pickup')), ...(p.rebalance.spare || [])];
+  return O.prefillMoves({ needs: p.rebalance.needs, modelNext: mNext, vehicles: p.fleet.vehicles, share: p.shareDemand ?? p.share, taken, opts: { horizonH: p.params?.horizonH ?? O.DEFAULTS.horizonH } }).map((/** @type {any} */ m) => ({ ...m, to: { ...m.to, band: nb } }));
+}
 const rebalanceFor = (p) => O.planRebalance({ spots: p.noDemand ? [] : p.spots.spots, extraSpots: p.noDemand ? [] : [...(p.ptSpots || []), ...(p.evSpots || [])], afterEvent: p.afterEv || [], vehicles: p.fleet.vehicles.filter(O.isAvailable), model: p.model, share: p.shareDemand ?? p.share, vanCapacity: p.params.van, ...p.params.common });
 // nur Stationen im Geschäftsgebiet sind Bedarf (19.11.2026, lib/pulse-oepnv-gebiet.js): Pfrondorf oder Kilchberg sind keine Ziele für Tübingens Flotte
 const ptSpotsFor = (p) => (p.noDemand || !p.ptDoc?.jetzt?.rows?.length || !p.fleet.vehicles.length ? [] : O.oepnvSpots(p.ptDoc.jetzt.rows.filter((/** @type {any[]} */ r) => GB.gebietFilter(p.ptDoc).keepId(r[0])), { vehicles: p.fleet.vehicles.filter(O.isAvailable), spots: p.spots.spots, firstRank: p.spots.spots.length + 1 }));
@@ -150,7 +157,7 @@ export async function replanRuns() {
   try {
     status(`${t('ops.reorderingRuns', { level: prioName() })} …`); await tick(); if (S.plan !== p || S.again) return;
     const next = { ...p, params: { ...p.params, common: { ...p.params.common, prioLambda: prioLambda() } }, hhmm: hhmm() };
-    next.rebalance = rebalanceFor(next); next.swaps = swapsFor(next); next.workshop = workshopFor(next); next.station = stationFor(next);
+    next.rebalance = rebalanceFor(next); next.prefill = prefillFor(next); next.swaps = swapsFor(next); next.workshop = workshopFor(next); next.station = stationFor(next);
     const keep = S.focus;
     S.plan = next; S.routed = {}; S.focus = keep && allRuns().some(r => r.id === keep) ? keep : null;
     renderTiles(); renderRuns(); drawRoutes(); status(planStatus(next));
@@ -198,7 +205,7 @@ async function rescoreSpots(ags) {
     status(t('ops.reScoringSpotsWithOsm', { p: planStatus(p) })); await tick();
     if (S.plan !== p || S.again) return;
     const next = { ...p, osm, hhmm: hhmm() };
-    next.spots = scoreFor(next, osm); next.rebalance = rebalanceFor(next);
+    next.spots = scoreFor(next, osm); next.rebalance = rebalanceFor(next); next.prefill = prefillFor(next);
     for (const r of p.rebalance.runs) { delete S.routed[r.id]; if (S.focus === r.id) S.focus = null; } // Umsetz-Touren sind neu
     S.plan = next;
     status(planStatus(next)); renderTiles(); renderRuns(); renderSpots(); renderGroups();

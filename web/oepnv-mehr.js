@@ -53,6 +53,18 @@ export function linesPanel(ctx, doc, days) {
     ${worst.map((/** @type {any} */ { r }) => `<tr><td>${ctx.esc(r[0])}</td><td>${artTxt(r[1])}</td><td class="n">${f(r[2] / days)}</td><td class="n">${pct(ctx, r[3] / r[2])}</td><td class="n">${pct(ctx, r[4] / r[2])}</td><td class="n">${r[5] == null ? '–' : f(r[5], 1)}</td></tr>`).join('')}</tbody></table></div>
     <p class="muted small">${t('pt.lnNote')}</p>` : `<div class="empty">${R.length ? t('pt.lnFew') : t('pt.lnEmpty')}</div>`}</div>`;
 }
+/** Angekündigte Einschränkungen (11.12.2026, ÖPNV-6): Linien mit deutlich weniger Fahrten laut Fahrplan, Ersatzverkehr @param {any} ctx @param {any} doc @param {string} name */
+export function einPanel(ctx, doc, name) {
+  const E = doc?.einschraenkungen, f = ctx.fmt, dd = (/** @type {string} */ d) => dateFmt({ weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
+  const head = `<div class="panel" id="pt-ein-panel"><div class="panel-head"><div><h2>${t('pt.einTitle', { name })}</h2>${E?.von ? `<div class="sub">${t('pt.einSub', { von: dd(E.von), bis: dd(E.bis) })}</div>` : ''}</div></div>`;
+  if (!E) return `${head}<div class="empty">${t('pt.einNoPlan')}</div></div>`;
+  const sev = E.sev?.length ? `<p class="small">${t('pt.einSev', { list: E.sev.map((/** @type {any[]} */ r) => t('pt.einSevItem', { l: ctx.esc(r[0]), zeit: r[2] === r[3] ? dd(r[2]) : `${dd(r[2])}–${dd(r[3])}`, n: f(r[4]) })).join(', ') })}</p>` : '';
+  const skip = E.skipped?.length ? `<p class="muted small">${t('pt.einSkip', { days: E.skipped.map(dd).join(', ') })}</p>` : '';
+  if (!E.rows?.length) return `${head}${sev}<div class="empty">${t('pt.einNone', { bis: dd(E.bis) })}</div>${skip}</div>`;
+  return `${head}${sev}<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.einTitle', { name }))}"><table id="pt-ein"><thead><tr><th>${t('pt.colDay')}</th><th>${t('pt.colLine')}</th><th>${t('pt.colArt')}</th><th>${t('pt.colChange')}</th></tr></thead><tbody>
+    ${E.rows.map((/** @type {any[]} */ r) => `<tr><td>${dd(r[2])}</td><td>${ctx.esc(r[0])}</td><td>${artTxt(r[1])}</td><td>${r[3] ? t('pt.einRow', { n: f(r[3]), base: f(r[4]) }) : t('pt.einZero', { base: f(r[4]) })}</td></tr>`).join('')}</tbody></table></div>
+    ${E.more ? `<p class="small">${t('pt.einMore', { n: f(E.more) })}</p>` : ''}${skip}<p class="muted small">${t('pt.einNote')}</p></div>`;
+}
 /** Tagesgang: Stunden, in denen der ÖPNV kaum fährt und Sharing genutzt wird */
 /** @param {any} ctx @param {any} doc @param {string} name */
 export function profilePanel(ctx, doc, name) {

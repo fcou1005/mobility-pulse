@@ -14,6 +14,7 @@ import * as CX from '../../lib/pulse-context.js';
 import * as PL from '../../lib/pulse-oepnv-plan.js';
 import * as AB from '../../lib/pulse-oepnv-abfahrt.js';
 import * as AN from '../../lib/pulse-oepnv-ankunft.js';
+import * as EI from '../../lib/pulse-oepnv-einschr.js';
 import { wxLookup } from '../../lib/pulse-forecast-select.js';
 import { Readable, pipeline } from 'node:stream';
 import { StringDecoder } from 'node:string_decoder';
@@ -172,7 +173,9 @@ export async function run(ctx) {
         const adjP = PG.learnAdj(resRows, today), adjNow = adjP.get(today);
         const ptNow = {}, hNow = T.hourOf(now - 3600e3), dNow = T.dayOf(now - 3600e3); // letzte volle Ortsstunde je Gemeinde für die Alarme (Phase alarme)
         const liveDir = path.join(dir, 'live'); await mkdir(liveDir, { recursive: true });
-        let gebietN = 0, abfN = 0, ankN = 0; const ankRun = AN.mergeAnk(st.ank, ankCol.result(), now), ankNat = AN.ankNational(st.ank);
+        let gebietN = 0, abfN = 0, ankN = 0, einN = 0; const ankRun = AN.mergeAnk(st.ank, ankCol.result(), now), ankNat = AN.ankNational(st.ank);
+        // Angekündigte Einschränkungen (11.12.2026, ÖPNV-6): Fahrten je Gemeinde, Linie und Tag aus dem Fahrplan des Zwischenspeichers
+        let einC = null; try { einC = plan ? EI.planDayCounts(plan.P, (q) => ix.ags[ix.st.a[q]]) : null; } catch (e) { log(`ÖPNV-Einschränkungen: ${e.message}`); }
         const cities = {}; let files = 0, vehicles = 0;
         for (const [ags, qs] of byAgs) {
           const rows = NZ.stationRows(ix, qs, totals), hours = NZ.hoursOf(hist, ags, days8), trips = pr.by.get(ags) || [];
@@ -183,14 +186,16 @@ export async function run(ctx) {
           // Selbstprüfung der Abfahrts-Prognose: Modell aus der Datei des vorigen Laufs (vor dem Überschreiben), nur wenn Halte gemeldet wurden
           const abfEv = abfCol.result().get(ags); if (abfEv?.length) { try { const prevDoc = JSON.parse(await readFile(path.join(dir, `${ags}.json`), 'utf8')); const add = AB.abfEvalRun(AB.abfModel(prevDoc), abfEv); if (add.length) { st.abf.days[ags] = AB.mergeAbfEval(st.abf.days[ags], add); abfN += abfEv.length; } } catch { /* erste Datei der Gemeinde */ } }
           const ankunft = AN.ankDoc(st.ank, ankNat, ags, lr.map(r => r[1])); if (ankunft) ankN++;
+          const einschraenkungen = einC ? EI.einschraenkungen(einC.get(ags), plan.P.day0, today) : null; if (einschraenkungen?.rows.length || einschraenkungen?.sev.length) einN++;
           const aN = CX.ptArea(hist.get(dNow), ags); if (aN && aN.n[hNow] >= NZ.NETZ.minHourN) ptNow[ags] = { day: dNow, hour: hNow, n: aN.n[hNow], skip: aN.skip[hNow] || 0, late: aN.late[hNow] || 0, flag: aN.flag[hNow] ? 1 : 0 }; // Alarm: nur Haltestellen im Gebiet
-          await writeFile(path.join(dir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, halfLifeDays: NZ.NETZ.halfLifeDays, days: Math.round(NZ.netzDays(st, now) * 100) / 100, stations: qs.length, fields: NZ.STATION_FIELDS, rows, hours, abfahrt: { eval: AB.abfSummary(st.abf.days[ags]), k: AB.ABF.k, stationExp: AB.ABF.stationExp }, ankunft, lines: { fields: LN.LINE_FIELDS, rows: lr }, profile, jetzt: { windowH: LN.JETZT.windowH, minN: LN.JETZT.minN, fields: LN.JETZT_FIELDS, rows: hot.get(ags) || [] }, prognose, gebiet })));
+          await writeFile(path.join(dir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, halfLifeDays: NZ.NETZ.halfLifeDays, days: Math.round(NZ.netzDays(st, now) * 100) / 100, stations: qs.length, fields: NZ.STATION_FIELDS, rows, hours, abfahrt: { eval: AB.abfSummary(st.abf.days[ags]), k: AB.ABF.k, stationExp: AB.ABF.stationExp }, ankunft, einschraenkungen, lines: { fields: LN.LINE_FIELDS, rows: lr }, profile, jetzt: { windowH: LN.JETZT.windowH, minN: LN.JETZT.minN, fields: LN.JETZT_FIELDS, rows: hot.get(ags) || [] }, prognose, gebiet })));
           await writeFile(path.join(liveDir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, aheadMin: NZ.NETZ.aheadMin, license: ptLic, attribution: ptAttr, fields: NZ.LIVE_FIELDS, ...NZ.liveRows(trips, ix), ausfall: NZ.cancelDoc(pr.cancel.get(ags)) })));
           const td = hours.days.at(-1) === today ? hours.days.length - 1 : -1, sum = (a) => (td < 0 ? 0 : a[td].reduce((x, y) => x + y, 0));
           const nPlan = trips.filter(r => r[7] === 'fahrplan').length; cities[ags] = [rows.length, sum(hours.n), sum(hours.skip), sum(hours.late), trips.length - nPlan, nPlan]; files++; vehicles += trips.length;
         }
         log(`ÖPNV-Geschäftsgebiet: ${gebietN} Gemeinden mit bedienten Zellen (${st.gebiet?.days ?? 0} Tage), ${[...inArea.values()].filter(v => !v).length} von ${inArea.size} Halten dieser Gemeinden draußen`);
         st.abf.at = now; for (const g of Object.keys(st.abf.days)) if (!(st.abf.days[g]?.at(-1)?.[0] >= T.dayOf(now - AB.ABF.keepDays * 86400e3))) delete st.abf.days[g];
+        log(`ÖPNV-Einschränkungen: ${einC ? `${einN} Gemeinden mit eingeschränkten Linien oder Ersatzverkehr in den Fahrplantagen ab heute` : 'kein Fahrplan im Zwischenspeicher'}`);
         log(`ÖPNV-Ankunfts-Prognose: ${ankRun.pairs} Paare eingerechnet, ${ankRun.checked} vorher geprüft, ${ankN} Gemeinden mit Tabelle, ${Object.keys(st.ank.cells).length} mit eigenen Paaren`);
         log(`ÖPNV-Abfahrts-Prognose: ${abfN} Halte seit dem letzten Lauf geprüft, ${Object.keys(st.abf.days).length} Gemeinden mit Selbstprüfung`);
         log(`ÖPNV-Verspätungsprognose: ${progN} Gemeinden (Tage ${[...histP.values()].filter(d => Object.keys(d?.ags || {}).length).length}${adjNow ? `, Lage ${(adjNow.lvl * 100).toFixed(2)} pp, Regen +${(adjNow.rain * 100).toFixed(2)} pp aus ${adjNow.n} Stunden` : ', Lage noch ohne Grundlage'})`);
