@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/ops.schema.json",
  "title": "ops/<Land>.json – Bestand für die Disposition",
  "description": "ops/<Land>.json (Bestand je Land, $defs/state); ab 1.1 (S3.8) ops-input/<AGS>.json mit der Nachfrage-Eingabe der Disposition ($defs/input) und ops-input/index.json. Ab 1.2 ops-input/fleet/<AGS>.json (Bestand einer Gemeinde im Format von $defs/state, Feld ags) und ops-input/fleet/index.json.",
- "x-version": "1.5",
+ "x-version": "1.6",
  "$defs": {
   "state": {
    "type": "object",
@@ -220,6 +220,14 @@
     "compact": {
      "type": "integer",
      "description": "S3.8 Rest: Version von ops-input/cells/<AGS>.json, wenn die spaltenweise Datei für alle Gemeinden geschrieben ist"
+    },
+    "unwetter": {
+     "type": "object",
+     "description": "Seit 1.6 (11.12.2026, S-7): DWD-Warnungen der nächsten 12 Std., die abgestellte Fahrzeuge gefährden (lib/pulse-unwetter.js: Sturm ab Sturmböen, Glätte/Glatteis, Schnee ab markant, Gewitter ab unwetterartig), je Gemeinde mit Disposition: ags { AGS: [[art, text, beginn (ms), ende (ms), stufe 1–4]] }; at = Abruf. Fehlt, wenn in diesem Lauf keine Warnungen abgerufen wurden.",
+     "properties": {
+      "at": { "type": "integer" },
+      "ags": { "type": "object" }
+     }
     },
     "standzeit": {
      "type": "object",

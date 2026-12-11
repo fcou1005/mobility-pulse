@@ -8,6 +8,7 @@ import * as E from '../../lib/pulse-econ.js';
 import * as CX from '../../lib/pulse-context.js';
 import * as TR from '../../lib/pulse-train.js';
 import * as WL from '../../lib/pulse-warn-land.js';
+import * as UW from '../../lib/pulse-unwetter.js';
 
 export async function run(ctx) {
   const { DATA, fetchJson, log, muniOut, now } = ctx;
@@ -106,8 +107,10 @@ export async function run(ctx) {
         const alerts = {}; let afails = 0; const aUntil = om ? 0 : Date.now() + 45e3; // höchstens 45 s, danach mit dem Stand weiter (Open-Meteo: keine Warnungen)
         for (let i = 0; i < keys.length && Date.now() < aUntil; i += 4) await Promise.all(keys.slice(i, i + 4).map(async (k) => {
           const [lat, lon] = cells.get(k).map(x => Math.round(x * 100) / 100), r = await fetchJson(`${base}/alerts?lat=${lat}&lon=${lon}`, { retry: 0 });
-          if (r.ok && Array.isArray(r.json?.alerts)) alerts[k] = r.json.alerts.map(a => ({ status: a.status, severity: a.severity, onset: a.onset, effective: a.effective, expires: a.expires })); else afails++;
+          if (r.ok && Array.isArray(r.json?.alerts)) alerts[k] = r.json.alerts.map(a => ({ status: a.status, severity: a.severity, onset: a.onset, effective: a.effective, expires: a.expires, event_de: a.event_de, event_code: a.event_code })); else afails++;
         }));
+        // Unwetter-Einsammeln (11.12.2026, S-7, lib/pulse-unwetter.js): gefährdende Warnungen der nächsten 12 Std. je Gemeinde für Disposition und Alarm
+        ctx.storm = UW.stormByAgs(/** @type {any} */ (alerts), agsCell, now); if (ctx.storm.size) log(`Unwetter-Einsammeln: ${ctx.storm.size} Gemeinden mit Sturm-, Glätte-, Schnee- oder Gewitterwarnung in den nächsten ${UW.UNW.aheadH} Std.`);
         if (Object.keys(alerts).length) { const docs = await incidentDocs([T.dayOf(now - 3 * 3600e3), T.dayOf(now), T.dayOf(now + 86400e3), T.dayOf(now + 2 * 86400e3)]), n = CX.addAlerts(docs, alerts, agsCell, now);
           for (const d of docs.values()) d.sources.warn = { at: new Date(now).toISOString(), cells: Object.keys(alerts).length };
           await writeIncidents(docs); log(`Warnungen (DWD): ${Object.values(alerts).reduce((a, l) => a + l.length, 0)} aktiv in ${Object.keys(alerts).length} Zellen, ${n} Gemeinde-Stunden neu${afails ? `, ${afails} Abrufe ohne Antwort` : ''}`); }

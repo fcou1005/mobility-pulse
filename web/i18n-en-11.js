@@ -195,6 +195,7 @@ export default {
   "app.evTypical": "usual time here",
   "fv.envArt.veranstaltung-gross": "large event",
   "sd.kind_event": "Event without vehicles",
+  "sd.kind_storm": "Severe weather",
   "ops.evTarget": "Event: {n} vehicles to {place} by about {at} ({title}; recently about {need} more trips there than on days without an event).",
   "ops.evLearned": "Need adjusted from earlier events there (×{f}).",
   "ops.noteEvent": "event {name}",
@@ -405,4 +406,8 @@ export default {
   "pt.ausHopNoBus": "{min} min to {name}",
   "pt.ausNextStop": "next stop",
   "pt.ausNote": "Riding time = straight line × {detour} ÷ speed of the vehicle type + {unlock} min to unlock; trips at least 10 min late or fully cancelled, departing within the next hour.",
+  "ops.stormNote": "DWD warning: {ev} from {from} to {to} (level {lvl} of 4){more}.",
+  "ops.stormMore": ", plus {n} more",
+  "ops.stormCollect": "Collect or park safely beforehand: {n} available vehicles of this operator will probably still be here when it starts (chance of a rental below 50 %) – relocations take them first.",
+  "ops.stormCollectAll": "Collect or park safely beforehand: {n} available vehicles of this operator.",
 };

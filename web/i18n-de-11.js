@@ -195,6 +195,7 @@ export default {
   "app.evTypical": "übliche Zeit hier",
   "fv.envArt.veranstaltung-gross": "große Veranstaltung",
   "sd.kind_event": "Veranstaltung ohne Fahrzeuge",
+  "sd.kind_storm": "Unwetter",
   "ops.evTarget": "Veranstaltung: {n} Fahrzeuge bis etwa {at} zum Ort {place} ({title}; dort zuletzt rund {need} Fahrten mehr als an Tagen ohne Termin).",
   "ops.evLearned": "Bedarf nach früheren Terminen dort angepasst (×{f}).",
   "ops.noteEvent": "Veranstaltung {name}",
@@ -405,4 +406,8 @@ export default {
   "pt.ausHopNoBus": "{min} Min. bis {name}",
   "pt.ausNextStop": "nächster Halt",
   "pt.ausNote": "Fahrzeit = Luftlinie × {detour} ÷ Tempo der Fahrzeugart + {unlock} Min. Entsperren; Fahrten mit mindestens 10 Min. Verspätung oder ganz ausgefallen, Abfahrt in der nächsten Stunde.",
+  "ops.stormNote": "DWD-Warnung: {ev} von {from} bis {to} (Stufe {lvl} von 4){more}.",
+  "ops.stormMore": ", dazu {n} weitere",
+  "ops.stormCollect": "Vorher einsammeln oder sicher abstellen: {n} verfügbare Fahrzeuge dieses Anbieters stehen bis zum Beginn vermutlich noch hier (Chance auf Ausleihe unter 50 %) – die Umsetzungen nehmen sie zuerst.",
+  "ops.stormCollectAll": "Vorher einsammeln oder sicher abstellen: {n} verfügbare Fahrzeuge dieses Anbieters.",
 };

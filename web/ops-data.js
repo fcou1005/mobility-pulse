@@ -2,7 +2,7 @@
 import * as O from './pulse-ops.js';
 import { cellsExpand, boxInside } from './pulse-split.js';
 import { parseJsonSafe } from './pulse-core.js';
-import { t, tMap, lang, fmtLocale } from './i18n.js';
+import { t, tMap, lang, fmtLocale, dateFmt } from './i18n.js';
 import { mapKeys } from './mapkeys.js';
 import { POP, SPOT_COLS, computePlan, drawLayers, drawMap, drawRoutes, fitAll, focusRun, legend, markFocus, openShared, planStatus, renderRuns, renderSpots, renderTiles, replanRuns, spotHead } from './ops-plan.js';
 import { drawViol, groupsEmpty, initCollect, initGroupsUi, renderCollect, renderGroups, renderMethod, routeRuns } from './ops-extra.js';
@@ -373,5 +373,8 @@ export function renderWarn(ags, osm, np, official, groupRes = S.plan?.groupSrc) 
   if (np?.indexFailed) w.push(`<div class="note warn" role="alert">${t('ops.zoneDirectoryNotLoadedZones')} <button class="chip" id="ops-retry">${t('ops.tryAgain')}</button></div>`);
   else if (np?.failed) w.push(`<div class="note warn" role="alert">${t('ops.zonesNotLoadedOfZoneFeeds', { failed: X.fmt(np.failed), files: X.fmt(np.files) })} <button class="chip" id="ops-retry">${t('ops.tryAgain')}</button></div>`);
   for (const { ref, error } of official?.failed || []) w.push(`<div class="note warn" role="alert">${t('ops.notLoadedSpots', { refLabel: X.esc(refLabel(ref)), error: X.esc(error), v2: ref.kind === 'noPark' ? t('ops.withoutCitySNoParkingZones') : t('ops.withoutTheseParkingAreas') })} <button class="chip" id="ops-retry">${t('ops.tryAgain')}</button></div>`);
+  // Unwetter-Einsammeln (11.12.2026, S-7): S.storm aus ops-plan.js (ops-input/index.json unwetter)
+  if (S.storm?.rows?.length) { const r = S.storm.rows[0], hm = (/** @type {number} */ ms) => dateFmt({ weekday: 'short', hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms));
+    w.push(`<div class="note warn" role="alert">${t('ops.stormNote', { ev: X.esc(r[1] || r[0]), from: hm(r[2]), to: hm(r[3]), lvl: X.fmt(r[4]), more: S.storm.rows.length > 1 ? t('ops.stormMore', { n: X.fmt(S.storm.rows.length - 1) }) : '' })} ${t(S.storm.learned ? 'ops.stormCollect' : 'ops.stormCollectAll', { n: X.fmt(S.storm.n) })}</div>`); }
   $('#ops-warn').innerHTML = w.join('');
 }

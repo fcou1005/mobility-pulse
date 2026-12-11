@@ -406,10 +406,12 @@ export async function run(ctx) {
       for (const f of (await readdir(dir)).filter(f => /^\d{8}\.json$/.test(f) && !byAgs.has(f.slice(0, 8)))) await rm(path.join(dir, f));
       // je Tag die Landesdatei der Gemeinde (fehlt sie, fehlt der Tag – wie beim Laden der Landesdateien); Tage ohne Zellen der Gemeinde bleiben leer drin
       for (const [ags, st] of byAgs) await writeFile(path.join(dir, `${ags}.json`), JSON.stringify({ schemaVersion: SV.SCHEMA.ops, version: SP.SPLIT_VERSION, ags, state: st, bbox: bbox.get(ags) || null, cellDays: days, cells: SP.cellsSlice(byDay.map(m => m.get(st)), ags) }));
+      // Unwetter-Einsammeln (11.12.2026, S-7): Warnungen der nächsten 12 Std. je Gemeinde aus der Phase kalender-wetter (ohne Abruf dort: kein Feld)
+      const unwetter = ctx.storm ? { unwetter: { at: now, fields: ['art', 'text', 'beginn', 'ende', 'stufe'], ags: Object.fromEntries([...ctx.storm].filter(([a]) => byAgs.has(a))) } } : {};
       // Standzeit-Prognose (11.12.2026, S-2, scripts/collect/standzeit.mjs): Selbstprüfung und Faktoren je Standzeit-Klasse
       const idleOk = (/** @type {any} */ v, /** @type {any} */ e) => !!e && !tr.idleUnusable?.[v.sourceId] && !(v.type === 'car' && tr.carTrips?.unmeasurable?.includes(v.operator));
       const standzeit = await standzeitRun(ctx, { cellsOf: (ags) => (byAgs.has(ags) ? SP.cellsSlice(byDay.map(m => m.get(byAgs.get(ags))), ags) : []), vehicles: dv.vehicles, tr, vkey, idleOk, now }).catch((e) => { log(`Standzeit-Prognose: ${e.message}`); return null; });
-      await writeFile(path.join(dir, 'index.json'), JSON.stringify({ schemaVersion: SV.SCHEMA.ops, version: SP.SPLIT_VERSION, at: now, cellDays: days, ags: [...byAgs.keys()].sort(), ...(standzeit ? { standzeit } : {}) }));
+      await writeFile(path.join(dir, 'index.json'), JSON.stringify({ schemaVersion: SV.SCHEMA.ops, version: SP.SPLIT_VERSION, at: now, cellDays: days, ags: [...byAgs.keys()].sort(), ...(standzeit ? { standzeit } : {}), ...unwetter }));
       log(`Daten nach Gebiet: ops-input für ${byAgs.size} Gemeinden (${days.length} Zellen-Tage, ${((Date.now() - t0) / 1000).toFixed(1)} s)`);
     } catch (e) { log(`Daten nach Gebiet (ops-input): ${e.message}`); }
     const ev = [...tr.hourly.values()].reduce((a, h) => { a.start += h.start.reduce((x, y) => x + y, 0); a.end += h.end.reduce((x, y) => x + y, 0); a.reloc += h.reloc.reduce((x, y) => x + y, 0); a.swap += h.swap.reduce((x, y) => x + y, 0); return a; }, { start: 0, end: 0, reloc: 0, swap: 0 });

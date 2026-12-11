@@ -33,7 +33,7 @@ export async function run(ctx) {
     const fcL = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), fcS = fcL?.status === 'active' ? await rd(path.join(DATA, 'forecast', 'series.json')).catch(() => null) : null;
     // Veranstaltungen in den nächsten 2,5 h mit gemessener Wirkung: Bedarf gegen Fahrzeuge ≤ 500 m (8.12.2026, event-supply.mjs; auch für die Disposition)
     ctx.eventSupply = await upcomingSupply(ctx);
-    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now), events: ctx.eventSupply });
+    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now), events: ctx.eventSupply, storm: ctx.storm || null });
     const fresh0 = AL.detect(prev?.state || null, cur, { now, muniName: name });
     // Ziele festhalten (mit Alarm-Kennung), Ergebnisse gemeldeter Termine als Nachtrag (8.12.2026, follow: nicht als Alarm gezählt, Push leise)
     const results = await recordTargets(ctx, ctx.eventSupply, { alarmed: new Set(fresh0.filter(x => x.kind === 'event' && x.ref).map(x => /** @type {string} */ (x.ref))) });

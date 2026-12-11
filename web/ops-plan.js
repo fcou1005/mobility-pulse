@@ -35,7 +35,8 @@ export async function computePlan() {
     }
     const inMuni = fleet.vehicles.filter(v => v.ags === ags), stInMuni = fleet.stations.filter(s => s.ags === ags);
     // Standzeit-Prognose (11.12.2026, S-2): Chance auf Ausleihe in 4 und 12 Std. je Fahrzeug; Umsetzungen nehmen Ladenhüter zuerst (O.staleFirst)
-    { const RR = O.rentRates(cellDocs, ags), sz = (await X.loadOnce('opsInputIndex', 'ops-input/index.json', 25000))?.standzeit ?? null, at = fleet.at ?? Date.now(); S.standzeit = RR ? sz : undefined;
+    const oiDoc = await X.loadOnce('opsInputIndex', 'ops-input/index.json', 25000), RR = O.rentRates(cellDocs, ags), rentAt = fleet.at ?? Date.now();
+    { const sz = oiDoc?.standzeit ?? null, at = rentAt; S.standzeit = RR ? sz : undefined;
       for (const v of inMuni) { const ok = RR && !v.disabled && !v.reserved && v.type !== 'car', fac = O.factorOf(sz, v.idleMin); v.rent4 = ok ? O.rentChance(RR, v.lat, v.lon, at, 4, fac)?.p ?? null : null; v.rent12 = ok ? O.rentChance(RR, v.lat, v.lon, at, 12, fac)?.p ?? null : null; } }
     // Anbieter mit Fahrzeugen der gewählten Art zuerst; Stationsanbieter nur bei Rädern
     const type = $('#ops-type').value;
@@ -53,6 +54,9 @@ export async function computePlan() {
     S.op = op; X.syncUrl?.();
     $('#ops-op').innerHTML = ops.map(([o, n]) => `<option value="${X.esc(o)}"${o === op ? ' selected' : ''}>${X.esc(o)} (${n ? t('ops.veh', { n: X.fmt(n) }) : t('ops.stations')})</option>`).join('');
     const vehicles = inMuni.filter(v => v.operator === op && (type === 'all' || v.type === type));
+    // Unwetter-Einsammeln (11.12.2026, S-7): DWD-Warnung der nächsten 12 Std.; vorher einsammeln, was bis zum Beginn vermutlich noch steht (Chance < 50 %)
+    { const W = oiDoc?.unwetter?.ags?.[ags] || null, on = W?.[0]?.[2] ?? 0, h = Math.max(1, Math.ceil((on - rentAt) / 3600e3));
+      S.storm = W ? { rows: W, n: vehicles.filter(v => O.isAvailable(v) && v.type !== 'car' && (RR ? (O.rentChance(RR, v.lat, v.lon, rentAt, h, O.factorOf(oiDoc?.standzeit, v.idleMin))?.p ?? 0) < 0.5 : true)).length, learned: !!RR } : null; }
     // Carsharing und E-Roller haben kein Zellen-Nachfragemodell (die Zellen zählen Mikromobilität): keine Spots und keine Umsetzungen, nur
     // Energie und Werkstatt (Audit 11.11.2026, UXP-01; vorher z. B. 73 Auto-Umsetzungen für stationsgebundenes Carsharing)
     const noDemand = type === 'car' || type === 'moped' || (vehicles.length > 0 && vehicles.every(v => v.type === 'car' || v.type === 'moped'));
