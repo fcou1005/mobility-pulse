@@ -328,6 +328,10 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   assert(run.length === 1 && run[0][1] === 4 && run[0][2] === 1 && merged[0][1] === 8 && sum1 === null && many?.n === 300 && many.late === 0.1 && many.brier === 0.08 && many.brierCity === 0.09 && many.better && many.maeMin === 1
     && AB.mergeAbfEval(Array.from({ length: 20 }, (_, i) => [`2026-11-${String(i + 1).padStart(2, '0')}`, 1, 0, 0, 0, 0, 0]), []).length === 14,
     `Abfahrts-Prognose Selbstprüfung: ${JSON.stringify(run)} · ${JSON.stringify(many)}`);
+  // laufende Stunde steht nicht in next, sondern in eval.series (Befund 11.12.: nachts Tagesmittel 7,9 % statt 0,8 %)
+  const cNow = { ...city, prognose: { ...city.prognose, eval: { series: [['2026-12-11', 16, 0.05, 0.04, null], ['2026-12-11', 17, 0.9, null, null]] } } };
+  const fNow = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at: at - 3600e3 }), fNext = AB.departureForecast(AB.abfModel(cNow), { line: 'X', at });
+  assert(Math.abs(fNow.pCity - 0.05) < 1e-9 && Math.abs(fNext.pCity - 0.2) < 1e-9, `Abfahrts-Prognose: laufende Stunde aus eval.series (${fNow.pCity}), next hat Vorrang (${fNext.pCity})`);
 }
 
 console.log(`${oks} ok, ${fails} Fehler`);
