@@ -57,6 +57,18 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
 - Grenze: gefährdete Lagen (Ufer, Brücken, Hänge) kennt die Rechnung noch nicht; die Liste ist nach Chance auf Ausleihe geordnet, nicht nach Lage.
   Arbeitsliste 11.12.2026, S-7.
 
+## Gestaffelt rechnen (11.12.2026, `applyStagger`)
+
+- Unter dem Schichtplan: „Gestaffelt rechnen“ übernimmt die vorgeschlagenen späteren Anfangszeiten je Fahrer (`staggerHints`). Die Halte rücken
+  nach, bis Warten auf eine früheste Uhrzeit die Verschiebung schluckt; Reihenfolge und Strecke bleiben. Fahrerkarten, CSV und Kalender zeigen
+  dann die eigene Anfangszeit; „Alle zur selben Zeit beginnen“ nimmt es zurück, ein neuer Plan auch. Arbeitsliste 11.12.2026, S-3.
+
+## Kosten in der 7-Tage-Vorschau (11.12.2026, `weekCost`)
+
+- Die Tabelle „Nächste 7 Tage“ unter dem Schichtplan bekommt die Spalte Kosten: Fahrerstunden × € je Fahrerstunde + Strecke × € je km (Strecke =
+  Aufträge des Tages × km je Auftrag im heutigen Plan), dazu die Wochensumme. Ohne Sätze im Formular oder ohne gerechneten Schichtplan fehlt die
+  Spalte mit Hinweis. Arbeitsliste 11.12.2026, S-4.
+
 ## Betreiber-Paket (Sprint 6, 14.11.2026)
 
 - **Soll je Tageszeit** (Disposition, unter den Deploy-Spots; `lib/pulse-ops-soll.js`): Nachfrage je Zelle und Band = Starts ÷ Stunden mit Angebot. Seit 14.11.2026 schreibt der Sammler je Zelle und Band die Läufe mit mindestens einem verfügbaren Fahrzeug (`cells` Felder 22–27, Format 1.1); Stunden mit Angebot = Läufe mit Angebot × Laufdauer des Bands. Tage davor zählen mit der vollen Bandlänge (unzensiert). Geglättet nach Empirical Bayes: Vorwert aus den 8 Nachbarzellen (sonst Gemeinde), Gewicht 1 Stunde. Die verfügbare Flotte wird im Verhältnis der Nachfrage verteilt (größte Reste, Summe = Flotte); ausgenommen Lagerflächen (`isStorageCell`) und Zellen, deren Mitte im Abstellverbot liegt. Ausgabe als Spots-CSV im Backend-Format (`deploymentVehicles` = Soll) und als Auswertungs-CSV.

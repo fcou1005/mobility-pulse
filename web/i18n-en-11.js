@@ -421,4 +421,10 @@ export default {
   "pt.segPer": "Increase per trip",
   "pt.segTrips": "Trips",
   "pt.segNote": "Candidates for bus lanes and signal priority. Where the feed rarely updates the delay, the increase lands on the section of the next update.",
+  "ops.shiftStaggered": "Staggered starts applied: {list}; stops, CSV and calendar use these start times.",
+  "ops.shiftStaggerOn": "Apply staggered starts",
+  "ops.shiftStaggerOff": "Start everyone at the same time",
+  "ops.weekShiftCost": "Cost",
+  "ops.weekShiftCostSum": "Week (about {km} km)",
+  "ops.weekShiftCostHint": "Costs per day appear once the shift plan above is calculated and € per driver hour or € per km are entered.",
 };

@@ -421,4 +421,10 @@ export default {
   "pt.segPer": "Zuwachs je Fahrt",
   "pt.segTrips": "Fahrten",
   "pt.segNote": "Kandidaten für Busspuren und Vorrang an Ampeln. Meldet der Strom die Verspätung nur selten neu, landet der Zuwachs gesammelt auf dem Abschnitt der nächsten Meldung.",
+  "ops.shiftStaggered": "Gestaffelt gerechnet: {list}; Halte, CSV und Kalender mit diesen Anfangszeiten.",
+  "ops.shiftStaggerOn": "Gestaffelt rechnen",
+  "ops.shiftStaggerOff": "Alle zur selben Zeit beginnen",
+  "ops.weekShiftCost": "Kosten",
+  "ops.weekShiftCostSum": "Woche (Strecke rund {km} km)",
+  "ops.weekShiftCostHint": "Kosten je Tag erscheinen, sobald oben der Schichtplan gerechnet ist und € je Fahrerstunde oder € je km eingetragen sind.",
 };

@@ -9,7 +9,7 @@ import { renderPlanCheck } from './ops-check.js';
 import { ZONE } from './pulse-zone.js';
 import { icsShift } from './pulse-ics.js';
 
-const SH = { plan: null, soll: null, forPlan: null, /** @type {any[]|null} */ fill: null, /** @type {any} */ fillFor: null, /** @type {any[]} */ offer: [], run: 0 };
+const SH = { plan: null, soll: null, forPlan: null, stagger: false, /** @type {any[]|null} */ fill: null, /** @type {any} */ fillFor: null, /** @type {any[]} */ offer: [], run: 0 };
 const minOf = (v, d) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : d; };
 const hm = O.minText;
 const COST_KEY = 'mp.shiftCost';
@@ -62,6 +62,7 @@ function ensurePanels() {
     const l = /** @type {HTMLElement} */ (e.target).closest('[data-shift-later]'); if (l) { const i = /** @type {HTMLInputElement} */ ($('#ops-shift-from')); i.value = hm(minOf(i.value, 360) + +(l.getAttribute('data-shift-later') || 0)); SH.fill = null; runShift(); }
     // Leerlauf füllen (11.12.2026, idleFill): angebotene Akkutausche zusätzlich einplanen bzw. wieder ohne rechnen
     const dr = /** @type {HTMLElement} */ (e.target).closest('[data-shift-drivers]'); if (dr) { /** @type {HTMLInputElement} */ ($('#ops-shift-n')).value = dr.getAttribute('data-shift-drivers') || '2'; SH.fill = null; runShift(); return; }
+    const sg = /** @type {HTMLElement} */ (e.target).closest('[data-shift-stagger]'); if (sg) { SH.stagger = sg.getAttribute('data-shift-stagger') === '1'; runShift(); return; }
     const fl = /** @type {HTMLElement} */ (e.target).closest('[data-shift-fill]'); if (fl) { const prev = SH.fillFor === S.plan && SH.fill ? SH.fill : []; SH.fill = fl.getAttribute('data-shift-fill') === '1' ? [...prev, ...SH.offer.map((j, i) => ({ ...j, id: `L${prev.length + i + 1}` }))] : null; SH.fillFor = S.plan; runShift(); } });
   $('#ops-runs')?.addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-driver]'); if (!b) return; e.stopPropagation(); const r = allRuns().find(x => x.id === b.getAttribute('data-driver')); if (r) openDriver(runTour(r)); });
   $('#ops-driver-close').addEventListener('click', () => /** @type {HTMLDialogElement} */ ($('#ops-driver-dlg')).close());
@@ -71,7 +72,7 @@ function ensurePanels() {
 /** nach jedem Plan: Soll neu, Schichtplan zurücksetzen (er gehört zum alten Plan) */
 export function renderShiftPanels() {
   ensurePanels(); if (!$('#ops-shift-panel')) return;
-  if (SH.forPlan !== S.plan) { SH.forPlan = S.plan; SH.plan = null; $('#ops-shift-out').innerHTML = ''; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = true; /** @type {HTMLButtonElement} */ ($('#ops-shift-ics')).disabled = true; }
+  if (SH.forPlan !== S.plan) { SH.forPlan = S.plan; SH.plan = null; SH.stagger = false; $('#ops-shift-out').innerHTML = ''; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = true; /** @type {HTMLButtonElement} */ ($('#ops-shift-ics')).disabled = true; }
   renderSoll(); renderWeekShift().catch(e => console.error(e));
   renderAkku().catch(e => console.error(e));
   renderPlanCheck();
@@ -130,7 +131,9 @@ function runShift() {
   const timed = O.afterJobs(p.afterSoon, { minOf: minOfDay, startMin: from, endMin: to, needs: p.rebalance?.needs || [] });
   const pr = p.params || {}, all = O.shiftJobs(p), late = shiftLater(from, p.at), base = [...(late ? all.filter(j => !j.d?.oepnv) : all), ...timed], dropped = all.length + timed.length - base.length, filled = SH.fillFor === p && SH.fill?.length ? SH.fill : [], jobs = [...base, ...filled];
   if (!jobs.length) { out.innerHTML = `<p class="muted">${t('ops.shiftNoJobs')}</p>`; return; }
-  const so = { startMin: from, endMin: to, depot: p.depot, vanCapacity: pr.van ?? O.DEFAULTS.vanCapacity, swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity }, sp = O.planShift(jobs, { drivers: n, ...so });
+  const so = { startMin: from, endMin: to, depot: p.depot, vanCapacity: pr.van ?? O.DEFAULTS.vanCapacity, swapCapacity: pr.swapCapacity ?? O.DEFAULTS.swapCapacity }, sp0 = O.planShift(jobs, { drivers: n, ...so });
+  // gestaffelt rechnen (11.12.2026, S-3): Beginn je Fahrer aus staggerHints übernehmen – Halte, CSV und Kalender mit eigener Anfangszeit
+  const stg = O.staggerHints(sp0, { endMin: to }), sp = SH.stagger && stg.length ? O.applyStagger(sp0, stg) : sp0;
   SH.plan = sp; /** @type {HTMLButtonElement} */ ($('#ops-shift-csv')).disabled = false; /** @type {HTMLButtonElement} */ ($('#ops-shift-ics')).disabled = false;
   const f = X.fmt, esc = X.esc, LBL = { depot: t('ops.depot'), pickup: t('ops.pickUp'), drop: t('ops.dropOff'), swap: t('ops.swapBattery'), pickup_disabled: t('ops.shiftWorkshop') };
   const head = t('ops.shiftSummary', { planned: f(sp.planned), jobs: f(sp.jobs), km: f(sp.km, 1), base: f(sp.baselineKm, 1), save: f(Math.max(0, sp.savingKm), 1), drivers: f(n), from: hm(from), to: hm(to) });
@@ -148,7 +151,7 @@ function runShift() {
   // gestaffelter Beginn (11.12.2026, staggerHints): wer früh fertig ist, könnte später beginnen (nur Hinweis)
   const rates = costRates(), cost = O.shiftCost(sp, { startMin: from, endMin: to, ...rates }), eur = (/** @type {number} */ x) => `${f(x)} €`;
   const costTxt = cost ? t('ops.shiftCost', { total: eur(cost.total), d: f(cost.drivers), h: f(+((to - from) / 60).toFixed(1)), km: f(cost.km, 1) }) : '';
-  const stg = O.staggerHints(sp, { endMin: to }), stgSave = O.staggerSaving(stg, rates.perHour), stgTxt = stg.length ? ` ${t('ops.shiftStagger', { list: stg.slice(0, 4).map(h => t('ops.shiftStaggerOne', { d: esc(h.driver), at: hm(h.startAt), end: hm(h.endAt) })).join(', ') + (stg.length > 4 ? ' …' : '') })}${stgSave ? ` ${t('ops.shiftStaggerSave', { eur: eur(stgSave) })}` : ''}` : '';
+  const stgSave = O.staggerSaving(stg, rates.perHour), stgTxt = stg.length ? ` ${t(sp.staggered ? 'ops.shiftStaggered' : 'ops.shiftStagger', { list: stg.slice(0, 4).map(h => t('ops.shiftStaggerOne', { d: esc(h.driver), at: hm(h.startAt), end: hm(h.endAt) })).join(', ') + (stg.length > 4 ? ' …' : '') })}${stgSave ? ` ${t('ops.shiftStaggerSave', { eur: eur(stgSave) })}` : ''} <button class="chip" type="button" data-shift-stagger="${sp.staggered ? 0 : 1}">${t(sp.staggered ? 'ops.shiftStaggerOff' : 'ops.shiftStaggerOn')}</button>` : '';
   const fillTxt = (filled.length ? ` ${t('ops.shiftIdleFilled', { n: f(filled.length) })} <button class="chip" type="button" data-shift-fill="0">${t('ops.shiftIdleUnfill')}</button>` : '')
     + (offer.length ? ` ${offer.map(x => t('ops.shiftIdleFill', { d: esc(x.driver), what: [x.moves ? t('ops.shiftIdleMoves', { n: f(x.moves) }) + (x.prefill ? ` ${t('ops.shiftIdlePrefill', { n: f(x.prefill) })}` : '') : '', x.workshop ? t('ops.shiftIdleWorkshop', { n: f(x.workshop) }) : '', x.swaps ? t('ops.shiftIdleSwaps', { n: f(x.swaps) }) : ''].filter(Boolean).join(t('ops.shiftIdleAnd')), m: f(x.fillMin) })).join(' ')} <button class="chip" type="button" data-shift-fill="1" title="${esc(t('ops.shiftIdleFillTip'))}">${t('ops.shiftIdleFillBtn')}</button>` : '');
   out.innerHTML = `<p>${head}${warn}</p>${pre}${costTxt ? `<p class="small">${costTxt}</p>` : ''}<p class="small" id="ops-shift-save" hidden></p>${wh || fillTxt || stgTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}${stgTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
@@ -169,11 +172,13 @@ async function renderWeekShift() {
   if (!trips || !(tot > 0)) { box.innerHTML = `<p class="muted small">${t('ops.weekShiftNone')}</p>`; return; }
   const sp = SH.forPlan === p ? SH.plan : null, n = sp ? sp.drivers.length : 0, per = sp && sp.planned > 0 && n ? sp.planned / n : null;
   const fm = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-from'))?.value, 360), tm0 = minOf(/** @type {HTMLInputElement} */ ($('#ops-shift-to'))?.value, 840), shiftMin = (tm0 <= fm ? tm0 + 1440 : tm0) - fm; // Schichtlänge wie im Formular
-  const rows = O.weekShift({ days: W.days, trips, todayTrips: tot, jobs, perDriver: per, shiftMin }) || [], f = X.fmt, esc = X.esc;
+  const rows0 = O.weekShift({ days: W.days, trips, todayTrips: tot, jobs, perDriver: per, shiftMin }) || [], f = X.fmt, esc = X.esc;
+  // Kosten je Tag und Woche (11.12.2026, S-4): Sätze aus dem Formular, Strecke je Auftrag aus dem heutigen Plan
+  const wc = O.weekCost(rows0, { ...costRates(), kmPerJob: sp && sp.planned > 0 ? sp.km / sp.planned : null }), rows = wc ? wc.rows : rows0, eur = (/** @type {number} */ x) => `${f(x)} €`;
   const day = (/** @type {string} */ d) => new Intl.DateTimeFormat(lang() === 'en' ? 'en-GB' : 'de-DE', { weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
   box.innerHTML = `<h3 class="rp-h3" style="margin:var(--s3) 0 var(--s1);font-size:.875rem">${t('ops.weekShiftTitle')}</h3><p class="small muted" style="margin-top:0">${t('ops.weekShiftSub', { jobs: f(jobs), trips: f(tot) })} ${per ? t('ops.weekShiftPer', { per: f(per, 1) }) : t('ops.weekShiftRun')}</p>
-    <div class="tbl" tabindex="0" role="region" aria-label="${esc(t('ops.weekShiftTitle'))}"><table><thead><tr><th>${t('ops.weekShiftDay')}</th><th class="n">${t('ops.weekShiftTrips')}</th><th class="n">${t('ops.weekShiftVs')}</th><th class="n">${t('ops.weekShiftJobs')}</th><th class="n">${t('ops.weekShiftDrivers')}</th><th class="n">${t('ops.weekShiftHours')}</th></tr></thead><tbody>
-    ${rows.map(r => `<tr><td>${esc(day(r.day))}</td><td class="n">${f(r.trips)}</td><td class="n">×${f(r.factor, 2)}</td><td class="n">${f(r.jobs)}</td><td class="n">${r.drivers == null ? '–' : f(r.drivers)}</td><td class="n">${r.hours == null ? '–' : f(r.hours, 1)}</td></tr>`).join('')}</tbody></table></div>`;
+    <div class="tbl" tabindex="0" role="region" aria-label="${esc(t('ops.weekShiftTitle'))}"><table><thead><tr><th>${t('ops.weekShiftDay')}</th><th class="n">${t('ops.weekShiftTrips')}</th><th class="n">${t('ops.weekShiftVs')}</th><th class="n">${t('ops.weekShiftJobs')}</th><th class="n">${t('ops.weekShiftDrivers')}</th><th class="n">${t('ops.weekShiftHours')}</th>${wc ? `<th class="n">${t('ops.weekShiftCost')}</th>` : ''}</tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${esc(day(r.day))}</td><td class="n">${f(r.trips)}</td><td class="n">×${f(r.factor, 2)}</td><td class="n">${f(r.jobs)}</td><td class="n">${r.drivers == null ? '–' : f(r.drivers)}</td><td class="n">${r.hours == null ? '–' : f(r.hours, 1)}</td>${wc ? `<td class="n">${eur(/** @type {any} */ (r).cost)}</td>` : ''}</tr>`).join('')}</tbody>${wc ? `<tfoot><tr><td colspan="6">${t('ops.weekShiftCostSum', { km: f(wc.rows.reduce((x, r) => x + (r.km || 0), 0), 0) })}</td><td class="n"><b>${eur(wc.total)}</b></td></tr></tfoot>` : ''}</table></div>${wc ? '' : `<p class="muted small">${t('ops.weekShiftCostHint')}</p>`}`;
 }
 
 export function renderSoll() {
