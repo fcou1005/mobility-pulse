@@ -151,3 +151,13 @@ if (process.env.AKKU_PHASE !== "0") // ---------- Sammler-Phase: Zustand privat,
   const st = JSON.parse((await import('node:zlib')).gunzipSync(await readFile(path.join(TRACK_DIR, 'akku-state.json.gz'))).toString('utf8'));
   assert(st.version === L.AKKU_STATE_V && Object.keys(st.g).length >= 1, 'Zustand privat im Track-Verzeichnis');
 }
+
+// Akku-Schwelle je Anbieter (11.12.2026, S-6, lib/pulse-akku-schwelle.js): ab welchem Ladestand der Feed sperrt
+{
+  const AS = await import('../lib/pulse-akku-schwelle.js'), veh = [], add = (op, bat, dis, n, ty = 'scooter') => { for (let i = 0; i < n; i++) veh.push({ op, bat, dis, ty }); };
+  add('V', 3, true, 20); add('V', 7, true, 15); add('V', 12, true, 12); add('V', 12, false, 3); add('V', 17, false, 20); add('V', 60, false, 100);
+  add('L', 3, false, 20); add('L', 30, false, 100); add('K', 5, true, 50); add('K', 40, false, 20, 'car');
+  const r = AS.lockThresholds(veh);
+  assert(r.V.pct === 15 && r.V.locked === 47 && r.L.pct === null && !r.K && r.V.bins[2].join() === '15,15,12',
+    `Akku-Schwelle: V sperrt bis 15 % (0–15 % überwiegend gesperrt, 15–20 % frei), L blendet aus statt zu sperren, unter 100 Fahrzeugen und Autos nicht (${JSON.stringify([r.V.pct, r.L.pct])})`);
+}

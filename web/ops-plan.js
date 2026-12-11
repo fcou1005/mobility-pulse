@@ -7,7 +7,7 @@ import { GEO, GEO_TOP, GF0, collectFor, geoKey, groupView, groupsEmpty, osrmDown
 import { NEUTRAL } from './tokens.js';
 import { setAnswer } from './answer.js';
 import { renderShiftPanels } from './ops-shift.js';
-import { akkuVehicles } from './ops-akku.js';
+import { akkuVehicles, akkuLocks } from './ops-akku.js';
 import * as GB from './pulse-oepnv-gebiet.js';
 import { ZONE } from './pulse-zone.js';
 
@@ -54,6 +54,7 @@ export async function computePlan() {
     S.op = op; X.syncUrl?.();
     $('#ops-op').innerHTML = ops.map(([o, n]) => `<option value="${X.esc(o)}"${o === op ? ' selected' : ''}>${X.esc(o)} (${n ? t('ops.veh', { n: X.fmt(n) }) : t('ops.stations')})</option>`).join('');
     const vehicles = inMuni.filter(v => v.operator === op && (type === 'all' || v.type === type));
+    S.locks = await akkuLocks(ags, op); // Akku-Schwelle des Anbieters (S-6), Hinweis im Block Akkutausch
     // Unwetter-Einsammeln (11.12.2026, S-7): DWD-Warnung der nächsten 12 Std.; vorher einsammeln, was bis zum Beginn vermutlich noch steht (Chance < 50 %)
     { const W = oiDoc?.unwetter?.ags?.[ags] || null, on = W?.[0]?.[2] ?? 0, h = Math.max(1, Math.ceil((on - rentAt) / 3600e3));
       S.storm = W ? { rows: W, n: vehicles.filter(v => O.isAvailable(v) && v.type !== 'car' && (RR ? (O.rentChance(RR, v.lat, v.lon, rentAt, h, O.factorOf(oiDoc?.standzeit, v.idleMin))?.p ?? 0) < 0.5 : true)).length, learned: !!RR } : null; }
@@ -130,6 +131,11 @@ function scoreFor(p, osm) {
   const spots = O.scoreSpots(p.model, { topN, minSpacingM: spacing, share: p.shareDemand ?? share, horizonH, noPark: p.np.geoms, mandatory: p.np.mandatory, officialNoPark: off?.noPark || [], stations: p.fleet.stations, transit: osm?.transit || null, parking });
   if (!p.fleet.vehicles.length || p.noDemand) spots.spots = [];
   return spots;
+}
+/** Akku-Schwelle (11.12.2026, S-6): gelernt, ab welchem Ladestand der Anbieter sperrt bzw. ausblendet; Knopf übernimmt Sperre + 5 als Tauschschwelle */
+function lockHint(/** @type {any} */ p) {
+  const L = S.locks; if (!L || (L[0] == null && L[1] == null)) return ''; const thr = num('#ops-swapthr', 20), sug = L[0] != null ? L[0] + 5 : L[1] + 5;
+  return ` ${t(L[0] != null ? 'ops.lockLocks' : 'ops.lockHides', { op: X.esc(p.op), pct: X.fmt(L[0] ?? L[1]) })}${sug !== thr ? ` <button class="chip" type="button" data-lock-thr="${sug}">${t('ops.lockApply', { n: X.fmt(sug) })}</button>` : ''}`;
 }
 /** Satz zur Standzeit-Prognose mit Selbstprüfung (ops-input/index.json standzeit.eval.h4) @param {(n: number, d?: number) => string} f */
 function rentNote(f) {
@@ -472,7 +478,7 @@ export function renderRuns() {
     (S.plan.fleet.vehicles.length ? '' : `<div class="note">${t('ops.stationBasedFleetNoFree')}</div>`) +
     block('rebalance', rb, t('ops.rebalancingMovesFromSurplus', { moves: f(rb.moves), surplus: f(rb.surplus), v2: rb.missing > 0 ? `, ${t('ops.placesRemainOpenNoSurplus', { missing: f(rb.missing), v1: f(O.DEFAULTS.maxPickupM / 1000) })}` : '', v3: left(rb.unplanned) })) +
     (sb ? block('station', sb, t('ops.nearlyEmptyNearlyFullOf', { empty: f(sb.empty), full: f(sb.full), stations: f(sb.stations), moves: f(sb.moves), v4: left(sb.unplanned) })) : '') +
-    block('swap', sw, sw.below ? t('ops.vehiclesBelowChargeAndKm', { below: f(sw.below), v1: num('#ops-swapthr', 20), v2: rangeText(p.fleet.vehicles, num('#ops-swaprange', 5)).v, v3: left(sw.unplanned) }) : !p.fleet.vehicles.length ? t('ops.swapStationsNoCharge') : !p.kpi?.batteryKnown ? t('ops.swapFeedNoCharge') : t('ops.noVehicleBelowThreshold')) +
+    block('swap', sw, (sw.below ? t('ops.vehiclesBelowChargeAndKm', { below: f(sw.below), v1: num('#ops-swapthr', 20), v2: rangeText(p.fleet.vehicles, num('#ops-swaprange', 5)).v, v3: left(sw.unplanned) }) : !p.fleet.vehicles.length ? t('ops.swapStationsNoCharge') : !p.kpi?.batteryKnown ? t('ops.swapFeedNoCharge') : t('ops.noVehicleBelowThreshold')) + lockHint(p)) +
     block('workshop', ws, ws.disabled ? t('ops.disabledVehiclesLongest', { disabled: f(ws.disabled), v1: left(ws.unplanned) }) : t('ops.noDisabledVehicles'));
   $('#ops-runs-sub').textContent = `${t('ops.runsForBundledByCityAreaAt', { op: p.op, hText })}, ${t('ops.orderBy', { level: prioName() })}`;
   markFocus();

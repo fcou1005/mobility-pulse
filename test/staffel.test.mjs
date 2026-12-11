@@ -21,5 +21,18 @@ assert(C.rows[0].drivers === 4 && C.rows[0].hours === 32 && C.rows[0].km === 120
   && O.weekCost(W, {}) === null && O.weekCost(O.weekShift({ days: ['2026-12-12'], trips: [1], todayTrips: 1, jobs: 3 }), { perHour: 20 }) === null,
   `Kosten in der 7-Tage-Vorschau: Sa 4 Fahrer × 8 Std. × 20 € + 120 km × 0,50 € = 700 €, Woche 1.050 €; ohne Sätze oder Fahrerzahl keine (${JSON.stringify(C.rows.map(r => r.cost))})`);
 
+const WE = O.weekShift({ days: ['2026-12-12', '2026-12-13'], trips: [100, 100], todayTrips: 100, jobs: 30, perDriver: 15, shiftMin: 480, extra: [0, 16.4] });
+assert(WE[0].jobs === 30 && WE[0].after === 0 && WE[0].drivers === 2 && WE[1].jobs === 46 && WE[1].after === 16 && WE[1].drivers === 4, `Überhang der Woche: So 16 Abholungen nach Terminen mehr → 4 statt 2 Fahrer (${JSON.stringify(WE.map(r => [r.jobs, r.drivers]))})`);
+
+// Nacht-Drift (S-8): ohne Umsetzen bis 6 Uhr; Zelle X bekommt abends 2 Fahrzeuge je Stunde (Enden), nachts nichts
+{
+  const { cellOf } = await import('../lib/pulse-track-rules.js'), X = cellOf(48.78, 9.18), Y = cellOf(48.79, 9.18), row = (e5, s5) => { const r = new Array(28).fill(0); r[16 + 5] = e5; r[4 + 5] = s5; r[10 + 5] = 50; return r; };
+  const doc = { day: '2026-12-10', bandMin: [360, 0, 0, 0, 0, 300], bandRuns: [18, 0, 0, 0, 0, 15], munis: { A: { [X]: row(10, 0), [Y]: row(0, 5) } }, below: {} };
+  const veh = [{ lat: 48.78, lon: 9.18 }, { lat: 48.79, lon: 9.18 }, { lat: 48.79, lon: 9.18, disabled: true }];
+  const D = O.nightDrift([doc], 'A', veh, { now: Date.parse('2026-12-11T21:00:00Z'), toHour: 6 }), D2 = O.nightDrift([doc], 'A', veh, { now: Date.parse('2026-12-11T05:30:00Z'), toHour: 6 });
+  assert(D.hours === 8 && D.now.get(X) === 1 && Math.abs(D.exp.get(X) - 3) < 1e-9 && D.exp.get(Y) === 0 && D2.hours === 0 && D2.exp.get(X) === 1,
+    `Nacht-Drift: 22–24 Uhr in X +1/h (Enden nach Randsummen-Ausgleich k = 0,5: 1 → 3), Y gibt 2 ab (1 → 0, nicht negativ), gesperrte zählen nicht; Band läuft schon → Bestand jetzt (${JSON.stringify([...D.exp])})`);
+}
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

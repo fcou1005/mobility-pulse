@@ -427,4 +427,12 @@ export default {
   "ops.weekShiftCost": "Cost",
   "ops.weekShiftCostSum": "Week (about {km} km)",
   "ops.weekShiftCostHint": "Costs per day appear once the shift plan above is calculated and € per driver hour or € per km are entered.",
+  "ops.weekShiftAfter": "({n} after events)",
+  "ops.lockLocks": "According to the feed, {op} disables vehicles up to about {pct} % charge (learned from all of the operator’s vehicles).",
+  "ops.lockHides": "{op} hides vehicles below about {pct} % charge (learned from all of the operator’s vehicles).",
+  "ops.lockApply": "Use {n} % as swap threshold",
+  "ops.driftNow": "now",
+  "ops.driftExp": "without moves",
+  "ops.driftSum": "Overnight drift: without relocations, the target cells will hold {have} of {soll} vehicles at the start of the band ({from}:00, in {h} h) – to move before the shift: {need}. Based on measured trip starts and ends per cell and hour (operator share).",
+  "ops.driftRunning": "The band has already started – “without moves” is the current stock.",
 };

@@ -69,6 +69,29 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
   Aufträge des Tages × km je Auftrag im heutigen Plan), dazu die Wochensumme. Ohne Sätze im Formular oder ohne gerechneten Schichtplan fehlt die
   Spalte mit Hinweis. Arbeitsliste 11.12.2026, S-4.
 
+## Überhang in der 7-Tage-Vorschau (11.12.2026, `weekOverhang`)
+
+- Termine der nächsten 7 Tage an Orten mit vorgemerktem Überhang (meist mehr Fahrzeuge angekommen als danach abgefahren, × gelernter Faktor) zählen
+  als zusätzliche Abholungen am Tag ihres Endes, mit dem gelernten Anteil des Anbieters (sonst Marktanteil); Tage mit Heimspiel bekommen so mehr
+  Fahrer. `forecast/dispo.json` `week.after`, Spalte Aufträge „davon n nach Terminen“. Arbeitsliste 11.12.2026, S-5.
+- Stand 11.12.2026: `wirkung.anreise` ist noch leer (zu wenige gemessene Termine), die Spalte bleibt bis dahin ohne Zusatz.
+
+## Akku-Schwelle je Anbieter (11.12.2026, `lib/pulse-akku-schwelle.js`)
+
+- Ab welchem Ladestand ein Anbieter Fahrzeuge im Feed sperrt, gelernt aus allen seinen Fahrzeugen statt fest 20 %: Ladestand in 5-%-Stufen bis
+  50 %, Schwelle = obere Grenze der höchsten Stufe, bis zu der jede Stufe überwiegend gesperrt ist (ab 100 Fahrzeugen, je Stufe ab 8). Anbieter,
+  die leere Fahrzeuge ausblenden statt sperren, behalten die Untergrenze der Ausblendung (`batteryFloor`). `akku/<AGS>.json` Feld `locks`.
+- Disposition, Block Akkutausch: Satz „sperrt bis etwa x %“ bzw. „blendet unter x % aus“ und ein Knopf, der Schwelle + 5 als Tauschschwelle
+  übernimmt und neu rechnet. Arbeitsliste 11.12.2026, S-6.
+
+## Nacht-Drift (11.12.2026, `nightDrift`)
+
+- Tafel „Soll“: je Zelle die verfügbaren Fahrzeuge des Anbieters jetzt und „ohne Umsetzen“ zu Beginn des gewählten Bands (Morgen: 6 Uhr) – jetzt
+  plus je verbleibender Stunde Fahrtenden minus Fahrtbeginne aus dem Nachfragemodell des Bands dieser Stunde, mit dem Anteil des Anbieters.
+  Darunter: wie viele Fahrzeuge die Soll-Zellen dann hätten und wie viele vor Schichtbeginn umzusetzen sind. Arbeitsliste 11.12.2026, S-8.
+- Grenzen: Ströme der ganzen Flotte mit dem Anteil skaliert (Enden nach dem Randsummen-Ausgleich wie im Plan); Fahrten über die Gemeindegrenze und
+  Einsammeln über Nacht fehlen.
+
 ## Betreiber-Paket (Sprint 6, 14.11.2026)
 
 - **Soll je Tageszeit** (Disposition, unter den Deploy-Spots; `lib/pulse-ops-soll.js`): Nachfrage je Zelle und Band = Starts ÷ Stunden mit Angebot. Seit 14.11.2026 schreibt der Sammler je Zelle und Band die Läufe mit mindestens einem verfügbaren Fahrzeug (`cells` Felder 22–27, Format 1.1); Stunden mit Angebot = Läufe mit Angebot × Laufdauer des Bands. Tage davor zählen mit der vollen Bandlänge (unzensiert). Geglättet nach Empirical Bayes: Vorwert aus den 8 Nachbarzellen (sonst Gemeinde), Gewicht 1 Stunde. Die verfügbare Flotte wird im Verhältnis der Nachfrage verteilt (größte Reste, Summe = Flotte); ausgenommen Lagerflächen (`isStorageCell`) und Zellen, deren Mitte im Abstellverbot liegt. Ausgabe als Spots-CSV im Backend-Format (`deploymentVehicles` = Soll) und als Auswertungs-CSV.

@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.27",
+ "x-version": "1.28",
  "$defs": {
   "latest": {
    "type": "object",
@@ -442,7 +442,7 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.18: Wochenausblick für den Schichtplan: days (Ortstage ab morgen), today, ags[AGS] = erwartete Fahrtbeginne je Tag (latest.week.ags, gezählt), todayTotal[AGS] = heute insgesamt (gezählt bis jetzt, danach Live-Prognose)"
+     "description": "Seit 1.18: Wochenausblick für den Schichtplan: days (Ortstage ab morgen), today, ags[AGS] = erwartete Fahrtbeginne je Tag (latest.week.ags, gezählt), todayTotal[AGS] = heute insgesamt (gezählt bis jetzt, danach Live-Prognose). Seit 1.28 (11.12.2026, S-5): after[AGS] = [[Tag-Index in days, Fahrzeuge Überhang (vorgemerkt, gelernter Faktor), Anteil je Anbieter oder null, Ort, Titel]] – Termine der Woche, nach denen Abholungen anfallen"
     },
     "venues": {
      "type": "object",

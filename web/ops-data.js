@@ -83,6 +83,8 @@ export function initOps(ctx) {
   X = ctx;
   fillBands();
   $('#ops-run').addEventListener('click', () => computePlan());
+  // Akku-Schwelle übernehmen (11.12.2026, S-6): Knopf im Block Akkutausch setzt die Tauschschwelle und rechnet neu
+  document.addEventListener('click', (e) => { const b = /** @type {HTMLElement|null} */ (/** @type {HTMLElement} */ (e.target).closest?.('[data-lock-thr]')); const i = /** @type {HTMLInputElement|null} */ ($('#ops-swapthr')); if (!b || !i) return; i.value = b.getAttribute('data-lock-thr') || i.value; computePlan(); });
   $('#ops-op').addEventListener('change', (e) => { S.op = e.target.value; computePlan(); });
   $('#ops-type').addEventListener('change', () => { applyTypePreset(); computePlan(); });
   ['#ops-band', '#ops-days', '#ops-fc', '#ops-pt'].forEach(id => $(id).addEventListener('change', () => computePlan()));

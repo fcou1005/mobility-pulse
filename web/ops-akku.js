@@ -16,6 +16,8 @@ async function loadAkku(ags) {
   if (AKS.eval === undefined) { const r = await X.getJson(`${X.CFG.DATA}akku/bewertung.json`, { timeout: 30000 }); AKS.eval = r.ok ? r.json : null; }
   return AKS.docs.get(ags);
 }
+/** Akku-Schwelle des Anbieters (11.12.2026, S-6, akku/<AGS>.json locks): [gesperrt bis %, Ausblendung ab %] oder null @param {string} ags @param {string} op */
+export async function akkuLocks(ags, op) { const d = await loadAkku(ags).catch(() => null); return d?.locks?.[op] ?? null; }
 /** Fahrzeuge für die Tauschtouren: mit Häkchen der erwartete Ladestand um 8 Uhr (sonst unverändert) */
 export function akkuVehicles(p, vehicles) {
   const doc = AKS.on && p ? AKS.docs.get(p.ags) : null;

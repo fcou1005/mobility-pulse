@@ -60,6 +60,27 @@ export async function venueTargets(ctx, aheadH = 8) {
 }
 
 /**
+ * Überhang in der 7-Tage-Vorschau (11.12.2026, S-5 der Arbeitsliste, forecast/dispo.json week.after): Termine der Tage days mit vorgemerktem Überhang
+ * (wirkung.anreise × gelernter Faktor, EP.overhangNoted) → { AGS: [[Tag-Index, Fahrzeuge, Anteil je Anbieter oder null, Ort, Titel]] }; Tag = Ende
+ * des Termins (Ortstag), sonst Beginn. Der Schichtplan der Woche zählt sie als zusätzliche Abholungen.
+ * @param {{ DATA: string, now: number, log: (s: string) => void }} ctx @param {string[]} days
+ */
+export async function weekOverhang(ctx, days) {
+  const { DATA, now } = ctx; if (!days?.length) return {};
+  try {
+    const [vd, sp, cu, zt] = await Promise.all(['veranstaltungen.json', 'sport.json', 'ereignisse.json', 'auflagen/veranstaltungsziele.json'].map(f => rd(path.join(DATA, f)).catch(() => null)));
+    const ano = vd?.wirkung?.anreise || {}, ovFac = EP.overhangFactors(zt?.items), ovOp = EP.overhangOpShares(zt?.items), out = /** @type {Record<string, any[][]>} */ ({}); if (!Object.keys(ano).length) return out;
+    const list = CX.eventList({ sport: sp, venues: vd, curated: cu?.ereignisse || [], now, pastDays: 0, aheadDays: days.length + 1 }).filter(e => !e.noTime || e.noTime === 3), seen = new Set();
+    for (const e of EP.placeEvents(list, { sport: sp, venues: vd })) {
+      const ags = e.ags[0], k = `${e.key}|${e.beginn}`; if (!ags || seen.has(k)) continue; seen.add(k);
+      const n = EP.overhangNoted(ano[e.key]?.[2], ovFac[e.key]), d = days.indexOf(dayOf(e.endMs ?? e.beginn)); if (!n || d < 0) continue;
+      (out[ags] ??= []).push([d, n, ovOp[e.key] ?? null, e.place, String(e.titel).replace(/ \([^)]*Anstoß[^)]*\)$/, '').slice(0, 80)]);
+    }
+    return out;
+  } catch (e) { ctx.log(`Überhang der Woche: ${/** @type {any} */ (e)?.message || e}`); return {}; }
+}
+
+/**
  * Überhang nach dem Termin (8.12.2026, forecast/dispo.json venuesAfter, Format 1.25): Termine, die in den letzten backH Stunden geendet haben, an Orten,
  * an denen meist mehr Fahrzeuge ankommen als danach abfahren (wirkung.anreise Überhang ≥ EP.OVERHANG_MIN, × gelernter Faktor EP.overhangFactors, ohne Orte mit skip)
  * → { AGS: [[lat, lon, Ort, Titel, Ende ms, Überhang, Anteil je Anbieter (EP.overhangOpShares) oder null]] }.

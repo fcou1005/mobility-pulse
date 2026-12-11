@@ -10,6 +10,7 @@ import path from 'node:path';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import * as A from '../../lib/pulse-akku.js';
 import * as L from '../../lib/pulse-akku-learn.js';
+import * as AS from '../../lib/pulse-akku-schwelle.js';
 import { cellOf, dayOf } from '../../lib/pulse-track-rules.js';
 import * as SV from '../../lib/pulse-schema.js';
 
@@ -26,6 +27,8 @@ export async function run(ctx) {
     if (st.method !== A.AKKU_METHOD) { if (st.method) log(`Akku-Prognose: Rechenstand ${st.method} → ${A.AKKU_METHOD}, Modell lernt neu`); st.g = {}; st.r = {}; st.backtest = null; st.method = A.AKKU_METHOD; }
     const floors = {}; for (const r of sourceOut || []) { const f = r.batteryFloor; if (f?.hides && Number.isFinite(f.p005)) floors[r.operator] = Math.max(floors[r.operator] ?? 0, f.p005); }
     const cur = L.snapFromVehicles(dv.vehicles, vkey);
+    // Akku-Schwelle je Anbieter (11.12.2026, S-6): ab welchem Ladestand der Feed sperrt, aus dem aktuellen Bestand
+    const locks = AS.lockThresholds([...cur.values()]), lockTxt = Object.entries(locks).filter(([, x]) => x.pct != null).map(([o, x]) => `${o} ${x.pct} %`); if (lockTxt.length) log(`Akku-Schwelle (gesperrt bis): ${lockTxt.slice(0, 12).join(', ')}${lockTxt.length > 12 ? ' …' : ''}`);
     const lr = L.learnStep(st, ctx.akkuPrev?.snap || null, cur, { prevAt: ctx.akkuPrev?.at ?? null, now, floors });
     L.followForecast(st, cur);
     const ev = L.evaluateForecast(st, cur, now, { floors });
@@ -41,7 +44,9 @@ export async function run(ctx) {
     for (const [ags, veh] of byAgs) {
       if (veh.length < MIN_VEHICLES) continue;
       const groups = {}; for (const v of veh) { const k = `${v.operator}|${v.type}`; if (!groups[k] && !A.noForecast(v.type)) groups[k] = L.packModel(M(ags, v.operator, v.type)); }
+      const ops = [...new Set(veh.map(v => v.operator))], lk = Object.fromEntries(ops.filter(o => locks[o]?.pct != null || floors[o] != null).map(o => [o, [locks[o]?.pct ?? null, floors[o] ?? null]]));
       const doc = { schemaVersion: SV.SCHEMA.akku, ags, at: now, low: A.AKKU.low, targetHour: A.AKKU.targetHour, target, groupFields: A.AKKU_FIELDS, groups };
+      if (Object.keys(lk).length) doc.locks = lk; // Akku-Schwelle je Anbieter (S-6)
       const ff = A.fleetForecast(veh, doc, now, { cellOf });
       doc.zones = { fields: ['zelle', 'lat', 'lon', 'anbieter', 'art', 'jetzt_unter', 'bis_ziel', 'ab'], rows: ff.zones.map(z => [z.cell, r4(z.lat), r4(z.lon), z.op, z.type, z.nowLow, z.morning, z.cross]) };
       doc.totals = { known: ff.known, nowLow: ff.nowLow, morning: ff.morning };

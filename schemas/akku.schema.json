@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/akku.schema.json",
  "title": "Akku-Prognose – Modell und Zonen je Gemeinde, Trefferquote (S6.5)",
  "description": "akku/<AGS>.json (Modell je Anbieter und Fahrzeugart, Zonen mit Fahrzeugen, die bis zum nächsten Morgen 8 Uhr unter 20 % fallen) und akku/bewertung.json (Selbstprüfung je Nacht, Rückblick auf die goldenen Tage). Keine Fahrzeugkennungen.",
- "x-version": "1.3",
+ "x-version": "1.4",
  "$defs": {
   "ags": {
    "type": "object",
@@ -50,6 +50,11 @@
      "items": {
       "type": "string"
      }
+    },
+    "locks": {
+     "type": "object",
+     "description": "Seit 1.4 (11.12.2026, S-6): Akku-Schwelle je Anbieter der Gemeinde → [gesperrt bis % (lib/pulse-akku-schwelle.js: obere Grenze der höchsten 5-%-Stufe, bis zu der jede Stufe überwiegend gesperrt ist; null = sperrt nicht nach Ladestand), Untergrenze der Ausblendung % (latest sources batteryFloor, null = blendet nicht aus)]. Aus allen Fahrzeugen des Anbieters bundesweit.",
+     "additionalProperties": { "type": "array", "minItems": 2, "maxItems": 2 }
     },
     "groups": {
      "type": "object",

@@ -427,4 +427,12 @@ export default {
   "ops.weekShiftCost": "Kosten",
   "ops.weekShiftCostSum": "Woche (Strecke rund {km} km)",
   "ops.weekShiftCostHint": "Kosten je Tag erscheinen, sobald oben der Schichtplan gerechnet ist und € je Fahrerstunde oder € je km eingetragen sind.",
+  "ops.weekShiftAfter": "(davon {n} nach Terminen)",
+  "ops.lockLocks": "{op} sperrt laut Feed Fahrzeuge bis etwa {pct} % Ladestand (gelernt aus allen Fahrzeugen des Anbieters).",
+  "ops.lockHides": "{op} blendet Fahrzeuge unter etwa {pct} % Ladestand aus (gelernt aus allen Fahrzeugen des Anbieters).",
+  "ops.lockApply": "Tauschschwelle {n} % übernehmen",
+  "ops.driftNow": "jetzt",
+  "ops.driftExp": "ohne Umsetzen",
+  "ops.driftSum": "Nacht-Drift: Ohne Umsetzen stehen zu Beginn des Bands ({from} Uhr, in {h} Std.) in den Soll-Zellen {have} von {soll} Fahrzeugen – vor Schichtbeginn umzusetzen: {need}. Gerechnet mit den gemessenen Fahrtbeginnen und -enden je Zelle und Stunde (Anteil des Anbieters).",
+  "ops.driftRunning": "Das Band läuft schon – „ohne Umsetzen“ ist der Bestand jetzt.",
 };
