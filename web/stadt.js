@@ -9,6 +9,7 @@ import { t, dateFmt } from './i18n.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { ZONE } from './pulse-zone.js';
 import { smallBars } from './bars-small.js';
+import { vehicleCoverage } from './pulse-lizenz.js';
 
 const TZ = ZONE, DAY = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
 const cache = new Map();
@@ -67,6 +68,9 @@ export async function renderStadt(el, ctx) {
       { label: t('sd.kIdle'), value: idleAll ? pct(ctx, idleN / idleAll) : '–', cmp: t('sd.kIdleCmp', { n: ctx.fmt(idleN), all: ctx.fmt(idleAll) }), tone: idleAll && idleN / idleAll > 0.2 ? 'warn' : '' },
     ],
     how: t('sd.how', { target: pct(ctx, AU.AVAIL_TARGET) }), asOf: stamp(latest?.at) });
+  // Für Berichte nutzbar (12.12.2026, S-4): Anteil der Fahrzeuge mit kommerziell nutzbarer Quelle, größter Rest (Lizenz-Assistent in „Quellen“)
+  const lv = latest?.municipalities ? vehicleCoverage(latest.sources || [], latest.municipalities, 'kommerziell', { ags }) : null, lr = lv?.byOp.find(x => x.urteil !== 'ok');
+  const licLine = lv?.total ? `<p class="muted small">${t(lr ? 'sd.licLine' : 'sd.licLineAll', { p: pct(ctx, lv.ok / lv.total), op: ctx.esc(lr?.operator || ''), v: t(lr?.urteil === 'nein' ? 'sd.licNo' : 'sd.licAsk'), n: ctx.fmt(lr?.n || 0) })}</p>` : '';
   const feed = (k) => `${ctx.CFG.DATA}feeds/${ags}${k ? `-${k}` : ''}.xml`;
   const alarmList = open.length ? `<ul class="sd-alarms">${open.slice(0, 10).map(x => `<li><span class="k">${lvlChip(x.level === 'bad' ? 'bad' : x.level === 'warn' ? 'near' : 'ok', ctx.esc(KIND_DE[x.kind] || x.kind))}</span><b>${ctx.esc(x.title)}</b><small>${stamp(x.at)}: ${ctx.esc(x.text)}</small></li>`).join('')}</ul>`
     : `<div class="empty"><b>${t('sd.noAlarms')}</b>${t('sd.noAlarmsHint')}</div>`;
@@ -82,7 +86,7 @@ export async function renderStadt(el, ctx) {
   const weekly = wbOk ? `<div class="panel c12" id="sd-weekly"><div class="panel-head"><div><h2>${ctx.esc(wb.title)}</h2><div class="sub">${t('sd.weekSub', { time: stamp(weekDoc.at) })}</div></div></div><ul class="sd-brief">${String(wb.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul>${chart}</div>` : '';
   el.innerHTML = `<div class="grid">${brief}${weekly}
     <div class="panel c8"><div class="panel-head"><div><h2>${t('sd.alarmsTitle')}</h2><div class="sub">${t('sd.alarmsSub')}</div></div></div>${alarmList}
-      <div class="sd-links"><a class="chip" href="#bericht">${t('sd.toReport')}</a><a class="chip" href="#auflagen">${t('sd.toAuflagen')}</a><a class="chip" href="#ausschreibungen">${t('sd.toTenders')}</a></div></div>
+      <div class="sd-links"><a class="chip" href="#bericht">${t('sd.toReport')}</a><a class="chip" href="#auflagen">${t('sd.toAuflagen')}</a><a class="chip" href="#ausschreibungen">${t('sd.toTenders')}</a></div>${licLine}</div>
     <div class="panel c4 sd-noprint"><div class="panel-head"><div><h2>${t('sd.feedsTitle')}</h2><div class="sub">${t('sd.feedsSub')}</div></div></div>
       ${(feeds?.municipalities || []).includes(ags) ? `<div class="sd-feeds"><a class="chip" href="${ctx.esc(feed(null))}" type="application/atom+xml">${t('sd.feedAll')}</a>${[...KINDS, 'briefing', ...(weekDoc?.gemeinden?.[ags] || weekDoc?.archiv?.[ags] ? ['woche'] : [])].map(k => `<a class="chip" href="${ctx.esc(feed(k))}" type="application/atom+xml">${ctx.esc(t(`sd.kind_${k}`))}</a>`).join('')}${feeds?.operators?.[ags]?.length ? `<span class="muted sd-feedlbl">${t('sd.feedOps')}</span>` : ''}${(feeds?.operators?.[ags] || []).map((/** @type {string[]} */ [op, slug]) => `<a class="chip" href="${ctx.esc(feed(`op-${slug}`))}" type="application/atom+xml" title="${ctx.esc(t('sd.feedOpTip', { op }))}">${ctx.esc(op)}</a>`).join('')}</div>`
         : `<div class="empty"><b>${t('sd.noFeed')}</b>${t('sd.noFeedHint')}</div>`}

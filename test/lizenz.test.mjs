@@ -26,5 +26,20 @@ assert(JSON.stringify(A.attribution) === JSON.stringify(['Bolt Technology (CC-BY
   `Namensnennung ohne CC0, mit Attribution des Feeds, MobiData BW als dl-de/by-2-0 (${A.attribution.join('; ')})`);
 assert(A.shareAlike && !A.nc && !AI.shareAlike && AI.nc, 'Hinweise: gleiche Bedingungen beim Weitergeben, nicht kommerziell beim internen Zweck');
 
+// Fahrzeuge nach Urteil (S-1): bestes Urteil je Gemeinde und Anbieter (Spiegel mit offener Lizenz zählt), ohne Quelle „fragen“
+{ const R = [{ operator: 'Dott', url: 'https://gbfs.api.ridedott.com/public/v2/stuttgart/gbfs.json', municipalities: ['S', 'B'] },
+    { operator: 'Dott', licenseId: 'dl-de/by-2-0', url: 'https://api.mobidata-bw.de/x', municipalities: ['S'] }, { operator: 'Lime', licenseUrl: 'https://www.li.me/gbfs-terms', municipalities: ['S'] },
+    { operator: 'Alt', licenseId: 'CC0-1.0', status: 'retired', municipalities: ['S'] }];
+  const M = { S: { operators: { Dott: { total: 100 }, Lime: { total: 50 }, Alt: { total: 5 } } }, B: { operators: { Dott: { total: 200 } } } };
+  const K = LZ.vehicleCoverage(R, M, 'kommerziell'), KS = LZ.vehicleCoverage(R, M, 'kommerziell', { ags: 'S' }), I = LZ.vehicleCoverage(R, M, 'intern', { ags: 'S' });
+  assert(K.ok === 100 && K.fragen === 205 && K.nein === 50 && K.total === 355 && KS.total === 155 && I.ok === 150 && I.fragen === 5,
+    `Fahrzeuge: Dott in S über MobiData erlaubt, in B nur Direktfeed (fragen), Lime kommerziell nicht, stillgelegte Quelle zählt nicht (${JSON.stringify({ ...K, byOp: undefined })})`); }
+// Anfrage-Text (S-2): Anbieter, Feeds, Zweck, ohne Lizenz vs. eigene Bedingungen, Englisch
+{ const d = LZ.requestText({ operator: 'Zeus', feeds: ['https://z/gbfs.json'], why: 'ohne Angabe', purpose: 'kommerziell' }), e = LZ.requestText({ operator: 'Bird', feeds: ['https://b/1', 'https://b/2'], why: 'eigene Bedingungen des Betreibers', purpose: 'oeffentlich', lang: 'en' });
+  const c = LZ.requestText({ operator: 'Dott', feeds: ['https://api.citybik.es/v2/networks/dott-aachen', 'https://gbfs.api.ridedott.com/public/v2/berlin/gbfs.json'], purpose: 'intern' });
+  assert(!/citybik/.test(c) && /ridedott/.test(c) && /Ihr Feed\n/.test(c), 'Anfrage nennt die eigenen Feeds des Anbieters, nicht Kopien in Verzeichnissen');
+  assert(/^Betreff: Lizenz für Ihren öffentlichen GBFS-Feed \(Zeus\)/.test(d) && /Ihr Feed\n- https:\/\/z\/gbfs\.json\nnennt keine Lizenz\./.test(d) && /kommerzielle Nutzung zusammengefasster Zahlen/.test(d) && /\[Name\]$/.test(d)
+    && /Your feeds\n- https:\/\/b\/1\n- https:\/\/b\/2\nrefer to your own terms\./.test(e) && /non-commercial publication/.test(e), 'Anfrage-Text deutsch und englisch'); }
+
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

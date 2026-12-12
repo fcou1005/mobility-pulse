@@ -7,6 +7,7 @@ import * as T from '../../lib/pulse-track.js';
 import * as FE from '../../lib/pulse-flowest.js';
 import * as SS from '../../lib/pulse-status.js';
 import * as C from '../../lib/pulse-core.js';
+import * as LZ from '../../lib/pulse-lizenz.js';
 import { LAND } from '../../lib/pulse-zone.js';
 import { FOOTBALL } from '../../lib/pulse-sport-land.js';
 import { WORKS_LAND } from '../../lib/pulse-works-land.js';
@@ -26,6 +27,16 @@ export async function run(ctx) {
     for (const r of counted) { if (r.mirror?.of) continue; const c = cuOp.get(r.operator) || { n: 0, ja: 0, nein: 0, ungeklaert: 0 }; c.n++; c[C.commercialUse(r.licenseId, r.licenseUrl, r.url).k]++; cuOp.set(r.operator, c); }
     const cuByOp = [...cuOp].sort((a, b) => b[1].n - a[1].n || String(a[0]).localeCompare(String(b[0]), 'de'));
     const sa = counted.filter(r => /^CC-BY-SA/.test(r.licenseId || ''));
+    // Fahrzeuge nach Zweck (12.12.2026, S-3): Anteil des Bestands, dessen Daten für den Zweck aus mindestens einer Quelle erlaubt sind
+    const pcs = (/** @type {number} */ a, /** @type {number} */ b) => (b ? `${(Math.round((a / b) * 1000) / 10).toFixed(1).replace('.', ',')} %` : '–');
+    const VC = LZ.LZ_PURPOSES.map(p => /** @type {[string, ReturnType<typeof LZ.vehicleCoverage>]} */ ([p, LZ.vehicleCoverage(sourceOut, latest?.municipalities || {}, p)])), PUR = { intern: 'intern auswerten', oeffentlich: 'veröffentlichen (nicht kommerziell)', kommerziell: 'kommerziell' };
+    const bigM = Object.values(latest?.municipalities || {}).map((/** @type {any} */ m) => ({ ags: m.ags, name: m.name, n: Object.values(m.operators || {}).reduce((/** @type {number} */ a, /** @type {any} */ x) => a + (x?.total || 0), 0) })).sort((a, b) => b.n - a.n).slice(0, 15);
+    const vehLines = VC[0]?.[1].total ? ['', '## Fahrzeuge nach Zweck', '',
+      'Anteil des Bestands in diesem Lauf, dessen Daten für den Zweck aus mindestens einer Quelle des Anbieters in der Gemeinde erlaubt sind (ein Spiegel mit offener Lizenz zählt, auch wenn der Direktfeed sie nicht freigibt). Lizenz-Assistent in der Quellen-Ansicht.', '',
+      '| Zweck | erlaubt | vorher fragen | nicht erlaubt |', '|---|---|---|---|',
+      ...VC.map(([p, v]) => `| ${PUR[/** @type {keyof typeof PUR} */ (p)]} | ${pcs(v.ok, v.total)} | ${pcs(v.fragen, v.total)} | ${pcs(v.nein, v.total)} |`), '',
+      '| Gemeinde | Fahrzeuge | kommerziell erlaubt | größter Rest |', '|---|---|---|---|',
+      ...bigM.map(m => { const v = LZ.vehicleCoverage(sourceOut, latest.municipalities, 'kommerziell', { ags: m.ags }), r = v.byOp.find(x => x.urteil !== 'ok'); return `| ${md(m.name)} | ${m.n} | ${pcs(v.ok, v.total)} | ${r ? `${md(r.operator)} (${r.urteil === 'nein' ? 'nicht erlaubt' : 'fragen'}, ${r.n})` : '–'} |`; })] : [];
     const noLic = counted.filter(r => !r.licenseId && !r.licenseUrl), badLic = counted.filter(r => !r.licenseId && /privacy|datenschutz/i.test(r.licenseUrl || ''));
     const lines = [
       '# Daten und Lizenzen', '',
@@ -63,6 +74,7 @@ export async function run(ctx) {
       'Je Quelle eingestuft nach der Lizenz im Feed: ja (offene Lizenz, mit Namensnennung bzw. Weitergabe unter gleichen Bedingungen), nein (nicht kommerziell), ungeklärt (ohne Angabe, eigene Bedingungen des Betreibers oder Link auf eine Datenschutzerklärung). Keine Rechtsberatung; vor einem bezahlten Auftrag gelten die Bedingungen der jeweiligen Quelle. Ein Anbieter gilt als „ja“, wenn alle seine Quellen „ja“ sind, als „teils“, wenn sie gemischt sind. Spiegel einer anderen Quelle (Fahrzeuge verworfen) zählen hier nicht. Gelesene Bedingungen: Lime (Public GBFS Terms: nur interne, nicht kommerzielle Nutzung, https://www.li.me/legal/public-gbfs-terms), Dott-Direktfeeds (nur mit API-Lizenzvertrag, https://ridedott.com/api-license); Feeds über MobiData BW ohne eigene Angabe: Lizenz des Datensatzes im Portal (dl-de/by-2-0).', '',
       '| Anbieter | Quellen | ja | nein | ungeklärt | Einstufung |', '|---|---|---|---|---|---|',
       ...cuByOp.map(([op, c]) => `| ${md(op)} | ${c.n} | ${c.ja} | ${c.nein} | ${c.ungeklaert} | ${c.nein ? 'nein' : c.ja === c.n ? 'ja' : c.ja ? 'teils' : 'ungeklärt'} |`),
+      ...vehLines,
       '', '## Weitergabe unter gleichen Bedingungen', '',
       sa.length ? `${sa.length} Quellen stehen unter CC BY-SA (${[...new Set(sa.map(r => md(r.operator)))].join(', ')}). Daten, die aus diesen Quellen abgeleitet sind (Bestände, Ereignisse, Zellen, Archiv der betroffenen Gebiete und Anbieter), stehen unter CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).` : 'In diesem Stand liefert keine Quelle Daten unter CC BY-SA.',
       'Aus OpenStreetMap abgeleitete Datenbankteile (`context/`, `wege/`) stehen unter der ODbL 1.0.',
