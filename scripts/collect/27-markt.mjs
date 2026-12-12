@@ -8,6 +8,7 @@
 //  - markt/regen.json: Regen-Elastizität je Stadt und Art (F34), einmal je Ortstag aus den letzten 42 Tagen von train/ (lib/pulse-markt-regen.js);
 //    jede dritte Grafik der Woche (KW durch 3 teilbar) zeigt sie, sobald 5 Städte ein Ergebnis haben
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import * as LZ from '../../lib/pulse-lizenz.js';
 import { existsSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
@@ -40,7 +41,7 @@ export async function run(ctx) {
         await mkdir(idxDir, { recursive: true });
         await writeFile(path.join(idxDir, `${prev}.json`), JSON.stringify(SV.withSchema('markt', { ...idx, at: now })));
         for (const ty of INDEX_SVG_TYPES) if (idx.rows.some(r => r.type === ty)) await writeFile(path.join(idxDir, `${prev}-${ty}.svg`), K.indexSvg(idx, { type: ty }));
-        const pk = K.openPackage(await archOf(prev), idx, { names, at: now }), pkDir = path.join(DATA, 'offen', prev);
+        const best = LZ.bestVerdicts(ctx.latest?.sources || [], 'kommerziell'), pk = K.openPackage(await archOf(prev), idx, { names, at: now, usable: (ags, op) => best.get(ags)?.get(op) === 'ok' }), pkDir = path.join(DATA, 'offen', prev);
         await mkdir(pkDir, { recursive: true }); for (const [f, text] of Object.entries(pk.files)) await writeFile(path.join(pkDir, f), text);
         const oList = (await rd(path.join(DATA, 'offen', 'index.json'))) || { packages: [] };
         oList.packages = [...oList.packages.filter(p => p.month !== prev), { month: prev, at: now, files: Object.keys(pk.files), rows: pk.rows }].sort((a, b) => (a.month < b.month ? 1 : -1));

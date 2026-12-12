@@ -37,6 +37,12 @@ export async function run(ctx) {
       ...VC.map(([p, v]) => `| ${PUR[/** @type {keyof typeof PUR} */ (p)]} | ${pcs(v.ok, v.total)} | ${pcs(v.fragen, v.total)} | ${pcs(v.nein, v.total)} |`), '',
       '| Gemeinde | Fahrzeuge | kommerziell erlaubt | größter Rest |', '|---|---|---|---|',
       ...bigM.map(m => { const v = LZ.vehicleCoverage(sourceOut, latest.municipalities, 'kommerziell', { ags: m.ags }), r = v.byOp.find(x => x.urteil !== 'ok'); return `| ${md(m.name)} | ${m.n} | ${pcs(v.ok, v.total)} | ${r ? `${md(r.operator)} (${r.urteil === 'nein' ? 'nicht erlaubt' : 'fragen'}, ${r.n})` : '–'} |`; })] : [];
+    // Lizenzänderungen der letzten 30 Tage (12.12.2026, T-1, Lizenz-Wächter in der Phase alarme): je Anbieter, Tag und Wechsel eine Zeile
+    const lzCut = now - 30 * 864e5, lzRows = /** @type {Map<string, any[]>} */ (new Map());
+    for (const x of (ctx.licenceLog || []).filter((/** @type {any[]} */ x) => x[0] >= lzCut)) { const k = `${new Date(x[0]).toISOString().slice(0, 10)}|${x[2]}|${x[3]}|${x[4]}`, e = lzRows.get(k) || [k.slice(0, 10), x[2], x[3], x[4], x[5], x[6], 0]; e[6]++; lzRows.set(k, e); }
+    const kDe = (/** @type {string} */ k) => ({ ja: 'ja', nein: 'nein', ungeklaert: 'ungeklärt' })[k] || k;
+    const lzLines = ['', '## Lizenzänderungen (30 Tage)', '', 'Erkannt vom Lizenz-Wächter: eine neue Lizenzangabe zählt, wenn sie drei Läufe in Folge gilt (nur Quellen, die im Lauf geantwortet haben).', '',
+      ...(lzRows.size ? ['| Tag | Anbieter | Feeds | vorher | nachher | kommerziell |', '|---|---|---|---|---|---|', ...[...lzRows.values()].sort((a, b) => (a[0] < b[0] ? 1 : -1)).map(e => `| ${e[0]} | ${md(e[1])} | ${e[6]} | ${md(LZ.lzLabel(e[2]))} | ${md(LZ.lzLabel(e[3]))} | ${kDe(e[4])} → ${kDe(e[5])} |`)] : ['Keine.'])];
     const noLic = counted.filter(r => !r.licenseId && !r.licenseUrl), badLic = counted.filter(r => !r.licenseId && /privacy|datenschutz/i.test(r.licenseUrl || ''));
     const lines = [
       '# Daten und Lizenzen', '',
@@ -74,7 +80,7 @@ export async function run(ctx) {
       'Je Quelle eingestuft nach der Lizenz im Feed: ja (offene Lizenz, mit Namensnennung bzw. Weitergabe unter gleichen Bedingungen), nein (nicht kommerziell), ungeklärt (ohne Angabe, eigene Bedingungen des Betreibers oder Link auf eine Datenschutzerklärung). Keine Rechtsberatung; vor einem bezahlten Auftrag gelten die Bedingungen der jeweiligen Quelle. Ein Anbieter gilt als „ja“, wenn alle seine Quellen „ja“ sind, als „teils“, wenn sie gemischt sind. Spiegel einer anderen Quelle (Fahrzeuge verworfen) zählen hier nicht. Gelesene Bedingungen: Lime (Public GBFS Terms: nur interne, nicht kommerzielle Nutzung, https://www.li.me/legal/public-gbfs-terms), Dott-Direktfeeds (nur mit API-Lizenzvertrag, https://ridedott.com/api-license); Feeds über MobiData BW ohne eigene Angabe: Lizenz des Datensatzes im Portal (dl-de/by-2-0).', '',
       '| Anbieter | Quellen | ja | nein | ungeklärt | Einstufung |', '|---|---|---|---|---|---|',
       ...cuByOp.map(([op, c]) => `| ${md(op)} | ${c.n} | ${c.ja} | ${c.nein} | ${c.ungeklaert} | ${c.nein ? 'nein' : c.ja === c.n ? 'ja' : c.ja ? 'teils' : 'ungeklärt'} |`),
-      ...vehLines,
+      ...vehLines, ...lzLines,
       '', '## Weitergabe unter gleichen Bedingungen', '',
       sa.length ? `${sa.length} Quellen stehen unter CC BY-SA (${[...new Set(sa.map(r => md(r.operator)))].join(', ')}). Daten, die aus diesen Quellen abgeleitet sind (Bestände, Ereignisse, Zellen, Archiv der betroffenen Gebiete und Anbieter), stehen unter CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).` : 'In diesem Stand liefert keine Quelle Daten unter CC BY-SA.',
       'Aus OpenStreetMap abgeleitete Datenbankteile (`context/`, `wege/`) stehen unter der ODbL 1.0.',

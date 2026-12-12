@@ -223,6 +223,8 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   12.12.2026 U1, U3 und U4 ohne Fahrten nach dem 13.12. – vermutlich fehlten die Daten der BVG.
 - Wirkung auf Sharing: Fahrtbeginne der Gemeinde in den 7 Tagen ab dem Wechsel gegen die 7 Tage davor, geteilt durch dasselbe Verhältnis für ganz
   Deutschland (aus `events/daily-summary.json`), ab 7 Tagen danach; ohne Bereinigung von Wetter und Ferien (Weihnachtsferien beginnen kurz danach).
+  Seit 13.12.2026 (T-3): vorher ab 2 vollen Tagen vorläufig – jeder volle Tag ab dem Wechsel gegen denselben Wochentag der Vorwoche (`sharing.vorlaeufig`,
+  `sharing.tage`, oepnv 1.22; Tafel „Vorläufig (3 Tage …)“). Der angebrochene heutige Tag zählt nicht mehr mit (vorher am 6. Tag nach dem Wechsel).
 
 ## Taktlücken (`lib/pulse-oepnv-luecken.js`, seit 11.12.2026)
 

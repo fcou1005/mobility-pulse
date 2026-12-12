@@ -92,7 +92,7 @@ export function fpwPanel(ctx, doc, name) {
   const W = doc?.fahrplanwechsel; if (!W) return '';
   const f = ctx.fmt, dd = (/** @type {string} */ d) => dateFmt({ weekday: 'short', day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)), [b, a] = W.gesamt;
   const pc = (/** @type {number} */ x, /** @type {number} */ y) => (x ? `${y >= x ? '+' : '−'}${f(Math.abs(Math.round(((y - x) / x) * 100)))} %` : t('pt.fpwNew'));
-  const sh = W.sharing ? t('pt.fpwShare', { a: f(W.sharing.nachher), b: f(W.sharing.vorher), w: `${W.sharing.wirkung >= 0 ? '+' : '−'}${f(Math.abs(Math.round(W.sharing.wirkung * 1000) / 10), 1)} %` })
+  const sh = W.sharing ? t(W.sharing.vorlaeufig ? 'pt.fpwShareEarly' : 'pt.fpwShare', { n: f(W.sharing.tage), a: f(W.sharing.nachher), b: f(W.sharing.vorher), w: `${W.sharing.wirkung >= 0 ? '+' : '−'}${f(Math.abs(Math.round(W.sharing.wirkung * 1000) / 10), 1)} %` })
     : t('pt.fpwShareLater', { d: dd(new Date(Date.parse(`${W.tag}T12:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10)) });
   const rows = W.rows.map((/** @type {any[]} */ r) => `<tr><td>${ctx.esc(r[0])}</td><td>${ctx.esc(artTxt(r[1]))}</td><td class="n">${r[2] ? f(r[2]) : '–'}</td><td class="n">${r[3] ? f(r[3]) : '–'}</td><td class="n">${!r[2] ? t('pt.fpwNew') : !r[3] ? t('pt.fpwGone') : pc(r[2], r[3])}</td></tr>`).join('');
   return `<div class="panel" id="pt-fpw-panel"><div class="panel-head"><div><h2>${t('pt.fpwTitle', { name, d: dd(W.tag) })}</h2><div class="sub">${t('pt.fpwSub', { b: W.vorher.map(dd).join(', '), a: f(W.nachher.length) })}</div></div></div>

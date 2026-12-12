@@ -16,8 +16,12 @@ const sd = Array.from({ length: 21 }, (_, i) => new Date(Date.parse('2026-12-06T
 const g = (b, a) => sd.map((_, i) => [i < i0 ? b : a, 0, 0, 0, 0]);
 const daily = { days: sd, groups: { 'S|Voi|scooter': g(100, 120), 'T|Lime|scooter': g(1000, 1030) } }, sh = FW.fpwSharing(daily, '2026-12-13'), early = FW.fpwSharing({ ...daily, days: sd.slice(0, 12) }, '2026-12-13');
 const de = (120 * 7 + 1030 * 7) / (100 * 7 + 1000 * 7);
-assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) < 1e-9 && sh.get('S').vorher === 700 && early.size === 0,
-  `Wirkung auf Sharing: Stadt +20 % bei Deutschland +${Math.round((de - 1) * 1000) / 10} % → ${sh.get('S').wirkung}; vor 7 Tagen danach nichts`);
+// T-3 (13.12.2026): vorher 7 Tage → nichts; jetzt ab 2 vollen Tagen vorläufig je Tag gegen denselben Wochentag der Vorwoche, der heutige Tag zählt nicht
+const one = FW.fpwSharing({ ...daily, days: sd.slice(0, 9) }, '2026-12-13', { today: '2026-12-14' }), sixToday = FW.fpwSharing(daily, '2026-12-13', { today: '2026-12-19' });
+assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) < 1e-9 && sh.get('S').vorher === 700 && !sh.get('S').vorlaeufig && sh.get('S').tage === 7
+  && early.get('S')?.vorlaeufig && early.get('S').tage === 5 && early.get('S').vorher === 500 && Math.abs(early.get('S').wirkung - sh.get('S').wirkung) < 1e-9 && one.size === 0
+  && sixToday.get('S')?.vorlaeufig && sixToday.get('S').tage === 6,
+  `Wirkung auf Sharing: Stadt +20 % bei Deutschland +${Math.round((de - 1) * 1000) / 10} % → ${sh.get('S').wirkung}; nach 5 Tagen vorläufig (${early.get('S')?.wirkung}), nach 1 Tag nichts, am 7. Tag ohne den laufenden Tag 6 Tage`);
 
 // Sammler: Fahrplan rückt vor (day0 11.12. statt 10.12.) → Vergleich mit 2 Werktagen vorher bleibt, nicht durch 1 Werktag ersetzt; ohne Werktag vorher eingefroren
 { const { fpwRun } = await import('../scripts/collect/fpw.mjs'), os = await import('node:os'), fs = await import('node:fs/promises'), path = await import('node:path');

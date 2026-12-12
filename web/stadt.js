@@ -4,7 +4,7 @@
 // auflagen/alarme.json (Alarme), idle.json (Standzeiten), pricing.json (Tarife), data/ausschreibungen.json (main, von Hand gepflegt).
 import * as R from './pulse-report.js';
 import * as AU from './pulse-auflagen.js';
-import { KIND_DE, KINDS } from './pulse-alarme.js';
+import { KIND_DE, FEED_KINDS } from './pulse-alarme.js';
 import { t, dateFmt } from './i18n.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { ZONE } from './pulse-zone.js';
@@ -88,7 +88,7 @@ export async function renderStadt(el, ctx) {
     <div class="panel c8"><div class="panel-head"><div><h2>${t('sd.alarmsTitle')}</h2><div class="sub">${t('sd.alarmsSub')}</div></div></div>${alarmList}
       <div class="sd-links"><a class="chip" href="#bericht">${t('sd.toReport')}</a><a class="chip" href="#auflagen">${t('sd.toAuflagen')}</a><a class="chip" href="#ausschreibungen">${t('sd.toTenders')}</a></div>${licLine}</div>
     <div class="panel c4 sd-noprint"><div class="panel-head"><div><h2>${t('sd.feedsTitle')}</h2><div class="sub">${t('sd.feedsSub')}</div></div></div>
-      ${(feeds?.municipalities || []).includes(ags) ? `<div class="sd-feeds"><a class="chip" href="${ctx.esc(feed(null))}" type="application/atom+xml">${t('sd.feedAll')}</a>${[...KINDS, 'briefing', ...(weekDoc?.gemeinden?.[ags] || weekDoc?.archiv?.[ags] ? ['woche'] : [])].map(k => `<a class="chip" href="${ctx.esc(feed(k))}" type="application/atom+xml">${ctx.esc(t(`sd.kind_${k}`))}</a>`).join('')}${feeds?.operators?.[ags]?.length ? `<span class="muted sd-feedlbl">${t('sd.feedOps')}</span>` : ''}${(feeds?.operators?.[ags] || []).map((/** @type {string[]} */ [op, slug]) => `<a class="chip" href="${ctx.esc(feed(`op-${slug}`))}" type="application/atom+xml" title="${ctx.esc(t('sd.feedOpTip', { op }))}">${ctx.esc(op)}</a>`).join('')}</div>`
+      ${(feeds?.municipalities || []).includes(ags) ? `<div class="sd-feeds"><a class="chip" href="${ctx.esc(feed(null))}" type="application/atom+xml">${t('sd.feedAll')}</a>${[...FEED_KINDS, 'briefing', ...(weekDoc?.gemeinden?.[ags] || weekDoc?.archiv?.[ags] ? ['woche'] : [])].map(k => `<a class="chip" href="${ctx.esc(feed(k))}" type="application/atom+xml">${ctx.esc(t(`sd.kind_${k}`))}</a>`).join('')}${feeds?.operators?.[ags]?.length ? `<span class="muted sd-feedlbl">${t('sd.feedOps')}</span>` : ''}${(feeds?.operators?.[ags] || []).map((/** @type {string[]} */ [op, slug]) => `<a class="chip" href="${ctx.esc(feed(`op-${slug}`))}" type="application/atom+xml" title="${ctx.esc(t('sd.feedOpTip', { op }))}">${ctx.esc(op)}</a>`).join('')}</div>`
         : `<div class="empty"><b>${t('sd.noFeed')}</b>${t('sd.noFeedHint')}</div>`}
       <h3 style="margin:var(--s4) 0 var(--s2);font-size:.875rem">${t('sd.embedTitle')}</h3><textarea class="sd-code" rows="4" readonly aria-label="${t('sd.embedTitle')}">${ctx.esc(embed)}</textarea></div>
   </div>`;

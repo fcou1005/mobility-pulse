@@ -11,6 +11,7 @@ import { weeklyReport } from './wochenbericht.mjs';
 import { feedTrendAlarms } from '../../lib/pulse-weekly.js';
 import { fpwAlarms } from '../../lib/pulse-oepnv-fpw.js';
 import { upcomingSupply, recordTargets } from './event-supply.mjs';
+import { licenceRun } from './lizenz-waechter.mjs';
 // HTTP-Kopfzeilen nur Latin-1: „–“ in Titeln (Heim – Gast) ließ fetch scheitern, der Push fiel still aus (8.12.2026)
 const latin1 = (/** @type {string} */ t) => String(t).replace(/[–—]/g, '-').replace(/[„“”]/g, '"').replace(/[‚‘’]/g, "'").replace(/[^\x20-\xff]/g, '');
 import * as CX from '../../lib/pulse-context.js';
@@ -49,7 +50,9 @@ export async function run(ctx) {
     // aus dem Vergleich je Linienname schreiben, ohne erneuten Push
     const fpwFix = !!prev && !prev.fpwFix && now < Date.parse('2026-12-16T00:00:00Z');
     const fpw = fpwAlarms(ctx.fpwAll || null, { now, today: dayOf(now), seen: new Set((prev?.items || []).filter((/** @type {any} */ x) => !(fpwFix && x.kind === 'fahrplan')).map((/** @type {any} */ x) => x.id)), name, veh });
-    const fresh = [...fresh0, ...(results || []), ...trend, ...fpw];
+    // Lizenz-Wächter (12.12.2026, T-1): geänderte Lizenzangaben, stabil über 3 Läufe
+    const lz = await licenceRun(ctx, { name }).catch((e) => { log(`Lizenz-Wächter: ${e.message}`); return { items: [], pushes: [] }; });
+    const fresh = [...fresh0, ...(results || []), ...trend, ...fpw, ...lz.items];
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
     if (einFix) { const n0 = doc.items.length; doc.items = doc.items.filter((/** @type {any} */ x) => !(x.kind === 'einschr' && x.at < now)); log(`Alarme: ${n0 - doc.items.length} Einträge „ÖPNV eingeschränkt“ des ersten Laufs entfernt, neu bewertet`); }
@@ -73,7 +76,7 @@ export async function run(ctx) {
     const minFeed = +process.env.FEED_MIN_FLEET || 20; // Länder-Datenstände: 50
     const agsList = Object.keys(munis).filter(a => /^\d{8}$/.test(a) && ((fleet[a] || 0) >= minFeed || capped.has(a) || alarmed.has(a))).sort();
     let written = 0;
-    for (const ags of agsList) for (const kind of [null, ...AL.KINDS]) {
+    for (const ags of agsList) for (const kind of [null, ...AL.FEED_KINDS]) {
       const f = path.join(DATA, 'feeds', `${ags}${kind ? `-${kind}` : ''}.xml`);
       const xml = AL.atomFeed({ ags, name: name(ags), kind, items: doc.items, base: BASE, dataBase: DATA_BASE, since });
       if (existsSync(f) && (await readFile(f, 'utf8')) === xml) continue;
@@ -90,13 +93,13 @@ export async function run(ctx) {
       if (existsSync(f) && (await readFile(f, 'utf8')) === xml) continue;
       await writeFile(f, xml); written++;
     }
-    await writeFile(path.join(DATA, 'feeds', 'index.json'), JSON.stringify({ at: since, kinds: AL.KINDS, municipalities: agsList, operators: opFeeds }));
+    await writeFile(path.join(DATA, 'feeds', 'index.json'), JSON.stringify({ at: since, kinds: AL.FEED_KINDS, municipalities: agsList, operators: opFeeds }));
     // Feeds von Gemeinden, die nicht mehr dazugehören, entfernen – höchstens 600 je Lauf: der Datenstand-Schutz (scripts/data-guard.mjs)
     // bricht ab, wenn ein Lauf weniger als 90 % der bisherigen Dateien hat (rund 13.600 Dateien → Abbau über mehrere Läufe)
     const keep = new Set(agsList), drop = (await readdir(path.join(DATA, 'feeds'))).filter(f => { const m = /^(\d{8})(?:-[a-z0-9-]+)?\.xml$/.exec(f); return m && (!keep.has(m[1]) || (f.startsWith(`${m[1]}-op-`) && !opFeeds[m[1]]?.some(r => f === `${m[1]}-op-${r[1]}.xml`))); }).sort(); // dazu Feeds von Anbietern, die weg sind
     for (const f of drop.slice(0, FEED_DROP_MAX)) await rm(path.join(DATA, 'feeds', f));
     if (drop.length) log(`Feeds: ${Math.min(drop.length, FEED_DROP_MAX)} Dateien kleiner Gemeinden entfernt${drop.length > FEED_DROP_MAX ? `, ${drop.length - FEED_DROP_MAX} folgen in den nächsten Läufen` : ''}`);
-    if (written) log(`Feeds: ${written} geschrieben (${agsList.length} Gemeinden × ${AL.KINDS.length + 1})`);
+    if (written) log(`Feeds: ${written} geschrieben (${agsList.length} Gemeinden × ${AL.FEED_KINDS.length + 1})`);
     // F32: Tagesbriefing einmal je Ortstag ab 6 Uhr (Feed feeds/<AGS>-briefing.xml; ntfy nur für BRIEFING_AGS, Vorgabe Stuttgart)
     const topic = process.env.NTFY_TOPIC, bDay = dayOf(now);
     doc.briefings = prev?.briefings || {}; doc.briefingDay = prev?.briefingDay || null;
@@ -124,7 +127,8 @@ export async function run(ctx) {
     // Push über ntfy (frei, ohne Konto): nur wenn ein Thema gesetzt ist
     // Fahrplanwechsel (P-1): Push nur für die Briefing-Gemeinden, sonst stünden je Lauf bis zu 20 Städte im Handy; beim einmaligen Ersatz gar nicht
     const pushFpw = fpwFix ? [] : (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim());
-    const pushB = freshB.filter((/** @type {any} */ x) => x.kind !== 'fahrplan' || pushFpw.includes(x.ags));
+    // Lizenz (T-1): eine Nachricht je Anbieter und Wechsel statt je Gemeinde
+    const pushB = [...freshB.filter((/** @type {any} */ x) => x.kind !== 'lizenz' && (x.kind !== 'fahrplan' || pushFpw.includes(x.ags))), ...lz.pushes.slice(0, 5)];
     if (topic && pushB.length) for (const x of pushB.slice(0, 20)) {
       await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: latin1(x.title), Tags: x.kind, Priority: x.level === 'bad' ? '4' : x.follow ? '2' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
     }

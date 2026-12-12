@@ -39,6 +39,11 @@ const names = { '08111000': 'Stuttgart', '08416041': 'Tübingen', '08888888': 'K
   const dp = JSON.parse(pk.files['datapackage.json']), tage = pk.files['tage.csv'].trim().split('\n');
   assert(Object.keys(pk.files).join() === 'tage.csv,monat.csv,datapackage.json,README.md' && dp.resources.length === 2 && dp.resources[0].schema.fields.map(f => f.name).join() === tage[0].split(';').join() && tage.length === 1 + 30 + 30 + 30, `S7.5: Monatspaket mit Datenbeschreibung (${tage.length - 1} Tageszeilen, Spalten = Schema)`);
   assert(!pk.files['tage.csv'].includes('Voi') && pk.files['README.md'].includes('## Dateien') && pk.files['README.md'].includes('fahrten_je_tag'), 'S7.5: Paket ohne Anbieter-Ebene, README beschreibt jede Spalte');
+  // T-2 (12.12.2026): Spalten kommerziell nutzbar – nur Anbieter, deren Daten in der Gemeinde kommerziell nutzbar sind; ohne Angabe leer
+  const pk2 = K.openPackage(a, idx, { names, at: Date.parse('2026-12-01T06:00:00Z'), usable: (ags, op) => op !== 'Bolt' }), t2 = pk2.files['tage.csv'].trim().split('\n'), H = t2[0].split(';');
+  const st = t2.find(l => l.startsWith('2026-11-01;08111000;')).split(';'), col = (n) => st[H.indexOf(n)], plain = tage.find(l => l.startsWith('2026-11-01;08111000;')).split(';');
+  assert(H.slice(-2).join() === 'fahrten_kommerziell,fahrzeuge_kommerziell' && col('fahrten') === '2500' && col('fahrten_kommerziell') === '1500' && plain.slice(-2).join() === ',' && pk2.files['README.md'].includes('`fahrten_kommerziell`') && !pk.files['README.md'].includes('`fahrten_kommerziell`'),
+    `T-2: Monatspaket mit Spalten kommerziell nutzbar (Stuttgart ${col('fahrten')} Fahrten, davon ${col('fahrten_kommerziell')} ohne Bolt)`);
 }
 // ---------- S7.2 ----------
 {

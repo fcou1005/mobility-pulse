@@ -41,5 +41,19 @@ assert(A.shareAlike && !A.nc && !AI.shareAlike && AI.nc, 'Hinweise: gleiche Bedi
   assert(/^Betreff: Lizenz für Ihren öffentlichen GBFS-Feed \(Zeus\)/.test(d) && /Ihr Feed\n- https:\/\/z\/gbfs\.json\nnennt keine Lizenz\./.test(d) && /kommerzielle Nutzung zusammengefasster Zahlen/.test(d) && /\[Name\]$/.test(d)
     && /Your feeds\n- https:\/\/b\/1\n- https:\/\/b\/2\nrefer to your own terms\./.test(e) && /non-commercial publication/.test(e), 'Anfrage-Text deutsch und englisch'); }
 
+// Lizenz-Wächter (T-1): erster Lauf merkt nur; neue Angabe zählt nach 3 Läufen in Folge; Rückfall unterbricht; ausgefallene Quellen zählen nicht
+{ const src = (lic, status = 'live', id = 'dott-berlin', m = ['11000000']) => ({ id, operator: 'Dott', url: 'https://gbfs.api.ridedott.com/public/v2/berlin/gbfs.json', status, municipalities: m, ...(lic ? { licenseId: lic } : {}) });
+  let W = LZ.licenceWatch(null, [src(null), src(null, 'live', 'dott-koeln', ['05315000'])], { now: 1 }); const first = W.changes.length;
+  W = LZ.licenceWatch(W.state, [src('CC-BY-4.0'), src('CC-BY-4.0', 'live', 'dott-koeln', ['05315000'])], { now: 2 }); const c2 = W.changes.length;
+  W = LZ.licenceWatch(W.state, [src(null, 'down'), src('CC-BY-4.0', 'live', 'dott-koeln', ['05315000'])], { now: 3 }); // Berlin aus: zählt nicht, bleibt in Beobachtung
+  W = LZ.licenceWatch(W.state, [src('CC-BY-4.0'), src(null, 'live', 'dott-koeln', ['05315000'])], { now: 4 }); // Köln fällt zurück: Beobachtung endet
+  const c4 = W.changes.length; W = LZ.licenceWatch(W.state, [src('CC-BY-4.0')], { now: 5 });
+  const ch = W.changes, A = LZ.licenceAlarms(ch, { now: 5, name: (a) => ({ '11000000': 'Berlin' })[a] || a });
+  assert(first === 0 && c2 === 0 && c4 === 0 && ch.length === 1 && ch[0].id === 'dott-berlin' && ch[0].kFrom === 'nein' && ch[0].kTo === 'ja' && W.state.cur['dott-koeln'] === ' | ' && !W.state.pend['dott-koeln'] && W.state.log.length === 1,
+    `Lizenz-Wächter: Berlin nach 3 Läufen (Ausfall dazwischen zählt nicht), Köln fiel zurück (${JSON.stringify(ch.map(c => [c.id, c.from, c.to, c.kFrom, c.kTo]))})`);
+  assert(A.items.length === 1 && A.items[0].ags === '11000000' && A.items[0].kind === 'lizenz' && A.items[0].level === 'info' && A.pushes.length === 1
+    && A.items[0].title === 'Lizenz geändert: Dott (Berlin)' && A.items[0].text.startsWith('Der Feed von Dott nennt jetzt CC-BY-4.0 (vorher ohne Angabe). Kommerzielle Nutzung: erlaubt (vorher nicht erlaubt).'),
+    `Feed-Eintrag und Push: ${A.items[0]?.title} – ${A.items[0]?.text}`); }
+
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

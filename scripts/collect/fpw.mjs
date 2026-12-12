@@ -46,7 +46,7 @@ export async function fpwRun(ctx, { einC, day0, skip, today, sfx, stops, seen = 
   if (st?.tag && file) await writeFile(file, gzipSync(JSON.stringify(st)));
   const until = st?.tag ? new Date(Date.parse(`${st.tag}T12:00:00Z`) + FW.FPW.keepDays * 864e5).toISOString().slice(0, 10) : null;
   if (!st?.tag || today > until) return () => null;
-  let shar = new Map(); try { shar = FW.fpwSharing(JSON.parse(await readFile(path.join(ctx.DATA, 'events', 'daily-summary.json'), 'utf8')), st.tag); } catch { /* erster Lauf */ }
+  let shar = new Map(); try { shar = FW.fpwSharing(JSON.parse(await readFile(path.join(ctx.DATA, 'events', 'daily-summary.json'), 'utf8')), st.tag, { today }); } catch { /* erster Lauf */ }
   ctx.log(`ÖPNV-Fahrplanwechsel ${st.tag}: ${Object.keys(st.by).length} Gemeinden verglichen (Stand ${new Date(st.at).toISOString().slice(0, 16)}), Wirkung auf Sharing ${shar.size ? `für ${shar.size} Gemeinden` : 'ab 7 Tagen danach'}`);
   const of = (/** @type {string} */ ags) => (st.by[ags] ? { ...st.by[ags], sharing: shar.get(ags) || null } : null); of.all = st.by;
   return of;
