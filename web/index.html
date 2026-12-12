@@ -15,6 +15,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
 <meta name="description" data-i18n-content="html.metaDescription" content="Der Sharing-Markt in Deutschland aus offenen Daten: Bestand, Fahrten, Prognose, Disposition und Kommunal-Bericht für E-Scooter, Leihräder, Roller und Carsharing.">
+<link rel="canonical" href="https://fcou1005.github.io/mobility-pulse/">
+<!-- Auffindbarkeit (12.12.2026, R-3, F27): Angaben für Suchmaschinen und Google Dataset Search; reine Daten, wird nicht ausgeführt -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Mobility Pulse – Sharing in Deutschland (Monatspakete)", "description": "Fahrten und Bestand der Sharing-Anbieter mit offenem GBFS-Feed (E-Scooter, Fahrräder, E-Bikes, Lastenräder, E-Roller, Carsharing) je Gemeinde, Tag und Fahrzeugart über alle Anbieter summiert; ein Paket je Monat mit CSV und Frictionless Data Package.", "url": "https://fcou1005.github.io/mobility-pulse/", "sameAs": "https://github.com/fcou1005/mobility-pulse", "license": "https://github.com/fcou1005/mobility-pulse/blob/data/DATA-LICENSE.md", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "Mobility Pulse", "url": "https://fcou1005.github.io/mobility-pulse/"}, "keywords": ["Sharing", "Mikromobilität", "E-Scooter", "Bikesharing", "GBFS", "Gemeinde", "offene Daten"], "spatialCoverage": {"@type": "Place", "name": "Deutschland"}, "temporalCoverage": "2026-11/..", "inLanguage": "de", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/offen/index.json", "name": "Liste der Monatspakete"}]}</script>
 <link rel="preload" href="vendor/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -660,6 +663,7 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
       <div class="panel c6"><div class="panel-head"><div><h2 data-i18n="html.dataQuality">Datenqualität</h2><div data-i18n="html.cleanUpInLastCollectorRunAll" class="sub">Bereinigung im letzten Sammler-Lauf, alle Quellen</div></div></div><div data-i18n-empty="html.loading" id="quality" data-empty="Wird geladen …"></div></div>
       <div class="panel c6"><div class="panel-head"><div><h2 data-i18n="html.licences">Lizenzen</h2><div data-i18n="html.sourcesByLicenceStatedInFeed" class="sub">Quellen je Lizenzangabe im Feed</div></div></div><div data-i18n-empty="html.loading" id="licenses" data-empty="Wird geladen …"></div></div>
     </div>
+    <div class="panel" id="lz-panel" hidden></div>
     <div class="cards" id="dirs"></div>
     <div class="panel">
       <div class="panel-head"><div><h2 data-i18n="html.consistencyBetweenSources">Konsistenz zwischen Quellen</h2><div data-i18n="html.stateFeedAgainstOperatorFeed" class="sub" id="cons-sub">Landesfeed gegen Betreiberfeed desselben Systems und mehrere Quellen desselben Anbieters in einer Gemeinde: Bestand, Kennungs-Überlappung, Positionsabweichung</div></div></div>

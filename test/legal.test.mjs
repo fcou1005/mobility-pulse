@@ -23,7 +23,8 @@ const LINK_ONLY = new Map([
 const files = [...readdirSync('web').filter(f => f.endsWith('.js')).map(f => `web/${f}`), 'web/index.html'];
 const hosts = new Map();
 for (const f of files) {
-  const s = read(f), re = /(href=\\?["'])?https?:\/\/(\*\.)?([a-z0-9.-]+\.[a-z]{2,})/gi; let m;
+  // JSON-LD (R-3) ist eine Beschreibung für Suchmaschinen, kein Abruf: ausgenommen
+  const s = read(f).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), re = /(href=\\?["'])?https?:\/\/(\*\.)?([a-z0-9.-]+\.[a-z]{2,})/gi; let m;
   while ((m = re.exec(s))) { if (m[1]) continue; const h = m[3].toLowerCase(); if (!hosts.has(h)) hosts.set(h, new Set()); hosts.get(h).add(f); }
 }
 const missing = [...hosts.keys()].filter(h => !LINK_ONLY.has(h) && !dsg.includes(h));

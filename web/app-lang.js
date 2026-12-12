@@ -110,8 +110,18 @@ export function attributionParts() {
   const extra = [dirs.has('mobidata_bw') ? 'MobiData BW' : null, dirs.has('mobidrom_nrw') ? 'MOBIDROM NRW' : null, dirs.has('citybikes') ? 'CityBikes' : null, 'BKG (dl-de/by-2-0)'].filter(Boolean);
   return { names, extra };
 }
+// Fehler melden (12.12.2026, R-2, F26): vorausgefülltes GitHub-Issue mit Ansicht, Gebiet, Datenstand, Sprache und Breite – nichts Persönliches.
+// Die Adresse entsteht erst beim Klick, damit sie die Ansicht von jetzt trägt.
+export const BUG_REPO = 'https://github.com/fcou1005/mobility-pulse';
+export function bugUrl() {
+  const at = state.latest?.generatedAt, body = [`**${t('app.bugView')}:** ${location.hash || '#live'}`, `**${t('app.bugScope')}:** ${state.scope || '–'} (${scopeLabel()})${LAND !== 'DE' ? `, ${LAND}` : ''}`,
+    `**${t('app.bugStand')}:** ${at ? `${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC` : '–'}`, `**${t('app.bugPage')}:** ${lang()}, ${innerWidth < 760 ? t('app.bugNarrow') : t('app.bugWide')}`, '', `**${t('app.bugWhat')}**`, '', '', `**${t('app.bugExpected')}**`, ''].join('\n');
+  return `${BUG_REPO}/issues/new?${new URLSearchParams({ title: `${t('app.bugTitle')}: ${(location.hash || '#live').slice(1).split(/[?&]/)[0]}`, body, labels: 'bug' })}`;
+}
+let bugWired = false;
 // Fußzeile in allen Ansichten (auch Kundenansicht): Anbieter/Lizenzen der Quellen im Gebiet, Verzeichnisse, BKG VG250, OSM
 export function renderAttribution() {
+  if (!bugWired) { bugWired = true; document.addEventListener('click', (e) => { const a = /** @type {any} */ (e.target)?.closest?.('#foot-bug'); if (a) a.href = bugUrl(); }); }
   const { names, extra } = attributionParts();
   const shown = names.slice(0, 8), rest = names.length - shown.length;
   const dirs = extra.filter(x => !/^BKG/.test(x));
@@ -122,6 +132,7 @@ export function renderAttribution() {
         : `<span>${t('app.municipalBoundariesLand', { v0: esc(state.latest?.boundaries?.attribution || 'geoBoundaries') })}</span>`) // Länder: geoBoundaries statt VG250, Wetter Open-Meteo (CC BY 4.0) statt DWD (1.12.2026)
       + `<span>${t(LAND === 'DE' ? 'app.mapsOpenstreetmap' : 'app.mapsOsmLand')}</span>`
       + `<span class="foot-legal">${t('app.legalLinks')}</span>`
+      + `<span class="foot-bug"><a id="foot-bug" href="${BUG_REPO}/issues/new" target="_blank" rel="noopener" title="${esc(t('app.bugTip'))}">${t('app.bug')}</a></span>`
       + `<details class="foot-privacy"><summary>${t('app.privacyTitle')}</summary><div class="foot-privacy-body">${t('app.privacyBody', { flowMin: 5, cellMin: 3 })}</div></details>`;
     foot.title = names.join('\n');
   }

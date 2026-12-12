@@ -15,6 +15,7 @@ export const AREAS = Object.freeze({
   markt: ['mk'],
   umfeld: ['geo'],
   oepnv: ['pt'],
+  lizenz: ['lz'],
   welt: ['wl', 'tk'],
 });
 const BY_PREFIX = Object.fromEntries(Object.entries(AREAS).flatMap(([a, ps]) => ps.map(p => [p, a])));

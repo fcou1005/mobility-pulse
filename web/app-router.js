@@ -19,7 +19,7 @@ import { TYPE_FILTER, populateOperators, populateScope, renderFilterSum, schedul
 // ---------- Ansichtsmodule bei Bedarf laden (S3.4): Modul und sein Wörterbuchbereich zusammen; M[k] = geladenes Modul ----------
 export const LAZY = { ops: [() => import('./ops.js'), 'ops'], rp: [() => import('./report.js'), 'report'], fl: [() => import('./flows.js'), 'flows'], cov: [() => import('./coverage.js'), 'coverage'],
   cmp: [() => import('./compare.js'), 'compare'], sp: [() => import('./spots.js'), 'spots'], fv: [() => import('./forecast.js'), 'forecast'], st: [() => import('./status.js'), 'status'],
-  sd: [() => import('./stadt.js'), 'stadt'], zw: [() => import('./zonen.js'), 'zonen'], mk: [() => import('./markt.js'), 'markt'], uf: [() => import('./umfeld.js'), 'umfeld'], pt: [() => import('./oepnv.js'), 'oepnv'], wl: [() => import('./welt.js'), 'welt'] }; // S5: Stadt-Startseite, Datenauflagen, Ausschreibungen; S6.1 Zonen-Werkbank
+  sd: [() => import('./stadt.js'), 'stadt'], zw: [() => import('./zonen.js'), 'zonen'], mk: [() => import('./markt.js'), 'markt'], uf: [() => import('./umfeld.js'), 'umfeld'], pt: [() => import('./oepnv.js'), 'oepnv'], lz: [() => import('./lizenz.js'), 'lizenz'], wl: [() => import('./welt.js'), 'welt'] }; // S5: Stadt-Startseite, Datenauflagen, Ausschreibungen; S6.1 Zonen-Werkbank
 export const M = {}, MP = {};
 // Teil nicht ladbar (z. B. nach einer neuen Version liegen die Teile unter anderen Namen): Hinweis zum Neuladen, nächster Versuch lädt erneut
 export const mod = (k) => MP[k] || (MP[k] = Promise.all([LAZY[k][0](), ensureI18n([LAZY[k][1]])]).then(([m]) => { M[k] = m; if (k === 'ops') m.initOps(opsCtx()); return m; })
@@ -228,7 +228,7 @@ VIEW_RENDER.prognose = [fv('verlauf', 'fv-panel')];
 VIEW_RENDER['prognose-spots'] = [fv('spots', 'fv-spots-panel')];
 VIEW_RENDER['prognose-basis'] = [fv('basis', 'fv-basis-panel')];
 VIEW_RENDER.spots = [() => { const el = document.getElementById('spots-panel'); if (el) return mod('sp').then(m => m.renderSpots(el, { ...rpCtx(), loadOnce })); }]; // Spot-Abgleich braucht dazu stations-quota und Zonen-Index
-VIEW_RENDER.sources.push(rp('cov', 'renderCoverage', 'cov-panel'), rp('rp', 'renderFeedChecks', 'rp-feedchecks'), rp('rp', 'renderPriceLog', 'rp-pricelog'), () => renderCalibPanel());
+VIEW_RENDER.sources.push(rp('lz', 'renderLicenceHelper', 'lz-panel'), rp('cov', 'renderCoverage', 'cov-panel'), rp('rp', 'renderFeedChecks', 'rp-feedchecks'), rp('rp', 'renderPriceLog', 'rp-pricelog'), () => renderCalibPanel());
 export function renderAll() {
   dataReady = true;
   safe(renderHeader);

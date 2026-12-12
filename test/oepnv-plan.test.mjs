@@ -79,5 +79,12 @@ assert(R2.planTrips === 0 && R2.planDup === 1 && (R2.by.get('08416041') || []).f
 const R3 = run(false, null);
 assert(R3.trips === 0 && R3.planTrips === 0 && !(R3.by.get('08416041') || []).length, 'ohne Fahrplan wie bisher: ein gemeldeter Halt ergibt keinen Weg');
 
+// Felder mit Leerzeichen aufgefüllt (12.12.2026, R-1, Spanien): route_id, service_id, trip_id und stop_id werden am Rand gekürzt
+{ const R = OE.routeIndex('route_id,route_short_name,route_type\n10T0001C1   ,C1  ,2\n'), Mx = PL.serviceMasks('service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n  wk1 ,1,1,1,1,1,1,1,20261101,20261231\n', '', '2026-11-19', 14);
+  const T = PL.planTrips('route_id,service_id,trip_id\n10T0001C1,wk1,T1  \n 10T0001C1 ,wk1 ,T2\n', R, Mx), S = PL.stopTimesCollector(T, new Map([['s1', 0], ['s2', 1]]));
+  for (const l of ['trip_id,arrival_time,departure_time,stop_id,stop_sequence', 'T1,08:00:00,08:00:00,s1   ,1', 'T1  ,08:10:00,08:10:00,s2,2']) S.add(l);
+  const G = S.finish();
+  assert(R['10T0001C1']?.[0] === 'C1' && Mx.has('wk1') && T.idOf.size === 2 && T.count.noRoute === 0 && G.used === 2, `aufgefüllte Kennungen (Renfe): ${T.idOf.size} Fahrten, ${G.used} Halte, ohne Linie ${T.count.noRoute}`); }
+
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

@@ -121,6 +121,12 @@ Gemeinde unter `ops-input/` ([Entscheidungen](entscheidungen.md#aufteilung-der-d
 startet sie mit `latest-core.json` (Quellen ohne Prüfdetails, ohne `groups`); jede andere Ansicht lädt vor dem Zeichnen `latest.json`
 (`web/app-load.js` `ensureFullLatest`).
 
+Auffindbarkeit (seit 12.12.2026, R-3): `web/index.html` trägt eine kanonische Adresse und eine Dataset-Beschreibung (schema.org, JSON-LD, für
+Suchmaschinen und Google Dataset Search; die CSP blockiert sie nicht, weil sie nicht ausgeführt wird); der Build schreibt `docs/sitemap.xml`
+(Startseite, englische Fassung, Datenschutz). Eine `robots.txt` unter `/mobility-pulse/` läsen Suchmaschinen nicht; die Sitemap wird in der
+Search Console eingereicht. Fehler melden (R-2): Link in der Fußzeile, der beim Klick ein vorausgefülltes GitHub-Issue öffnet (Ansicht,
+Gebiet, Datenstand, Sprache, schmaler oder breiter Bildschirm; `bugUrl` in `web/app-lang.js`).
+
 ## Datenschutz
 
 Fahrzeugkennungen verlassen den Sammler nur als HMAC mit privatem Salt und nur im privaten Zustand (Actions-Cache). Veröffentlicht werden

@@ -117,6 +117,7 @@ export async function run(ctx) {
             const g = sc.finish(), table = PL.buildPlan(tr, g, { day0, builtAt: now, feed: stand.lastModified }), gz = gzipSync(PL.packPlan(table), { level: 6 });
             await mkdir(path.dirname(planFile), { recursive: true }); await writeFile(planFile, gz);
             planMeta = { v: PL.PLAN.version, day0, days: table.days, builtAt: now, ixBuilt: new Date(now).toISOString(), feed: stand.lastModified, services: masks.size, trips: table.trips, patterns: table.patterns, rows: g.rows, used: g.used, bytes: gz.length, tripRows: tr.count.rows, noSvc: tr.count.noSvc, noRoute: tr.count.noRoute };
+            if (tr.count.noRoute > tr.count.rows / 2) log(`ÖPNV-Fahrplan-Prüfung: ${tr.count.noRoute} von ${tr.count.rows} Fahrten ohne Linie (${Object.keys(routes).length} Linien in routes.txt), z. B. route_id ${JSON.stringify(tr.count.probe)} gegen ${JSON.stringify(Object.keys(routes).slice(0, 2))}`);
             log(`ÖPNV-Fahrplan: ${table.trips} Fahrten an Stationen mit Flotte in ${table.patterns} Mustern (${g.used} von ${g.rows} Halten, ${masks.size} Dienste ab ${day0} für ${table.days} Tage), ${(gz.length / 1e6).toFixed(1)} MB in ${((Date.now() - tp0) / 1000).toFixed(1)} s`);
           } catch (e) { planMeta = { v: PL.PLAN.version, failedAt: now, error: String(e.message).slice(0, 200) }; log(`ÖPNV-Fahrplan: ${e.message} – Karte nur mit Echtzeit`); }
           if (planMetaFile && planMeta) await writeFile(planMetaFile, JSON.stringify(planMeta));

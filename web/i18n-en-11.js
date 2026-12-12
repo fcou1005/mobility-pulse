@@ -261,7 +261,7 @@ export default {
   "rep.ptColN": "Stops",
   "rep.ptColRt": "Real-time",
   "rep.ptRtTip": "Share of running trips with real-time data that week; below 50 % punctuality covers only a small part of service.",
-  "rep.ptNote": "From the Monday report: share of stops less than 5 minutes late and not cancelled, over all stops with real-time data in the municipality (Mon–Sun). Cities with many long-distance or suburban trains usually rank lower than pure bus and tram networks.",
+  "rep.ptNote": "From the Monday report: share of stops less than 5 minutes late and not cancelled, over all stops with real-time data in the municipality (Mon–Sun). Cities with many long-distance or suburban trains usually rank lower than pure bus and tram networks. Risers and fallers exclude cities where fewer than half of running trips have real-time data.",
   "rep.wrTitle": "City comparison of the week",
   "rep.wrLoading": "Loading the weekly report …",
   "rep.wrNewTip": "Not ranked in the previous week (under 700 trips or no fleet)",

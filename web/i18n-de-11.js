@@ -261,7 +261,7 @@ export default {
   "rep.ptColN": "Halte",
   "rep.ptColRt": "Echtzeit",
   "rep.ptRtTip": "Anteil der laufenden Fahrten mit Echtzeit in der Woche; unter 50 % gilt die Pünktlichkeit nur für einen kleinen Teil des Verkehrs.",
-  "rep.ptNote": "Aus dem Wochenbericht vom Montag: Anteil der Halte mit weniger als 5 Minuten Verspätung, die nicht ausgefallen sind, über alle Halte mit Echtzeit in der Gemeinde (Mo–So). Städte mit vielen Fernzügen oder S-Bahnen liegen meist tiefer als reine Bus- und Tramnetze.",
+  "rep.ptNote": "Aus dem Wochenbericht vom Montag: Anteil der Halte mit weniger als 5 Minuten Verspätung, die nicht ausgefallen sind, über alle Halte mit Echtzeit in der Gemeinde (Mo–So). Städte mit vielen Fernzügen oder S-Bahnen liegen meist tiefer als reine Bus- und Tramnetze. Auf- und Absteiger ohne Städte, in denen weniger als die Hälfte der laufenden Fahrten Echtzeit hat.",
   "rep.wrTitle": "Städtevergleich der Woche",
   "rep.wrLoading": "Lade den Wochenbericht …",
   "rep.wrNewTip": "In der Vorwoche nicht in der Rangliste (unter 700 Fahrten oder ohne Bestand)",
