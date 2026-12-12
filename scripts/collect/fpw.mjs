@@ -17,7 +17,7 @@ export async function fpwRun(ctx, { einC, day0, skip, today, sfx, stops }) {
   try { st = file && existsSync(file) ? JSON.parse(gunzipSync(await readFile(file)).toString('utf8')) : null; } catch { st = null; }
   if (einC && day0) {
     const by = {}; let tag = null; for (const [g, lines] of einC) { const d = FW.fpwDoc(lines, day0, skip); if (d) { by[g] = d; tag = d.tag; } }
-    if (stops && tag) try { const want = new Map(); for (const [g, d] of Object.entries(by)) { const k = FW.fpwCutKeys(d); if (k.size) want.set(g, k); } for (const [g, h] of stops(want)) by[g].halte = h; } catch (e) { ctx.log(`ÖPNV-Fahrplanwechsel (Halte): ${/** @type {any} */ (e).message}`); }
+    if (stops && tag) try { const want = new Map(); for (const [g, d] of Object.entries(by)) { const k = FW.fpwCutKeys(d, einC.get(g)?.keys() || []); if (k.size) want.set(g, k); } for (const [g, h] of stops(want)) by[g].halte = h; } catch (e) { ctx.log(`ÖPNV-Fahrplanwechsel (Halte): ${/** @type {any} */ (e).message}`); }
     // derselbe Wechsel: nur ersetzen, wenn mindestens so viele Werktage vorher im Fenster sind (der Fahrplan rückt täglich vor, vorher wird kürzer)
     const nb = Math.max(0, ...Object.values(by).map((/** @type {any} */ d) => d.vorher.length));
     if (tag && (!st || st.tag < tag || (st.tag === tag && nb >= (st.nb ?? 0)))) { st = { v: 1, tag, at: Date.now(), nb, by }; if (file) await writeFile(file, gzipSync(JSON.stringify(st))); }

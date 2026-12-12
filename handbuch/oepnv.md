@@ -193,6 +193,10 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Feed „Fahrplanwechsel“ (seit 12.12.2026, P-1, `fpwAlarms`, Art `fahrplan`): je Gemeinde ab 50 Sharing-Fahrzeugen einmal, vom Tag vor dem Wechsel
   bis 3 Tage danach, wenn Linien neu sind, entfallen oder sich um mindestens 8 Fahrten je Werktag ändern („Fahrplanwechsel in Stuttgart: Linien
   1 neu, 3 entfallen, …“ mit Summe und Linien).
+- Gezählt wird je Linienname über alle Verkehrsarten (seit 12.12.2026): Manche Linien wechseln mit dem Fahrplan ihre Art im Feed (RE1, Berliner
+  M-Linien) und standen im ersten Lauf zugleich als entfallen und neu da; diese Einträge wurden einmalig ersetzt. Push gibt es für den
+  Fahrplanwechsel nur in den Gemeinden des Tagesbriefings (`BRIEFING_AGS`), sonst nur im Feed. Grundlage ist der heute veröffentlichte Fahrplan:
+  Trägt ein Verbund Fahrten erst später nach, erscheinen sie bis dahin als entfallen.
 - Halte für die Disposition (P-2): die bis zu 6 meistbedienten Halte der Linien, die entfallen oder um mindestens 20 % und 8 Fahrten je Werktag
   seltener fahren (Feld `halte`, oepnv 1.20).
 - Wirkung auf Sharing: Fahrtbeginne der Gemeinde in den 7 Tagen ab dem Wechsel gegen die 7 Tage davor, geteilt durch dasselbe Verhältnis für ganz

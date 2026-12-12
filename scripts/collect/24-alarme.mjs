@@ -45,12 +45,17 @@ export async function run(ctx) {
     const trend = feedTrendAlarms(await rd(path.join(DATA, 'auflagen', 'wochenbericht.json')).catch(() => null), { now, seen: new Set((prev?.items || []).map((/** @type {any} */ x) => x.id)), name });
     // Fahrplanwechsel (12.12.2026, P-1): je Gemeinde einmal, vom Tag davor bis 3 Tage danach
     const veh = /** @type {Record<string, number>} */ ({}); for (const [k, g] of Object.entries(latest?.groups || {})) { const a = k.split('|')[0]; veh[a] = (veh[a] || 0) + (g.available ?? g.total ?? 0); }
-    const fpw = fpwAlarms(ctx.fpwAll || null, { now, today: dayOf(now), seen: new Set((prev?.items || []).map((/** @type {any} */ x) => x.id)), name, veh });
+    // Einmalig bis 16.12.2026: die Einträge des ersten Laufs (Linien je Verkehrsart getrennt: „Entfallen: M17, M17“, RE1 entfallen und häufiger) neu
+    // aus dem Vergleich je Linienname schreiben, ohne erneuten Push
+    const fpwFix = !!prev && !prev.fpwFix && now < Date.parse('2026-12-16T00:00:00Z');
+    const fpw = fpwAlarms(ctx.fpwAll || null, { now, today: dayOf(now), seen: new Set((prev?.items || []).filter((/** @type {any} */ x) => !(fpwFix && x.kind === 'fahrplan')).map((/** @type {any} */ x) => x.id)), name, veh });
     const fresh = [...fresh0, ...(results || []), ...trend, ...fpw];
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
     if (einFix) { const n0 = doc.items.length; doc.items = doc.items.filter((/** @type {any} */ x) => !(x.kind === 'einschr' && x.at < now)); log(`Alarme: ${n0 - doc.items.length} Einträge „ÖPNV eingeschränkt“ des ersten Laufs entfernt, neu bewertet`); }
     doc.einFix = !!(prev?.einFix || einFix);
+    if (fpwFix) { const n0 = doc.items.length; doc.items = doc.items.filter((/** @type {any} */ x) => !(x.kind === 'fahrplan' && x.at < now)); log(`Alarme: ${n0 - doc.items.length} Einträge „Fahrplanwechsel“ des ersten Laufs ersetzt`); }
+    doc.fpwFix = !!(prev?.fpwFix || fpwFix);
     // Einmalig bis 15.12.2026: die Fehlalarme „liefert kaum Fahrzeuge“ vom 8.12. vor 10 Uhr (fehlende Gruppen ohne Fahrt im Tagesstand, behoben mit
     // dataGaps present) aus Protokoll und Feeds nehmen – sonst zählt sie der Wochenbericht KW 50 als Alarme. Echte Lücken desselben Tags bleiben.
     if (now < Date.parse('2026-12-15T00:00:00Z')) { const real = new Set((fcL?.dataGaps || []).filter(g => g.day === '2026-12-08').map(g => `${g.scope}|${g.op}`)), a0 = Date.parse('2026-12-07T23:00:00Z'), a1 = Date.parse('2026-12-08T09:00:00Z'), n0 = doc.items.length;
@@ -117,7 +122,10 @@ export async function run(ctx) {
     // Wochenbericht am Montag (7.12.2026, scripts/collect/wochenbericht.mjs): gleiche Push-Gemeinden wie das Briefing
     await weeklyReport(ctx, { agsList, name, items: doc.items || [], topic, pushTo: (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim()).filter(Boolean), base: BASE, dataBase: DATA_BASE, since });
     // Push über ntfy (frei, ohne Konto): nur wenn ein Thema gesetzt ist
-    if (topic && freshB.length) for (const x of freshB.slice(0, 20)) {
+    // Fahrplanwechsel (P-1): Push nur für die Briefing-Gemeinden, sonst stünden je Lauf bis zu 20 Städte im Handy; beim einmaligen Ersatz gar nicht
+    const pushFpw = fpwFix ? [] : (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim());
+    const pushB = freshB.filter((/** @type {any} */ x) => x.kind !== 'fahrplan' || pushFpw.includes(x.ags));
+    if (topic && pushB.length) for (const x of pushB.slice(0, 20)) {
       await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: latin1(x.title), Tags: x.kind, Priority: x.level === 'bad' ? '4' : x.follow ? '2' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
     }
   } catch (e) { log(`Alarme: ${e.message}`); }

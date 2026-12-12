@@ -33,7 +33,7 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
 { const big = new Map([...lines, ['F|bus', L(dd => (aft(dd) ? 20 : 40))], ['G|tram', L(() => 50)]]), D = FW.fpwDoc(big, '2026-12-10');
   const a0 = FW.fpwAlarms({ S: D, T: D }, { now: 1, today: '2026-12-12', name: (x) => `Stadt ${x}`, veh: { S: 80, T: 10 } }), early = FW.fpwAlarms({ S: D }, { now: 1, today: '2026-12-11', veh: { S: 80 } });
   const again = FW.fpwAlarms({ S: D }, { now: 2, today: '2026-12-13', veh: { S: 80 }, seen: new Set(a0.map(x => x.id)) }), late = FW.fpwAlarms({ S: D }, { now: 3, today: '2026-12-17', veh: { S: 80 } });
-  const x = a0[0], keys = [...FW.fpwCutKeys(D)].sort().join();
+  const x = a0[0], keys = [...FW.fpwCutKeys(D, big.keys())].sort().join();
   assert(a0.length === 1 && x.id === 'fpw:S:2026-12-13' && x.kind === 'fahrplan' && x.title === 'Fahrplanwechsel in Stadt S: Linien 1 neu, 1 entfallen, 1 seltener, 1 häufiger' && [...x.title].every(c => c.charCodeAt(0) < 256)
     && /^Ab Sonntag, 13\.12\. gilt der neue Fahrplan\. Werktags \(Mo–Fr\) fahren laut Fahrplan \d/.test(x.text) && /Neu: C\. Entfallen: D\. Seltener: F \(40 → 20\)\. Häufiger: A \(10 → 20\)\./.test(x.text) && /Disposition nennt/.test(x.text)
     && !early.length && !again.length && !late.length && keys === 'D|bus,F|bus',
@@ -43,6 +43,12 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fpw2-')), asked = [];
   const r = await fpwRun({ TRACK_DIR: dir, DATA: dir, log: () => {} }, { einC: new Map([['S', lines]]), day0: '2026-12-10', skip: new Set(), today: '2026-12-11', sfx: '', stops: (want) => { asked.push([...want.get('S')].join()); return new Map([['S', [['Hbf', 48.7, 9.1, 30]]]]); } });
   assert(asked.join() === 'D|bus' && JSON.stringify(r('S').halte) === '[["Hbf",48.7,9.1,30]]' && /** @type {any} */ (r).all.S.halte.length === 1, `Fahrplanwechsel-Halte: gefragt ${asked}, Feld halte ${JSON.stringify(r('S')?.halte)}`); }
+
+// Verkehrsart wechselt mit dem Fahrplan (12.12.2026, live Berlin „Entfallen: M8, M17, M17 … Seltener: M8“): je Linienname zusammen
+{ const m = new Map([['M8|tram', L(d => (aft(d) ? 0 : 60))], ['M8|bus', L(d => (aft(d) ? 58 : 0))], ['M17|tram', L(d => (aft(d) ? 0 : 30))], ['M17|bus', L(d => (aft(d) ? 0 : 10))], ['B|bus', L(() => 10)]]);
+  const D = FW.fpwDoc(m, '2026-12-10'), keys = [...FW.fpwCutKeys(D, m.keys())].sort().join();
+  assert(D.rows.length === 1 && D.rows[0][0] === 'M17' && D.rows[0][2] === 40 && D.weg === 1 && D.neu === 0 && keys === 'M17|bus,M17|tram',
+    `Fahrplanwechsel je Linienname: M8 Tram → Bus nicht entfallen, M17 einmal (${JSON.stringify(D.rows)}, Ziele ${keys})`); }
 
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;
