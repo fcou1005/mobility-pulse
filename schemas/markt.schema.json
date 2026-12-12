@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/markt.schema.json",
  "title": "Markt – Deutschland-Index, Wirkung, Scout, Regen-Elastizität, Grafik der Woche, offene Daten (Sprint 7)",
  "description": "index/<JJJJ-MM>.json und index/laufend.json (Deutschland-Index je Gemeinde und Fahrzeugart, S7.1), index/index.json, markt/wirkung.json (Ereignis- und Preis-Wirkung, S7.2/S7.3), markt/scout.json (Expansions-Scout, S7.4), markt/regen.json (Regen-Elastizität je Stadt und Fahrzeugart, F34), grafik/index.json (Grafik der Woche) und offen/index.json (Monatspakete, S7.5).",
- "x-version": "1.2",
+ "x-version": "1.3",
  "$defs": {
   "index": {
    "type": "object",
@@ -705,6 +705,98 @@
        },
        "cities": {
         "type": "integer"
+       }
+      }
+     }
+    }
+   }
+  },
+  "anbieter": {
+   "type": "object",
+   "description": "Seit 1.3 (13.12.2026, U-1): Weiße Flecken je Anbieter – Gemeinden, in denen Wettbewerber mit denselben Fahrzeugarten (ohne Auto) zusammen mindestens 50 Fahrzeuge haben und der Anbieter keine 20; Nachfrage = Fahrtbeginne der Wettbewerber je Tag über die letzten 7 vollen Tage (events/daily-summary.json); Cluster = eigene Städte, über Ketten von höchstens clusterKm verbunden. Nur Anbieter mit mindestens 3 eigenen Städten; je Anbieter die 20 Gemeinden mit der größten Nachfrage. Einmal je etwa 20 Stunden.",
+   "required": [
+    "schemaVersion",
+    "days",
+    "clusterKm",
+    "fields",
+    "ops"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "integer",
+     "description": "Stand (ms seit 1970)"
+    },
+    "days": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "erster und letzter Tag der Nachfrage"
+    },
+    "clusterKm": {
+     "type": "number"
+    },
+    "fields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "ops": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "types",
+       "cities",
+       "fleet",
+       "tripsDay",
+       "clusters",
+       "candidates",
+       "rows"
+      ],
+      "properties": {
+       "types": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "cities": {
+        "type": "integer"
+       },
+       "fleet": {
+        "type": "integer"
+       },
+       "tripsDay": {
+        "type": "integer"
+       },
+       "clusters": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "minItems": 4,
+         "maxItems": 4
+        },
+        "description": "[Name der größten Stadt, Städte, Fahrzeuge, Fahrtbeginne je Tag], nach Bestand"
+       },
+       "candidates": {
+        "type": "integer",
+        "description": "alle Gemeinden, die die Bedingung erfüllen (rows: die ersten 20)"
+       },
+       "rows": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "minItems": 10,
+         "maxItems": 10,
+         "description": "Werte in der Reihenfolge von fields: ags, name, pop (Einwohner oder null), fleetOthers (Fahrzeuge der Wettbewerber derselben Arten), tripsDayOthers (deren Fahrtbeginne je Tag), tvdOthers (Fahrten je Fahrzeug und Tag), nearestKm und nearest (nächste eigene Stadt), cluster (eigener Cluster in höchstens clusterKm oder null), competitors (größte Wettbewerber mit Bestand)"
+        }
        }
       }
      }

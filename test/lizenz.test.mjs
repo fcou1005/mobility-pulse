@@ -55,5 +55,26 @@ assert(A.shareAlike && !A.nc && !AI.shareAlike && AI.nc, 'Hinweise: gleiche Bedi
     && A.items[0].title === 'Lizenz geändert: Dott (Berlin)' && A.items[0].text.startsWith('Der Feed von Dott nennt jetzt CC-BY-4.0 (vorher ohne Angabe). Kommerzielle Nutzung: erlaubt (vorher nicht erlaubt).'),
     `Feed-Eintrag und Push: ${A.items[0]?.title} – ${A.items[0]?.text}`); }
 
+// ---------- U-2 gemerkte Anfragen ----------
+{
+  const dott0 = LZ.opVerdict(S, 'Dott', 'kommerziell');
+  assert(dott0?.urteil === 'fragen' && dott0.licence === null && LZ.opVerdict(S, 'Gibtsnicht', 'kommerziell') === null, `U-2: Stand eines Anbieters (${JSON.stringify(dott0)})`);
+  assert(LZ.opVerdict([...S, { operator: 'Dott', licenseId: 'CC0-1.0', url: 'https://x/dott-neu' }], 'Dott', 'kommerziell')?.urteil === 'ok', 'U-2: bestes Urteil unter mehreren Quellen');
+  const asked = { Dott: { at: '2026-12-10', purpose: 'kommerziell', urteil: 'fragen', licence: null }, Lime: { at: '2026-12-12', purpose: 'intern', urteil: 'ok', licence: 'li.me/gbfs-terms' },
+    Hopp: { at: 'gestern', purpose: 'kommerziell', urteil: 'fragen', licence: null }, Weg: { at: '2026-12-01', purpose: 'oeffentlich', urteil: 'fragen', licence: null } };
+  const st = LZ.askedStatus(asked, S, { today: '2026-12-13' }), by = Object.fromEntries(st.map(x => [x.operator, x]));
+  assert(!by.Hopp && st.length === 3, 'U-2: Einträge ohne gültiges Datum fallen weg');
+  assert(by.Dott.days === 3 && !by.Dott.changed && by.Lime.days === 1, `U-2: Tage seit der Anfrage, unverändert (${by.Dott.days}, ${by.Lime.days})`);
+  assert(by.Weg.changed && by.Weg.now === null && st[0].operator === 'Weg', 'U-2: Anbieter ohne Quelle gilt als geändert und steht oben');
+  const st2 = LZ.askedStatus(asked, [...S, { operator: 'Dott', licenseId: 'CC0-1.0', url: 'https://x/dott-neu' }], { today: '2026-12-13' }).find(x => x.operator === 'Dott');
+  assert(st2.changed && st2.now.urteil === 'ok' && st2.now.licence === 'CC0-1.0', `U-2: neue Lizenz beim Anbieter wird erkannt (${JSON.stringify(st2.now)})`);
+  // Anfrage zum Direktfeed: ein offener Spiegel desselben Anbieters ändert nichts; erst eine Lizenz am angefragten Feed
+  const mirror = [...S, { operator: 'Dott', licenseId: 'CC0-1.0', url: 'https://x/dott-spiegel' }], ad = { Dott: { ...asked.Dott, feeds: ['https://gbfs.api.ridedott.com/public/v2/stuttgart/gbfs.json'] } };
+  assert(!LZ.askedStatus(ad, mirror, { today: '2026-12-13' })[0].changed && LZ.askedStatus({ Dott: asked.Dott }, mirror, { today: '2026-12-13' })[0].changed, 'U-2: nur die angefragten Feeds zählen (Spiegel überdeckt nicht)');
+  const lic = S.map(r => (r.operator === 'Dott' ? { ...r, licenseId: 'CC-BY-4.0' } : r)), s3 = LZ.askedStatus(ad, lic, { today: '2026-12-13' })[0];
+  assert(s3.changed && s3.now.urteil === 'ok' && s3.now.licence === 'CC-BY-4.0', `U-2: Lizenz am angefragten Feed erkannt (${JSON.stringify(s3.now)})`);
+  assert(LZ.askedStatus(null, S, { today: '2026-12-13' }).length === 0 && LZ.askedStatus({ x: null }, S, { today: '2026-12-13' }).length === 0, 'U-2: leerer oder kaputter Speicher');
+}
+
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

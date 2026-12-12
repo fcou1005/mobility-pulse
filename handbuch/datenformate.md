@@ -18,7 +18,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [calib](#calib) | 1.0 | `calib.json` |
 | [forecast](#forecast) | 1.29 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
 | [auflagen](#auflagen) | 1.12 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
-| [markt](#markt) | 1.2 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
+| [markt](#markt) | 1.3 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.4 | `akku/<AGS>.json`, `akku/bewertung.json` |
 | [geo](#geo) | 1.3 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
 | [oepnv](#oepnv) | 1.22 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
@@ -483,7 +483,7 @@ Alarme der letzten 60 Tage, neueste zuerst; Zustand für den Vergleich mit dem n
 
 Markt – Deutschland-Index, Wirkung, Scout, Regen-Elastizität, Grafik der Woche, offene Daten (Sprint 7). index/&lt;JJJJ-MM&gt;.json und index/laufend.json (Deutschland-Index je Gemeinde und Fahrzeugart, S7.1), index/index.json, markt/wirkung.json (Ereignis- und Preis-Wirkung, S7.2/S7.3), markt/scout.json (Expansions-Scout, S7.4), markt/regen.json (Regen-Elastizität je Stadt und Fahrzeugart, F34), grafik/index.json (Grafik der Woche) und offen/index.json (Monatspakete, S7.5).
 
-Version 1.2 · Schema: [schemas/markt.schema.json](../schemas/markt.schema.json)
+Version 1.3 · Schema: [schemas/markt.schema.json](../schemas/markt.schema.json)
 
 ### markt · index
 
@@ -562,6 +562,19 @@ Regen-Elastizität (F34): Fahrten in Stunden mit ≥ 0,5 mm Regen gegen das Mitt
 | `last` |  | string / null |
 | `rows` | ja | array von object – je Gemeinde und Fahrzeugart mit Ergebnis, nach Fahrten je Tag absteigend |
 | `de` | ja | array von object – je Fahrzeugart über alle Städte mit Ergebnis gepoolt (ab 5 Städten) |
+
+### markt · anbieter
+
+Seit 1.3 (13.12.2026, U-1): Weiße Flecken je Anbieter – Gemeinden, in denen Wettbewerber mit denselben Fahrzeugarten (ohne Auto) zusammen mindestens 50 Fahrzeuge haben und der Anbieter keine 20; Nachfrage = Fahrtbeginne der Wettbewerber je Tag über die letzten 7 vollen Tage (events/daily-summary.json); Cluster = eigene Städte, über Ketten von höchstens clusterKm verbunden. Nur Anbieter mit mindestens 3 eigenen Städten; je Anbieter die 20 Gemeinden mit der größten Nachfrage. Einmal je etwa 20 Stunden.
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` |  | integer – Stand (ms seit 1970) |
+| `days` | ja | array von string – erster und letzter Tag der Nachfrage |
+| `clusterKm` | ja | number |
+| `fields` | ja | array von string |
+| `ops` | ja | object |
 
 ## akku
 

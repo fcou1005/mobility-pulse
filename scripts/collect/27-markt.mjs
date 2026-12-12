@@ -105,6 +105,12 @@ export async function run(ctx) {
       const fleetOf = {}; for (const [k, g] of Object.entries(latest?.groups || {})) { const [a, , ty] = k.split('|'); if (ty === 'car') continue; fleetOf[a] = (fleetOf[a] || 0) + (g.total || 0); }
       if (feats.length) { const sc = K.scout(feats, fleetOf); await mkdir(path.dirname(sFile), { recursive: true }); await writeFile(sFile, JSON.stringify({ ...SV.withSchema('markt', sc), at: now })); notes.push(`Scout ${sc.rows.length} von ${sc.candidates} Gemeinden`); }
     }
+    // ---------- U-1 Weiße Flecken je Anbieter (13.12.2026): einmal je ~20 Stunden wie der Scout ----------
+    const aFile = path.join(DATA, 'markt', 'anbieter.json'), aPrev = await rd(aFile);
+    if (!aPrev || now - (aPrev.at || 0) > 20 * 3600e3) {
+      const daily = await rd(path.join(DATA, 'events', 'daily-summary.json')).catch(() => null);
+      if (daily && latest?.groups) { const ga = K.opGaps(latest.municipalities || {}, latest.groups, daily, { today }); await mkdir(path.dirname(aFile), { recursive: true }); await writeFile(aFile, JSON.stringify({ ...SV.withSchema('markt', ga), at: now })); notes.push(`Weiße Flecken für ${Object.keys(ga.ops).length} Anbieter`); }
+    }
     log(`Markt: ${fresh.length} Ereignis-Schätzungen, ${prices.filter(p => p.status === 'ok').length}/${prices.length} Preis-Schätzungen${notes.length ? `; ${notes.join(', ')}` : ''} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
   } catch (e) { log(`Markt: ${e.message}`); }
 }

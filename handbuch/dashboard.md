@@ -27,7 +27,7 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 
 - **Planen › Zonen (`#zonen`, `web/zonen.js`):** Zonen-Werkbank je Anbieter und Gemeinde mit Karte, Befundliste, Änderungsverlauf und Export im Backend-Format (Einzelheiten in [disposition.md](disposition.md#betreiber-paket-sprint-6-14112026)).
 - **Disposition:** Schichtplan, Soll je Tageszeit und Fahrer-Link je Tour; Fahrermodus als eigene Seite `fahrer.html` (offline, Unterblatt in drei Stufen).
-- **Auswerten › Markt (`#marktindex`, `web/markt.js`; `#markt` führt wie bisher zur Übersicht):** Deutschland-Index je Stadt und Fahrzeugart mit Grafik (SVG) und Druck, Grafik der Woche, offene Daten-Pakete, Wirkung von Ereignissen und Preisänderungen, Expansions-Scout ([kennzahlen.md](kennzahlen.md#deutschland-index)).
+- **Auswerten › Markt (`#marktindex`, `web/markt.js`; `#markt` führt wie bisher zur Übersicht):** Deutschland-Index je Stadt und Fahrzeugart mit Grafik (SVG) und Druck, Grafik der Woche, offene Daten-Pakete, Wirkung von Ereignissen und Preisänderungen, Expansions-Scout, weiße Flecken je Anbieter (Anbieter wählen, nach Nachfrage oder Nähe zu eigenen Städten sortieren, CSV) ([kennzahlen.md](kennzahlen.md#deutschland-index)).
 
 ## Umfeld (Sprint 8, 14.11.2026)
 

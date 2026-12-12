@@ -1,11 +1,13 @@
 // @ts-check
 // Mobility Pulse — Markt (Sprint 7): Deutschland-Index (S7.1), Ereignis-Wirkung (S7.2), Preis-Wirkung (S7.3), Expansions-Scout (S7.4),
 // offene Daten-Pakete und Grafik der Woche (S7.5). renderMarkt(el, ctx), ctx = rpCtx(). Daten aus dem Sammler (Phase „markt“):
-// index/index.json, index/<JJJJ-MM>.json, index/laufend.json, markt/wirkung.json, markt/scout.json, markt/regen.json (F34), grafik/index.json, offen/index.json.
+// index/index.json, index/<JJJJ-MM>.json, index/laufend.json, markt/wirkung.json, markt/scout.json, markt/regen.json (F34), markt/anbieter.json (U-1),
+// grafik/index.json, offen/index.json.
 import * as K from './pulse-markt.js';
 import { t, tMap, dateFmt } from './i18n.js';
 import { putAnswer } from './answer.js';
 import { ZONE, LAND } from './pulse-zone.js';
+import { anbieterPanel, wireAnbieter } from './markt-anbieter.js';
 
 const cache = new Map(), S = { month: null, type: null };
 const load = (ctx, url) => { if (!cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
@@ -14,7 +16,7 @@ function css() {
   if (cssDone) return; cssDone = true;
   const s = document.createElement('style'); s.textContent = `
 .mk-chart img,.mk-week img{display:block;width:100%;max-width:760px;height:auto;border-radius:var(--r-sm);background:white;margin:var(--s3) 0}
-.mk-v.up{color:var(--ok)}.mk-v.down{color:var(--bad)}.mk-pkg{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}.mk-files{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.mk-v.up{color:var(--ok)}.mk-v.down{color:var(--bad)}.mk-pkg{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}@media (max-width:640px){#mk-opg .mh{display:none}}.mk-files{display:flex;flex-wrap:wrap;gap:var(--s2)}
 @media print{body.mk-printing .app>:not(main),body.mk-printing .topbar,body.mk-printing .filters,body.mk-printing #notice,body.mk-printing .view:not(.active),body.mk-printing .mk-noprint,body.mk-printing .toc{display:none!important}}`;
   document.head.appendChild(s);
 }
@@ -27,7 +29,7 @@ export async function renderMarkt(el, ctx) {
   css();
   const D = ctx.CFG.DATA, ags = ctx.state.scope, TY = tMap('type', Object.fromEntries(Object.keys(K.TYPE_DE).map(k => [k, 1])));
   el.innerHTML = `<div class="panel"><p class="muted">${t('mk.loading')}</p></div>`;
-  const [list, wirk, scout, gList, oList, regen] = await Promise.all(['index/index.json', 'markt/wirkung.json', 'markt/scout.json', 'grafik/index.json', 'offen/index.json', 'markt/regen.json'].map(f => (LAND !== 'DE' && /^(grafik|offen)\//.test(f) ? null : load(ctx, `${D}${f}`)))); // Grafik der Woche und offene Pakete nur in Deutschland
+  const [list, wirk, scout, gList, oList, regen, opg] = await Promise.all(['index/index.json', 'markt/wirkung.json', 'markt/scout.json', 'grafik/index.json', 'offen/index.json', 'markt/regen.json', 'markt/anbieter.json'].map(f => (LAND !== 'DE' && /^(grafik|offen)\//.test(f) ? null : load(ctx, `${D}${f}`)))); // Grafik der Woche und offene Pakete nur in Deutschland
   const months = (list?.months || []).filter(m => m.complete).map(m => m.month);
   const want = S.month && (S.month === 'laufend' || months.includes(S.month)) ? S.month : 'laufend';
   let index = await load(ctx, `${D}index/${want}.json`); if (!index && want !== 'laufend') index = await load(ctx, `${D}index/laufend.json`);
@@ -58,7 +60,8 @@ export async function renderMarkt(el, ctx) {
     <p class="muted small">${t('mk.indexNote')}</p>` : `<div class="empty">${t('mk.noIndex')}</div>`}</div>
   <div class="panel mk-noprint"><div class="panel-head"><div><h2>${t('mk.weekTitle')}</h2><div class="sub">${t('mk.weekSub')}</div></div></div><div class="mk-week" id="mk-week">${gList?.weeks?.length ? '' : `<div class="empty">${t('mk.noWeek')}</div>`}</div></div>
   <div class="panel mk-noprint"><div class="panel-head"><div><h2>${t('mk.openTitle')}</h2><div class="sub">${t('mk.openSub')}</div></div></div>${(oList?.packages || []).length ? `<ul class="plain">${oList.packages.map(p => `<li class="mk-pkg"><b>${K.monthText(p.month)}</b> <span class="mk-files">${p.files.map(f => `<a href="${D}offen/${p.month}/${f}" target="_blank" rel="noopener" download>${ctx.esc(f)}</a>`).join(' ')}</span> <span class="muted small">${t('mk.openRows', { tage: ctx.fmt(p.rows?.tage ?? 0), monat: ctx.fmt(p.rows?.monat ?? 0) })}</span></li>`).join('')}</ul>` : `<div class="empty">${t('mk.noOpen')}</div>`}</div>
-  ${regenPanel(ctx, regen, ags, TY)}${eventsPanel(ctx, wirk, ags)}${pricesPanel(ctx, wirk, ags)}${scoutPanel(ctx, scout)}`;
+  ${regenPanel(ctx, regen, ags, TY)}${eventsPanel(ctx, wirk, ags)}${pricesPanel(ctx, wirk, ags)}${scoutPanel(ctx, scout)}${opg ? anbieterPanel(ctx, opg) : ''}`;
+  wireAnbieter(el, ctx, opg, download);
   el.querySelector('#mk-month').addEventListener('change', (e) => { S.month = /** @type {HTMLSelectElement} */ (e.target).value; renderMarkt(el, ctx); });
   el.querySelector('#mk-type').addEventListener('change', (e) => { S.type = /** @type {HTMLSelectElement} */ (e.target).value; renderMarkt(el, ctx); });
   const svg = index ? (row ? K.citySvg(index, row) : K.indexSvg(index, { type })) : null;
