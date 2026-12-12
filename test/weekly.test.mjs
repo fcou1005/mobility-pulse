@@ -158,3 +158,14 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   assert(/^Anschlüsse: 12,0 % von 500 gezählten Umstiegen geplatzt; am häufigsten an Hbf \(20,0 %\)\.$/m.test(a) && /^Fahrplanwechsel am 13\.12\.: werktags 950 statt 1\.000 Fahrten; neu: X1; entfallen: N8\.$/m.test(a)
     && /^Fahrplanwechsel am 13\.12\.: Sharing-Fahrten in der Woche danach \+3,4 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland\.$/m.test(b) && !/werktags 950/.test(b),
     `Wochenbericht Anschlüsse und Fahrplanwechsel: ${a.split('\n').filter(l => /^(Anschl|Fahrpl)/.test(l)).join(' | ')} || ${b.split('\n').find(l => l.startsWith('Fahrpl'))}`); }
+// Echtzeit-Abdeckung (12.12.2026, Q-2): Zustand je Tag, Feld echtzeit, Woche gewichtet, Hinweis im Bericht unter 50 %, Spalte im Städtevergleich
+{ const RTC = await import('../lib/pulse-oepnv-rt.js'), S = /** @type {Record<string, any[][]>} */ ({});
+  for (let i = 0; i < 9; i++) RTC.rtAdd(S, 'X', `2026-12-${String(5 + i).padStart(2, '0')}`, 30, 70);
+  RTC.rtAdd(S, 'X', '2026-12-13', 30, 70); RTC.rtAdd(S, 'Y', '2026-12-13', 0, 0);
+  const d = RTC.rtDoc(S.X), H = { days: ['2026-12-07'], n: [new Array(24).fill(100)], late: [new Array(24).fill(0)], skip: [new Array(24).fill(0)] };
+  const pt = W.ptWeek({ hours: H, echtzeit: d }, { von: '2026-12-07', bis: '2026-12-13' }, '2026-12-14');
+  const tx = W.weeklyText({ name: 'S', week: { kw: 50, von: '2026-12-07', bis: '2026-12-13' }, fig: { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null }, pt })?.text || '';
+  const h = W.ptHistory(null, { key: '2026-W50', kw: 50, von: '2026-12-07' }, { n: 9000, punkt: 0.9, ausfall: 0, rt: pt.rt }), R = W.ptRanking({ verlaufPt: { X: h } });
+  assert(S.X.length === 8 && S.X[0][0] === '2026-12-06' && S.X.at(-1)[1] === 60 && !('Y' in S) && d.anteil === 0.3 && d.duenn && d.tage.length === 8 && Math.abs(pt.rt - 0.3) < 1e-9 && R.rows[0].rt === 0.3
+    && / Echtzeit gab es nur für 30,0 % der laufenden Fahrten; die Werte gelten für diesen Teil\./.test(tx) && RTC.rtShare(S.X, '2026-12-01', '2026-12-01') === null,
+    `Echtzeit-Abdeckung: ${JSON.stringify(d)} · Woche ${pt.rt}`); }

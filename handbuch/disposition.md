@@ -43,7 +43,9 @@ Beide Zuflüsse wirken auf die Spots und das Umsetzen; Schichtplan und Fahrer-Li
   Linien (`fahrplanwechsel.halte`), höchstens 3, je 2 Fahrzeuge („ÖPNV: Hbf (Linie seit dem Fahrplanwechsel seltener)“).
 - **Anschluss-Ziele** (12.12.2026, P-3, `umsSpots`): Stationen aus „Anschluss-Hotspots“, an denen mindestens 15 % von mindestens 50 gezählten
   Umstiegen platzen, höchstens 2, je 2 Fahrzeuge. Beide wie die übrigen ÖPNV-Ziele nur im Geschäftsgebiet, ohne Fahrzeug des Anbieters in 300 m
-  und nicht doppelt zu Lücken- und Einschränkungs-Zielen; die Statuszeile nennt sie unter „Weitere ÖPNV-Ziele“.
+  und nicht doppelt zu Lücken- und Einschränkungs-Zielen; die Statuszeile nennt sie unter „Weitere ÖPNV-Ziele“. Seit 12.12.2026 (Q-3): Hat die
+  Station eine Spitzenzeit (`spitze`), gilt das Ziel nur von einer Stunde davor bis zu ihrem Ende („Hbf (Anschluss platzt bei 30 %, vor allem
+  6–9 Uhr)“); ohne Spitze den ganzen Tag.
 
 ## Standzeit-Prognose je Fahrzeug (11.12.2026, `lib/pulse-ops-standzeit.js`)
 

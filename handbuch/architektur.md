@@ -56,7 +56,9 @@ Innerhalb der längsten Phasen misst das Protokoll je Teil: „ÖPNV-Zeiten der 
 Die Umgebung der Disposition (`context/<AGS>.json`, Abstellflächen und Haltepunkte aus Overpass) hat ein festes Zeitbudget je Lauf
 (`CONTEXT` in `lib/pulse-ops-model.js`: 60 s für alle Abrufe, je Abruf höchstens 45 s, zuerst der zuletzt erfolgreiche Spiegel) und läuft je Gemeinde
 nach 7 Tagen plus 0 bis 48 Stunden Streuung ab. Bis 16.11.2026 durfte ein Abruf drei Spiegel je 120 s probieren, und die am 8. bis 10.11. geholten
-Gemeinden liefen gleichzeitig ab: Phase `ereignisse` 230 bis 310 s statt 70 s, Lauf 420 s statt 160 s.
+Gemeinden liefen gleichzeitig ab: Phase `ereignisse` 230 bis 310 s statt 70 s, Lauf 420 s statt 160 s. Seit 12.12.2026 (Q-4) läuft dieser Teil im
+Hintergrund (`ctx.contextP`), während die Phasen danach weiterrechnen; `abschluss` wartet zu Beginn auf ihn und schreibt „Umgebung: am Ende noch
+N s gewartet“, wenn das länger als eine halbe Sekunde dauert. Vorher kostete er die Phase `ereignisse` rund 34 von 38 s.
 
 ## Startseite in Modulen
 

@@ -75,6 +75,7 @@ export default {
   "ops.wbHint": "Spot {rank} {op} {now} statt {prev} Fahrzeuge",
   "ops.labelFpw": "{name} (Linie seit dem Fahrplanwechsel seltener)",
   "ops.labelUms": "{name} (Anschluss platzt bei {p} %)",
+  "ops.labelUmsPeak": "{name} (Anschluss platzt bei {p} %, vor allem {a}–{b} Uhr)",
   "ops.moreTargets": "Weitere ÖPNV-Ziele: {names}.",
   "ops.noteOepnv": "ÖPNV: {name}",
   "ops.shiftPtDropped": "{n} Aufträge zu gestörten ÖPNV-Stationen ausgelassen: die Störung ist bis Schichtbeginn vermutlich vorbei.",

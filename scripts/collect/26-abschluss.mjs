@@ -13,6 +13,8 @@ import { WORKS_LAND } from '../../lib/pulse-works-land.js';
 
 export async function run(ctx) {
   const { DATA, HEALTH, PH, RULE, catalog, ds, dv, failing, latest, log, now, sourceOut, statusCounts, tr } = ctx;
+  // Umgebung aus OpenStreetMap lief seit der Phase „ereignisse“ im Hintergrund (12.12.2026): hier abwarten, damit der Lauf vollständig endet
+  if (ctx.contextP) { const t0 = Date.now(); await ctx.contextP; ctx.contextP = null; if (Date.now() - t0 > 500) log(`Umgebung: am Ende noch ${((Date.now() - t0) / 1000).toFixed(1)} s gewartet`); }
   // Namensnennung und Lizenzen des Datenstands (DATA-LICENSE.md im Datenzweig)
   {
     const md = (x) => String(x ?? '').replace(/[\r\n|]+/g, ' ').replace(/[<>]/g, '').replace(/([\[\]`*_\\])/g, '\\$1').trim(); // Text aus Feeds entschärfen (Markdown/HTML)

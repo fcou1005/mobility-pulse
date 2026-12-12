@@ -50,5 +50,19 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
   assert(D.rows.length === 1 && D.rows[0][0] === 'M17' && D.rows[0][2] === 40 && D.weg === 1 && D.neu === 0 && keys === 'M17|bus,M17|tram',
     `Fahrplanwechsel je Linienname: M8 Tram → Bus nicht entfallen, M17 einmal (${JSON.stringify(D.rows)}, Ziele ${keys})`); }
 
+// Nachher neu und Echtzeit-Abgleich (12.12.2026, Q-1): Verbund meldet den neuen Fahrplan spät (U1 ohne Fahrten nach dem Wechsel), Echtzeit zeigt U1
+{ const { fpwRun } = await import('../scripts/collect/fpw.mjs'), os = await import('node:os'), fs = await import('node:fs/promises'), path = await import('node:path');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fpw3-')), ctx = { TRACK_DIR: dir, DATA: dir, log: () => {} };
+  const m1 = new Map([['U1|ubahn', L(d => (aft(d) ? 0 : 100))], ['U3|ubahn', L(d => (aft(d) ? 0 : 80))], ['B|bus', L(() => 10)]]);
+  const r1 = await fpwRun(ctx, { einC: new Map([['S', m1]]), day0: '2026-12-10', skip: new Set(), today: '2026-12-12', sfx: '' });
+  // 14.12.: neuer Fahrplan (ab 13.12.) nennt U3 wieder, U1 weiter ohne Fahrten, aber U1 hat Echtzeit-Halte
+  const d2 = Array.from({ length: 14 }, (_, i) => new Date(Date.parse('2026-12-13T12:00:00Z') + i * 86400e3).toISOString().slice(0, 10));
+  const m2 = new Map([['U1|ubahn', d2.map(() => 0)], ['U3|ubahn', d2.map(() => 78)], ['B|bus', d2.map(() => 10)]]);
+  const r2 = await fpwRun(ctx, { einC: new Map([['S', m2]]), day0: '2026-12-13', skip: new Set(), today: '2026-12-14', sfx: '', seen: new Map([['S', new Set(['U1', 'X'])]]) });
+  const a = FW.fpwAlarms(/** @type {any} */ (r2).all, { now: 1, today: '2026-12-14', veh: { S: 99 }, name: () => 'S' }), k = a.find(x => x.id === 'fpw-korr:S:2026-12-13');
+  assert(r1('S').weg === 2 && !('vor' in r1('S')) && r2('S').weg === 0 && JSON.stringify(r2('S').korrigiert) === '[["U1","echtzeit"],["U3","fahrplan"]]' && r2('S').gesamt[1] === 188
+    && k && k.title === 'Fahrplanwechsel in S: 2 Linien fahren doch' && /fahren U1, U3 auch nach dem Wechsel \(U1 laut Echtzeit; U3 laut nachgemeldetem Fahrplan\)/.test(k.text),
+    `Fahrplanwechsel nachgerechnet: ${JSON.stringify(r2('S')?.korrigiert)} · ${k?.text}`); }
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

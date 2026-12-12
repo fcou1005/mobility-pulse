@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/oepnv.schema.json",
  "title": "ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV)",
  "description": "oepnv/<AGS>.json (Stationen und Stunden einer Gemeinde), oepnv/live/<AGS>.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.",
- "x-version": "1.20",
+ "x-version": "1.21",
  "$defs": {
   "ags": {
    "type": "object",
@@ -297,14 +297,60 @@
       "object",
       "null"
      ],
-     "description": "Seit 1.19 (12.12.2026, N-5): Anschluss-Hotspots (lib/pulse-oepnv-umstieg.js). Paare aus Halten zweier Linien an derselben Station mit minPlan–maxPlan Minuten geplanter Umstiegszeit, geplatzt bei weniger als minLeft Minuten nach den gemeldeten Verspätungen, abklingend gezählt (7 Tage); rows = [station, lat, lon, paare, geplatzt, anteil, linien (häufigste geplatzte Umstiege A>B)] ab minPairs Paaren, höchstens 10; gesamt = [Paare, geplatzt] der Gemeinde."
+     "description": "Seit 1.19 (12.12.2026, N-5): Anschluss-Hotspots (lib/pulse-oepnv-umstieg.js). Paare aus Halten zweier Linien an derselben Station mit minPlan–maxPlan Minuten geplanter Umstiegszeit, geplatzt bei weniger als minLeft Minuten nach den gemeldeten Verspätungen, abklingend gezählt (7 Tage); rows = [station, lat, lon, paare, geplatzt, anteil, linien (häufigste geplatzte Umstiege A>B)] ab minPairs Paaren, höchstens 10; gesamt = [Paare, geplatzt] der Gemeinde. Seit 1.21 (Q-3) achtes Feld spitze: Stunden [von, bis) der geplanten Abfahrt, in denen die meisten Umstiege platzen (ein Drei-Stunden-Band ab 35 % oder zwei benachbarte ab 50 % der geplatzten), [] wenn über den Tag verteilt, null unter 5 geplatzten mit Tageszeit; fields nennt es als spitze."
     },
     "fahrplanwechsel": {
      "type": [
       "object",
       "null"
      ],
-     "description": "Seit 1.19 (12.12.2026, N-3): Fahrplanwechsel-Vergleich (lib/pulse-oepnv-fpw.js). tag = erster Tag nach dem Wechsel, vorher/nachher = verglichene Werktage, gesamt = [übliche Fahrten Mo–Fr vorher, nachher], neu/weg = Zahl der Linien, rows = [linie, art, vorher, nachher] (neue, entfallene, um mindestens 20 % geänderte ab 4 Fahrten, höchstens 30), sharing = { vorher, nachher, de, wirkung } (Fahrtbeginne 7 Tage davor und ab dem Wechsel, wirkung gegen Deutschland) oder null; bis 35 Tage nach dem Wechsel. Seit 1.20 (12.12.2026, P-2): halte = [[Name, lat, lon, Abfahrten im Fenster]] – die meistbedienten Halte (höchstens 6) der Linien, die um mindestens 20 % und 8 Fahrten je Werktag seltener fahren oder entfallen; Ziele der Disposition in den 14 Tagen ab dem Wechsel."
+     "description": "Seit 1.19 (12.12.2026, N-3): Fahrplanwechsel-Vergleich (lib/pulse-oepnv-fpw.js). tag = erster Tag nach dem Wechsel, vorher/nachher = verglichene Werktage, gesamt = [übliche Fahrten Mo–Fr vorher, nachher], neu/weg = Zahl der Linien, rows = [linie, art, vorher, nachher] (neue, entfallene, um mindestens 20 % geänderte ab 4 Fahrten, höchstens 30), sharing = { vorher, nachher, de, wirkung } (Fahrtbeginne 7 Tage davor und ab dem Wechsel, wirkung gegen Deutschland) oder null; bis 35 Tage nach dem Wechsel. Seit 1.20 (12.12.2026, P-2): halte = [[Name, lat, lon, Abfahrten im Fenster]] – die meistbedienten Halte (höchstens 6) der Linien, die um mindestens 20 % und 8 Fahrten je Werktag seltener fahren oder entfallen; Ziele der Disposition in den 14 Tagen ab dem Wechsel. Seit 1.21 (12.12.2026, Q-1): ab dem Wechsel wird nachher aus jedem neueren Fahrplan neu gerechnet (gegen das gemerkte Vorher); korrigiert = [[Linie, 'echtzeit' | 'fahrplan']] – Linien, die die erste Fassung als entfallen nannte, die aber laut Echtzeit oder nachgemeldetem Fahrplan fahren (zählen nicht mehr als entfallen)."
+    },
+    "echtzeit": {
+     "description": "Seit 1.21 (12.12.2026, Q-2): Echtzeit-Abdeckung – Anteil der laufenden Fahrten mit Echtzeit an allen laufenden Fahrten (mit Echtzeit und nur nach Fahrplan), summiert über die Läufe je Tag (letzte 8 Tage, nur Läufe mit geladenem Fahrplan). anteil über alle Tage, duenn = anteil unter 0,5 (Pünktlichkeit beruht dann auf einem kleinen Teil des Verkehrs), tage = [[Tag, Anteil | null, gezählte Fahrten]]. Fehlt unter 200 gezählten Fahrten.",
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "anteil",
+      "duenn",
+      "tage"
+     ],
+     "properties": {
+      "anteil": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "duenn": {
+       "type": "boolean"
+      },
+      "tage": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [
+         {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         },
+         {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         {
+          "type": "integer",
+          "minimum": 0
+         }
+        ]
+       }
+      }
+     }
     },
     "luecken": {
      "type": [
@@ -735,12 +781,12 @@
      }
     },
     "cities": {
-     "description": "Je Gemeinde die Werte nach fields; seit 1.9 als sechster fahrzeuge_fahrplan (Fahrten ohne Echtzeit), fahrzeuge zählt nur Fahrten im Echtzeit-Strom",
+     "description": "Je Gemeinde die Werte nach fields; seit 1.9 als sechster fahrzeuge_fahrplan (Fahrten ohne Echtzeit), fahrzeuge zählt nur Fahrten im Echtzeit-Strom; seit 1.21 als siebter (wenn vorhanden) der Anteil laufender Fahrten mit Echtzeit der letzten 8 Tage (echtzeit.anteil der Gemeinde-Datei)",
      "type": "object",
      "additionalProperties": {
       "type": "array",
       "minItems": 5,
-      "maxItems": 6,
+      "maxItems": 7,
       "items": {
        "type": "number"
       }

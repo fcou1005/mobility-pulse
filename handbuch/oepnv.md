@@ -172,6 +172,16 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   120.000 Abschnitte im Zwischenspeicher. In der Liste ab 15 Fahrten und 0,3 Min. je Fahrt.
 - Grenze: Meldet der Strom die Verspätung nur selten neu, landet der Zuwachs gesammelt auf dem Abschnitt der nächsten Meldung.
 
+## Echtzeit-Abdeckung (`lib/pulse-oepnv-rt.js`, seit 12.12.2026)
+
+- Pünktlichkeit und Ausfälle zählen nur Halte mit Echtzeit. Wie viel des Verkehrs das ist, misst der Anteil der laufenden Fahrten mit Echtzeit an
+  allen laufenden Fahrten (mit Echtzeit und nur nach Fahrplan), summiert über die Läufe je Tag, die letzten 8 Tage (Feld `echtzeit`, oepnv 1.21;
+  in `index.json` als siebter Wert je Stadt). Gezählt nur in Läufen mit geladenem Fahrplan, ab 200 gezählten Fahrten. Arbeitsliste Q-2.
+- Anzeige: „Fahrten mit Echtzeit“ nennt den Anteil, die Städteliste hat die Spalte „Echtzeit“; unter 50 % sagt die Antwort der Stadt, dass die
+  Werte nur für diesen Teil gelten. Der Wochenbericht trägt den Anteil der Woche (`gemeinden[AGS].oepnv.rt`, siebter Wert in `verlaufPt`) und
+  schreibt unter 50 % „Echtzeit gab es nur für 30,0 % der laufenden Fahrten; die Werte gelten für diesen Teil.“; der ÖPNV-Städtevergleich zeigt
+  ihn als Spalte. Stand 12.12.2026 (Momentaufnahme eines Laufs): Berlin 25 %, München 85 %, Stuttgart 67 %.
+
 ## Anschluss-Hotspots (`lib/pulse-oepnv-umstieg.js`, seit 12.12.2026)
 
 - Tafel „Anschluss-Hotspots“ im Reiter ÖPNV einer Stadt: Stationen, an denen Umstiege am häufigsten platzen, mit Anteil, Zahl der gezählten
@@ -180,6 +190,10 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 - Gezählt aus den Halten mit gemeldeter Verspätung seit dem letzten Lauf: je Station jedes Paar aus einem Halt der Linie A und einem späteren Halt
   einer anderen Linie B mit 2–10 Minuten geplanter Umstiegszeit; geplatzt, wenn nach beiden Verspätungen weniger als 1 Minute bleibt. Abklingend
   (Halbwertszeit 7 Tage) im Zwischenspeicher (`oepnv-umstieg.json.gz`), gezeigt ab 30 Umstiegen je Station, höchstens 10 (Feld `anschluss`).
+- Tageszeit (seit 12.12.2026, Q-3, `umsPeak`): Der Zwischenspeicher zählt die geplatzten Umstiege je Station zusätzlich je Drei-Stunden-Band der
+  geplanten Abfahrt der Anschlusslinie (Ortszeit). Spalte „vor allem“ der Tafel und Feld `spitze` (oepnv 1.21): ein Band, wenn dort mindestens
+  35 % der geplatzten liegen, sonst zwei benachbarte ab 50 % („6–12 Uhr“); „über den Tag“, wenn keins reicht; leer, solange weniger als 5
+  geplatzte mit Tageszeit gezählt sind (ältere Einträge des Zwischenspeichers haben noch keine).
 - Grenze: Jeder Halt zählt als Ankunft und Abfahrt; Richtung und Bahnsteig kennt der Strom hier nicht.
 
 ## Fahrplanwechsel (`lib/pulse-oepnv-fpw.js`, seit 12.12.2026)
@@ -199,6 +213,13 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   Trägt ein Verbund Fahrten erst später nach, erscheinen sie bis dahin als entfallen.
 - Halte für die Disposition (P-2): die bis zu 6 meistbedienten Halte der Linien, die entfallen oder um mindestens 20 % und 8 Fahrten je Werktag
   seltener fahren (Feld `halte`, oepnv 1.20).
+- Nachrechnen ab dem Wechsel (seit 12.12.2026, Q-1, `fpwRefresh`): Der Sammler merkt sich die Fahrten je Linie vor und nach dem Wechsel und rechnet
+  „nachher“ ab dem Wechseltag in jedem Lauf aus dem aktuellen Fahrplan neu, sobald dieser mindestens 2 Werktage ab dem Wechsel enthält. Linien mit
+  Echtzeit-Halten seit dem Wechsel gelten nicht als entfallen, auch wenn der Fahrplan für sie (noch) keine Fahrten nennt. Nennt die erste Fassung
+  eine Linie als entfallen, die doch fährt, steht sie im Feld `korrigiert` ([Linie, `echtzeit` | `fahrplan`]), die Tafel sagt „Anders als zuerst
+  gemeldet fahren weiter: …“, und der Feed meldet einmal je Gemeinde „Fahrplanwechsel in Berlin: 3 Linien fahren doch“ (Kennung
+  `fpw-korr:<AGS>:<Tag>`, bis 14 Tage nach dem Wechsel). Die Halte für die Disposition werden dann neu bestimmt. Anlass: Berlin meldete am
+  12.12.2026 U1, U3 und U4 ohne Fahrten nach dem 13.12. – vermutlich fehlten die Daten der BVG.
 - Wirkung auf Sharing: Fahrtbeginne der Gemeinde in den 7 Tagen ab dem Wechsel gegen die 7 Tage davor, geteilt durch dasselbe Verhältnis für ganz
   Deutschland (aus `events/daily-summary.json`), ab 7 Tagen danach; ohne Bereinigung von Wetter und Ferien (Weihnachtsferien beginnen kurz danach).
 

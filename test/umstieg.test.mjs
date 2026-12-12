@@ -18,5 +18,13 @@ UM.mergeUms(st, new Map([['A', new Map([['Uni', [40, 30, new Map([['7>8', 30]])]
 const D2 = UM.umsDoc(st, 'A', new Map([['Hbf', [48.78, 9.18]], ['Uni', [48.7, 9.1]]]));
 assert(D2.rows[0][0] === 'Uni' && D2.rows.length === 2, 'Zustand nach neuem Lauf neu je Gemeinde gelesen (Uni mit 75 % vorn)');
 
+// Tageszeit (12.12.2026, Q-3): Band der geplanten Abfahrt von B, Spitze aus einem oder zwei Bändern, [] wenn verteilt, null unter 5
+assert(JSON.stringify(D.rows[0][7]) === '[6,9]' && UM.umsPeak([0, 0, 2, 2, 0, 0, 0, 0]) === null && JSON.stringify(UM.umsPeak([0, 0, 2, 0, 0, 3, 3, 2])) === '[15,21]'
+  && JSON.stringify(UM.umsPeak([1, 1, 1, 1, 1, 1, 1, 1])) === '[]' && JSON.stringify(UM.umsPeak([0, 0, 9, 1, 0, 0, 0, 0])) === '[6,9]',
+  `Spitzenzeit je Station: ${JSON.stringify(D.rows[0][7])}`);
+{ const O = await import('../lib/pulse-ops-extern.js'), U = { rows: [['Hbf', 48.78, 9.18, 80, 24, 0.3, [], [6, 9]], ['Uni', 48.7, 9.1, 80, 24, 0.3, [], []]] };
+  const at = (h) => O.umsSpots(U, { hour: h, vehicles: [], spots: [] }).map((/** @type {any} */ s) => s.oepnv?.label || s.label).join();
+  assert(at(5) === 'Hbf,Uni' && at(9) === 'Uni' && at(null) === 'Hbf,Uni', `Disposition: Anschluss-Ziel ab einer Stunde vor der Spitze bis zu ihrem Ende (5 Uhr: ${at(5)}, 9 Uhr: ${at(9)})`); }
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

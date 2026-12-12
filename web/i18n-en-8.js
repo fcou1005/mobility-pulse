@@ -75,6 +75,7 @@ export default {
   "ops.wbHint": "spot {rank} {op} {now} instead of {prev} vehicles",
   "ops.labelFpw": "{name} (line runs less often since the timetable change)",
   "ops.labelUms": "{name} (connections missed in {p} %)",
+  "ops.labelUmsPeak": "{name} (connections missed in {p} %, mostly {a}–{b} h)",
   "ops.moreTargets": "More public transport targets: {names}.",
   "ops.noteOepnv": "Public transport: {name}",
   "ops.shiftPtDropped": "{n} jobs to disrupted public transport stations left out: the disruption is probably over by the start of the shift.",

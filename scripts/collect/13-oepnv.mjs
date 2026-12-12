@@ -23,6 +23,7 @@ import { wxLookup } from '../../lib/pulse-forecast-select.js';
 import { Readable, pipeline } from 'node:stream';
 import { StringDecoder } from 'node:string_decoder';
 import * as SV from '../../lib/pulse-schema.js';
+import * as RTC from '../../lib/pulse-oepnv-rt.js';
 import { gzipSync, gunzipSync, inflateRawSync, createInflateRaw } from 'node:zlib';
 
 export async function run(ctx) {
@@ -193,7 +194,7 @@ export async function run(ctx) {
         // Taktlücken je Haltestelle (11.12.2026, ÖPNV-9): Lücken aus dem Fahrplan, Sharing in der Lücke aus diesem Lauf
         const lueOf = await lueRun(ctx, { plan, ix, skip: einNat, now, sfx }).catch((e) => { log(`ÖPNV-Taktlücken: ${e.message}`); return () => null; });
         // Fahrplanwechsel-Vergleich (12.12.2026, N-3): neue, entfallene und geänderte Linien je Gemeinde, gemerkt über den Wechsel hinaus
-        const fpwOf = await fpwRun(ctx, { einC, day0: plan?.P?.day0 ?? null, skip: einNat, today, sfx, stops: plan ? (want) => EI.einStops(plan.P, ix, want, 6) : undefined }).catch((e) => { log(`ÖPNV-Fahrplanwechsel: ${e.message}`); return () => null; });
+        const fpwOf = await fpwRun(ctx, { einC, day0: plan?.P?.day0 ?? null, skip: einNat, today, sfx, stops: plan ? (want) => EI.einStops(plan.P, ix, want, 6) : undefined, seen: new Map([...abfCol.result()].map(([g, ev]) => [g, new Set(ev.map((/** @type {any[]} */ e) => e[0]).filter(Boolean))])) }).catch((e) => { log(`ÖPNV-Fahrplanwechsel: ${e.message}`); return () => null; });
         // Einschränkungen je Gemeinde vorab (12.12.2026, N-2): Halte der eingeschränkten Linien und des Ersatzverkehrs heute und morgen für die Disposition
         const einBy = new Map(); try { if (einC) { const want = new Map(); for (const [g, lines] of einC) { const e = EI.einschraenkungen(lines, plan.P.day0, today, einNat, calendar ? PG.typeOfFor(g, calendar) : undefined); if (!e) continue; einBy.set(g, e);
           for (const r of e.tage) if (r[0] <= T.dayOf(now + 86400e3) && (r[1] >= 0.05 || r[3] > 0)) { const w = want.get(g) || new Set(); for (const k of lines.keys()) { const nm = k.split('|')[0]; if (r[2].includes(nm) || (r[3] > 0 && EI.EIN.sev.test(nm))) w.add(k); } want.set(g, w); } }
@@ -214,15 +215,17 @@ export async function run(ctx) {
           const anschluss = tt('anschluss', () => UM.umsDoc(umsSt, ags, new Map(rows.map((/** @type {any[]} */ r) => [r[1], [r[2], r[3]]])))); if (anschluss) umsDocs++;
           const einschraenkungen = einBy.get(ags) ?? null; if (einschraenkungen?.rows.length || einschraenkungen?.sev.length) einN++; { const tg = (einschraenkungen?.tage || []).filter((/** @type {any[]} */ r) => r[0] <= tomorrowS); if (tg.length) einNext[ags] = tg; }
           const aN = tt('gebiet', () => CX.ptArea(hist.get(dNow), ags)); if (aN && aN.n[hNow] >= NZ.NETZ.minHourN) ptNow[ags] = { day: dNow, hour: hNow, n: aN.n[hNow], skip: aN.skip[hNow] || 0, late: aN.late[hNow] || 0, flag: aN.flag[hNow] ? 1 : 0 }; // Alarm: nur Haltestellen im Gebiet
+          const nPlan = trips.filter(r => r[7] === 'fahrplan').length; if (plan) RTC.rtAdd(st.rtCov ||= {}, ags, today, trips.length - nPlan, nPlan); const echtzeit = RTC.rtDoc(st.rtCov?.[ags]); // Q-2
           const lue = tt('luecken', () => lueOf(ags)), t2 = performance.now();
-          await writeFile(path.join(dir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, halfLifeDays: NZ.NETZ.halfLifeDays, days: Math.round(NZ.netzDays(st, now) * 100) / 100, stations: qs.length, fields: NZ.STATION_FIELDS, rows, hours, abfahrt: { eval: AB.abfSummary(st.abf.days[ags]), k: AB.ABF.k, stationExp: AB.ABF.stationExp }, ankunft, einschraenkungen, abschnitte, anschluss, luecken: lue, fahrplanwechsel: fpwOf(ags), lines: { fields: LN.LINE_FIELDS, rows: lr }, profile, jetzt: { windowH: LN.JETZT.windowH, minN: LN.JETZT.minN, fields: LN.JETZT_FIELDS, rows: hot.get(ags) || [] }, prognose, gebiet })));
+          await writeFile(path.join(dir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, license: ptLic, attribution: ptAttr, halfLifeDays: NZ.NETZ.halfLifeDays, days: Math.round(NZ.netzDays(st, now) * 100) / 100, stations: qs.length, fields: NZ.STATION_FIELDS, rows, hours, abfahrt: { eval: AB.abfSummary(st.abf.days[ags]), k: AB.ABF.k, stationExp: AB.ABF.stationExp }, ankunft, einschraenkungen, abschnitte, anschluss, luecken: lue, echtzeit, fahrplanwechsel: fpwOf(ags), lines: { fields: LN.LINE_FIELDS, rows: lr }, profile, jetzt: { windowH: LN.JETZT.windowH, minN: LN.JETZT.minN, fields: LN.JETZT_FIELDS, rows: hot.get(ags) || [] }, prognose, gebiet })));
           await writeFile(path.join(liveDir, `${ags}.json`), JSON.stringify(SV.withSchema('oepnv', { ags, at: now, feedAt: stats.ts ?? null, aheadMin: NZ.NETZ.aheadMin, license: ptLic, attribution: ptAttr, fields: NZ.LIVE_FIELDS, ...NZ.liveRows(trips, ix), ausfall: NZ.cancelDoc(pr.cancel.get(ags)) })));
           tm.schreiben = (tm.schreiben || 0) + performance.now() - t2;
           const td = hours.days.at(-1) === today ? hours.days.length - 1 : -1, sum = (a) => (td < 0 ? 0 : a[td].reduce((x, y) => x + y, 0));
-          const nPlan = trips.filter(r => r[7] === 'fahrplan').length; cities[ags] = [rows.length, sum(hours.n), sum(hours.skip), sum(hours.late), trips.length - nPlan, nPlan]; files++; vehicles += trips.length;
+          cities[ags] = [rows.length, sum(hours.n), sum(hours.skip), sum(hours.late), trips.length - nPlan, nPlan, ...(echtzeit ? [echtzeit.anteil] : [])]; files++; vehicles += trips.length;
         }
         log(`ÖPNV-Zeiten der Gemeinde-Schleife (s): ${Object.entries(tm).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)}`).join(', ')}`);
         log(`ÖPNV-Geschäftsgebiet: ${gebietN} Gemeinden mit bedienten Zellen (${st.gebiet?.days ?? 0} Tage), ${[...inArea.values()].filter(v => !v).length} von ${inArea.size} Halten dieser Gemeinden draußen`);
+        for (const g of Object.keys(st.rtCov || {})) if (!(st.rtCov[g]?.at(-1)?.[0] >= T.dayOf(now - RTC.RT.keepDays * 86400e3))) delete st.rtCov[g];
         st.abf.at = now; for (const g of Object.keys(st.abf.days)) if (!(st.abf.days[g]?.at(-1)?.[0] >= T.dayOf(now - AB.ABF.keepDays * 86400e3))) delete st.abf.days[g];
         log(`ÖPNV-Anschlüsse: ${umsN} Umstiegspaare eingerechnet, ${Object.keys(umsSt.k).length} Stationen im Zustand, ${umsDocs} Gemeinden mit Liste`);
         log(`ÖPNV-Abschnitte (wo Verspätung entsteht): ${segN} Abschnitts-Fahrten eingerechnet, ${Object.keys(segSt.k).length} Abschnitte im Zustand, ${segDocs} Gemeinden mit Liste`);

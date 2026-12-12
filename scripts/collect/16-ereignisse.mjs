@@ -305,7 +305,9 @@ export async function run(ctx) {
     markE('ops-flotte');
     // Umgebung für die Disposition: ÖPNV-Haltepunkte und Abstellflächen aus OpenStreetMap, je Gemeinde.
     // Wenige Gemeinden je Lauf (größte Flotten zuerst), gültig 7 Tage plus Streuung je Gemeinde – der Browser muss Overpass dann nicht selbst fragen.
-    if (process.env.SKIP_CONTEXT !== '1') {
+    // Im Hintergrund (12.12.2026, P-5/Q-4 der Arbeitsliste): Overpass brauchte bis 34 s je Lauf und hielt die übrigen Phasen auf; die Phase
+    // „abschluss“ wartet auf ctx.contextP, bevor der Lauf endet. Nur Dateien unter context/, keine spätere Phase liest sie.
+    if (process.env.SKIP_CONTEXT !== '1') ctx.contextP = (async () => {
       const dir = path.join(DATA, 'context'); await mkdir(dir, { recursive: true });
       const idxFile = path.join(dir, 'index.json');
       const cidx = existsSync(idxFile) ? JSON.parse(await readFile(idxFile, 'utf8')) : { munis: {} };
@@ -341,7 +343,7 @@ export async function run(ctx) {
         log(`Umgebung ${ags}: ${parking.length} Abstellflächen, ${transit.length} Haltepunkte (${(doc.length / 1e3).toFixed(0)} kB, ${new URL(ep).host}, ${sec} s)`);
       }
       await writeFile(idxFile, JSON.stringify(cidx));
-    }
+    })().catch((e) => log(`Umgebung: ${/** @type {any} */ (e)?.message || e}`));
     markE('umgebung');
     // Standzeit-Klassen (T.IDLE_BUCKETS, ab 02.11.2026 mit „> 72 h“): groups[k] = [je Klasse, Summe], censored[k] = je Klasse Mindestwerte (seit
     // trackStart unbewegt, Z6); Quellen mit unbrauchbarer Standzeit (Z5) fehlen (unusable)

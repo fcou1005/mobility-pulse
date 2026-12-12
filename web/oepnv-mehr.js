@@ -79,10 +79,10 @@ export function bindSegs(ctx, el, doc, show) {
 export function umsPanel(ctx, doc, name) {
   const U = doc?.anschluss; if (!U) return '';
   const f = ctx.fmt, pc = (/** @type {number} */ x) => `${f(Math.round(x * 1000) / 10, 1)} %`, [P, X] = U.gesamt;
-  const rows = U.rows.map((/** @type {any[]} */ r) => `<tr><td>${ctx.esc(r[0])}</td><td class="n">${pc(r[5])}</td><td class="n">${f(r[3])}</td><td>${ctx.esc((r[6] || []).map((/** @type {string} */ l) => l.replace('>', ' → ')).join(', '))}</td></tr>`).join('');
+  const rows = U.rows.map((/** @type {any[]} */ r) => `<tr><td>${ctx.esc(r[0])}</td><td class="n">${pc(r[5])}</td><td class="n">${f(r[3])}</td><td>${ctx.esc((r[6] || []).map((/** @type {string} */ l) => l.replace('>', ' → ')).join(', '))}</td><td>${r[7]?.length ? t('pt.umsPeakTxt', { a: r[7][0], b: r[7][1] }) : r[7] ? t('pt.umsPeakNone') : '–'}</td></tr>`).join('');
   return `<div class="panel" id="pt-ums-panel"><div class="panel-head"><div><h2>${t('pt.umsTitle', { name })}</h2><div class="sub">${t('pt.umsSub', { a: U.minPlan, b: U.maxPlan, l: U.minLeft })}</div></div></div>
     <p>${t('pt.umsSum', { p: pc(P ? X / P : 0), n: f(P) })} <button class="chip" type="button" id="pt-ums-map">${t('pt.umsMap')}</button></p>
-    <div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.umsTitle', { name }))}"><table><thead><tr><th>${t('pt.colStation')}</th><th class="n">${t('pt.umsShare')}</th><th class="n">${t('pt.umsPairs')}</th><th>${t('pt.umsLines')}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.umsTitle', { name }))}"><table><thead><tr><th>${t('pt.colStation')}</th><th class="n">${t('pt.umsShare')}</th><th class="n">${t('pt.umsPairs')}</th><th>${t('pt.umsLines')}</th><th>${t('pt.umsPeak')}</th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="muted small">${t('pt.umsNote', { n: f(U.minPairs) })}</p></div>`;
 }
 /** Knopf „Auf der Karte“ @param {HTMLElement} el @param {any} doc @param {(rows: any[][]) => boolean} show */
@@ -96,7 +96,7 @@ export function fpwPanel(ctx, doc, name) {
     : t('pt.fpwShareLater', { d: dd(new Date(Date.parse(`${W.tag}T12:00:00Z`) + 7 * 864e5).toISOString().slice(0, 10)) });
   const rows = W.rows.map((/** @type {any[]} */ r) => `<tr><td>${ctx.esc(r[0])}</td><td>${ctx.esc(artTxt(r[1]))}</td><td class="n">${r[2] ? f(r[2]) : '–'}</td><td class="n">${r[3] ? f(r[3]) : '–'}</td><td class="n">${!r[2] ? t('pt.fpwNew') : !r[3] ? t('pt.fpwGone') : pc(r[2], r[3])}</td></tr>`).join('');
   return `<div class="panel" id="pt-fpw-panel"><div class="panel-head"><div><h2>${t('pt.fpwTitle', { name, d: dd(W.tag) })}</h2><div class="sub">${t('pt.fpwSub', { b: W.vorher.map(dd).join(', '), a: f(W.nachher.length) })}</div></div></div>
-    <p>${t('pt.fpwSum', { a: f(a), b: f(b), p: pc(b, a), n: f(W.neu), g: f(W.weg) })} ${sh}</p>
+    <p>${t('pt.fpwSum', { a: f(a), b: f(b), p: pc(b, a), n: f(W.neu), g: f(W.weg) })} ${sh}${W.korrigiert?.length ? ` ${t('pt.fpwKorr', { l: ctx.esc(W.korrigiert.map((/** @type {any[]} */ k) => `${k[0]} (${t(k[1] === 'echtzeit' ? 'pt.fpwKorrRt' : 'pt.fpwKorrPlan')})`).join(', ')) })}` : ''}</p>
     ${rows ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.fpwTitle', { name, d: dd(W.tag) }))}"><table><thead><tr><th>${t('pt.colLine')}</th><th>${t('pt.fpwArt')}</th><th class="n">${t('pt.fpwBefore')}</th><th class="n">${t('pt.fpwAfter')}</th><th class="n">${t('pt.fpwChange')}</th></tr></thead><tbody>${rows}</tbody></table></div>${W.more ? `<p class="muted small">${t('pt.fpwMore', { n: f(W.more) })}</p>` : ''}` : `<p class="small">${t('pt.fpwNone')}</p>`}</div>`;
 }
 /** Taktlücken (11.12.2026, ÖPNV-9): dicht bediente Haltestellen mit über 30 Min. ohne Abfahrt, Sharing in der Lücke; Karte „Lückenfüller“ @param {any} ctx @param {any} doc @param {string} name */
