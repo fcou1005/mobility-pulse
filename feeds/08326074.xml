@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08326074.xml</id>
+  <title>Mobility Pulse – Villingen-Schwenningen</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T12:17:01Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08326074.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08326074:-:1797077821406</id>
+    <title>Unwetter in Villingen-Schwenningen: GLÄTTE ab Sa., 18:00</title>
+    <updated>2026-12-12T12:17:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 18:00 bis So., 06:00 (Stufe 1 von 4). Im Stadtgebiet stehen 388 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08326074:-:1797036282913</id>
+    <title>Unwetter in Villingen-Schwenningen: GLÄTTE ab Sa., 01:30</title>
+    <updated>2026-12-12T00:44:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 01:30 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 341 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:08326074:2026-12-13</id>
+    <title>Fahrplanwechsel in Villingen-Schwenningen: Linien 3 entfallen</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.644 statt 1.729 Fahrten (−5 %). Entfallen: 16, 117, S1. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08326074:-:1796991296411</id>
+    <title>Unwetter in Villingen-Schwenningen: GLÄTTE ab Fr., 20:00</title>
+    <updated>2026-12-11T12:14:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 20:00 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 351 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08326074:-:1796987273998</id>
+    <title>Unwetter in Villingen-Schwenningen: GLÄTTE ab Fr., 15:00</title>
+    <updated>2026-12-11T11:07:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 15:00 bis Fr., 20:00 (Stufe 1 von 4). Im Stadtgebiet stehen 351 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08326074:-:1796975321187</id>
+    <title>Unwetter in Villingen-Schwenningen: GLÄTTE ab Fr., 05:00</title>
+    <updated>2026-12-11T07:48:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 05:00 bis Fr., 12:00 (Stufe 1 von 4). Im Stadtgebiet stehen 372 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796889065666</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-12-10T07:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">353 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+352).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796887732310</id>
+    <title>Zeus: Flotte geschrumpft in Villingen-Schwenningen</title>
+    <updated>2026-12-10T07:28:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 354 Fahrzeuge im Feed seit dem vorigen Lauf (−353).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796741851270</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-12-08T14:57:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">327 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+326).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796740454703</id>
+    <title>Zeus: Flotte geschrumpft in Villingen-Schwenningen</title>
+    <updated>2026-12-08T14:34:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 324 Fahrzeuge im Feed seit dem vorigen Lauf (−323).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796739096639</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-12-08T14:11:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">324 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+323).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796736264481</id>
+    <title>Zeus: Flotte geschrumpft in Villingen-Schwenningen</title>
+    <updated>2026-12-08T13:24:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 325 Fahrzeuge im Feed seit dem vorigen Lauf (−324).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796735000587</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-12-08T13:03:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">325 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+323).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796730679871</id>
+    <title>Zeus: Flotte geschrumpft in Villingen-Schwenningen</title>
+    <updated>2026-12-08T11:51:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 328 Fahrzeuge im Feed seit dem vorigen Lauf (−326).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796725677684</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-12-08T10:27:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">335 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+333).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796722949540</id>
+    <title>Zeus: Flotte geschrumpft in Villingen-Schwenningen</title>
+    <updated>2026-12-08T09:42:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 336 Fahrzeuge im Feed seit dem vorigen Lauf (−334).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796721618242</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-12-08T09:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">336 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+334).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1796718894927</id>
+    <title>Zeus: Flotte geschrumpft in Villingen-Schwenningen</title>
+    <updated>2026-12-08T08:34:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 348 Fahrzeuge im Feed seit dem vorigen Lauf (−346).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1795473475859</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-11-23T22:37:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">174 statt 105 Fahrzeuge im Feed seit dem vorigen Lauf (+69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1795472230862</id>
+    <title>Zeus: Flotte gewachsen in Villingen-Schwenningen</title>
+    <updated>2026-11-23T22:17:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">105 statt 63 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08326074:Zeus:1795468452369</id>
+    <title>Zeus: Flotte geschrumpft in Villingen-Schwenningen</title>
+    <updated>2026-11-23T21:14:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326074#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">12 statt 276 Fahrzeuge im Feed seit dem vorigen Lauf (−264).</summary>
+  </entry>
+</feed>

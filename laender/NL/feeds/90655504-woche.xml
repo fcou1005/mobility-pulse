@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90655504-woche.xml</id>
+  <title>Mobility Pulse – Gorinchem: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-07T23:54:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90655504-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90655504:2026-W49</id>
+    <title>Wochenbericht Gorinchem, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 400; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,3).
+Anbieter: Donkey Republic 291, NS OV Fiets 109.
+Alarme: 2 (Flotte 2).</summary>
+  </entry>
+</feed>

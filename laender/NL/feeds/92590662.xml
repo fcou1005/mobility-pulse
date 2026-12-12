@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92590662.xml</id>
+  <title>Mobility Pulse – Tilburg</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T16:31:31Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92590662.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92590662:-:1797093091061</id>
+    <title>Nachfrage in Tilburg deutlich unter Plan (−42 %)</title>
+    <updated>2026-12-12T16:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 176 Fahrtbeginne statt geplant 303 (−42 %, 16 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:92590662:2026-12-13</id>
+    <title>Fahrplanwechsel in Tilburg: Linien 11 neu, 12 entfallen, 3 seltener, 4 häufiger</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.855 statt 1.878 Fahrten (−1 %). Neu: 330, S66, 532, S64 und 7 weitere. Entfallen: Intercity, Sprinter, 301, 8 und 8 weitere. Seltener: 4 (123 → 74), 7 (108 → 76), 5 (101 → 74). Häufiger: 2 (123 → 232), 3 (78 → 121), 1 (121 → 158), 6 (70 → 103). Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele. Grundlage ist der heute veröffentlichte Fahrplan. Wenn so viele Linien entfallen (hier 12), hat oft ein Verbund den neuen Fahrplan noch nicht vollständig gemeldet.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92590662:-:1796757279756</id>
+    <title>Nachfrage in Tilburg deutlich unter Plan (−49 %)</title>
+    <updated>2026-12-08T19:14:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 157 Fahrtbeginne statt geplant 310 (−49 %, 19 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92590662:-:1796584331349</id>
+    <title>Nachfrage in Tilburg deutlich unter Plan (−51 %)</title>
+    <updated>2026-12-06T19:12:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 154 Fahrtbeginne statt geplant 313 (−51 %, 20 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92590662:NS%20OV%20Fiets:1796311454843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Tilburg</title>
+    <updated>2026-12-03T15:24:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">175 statt 132 Fahrzeuge im Feed seit dem vorigen Lauf (+43).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92590662:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Tilburg</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">240 statt 183 Fahrzeuge im Feed seit dem vorigen Lauf (+57).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92590662:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Tilburg</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">171 statt 129 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92590662:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Tilburg</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">301 statt 214 Fahrzeuge im Feed seit dem vorigen Lauf (+87).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92590662:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Tilburg</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">264 statt 200 Fahrzeuge im Feed seit dem vorigen Lauf (+64).</summary>
+  </entry>
+</feed>

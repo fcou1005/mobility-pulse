@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/09179142.xml</id>
+  <title>Mobility Pulse – Olching</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:44:42Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/09179142.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09179142#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:09179142:-:1797036282913</id>
+    <title>Unwetter in Olching: GLÄTTE ab Sa., 01:30</title>
+    <updated>2026-12-12T00:44:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09179142#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 01:30 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 57 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:09179142:2026-12-13</id>
+    <title>Fahrplanwechsel in Olching: Linien 8 entfallen</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09179142#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 153 statt 744 Fahrten (−79 %). Entfallen: 843, 835, X800, 860 und 4 weitere. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele. Grundlage ist der heute veröffentlichte Fahrplan. Wenn so viele Linien entfallen (hier 8), hat oft ein Verbund den neuen Fahrplan noch nicht vollständig gemeldet.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:09179142:-:1796999545907</id>
+    <title>Unwetter in Olching: GLÄTTE ab Fr., 15:00</title>
+    <updated>2026-12-11T14:32:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09179142#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 15:00 bis Fr., 20:00 (Stufe 1 von 4). Im Stadtgebiet stehen 55 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:09179142:-:1796999545907</id>
+    <title>Unwetter in Olching: GLÄTTE ab Fr., 20:00</title>
+    <updated>2026-12-11T14:32:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09179142#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 20:00 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 55 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+</feed>

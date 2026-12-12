@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91746903-op-velect-in.xml</id>
+  <title>Mobility Pulse – Marck: Velect&apos;in</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-10T20:08:09Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91746903-op-velect-in.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91746903&amp;op=Velect&apos;in#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:91746903:Velect&apos;in:1796933289449</id>
+    <title>Velect&apos;in: Feed eingefroren</title>
+    <updated>2026-12-10T20:08:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91746903&amp;op=Velect&apos;in#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle calais liefert seit 24 Stunden dieselben 38 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 5 weitere Gemeinden (1 Feeds) – Störung bei Velect&apos;in, nicht nur hier.</summary>
+  </entry>
+</feed>

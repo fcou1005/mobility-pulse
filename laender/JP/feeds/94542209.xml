@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94542209.xml</id>
+  <title>Mobility Pulse – Kunitachi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-09T14:20:00Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94542209.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94542209#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:94542209:-:1796826000998</id>
+    <title>Nachfrage in Kunitachi deutlich unter Plan (−52 %)</title>
+    <updated>2026-12-09T14:20:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94542209#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 144 Fahrtbeginne statt geplant 303 (−52 %, 23 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94542209:HELLO%20CYCLING:1796814379306</id>
+    <title>HELLO CYCLING: Flotte gewachsen in Kunitachi</title>
+    <updated>2026-12-09T11:06:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94542209#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">215 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+215).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94542209:HELLO%20CYCLING:1796813100410</id>
+    <title>HELLO CYCLING: Flotte geschrumpft in Kunitachi</title>
+    <updated>2026-12-09T10:45:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94542209#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 219 Fahrzeuge im Feed seit dem vorigen Lauf (−219).</summary>
+  </entry>
+</feed>

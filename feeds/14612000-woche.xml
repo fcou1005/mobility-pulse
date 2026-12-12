@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/14612000-woche.xml</id>
+  <title>Mobility Pulse – Dresden: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-07T23:52:36Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/14612000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14612000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:14612000:2026-W49</id>
+    <title>Wochenbericht Dresden, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14612000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 36.376 (±0 %); je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 1,7).
+Anbieter: nextbike 25.116 (±0 %), Lime 11.260 (+2 %).
+Alarme: 1 (ÖPNV 1).
+Diese Woche: 6 Termine, die größten: Dynamo Dresden – Energie Cottbus (Rudolf-Harbig-Stadion, Sa., 20:30) – dort zuletzt ×5 Fahrtbeginne im Umkreis.</summary>
+  </entry>
+</feed>

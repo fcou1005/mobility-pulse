@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90536237-op-getaround.xml</id>
+  <title>Mobility Pulse – La Garenne-Colombes: Getaround</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T07:24:29Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90536237-op-getaround.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1797060269898</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-12T07:24:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_aubervilliers); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1797060269898</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-12T07:24:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_argenteuil); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1797060269898</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-12T07:24:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_saint-denis); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1797060269898</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-12T07:24:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_sartrouville); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796892795637</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-10T08:53:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_courbevoie); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796892795637</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-10T08:53:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_rueil-malmaison); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796809180391</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-09T09:39:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_paris); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796725678592</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-08T10:27:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_boulogne-billancourt); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796725678592</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-08T10:27:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_rueil-malmaison); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796641860419</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-07T11:11:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_sarcelles); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_aubervilliers); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_boulogne-billancourt); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_clichy); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_colombes); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_issy-les-moulineaux); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_courbevoie); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_levallois-perret); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_neuilly-sur-seine); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_paris); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796308680627</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:38:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_saint-denis); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:90536237:Getaround:1796225531402</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-02T15:32:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90536237&amp;op=Getaround#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_aubervilliers); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

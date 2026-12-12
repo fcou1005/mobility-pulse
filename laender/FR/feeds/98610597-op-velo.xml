@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98610597-op-velo.xml</id>
+  <title>Mobility Pulse – Blagnac: VélÔ</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-07T23:52:38Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98610597-op-velo.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98610597&amp;op=V%C3%A9l%C3%94#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98610597:V%C3%A9l%C3%94:2026-W49</id>
+    <title>VélÔ in Blagnac, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98610597&amp;op=V%C3%A9l%C3%94#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.586, Anteil 100 % aller Fahrten in Blagnac (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98610597:V%C3%A9l%C3%94:1796402389320</id>
+    <title>VélÔ: Flotte gewachsen in Blagnac</title>
+    <updated>2026-12-04T16:39:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98610597&amp;op=V%C3%A9l%C3%94#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">84 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+84).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98610597:V%C3%A9l%C3%94:1796401118486</id>
+    <title>VélÔ: Flotte geschrumpft in Blagnac</title>
+    <updated>2026-12-04T16:18:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98610597&amp;op=V%C3%A9l%C3%94#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 85 Fahrzeuge im Feed seit dem vorigen Lauf (−85).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98610597:V%C3%A9l%C3%94:1796224241408</id>
+    <title>VélÔ: Flotte gewachsen in Blagnac</title>
+    <updated>2026-12-02T15:10:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98610597&amp;op=V%C3%A9l%C3%94#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">114 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+114).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98610597:V%C3%A9l%C3%94:1796222935325</id>
+    <title>VélÔ: Flotte geschrumpft in Blagnac</title>
+    <updated>2026-12-02T14:48:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98610597&amp;op=V%C3%A9l%C3%94#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (−123).</summary>
+  </entry>
+</feed>

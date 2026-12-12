@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99063459.xml</id>
+  <title>Mobility Pulse – Porsgrunn</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-09T08:15:56Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99063459.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99063459#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99063459:-:1796804156352</id>
+    <title>ÖPNV in Porsgrunn gestört</title>
+    <updated>2026-12-09T08:15:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99063459#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 8 und 9 Uhr fielen 0 % der 282 Halte mit Echtzeit aus, 65 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 228 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99063459:-:1796745712288</id>
+    <title>ÖPNV in Porsgrunn gestört</title>
+    <updated>2026-12-08T16:01:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99063459#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 254 Halte mit Echtzeit aus, 50 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 232 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99063459:-:1796509723410</id>
+    <title>Nachfrage in Porsgrunn deutlich unter Plan (−54 %)</title>
+    <updated>2026-12-05T22:28:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99063459#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 143 Fahrtbeginne statt geplant 311 (−54 %, 22 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+</feed>

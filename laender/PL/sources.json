@@ -1,0 +1,1116 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-12T15:07:15.297Z",
+ "count": 52,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "citybikes_bikeu-bra",
+   "name": "Bydgoski rower aglomeracyjny",
+   "location": "Bydgoszcz",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bikeu-bra",
+   "gbfsHref": null,
+   "company": [
+    "Bike U Sp. z o.o."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 53.12193,
+   "lon": 18.00038,
+   "operator": "Bydgoski rower aglomeracyjny"
+  },
+  {
+   "id": "citybikes_chromek",
+   "name": "CHROMEK",
+   "location": "Chodzież",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/chromek",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.992356972,
+   "lon": 16.926923576,
+   "operator": "CHROMEK"
+  },
+  {
+   "id": "dott-oswiecim",
+   "name": "Dott Oświęcim",
+   "location": "Oświęcim",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/oswiecim/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-wołomin",
+   "name": "Dott Wołomin",
+   "location": "Wołomin",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/wo%C5%82omin/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_krotower",
+   "name": "KROTOWER",
+   "location": "Krotoszyn",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/krotower",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.695079658,
+   "lon": 17.441078438,
+   "operator": "KROTOWER"
+  },
+  {
+   "id": "inurba-gdansk",
+   "name": "MEVO",
+   "location": "Gdansk",
+   "api": "gbfs",
+   "url": "https://gbfs.urbansharing.com/rowermevo.pl/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://rowermevo.pl/",
+   "operator": "MEVO",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ap",
+   "name": "System Rowerów Miejskich w Pszczynie",
+   "location": "Pszczyna",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ap/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.pszczynskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_bp",
+   "name": "BIKER Białystok",
+   "location": "Białystok",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_bp/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bikerbialystok.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_cw",
+   "name": "Chełmski Rower",
+   "location": "Chełmski",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cw/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://chelmskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_fp",
+   "name": "Wolsztyński Rower Miejski",
+   "location": "Wolsztyn",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_fp/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.rower.wolsztyn.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_gp",
+   "name": "GRM Grodzisk Poland",
+   "location": "Grodzisk",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_gp/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.rowerygrodzisk.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_kr",
+   "name": "Kołobrzeski Rower Nextbike",
+   "location": "Kołobrzeg",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_kr/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://kolobrzeskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_oa",
+   "name": "ŁoKeR - Łomża",
+   "location": "Łomża",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_oa/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://lomzarower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_oe",
+   "name": "Mławskie Rowery Miejskie",
+   "location": "Mława",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_oe/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mlawskirower.pl/pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_or",
+   "name": "Pruszkowski Rower Miejski",
+   "location": "Pruszków",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_or/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.pruszkowskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_os",
+   "name": "Otwocki Rower Miejski",
+   "location": "Otwock",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_os/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://otwockirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_pg",
+   "name": "System Roweru Gminnego",
+   "location": "Pielgrzymka",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_pg/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://rowery.pielgrzymka.biz/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_pi",
+   "name": "Piaseczyński Rower Miejski",
+   "location": "Piaseczno",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_pi/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.piaseczynskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_pj",
+   "name": "JasKółka",
+   "location": "Jastrzębie-Zdrój",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_pj/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.rower.jastrzebie.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_pl",
+   "name": "WRM nextbike Poland",
+   "location": "Wrocław",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_pl/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.wroclawskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_pm",
+   "name": "Zielonogórski Rower Miejski",
+   "location": "Zielona Góra",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_pm/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zielonogorskirowermiejski.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_pn",
+   "name": "Koniński Rower Miejski Poland",
+   "location": "Konin",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_pn/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://koninskirower.pl",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ps",
+   "name": "Koszaliński Rower Miejski Poland",
+   "location": "Koszalin",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ps/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://koszalinskirowermiejski.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_py",
+   "name": "Tychowski Rower Miejski",
+   "location": "Tychowo",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_py/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.tychowskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_rq",
+   "name": "Rower Powiatowy Sokołów Podlaski",
+   "location": "Sokołów Podlaski",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_rq/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://powiatowyrower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tn",
+   "name": "Tarnowski Rower Miejski",
+   "location": "Tarnów",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tn/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://rower.tarnow.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_tr",
+   "name": "Toruński Rower Miejski",
+   "location": "Toruń",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_tr/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://torunskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_vw",
+   "name": "VETURILO 3.0",
+   "location": "Poland",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_vw/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.veturilo.waw.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_wf",
+   "name": "Włower - Włocławski Rower Miejski",
+   "location": "Włocławek",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_wf/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.wlower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_zy",
+   "name": "Żyrardowski Rower Miejski",
+   "location": "Żyrardów",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zy/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zyrardowskirower.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_zz",
+   "name": "METROROWER",
+   "location": "Tychy, PL",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_zz/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://metrorower.transportgzm.pl/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_ostro-bike",
+   "name": "ostro.bike",
+   "location": "Ostrołęka",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ostro-bike",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 53.080390797,
+   "lon": 21.587760143,
+   "operator": "ostro.bike"
+  },
+  {
+   "id": "citybikes_roovee-pniewy",
+   "name": "Pniewy",
+   "location": "Pniewy",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-pniewy",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.510388844,
+   "lon": 16.261345768,
+   "operator": "Pniewy"
+  },
+  {
+   "id": "citybikes_prm-szprychy",
+   "name": "PRM Szprychy",
+   "location": "Polkowice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/prm-szprychy",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.502710002,
+   "lon": 16.063157801,
+   "operator": "PRM Szprychy"
+  },
+  {
+   "id": "citybikes_roovee-ciechanow",
+   "name": "Roovee",
+   "location": "Ciechanów",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-ciechanow",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.86992476,
+   "lon": 20.617345352,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-czeladz",
+   "name": "Roovee",
+   "location": "Czeladź",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-czeladz",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.31445755,
+   "lon": 19.077203902,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-gniezno",
+   "name": "Roovee",
+   "location": "Gniezno",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-gniezno",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.527823832,
+   "lon": 17.601563168,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-kielce",
+   "name": "Roovee",
+   "location": "Kielce",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-kielce",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.860978658,
+   "lon": 20.608948314,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-naklo-nad-notecia",
+   "name": "Roovee",
+   "location": "Nakło nad Notecią",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-naklo-nad-notecia",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 53.140674703,
+   "lon": 17.60146548,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-olesnica",
+   "name": "Roovee",
+   "location": "Oleśnica",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-olesnica",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.206325602,
+   "lon": 17.383480081,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-plock",
+   "name": "Roovee",
+   "location": "Płock",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-plock",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.525296616,
+   "lon": 19.760503197,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-pultusk",
+   "name": "Roovee",
+   "location": "Pułtusk",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-pultusk",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.706523832,
+   "lon": 21.082556221,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-rawicz",
+   "name": "Roovee",
+   "location": "Rawicz",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-rawicz",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.609308994,
+   "lon": 16.951024748,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-skarzysko-kamienna",
+   "name": "Roovee",
+   "location": "Skarżysko-Kamienna",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-skarzysko-kamienna",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.119959411,
+   "lon": 20.858462632,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-stalowa-wola",
+   "name": "Roovee",
+   "location": "Stalowa Wola",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-stalowa-wola",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.561969276,
+   "lon": 22.030243226,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-starachowice",
+   "name": "Roovee",
+   "location": "Starachowice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-starachowice",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.040186137,
+   "lon": 21.079107833,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-suwalki",
+   "name": "Roovee",
+   "location": "Suwałki",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-suwalki",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 54.099941497,
+   "lon": 22.931711608,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_roovee-szczecin",
+   "name": "Roovee",
+   "location": "Szczecin",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-szczecin",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 53.428473692,
+   "lon": 14.540275071,
+   "operator": "Roovee"
+  },
+  {
+   "id": "citybikes_sremski-rower-miejski",
+   "name": "Śremski Rower Miejski",
+   "location": "Śrem",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/sremski-rower-miejski",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.086502492,
+   "lon": 17.020360879,
+   "operator": "ski Rower Miejski"
+  },
+  {
+   "id": "citybikes_torvelo",
+   "name": "Torvelo",
+   "location": "Toruń",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/torvelo",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 53.0138,
+   "lon": 18.5984,
+   "operator": "Torvelo"
+  },
+  {
+   "id": "citybikes_roovee-wrm-wagrowiec",
+   "name": "WRM",
+   "location": "Wągrowiec",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/roovee-wrm-wagrowiec",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.809527618,
+   "lon": 17.202642676,
+   "operator": "WRM"
+  },
+  {
+   "id": "citybikes_zarskie-rowery",
+   "name": "Żarskie Rowery",
+   "location": "Żary",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/zarskie-rowery",
+   "gbfsHref": null,
+   "company": [
+    "ROOVEE S.A."
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.626511425,
+   "lon": 15.150176567,
+   "operator": "Żarskie Rowery"
+  }
+ ]
+}

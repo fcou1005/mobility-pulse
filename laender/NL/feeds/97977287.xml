@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97977287.xml</id>
+  <title>Mobility Pulse – Haarlemmermeer</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:25:22Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97977287.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:97977287:2026-12-13</id>
+    <title>Fahrplanwechsel in Haarlemmermeer: Linien 10 neu, 4 entfallen, 1 seltener</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 5.162 statt 5.365 Fahrten (−4 %). Neu: S81, S43, S48, S41 und 6 weitere. Entfallen: Sprinter, Intercity, 22, N80. Seltener: Intercity direct (109 → 4). Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97977287:NS%20OV%20Fiets:1796806663768</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T08:57:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97977287:NS%20OV%20Fiets:1796713852343</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T07:10:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97977287:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Haarlemmermeer</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+</feed>

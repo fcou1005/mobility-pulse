@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98195256-demand.xml</id>
+  <title>Mobility Pulse – Valladolid: Nachfrage weicht ab</title>
+  <subtitle>Alarme zum Thema Nachfrage weicht ab aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-09T14:20:46Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98195256-demand.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98195256#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:98195256:-:1796826046531</id>
+    <title>Nachfrage in Valladolid deutlich über Plan (+46 %)</title>
+    <updated>2026-12-09T14:20:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98195256#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.120 Fahrtbeginne statt geplant 765 (+46 %, 15 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:98195256:-:1796655886047</id>
+    <title>Nachfrage in Valladolid deutlich unter Plan (−45 %)</title>
+    <updated>2026-12-07T15:04:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98195256#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 748 Fahrtbeginne statt geplant 1.348 (−45 %, 15 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:98195256:-:1796371859043</id>
+    <title>Nachfrage in Valladolid deutlich über Plan (+61 %)</title>
+    <updated>2026-12-04T08:10:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98195256#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 666 Fahrtbeginne statt geplant 413 (+61 %, 8 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+</feed>

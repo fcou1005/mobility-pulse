@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97322336-op-beryl.xml</id>
+  <title>Mobility Pulse – Bournemouth, Christchurch and Poole: Beryl</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T05:20:21Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97322336-op-beryl.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1797052821265</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-12T05:20:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.162 statt 494 Fahrzeuge im Feed seit dem vorigen Lauf (+668).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1797027213504</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-11T22:13:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">705 statt 1.161 Fahrzeuge im Feed seit dem vorigen Lauf (−456).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796966161343</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-11T05:16:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.139 statt 494 Fahrzeuge im Feed seit dem vorigen Lauf (+645).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796941022137</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-10T22:17:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">488 statt 1.143 Fahrzeuge im Feed seit dem vorigen Lauf (−655).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796880496918</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-10T05:28:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.160 statt 495 Fahrzeuge im Feed seit dem vorigen Lauf (+665).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796855220375</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-09T22:27:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">496 statt 1.156 Fahrzeuge im Feed seit dem vorigen Lauf (−660).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796794035585</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-09T05:27:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.126 statt 467 Fahrzeuge im Feed seit dem vorigen Lauf (+659).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796768752053</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-08T22:25:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">475 statt 1.137 Fahrzeuge im Feed seit dem vorigen Lauf (−662).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796707561018</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-08T05:26:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.136 statt 475 Fahrzeuge im Feed seit dem vorigen Lauf (+661).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796687615675</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-07T23:53:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">472 statt 1.133 Fahrzeuge im Feed seit dem vorigen Lauf (−661).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97322336:Beryl:2026-W49</id>
+    <title>Beryl in Bournemouth, Christchurch and Poole, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 13.196, Anteil 100 % aller Fahrten in Bournemouth, Christchurch and Poole (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796621653953</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-07T05:34:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.142 statt 870 Fahrzeuge im Feed seit dem vorigen Lauf (+272).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796620379956</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-07T05:12:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">870 statt 476 Fahrzeuge im Feed seit dem vorigen Lauf (+394).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796595616048</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-06T22:20:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">474 statt 1.141 Fahrzeuge im Feed seit dem vorigen Lauf (−667).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796534609654</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-06T05:23:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.147 statt 496 Fahrzeuge im Feed seit dem vorigen Lauf (+651).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796509708528</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-05T22:28:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">497 statt 1.138 Fahrzeuge im Feed seit dem vorigen Lauf (−641).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796448449096</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-05T05:27:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.168 statt 511 Fahrzeuge im Feed seit dem vorigen Lauf (+657).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796423294768</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-04T22:28:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">521 statt 1.165 Fahrzeuge im Feed seit dem vorigen Lauf (−644).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796361433433</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-04T05:17:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.199 statt 507 Fahrzeuge im Feed seit dem vorigen Lauf (+692).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796336393962</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-03T22:19:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">518 statt 1.199 Fahrzeuge im Feed seit dem vorigen Lauf (−681).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796276092746</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-03T05:34:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.218 statt 900 Fahrzeuge im Feed seit dem vorigen Lauf (+318).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796274800884</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-03T05:13:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">900 statt 524 Fahrzeuge im Feed seit dem vorigen Lauf (+376).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796249785805</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-02T22:16:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">527 statt 1.221 Fahrzeuge im Feed seit dem vorigen Lauf (−694).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796189383377</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-02T05:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.205 statt 518 Fahrzeuge im Feed seit dem vorigen Lauf (+687).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796163898810</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-01T22:24:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">519 statt 1.213 Fahrzeuge im Feed seit dem vorigen Lauf (−694).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796102857777</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-12-01T05:27:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.198 statt 506 Fahrzeuge im Feed seit dem vorigen Lauf (+692).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796076998259</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-11-30T22:16:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">507 statt 1.198 Fahrzeuge im Feed seit dem vorigen Lauf (−691).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1796015928889</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-11-30T05:18:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.188 statt 495 Fahrzeuge im Feed seit dem vorigen Lauf (+693).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1795991133846</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-11-29T22:25:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">492 statt 1.191 Fahrzeuge im Feed seit dem vorigen Lauf (−699).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1795929942774</id>
+    <title>Beryl: Flotte gewachsen in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-11-29T05:25:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.201 statt 501 Fahrzeuge im Feed seit dem vorigen Lauf (+700).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97322336:Beryl:1795904952265</id>
+    <title>Beryl: Flotte geschrumpft in Bournemouth, Christchurch and Poole</title>
+    <updated>2026-11-28T22:29:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97322336&amp;op=Beryl#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">506 statt 1.205 Fahrzeuge im Feed seit dem vorigen Lauf (−699).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91473366-fleet.xml</id>
+  <title>Mobility Pulse – Okayama: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-09T23:33:07Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91473366-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91473366#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91473366:docomo%20bike%20share:1796859187819</id>
+    <title>docomo bike share: Flotte gewachsen in Okayama</title>
+    <updated>2026-12-09T23:33:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91473366#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">432 statt 300 Fahrzeuge im Feed seit dem vorigen Lauf (+132).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91473366:docomo%20bike%20share:1796772586596</id>
+    <title>docomo bike share: Flotte gewachsen in Okayama</title>
+    <updated>2026-12-08T23:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91473366#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">472 statt 342 Fahrzeuge im Feed seit dem vorigen Lauf (+130).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91473366:docomo%20bike%20share:1796168039266</id>
+    <title>docomo bike share: Flotte gewachsen in Okayama</title>
+    <updated>2026-12-01T23:33:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91473366#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">448 statt 330 Fahrzeuge im Feed seit dem vorigen Lauf (+118).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91473366:docomo%20bike%20share:1795995202198</id>
+    <title>docomo bike share: Flotte gewachsen in Okayama</title>
+    <updated>2026-11-29T23:33:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91473366#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">454 statt 343 Fahrzeuge im Feed seit dem vorigen Lauf (+111).</summary>
+  </entry>
+</feed>

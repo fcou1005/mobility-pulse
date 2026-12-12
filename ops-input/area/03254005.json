@@ -1,0 +1,1 @@
+{"schemaVersion":"1.8","version":1,"ags":"03254005","at":1797099269302,"zonesAt":1797064092076,"econ":null,"groups":{"months":["2026-11","2026-12"],"fields":["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"],"events":[[1796730679871,"deploy","Dott","03254005",52.12637,10.05151,4,{"scooter":4}]]},"zones":{},"parking":{}}

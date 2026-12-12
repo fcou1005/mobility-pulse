@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/11000000-oepnv.xml</id>
+  <title>Mobility Pulse – Berlin: ÖPNV gestört</title>
+  <subtitle>Alarme zum Thema ÖPNV gestört aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-09T23:10:27Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/11000000-oepnv.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=11000000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:11000000:-:1796857827467</id>
+    <title>ÖPNV in Berlin gestört</title>
+    <updated>2026-12-09T23:10:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=11000000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 23 und 24 Uhr fielen 19 % der 783 Halte mit Echtzeit aus, 5 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 13.423 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:11000000:-:1796266875854</id>
+    <title>ÖPNV in Berlin gestört</title>
+    <updated>2026-12-03T03:01:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=11000000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 3 und 4 Uhr fielen 16 % der 1.260 Halte mit Echtzeit aus, 1 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 13.567 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:11000000:-:1796090593924</id>
+    <title>ÖPNV in Berlin gestört</title>
+    <updated>2026-12-01T02:03:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=11000000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 2 und 3 Uhr fielen 15 % der 1.310 Halte mit Echtzeit aus, 1 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 13.668 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97954863-fleet.xml</id>
+  <title>Mobility Pulse – Maastricht: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-11T02:31:31Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97954863-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">241 statt 175 Fahrzeuge im Feed seit dem vorigen Lauf (+66).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Maastricht</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">145 statt 242 Fahrzeuge im Feed seit dem vorigen Lauf (−97).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">242 statt 139 Fahrzeuge im Feed seit dem vorigen Lauf (+103).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Maastricht</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">145 statt 247 Fahrzeuge im Feed seit dem vorigen Lauf (−102).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">247 statt 145 Fahrzeuge im Feed seit dem vorigen Lauf (+102).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796838665650</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Maastricht</title>
+    <updated>2026-12-09T17:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">166 statt 246 Fahrzeuge im Feed seit dem vorigen Lauf (−80).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">246 statt 175 Fahrzeuge im Feed seit dem vorigen Lauf (+71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Maastricht</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">147 statt 239 Fahrzeuge im Feed seit dem vorigen Lauf (−92).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">239 statt 149 Fahrzeuge im Feed seit dem vorigen Lauf (+90).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">244 statt 175 Fahrzeuge im Feed seit dem vorigen Lauf (+69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">244 statt 174 Fahrzeuge im Feed seit dem vorigen Lauf (+70).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">246 statt 177 Fahrzeuge im Feed seit dem vorigen Lauf (+69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">244 statt 185 Fahrzeuge im Feed seit dem vorigen Lauf (+59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">246 statt 187 Fahrzeuge im Feed seit dem vorigen Lauf (+59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">246 statt 174 Fahrzeuge im Feed seit dem vorigen Lauf (+72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">248 statt 187 Fahrzeuge im Feed seit dem vorigen Lauf (+61).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">248 statt 175 Fahrzeuge im Feed seit dem vorigen Lauf (+73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1795939292145</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-11-29T08:01:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">112 statt 64 Fahrzeuge im Feed seit dem vorigen Lauf (+48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Maastricht</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">35 statt 237 Fahrzeuge im Feed seit dem vorigen Lauf (−202).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97954863:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Maastricht</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97954863#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">237 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+207).</summary>
+  </entry>
+</feed>

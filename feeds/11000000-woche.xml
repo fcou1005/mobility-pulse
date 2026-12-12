@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/11000000-woche.xml</id>
+  <title>Mobility Pulse – Berlin: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-07T23:52:36Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/11000000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=11000000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:11000000:2026-W49</id>
+    <title>Wochenbericht Berlin, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=11000000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 80.714 (+4 %); je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,8).
+Anbieter: nextbike 48.643 (+4 %), Dott 24.754 (+6 %), DB Connect 7.285 (−2 %).
+Alarme: 3 (ÖPNV 2, Preise 1).
+Diese Woche: 21 Termine, die größten: Hertha BSC – SV Darmstadt 98 (Olympiastadion Berlin, Sa., 13:00); BAP (Uber Arena, Di., 19:30) – dort zuletzt −4 % Fahrtbeginne im Umkreis; Eisbären Berlin - Iserlohn Roosters (Uber Arena, Mi., 19:30).</summary>
+  </entry>
+</feed>

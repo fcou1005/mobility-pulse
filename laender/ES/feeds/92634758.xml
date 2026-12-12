@@ -1,0 +1,811 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92634758.xml</id>
+  <title>Mobility Pulse – Bilbao</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T18:16:31Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92634758.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797099391612</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T18:16:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">334 statt 503 Fahrzeuge im Feed seit dem vorigen Lauf (−169).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797096759337</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T17:32:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">545 statt 288 Fahrzeuge im Feed seit dem vorigen Lauf (+257).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797094359138</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T16:52:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">320 statt 646 Fahrzeuge im Feed seit dem vorigen Lauf (−326).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797093080107</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T16:31:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">646 statt 232 Fahrzeuge im Feed seit dem vorigen Lauf (+414).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797091803594</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T16:10:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">232 statt 504 Fahrzeuge im Feed seit dem vorigen Lauf (−272).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797090510236</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T15:48:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">504 statt 362 Fahrzeuge im Feed seit dem vorigen Lauf (+142).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797086747639</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T14:45:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">367 statt 621 Fahrzeuge im Feed seit dem vorigen Lauf (−254).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797085487897</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T14:24:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">621 statt 448 Fahrzeuge im Feed seit dem vorigen Lauf (+173).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797081682196</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T13:21:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">548 statt 388 Fahrzeuge im Feed seit dem vorigen Lauf (+160).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797079161448</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T12:39:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">370 statt 583 Fahrzeuge im Feed seit dem vorigen Lauf (−213).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797076630156</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T11:57:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">566 statt 334 Fahrzeuge im Feed seit dem vorigen Lauf (+232).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797070382320</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T10:13:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">478 statt 280 Fahrzeuge im Feed seit dem vorigen Lauf (+198).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797069098349</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T09:51:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">280 statt 186 Fahrzeuge im Feed seit dem vorigen Lauf (+94).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797067897320</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T09:31:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">186 statt 420 Fahrzeuge im Feed seit dem vorigen Lauf (−234).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797066625162</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T09:10:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">420 statt 614 Fahrzeuge im Feed seit dem vorigen Lauf (−194).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92634758:-:1797066625162</id>
+    <title>Nachfrage in Bilbao deutlich unter Plan (−64 %)</title>
+    <updated>2026-12-12T09:10:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 119 Fahrtbeginne statt geplant 333 (−64 %, 10 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797062811434</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T08:06:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">488 statt 369 Fahrzeuge im Feed seit dem vorigen Lauf (+119).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797057758383</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T06:42:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">375 statt 541 Fahrzeuge im Feed seit dem vorigen Lauf (−166).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797052845694</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T05:20:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">483 statt 281 Fahrzeuge im Feed seit dem vorigen Lauf (+202).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797046488965</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T03:34:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">525 statt 302 Fahrzeuge im Feed seit dem vorigen Lauf (+223).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797045162169</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-12T03:12:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">302 statt 441 Fahrzeuge im Feed seit dem vorigen Lauf (−139).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797035090471</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-12T00:24:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">538 statt 376 Fahrzeuge im Feed seit dem vorigen Lauf (+162).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797023168775</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T21:06:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">501 statt 206 Fahrzeuge im Feed seit dem vorigen Lauf (+295).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797021905931</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T20:45:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">206 statt 545 Fahrzeuge im Feed seit dem vorigen Lauf (−339).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797020376228</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T20:19:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">545 statt 324 Fahrzeuge im Feed seit dem vorigen Lauf (+221).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797017712313</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T19:35:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">284 statt 424 Fahrzeuge im Feed seit dem vorigen Lauf (−140).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797016182326</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T19:09:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">424 statt 325 Fahrzeuge im Feed seit dem vorigen Lauf (+99).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797013480535</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T18:24:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">304 statt 468 Fahrzeuge im Feed seit dem vorigen Lauf (−164).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797007943507</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T16:52:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">282 statt 467 Fahrzeuge im Feed seit dem vorigen Lauf (−185).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797006641505</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T16:30:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">467 statt 327 Fahrzeuge im Feed seit dem vorigen Lauf (+140).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1797005237955</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T16:07:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">327 statt 520 Fahrzeuge im Feed seit dem vorigen Lauf (−193).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796995558151</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T13:25:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">495 statt 347 Fahrzeuge im Feed seit dem vorigen Lauf (+148).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796991341929</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T12:15:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">560 statt 409 Fahrzeuge im Feed seit dem vorigen Lauf (+151).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796988643580</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T11:30:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">581 statt 443 Fahrzeuge im Feed seit dem vorigen Lauf (+138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796975457335</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T07:50:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">485 statt 318 Fahrzeuge im Feed seit dem vorigen Lauf (+167).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796964906155</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T04:55:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">335 statt 522 Fahrzeuge im Feed seit dem vorigen Lauf (−187).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796963681451</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T04:34:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">522 statt 396 Fahrzeuge im Feed seit dem vorigen Lauf (+126).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796961239448</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T03:53:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">364 statt 615 Fahrzeuge im Feed seit dem vorigen Lauf (−251).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796959958092</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T03:32:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">615 statt 395 Fahrzeuge im Feed seit dem vorigen Lauf (+220).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796957482189</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T02:51:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">397 statt 574 Fahrzeuge im Feed seit dem vorigen Lauf (−177).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796953827784</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-11T01:50:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">469 statt 349 Fahrzeuge im Feed seit dem vorigen Lauf (+120).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796952594760</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-11T01:29:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">349 statt 566 Fahrzeuge im Feed seit dem vorigen Lauf (−217).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796939709452</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T21:55:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">531 statt 389 Fahrzeuge im Feed seit dem vorigen Lauf (+142).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796935884852</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-10T20:51:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">353 statt 645 Fahrzeuge im Feed seit dem vorigen Lauf (−292).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796934578630</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T20:29:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">645 statt 383 Fahrzeuge im Feed seit dem vorigen Lauf (+262).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796925753208</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T18:02:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">531 statt 370 Fahrzeuge im Feed seit dem vorigen Lauf (+161).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796920703598</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T16:38:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">609 statt 345 Fahrzeuge im Feed seit dem vorigen Lauf (+264).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796916859560</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T15:34:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">537 statt 358 Fahrzeuge im Feed seit dem vorigen Lauf (+179).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796913107558</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-10T14:31:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">287 statt 529 Fahrzeuge im Feed seit dem vorigen Lauf (−242).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796902946628</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T11:42:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">550 statt 393 Fahrzeuge im Feed seit dem vorigen Lauf (+157).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796901601262</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T11:20:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">393 statt 232 Fahrzeuge im Feed seit dem vorigen Lauf (+161).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796900370511</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-10T10:59:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">232 statt 548 Fahrzeuge im Feed seit dem vorigen Lauf (−316).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796895436717</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T09:37:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">367 statt 258 Fahrzeuge im Feed seit dem vorigen Lauf (+109).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796894118619</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-10T09:15:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">258 statt 415 Fahrzeuge im Feed seit dem vorigen Lauf (−157).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796892853850</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T08:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">415 statt 318 Fahrzeuge im Feed seit dem vorigen Lauf (+97).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796889111594</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T07:51:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">496 statt 308 Fahrzeuge im Feed seit dem vorigen Lauf (+188).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796880511344</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-10T05:28:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">384 statt 569 Fahrzeuge im Feed seit dem vorigen Lauf (−185).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796879241455</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T05:07:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">569 statt 433 Fahrzeuge im Feed seit dem vorigen Lauf (+136).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796874344844</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T03:45:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">543 statt 416 Fahrzeuge im Feed seit dem vorigen Lauf (+127).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796871776292</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-10T03:02:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">466 statt 677 Fahrzeuge im Feed seit dem vorigen Lauf (−211).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796866982158</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-10T01:43:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">552 statt 424 Fahrzeuge im Feed seit dem vorigen Lauf (+128).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796856586255</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T22:49:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">377 statt 578 Fahrzeuge im Feed seit dem vorigen Lauf (−201).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796855250677</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T22:27:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">578 statt 355 Fahrzeuge im Feed seit dem vorigen Lauf (+223).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796852755945</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T21:45:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">297 statt 447 Fahrzeuge im Feed seit dem vorigen Lauf (−150).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796851535814</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T21:25:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">447 statt 324 Fahrzeuge im Feed seit dem vorigen Lauf (+123).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796850318876</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T21:05:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">324 statt 227 Fahrzeuge im Feed seit dem vorigen Lauf (+97).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796849009065</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T20:43:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">227 statt 389 Fahrzeuge im Feed seit dem vorigen Lauf (−162).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796845148913</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T19:39:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">287 statt 452 Fahrzeuge im Feed seit dem vorigen Lauf (−165).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796841242539</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T18:34:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">445 statt 299 Fahrzeuge im Feed seit dem vorigen Lauf (+146).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796831088927</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T15:44:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">509 statt 221 Fahrzeuge im Feed seit dem vorigen Lauf (+288).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796829801169</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T15:23:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">221 statt 515 Fahrzeuge im Feed seit dem vorigen Lauf (−294).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796828553246</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T15:02:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">515 statt 345 Fahrzeuge im Feed seit dem vorigen Lauf (+170).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796827339223</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T14:42:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">345 statt 496 Fahrzeuge im Feed seit dem vorigen Lauf (−151).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796826046531</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T14:20:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">496 statt 304 Fahrzeuge im Feed seit dem vorigen Lauf (+192).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796823531992</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T13:38:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">316 statt 217 Fahrzeuge im Feed seit dem vorigen Lauf (+99).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796822184208</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T13:16:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">217 statt 442 Fahrzeuge im Feed seit dem vorigen Lauf (−225).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796810469146</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T10:01:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">483 statt 348 Fahrzeuge im Feed seit dem vorigen Lauf (+135).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796809214335</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T09:40:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">348 statt 569 Fahrzeuge im Feed seit dem vorigen Lauf (−221).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796807937332</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T09:18:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">569 statt 431 Fahrzeuge im Feed seit dem vorigen Lauf (+138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796800423298</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T07:13:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">521 statt 209 Fahrzeuge im Feed seit dem vorigen Lauf (+312).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796799111300</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T06:51:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">209 statt 531 Fahrzeuge im Feed seit dem vorigen Lauf (−322).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796797738635</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T06:28:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">531 statt 405 Fahrzeuge im Feed seit dem vorigen Lauf (+126).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796796518386</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T06:08:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">405 statt 281 Fahrzeuge im Feed seit dem vorigen Lauf (+124).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796795260391</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T05:47:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">281 statt 520 Fahrzeuge im Feed seit dem vorigen Lauf (−239).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796791491373</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T04:44:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">588 statt 405 Fahrzeuge im Feed seit dem vorigen Lauf (+183).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796781475881</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T01:57:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">501 statt 371 Fahrzeuge im Feed seit dem vorigen Lauf (+130).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796777797017</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-09T00:56:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">391 statt 643 Fahrzeuge im Feed seit dem vorigen Lauf (−252).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796776504679</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-09T00:35:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">643 statt 391 Fahrzeuge im Feed seit dem vorigen Lauf (+252).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796772628931</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-08T23:30:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">329 statt 676 Fahrzeuge im Feed seit dem vorigen Lauf (−347).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796771363061</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T23:09:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">676 statt 420 Fahrzeuge im Feed seit dem vorigen Lauf (+256).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796761064657</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T20:17:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">541 statt 317 Fahrzeuge im Feed seit dem vorigen Lauf (+224).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796759810825</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-08T19:56:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">317 statt 488 Fahrzeuge im Feed seit dem vorigen Lauf (−171).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796756002142</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T18:53:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">652 statt 377 Fahrzeuge im Feed seit dem vorigen Lauf (+275).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796745716676</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T16:01:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">532 statt 370 Fahrzeuge im Feed seit dem vorigen Lauf (+162).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796744472160</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T15:41:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">370 statt 261 Fahrzeuge im Feed seit dem vorigen Lauf (+109).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796743207002</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-08T15:20:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">261 statt 536 Fahrzeuge im Feed seit dem vorigen Lauf (−275).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796741909751</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T14:58:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">536 statt 317 Fahrzeuge im Feed seit dem vorigen Lauf (+219).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796740503010</id>
+    <title>Bizi: Flotte geschrumpft in Bilbao</title>
+    <updated>2026-12-08T14:35:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">317 statt 597 Fahrzeuge im Feed seit dem vorigen Lauf (−280).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796739177634</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T14:12:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">597 statt 416 Fahrzeuge im Feed seit dem vorigen Lauf (+181).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92634758:Bizi:1796730759903</id>
+    <title>Bizi: Flotte gewachsen in Bilbao</title>
+    <updated>2026-12-08T11:52:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">565 statt 334 Fahrzeuge im Feed seit dem vorigen Lauf (+231).</summary>
+  </entry>
+</feed>

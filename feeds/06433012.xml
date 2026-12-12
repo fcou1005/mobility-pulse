@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/06433012.xml</id>
+  <title>Mobility Pulse – Rüsselsheim am Main</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:23:59Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/06433012.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06433012#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:06433012:2026-12-13</id>
+    <title>Fahrplanwechsel in Rüsselsheim am Main: Linien 3 entfallen, 1 häufiger</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06433012#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 925 statt 946 Fahrten (−2 %). Entfallen: S8E, S9X, S8X. Häufiger: S8 (72 → 91). Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:06433012:-:1796998212269</id>
+    <title>ÖPNV eingeschränkt in Rüsselsheim am Main: heute rund 8 % weniger Fahrten</title>
+    <updated>2026-12-11T14:10:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06433012#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren heute rund 8 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: S8E, S8X, S9X). Im Stadtgebiet stehen 121 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+</feed>

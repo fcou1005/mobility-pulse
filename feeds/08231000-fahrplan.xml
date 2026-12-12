@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08231000-fahrplan.xml</id>
+  <title>Mobility Pulse – Pforzheim: Fahrplanwechsel</title>
+  <subtitle>Alarme zum Thema Fahrplanwechsel aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-12T00:23:59Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08231000-fahrplan.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08231000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:08231000:2026-12-13</id>
+    <title>Fahrplanwechsel in Pforzheim: Linien 4 neu, 12 entfallen, 7 seltener, 7 häufiger</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08231000#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.824 statt 2.691 Fahrten (−32 %). Neu: 606, 605, 610, 611. Entfallen: 731, 733, 6, 5 und 8 weitere. Seltener: 3 (135 → 2), 1 (132 → 1), 2 (126 → 1), 16 (89 → 1) und 3 weitere. Häufiger: 601 (2 → 131), 603 (3 → 132), 602 (4 → 127), 609 (1 → 88) und 3 weitere. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele. Grundlage ist der heute veröffentlichte Fahrplan. Wenn so viele Linien entfallen (hier 12), hat oft ein Verbund den neuen Fahrplan noch nicht vollständig gemeldet.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98561253-op-tfi-bikes.xml</id>
+  <title>Mobility Pulse – Galway: TFI Bikes</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T05:19:48Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98561253-op-tfi-bikes.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1797052788535</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-12T05:19:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">136 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+136).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1797036285710</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-12T00:44:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 135 Fahrzeuge im Feed seit dem vorigen Lauf (−135).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796966075402</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-11T05:14:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+137).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796951238525</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-11T01:07:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−137).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796879188534</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-10T05:06:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">138 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796863194655</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-10T00:39:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 138 Fahrzeuge im Feed seit dem vorigen Lauf (−138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796794020456</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-09T05:27:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">138 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796777743528</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-09T00:55:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 138 Fahrzeuge im Feed seit dem vorigen Lauf (−138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796707526347</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-08T05:25:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">138 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796691374373</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-08T00:56:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 139 Fahrzeuge im Feed seit dem vorigen Lauf (−139).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98561253:TFI%20Bikes:2026-W49</id>
+    <title>TFI Bikes in Galway, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 186, Anteil 100 % aller Fahrten in Galway (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796620359845</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-07T05:12:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">140 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+140).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796604380293</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-07T00:46:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 140 Fahrzeuge im Feed seit dem vorigen Lauf (−140).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796534561029</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-06T05:22:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">144 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+144).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796517868034</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-06T00:44:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 144 Fahrzeuge im Feed seit dem vorigen Lauf (−144).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796447078353</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-05T05:04:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">146 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+146).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796431679885</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-05T00:47:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 147 Fahrzeuge im Feed seit dem vorigen Lauf (−147).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796361386916</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-04T05:16:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">139 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+139).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796344358620</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-04T00:32:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 141 Fahrzeuge im Feed seit dem vorigen Lauf (−141).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796274753783</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-03T05:12:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">139 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+139).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796259004611</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-03T00:50:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 136 Fahrzeuge im Feed seit dem vorigen Lauf (−136).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796187958189</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-02T05:05:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">139 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+139).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796172122229</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-02T00:42:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 139 Fahrzeuge im Feed seit dem vorigen Lauf (−139).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796101497823</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-12-01T05:04:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+137).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796085178613</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-12-01T00:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−137).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1796015909779</id>
+    <title>TFI Bikes: Flotte gewachsen in Galway</title>
+    <updated>2026-11-30T05:18:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">133 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+133).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98561253:TFI%20Bikes:1795999236320</id>
+    <title>TFI Bikes: Flotte geschrumpft in Galway</title>
+    <updated>2026-11-30T00:40:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98561253&amp;op=TFI%20Bikes#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 133 Fahrzeuge im Feed seit dem vorigen Lauf (−133).</summary>
+  </entry>
+</feed>

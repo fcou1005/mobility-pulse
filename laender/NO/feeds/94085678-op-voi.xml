@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94085678-op-voi.xml</id>
+  <title>Mobility Pulse – Arendal: Voi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T04:16:26Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94085678-op-voi.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1797048986294</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-12T04:16:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">68 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94085678:Voi:1797028464942</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T22:34:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 14 Uhr weniger als die Hälfte der üblichen Fahrzeuge (52 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1797027216584</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-11T22:13:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 68 Fahrzeuge im Feed seit dem vorigen Lauf (−68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796962424542</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-11T04:13:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">132 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+132).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796941022760</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-10T22:17:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 134 Fahrzeuge im Feed seit dem vorigen Lauf (−134).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796875568208</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-10T04:06:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+150).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796854008178</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-09T22:06:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 151 Fahrzeuge im Feed seit dem vorigen Lauf (−151).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796788976732</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-09T04:02:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+150).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796767471461</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-08T22:04:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−150).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796702638040</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-08T04:03:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">151 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+151).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796687624595</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 151 Fahrzeuge im Feed seit dem vorigen Lauf (−151).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94085678:Voi:2026-W49</id>
+    <title>Voi in Arendal, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.011, Anteil 100 % aller Fahrten in Arendal (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796616712346</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-07T04:11:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">151 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+151).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796595624378</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-06T22:20:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 148 Fahrzeuge im Feed seit dem vorigen Lauf (−148).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796530741729</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-06T04:19:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">151 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+151).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796508457624</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-05T22:07:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−150).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796443306540</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-05T04:01:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">152 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796422006169</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-04T22:06:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 152 Fahrzeuge im Feed seit dem vorigen Lauf (−152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796357533078</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-04T04:12:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">152 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796336406230</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-03T22:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 152 Fahrzeuge im Feed seit dem vorigen Lauf (−152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796270905191</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-03T04:08:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">159 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+159).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796249798372</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-02T22:16:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 158 Fahrzeuge im Feed seit dem vorigen Lauf (−158).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796184093035</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-02T04:01:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">160 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+160).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796162548236</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-12-01T22:02:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 160 Fahrzeuge im Feed seit dem vorigen Lauf (−160).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796098780981</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-12-01T04:19:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">161 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+161).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796077004942</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-11-30T22:16:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 157 Fahrzeuge im Feed seit dem vorigen Lauf (−157).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1796011892831</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-11-30T04:11:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">159 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+159).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1795989782779</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-11-29T22:03:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 159 Fahrzeuge im Feed seit dem vorigen Lauf (−159).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1795925921162</id>
+    <title>Voi: Flotte gewachsen in Arendal</title>
+    <updated>2026-11-29T04:18:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">158 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+158).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94085678:Voi:1795903633430</id>
+    <title>Voi: Flotte geschrumpft in Arendal</title>
+    <updated>2026-11-28T22:07:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678&amp;op=Voi#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 157 Fahrzeuge im Feed seit dem vorigen Lauf (−157).</summary>
+  </entry>
+</feed>

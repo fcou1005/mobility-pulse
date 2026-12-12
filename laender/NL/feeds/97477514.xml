@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97477514.xml</id>
+  <title>Mobility Pulse – Enschede</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:25:22Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97477514.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:97477514:2026-12-13</id>
+    <title>Fahrplanwechsel in Enschede: Linien 2 neu, 2 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.717 statt 1.699 Fahrten (+1 %). Neu: 67, S70. Entfallen: Intercity, Sprinter. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">94 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 95 Fahrzeuge im Feed seit dem vorigen Lauf (−70).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">87 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+62).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 76 Fahrzeuge im Feed seit dem vorigen Lauf (−51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">78 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 79 Fahrzeuge im Feed seit dem vorigen Lauf (−54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796838665650</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-09T17:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">78 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796837422834</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-09T17:30:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 76 Fahrzeuge im Feed seit dem vorigen Lauf (−51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">73 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 74 Fahrzeuge im Feed seit dem vorigen Lauf (−49).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97477514:NS%20OV%20Fiets:1796799119821</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T06:51:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97477514:NS%20OV%20Fiets:1796710102440</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T06:08:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796563251174</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-06T13:20:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">71 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 69 Fahrzeuge im Feed seit dem vorigen Lauf (−44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">77 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 79 Fahrzeuge im Feed seit dem vorigen Lauf (−54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">93 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 93 Fahrzeuge im Feed seit dem vorigen Lauf (−68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">93 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 93 Fahrzeuge im Feed seit dem vorigen Lauf (−68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796259075681</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-03T00:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">103 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+78).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 105 Fahrzeuge im Feed seit dem vorigen Lauf (−80).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 91 Fahrzeuge im Feed seit dem vorigen Lauf (−66).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796196018550</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-02T07:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">102 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+77).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796194720615</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-02T06:58:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 103 Fahrzeuge im Feed seit dem vorigen Lauf (−78).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796173480478</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-02T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">100 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+75).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796172153255</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-02T00:42:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 109 Fahrzeuge im Feed seit dem vorigen Lauf (−84).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796152909420</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-12-01T19:21:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">88 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+63).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 62 Fahrzeuge im Feed seit dem vorigen Lauf (−37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796056596551</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-11-30T16:36:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">71 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 58 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1795988438231</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-11-29T21:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">100 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+75).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1795987072480</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-11-29T21:17:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 101 Fahrzeuge im Feed seit dem vorigen Lauf (−76).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1795972071299</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-11-29T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">85 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+60).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 81 Fahrzeuge im Feed seit dem vorigen Lauf (−56).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte gewachsen in Enschede</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">73 statt 25 Fahrzeuge im Feed seit dem vorigen Lauf (+48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97477514:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Enschede</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97477514#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">25 statt 71 Fahrzeuge im Feed seit dem vorigen Lauf (−46).</summary>
+  </entry>
+</feed>

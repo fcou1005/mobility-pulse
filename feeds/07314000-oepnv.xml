@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/07314000-oepnv.xml</id>
+  <title>Mobility Pulse – Ludwigshafen am Rhein: ÖPNV gestört</title>
+  <subtitle>Alarme zum Thema ÖPNV gestört aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-12T09:09:27Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/07314000-oepnv.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1797066567816</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-12T09:09:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 9 und 10 Uhr fielen 26 % der 245 Halte mit Echtzeit aus, 0 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 244 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796966074444</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-11T05:14:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 5 und 6 Uhr fielen 29 % der 227 Halte mit Echtzeit aus, 0 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 249 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796901556567</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-10T11:19:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 11 und 12 Uhr fielen 31 % der 272 Halte mit Echtzeit aus, 5 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 239 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796846404573</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-09T20:00:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 15 % der 439 Halte mit Echtzeit aus, 4 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 248 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796807886794</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-09T09:18:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 9 und 10 Uhr fielen 15 % der 605 Halte mit Echtzeit aus, 9 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 234 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796721618242</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-08T09:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 9 und 10 Uhr fielen 19 % der 485 Halte mit Echtzeit aus, 9 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 223 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796461399250</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-05T09:03:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 9 und 10 Uhr fielen 15 % der 368 Halte mit Echtzeit aus, 4 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 243 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796324533644</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-03T19:02:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 19 und 20 Uhr fielen 17 % der 338 Halte mit Echtzeit aus, 5 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 254 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1796299658534</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-12-03T12:07:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 12 und 13 Uhr fielen 18 % der 377 Halte mit Echtzeit aus, 7 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 248 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1795936593438</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-11-29T07:16:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 7 und 8 Uhr fielen 16 % der 179 Halte mit Echtzeit aus, 0 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 263 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:07314000:-:1795460846001</id>
+    <title>ÖPNV in Ludwigshafen am Rhein gestört</title>
+    <updated>2026-11-23T19:07:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07314000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 19 und 20 Uhr fielen 19 % der 439 Halte mit Echtzeit aus, 7 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 247 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/03241001.xml</id>
+  <title>Mobility Pulse – Hannover</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:23:59Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/03241001.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03241001#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:03241001:2026-12-13</id>
+    <title>Fahrplanwechsel in Hannover: Linien 1 entfallen, 1 häufiger</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03241001#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 8.230 statt 8.299 Fahrten (−1 %). Entfallen: 12. Häufiger: 170 (78 → 112). Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:03241001:-:1797011959002</id>
+    <title>Unwetter in Hannover: GLÄTTE ab Fr., 20:00</title>
+    <updated>2026-12-11T17:59:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03241001#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 20:00 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 2.724 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+</feed>

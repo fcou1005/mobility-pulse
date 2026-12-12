@@ -1,0 +1,6074 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-12T15:26:07.770Z",
+ "count": 336,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "7vallees",
+   "name": "7 Vallées Vélo",
+   "location": "Marconne",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/7vallees/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://7valleesvelo.ecovelo.mobi",
+   "operator": "7 Vallées Vélo",
+   "priority": 2
+  },
+  {
+   "id": "altervelo",
+   "name": "Altervelo Libre-service",
+   "location": "Saint-Pierre, L'Étang-Salé & Saint-Louis",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/altervelo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://altervelo.ecovelo.mobi",
+   "operator": "Altervelo Libre-service",
+   "priority": 2
+  },
+  {
+   "id": "auray-quiberon",
+   "name": "AQTA",
+   "location": "Auray",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/auray-quiberon/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.auray-quiberon.fr/",
+   "operator": "AQTA",
+   "priority": 2
+  },
+  {
+   "id": "auto-en-velay",
+   "name": "Auto-en-Velay",
+   "location": "Le Puy-en-Velay",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/23/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://mobilite.lepuyenvelay.fr/auto-en-velay/",
+   "operator": "Auto-en-Velay",
+   "priority": 2
+  },
+  {
+   "id": "auxrmlevelo",
+   "name": "AuxR_M le vélo",
+   "location": "Auxerre",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/auxerre/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://auxrmlevelo.com/fr/",
+   "operator": "AuxR_M le vélo",
+   "priority": 2
+  },
+  {
+   "id": "bird-ajaccio",
+   "name": "Bird Ajaccio",
+   "location": "Ajaccio",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/ajaccio/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-bordeaux",
+   "name": "Bird Bordeaux",
+   "location": "Bordeaux",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/bordeaux/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-castres",
+   "name": "Bird Castres",
+   "location": "Castres",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/castres/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-chalonsenchampagne",
+   "name": "Bird Chalonsenchampagne",
+   "location": "Châlons-en-Champagne",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/chalonsenchampagne/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-dieppe",
+   "name": "Bird Dieppe",
+   "location": "Dieppe",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/dieppe/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-draguignan",
+   "name": "Bird Draguignan",
+   "location": "Draguignan",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/draguignan/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-epron",
+   "name": "Bird Epron",
+   "location": "Epron",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/epron/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-gap",
+   "name": "Bird Gap",
+   "location": "Gap",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/gap/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-herouvillesaintclair",
+   "name": "Bird Herouvillesaintclair",
+   "location": "Herouville-Saint-Clair",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/herouvillesaintclair/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-larochesuryon",
+   "name": "Bird Larochesuryon",
+   "location": "La Roche-sur-Yon",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/larochesuryon/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-laval",
+   "name": "Bird Laval",
+   "location": "Laval",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/laval/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-marseille",
+   "name": "Bird Marseille",
+   "location": "Marseille",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/marseille/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-millau",
+   "name": "Bird Millau",
+   "location": "Millau",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/millau/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-montlucon",
+   "name": "Bird Montlucon",
+   "location": "Montluçon",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/montlucon/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-ouistreham",
+   "name": "Bird Ouistreham",
+   "location": "Ouistreham",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/ouistreham/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-sarreguemines",
+   "name": "Bird Sarreguemines",
+   "location": "Sarreguemines",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/sarreguemines/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "bird-vichy",
+   "name": "Bird Vichy",
+   "location": "Vichy",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/vichy/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "provider-null-blois-france",
+   "name": "Bird Blois",
+   "location": "Blois",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/provider/bird/blois-france/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bird.co",
+   "operator": "Bird",
+   "priority": 2
+  },
+  {
+   "id": "breizhgo",
+   "name": "BreizhGo",
+   "location": "Bretagne",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/breizhgo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://breizhgo.ecovelo.mobi",
+   "operator": "BreizhGo",
+   "priority": 2
+  },
+  {
+   "id": "brennus_a_velo_sens",
+   "name": "Brennus à Vélo (Sens)",
+   "location": "Sens",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/sens/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ville-sens.fr/",
+   "operator": "Brennus à Vélo ( )",
+   "priority": 2
+  },
+  {
+   "id": "choletbus",
+   "name": "Choletbus 2 Roues",
+   "location": "Cholet",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/choletbus/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://choletbus.ecovelo.mobi",
+   "operator": "bus 2 Roues",
+   "priority": 2
+  },
+  {
+   "id": "mp_TARARE",
+   "name": "BYCOR",
+   "location": "Tarare",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/TARARE/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "BYCOR",
+   "priority": 2
+  },
+  {
+   "id": "CVelo_FR_Clermont-Ferrand",
+   "name": "C-Vélo",
+   "location": "Clermont-Ferrand",
+   "api": "gbfs",
+   "url": "https://clermontferrand.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.c-velo.fr",
+   "operator": "C-Vélo",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_c-velo",
+   "name": "C.vélo",
+   "location": "Clermont-Ferrand",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/c-velo",
+   "gbfsHref": "https://clermontferrand.publicbikesystem.net/customer/ube/gbfs/v1/",
+   "company": [
+    "CityBike France",
+    "PBSC Urban Solutions"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.7831,
+   "lon": 3.0824,
+   "operator": "C.vélo"
+  },
+  {
+   "id": "calivelo",
+   "name": "CaliVélo",
+   "location": "Libourne",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/calivelo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://calivelo.ecovelo.mobi",
+   "operator": "CaliVélo",
+   "priority": 2
+  },
+  {
+   "id": "capcotentin",
+   "name": "CapCotentin",
+   "location": "Cherbourg-en-Cotentin",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/capcotentin/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://capcotentin.ecovelo.mobi/",
+   "operator": "CapCotentin",
+   "priority": 2
+  },
+  {
+   "id": "mp_CHATELLERAULT",
+   "name": "CHATELLERAULT",
+   "location": "Châtellerault",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/CHATELLERAULT/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "CHATELLERAULT",
+   "priority": 2
+  },
+  {
+   "id": "citecycle",
+   "name": "Cité Cycle",
+   "location": "Saint-Flour",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/citecycle/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citecyclesaintflour.ecovelo.mobi",
+   "operator": "Cité Cycle",
+   "priority": 2
+  },
+  {
+   "id": "citedia_services",
+   "name": "Citédia Services",
+   "location": "Rennes",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/22/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.citedia.com/",
+   "operator": "Citédia Services",
+   "priority": 2
+  },
+  {
+   "id": "aupa",
+   "name": "Citiz AUPA",
+   "location": "Bayonne",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/20/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_alpes_loire",
+   "name": "Citiz Alpes Loire",
+   "location": "Grenoble",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/5/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_angers",
+   "name": "Citiz Angers",
+   "location": "Angers",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/7/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_bfc",
+   "name": "Citiz BFC",
+   "location": "Besançon",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/2/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_developpement",
+   "name": "Citiz Développement",
+   "location": "France",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/12/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_gironde",
+   "name": "Citiz Gironde",
+   "location": "Bordeaux",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/4/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_grand_est",
+   "name": "Citiz Grand Est",
+   "location": "Strasbourg",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/1/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_grand_poitiers",
+   "name": "Citiz Grand Poitiers",
+   "location": "Poitiers",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/9/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_la_rochelle",
+   "name": "Citiz La Rochelle",
+   "location": "La Rochelle",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/18/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2,
+   "altUrls": [
+    "https://opendata.agglo-larochelle.fr/sites/default/files/dataset/2dc/df9ac-ca89-4e3f-af7e-5d75f255ee5e/gbfs.json"
+   ]
+  },
+  {
+   "id": "citiz_lille_arras",
+   "name": "Citiz Lille Arras",
+   "location": "Lille",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/16/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_metropole_lyon",
+   "name": "Citiz Métropole Lyon",
+   "location": "Lyon",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/3/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_nantes",
+   "name": "Citiz Nantes",
+   "location": "Nantes",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/15/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_occitanie",
+   "name": "Citiz Occitanie",
+   "location": "Toulouse",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/8/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_provence",
+   "name": "Citiz Provence",
+   "location": "Marseille",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/6/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "citiz_rennes_metropole",
+   "name": "Citiz Rennes Métropole",
+   "location": "Rennes",
+   "api": "gbfs",
+   "url": "https://backend.citiz.fr/public/provider/19/gbfs/3.0/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://citiz.coop/",
+   "operator": "Citiz",
+   "priority": 2
+  },
+  {
+   "id": "clem-france",
+   "name": "Clem",
+   "location": "France",
+   "api": "gbfs",
+   "url": "https://gbfs.clem.mobi/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.clem-e.com/",
+   "operator": "Clem",
+   "priority": 2
+  },
+  {
+   "id": "mulhouse",
+   "name": "Compte Mobilité",
+   "location": "Mulhouse",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/mulhouse/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.compte-mobilite.fr/",
+   "operator": "Compte Mobilité",
+   "priority": 2
+  },
+  {
+   "id": "cyclam",
+   "name": "Cycl'AM",
+   "location": "Ardenne Métropole",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/cyclam/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cyclam.ecovelo.mobi",
+   "operator": "Cycl'AM",
+   "priority": 2
+  },
+  {
+   "id": "cyclolibre",
+   "name": "Cyclolibre",
+   "location": "Carcassonne",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/cyclolibre/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cyclolibre.ecovelo.mobi",
+   "operator": "Cyclolibre",
+   "priority": 2
+  },
+  {
+   "id": "cyclovis",
+   "name": "Cyclovis",
+   "location": "Soissons",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/cyclovis/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cyclovis.ecovelo.mobi",
+   "operator": "Cyclovis",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_divia-velodi",
+   "name": "DiviaVélodi",
+   "location": "Dijon",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/divia-velodi",
+   "gbfsHref": null,
+   "company": [
+    "Cykleo SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.3215806,
+   "lon": 5.0414701,
+   "operator": "DiviaVélodi"
+  },
+  {
+   "id": "valenciennes",
+   "name": "Donkey Republic Valenciennes",
+   "location": "Valenciennes",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/valenciennes/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-valenciennes/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "dott-bordeaux",
+   "name": "Dott Bordeaux",
+   "location": "Bordeaux",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/bordeaux/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-bourgoin-jallieu",
+   "name": "Dott Bourgoin-Jallieu",
+   "location": "Bourgoin-Jallieu",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/bourgoin-jallieu/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-lyon",
+   "name": "Dott Lyon",
+   "location": "Lyon",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/lyon/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-ol-vallee",
+   "name": "Dott Ol-Vallee",
+   "location": "Ol-Vallee",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/ol-vallee/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-paris",
+   "name": "Dott Paris",
+   "location": "Paris",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/paris/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-siemu",
+   "name": "Dott SIEMU",
+   "location": "Marne-la-Vallée",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/siemu/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-versailles-grand-parc",
+   "name": "Dott Versailles Grand-Parc",
+   "location": "Versailles",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/versailles-grand-parc/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_altervelo",
+   "name": "alterVélo libre service",
+   "location": "Saint-Pierre",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/altervelo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/altervelo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": -21.3414,
+   "lon": 55.4777,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_chantrerie-captainbike",
+   "name": "Chantrerie VLS (Captain Bike)",
+   "location": "La Chantrerie, Nantes",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/chantrerie-captainbike",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/chantrerie/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.2868203,
+   "lon": -1.5210917,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_choletbus",
+   "name": "Choletbus 2 roues",
+   "location": "Cholet",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/choletbus",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/choletbus/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.06,
+   "lon": -0.8783,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_cyclam",
+   "name": "Cycl’AM",
+   "location": "Ardenne Métropole",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cyclam",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/cyclam/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.7719,
+   "lon": 4.7161,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_cyclolibre",
+   "name": "CYCLOlibre",
+   "location": "Carcassonne",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cyclolibre",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/cyclolibre/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.2127,
+   "lon": 2.3492,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_cyclovis",
+   "name": "Cyclovis",
+   "location": "Soissons",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cyclovis",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/cyclovis/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.3817,
+   "lon": 3.3236,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_karuvelo",
+   "name": "Karu'Vélo",
+   "location": "Pointe-à-Pitre",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/karuvelo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/karu/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 16.2411,
+   "lon": -61.5331,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_le-marcel",
+   "name": "Le Marcel",
+   "location": "Troyes",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/le-marcel",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/lemarcel/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.2997,
+   "lon": 4.0792,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_marseillan",
+   "name": "Marseillan vélo libre-service",
+   "location": "Marseillan",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/marseillan",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/marseillan/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.3572,
+   "lon": 3.5283,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_nemovelo",
+   "name": "NemoVélo",
+   "location": "Nîmes",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nemovelo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/nemovelo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.83819,
+   "lon": 4.35997,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_perivelo",
+   "name": "Périvélo",
+   "location": "Grand Périgueux",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/perivelo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/perivelo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.1929,
+   "lon": 0.7217,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_petites-reines",
+   "name": "Les Petites Reines",
+   "location": "Les Sables d'Olonne",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/petites-reines",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/petitesreines/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.4971,
+   "lon": -1.7805,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_rubis-velo",
+   "name": "Rubis'Vélo",
+   "location": "Bourg-en-Bresse",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/rubis-velo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/beb/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.2056,
+   "lon": 5.2289,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_semo",
+   "name": "semo",
+   "location": "Communauté d'agglomération Seine-Eure",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/semo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/semo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.22,
+   "lon": 1.17,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_tanlib",
+   "name": "Vélo tanlib",
+   "location": "Niort",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/tanlib",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/tanlib/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.3258,
+   "lon": -0.4606,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_tempo-velo",
+   "name": "Tempo Vélo",
+   "location": "Agen",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/tempo-velo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/tempovelo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.2049,
+   "lon": 0.6212,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_tlp-velo",
+   "name": "Tarbes et Lourdes vls",
+   "location": "Tarbes, Lourdes",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/tlp-velo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/tlpmobilites/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.23,
+   "lon": 0.07,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_velectin",
+   "name": "Velect’in",
+   "location": "Calais",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velectin",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/calais/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.948056,
+   "lon": 1.856389,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_velo-baulois",
+   "name": "Le Vélo Baulois",
+   "location": "La Baule-Escoublac",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velo-baulois",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/labaule/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.2867,
+   "lon": -2.3908,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_velocite-laon",
+   "name": "Vélo'Cité",
+   "location": "Laon",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velocite-laon",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/velocite/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.5639,
+   "lon": 3.6244,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_velodaqui",
+   "name": "Vélos d’Aquí",
+   "location": "Argelès-sur-Mer",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velodaqui",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/velodaqui/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 42.5449,
+   "lon": 3.0235,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_velyceo",
+   "name": "vélYcéo",
+   "location": "Saint-Nazaire",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velyceo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/velyceo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.2806,
+   "lon": -2.2086,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_via-velo",
+   "name": "VIA Vélo",
+   "location": "Val d'Ille-Aubigné",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/via-velo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/via/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.2181,
+   "lon": -1.6947,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "citybikes_zebullo",
+   "name": "ZébullO",
+   "location": "Reims",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/zebullo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/zebullo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.2628,
+   "lon": 4.0347,
+   "operator": "Ecovelo"
+  },
+  {
+   "id": "mp_ESTREES",
+   "name": "Estrées Saint Denis",
+   "location": "Estrées-Saint-Denis",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/ESTREES/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "Estrées Saint Denis",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_aqta",
+   "name": "VLS AQTAs",
+   "location": "Auray-Quiberon",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/aqta",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/2.2/auray-quiberon/en/gbfs.json",
+   "company": [
+    "Fifteen",
+    "Veloc'Ouest"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.665705,
+   "lon": -2.983669,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_auxrmlevelo",
+   "name": "AuxR_M",
+   "location": "Auxerre",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/auxrmlevelo",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/auxerre/gbfs.json",
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.796054,
+   "lon": 3.571375,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_brennus",
+   "name": "Brennus à vélo",
+   "location": "Sens",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/brennus",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/sens/gbfs.json",
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.197815,
+   "lon": 3.282785,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_graoulib",
+   "name": "Graoulib",
+   "location": "Metz",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/graoulib",
+   "gbfsHref": "https://gbfs.graoulib.fifteen.eu/gbfs/metz/gbfs.json",
+   "company": [
+    "Metz Métropole",
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.1167,
+   "lon": 6.1667,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_idecycle",
+   "name": "IDEcycle",
+   "location": "Pau",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/idecycle",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/pau/gbfs.json",
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.2957547,
+   "lon": -0.3685668,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_le-velo",
+   "name": "LeVélo",
+   "location": "Marseille",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/le-velo",
+   "gbfsHref": "https://api.omega.fifteen.eu/gbfs/2.2/marseille/en/gbfs.json?&key=MjE0ZDNmMGEtNGFkZS00M2FlLWFmMWItZGNhOTZhMWQyYzM2",
+   "company": [
+    "LeVélo AMP Métropole",
+    "Ville de Marseille",
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.296482,
+   "lon": 5.36978,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_ti-velo",
+   "name": "Ti Vélo",
+   "location": "Landernau",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ti-velo",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/landerneau/gbfs.json",
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.4512,
+   "lon": -4.2551,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_velobaie",
+   "name": "VeloBaie",
+   "location": "Saint-Brieuc",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velobaie",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/saintbrieuc/gbfs.json",
+   "company": [
+    "VeloBaie",
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.514,
+   "lon": -2.765,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_velofluo",
+   "name": "Vélo Fluo",
+   "location": "Grand Est",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velofluo",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/velo-fluo/gbfs.json",
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.484322,
+   "lon": 6.114004,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_velomagg",
+   "name": "Vélomagg",
+   "location": "Montpellier",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velomagg",
+   "gbfsHref": "https://gbfs.theta.fifteen.eu/gbfs/2.2/montpellier/en/gbfs.json",
+   "company": [
+    "TaM",
+    "Fifteen"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.6119,
+   "lon": 3.8772,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_velomat",
+   "name": "Vélo MAT",
+   "location": "Saint-Malo",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velomat",
+   "gbfsHref": null,
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.64,
+   "lon": -2,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_velomodalis",
+   "name": "Vélo Modalis",
+   "location": "Ligne TER Royan - Angoulême",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velomodalis",
+   "gbfsHref": null,
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.7,
+   "lon": -0.33,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_velozef",
+   "name": "VéloZef",
+   "location": "Brest",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velozef",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/brest/gbfs.json",
+   "company": [
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.3905,
+   "lon": -4.48732,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "citybikes_vilvolt",
+   "name": "Vilvolt",
+   "location": "Épinal",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/vilvolt",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/2.2/epinal/gbfs.json",
+   "company": [
+    "Vilvolt CA Épinal",
+    "Communauté d'agglomération Épinal",
+    "Fifteen SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.1833,
+   "lon": 6.4508,
+   "operator": "Fifteen"
+  },
+  {
+   "id": "getaround_aix-en-provence",
+   "name": "Getaround Aix-En-Provence",
+   "location": "Aix-En-Provence",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/aix-en-provence/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/aix-en-provence",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_ajaccio",
+   "name": "Getaround Ajaccio",
+   "location": "Ajaccio",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/ajaccio/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/ajaccio",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_albi",
+   "name": "Getaround Albi",
+   "location": "Albi",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/albi/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/albi",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_amiens",
+   "name": "Getaround Amiens",
+   "location": "Amiens",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/amiens/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/amiens",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_angers",
+   "name": "Getaround Angers",
+   "location": "Angers",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/angers/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/angers",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_antibes",
+   "name": "Getaround Antibes",
+   "location": "Antibes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/antibes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/antibes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_antony",
+   "name": "Getaround Antony",
+   "location": "Antony",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/antony/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/antony",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_argenteuil",
+   "name": "Getaround Argenteuil",
+   "location": "Argenteuil",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/argenteuil/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/argenteuil",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_arles",
+   "name": "Getaround Arles",
+   "location": "Arles",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/arles/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/arles",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_aubervilliers",
+   "name": "Getaround Aubervilliers",
+   "location": "Aubervilliers",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/aubervilliers/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/aubervilliers",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_aulnay-sous-bois",
+   "name": "Getaround Aulnay-Sous-Bois",
+   "location": "Aulnay-Sous-Bois",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/aulnay-sous-bois/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/aulnay-sous-bois",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_avignon",
+   "name": "Getaround Avignon",
+   "location": "Avignon",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/avignon/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/avignon",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_bayeux",
+   "name": "Getaround Bayeux",
+   "location": "Bayeux",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/bayeux/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/bayeux",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_bayonne",
+   "name": "Getaround Bayonne",
+   "location": "Bayonne",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/bayonne/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/bayonne",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_beaumont",
+   "name": "Getaround Beaumont",
+   "location": "Beaumont",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/beaumont/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/beaumont",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_beauvais",
+   "name": "Getaround Beauvais",
+   "location": "Beauvais",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/beauvais/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/beauvais",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_blois",
+   "name": "Getaround Blois",
+   "location": "Blois",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/blois/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/blois",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_bordeaux",
+   "name": "Getaround Bordeaux",
+   "location": "Bordeaux",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/bordeaux/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/bordeaux",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_boulogne-billancourt",
+   "name": "Getaround Boulogne-Billancourt",
+   "location": "Boulogne-Billancourt",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/boulogne-billancourt/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/boulogne-billancourt",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_bourges",
+   "name": "Getaround Bourges",
+   "location": "Bourges",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/bourges/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/bourges",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_brest",
+   "name": "Getaround Brest",
+   "location": "Brest",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/brest/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/brest",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_brive-la-gaillarde",
+   "name": "Getaround Brive-La-Gaillarde",
+   "location": "Brive-La-Gaillarde",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/brive-la-gaillarde/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/brive-la-gaillarde",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_caen",
+   "name": "Getaround Caen",
+   "location": "Caen",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/caen/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/caen",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_calais",
+   "name": "Getaround Calais",
+   "location": "Calais",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/calais/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/calais",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_cannes",
+   "name": "Getaround Cannes",
+   "location": "Cannes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/cannes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/cannes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_cergy",
+   "name": "Getaround Cergy",
+   "location": "Cergy",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/cergy/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/cergy",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_champigny-sur-marne",
+   "name": "Getaround Champigny-Sur-Marne",
+   "location": "Champigny-Sur-Marne",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/champigny-sur-marne/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/champigny-sur-marne",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_clamart",
+   "name": "Getaround Clamart",
+   "location": "Clamart",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/clamart/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/clamart",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_clermont-ferrand",
+   "name": "Getaround Clermont-Ferrand",
+   "location": "Clermont-Ferrand",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/clermont-ferrand/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/clermont-ferrand",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_clichy",
+   "name": "Getaround Clichy",
+   "location": "Clichy",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/clichy/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/clichy",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_colmar",
+   "name": "Getaround Colmar",
+   "location": "Colmar",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/colmar/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/colmar",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_colombes",
+   "name": "Getaround Colombes",
+   "location": "Colombes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/colombes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/colombes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_courbevoie",
+   "name": "Getaround Courbevoie",
+   "location": "Courbevoie",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/courbevoie/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/courbevoie",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_dijon",
+   "name": "Getaround Dijon",
+   "location": "Dijon",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/dijon/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/dijon",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_drancy",
+   "name": "Getaround Drancy",
+   "location": "Drancy",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/drancy/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/drancy",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_dunkerque",
+   "name": "Getaround Dunkerque",
+   "location": "Dunkerque",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/dunkerque/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/dunkerque",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_fontenay-sous-bois",
+   "name": "Getaround Fontenay-Sous-Bois",
+   "location": "Fontenay-Sous-Bois",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/fontenay-sous-bois/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/fontenay-sous-bois",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_grenoble",
+   "name": "Getaround Grenoble",
+   "location": "Grenoble",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/grenoble/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/grenoble",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_issy-les-moulineaux",
+   "name": "Getaround Issy-Les-Moulineaux",
+   "location": "Issy-Les-Moulineaux",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/issy-les-moulineaux/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/issy-les-moulineaux",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_ivry-sur-seine",
+   "name": "Getaround Ivry-Sur-Seine",
+   "location": "Ivry-Sur-Seine",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/ivry-sur-seine/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/ivry-sur-seine",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_laval",
+   "name": "Getaround Laval",
+   "location": "Laval",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/laval/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/laval",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_levallois-perret",
+   "name": "Getaround Levallois-Perret",
+   "location": "Levallois-Perret",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/levallois-perret/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/levallois-perret",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_lille",
+   "name": "Getaround Lille",
+   "location": "Lille",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/lille/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/lille",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_limay",
+   "name": "Getaround Limay",
+   "location": "Limay",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/limay/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/limay",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_limoges",
+   "name": "Getaround Limoges",
+   "location": "Limoges",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/limoges/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/limoges",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_lorient",
+   "name": "Getaround Lorient",
+   "location": "Lorient",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/lorient/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/lorient",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_lyon",
+   "name": "Getaround Lyon",
+   "location": "Lyon",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/lyon/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/lyon",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_macau",
+   "name": "Getaround Macau",
+   "location": "Macau",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/macau/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/macau",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_macon",
+   "name": "Getaround Macon",
+   "location": "Macon",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/macon/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/macon",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_maisons-alfort",
+   "name": "Getaround Maisons-Alfort",
+   "location": "Maisons-Alfort",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/maisons-alfort/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/maisons-alfort",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_marseille",
+   "name": "Getaround Marseille",
+   "location": "Marseille",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/marseille/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/marseille",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_meaux",
+   "name": "Getaround Meaux",
+   "location": "Meaux",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/meaux/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/meaux",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_meru",
+   "name": "Getaround Meru",
+   "location": "Meru",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/meru/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/meru",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_metz",
+   "name": "Getaround Metz",
+   "location": "Metz",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/metz/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/metz",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_montauban",
+   "name": "Getaround Montauban",
+   "location": "Montauban",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/montauban/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/montauban",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_montpellier",
+   "name": "Getaround Montpellier",
+   "location": "Montpellier",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/montpellier/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/montpellier",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_montreuil",
+   "name": "Getaround Montreuil",
+   "location": "Montreuil",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/montreuil/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/montreuil",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_mulhouse",
+   "name": "Getaround Mulhouse",
+   "location": "Mulhouse",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/mulhouse/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/mulhouse",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_nancy",
+   "name": "Getaround Nancy",
+   "location": "Nancy",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/nancy/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/nancy",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_nanterre",
+   "name": "Getaround Nanterre",
+   "location": "Nanterre",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/nanterre/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/nanterre",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_nantes",
+   "name": "Getaround Nantes",
+   "location": "Nantes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/nantes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/nantes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_narbonne",
+   "name": "Getaround Narbonne",
+   "location": "Narbonne",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/narbonne/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/narbonne",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_neuilly-sur-seine",
+   "name": "Getaround Neuilly-Sur-Seine",
+   "location": "Neuilly-Sur-Seine",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/neuilly-sur-seine/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/neuilly-sur-seine",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_nice",
+   "name": "Getaround Nice",
+   "location": "Nice",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/nice/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/nice",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_niort",
+   "name": "Getaround Niort",
+   "location": "Niort",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/niort/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/niort",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_noisy-le-grand",
+   "name": "Getaround Noisy-Le-Grand",
+   "location": "Noisy-Le-Grand",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/noisy-le-grand/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/noisy-le-grand",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_orange",
+   "name": "Getaround Orange",
+   "location": "Orange",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/orange/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/orange",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_pantin",
+   "name": "Getaround Pantin",
+   "location": "Pantin",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/pantin/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/pantin",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_paris",
+   "name": "Getaround Paris",
+   "location": "Paris",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/paris/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/paris",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_pau",
+   "name": "Getaround Pau",
+   "location": "Pau",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/pau/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/pau",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_perpignan",
+   "name": "Getaround Perpignan",
+   "location": "Perpignan",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/perpignan/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/perpignan",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_pessac",
+   "name": "Getaround Pessac",
+   "location": "Pessac",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/pessac/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/pessac",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_poitiers",
+   "name": "Getaround Poitiers",
+   "location": "Poitiers",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/poitiers/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/poitiers",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_quimper",
+   "name": "Getaround Quimper",
+   "location": "Quimper",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/quimper/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/quimper",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_reims",
+   "name": "Getaround Reims",
+   "location": "Reims",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/reims/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/reims",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_rennes",
+   "name": "Getaround Rennes",
+   "location": "Rennes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/rennes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/rennes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_roubaix",
+   "name": "Getaround Roubaix",
+   "location": "Roubaix",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/roubaix/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/roubaix",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_rouen",
+   "name": "Getaround Rouen",
+   "location": "Rouen",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/rouen/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/rouen",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_rueil-malmaison",
+   "name": "Getaround Rueil-Malmaison",
+   "location": "Rueil-Malmaison",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/rueil-malmaison/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/rueil-malmaison",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-brieuc",
+   "name": "Getaround Saint-Brieuc",
+   "location": "Saint-Brieuc",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-brieuc/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-brieuc",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-denis",
+   "name": "Getaround Saint-Denis",
+   "location": "Saint-Denis",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-denis/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-denis",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-laurent",
+   "name": "Getaround Saint-Laurent",
+   "location": "Saint-Laurent",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-laurent/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-laurent",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-louis",
+   "name": "Getaround Saint-Louis",
+   "location": "Saint-Louis",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-louis/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-louis",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-malo",
+   "name": "Getaround Saint-Malo",
+   "location": "Saint-Malo",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-malo/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-malo",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-nazaire",
+   "name": "Getaround Saint-Nazaire",
+   "location": "Saint-Nazaire",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-nazaire/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-nazaire",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-paul",
+   "name": "Getaround Saint-Paul",
+   "location": "Saint-Paul",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-paul/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-paul",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-quentin",
+   "name": "Getaround Saint-Quentin",
+   "location": "Saint-Quentin",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-quentin/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-quentin",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_saint-quentin-en-yvelines",
+   "name": "Getaround Saint-Quentin-En-Yvelines",
+   "location": "Saint-Quentin-En-Yvelines",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/saint-quentin-en-yvelines/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/saint-quentin-en-yvelines",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_sarcelles",
+   "name": "Getaround Sarcelles",
+   "location": "Sarcelles",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/sarcelles/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/sarcelles",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_sartrouville",
+   "name": "Getaround Sartrouville",
+   "location": "Sartrouville",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/sartrouville/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/sartrouville",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_strasbourg",
+   "name": "Getaround Strasbourg",
+   "location": "Strasbourg",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/strasbourg/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/strasbourg",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_tarbes",
+   "name": "Getaround Tarbes",
+   "location": "Tarbes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/tarbes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/tarbes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_toulon",
+   "name": "Getaround Toulon",
+   "location": "Toulon",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/toulon/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/toulon",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_toulouse",
+   "name": "Getaround Toulouse",
+   "location": "Toulouse",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/toulouse/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/toulouse",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_tourcoing",
+   "name": "Getaround Tourcoing",
+   "location": "Tourcoing",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/tourcoing/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/tourcoing",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_tours",
+   "name": "Getaround Tours",
+   "location": "Tours",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/tours/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/tours",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_troyes",
+   "name": "Getaround Troyes",
+   "location": "Troyes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/troyes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/troyes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_valence",
+   "name": "Getaround Valence",
+   "location": "Valence",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/valence/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/valence",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_vannes",
+   "name": "Getaround Vannes",
+   "location": "Vannes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/vannes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/vannes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_versailles",
+   "name": "Getaround Versailles",
+   "location": "Versailles",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/versailles/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/versailles",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_villeurbanne",
+   "name": "Getaround Villeurbanne",
+   "location": "Villeurbanne",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/villeurbanne/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/villeurbanne",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_vitry-sur-seine",
+   "name": "Getaround Vitry-Sur-Seine",
+   "location": "Vitry-Sur-Seine",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/vitry-sur-seine/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/vitry-sur-seine",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "mp_GEVAUDAN",
+   "name": "Gévaudan",
+   "location": "Gévaudan",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/GEVAUDAN/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "Gévaudan",
+   "priority": 2
+  },
+  {
+   "id": "graoulib_metz",
+   "name": "GraouLib'",
+   "location": "Metz",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/metz/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.eurometropolemetz.eu/a-la-une/une/graoulib-la-location-de-velos-electriques-en-libre-service",
+   "operator": "GraouLib'",
+   "priority": 2
+  },
+  {
+   "id": "idecycle_pau",
+   "name": "IDEcycle (Pau)",
+   "location": "PAU",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/pau/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://gbfs.partners.fifteen.eu",
+   "operator": "IDEcycle ( )",
+   "priority": 2
+  },
+  {
+   "id": "impulsyon",
+   "name": "Impulsyon",
+   "location": "La Roche-sur-Yon",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/impulsyon/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://impulsyon.ecovelo.mobi",
+   "operator": "Impulsyon",
+   "priority": 2
+  },
+  {
+   "id": "karu",
+   "name": "Karu'Vélo",
+   "location": "Pointe-à-Pitre",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/karu/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://karuvelo.ecovelo.mobi/",
+   "operator": "Karu'Vélo",
+   "priority": 2
+  },
+  {
+   "id": "knot_strasbourg",
+   "name": "Knot Strasbourg",
+   "location": "Strasbourg",
+   "api": "gbfs",
+   "url": "https://api.knotcity.io/gbfs/v3/strasbourg/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://knot.city/ride/where/strasbourg/",
+   "operator": "Knot",
+   "priority": 2
+  },
+  {
+   "id": "labaule",
+   "name": "La Baule",
+   "location": "La Baule",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/labaule/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://labaule.ecovelo.mobi",
+   "operator": "La Baule",
+   "priority": 2
+  },
+  {
+   "id": "lemarcel",
+   "name": "Le Marcel",
+   "location": "Troyes",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/lemarcel/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://lemarcelavelo.ecovelo.mobi",
+   "operator": "Le Marcel",
+   "priority": 2
+  },
+  {
+   "id": "velo-tbm-bordeaux",
+   "name": "Le Vélo par TBM",
+   "location": "Bordeaux",
+   "api": "gbfs",
+   "url": "https://bdx.mecatran.com/utw/ws/gbfs/bordeaux/v3/gbfs.json?apiKey=opendata-bordeaux-metropole-flux-gtfs-rt",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.infotbm.com/fr/le-velo",
+   "operator": "Le Vélo par TBM",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_le-velo-star",
+   "name": "LE vélo Star",
+   "location": "Rennes",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/le-velo-star",
+   "gbfsHref": null,
+   "company": [
+    "Keolis",
+    "Rennes Metropole"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.114167,
+   "lon": -1.680833,
+   "operator": "LE vélo Star"
+  },
+  {
+   "id": "le_velo_star",
+   "name": "LE vélo STAR",
+   "location": "Rennes",
+   "api": "gbfs",
+   "url": "https://eu.ftp.opendatasoft.com/star/gbfs/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.star.fr/le-velo/nos-offres/vls/",
+   "operator": "LE vélo STAR",
+   "priority": 2
+  },
+  {
+   "id": "84b174c4-eb74-5d07-bdeb-27f4215d2aa9",
+   "name": "Leo and Go",
+   "location": "Lyon",
+   "api": "gbfs",
+   "url": "https://download.data.grandlyon.com/files/rdata/lag_leoandgo.disponibilite/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.leoandgo.com/",
+   "operator": "Leo and Go",
+   "priority": 2
+  },
+  {
+   "id": "petitesreines",
+   "name": "Les Petites Reines",
+   "location": "Les Sables-d'Olonne",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/petitesreines/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://lespetitesreines.ecovelo.mobi",
+   "operator": "Les Petites Reines",
+   "priority": 2
+  },
+  {
+   "id": "levelo_inurba_marseille",
+   "name": "levélo - Marseille",
+   "location": "Marseille",
+   "api": "gbfs",
+   "url": "https://gbfs.omega.fifteen.eu/gbfs/2.2/marseille/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://levelo.ampmetropole.fr",
+   "operator": "levélo",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_libelo",
+   "name": "Libélo",
+   "location": "Valence",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/libelo",
+   "gbfsHref": "https://valencefr.publicbikesystem.net/ube/gbfs/v1/",
+   "company": [
+    "PBSC Urban Solutions"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 44.922726,
+   "lon": 4.905634,
+   "operator": "Libélo"
+  },
+  {
+   "id": "libelo",
+   "name": "Libélo",
+   "location": "Valence",
+   "api": "gbfs",
+   "url": "https://valence.publicbikesystem.net/customer/gbfs/v3.0/gbfs.json",
+   "versions": [
+    "1.1",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.vrd-mobilites.fr/velo/",
+   "operator": "Libélo",
+   "priority": 2
+  },
+  {
+   "id": "lime_antony",
+   "name": "Lime Antony",
+   "location": "Antony",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/antony/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_casa",
+   "name": "Lime Sophia Antipolis",
+   "location": "Sophia Antipolis",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/casa/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_leslilas",
+   "name": "Lime Les Lilas",
+   "location": "Les Lilas",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/leslilas/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_lille",
+   "name": "Lime Lille",
+   "location": "Lille",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/lille/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_marseille",
+   "name": "Lime Marseille",
+   "location": "Marseille",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/marseille/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_nice",
+   "name": "Lime Nice",
+   "location": "Nice",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/nice/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_nogent",
+   "name": "Lime Nogent-sur-Marne",
+   "location": "Nogent-sur-Marne",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/nogent/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_paris",
+   "name": "Lime Paris",
+   "location": "Paris",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/paris/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_paris_saclay",
+   "name": "Lime Paris Saclay",
+   "location": "Paris-Saclay",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/paris_saclay/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://li.me/",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_paris_west",
+   "name": "Lime Paris West",
+   "location": "Paris West",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/paris_west/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "lime_sceaux",
+   "name": "Lime Sceaux",
+   "location": "Sceaux",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/sceaux/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.li.me",
+   "operator": "Lime",
+   "priority": 2
+  },
+  {
+   "id": "inurba-rouen",
+   "name": "LOVELO Libre-service",
+   "location": "Rouen",
+   "api": "gbfs",
+   "url": "https://gbfs.urbansharing.com/lovelolibreservice.fr/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://lovelolibreservice.fr/",
+   "operator": "LOVELO Libre-service",
+   "priority": 2
+  },
+  {
+   "id": "Marguerite_FR_Nantes",
+   "name": "Marguerite - Véhicule en libre-service à Nantes",
+   "location": "Nantes",
+   "api": "gbfs",
+   "url": "https://www.imarguerite.com/opendata/gbfs/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.imarguerite.com",
+   "operator": "Marguerite - Véhicule en libre-service à",
+   "priority": 2
+  },
+  {
+   "id": "montenvelo_mont_blanc",
+   "name": "MontenVélo",
+   "location": "Mont Blanc",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/mont_blanc/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://montenvelo.fr/",
+   "operator": "MontenVélo",
+   "priority": 2
+  },
+  {
+   "id": "nantes",
+   "name": "Naolib",
+   "location": "Nantes",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/nantes/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velo.naolib.fr/",
+   "operator": "Naolib",
+   "priority": 2
+  },
+  {
+   "id": "chantrerie",
+   "name": "Naolib Micromob'",
+   "location": "Chantrerie",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/chantrerie/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://naolib.fr/fr/velos/micromob-1",
+   "operator": "Naolib Micromob'",
+   "priority": 2
+  },
+  {
+   "id": "nemovelo",
+   "name": "NemoVélo",
+   "location": "Nîmes",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/nemovelo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://nemo-velo.fr/",
+   "operator": "NemoVélo",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velo2",
+   "name": "VélO2",
+   "location": "Cergy",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velo2",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.03561699999999,
+   "lon": 2.060325,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_velocite-mulhouse",
+   "name": "VéloCité",
+   "location": "Mulhouse",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velocite-mulhouse",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.750839,
+   "lon": 7.335888,
+   "operator": "nextbike"
+  },
+  {
+   "id": "nextbike_ae",
+   "name": "Vélhop - Strasbourg",
+   "location": "Strasbourg, FR",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ae/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://vls.velhop.strasbourg.eu/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_af",
+   "name": "VéloCité Mulhouse",
+   "location": "Mulhouse",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_af/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velocite-mulhouse.fr/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_ah",
+   "name": "VélO2",
+   "location": "FR",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_ah/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velo2.cergypontoise.fr/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "ogalo",
+   "name": "Ogalo Cyclette",
+   "location": "Saumur",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/ogalo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ogalo.ecovelo.mobi",
+   "operator": "Ogalo Cyclette",
+   "priority": 2
+  },
+  {
+   "id": "mp_OLORON",
+   "name": "OLORON",
+   "location": "Oloron-Sainte-Marie",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/OLORON/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "OLORON",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_optymo",
+   "name": "Optymo",
+   "location": "Belfort",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/optymo",
+   "gbfsHref": "https://gbfs.partners.fifteen.eu/gbfs/2.2/belfort/gbfs.json",
+   "company": [
+    "SMTC 90"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.641111,
+   "lon": 6.849444,
+   "operator": "Optymo"
+  },
+  {
+   "id": "Optymo_FR_Belfort",
+   "name": "Optymo Belfort",
+   "location": "Belfort",
+   "api": "gbfs",
+   "url": "https://data.optymo.fr/vls/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.optymo.fr/",
+   "operator": "Optymo",
+   "priority": 2
+  },
+  {
+   "id": "Optymo_Belfort_ALS",
+   "name": "Optymo Belfort Auto libre-service",
+   "location": "Belfort",
+   "api": "gbfs",
+   "url": "https://data.optymo.fr/als/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.optymo.fr/",
+   "operator": "Optymo Auto libre-service",
+   "priority": 2
+  },
+  {
+   "id": "mp_Opale",
+   "name": "PAYS D'OPALE",
+   "location": "Pays d'Opale",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/Opale/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "PAYS D'OPALE",
+   "priority": 2
+  },
+  {
+   "id": "mp_ARBRESLE",
+   "name": "PAYS DE L'ARBRESLE - VEL'PAR",
+   "location": "Courzieu",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/ARBRESLE/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "PAYS DE L'ARBRESLE - VEL'PAR",
+   "priority": 2
+  },
+  {
+   "id": "lesherbiers",
+   "name": "Pays des Herbiers Mobilités",
+   "location": "Les Herbiers",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/lesherbiers/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://paysdesherbiersmobilites.ecovelo.mobi",
+   "operator": "Pays des Herbiers Mobilités",
+   "priority": 2
+  },
+  {
+   "id": "mp_COQUELICOT",
+   "name": "PAYS DU COQUELICOT",
+   "location": "Albert",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/COQUELICOT/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "PAYS DU COQUELICOT",
+   "priority": 2
+  },
+  {
+   "id": "perivelo",
+   "name": "Périvélo",
+   "location": "Périgueux",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/perivelo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://perivelolibreservice.ecovelo.mobi",
+   "operator": "Périvélo",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_pony-nice",
+   "name": "Pony",
+   "location": "Nice",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/pony-nice",
+   "gbfsHref": "https://gbfs.getapony.com/v1/Nice/en/gbfs.json?key=AIzaSyBMkR2fCYvZZC22Ls5A5wJQRwDERao07Nc",
+   "company": [
+    "Pony"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.695949,
+   "lon": 7.271413,
+   "operator": "Pony"
+  },
+  {
+   "id": "pony_Angers",
+   "name": "Pony Angers",
+   "location": "Angers",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-angers-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Basque_Country",
+   "name": "Pony Basque Country",
+   "location": "Basque Country",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-pays-basque-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Beauvais",
+   "name": "Pony Beauvais",
+   "location": "Beauvais",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-beauvais-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_bordeaux",
+   "name": "Pony Bordeaux",
+   "location": "Bordeaux",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-bordeaux-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Bourges",
+   "name": "Pony Bourges",
+   "location": "Bourges",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-bourges-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Evry",
+   "name": "Pony Evry",
+   "location": "Evry",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-evry-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Herouville",
+   "name": "Pony Herouville",
+   "location": "Herouville-Saint-Clair",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-herouville-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Limoges",
+   "name": "Pony Limoges",
+   "location": "Limoges",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-limoges-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Lorient",
+   "name": "Pony Lorient",
+   "location": "Lorient",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-lorient-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Marseille",
+   "name": "Pony Marseille",
+   "location": "Marseille",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-marseille-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Nice",
+   "name": "Pony Nice",
+   "location": "Nice",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-nice-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_Perpignan",
+   "name": "Pony Perpignan",
+   "location": "Perpignan",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-perpignan-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "pony_poitiers",
+   "name": "Pony Poitiers",
+   "location": "Poitiers",
+   "api": "gbfs",
+   "url": "https://proxy.transport.data.gouv.fr/resource/pony-poitiers-gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getapony.com/",
+   "operator": "Pony",
+   "priority": 2
+  },
+  {
+   "id": "mp_VASSIVIERE",
+   "name": "Porte de Vassivière",
+   "location": "Eymoutiers",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/VASSIVIERE/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "Porte de Vassivière",
+   "priority": 2
+  },
+  {
+   "id": "clem-remi",
+   "name": "Rémi Autopartage",
+   "location": "Centre-Val de loire",
+   "api": "gbfs",
+   "url": "https://gbfs.clem.mobi/remi/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://remiautopartage.clem.mobi/",
+   "operator": "Rémi Autopartage",
+   "priority": 2
+  },
+  {
+   "id": "rhoule",
+   "name": "Rhoule",
+   "location": "Piriac-sur-Mer",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/rhoule/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://rhoule.ecovelo.mobi",
+   "operator": "Rhoule",
+   "priority": 2
+  },
+  {
+   "id": "rlvlib",
+   "name": "RLV'Lib",
+   "location": "Riom",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/rlvlib/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://rlvlib.ecovelo.mobi",
+   "operator": "RLV'Lib",
+   "priority": 2
+  },
+  {
+   "id": "beb",
+   "name": "Rubis'Velo",
+   "location": "Bourg-en-Bresse",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/beb/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://rubis.ecovelo.mobi",
+   "operator": "Rubis'Velo",
+   "priority": 2
+  },
+  {
+   "id": "semo",
+   "name": "Semo Vélo",
+   "location": "Louviers",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/semo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://semo.ecovelo.mobi",
+   "operator": "Semo Vélo",
+   "priority": 2
+  },
+  {
+   "id": "tempovelo",
+   "name": "Tempovelo",
+   "location": "Agen",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/tempovelo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://tempovelo.ecovelo.mobi/",
+   "operator": "Tempovelo",
+   "priority": 2
+  },
+  {
+   "id": "ti_velo",
+   "name": "Ti Vélo",
+   "location": "Landerneau",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/landerneau/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.landerneau.bzh",
+   "operator": "Ti Vélo",
+   "priority": 2
+  },
+  {
+   "id": "tlpmobilites",
+   "name": "TLP Mobilites",
+   "location": "Tarbes",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/tlpmobilites/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://tlpmobilites.ecovelo.mobi/",
+   "operator": "TLP Mobilites",
+   "priority": 2
+  },
+  {
+   "id": "twisto_velolib_caen",
+   "name": "Twisto Vélolib",
+   "location": "Caen",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/caen/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.twisto.fr/se-deplacer/velo/velolib",
+   "operator": "Twisto Vélolib",
+   "priority": 2
+  },
+  {
+   "id": "v_lille",
+   "name": "V'lille",
+   "location": "Lille",
+   "api": "gbfs",
+   "url": "https://media.ilevia.fr/opendata/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ilevia.fr/v-lille",
+   "operator": "V'lille",
+   "priority": 2
+  },
+  {
+   "id": "mp_OSSAU",
+   "name": "VALLEE D'OSSAU",
+   "location": "Arundy",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/OSSAU/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "VALLEE D'OSSAU",
+   "priority": 2
+  },
+  {
+   "id": "calais-velos",
+   "name": "Vel’in",
+   "location": "Calais",
+   "api": "gbfs",
+   "url": "https://stce.transdev-hdf.fr/gbfs/",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.vel-in.fr/",
+   "operator": "Vel’in",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_vel-in",
+   "name": "Vél'in",
+   "location": "Calais",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/vel-in",
+   "gbfsHref": null,
+   "company": [
+    "Veolia"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.95,
+   "lon": 1.85,
+   "operator": "Vél'in"
+  },
+  {
+   "id": "amiens",
+   "name": "Velam",
+   "location": "Amiens",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/amiens/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velam.cyclocity.fr/",
+   "operator": "Velam",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velam",
+   "name": "Vélam",
+   "location": "Amiens",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velam",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/amiens/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 49.894067,
+   "lon": 2.295753,
+   "operator": "Vélam"
+  },
+  {
+   "id": "calais",
+   "name": "Velect'in",
+   "location": "Calais",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/calais/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velectin.ecovelo.mobi",
+   "operator": "Velect'in",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velhop",
+   "name": "Vélhop",
+   "location": "Strasbourg",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velhop",
+   "gbfsHref": null,
+   "company": [
+    "Strasbourg Mobilités"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.583611,
+   "lon": 7.748056,
+   "operator": "Vélhop"
+  },
+  {
+   "id": "citybikes_velibeo",
+   "name": "Vélibéo",
+   "location": "Brive-la-Gaillarde",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velibeo",
+   "gbfsHref": "https://api.gbfs.ecovelo.mobi/velibeo/gbfs.json",
+   "company": [
+    "Ecovelo"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.1583,
+   "lon": 1.5321,
+   "operator": "Vélib'"
+  },
+  {
+   "id": "Paris",
+   "name": "Vélib' Metropole",
+   "location": "Paris",
+   "api": "gbfs",
+   "url": "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velib-metropole.fr/",
+   "operator": "Vélib'",
+   "priority": 2
+  },
+  {
+   "id": "velibeo",
+   "name": "Vélibéo",
+   "location": "Brive-la-Gaillarde",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/velibeo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velibeo.ecovelo.mobi",
+   "operator": "Vélib'",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velitul",
+   "name": "Vélitul",
+   "location": "Laval",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velitul",
+   "gbfsHref": null,
+   "company": [
+    "Cykleo SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.0706687,
+   "lon": -0.7734022,
+   "operator": "Vélitul"
+  },
+  {
+   "id": "velivert_saint_etienne",
+   "name": "Vélivert",
+   "location": "Saint-Étienne",
+   "api": "gbfs",
+   "url": "https://api.saint-etienne-metropole.fr/velivert/api/gbfs/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velivert.fr/",
+   "operator": "Vélivert",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velo",
+   "name": "Vélô",
+   "location": "Toulouse",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velo",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/toulouse/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 43.604652,
+   "lon": 1.444209,
+   "operator": "Vélô"
+  },
+  {
+   "id": "toulouse",
+   "name": "VélÔToulouse",
+   "location": "Toulouse",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/toulouse/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "http://www.velo.toulouse.fr/",
+   "operator": "VélÔ",
+   "priority": 2
+  },
+  {
+   "id": "velodaqui",
+   "name": "Vélo d'Aqui",
+   "location": "Argelès-sur-Mer",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/velodaqui/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velodaqui.ecovelo.mobi",
+   "operator": "Vélo d'Aqui",
+   "priority": 2
+  },
+  {
+   "id": "grand-est",
+   "name": "Vélo Fluo Grand-Est",
+   "location": "Grand Est",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/velo-fluo/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.fluo.grandest.fr/velo-fluo/",
+   "operator": "Vélo Fluo Grand-Est",
+   "priority": 2
+  },
+  {
+   "id": "modalis_royan",
+   "name": "Vélo Modalis Royan",
+   "location": "Royan",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/modalis-royan/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velomodalis.fr/",
+   "operator": "Vélo Modalis",
+   "priority": 2
+  },
+  {
+   "id": "velo_modalis_angouleme",
+   "name": "Vélo Modalis Angoulême",
+   "location": "Angoulême",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/angouleme/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velomodalis.fr/fr/",
+   "operator": "Vélo Modalis",
+   "priority": 2
+  },
+  {
+   "id": "velo-modalis-saintes",
+   "name": "Vélo Modalis Saintes",
+   "location": "Saintes",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/saintes/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velomodalis.fr/fr/",
+   "operator": "Vélo Modalis",
+   "priority": 2
+  },
+  {
+   "id": "velo-modalis",
+   "name": "Vélo Modalis Grand Cognac",
+   "location": "Cognac",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/velo-modalis/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velomodalis.fr/",
+   "operator": "Vélo Modalis Grand",
+   "priority": 2
+  },
+  {
+   "id": "tanlib",
+   "name": "Vélo Tanlib",
+   "location": "Niort",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/tanlib/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://tanlib.ecovelo.mobi",
+   "operator": "Vélo Tanlib",
+   "priority": 2
+  },
+  {
+   "id": "mp_LASCAUX",
+   "name": "VELO VEZERE LASCAUX",
+   "location": "Lascaux",
+   "api": "gbfs",
+   "url": "https://www.mobility-parc.net/gbfs/v3/LASCAUX/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobility-parc.net/",
+   "operator": "VELO VEZERE",
+   "priority": 2
+  },
+  {
+   "id": "saintbrieuc",
+   "name": "Vélo'Baie",
+   "location": "Saint-Brieuc",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/saintbrieuc/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.saintbrieuc-armor-agglo.bzh/velobaie",
+   "operator": "Vélo'Baie",
+   "priority": 2
+  },
+  {
+   "id": "auchveloc",
+   "name": "Auch Velo'C",
+   "location": "Auch",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/auchveloc/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://auchveloc.ecovelo.mobi/",
+   "operator": "Velo'C",
+   "priority": 2
+  },
+  {
+   "id": "velocite",
+   "name": "Vélo'Cité",
+   "location": "Laon",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/velocite/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velocite.ecovelo.mobi",
+   "operator": "Vélo'Cité",
+   "priority": 2
+  },
+  {
+   "id": "lyon",
+   "name": "Vélo'v",
+   "location": "Lyon",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/lyon/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velov.grandlyon.com/en/home",
+   "operator": "Vélo'v",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velov",
+   "name": "Vélo'V",
+   "location": "Lyon",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velov",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/lyon/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 45.764043,
+   "lon": 4.835659,
+   "operator": "Vélo'V"
+  },
+  {
+   "id": "citybikes_veloplus-velotao",
+   "name": "Vélo+/VéloTAO",
+   "location": "Orléans",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/veloplus-velotao",
+   "gbfsHref": null,
+   "company": [
+    "Cykleo SAS"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.9027336,
+   "lon": 1.9086066,
+   "operator": "Vélo+/VéloTAO"
+  },
+  {
+   "id": "cergy",
+   "name": "VélO2",
+   "location": "Cergy-Pontoise",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/cergy/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velo2.cergypontoise.fr/",
+   "operator": "VélO2",
+   "priority": 2
+  },
+  {
+   "id": "besancon",
+   "name": "VéloCité",
+   "location": "Besançon",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/besancon/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velocite.besancon.fr/",
+   "operator": "VéloCité",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velocite-besancon",
+   "name": "VéloCité",
+   "location": "Besançon",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velocite-besancon",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/besancon/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 47.237829,
+   "lon": 6.024053899999999,
+   "operator": "VéloCité"
+  },
+  {
+   "id": "velomagg_montpellier",
+   "name": "Vélomagg",
+   "location": "Montpellier",
+   "api": "gbfs",
+   "url": "https://gbfs.theta.fifteen.eu/gbfs/montpellier/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.tam-voyages.com/presentation/?rub_code=1&thm_id=24",
+   "operator": "Vélomagg",
+   "priority": 2
+  },
+  {
+   "id": "velomoove_pompey",
+   "name": "VéloMoove",
+   "location": "Pompey",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/pompey/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velomoove.bassinpompey.fr",
+   "operator": "VéloMoove",
+   "priority": 2
+  },
+  {
+   "id": "velonecy60minutes_annecy",
+   "name": "Vélonecy",
+   "location": "Annecy",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/annecy/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://mobilites.grandannecy.fr/",
+   "operator": "Vélonecy",
+   "priority": 2
+  },
+  {
+   "id": "velopop",
+   "name": "Vélopop",
+   "location": "Avignon",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/avignon/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velo-grandavignon.fr/fr/",
+   "operator": "Vélopop",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_velostanlib",
+   "name": "vélOstan'lib",
+   "location": "Nancy",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/velostanlib",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/nancy/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 48.692054,
+   "lon": 6.184417,
+   "operator": "vélOstan'lib"
+  },
+  {
+   "id": "nancy",
+   "name": "VélOstan'lib",
+   "location": "Nancy",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/nancy/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.velostanlib.fr/",
+   "operator": "VélOstan'lib",
+   "priority": 2
+  },
+  {
+   "id": "velozef",
+   "name": "VéloZef",
+   "location": "Brest",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/2.2/brest/en/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bibus.fr/services/velozef-le-velo-assistance-electrique-en-libre-service",
+   "operator": "VéloZef",
+   "priority": 2
+  },
+  {
+   "id": "velyceo",
+   "name": "VélYcéo",
+   "location": "Saint-Nazaire",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/velyceo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://velyceo.ecovelo.mobi",
+   "operator": "VélYcéo",
+   "priority": 2
+  },
+  {
+   "id": "vernouvelo",
+   "name": "Vernou Vélo",
+   "location": "Vernou-en-Sologne",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/vernouvelo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://vernouvelo.ecovelo.mobi/",
+   "operator": "Vernou Vélo",
+   "priority": 2
+  },
+  {
+   "id": "vertuose",
+   "name": "Vertuose",
+   "location": "Longwy",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/vertuose/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://vertuose.ecovelo.mobi",
+   "operator": "Vertuose",
+   "priority": 2
+  },
+  {
+   "id": "viavelo",
+   "name": "Viavélo",
+   "location": "Villefranche-sur-Saone",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/viavelo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://viavelo.ecovelo.mobi/",
+   "operator": "Viavélo",
+   "priority": 2
+  },
+  {
+   "id": "vilvolt_epinal",
+   "name": "Vilvolt",
+   "location": "Épinal",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/epinal/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://vilvolt.fr/",
+   "operator": "Vilvolt",
+   "priority": 2
+  },
+  {
+   "id": "vivelo",
+   "name": "Vivélo",
+   "location": "Vichy",
+   "api": "gbfs",
+   "url": "https://gbfs.partners.fifteen.eu/gbfs/vichy/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.mobivie.fr/se-deplacer/vivelo/",
+   "operator": "Vivélo",
+   "priority": 2
+  },
+  {
+   "id": "voi_Grand_Paris_Seine_et_Oise",
+   "name": "Voi Grand Paris Seine et Oise",
+   "location": "Grand Paris Seine et Oise",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/422/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_Grenoble",
+   "name": "Voi Grenoble",
+   "location": "Grenoble",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/358/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_Le_Havre",
+   "name": "Voi Le Havre",
+   "location": "Le Havre",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/336/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_Lyon",
+   "name": "Voi Lyon",
+   "location": "Lyon",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/814/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_Marseille",
+   "name": "Voi Marseille",
+   "location": "Marseille",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/66/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_Nantes",
+   "name": "Voi Nantes",
+   "location": "Nantes",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/421/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_Paris",
+   "name": "Voi Paris",
+   "location": "Paris",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/352/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_SQY",
+   "name": "Voi Saint-Quentin-en-Yvelines",
+   "location": "Saint-Quentin-en-Yvelines",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/355/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voi_V'Lônes",
+   "name": "Voi V'Lônes",
+   "location": "Saint-Genis-Laval",
+   "api": "gbfs",
+   "url": "https://api.voiapp.io/gbfs/fr/6bb6b5dc-1cda-4da7-9216-d3023a0bc54a/v2/406/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "yego bordeaux",
+   "name": "YEGO Bordeaux",
+   "location": "Bordeaux",
+   "api": "gbfs",
+   "url": "https://services.rideyego.com/gbfs/2-3/bordeaux/fr/gbfs",
+   "versions": [
+    "1.1",
+    "2.0",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.rideyego.com/",
+   "operator": "Yego",
+   "priority": 2
+  },
+  {
+   "id": "yego nice",
+   "name": "YEGO Nice",
+   "location": "Nice",
+   "api": "gbfs",
+   "url": "https://services.rideyego.com/gbfs/2-3/nice/fr/gbfs",
+   "versions": [
+    "1.1",
+    "2.0",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.rideyego.com/",
+   "operator": "Yego",
+   "priority": 2
+  },
+  {
+   "id": "yego paris",
+   "name": "YEGO Paris",
+   "location": "Paris",
+   "api": "gbfs",
+   "url": "https://services.rideyego.com/gbfs/2-3/paris/fr/gbfs",
+   "versions": [
+    "1.1",
+    "2.0",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.rideyego.com/",
+   "operator": "Yego",
+   "priority": 2
+  },
+  {
+   "id": "yego toulouse",
+   "name": "YEGO Toulouse",
+   "location": "Toulouse",
+   "api": "gbfs",
+   "url": "https://services.rideyego.com/gbfs/2-3/toulouse/fr/gbfs",
+   "versions": [
+    "1.1",
+    "2.0",
+    "2.1",
+    "2.2",
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.rideyego.com/",
+   "operator": "Yego",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_yelo-velo",
+   "name": "Yélo Vélo",
+   "location": "La Rochelle",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/yelo-velo",
+   "gbfsHref": null,
+   "company": [
+    "Communauté d'Agglomération de La Rochelle"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 46.1591,
+   "lon": -1.1509,
+   "operator": "Yélo Vélo"
+  },
+  {
+   "id": "zebullo",
+   "name": "Zebullo",
+   "location": "Reims",
+   "api": "gbfs",
+   "url": "https://api.gbfs.v3.0.ecovelo.mobi/zebullo/gbfs.json",
+   "versions": [
+    "2.2",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zebullo.ecovelo.mobi",
+   "operator": "Zebullo",
+   "priority": 2
+  }
+ ]
+}

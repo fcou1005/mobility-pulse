@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94663130-fleet.xml</id>
+  <title>Mobility Pulse – Hoorn: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-09T15:45:02Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94663130-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Hoorn</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 21 Fahrzeuge im Feed seit dem vorigen Lauf (+38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte gewachsen in Hoorn</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 29 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Hoorn</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 19 Fahrzeuge im Feed seit dem vorigen Lauf (+40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Hoorn</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 19 Fahrzeuge im Feed seit dem vorigen Lauf (+40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Hoorn</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">27 statt 59 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Hoorn</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 28 Fahrzeuge im Feed seit dem vorigen Lauf (+31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Hoorn</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">27 statt 59 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94663130:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Hoorn</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 27 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+</feed>

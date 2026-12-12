@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/06413000.xml</id>
+  <title>Mobility Pulse – Offenbach am Main</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:44:42Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/06413000.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:06413000:-:1797036282913</id>
+    <title>Unwetter in Offenbach am Main: GLÄTTE ab Sa., 01:30</title>
+    <updated>2026-12-12T00:44:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 01:30 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 139 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:06413000:-:1797016128986</id>
+    <title>Unwetter in Offenbach am Main: GLÄTTE ab Fr., 20:00</title>
+    <updated>2026-12-11T19:08:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 20:00 bis Sa., 09:00 (Stufe 1 von 4). Im Stadtgebiet stehen 135 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/14713000.xml</id>
+  <title>Mobility Pulse – Leipzig</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:23:59Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/14713000.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14713000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:14713000:2026-12-13</id>
+    <title>Fahrplanwechsel in Leipzig: Linien 2 neu, 10 entfallen, 1 seltener, 4 häufiger</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14713000#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 7.817 statt 7.976 Fahrten (−2 %). Neu: 64, 3N. Entfallen: SEV14, RB110, S30, N17 und 6 weitere. Seltener: 8 (216 → 104). Häufiger: 77 (25 → 93), S6 (40 → 66), S5 (47 → 66), S5X (35 → 53). Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele. Grundlage ist der heute veröffentlichte Fahrplan. Wenn so viele Linien entfallen (hier 10), hat oft ein Verbund den neuen Fahrplan noch nicht vollständig gemeldet.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:14713000:-:1797031031274</id>
+    <title>ÖPNV eingeschränkt in Leipzig: Sonntag, 13.12. mit Ersatzverkehr</title>
+    <updated>2026-12-11T23:17:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14713000#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fährt Ersatzverkehr. Ersatzverkehr mit 143 Fahrten. Im Stadtgebiet stehen 1.509 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:14713000:-:1796998212269</id>
+    <title>ÖPNV eingeschränkt in Leipzig: heute mit Ersatzverkehr</title>
+    <updated>2026-12-11T14:10:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14713000#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fährt Ersatzverkehr. Ersatzverkehr mit 437 Fahrten. Im Stadtgebiet stehen 1.517 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:14713000:-:1796998212269</id>
+    <title>ÖPNV eingeschränkt in Leipzig: Samstag, 12.12. mit Ersatzverkehr</title>
+    <updated>2026-12-11T14:10:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14713000#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fährt Ersatzverkehr. Ersatzverkehr mit 378 Fahrten. Im Stadtgebiet stehen 1.517 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:14713000:-:1796890295878</id>
+    <title>Nachfrage in Leipzig deutlich über Plan (+49 %)</title>
+    <updated>2026-12-10T08:11:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14713000#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 641 Fahrtbeginne statt geplant 429 (+49 %, 9 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:14713000:-:1796094678108</id>
+    <title>ÖPNV in Leipzig gestört</title>
+    <updated>2026-12-01T03:11:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14713000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 3 und 4 Uhr fielen 20 % der 157 Halte mit Echtzeit aus, 8 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.604 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>

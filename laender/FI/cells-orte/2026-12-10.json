@@ -1,0 +1,1 @@
+{"day":"2026-12-10","radiusM":500,"minCount":3,"hidden":3,"runs":69,"hinweis":"Fahrtbeginne (venues) und Fahrtenden (ankunft) je Ortsstunde im Umkreis des Veranstaltungsorts (Summe der 250-m-Zellen); Stunden unter minCount unterdrückt (Summe in hidden)","venues":{},"ankunft":{}}

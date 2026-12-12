@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93286792-op-nextbike.xml</id>
+  <title>Mobility Pulse – Barakaldo: nextbike</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-07T23:54:02Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93286792-op-nextbike.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93286792&amp;op=nextbike#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93286792:nextbike:1796687642634</id>
+    <title>nextbike: Flotte gewachsen in Barakaldo</title>
+    <updated>2026-12-07T23:54:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93286792&amp;op=nextbike#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 102 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93286792:nextbike:2026-W49</id>
+    <title>nextbike in Barakaldo, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93286792&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 8.003, Anteil 100 % aller Fahrten in Barakaldo (Rang 1 von 1).</summary>
+  </entry>
+</feed>

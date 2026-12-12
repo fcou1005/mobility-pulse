@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/03159016-storm.xml</id>
+  <title>Mobility Pulse – Göttingen: Unwetter</title>
+  <subtitle>Alarme zum Thema Unwetter aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-12T13:20:06Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/03159016-storm.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:03159016:-:1797081606879</id>
+    <title>Unwetter in Göttingen: GLÄTTE ab So., 02:00</title>
+    <updated>2026-12-12T13:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von So., 02:00 bis So., 08:00 (Stufe 1 von 4). Im Stadtgebiet stehen 255 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:03159016:-:1797011959002</id>
+    <title>Unwetter in Göttingen: GLÄTTE ab Fr., 20:00</title>
+    <updated>2026-12-11T17:59:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 20:00 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 268 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:03159016:-:1796975321187</id>
+    <title>Unwetter in Göttingen: GLÄTTE ab Fr., 09:30</title>
+    <updated>2026-12-11T07:48:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 09:30 bis Fr., 20:00 (Stufe 1 von 4). Im Stadtgebiet stehen 258 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+</feed>

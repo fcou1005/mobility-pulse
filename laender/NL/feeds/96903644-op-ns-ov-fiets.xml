@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96903644-op-ns-ov-fiets.xml</id>
+  <title>Mobility Pulse – De Bilt: NS OV Fiets</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-11T02:51:35Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96903644-op-ns-ov-fiets.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">75 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 75 Fahrzeuge im Feed seit dem vorigen Lauf (−45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">69 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 64 Fahrzeuge im Feed seit dem vorigen Lauf (−34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796838665650</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-09T17:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">78 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796837422834</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-09T17:30:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 83 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">60 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:96903644:NS%20OV%20Fiets:1796802913209</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T07:55:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:96903644:NS%20OV%20Fiets:1796757279756</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T19:14:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:96903644:NS%20OV%20Fiets:1796713852343</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T07:10:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96903644:NS%20OV%20Fiets:2026-W49</id>
+    <title>NS OV Fiets in De Bilt, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 344, Anteil 100 % aller Fahrten in De Bilt (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796563251174</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-06T13:20:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">80 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 81 Fahrzeuge im Feed seit dem vorigen Lauf (−51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">80 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 80 Fahrzeuge im Feed seit dem vorigen Lauf (−50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">80 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 80 Fahrzeuge im Feed seit dem vorigen Lauf (−50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796259075681</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-03T00:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">71 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 71 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796194720615</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-02T06:58:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 70 Fahrzeuge im Feed seit dem vorigen Lauf (−40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796173480478</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-02T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">72 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796172153255</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-02T00:42:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 72 Fahrzeuge im Feed seit dem vorigen Lauf (−42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796152909420</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-12-01T19:21:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">66 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 66 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1795988438231</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-11-29T21:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">69 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1795987072480</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-11-29T21:17:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 66 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1795972071299</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-11-29T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">64 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 66 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">66 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte geschrumpft in De Bilt</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 66 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:96903644:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte gewachsen in De Bilt</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96903644&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">60 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+</feed>

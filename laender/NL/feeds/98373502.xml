@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98373502.xml</id>
+  <title>Mobility Pulse – Heerenveen</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-11T02:51:35Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98373502.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">45 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 45 Fahrzeuge im Feed seit dem vorigen Lauf (−37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">42 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 40 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">40 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 38 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796838665650</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-09T17:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">38 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796837422834</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-09T17:30:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 39 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:98373502:NS%20OV%20Fiets:1796761072790</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T20:17:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">49 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 49 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">49 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 49 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796259075681</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-03T00:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">46 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 46 Fahrzeuge im Feed seit dem vorigen Lauf (−38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796194720615</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-02T06:58:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 39 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796173480478</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-02T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">38 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796172153255</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-02T00:42:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 38 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796152909420</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-12-01T19:21:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">42 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 40 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1795972071299</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-11-29T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Heerenveen</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 41 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98373502:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte gewachsen in Heerenveen</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98373502#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">40 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+</feed>

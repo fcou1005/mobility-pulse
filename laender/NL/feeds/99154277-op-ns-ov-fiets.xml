@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99154277-op-ns-ov-fiets.xml</id>
+  <title>Mobility Pulse – Breda: NS OV Fiets</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-11T02:51:35Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99154277-op-ns-ov-fiets.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">439 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+134).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">305 statt 439 Fahrzeuge im Feed seit dem vorigen Lauf (−134).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796838665650</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-09T17:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">405 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+100).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">305 statt 226 Fahrzeuge im Feed seit dem vorigen Lauf (+79).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99154277:NS%20OV%20Fiets:1796702661270</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T04:04:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 24 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99154277:NS%20OV%20Fiets:2026-W49</id>
+    <title>NS OV Fiets in Breda, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.211, Anteil 17 % aller Fahrten in Breda (Rang 2 von 2).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">452 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+147).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">305 statt 452 Fahrzeuge im Feed seit dem vorigen Lauf (−147).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">452 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+147).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">305 statt 452 Fahrzeuge im Feed seit dem vorigen Lauf (−147).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796312795501</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-03T15:46:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">222 statt 168 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796311454843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-03T15:24:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">168 statt 129 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796259075681</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-03T00:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">442 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+137).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">305 statt 442 Fahrzeuge im Feed seit dem vorigen Lauf (−137).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796173480478</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-02T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">429 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+124).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">305 statt 204 Fahrzeuge im Feed seit dem vorigen Lauf (+101).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">204 statt 124 Fahrzeuge im Feed seit dem vorigen Lauf (+80).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796139039397</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-01T15:30:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">124 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796137647742</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-12-01T15:07:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 57 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796113764153</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-12-01T08:29:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">55 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (−35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796112389075</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-12-01T08:06:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 179 Fahrzeuge im Feed seit dem vorigen Lauf (−89).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">305 statt 202 Fahrzeuge im Feed seit dem vorigen Lauf (+103).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796053870075</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-11-30T15:51:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">202 statt 136 Fahrzeuge im Feed seit dem vorigen Lauf (+66).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796052518096</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-11-30T15:28:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">136 statt 86 Fahrzeuge im Feed seit dem vorigen Lauf (+50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796026749455</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-11-30T08:19:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">84 statt 120 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1796025380760</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Breda</title>
+    <updated>2026-11-30T07:56:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">120 statt 258 Fahrzeuge im Feed seit dem vorigen Lauf (−138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1795988438231</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-11-29T21:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">434 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+129).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1795972071299</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-11-29T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">406 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+101).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99154277:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte gewachsen in Breda</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99154277&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">397 statt 305 Fahrzeuge im Feed seit dem vorigen Lauf (+92).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94911720-fleet.xml</id>
+  <title>Mobility Pulse – Lyon: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-08T08:13:29Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94911720-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94911720#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94911720:V%C3%A9lo&apos;v:1796717609166</id>
+    <title>Vélo&apos;v: Flotte gewachsen in Lyon</title>
+    <updated>2026-12-08T08:13:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94911720#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.670 statt 1.207 Fahrzeuge im Feed seit dem vorigen Lauf (+463).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94911720:V%C3%A9lo&apos;v:1796371759657</id>
+    <title>Vélo&apos;v: Flotte gewachsen in Lyon</title>
+    <updated>2026-12-04T08:09:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94911720#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.812 statt 1.363 Fahrzeuge im Feed seit dem vorigen Lauf (+449).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94911720:V%C3%A9lo&apos;v:1796285227593</id>
+    <title>Vélo&apos;v: Flotte gewachsen in Lyon</title>
+    <updated>2026-12-03T08:07:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94911720#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.990 statt 1.401 Fahrzeuge im Feed seit dem vorigen Lauf (+589).</summary>
+  </entry>
+</feed>

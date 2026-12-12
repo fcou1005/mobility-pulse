@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95482711.xml</id>
+  <title>Mobility Pulse – Rotterdam</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:25:22Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95482711.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:95482711:2026-12-13</id>
+    <title>Fahrplanwechsel in Rotterdam: Linien 6 neu, 2 entfallen, 2 seltener</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 8.448 statt 8.699 Fahrten (−3 %). Neu: S51, S75, ICD18, 192 und 2 weitere. Entfallen: Sprinter, WS. Seltener: Intercity (374 → 40), Intercity direct (109 → 4). Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:95482711:-:1796983272594</id>
+    <title>Nachfrage in Rotterdam deutlich über Plan (+73 %)</title>
+    <updated>2026-12-11T10:01:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 588 Fahrtbeginne statt geplant 340 (+73 %, 10 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">644 statt 467 Fahrzeuge im Feed seit dem vorigen Lauf (+177).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">646 statt 462 Fahrzeuge im Feed seit dem vorigen Lauf (+184).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:95482711:-:1796897942024</id>
+    <title>Nachfrage in Rotterdam deutlich über Plan (+95 %)</title>
+    <updated>2026-12-10T10:19:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 655 Fahrtbeginne statt geplant 336 (+95 %, 11 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">647 statt 454 Fahrzeuge im Feed seit dem vorigen Lauf (+193).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:95482711:-:1796721686618</id>
+    <title>Nachfrage in Rotterdam deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-08T09:21:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 304 Fahrtbeginne statt geplant 514 (−41 %, 9 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:95482711:-:1796621683669</id>
+    <title>Nachfrage in Rotterdam deutlich unter Plan (−78 %)</title>
+    <updated>2026-12-07T05:34:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 69 Fahrtbeginne statt geplant 309 (−78 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">646 statt 488 Fahrzeuge im Feed seit dem vorigen Lauf (+158).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:95482711:-:1796537209157</id>
+    <title>Nachfrage in Rotterdam deutlich unter Plan (−42 %)</title>
+    <updated>2026-12-06T06:06:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 252 Fahrtbeginne statt geplant 431 (−42 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:95482711:-:1796458880544</id>
+    <title>Nachfrage in Rotterdam deutlich über Plan (+51 %)</title>
+    <updated>2026-12-05T08:21:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 542 Fahrtbeginne statt geplant 359 (+51 %, 9 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Rotterdam</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">440 statt 646 Fahrzeuge im Feed seit dem vorigen Lauf (−206).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">646 statt 430 Fahrzeuge im Feed seit dem vorigen Lauf (+216).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:95482711:-:1796375900094</id>
+    <title>Nachfrage in Rotterdam deutlich über Plan (+58 %)</title>
+    <updated>2026-12-04T09:18:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 612 Fahrtbeginne statt geplant 388 (+58 %, 10 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">647 statt 404 Fahrzeuge im Feed seit dem vorigen Lauf (+243).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">646 statt 469 Fahrzeuge im Feed seit dem vorigen Lauf (+177).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">647 statt 480 Fahrzeuge im Feed seit dem vorigen Lauf (+167).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Rotterdam</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">444 statt 647 Fahrzeuge im Feed seit dem vorigen Lauf (−203).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">647 statt 439 Fahrzeuge im Feed seit dem vorigen Lauf (+208).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Rotterdam</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">257 statt 638 Fahrzeuge im Feed seit dem vorigen Lauf (−381).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95482711:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Rotterdam</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95482711#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">638 statt 202 Fahrzeuge im Feed seit dem vorigen Lauf (+436).</summary>
+  </entry>
+</feed>

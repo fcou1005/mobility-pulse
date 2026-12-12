@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97620582-op-ns-ov-fiets.xml</id>
+  <title>Mobility Pulse – Utrecht: NS OV Fiets</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-10T19:05:43Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97620582-op-ns-ov-fiets.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">931 statt 1.537 Fahrzeuge im Feed seit dem vorigen Lauf (−606).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.537 statt 876 Fahrzeuge im Feed seit dem vorigen Lauf (+661).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">849 statt 1.537 Fahrzeuge im Feed seit dem vorigen Lauf (−688).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.537 statt 760 Fahrzeuge im Feed seit dem vorigen Lauf (+777).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796918199541</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-10T15:56:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">498 statt 381 Fahrzeuge im Feed seit dem vorigen Lauf (+117).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796890371619</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-10T08:12:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">464 statt 719 Fahrzeuge im Feed seit dem vorigen Lauf (−255).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796889118677</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-10T07:51:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">719 statt 1.087 Fahrzeuge im Feed seit dem vorigen Lauf (−368).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.028 statt 1.537 Fahrzeuge im Feed seit dem vorigen Lauf (−509).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.537 statt 819 Fahrzeuge im Feed seit dem vorigen Lauf (+718).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97620582:NS%20OV%20Fiets:2026-W49</id>
+    <title>NS OV Fiets in Utrecht, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 5.284, Anteil 100 % aller Fahrten in Utrecht (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">857 statt 1.537 Fahrzeuge im Feed seit dem vorigen Lauf (−680).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.537 statt 870 Fahrzeuge im Feed seit dem vorigen Lauf (+667).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796315534034</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-03T16:32:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">920 statt 665 Fahrzeuge im Feed seit dem vorigen Lauf (+255).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796314181690</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-03T16:09:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">665 statt 478 Fahrzeuge im Feed seit dem vorigen Lauf (+187).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796312795501</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-03T15:46:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">478 statt 314 Fahrzeuge im Feed seit dem vorigen Lauf (+164).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796311454843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-03T15:24:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">314 statt 203 Fahrzeuge im Feed seit dem vorigen Lauf (+111).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796310144980</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-03T15:02:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">203 statt 140 Fahrzeuge im Feed seit dem vorigen Lauf (+63).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796308780033</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-03T14:39:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">140 statt 104 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.537 statt 548 Fahrzeuge im Feed seit dem vorigen Lauf (+989).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">929 statt 619 Fahrzeuge im Feed seit dem vorigen Lauf (+310).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">619 statt 421 Fahrzeuge im Feed seit dem vorigen Lauf (+198).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796139039397</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-01T15:30:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">421 statt 250 Fahrzeuge im Feed seit dem vorigen Lauf (+171).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796137647742</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-01T15:07:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">250 statt 156 Fahrzeuge im Feed seit dem vorigen Lauf (+94).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796136149260</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-12-01T14:42:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">156 statt 109 Fahrzeuge im Feed seit dem vorigen Lauf (+47).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796113764153</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-01T08:29:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">93 statt 141 Fahrzeuge im Feed seit dem vorigen Lauf (−48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796112389075</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-01T08:06:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">141 statt 520 Fahrzeuge im Feed seit dem vorigen Lauf (−379).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">520 statt 961 Fahrzeuge im Feed seit dem vorigen Lauf (−441).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.537 statt 695 Fahrzeuge im Feed seit dem vorigen Lauf (+842).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796053870075</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-11-30T15:51:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">695 statt 455 Fahrzeuge im Feed seit dem vorigen Lauf (+240).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796052518096</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-11-30T15:28:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">455 statt 334 Fahrzeuge im Feed seit dem vorigen Lauf (+121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796051166991</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-11-30T15:06:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">334 statt 255 Fahrzeuge im Feed seit dem vorigen Lauf (+79).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796028093249</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-11-30T08:41:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">120 statt 194 Fahrzeuge im Feed seit dem vorigen Lauf (−74).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796026749455</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-11-30T08:19:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">194 statt 348 Fahrzeuge im Feed seit dem vorigen Lauf (−154).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796025380760</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-11-30T07:56:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">348 statt 722 Fahrzeuge im Feed seit dem vorigen Lauf (−374).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1796024018647</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-11-30T07:33:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">722 statt 1.134 Fahrzeuge im Feed seit dem vorigen Lauf (−412).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Utrecht</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.036 statt 1.537 Fahrzeuge im Feed seit dem vorigen Lauf (−501).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97620582:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Utrecht</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97620582&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.537 statt 875 Fahrzeuge im Feed seit dem vorigen Lauf (+662).</summary>
+  </entry>
+</feed>

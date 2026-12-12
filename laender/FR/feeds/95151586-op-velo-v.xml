@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95151586-op-velo-v.xml</id>
+  <title>Mobility Pulse – Villeurbanne: Vélo&apos;v</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-07T23:52:38Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95151586-op-velo-v.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95151586&amp;op=V%C3%A9lo&apos;v#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95151586:V%C3%A9lo&apos;v:1796687558587</id>
+    <title>Vélo&apos;v: Flotte gewachsen in Villeurbanne</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95151586&amp;op=V%C3%A9lo&apos;v#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">736 statt 349 Fahrzeuge im Feed seit dem vorigen Lauf (+387).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95151586:V%C3%A9lo&apos;v:2026-W49</id>
+    <title>Vélo&apos;v in Villeurbanne, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95151586&amp;op=V%C3%A9lo&apos;v#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 24.903, Anteil 96 % aller Fahrten in Villeurbanne (Rang 1 von 4).</summary>
+  </entry>
+</feed>

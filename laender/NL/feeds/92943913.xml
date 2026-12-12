@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92943913.xml</id>
+  <title>Mobility Pulse – &apos;s-Hertogenbosch</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:25:22Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92943913.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:92943913:2026-12-13</id>
+    <title>Fahrplanwechsel in &apos;s-Hertogenbosch: Linien 11 neu, 13 entfallen, 6 häufiger</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 2.307 statt 2.320 Fahrten (−1 %). Neu: 330, 340, S65, S66 und 7 weitere. Entfallen: Intercity, Sprinter, 306, 301 und 9 weitere. Häufiger: 8 (61 → 159), 6 (64 → 154), 2 (30 → 100), 3 (70 → 137) und 2 weitere. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele. Grundlage ist der heute veröffentlichte Fahrplan. Wenn so viele Linien entfallen (hier 13), hat oft ein Verbund den neuen Fahrplan noch nicht vollständig gemeldet.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">307 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 307 Fahrzeuge im Feed seit dem vorigen Lauf (−152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">262 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+107).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 258 Fahrzeuge im Feed seit dem vorigen Lauf (−103).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">241 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+86).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:92943913:-:1796923206224</id>
+    <title>ÖPNV in &apos;s-Hertogenbosch gestört</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 17 und 18 Uhr fielen 0 % der 626 Halte mit Echtzeit aus, 55 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 241 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796918199541</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-10T15:56:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">138 statt 100 Fahrzeuge im Feed seit dem vorigen Lauf (+38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796890371619</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-10T08:12:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">78 statt 114 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796889118677</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-10T07:51:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">114 statt 192 Fahrzeuge im Feed seit dem vorigen Lauf (−78).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796838665650</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-09T17:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">277 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+122).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796837422834</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-09T17:30:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 273 Fahrzeuge im Feed seit dem vorigen Lauf (−118).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">220 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+65).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796563251174</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-06T13:20:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">264 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+109).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 273 Fahrzeuge im Feed seit dem vorigen Lauf (−118).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">261 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 261 Fahrzeuge im Feed seit dem vorigen Lauf (−106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">261 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 261 Fahrzeuge im Feed seit dem vorigen Lauf (−106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:92943913:-:1796318154825</id>
+    <title>ÖPNV in &apos;s-Hertogenbosch gestört</title>
+    <updated>2026-12-03T17:15:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 17 und 18 Uhr fielen 1 % der 617 Halte mit Echtzeit aus, 56 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 204 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796315534034</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-03T16:32:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">176 statt 134 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796314181690</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-03T16:09:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">134 statt 102 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796312795501</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-03T15:46:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">102 statt 70 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796259075681</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-03T00:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">281 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+126).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 282 Fahrzeuge im Feed seit dem vorigen Lauf (−127).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796226959903</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T15:55:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 118 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796225620662</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T15:33:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">118 statt 86 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 81 Fahrzeuge im Feed seit dem vorigen Lauf (+74).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796201475659</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T08:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">81 statt 122 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796196018550</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T07:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">230 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+75).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796194720615</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T06:58:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 282 Fahrzeuge im Feed seit dem vorigen Lauf (−127).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796173480478</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">288 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+133).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796172153255</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-02T00:42:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 288 Fahrzeuge im Feed seit dem vorigen Lauf (−133).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796152909420</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-01T19:21:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">284 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+129).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 286 Fahrzeuge im Feed seit dem vorigen Lauf (−131).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">202 statt 145 Fahrzeuge im Feed seit dem vorigen Lauf (+57).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">145 statt 94 Fahrzeuge im Feed seit dem vorigen Lauf (+51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796139039397</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-01T15:30:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">94 statt 55 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796112389075</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-01T08:06:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">22 statt 53 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">53 statt 156 Fahrzeuge im Feed seit dem vorigen Lauf (−103).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796056596551</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-30T16:36:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">246 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+91).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796053870075</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-30T15:51:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">141 statt 105 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796052518096</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-30T15:28:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">105 statt 63 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796025380760</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-30T07:56:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">77 statt 124 Fahrzeuge im Feed seit dem vorigen Lauf (−47).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1796024018647</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-30T07:33:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">124 statt 202 Fahrzeuge im Feed seit dem vorigen Lauf (−78).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1795988438231</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-29T21:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">291 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+136).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1795987072480</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-29T21:17:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 290 Fahrzeuge im Feed seit dem vorigen Lauf (−135).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1795972071299</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-29T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">261 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 257 Fahrzeuge im Feed seit dem vorigen Lauf (−102).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">251 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+96).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">155 statt 252 Fahrzeuge im Feed seit dem vorigen Lauf (−97).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92943913:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Hertogenbosch</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">213 statt 155 Fahrzeuge im Feed seit dem vorigen Lauf (+58).</summary>
+  </entry>
+</feed>

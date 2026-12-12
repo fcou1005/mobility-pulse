@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90190124.xml</id>
+  <title>Mobility Pulse – Osaka</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-10T21:54:17Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90190124.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1796939657031</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+43 %)</title>
+    <updated>2026-12-10T21:54:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 826 Fahrtbeginne statt geplant 576 (+43 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90190124:HELLO%20CYCLING:1796814379306</id>
+    <title>HELLO CYCLING: Flotte gewachsen in Osaka</title>
+    <updated>2026-12-09T11:06:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1.017 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+1.017).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90190124:HELLO%20CYCLING:1796813100410</id>
+    <title>HELLO CYCLING: Flotte geschrumpft in Osaka</title>
+    <updated>2026-12-09T10:45:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 998 Fahrzeuge im Feed seit dem vorigen Lauf (−998).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1796529378498</id>
+    <title>Nachfrage in Osaka deutlich unter Plan (−43 %)</title>
+    <updated>2026-12-06T03:56:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.507 Fahrtbeginne statt geplant 2.622 (−43 %, 12 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1796423260285</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+52 %)</title>
+    <updated>2026-12-04T22:27:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.168 Fahrtbeginne statt geplant 770 (+52 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+</feed>

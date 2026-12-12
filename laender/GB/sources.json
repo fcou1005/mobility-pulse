@@ -1,0 +1,1582 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-12T15:26:39.681Z",
+ "count": 76,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "beryl_bcp",
+   "name": "Beryl - BCP",
+   "location": "Bournemouth/Christchurch/Poole",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/BCP/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/bournemouth-christchurch-and-poole",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_bradford",
+   "name": "Beryl - Bradford",
+   "location": "Bradford",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Bradford/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_brighton",
+   "name": "Beryl - Brighton",
+   "location": "Brighton",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Brighton/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_canterbury",
+   "name": "Beryl - Canterbury",
+   "location": "Canterbury",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Canterbury/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_cornwall",
+   "name": "Beryl - Cornwall",
+   "location": "Cornwall",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Cornwall/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/cornwall",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_eastleigh",
+   "name": "Beryl - Eastleigh",
+   "location": "Eastleigh",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Eastleigh/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_greater_manchester",
+   "name": "Beryl - Greater Manchester",
+   "location": "Manchester",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Greater_Manchester/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/greater-manchester",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_guildford",
+   "name": "Beryl - Guildford",
+   "location": "Guildford",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Guildford/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_hackney_cargo_bike",
+   "name": "Beryl - Hackney Cargo Bike",
+   "location": "Hackney",
+   "api": "gbfs",
+   "url": "https://gbfs.beryl.cc/v2_2/Hackney_Cargo_Bike/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_hereford",
+   "name": "Beryl - Hereford",
+   "location": "Hereford",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Hereford/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/hereford",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_hertsmere",
+   "name": "Beryl - Hertsmere",
+   "location": "Hertsmere",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Hertsmere/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/hertsmere",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_isle_of_wight",
+   "name": "Beryl - Isle of Wight",
+   "location": "Isle of Wight",
+   "api": "gbfs",
+   "url": "https://gbfs.beryl.cc/v2_2/Isle_of_Wight/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/isle-wight",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_leeds",
+   "name": "Beryl - Leeds",
+   "location": "Leeds",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Leeds/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_norwich",
+   "name": "Beryl - Norwich",
+   "location": "Norwich",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Norwich/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/norwich",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_plymouth",
+   "name": "Beryl - Plymouth",
+   "location": "Plymouth",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Plymouth/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/plymouth",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_portsmouth",
+   "name": "Beryl - Portsmouth",
+   "location": "Portsmouth",
+   "api": "gbfs",
+   "url": "https://gbfs.beryl.cc/v2_2/Portsmouth/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/portsmouth",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_southampton",
+   "name": "Beryl - Southampton",
+   "location": "Southampton",
+   "api": "gbfs",
+   "url": "https://gbfs.beryl.cc/v2_2/Southampton/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/southampton",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_stevenage",
+   "name": "Beryl - Stevenage",
+   "location": "Stevenage",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Stevenage/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_watford",
+   "name": "Beryl - Watford",
+   "location": "Watford",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Watford/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/watford",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_west_midlands",
+   "name": "Beryl - West Midlands",
+   "location": "West Midlands",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/West_Midlands/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_weymouth",
+   "name": "Beryl - Weymouth",
+   "location": "Weymouth",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Weymouth/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_wool",
+   "name": "Beryl - Wool",
+   "location": "Wool",
+   "api": "gbfs",
+   "url": "https://gbfs.beryl.cc/v2_2/Wool/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/wool",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "beryl_worcester",
+   "name": "Beryl - Worcester",
+   "location": "Worcester",
+   "api": "gbfs",
+   "url": "https://beryl-gbfs-production.web.app/v2_2/Worcester/gbfs.json",
+   "versions": [
+    "2.1",
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://beryl.cc/scheme/worcester",
+   "operator": "Beryl",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_belfastbikes-belfast",
+   "name": "BelfastBikes",
+   "location": "Belfast",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/belfastbikes-belfast",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Belfast/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 54.5969,
+   "lon": -5.92918,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-bcp",
+   "name": "Beryl - Bournemouth, Christchurch and Poole",
+   "location": "Bournemouth, Christchurch and Poole",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-bcp",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/BCP/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.7196,
+   "lon": -1.8734,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-brighton",
+   "name": "Beryl - Brighton",
+   "location": "Brighton",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-brighton",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Brighton/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.8222,
+   "lon": -0.1403,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-cornwall",
+   "name": "Beryl - Cornwall",
+   "location": "Cornwall",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-cornwall",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Cornwall/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.2616,
+   "lon": -5.051,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-dorchester-weymouth-portland",
+   "name": "Beryl - Dorchester, Weymouth and Portland",
+   "location": "Dorchester, Weymouth and Portland",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-dorchester-weymouth-portland",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Weymouth/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.6085,
+   "lon": -2.454,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-eastleigh",
+   "name": "Beryl - Eastleigh",
+   "location": "Eastleigh",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-eastleigh",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Eastleigh/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.9691,
+   "lon": -1.3603,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-greater-manchester",
+   "name": "Beryl - Greater Manchester",
+   "location": "Greater Manchester",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-greater-manchester",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Greater_Manchester/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 53.4795,
+   "lon": -2.2436,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-guildford",
+   "name": "Beryl - Guildford",
+   "location": "Guildford",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-guildford",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Guildford/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.2397,
+   "lon": -0.5764,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-hereford",
+   "name": "Beryl - Hereford",
+   "location": "Hereford",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-hereford",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Hereford/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.0549,
+   "lon": -2.7156,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-hertsmere",
+   "name": "Beryl - Hertsmere",
+   "location": "Hertsmere",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-hertsmere",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Hertsmere/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.6577,
+   "lon": -0.2695,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-leeds",
+   "name": "Beryl - Leeds",
+   "location": "Leeds",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-leeds",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Leeds/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 53.7971,
+   "lon": -1.5438,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-norwich",
+   "name": "Beryl - Norwich",
+   "location": "Norwich",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-norwich",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Norwich/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.6288,
+   "lon": 1.2934,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-plymouth",
+   "name": "Beryl - Plymouth",
+   "location": "Plymouth",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-plymouth",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Plymouth/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 50.3714,
+   "lon": -4.1421,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-stevenage",
+   "name": "Beryl - Stevenage",
+   "location": "Stevenage",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-stevenage",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Stevenage/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.9059,
+   "lon": -0.1905,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-watford",
+   "name": "Beryl - Watford",
+   "location": "Watford",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-watford",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Watford/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.6556,
+   "lon": -0.3953,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-west-midlands",
+   "name": "Beryl - West Midlands",
+   "location": "West Midlands",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-west-midlands",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/West_Midlands/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.4798,
+   "lon": -1.9014,
+   "operator": "Beryl"
+  },
+  {
+   "id": "citybikes_beryl-worcester",
+   "name": "Beryl - Worcester",
+   "location": "Worcester",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/beryl-worcester",
+   "gbfsHref": "https://gbfs.beryl.cc/v2_2/Worcester/gbfs.json",
+   "company": [
+    "Beryl"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.1912,
+   "lon": -2.2206,
+   "operator": "Beryl"
+  },
+  {
+   "id": "BoltEU_Liverpool",
+   "name": "Bolt Liverpool",
+   "location": "Liverpool",
+   "api": "gbfs",
+   "url": "https://mds.bolt.eu/gbfs/3/412/gbfs",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "donkey_charlbury",
+   "name": "Donkey Republic Charlbury",
+   "location": "Charlbury",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_charlbury/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-charlbury/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_cheltenham_spa",
+   "name": "Donkey Republic Cheltenham Spa",
+   "location": "Cheltenham Spa",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_cheltenham_spa/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-cheltenham-spa/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_cirencester",
+   "name": "Donkey Republic Cirencester",
+   "location": "Cirencester",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_cirencester/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-cirencester/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_henley_on_thames",
+   "name": "Donkey Republic Henley On Thames",
+   "location": "Henley On Thames",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_henley_on_thames/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-henley-on-thames/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_kingham",
+   "name": "Donkey Republic Kingham",
+   "location": "Kingham",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_kingham/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-kingham/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_miltonpark",
+   "name": "Donkey Republic Milton Park",
+   "location": "Milton Park",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_miltonpark/gbfs",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_moreton_in_marsh",
+   "name": "Donkey Republic Moreton In Marsh",
+   "location": "Moreton In Marsh",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_moreton_in_marsh/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-moreton-in-marsh/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_northleach",
+   "name": "Donkey Republic Northleach",
+   "location": "Northleach",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_northleach/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-northleach/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_oxford",
+   "name": "Donkey Republic Oxford",
+   "location": "Oxford",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_oxford/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-oxford/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_plymouth",
+   "name": "Donkey Republic Plymouth",
+   "location": "Plymouth",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_plymouth/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-plymouth/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_stroud",
+   "name": "Donkey Republic Stroud",
+   "location": "Stroud",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_stroud/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-stroud/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_tetbury",
+   "name": "Donkey Republic Tetbury",
+   "location": "Tetbury",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_tetbury/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-tetbury/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_the_cotswold_water_park",
+   "name": "Donkey Republic The Cotswold Water Park",
+   "location": "Cotswold",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_the_cotswold_water_park/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-the-cotswold-water-park/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_whichford",
+   "name": "Donkey Republic Whichford",
+   "location": "Whichford",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_whichford/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-whichford/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_worthing",
+   "name": "Donkey Republic Worthing",
+   "location": "Worthing",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_worthing/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-worthing/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "dott-bath",
+   "name": "Dott Bath",
+   "location": "Bath",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/bath/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-bristol",
+   "name": "Dott Bristol",
+   "location": "Bristol",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/bristol/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-brunel-university",
+   "name": "Dott brunel-university",
+   "location": "Uxbridge",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/brunel-university/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-colchester",
+   "name": "Dott Colchester",
+   "location": "Colchester",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/colchester/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-milton-keynes",
+   "name": "Dott Milton Keynes",
+   "location": "Milton Keynes",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/milton-keynes/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-nottingham",
+   "name": "Dott Nottingham",
+   "location": "Nottingham",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/nottingham/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_hi-bike-fort-william",
+   "name": "Hi-Bike Fort William",
+   "location": "Fort William",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/hi-bike-fort-william",
+   "gbfsHref": null,
+   "company": [
+    "HITRANS",
+    "Wegoshare, Lda"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 56.8171,
+   "lon": -5.1054,
+   "operator": "Hi-Bike"
+  },
+  {
+   "id": "citybikes_hi-bike-inverness",
+   "name": "Hi-Bike Inverness",
+   "location": "Inverness",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/hi-bike-inverness",
+   "gbfsHref": null,
+   "company": [
+    "HITRANS",
+    "Wegoshare, Lda"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 57.4767,
+   "lon": -4.2269,
+   "operator": "Hi-Bike"
+  },
+  {
+   "id": "citybikes_nextbike-stirling",
+   "name": "Nextbike",
+   "location": "Stirling",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/nextbike-stirling",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 56.1165,
+   "lon": -3.9369,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_santander-cycles-swansea-swansea-university",
+   "name": "Santander Cycles",
+   "location": "Swansea",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/santander-cycles-swansea-swansea-university",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.6106,
+   "lon": -3.9764,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_westcargo-bath",
+   "name": "WESTcargo Bath",
+   "location": "Bath",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/westcargo-bath",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.3814,
+   "lon": -2.35519,
+   "operator": "nextbike"
+  },
+  {
+   "id": "citybikes_westcargo-bristol",
+   "name": "WESTcargo Bristol",
+   "location": "Bristol",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/westcargo-bristol",
+   "gbfsHref": null,
+   "company": [
+    "Nextbike GmbH"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.4587,
+   "lon": -2.57355,
+   "operator": "nextbike"
+  },
+  {
+   "id": "nextbike_uk",
+   "name": "nextbike Stirling",
+   "location": "Stirling",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_uk/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.co.uk/stirling/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_uu",
+   "name": "Swansea University Cycles",
+   "location": "Swansea University",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_uu/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.co.uk/swansea-university/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "nextbike_we",
+   "name": "WESTcargo powered by nextbike",
+   "location": "Bristol, GB",
+   "api": "gbfs",
+   "url": "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_we/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.nextbike.co.uk/westcargo/",
+   "operator": "nextbike",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_santander-cycles",
+   "name": "Santander Cycles",
+   "location": "London",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/santander-cycles",
+   "gbfsHref": null,
+   "company": [
+    "PBSC",
+    "Serco Group plc"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.51121389999999,
+   "lon": -0.1198244,
+   "operator": "Santander Cycles"
+  },
+  {
+   "id": "zeus_cheltenham",
+   "name": "Zeus Cheltenham",
+   "location": "Cheltenham",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/cheltenham/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com",
+   "operator": "Zeus",
+   "priority": 2
+  },
+  {
+   "id": "zeus_gloucester",
+   "name": "Zeus Gloucester",
+   "location": "Gloucester",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/gloucester/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com",
+   "operator": "Zeus",
+   "priority": 2
+  },
+  {
+   "id": "zeus_sunderland",
+   "name": "Zeus Sunderland",
+   "location": "Sunderland",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/sunderland/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com",
+   "operator": "Zeus",
+   "priority": 2
+  },
+  {
+   "id": "zeus_yeovil",
+   "name": "Zeus Yeovil",
+   "location": "Yeovil",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/yeovil/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com",
+   "operator": "Zeus",
+   "priority": 2
+  }
+ ]
+}

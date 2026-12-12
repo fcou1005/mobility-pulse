@@ -1,0 +1,1198 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-12T15:06:35.148Z",
+ "count": 57,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "bird-nl-amersfoort",
+   "name": "Bird amersfoort",
+   "operator": "Bird",
+   "location": "amersfoort",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/amersfoort/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "bird_direct"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "bird-nl-groningen",
+   "name": "Bird groningen",
+   "operator": "Bird",
+   "location": "groningen",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/groningen/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "bird_direct"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "bird-nl-zwolle",
+   "name": "Bird zwolle",
+   "operator": "Bird",
+   "location": "zwolle",
+   "api": "gbfs",
+   "url": "https://mds.bird.co/gbfs/v2/public/zwolle/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "bird_direct"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "check_voorburg",
+   "name": "Check Voorburg",
+   "location": "Voorburg",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/voorburg/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app/",
+   "operator": "Check",
+   "priority": 2
+  },
+  {
+   "id": "check_almere",
+   "name": "Check Technologies",
+   "location": "Almere",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/almere/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_amersfoort",
+   "name": "Check Technologies",
+   "location": "Amersfoort",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/amersfoort/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_amstelveen",
+   "name": "Check Technologies",
+   "location": "Amstelveen",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/amstelveen/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_amsterdam",
+   "name": "Check Technologies",
+   "location": "Amsterdam",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/amsterdam/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_breda",
+   "name": "Check Technologies",
+   "location": "Breda",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/breda/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_delft",
+   "name": "Check Technologies",
+   "location": "Delft",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/delft/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_denbosch",
+   "name": "Check Technologies",
+   "location": "Den Bosch",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/denbosch/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_denhaag",
+   "name": "Check Technologies",
+   "location": "Den Haag",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/denhaag/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_diemen",
+   "name": "Check Technologies",
+   "location": "Diemen",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/diemen/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_eindhoven",
+   "name": "Check Technologies",
+   "location": "Eindhoven",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/eindhoven/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_groningen",
+   "name": "Check Technologies",
+   "location": "Groningen",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/groningen/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_haarlem",
+   "name": "Check Technologies",
+   "location": "Haarlem",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/haarlem/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_hilversum",
+   "name": "Check Technologies",
+   "location": "Hilversum",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/hilversum/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_lansingerland",
+   "name": "Check Technologies",
+   "location": "Lansingerland",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/lansingerland/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_leeuwarden",
+   "name": "Check Technologies",
+   "location": "Leeuwarden",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/leeuwarden/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_nijmegen",
+   "name": "Check Technologies",
+   "location": "Nijmegen",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/nijmegen/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_rijswijk",
+   "name": "Check Technologies",
+   "location": "Rijswijk",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/rijswijk/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_rotterdam",
+   "name": "Check Technologies",
+   "location": "Rotterdam",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/rotterdam/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_schiedam",
+   "name": "Check Technologies",
+   "location": "Schiedam",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/schiedam/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_tilburg",
+   "name": "Check Technologies",
+   "location": "Tilburg",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/tilburg/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_vlaardingen",
+   "name": "Check Technologies",
+   "location": "Vlaardingen",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/vlaardingen/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_zaandam",
+   "name": "Check Technologies",
+   "location": "Zaandam",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/zaandam/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "check_zwolle",
+   "name": "Check Technologies",
+   "location": "Zwolle",
+   "api": "gbfs",
+   "url": "https://api.ridecheck.app/gbfs/v3/zwolle/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridecheck.app",
+   "operator": "Check Technologies",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_cykl",
+   "name": "Cykl",
+   "location": "Wageningen",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/cykl",
+   "gbfsHref": null,
+   "company": [
+    "Open Source Bike Share"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 51.974,
+   "lon": 5.6671,
+   "operator": "Cykl"
+  },
+  {
+   "id": "CKL",
+   "name": "Cykl",
+   "location": "Wageningen",
+   "api": "gbfs",
+   "url": "https://www.cykl.nl/gbfs/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.cykl.nl/",
+   "operator": "Cykl",
+   "priority": 2
+  },
+  {
+   "id": "donkey_am",
+   "name": "Donkey Republic Amsterdam",
+   "location": "Amsterdam",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_am/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-amsterdam/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_den_haag",
+   "name": "Donkey Republic Den Haag",
+   "location": "Den Haag",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_den_haag/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-den-haag/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_dordrecht",
+   "name": "Donkey Republic Dordrecht",
+   "location": "Dordrecht",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_dordrecht/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-dordrecht/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_gorinchem",
+   "name": "Donkey Republic Gorinchem",
+   "location": "Gorinchem",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_gorinchem/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_katwijk",
+   "name": "Donkey Republic Katwijk",
+   "location": "Katwijk",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_katwijk/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/nl/steden/katwijk",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_qbuzz",
+   "name": "Donkey Republic Qbuzz",
+   "location": "Dordrecht",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_qbuzz/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-dordrecht/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_rivierenland",
+   "name": "Donkey Republic Rivierenland",
+   "location": "Rivierenland",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_rivierenland/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_rotterdam_den_haag",
+   "name": "Donkey Republic Rotterdam/Den Haag",
+   "location": "Rotterdam/Den Haag",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_rotterdam_den_haag/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_rt",
+   "name": "Donkey Republic Rotterdam",
+   "location": "Rotterdam",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_rt/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/nl/steden/deelfietsen-rotterdam/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_ut",
+   "name": "Donkey Republic Utrecht",
+   "location": "Utrecht",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_ut/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/cities/bike-rental-utrecht/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "donkey_utrechtse_heuvelrug",
+   "name": "Donkey Republic Utrechtse Heuvelrug",
+   "location": "Utrechtse Heuvelrug",
+   "api": "gbfs",
+   "url": "https://stables.donkey.bike/api/public/gbfs/3.0/donkey_utrechtse_heuvelrug/gbfs.json",
+   "versions": [
+    "1.0",
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.donkey.bike/",
+   "operator": "Donkey Republic",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_amsterdam",
+   "name": "Felyx Amsterdam",
+   "location": "Amsterdam",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/amsterdam/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_arnhem",
+   "name": "Felyx Arnhem",
+   "location": "Arnhem",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/arnhem/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_breda",
+   "name": "Felyx Breda",
+   "location": "Breda",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/breda/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_delft",
+   "name": "Felyx Delft",
+   "location": "Delft",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/delft/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_den_bosch",
+   "name": "Felyx Den Bosch",
+   "location": "Den Bosch",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/den_bosch/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_eindhoven",
+   "name": "Felyx Eindhoven",
+   "location": "Eindhoven",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/eindhoven/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_enschede",
+   "name": "Felyx Enschede",
+   "location": "Enschede",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/enschede/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_groningen",
+   "name": "Felyx Groningen",
+   "location": "Groningen",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/groningen/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_haarlem",
+   "name": "Felyx Haarlem",
+   "location": "Haarlem",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/haarlem/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_nijmegen",
+   "name": "Felyx Nijmegen",
+   "location": "Nijmegen",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/nijmegen/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_rotterdam",
+   "name": "Felyx Rotterdam",
+   "location": "Rotterdam",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/rotterdam/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_the_hague",
+   "name": "Felyx The Hague",
+   "location": "The Hague",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/the_hague/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_tilburg",
+   "name": "Felyx Tilburg",
+   "location": "Tilburg",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/tilburg/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "cooltra_zwolle",
+   "name": "Felyx Zwolle",
+   "location": "Zwolle",
+   "api": "gbfs",
+   "url": "https://maas.zeus.cooltra.com/gbfs/zwolle/3.0/en/gbfs.json",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://cooltra.com",
+   "operator": "Felyx",
+   "priority": 2
+  },
+  {
+   "id": "goabout",
+   "name": "GoAbout",
+   "location": "Netherlands",
+   "api": "gbfs",
+   "url": "https://gbfs.goabout.com/2/gbfs.json",
+   "versions": [
+    "2.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://goabout.com",
+   "operator": "GoAbout",
+   "priority": 2
+  },
+  {
+   "id": "ns_ov_fiets",
+   "name": "NS OV Fiets",
+   "location": "Netherlands",
+   "api": "gbfs",
+   "url": "http://gbfs.openov.nl/ovfiets/gbfs.json",
+   "versions": [
+    "1.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ns.nl/en/door-to-door/ov-fiets",
+   "operator": "NS OV Fiets",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_ov-fiets",
+   "name": "OV-fiets",
+   "location": "Nederland",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/ov-fiets",
+   "gbfsHref": null,
+   "company": [
+    "NS Groep NV"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 52.1449,
+   "lon": 5.5603,
+   "operator": "OV-fiets"
+  }
+ ]
+}

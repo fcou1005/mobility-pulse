@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99664977-op-velo-v.xml</id>
+  <title>Mobility Pulse – Oullins: Vélo&apos;v</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-08T11:29:48Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99664977-op-velo-v.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99664977&amp;op=V%C3%A9lo&apos;v#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99664977:V%C3%A9lo&apos;v:1796729388292</id>
+    <title>Vélo&apos;v: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T11:29:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99664977&amp;op=V%C3%A9lo&apos;v#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 08 Uhr weniger als die Hälfte der üblichen Fahrzeuge (81 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99664977:V%C3%A9lo&apos;v:2026-W49</id>
+    <title>Vélo&apos;v in Oullins, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99664977&amp;op=V%C3%A9lo&apos;v#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 669, Anteil 99 % aller Fahrten in Oullins (Rang 1 von 2).</summary>
+  </entry>
+</feed>

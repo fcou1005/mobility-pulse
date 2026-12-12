@@ -1,0 +1,1809 @@
+{
+ "schemaVersion": "1.0",
+ "generatedAt": "2026-12-12T15:26:43.036Z",
+ "count": 92,
+ "directories": {
+  "mobilitydata": "https://github.com/MobilityData/gbfs/blob/master/systems.csv",
+  "mobidata_bw": "https://api.mobidata-bw.de/sharing/gbfs",
+  "mobidrom_nrw": "https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet",
+  "citybikes": "https://api.citybik.es/v2/networks",
+  "dott_direct": "https://gbfs.api.ridedott.com/public/v2/",
+  "lime_direct": "https://data.lime.bike/api/partners/v2/gbfs/",
+  "zeus_direct": "https://zeus.city/api/v1/mds/gbfs/",
+  "bird_direct": "https://mds.bird.co/gbfs/v2/public/",
+  "db_api": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs"
+ },
+ "auth_sources": {
+  "db": {
+   "host": "apis.deutschebahn.com",
+   "headers": {
+    "DB-Client-Id": "DB_CLIENT_ID",
+    "DB-Api-Key": "DB_API_KEY"
+   },
+   "env": [
+    "DB_CLIENT_ID",
+    "DB_API_KEY"
+   ]
+  }
+ },
+ "parking_reference": {
+  "_comment": "Amtliche Daten der Städte für die Disposition (im Browser geladen). kind: parking = Abstellflächen (Spot rastet ein, Standard), noPark = Abstellverbotszonen (Ausschluss, außer auf einer ausgewiesenen Abstellfläche). Quelle: wfs (+ typeNames, Standard <Pfadende>:<Pfadende>), url (GeoJSON) oder ckan + dataset (Open-Data-Portal, GeoJSON- oder WFS-Ressource). Weitere Städte über OpenStreetMap (amenity=small_vehicle_parking, small_electric_vehicle=designated, Mobilitätsstationen).",
+  "berlin": {
+   "ags": "11000000",
+   "name": "Abstellflächen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/abstell_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/geonetwork/srv/api/records/6185b5fb-156a-3ebd-846a-9fbc9008e690"
+  },
+  "berlin_parkverbot": {
+   "ags": "11000000",
+   "kind": "noPark",
+   "name": "Parkverbotszonen Mikromobilität Berlin",
+   "wfs": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob",
+   "typeNames": "parkverbot_mikromob:parkverbot_mikromob",
+   "license": "dl-de/zero-2-0",
+   "source": "https://gdi.berlin.de/services/wfs/parkverbot_mikromob?service=WFS&request=GetCapabilities"
+  },
+  "muenchen": {
+   "ags": "09162000",
+   "name": "Abstellflächen Mikromobilität München",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_abstellflaeche_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_abstellflaeche_poly"
+  },
+  "muenchen_geofence": {
+   "ags": "09162000",
+   "kind": "noPark",
+   "name": "Geofences Abstellverbot München (100 m um die Abstellflächen)",
+   "ckan": "https://opendata.muenchen.de",
+   "dataset": "opendata_ruhver_mim_geofence_poly",
+   "license": "dl-de/by-2-0",
+   "attribution": "Landeshauptstadt München",
+   "source": "https://opendata.muenchen.de/dataset/opendata_ruhver_mim_geofence_poly"
+  }
+ },
+ "known_gaps": [
+  {
+   "operator": "Dott",
+   "city": "Tübingen",
+   "since": "2026-09-25",
+   "note": "MobiData BW (Antwort vom 04.11.2026): Von Dott kommen keine bzw. stark veraltete Daten; die Dott-Feeds sind vorübergehend aus dem gebündelten Datensatz entfernt, die Klärung mit Dott läuft. Der direkte Dott-Feed antwortet mit 404. Fehlender Datenzugang ist kein Betriebsende.",
+   "note_en": "MobiData BW (reply of 4 Nov 2026): Dott delivers no data or heavily outdated data; the Dott feeds were temporarily removed from the bundled dataset and the issue is being clarified with Dott. The direct Dott feed returns 404. Missing data access does not mean the service has ended.",
+   "probe_url": "https://gbfs.api.ridedott.com/public/v2/tubingen/gbfs.json",
+   "types": [
+    "scooter",
+    "ebike"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Köln",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Dortmund",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bochum",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Essen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Duisburg",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Wuppertal",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Bonn",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Aachen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Oberhausen",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Ryde",
+   "city": "Herne",
+   "since": "2026-10-31",
+   "note": "Ryde liefert GBFS 2.3 an die Multimodale Datendrehscheibe NRW (Datenlieferant 465, 10 Zonen in NRW); laut MDD NRW (05.11.2026) gibt Ryde die Daten dort nur an Kommunen und Verkehrsunternehmen weiter, nicht an private Nutzer. Laut Mobidrom (04.11.2026) kommt Ryde in ca. 4 Wochen auch auf die offene Mobidrom-Plattform; dann übernimmt der Sammler den Feed automatisch.",
+   "note_en": "Ryde supplies GBFS 2.3 to the NRW multimodal data hub (MDD NRW, data supplier 465, 10 zones in NRW); according to MDD NRW (5 Nov 2026) Ryde shares the data there only with municipalities and transport companies, not with private users. According to Mobidrom (4 Nov 2026), Ryde will also be on the open Mobidrom platform in about 4 weeks; the collector then picks the feed up automatically.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Bonn",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Köln-Bonn“ nennt Bonn im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Köln-Bonn” names Bonn but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  },
+  {
+   "operator": "Bolt",
+   "city": "Mönchengladbach",
+   "since": "2026-11-02",
+   "note": "Der Mobidrom-Feed „Bolt Düsseldorf-Mönchengladbach“ nennt Mönchengladbach im Namen, liefert dort aber weder Fahrzeuge noch Zonen. Mobidrom (04.11.2026): Daten fehlen im Feed, Rückmeldung von Bolt ausstehend; eine Unterbrechung des Angebots ist dort nicht bekannt.",
+   "note_en": "The Mobidrom feed “Bolt Düsseldorf-Mönchengladbach” names Mönchengladbach but delivers neither vehicles nor zones there. Mobidrom (4 Nov 2026): data is missing from the feed, Bolt has not yet responded; no interruption of the service is known.",
+   "types": [
+    "scooter"
+   ]
+  }
+ ],
+ "mobidata_wfs": {
+  "base": "https://api.mobidata-bw.de/geoserver/MobiData-BW/ows",
+  "layer": "MobiData-BW:sharing_vehicles",
+  "note": "Kartenquelle der offiziellen MobiData-BW-Sharing-Karte (WFS, GeoJSON). Wird im Dashboard als Ersatzebene geprüft."
+ },
+ "sources": [
+  {
+   "id": "boltbergen",
+   "name": "Bolt Bergen",
+   "location": "Bergen",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltbergen/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltdrammen",
+   "name": "Bolt Drammen",
+   "location": "Drammen",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltdrammen/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltfredrikstad",
+   "name": "Bolt Fredrikstad",
+   "location": "Fredrikstad",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltfredrikstad/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltgjovik",
+   "name": "Bolt Gjovik",
+   "location": "Gjovik",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltgjovik/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "bolthamar",
+   "name": "Bolt Hamar",
+   "location": "Hamar",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/bolthamar/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltkristiansand",
+   "name": "Bolt Kristiansand",
+   "location": "Kristiansand",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltkristiansand/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltlillehammer",
+   "name": "Bolt Lillehammer",
+   "location": "Lillehammer",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltlillehammer/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltlillestrom",
+   "name": "Bolt Lillestrom",
+   "location": "Lillestrom",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltlillestrom/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltoslo",
+   "name": "Bolt Oslo",
+   "location": "Oslo",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltoslo/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "boltsarpsborg",
+   "name": "Bolt Arpsborg",
+   "location": "Arpsborg",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/boltsarpsborg/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bolt.eu/",
+   "operator": "Bolt",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_bysykkel-lillestrom",
+   "name": "Bysykkel",
+   "location": "Lillestrøm",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/bysykkel-lillestrom",
+   "gbfsHref": "https://api.cyclocity.fr/contracts/lillestrom/gbfs/gbfs.json",
+   "company": [
+    "JCDecaux"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 59.9559696,
+   "lon": 11.0503785,
+   "operator": "Bysykkel"
+  },
+  {
+   "id": "lillestrom",
+   "name": "Bysykkel",
+   "location": "Lillestrom",
+   "api": "gbfs",
+   "url": "https://api.cyclocity.fr/contracts/lillestrom/gbfs/v3/gbfs.json",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.bysykkel.org/",
+   "operator": "Bysykkel",
+   "priority": 2
+  },
+  {
+   "id": "oslobysykkel",
+   "name": "Oslo Bysykkel",
+   "location": "Oslo",
+   "api": "gbfs",
+   "url": "https://gbfs.urbansharing.com/oslobysykkel.no/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://oslobysykkel.no/",
+   "operator": "Bysykkel",
+   "priority": 2
+  },
+  {
+   "id": "trondheimbysykkel",
+   "name": "Trondheim Bysykkel",
+   "location": "Trondheim",
+   "api": "gbfs",
+   "url": "https://gbfs.urbansharing.com/trondheimbysykkel.no/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://trondheimbysykkel.no/",
+   "operator": "Bysykkel",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_kolumbus-rogaland",
+   "name": "Bysykkelen",
+   "location": "Rogaland",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/kolumbus-rogaland",
+   "gbfsHref": null,
+   "company": [
+    "Kolumbus"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 58.9689,
+   "lon": 5.731,
+   "operator": "Bysykkelen"
+  },
+  {
+   "id": "bergen-city-bike",
+   "name": "Bergen City Bike",
+   "location": "Bergen",
+   "api": "gbfs",
+   "url": "https://gbfs.urbansharing.com/bergenbysykkel.no/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://bergenbysykkel.no/en",
+   "operator": "City Bike",
+   "priority": 2
+  },
+  {
+   "id": "dott-malvik",
+   "name": "Dott Malvik",
+   "location": "Malvik",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/malvik/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-melhus",
+   "name": "Dott Melhus",
+   "location": "Melhus",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/melhus/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-orkanger",
+   "name": "Dott Orkanger",
+   "location": "Orkanger",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/orkanger/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-skaun",
+   "name": "Dott Skaun",
+   "location": "Skaun",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/skaun/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-stjørdal",
+   "name": "Dott Stjørdal",
+   "location": "Stjørdal",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/stjørdal/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "dott-trondheim",
+   "name": "Dott Trondheim",
+   "location": "Trondheim",
+   "api": "gbfs",
+   "url": "https://gbfs.api.ridedott.com/public/v2/trondheim/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://ridedott.com/",
+   "operator": "Dott",
+   "priority": 2
+  },
+  {
+   "id": "fartebysykkel",
+   "name": "Farte Bysykkel",
+   "location": "Skien",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/fartebysykkel/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.farte.no/bysykkel/",
+   "operator": "Farte Bysykkel",
+   "priority": 2
+  },
+  {
+   "id": "getaround_alesund",
+   "name": "Getaround Alesund",
+   "location": "Alesund",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/alesund/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/alesund",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_alta",
+   "name": "Getaround Alta",
+   "location": "Alta",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/alta/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/alta",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_arendal",
+   "name": "Getaround Arendal",
+   "location": "Arendal",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/arendal/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/arendal",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_asker",
+   "name": "Getaround Asker",
+   "location": "Asker",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/asker/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/asker",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_baerum",
+   "name": "Getaround Baerum",
+   "location": "Baerum",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/baerum/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/baerum",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_bergen",
+   "name": "Getaround Bergen",
+   "location": "Bergen",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/bergen/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/bergen",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_bodo",
+   "name": "Getaround Bodo",
+   "location": "Bodo",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/bodo/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/bodo",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_drammen",
+   "name": "Getaround Drammen",
+   "location": "Drammen",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/drammen/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/drammen",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_evenes",
+   "name": "Getaround Evenes",
+   "location": "Evenes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/evenes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/evenes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_fredrikstad",
+   "name": "Getaround Fredrikstad",
+   "location": "Fredrikstad",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/fredrikstad/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/fredrikstad",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_gardermoen",
+   "name": "Getaround Gardermoen",
+   "location": "Gardermoen",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/gardermoen/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/gardermoen",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_harstad",
+   "name": "Getaround Harstad",
+   "location": "Harstad",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/harstad/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/harstad",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_kirkenes",
+   "name": "Getaround Kirkenes",
+   "location": "Kirkenes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/kirkenes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/kirkenes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_kristiansand",
+   "name": "Getaround Kristiansand",
+   "location": "Kristiansand",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/kristiansand/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/kristiansand",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_leknes",
+   "name": "Getaround Leknes",
+   "location": "Leknes",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/leknes/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/leknes",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_lillehammer",
+   "name": "Getaround Lillehammer",
+   "location": "Lillehammer",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/lillehammer/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/lillehammer",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_lillestrom",
+   "name": "Getaround Lillestrom",
+   "location": "Lillestrom",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/lillestrom/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/lillestrom",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_lorenskog",
+   "name": "Getaround Lorenskog",
+   "location": "Lorenskog",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/lorenskog/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/lorenskog",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_molde",
+   "name": "Getaround Molde",
+   "location": "Molde",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/molde/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/molde",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_moss",
+   "name": "Getaround Moss",
+   "location": "Moss",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/moss/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/moss",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_narvik",
+   "name": "Getaround Narvik",
+   "location": "Narvik",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/narvik/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/narvik",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_nesodden",
+   "name": "Getaround Nesodden",
+   "location": "Nesodden",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/nesodden/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/nesodden",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_oslo",
+   "name": "Getaround Oslo",
+   "location": "Oslo",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/oslo/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/oslo",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_porsgrunn",
+   "name": "Getaround Porsgrunn",
+   "location": "Porsgrunn",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/porsgrunn/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/porsgrunn",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_sandefjord",
+   "name": "Getaround Sandefjord",
+   "location": "Sandefjord",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/sandefjord/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/sandefjord",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_sandvika",
+   "name": "Getaround Sandvika",
+   "location": "Sandvika",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/sandvika/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/sandvika",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_ski",
+   "name": "Getaround Ski",
+   "location": "Ski",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/ski/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/ski",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_skien",
+   "name": "Getaround Skien",
+   "location": "Skien",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/skien/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/skien",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_stavanger",
+   "name": "Getaround Stavanger",
+   "location": "Stavanger",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/stavanger/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/stavanger",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_stjordal",
+   "name": "Getaround Stjordal",
+   "location": "Stjordal",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/stjordal/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/stjordal",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_strommen",
+   "name": "Getaround Strommen",
+   "location": "Strommen",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/strommen/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/strommen",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_tonsberg",
+   "name": "Getaround Tonsberg",
+   "location": "Tonsberg",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/tonsberg/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/tonsberg",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_tromso",
+   "name": "Getaround Tromso",
+   "location": "Tromso",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/tromso/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/tromso",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "getaround_trondheim",
+   "name": "Getaround Trondheim",
+   "location": "Trondheim",
+   "api": "gbfs",
+   "url": "https://getaround.com/gbfs/v3/trondheim/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://getaround.com/car-rental/trondheim",
+   "operator": "Getaround",
+   "priority": 2
+  },
+  {
+   "id": "hertzbildeling",
+   "name": "Hertz Bildeling",
+   "location": "Bildeling",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/hertzbildeling/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.hertzbildeling.no/",
+   "operator": "Hertz",
+   "priority": 2
+  },
+  {
+   "id": "hyrenorge",
+   "name": "Hyre",
+   "location": "Norway",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/hyrenorge/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.hyre.no/",
+   "operator": "Hyre",
+   "priority": 2
+  },
+  {
+   "id": "kolumbusbysykkel",
+   "name": "Kolumbus Bysykkel",
+   "location": "Stavanger",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/kolumbusbysykkel/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.kolumbus.no/reise/sykkel-oversikt/bysykkelen/",
+   "operator": "Kolumbus Bysykkel",
+   "priority": 2
+  },
+  {
+   "id": "lime-no-oslo",
+   "name": "Lime oslo",
+   "operator": "Lime",
+   "location": "oslo",
+   "api": "gbfs",
+   "url": "https://data.lime.bike/api/partners/v2/gbfs/oslo/gbfs.json",
+   "versions": [
+    "2.3"
+   ],
+   "auth": null,
+   "directories": [
+    "lime_direct"
+   ],
+   "priority": 2
+  },
+  {
+   "id": "otto",
+   "name": "Otto",
+   "location": "Norway",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/otto/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.otto.no/",
+   "operator": "Otto",
+   "priority": 2
+  },
+  {
+   "id": "rydeaalesund",
+   "name": "Ryde Ålesund",
+   "location": "Ålesund",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydeaalesund/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydeasker",
+   "name": "Ryde Asker",
+   "location": "Asker",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydeasker/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydebaerum",
+   "name": "Ryde Baerum",
+   "location": "Baerum",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydebaerum/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydebergen",
+   "name": "Ryde Bergen",
+   "location": "Bergen",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydebergen/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydebodo",
+   "name": "Ryde Bodo",
+   "location": "Bodo",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydebodo/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydefredrikstad",
+   "name": "Ryde Fredrikstad",
+   "location": "Fredrikstad",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydefredrikstad/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydelarvik",
+   "name": "Ryde Larvik",
+   "location": "Larvik",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydelarvik/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydelillestrom",
+   "name": "Ryde Lillestrom",
+   "location": "Lillestrom",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydelillestrom/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydelorenskog",
+   "name": "Ryde Lorenskog",
+   "location": "Lorenskog",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydelorenskog/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydeoslo",
+   "name": "Ryde Oslo",
+   "location": "Oslo",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydeoslo/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydeporsgrunn",
+   "name": "Ryde Porsgrunn",
+   "location": "Porsgrunn",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydeporsgrunn/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydesandefjord",
+   "name": "Ryde Sandefjord",
+   "location": "Sandefjord",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydesandefjord/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydesarpsborg",
+   "name": "Ryde Sarpsborg",
+   "location": "Sarpsborg",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydesarpsborg/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydeskien",
+   "name": "Ryde Skien",
+   "location": "Skien",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydeskien/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydestavanger",
+   "name": "Ryde Stavanger",
+   "location": "Stavanger",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydestavanger/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydetonsberg",
+   "name": "Ryde Tønsberg",
+   "location": "Tønsberg",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydetonsberg/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydetromso",
+   "name": "Ryde Tromsø",
+   "location": "Tromsø",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydetromso/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "rydetrondheim",
+   "name": "Ryde Trondheim",
+   "location": "Trondheim",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/rydetrondheim/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.ryde-technology.com/",
+   "operator": "Ryde",
+   "priority": 2
+  },
+  {
+   "id": "citybikes_skrova-bike",
+   "name": "Skrova Bysykkel",
+   "location": "Skrova",
+   "api": "citybikes",
+   "url": "https://api.citybik.es/v2/networks/skrova-bike",
+   "gbfsHref": null,
+   "company": [
+    "UIP Drift AS",
+    "Skrova Outdoor Photo Spot (SOPS)",
+    "Skrova Næringsforening",
+    "Urban Sharing"
+   ],
+   "directories": [
+    "citybikes"
+   ],
+   "priority": 3,
+   "lat": 68.1669,
+   "lon": 14.6611,
+   "operator": "Urban Sharing"
+  },
+  {
+   "id": "voiarendal",
+   "name": "Voi Arendal",
+   "location": "Arendal",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voiarendal/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voibaerum",
+   "name": "Voi Baerum",
+   "location": "Baerum",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voibaerum/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voibergen",
+   "name": "Voi Bergen",
+   "location": "Bergen",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voibergen/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voifredrikstad",
+   "name": "Voi Fredrikstad",
+   "location": "Fredrikstad",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voifredrikstad/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voikristiansand",
+   "name": "Voi Kristiansand",
+   "location": "Kristiansand",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voikristiansand/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voilillestrom",
+   "name": "Voi Lillestrom",
+   "location": "Lillestrom",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voilillestrom/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voimoss",
+   "name": "Voi Moss",
+   "location": "Moss",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voimoss/gbfs",
+   "versions": [
+    "2.3",
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voioslo",
+   "name": "Voi Oslo",
+   "location": "Oslo",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voioslo/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voistavanger",
+   "name": "Voi Stavanger",
+   "location": "Stavanger",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voistavanger/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "voitrondheim",
+   "name": "Voi Trondheim",
+   "location": "Trondheim",
+   "api": "gbfs",
+   "url": "https://api.entur.io/mobility/v2/gbfs/v3/voitrondheim/gbfs",
+   "versions": [
+    "3.0"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://www.voi.com/",
+   "operator": "Voi",
+   "priority": 2
+  },
+  {
+   "id": "zeus_oslo",
+   "name": "Zeus Oslo",
+   "location": "Oslo",
+   "api": "gbfs",
+   "url": "https://zeus.city/api/v1/mds/gbfs/oslo/gbfs.json",
+   "versions": [
+    "2.2"
+   ],
+   "auth": null,
+   "directories": [
+    "mobilitydata"
+   ],
+   "homepage": "https://zeusscooters.com/",
+   "operator": "Zeus",
+   "priority": 2
+  }
+ ]
+}

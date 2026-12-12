@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08335075.xml</id>
+  <title>Mobility Pulse – Singen (Hohentwiel)</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T12:17:01Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08335075.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08335075:-:1797077821406</id>
+    <title>Unwetter in Singen (Hohentwiel): GLÄTTE ab Sa., 18:00</title>
+    <updated>2026-12-12T12:17:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 18:00 bis So., 06:00 (Stufe 1 von 4). Im Stadtgebiet stehen 110 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08335075:-:1797036282913</id>
+    <title>Unwetter in Singen (Hohentwiel): GLÄTTE ab Sa., 01:30</title>
+    <updated>2026-12-12T00:44:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 01:30 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 119 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:08335075:2026-12-13</id>
+    <title>Fahrplanwechsel in Singen (Hohentwiel): Linien 1 neu, 1 entfallen</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.125 statt 1.122 Fahrten (+0 %). Neu: RE87. Entfallen: RE4. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08335075:-:1796991296411</id>
+    <title>Unwetter in Singen (Hohentwiel): GLÄTTE ab Fr., 20:00</title>
+    <updated>2026-12-11T12:14:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 20:00 bis Sa., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 130 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:08335075:-:1796987273998</id>
+    <title>Unwetter in Singen (Hohentwiel): GLÄTTE ab Fr., 15:00</title>
+    <updated>2026-12-11T11:07:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Fr., 15:00 bis Fr., 20:00 (Stufe 1 von 4). Im Stadtgebiet stehen 130 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796890295878</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-12-10T08:11:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">130 statt 100 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796741851270</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T14:57:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">142 statt 21 Fahrzeuge im Feed seit dem vorigen Lauf (+121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796740454703</id>
+    <title>Zeus: Flotte geschrumpft in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T14:34:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">21 statt 142 Fahrzeuge im Feed seit dem vorigen Lauf (−121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796739096639</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T14:11:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">142 statt 21 Fahrzeuge im Feed seit dem vorigen Lauf (+121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796736264481</id>
+    <title>Zeus: Flotte geschrumpft in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T13:24:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">21 statt 143 Fahrzeuge im Feed seit dem vorigen Lauf (−122).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796735000587</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T13:03:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">143 statt 20 Fahrzeuge im Feed seit dem vorigen Lauf (+123).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796730679871</id>
+    <title>Zeus: Flotte geschrumpft in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T11:51:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">20 statt 145 Fahrzeuge im Feed seit dem vorigen Lauf (−125).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796722949540</id>
+    <title>Zeus: Flotte geschrumpft in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T09:42:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 124 Fahrzeuge im Feed seit dem vorigen Lauf (−123).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796721618242</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T09:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">124 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+123).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796718894927</id>
+    <title>Zeus: Flotte geschrumpft in Singen (Hohentwiel)</title>
+    <updated>2026-12-08T08:34:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 107 Fahrzeuge im Feed seit dem vorigen Lauf (−106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1796113729646</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-12-01T08:28:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">115 statt 73 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1795477267550</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-11-23T23:41:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">220 statt 166 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1795473475859</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-11-23T22:37:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">112 statt 72 Fahrzeuge im Feed seit dem vorigen Lauf (+40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1795469703804</id>
+    <title>Zeus: Flotte gewachsen in Singen (Hohentwiel)</title>
+    <updated>2026-11-23T21:35:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">54 statt 7 Fahrzeuge im Feed seit dem vorigen Lauf (+47).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08335075:Zeus:1795468452369</id>
+    <title>Zeus: Flotte geschrumpft in Singen (Hohentwiel)</title>
+    <updated>2026-11-23T21:14:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335075#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">7 statt 219 Fahrzeuge im Feed seit dem vorigen Lauf (−212).</summary>
+  </entry>
+</feed>

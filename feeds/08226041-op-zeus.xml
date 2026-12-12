@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08226041-op-zeus.xml</id>
+  <title>Mobility Pulse – Leimen: Zeus</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T16:09:24Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08226041-op-zeus.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1797091764665</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-12T16:09:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">125 statt 88 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1797089166103</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-12T15:26:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">125 statt 88 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1797084165722</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-12T14:02:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">88 statt 126 Fahrzeuge im Feed seit dem vorigen Lauf (−38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1797082897269</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-12T13:41:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">126 statt 89 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796996894789</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-11T13:48:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">131 statt 88 Fahrzeuge im Feed seit dem vorigen Lauf (+43).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796994022277</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-11T13:00:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">87 statt 132 Fahrzeuge im Feed seit dem vorigen Lauf (−45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796989935337</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-11T11:52:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">133 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+43).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796988596177</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-11T11:29:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 129 Fahrzeuge im Feed seit dem vorigen Lauf (−39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796979222183</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-11T08:53:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">106 statt 69 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796977942631</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-11T08:32:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">69 statt 106 Fahrzeuge im Feed seit dem vorigen Lauf (−37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796962404146</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-11T04:13:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">106 statt 52 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796958644807</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-11T03:10:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">53 statt 106 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796947354069</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-11T00:02:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">106 statt 52 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796939647493</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-10T21:54:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">53 statt 106 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796937195428</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-10T21:13:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">106 statt 53 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796929480502</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-10T19:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">56 statt 112 Fahrzeuge im Feed seit dem vorigen Lauf (−56).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796924478851</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-10T17:41:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">112 statt 71 Fahrzeuge im Feed seit dem vorigen Lauf (+41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796923130347</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-10T17:18:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">71 statt 112 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796884099265</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-10T06:28:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">113 statt 71 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796882818710</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-10T06:06:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">71 statt 113 Fahrzeuge im Feed seit dem vorigen Lauf (−42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796818382370</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-09T12:13:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">108 statt 72 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796817161292</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-09T11:52:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">72 statt 108 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796786352818</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-09T03:19:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">108 statt 54 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796775125810</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-09T00:12:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">55 statt 108 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796772568846</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-08T23:29:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">108 statt 55 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796767426265</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-08T22:03:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">55 statt 108 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796763609129</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-08T21:00:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">109 statt 56 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796755957721</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-08T18:52:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">56 statt 110 Fahrzeuge im Feed seit dem vorigen Lauf (−54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796741851270</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-08T14:57:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">114 statt 61 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796740454703</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-08T14:34:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 114 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796736264481</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-08T13:24:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 113 Fahrzeuge im Feed seit dem vorigen Lauf (−52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796735000587</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-08T13:03:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">113 statt 61 Fahrzeuge im Feed seit dem vorigen Lauf (+52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796733548486</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-08T12:39:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 112 Fahrzeuge im Feed seit dem vorigen Lauf (−51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796732040527</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-08T12:14:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">112 statt 61 Fahrzeuge im Feed seit dem vorigen Lauf (+51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796730679871</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-08T11:51:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 113 Fahrzeuge im Feed seit dem vorigen Lauf (−52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796722949540</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-08T09:42:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">60 statt 113 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796721618242</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-08T09:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">113 statt 61 Fahrzeuge im Feed seit dem vorigen Lauf (+52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08226041:Zeus:2026-W49</id>
+    <title>Zeus in Leimen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 538, Anteil 80 % aller Fahrten in Leimen (Rang 1 von 3).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796420626737</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-04T21:43:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">136 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796419327789</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-04T21:22:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 136 Fahrzeuge im Feed seit dem vorigen Lauf (−46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796403667873</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-04T17:01:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">139 statt 93 Fahrzeuge im Feed seit dem vorigen Lauf (+46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796402388528</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-04T16:39:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">93 statt 139 Fahrzeuge im Feed seit dem vorigen Lauf (−46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796393011528</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-04T14:03:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">138 statt 94 Fahrzeuge im Feed seit dem vorigen Lauf (+44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796391613978</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-04T13:40:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">94 statt 139 Fahrzeuge im Feed seit dem vorigen Lauf (−45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796386339133</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-04T12:12:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">139 statt 97 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796382339930</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-04T11:05:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">135 statt 87 Fahrzeuge im Feed seit dem vorigen Lauf (+48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796375798470</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-04T09:16:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">88 statt 127 Fahrzeuge im Feed seit dem vorigen Lauf (−39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796373074691</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-04T08:31:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">127 statt 87 Fahrzeuge im Feed seit dem vorigen Lauf (+40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796363993126</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-04T05:59:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">86 statt 128 Fahrzeuge im Feed seit dem vorigen Lauf (−42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796362710080</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-04T05:38:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">128 statt 88 Fahrzeuge im Feed seit dem vorigen Lauf (+40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796328449446</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-03T20:07:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">87 statt 132 Fahrzeuge im Feed seit dem vorigen Lauf (−45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796327157178</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-03T19:45:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">132 statt 88 Fahrzeuge im Feed seit dem vorigen Lauf (+44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796312704725</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-12-03T15:45:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">91 statt 132 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796133389577</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-12-01T13:56:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">134 statt 81 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796081075395</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-11-30T23:24:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">136 statt 97 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1796056560219</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-11-30T16:36:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">135 statt 98 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1795691089701</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-11-26T11:04:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">133 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+43).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1795473475859</id>
+    <title>Zeus: Flotte gewachsen in Leimen</title>
+    <updated>2026-11-23T22:37:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">69 statt 19 Fahrzeuge im Feed seit dem vorigen Lauf (+50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:08226041:Zeus:1795468452369</id>
+    <title>Zeus: Flotte geschrumpft in Leimen</title>
+    <updated>2026-11-23T21:14:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226041&amp;op=Zeus#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">14 statt 74 Fahrzeuge im Feed seit dem vorigen Lauf (−60).</summary>
+  </entry>
+</feed>

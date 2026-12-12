@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05315000-woche.xml</id>
+  <title>Mobility Pulse – Köln: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-07T23:52:36Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05315000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05315000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05315000:2026-W49</id>
+    <title>Wochenbericht Köln, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05315000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 217.548 (+13 %); je verfügbares Fahrzeug und Tag 2,5 (Vorwoche 2,2).
+Anbieter: nextbike 91.512 (+12 %), Voi 74.320 (+14 %), Bolt 26.890 (+13 %).
+Alarme: 37 (Quelle 37).
+Diese Woche: 8 Termine, die größten: 1. FC Köln – RB Leipzig (RheinEnergieStadion, Sa., 15:30) – dort zuletzt ×13 Fahrtbeginne im Umkreis; Kölner Haie - Krefeld Pinguine (Lanxess Arena, Di., 19:30) – dort zuletzt +57 % Fahrtbeginne im Umkreis; Lisa Eckhart Ich war mal wer (Lanxess Arena, Do., 20:00).</summary>
+  </entry>
+</feed>

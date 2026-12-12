@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98123077-fleet.xml</id>
+  <title>Mobility Pulse – Arnhem: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-10T18:44:34Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98123077-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">395 statt 271 Fahrzeuge im Feed seit dem vorigen Lauf (+124).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">241 statt 390 Fahrzeuge im Feed seit dem vorigen Lauf (−149).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">390 statt 212 Fahrzeuge im Feed seit dem vorigen Lauf (+178).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796919458730</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-10T16:17:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">180 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (+43).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796918199541</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-10T15:56:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 103 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796890371619</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-10T08:12:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 33 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796889118677</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-10T07:51:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">33 statt 126 Fahrzeuge im Feed seit dem vorigen Lauf (−93).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796887816713</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-10T07:30:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">126 statt 232 Fahrzeuge im Feed seit dem vorigen Lauf (−106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">206 statt 388 Fahrzeuge im Feed seit dem vorigen Lauf (−182).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">388 statt 129 Fahrzeuge im Feed seit dem vorigen Lauf (+259).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">199 statt 388 Fahrzeuge im Feed seit dem vorigen Lauf (−189).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">388 statt 190 Fahrzeuge im Feed seit dem vorigen Lauf (+198).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796315534034</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-03T16:32:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">260 statt 188 Fahrzeuge im Feed seit dem vorigen Lauf (+72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796314181690</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-03T16:09:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">188 statt 129 Fahrzeuge im Feed seit dem vorigen Lauf (+59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796312795501</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-03T15:46:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">129 statt 75 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796311454843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-03T15:24:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">75 statt 41 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796226959903</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-02T15:55:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">171 statt 115 Fahrzeuge im Feed seit dem vorigen Lauf (+56).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796225620662</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-02T15:33:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">115 statt 73 Fahrzeuge im Feed seit dem vorigen Lauf (+42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">372 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+372).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796200053599</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-02T08:27:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 35 Fahrzeuge im Feed seit dem vorigen Lauf (−34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796198725100</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-02T08:05:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">35 statt 84 Fahrzeuge im Feed seit dem vorigen Lauf (−49).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796197419943</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-02T07:43:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">84 statt 160 Fahrzeuge im Feed seit dem vorigen Lauf (−76).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796196018550</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-02T07:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">160 statt 381 Fahrzeuge im Feed seit dem vorigen Lauf (−221).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">396 statt 303 Fahrzeuge im Feed seit dem vorigen Lauf (+93).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">214 statt 162 Fahrzeuge im Feed seit dem vorigen Lauf (+52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">162 statt 80 Fahrzeuge im Feed seit dem vorigen Lauf (+82).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796139039397</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-12-01T15:30:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">80 statt 39 Fahrzeuge im Feed seit dem vorigen Lauf (+41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 114 Fahrzeuge im Feed seit dem vorigen Lauf (−113).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796109664189</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-12-01T07:21:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">114 statt 238 Fahrzeuge im Feed seit dem vorigen Lauf (−124).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">392 statt 152 Fahrzeuge im Feed seit dem vorigen Lauf (+240).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796053870075</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-11-30T15:51:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">152 statt 103 Fahrzeuge im Feed seit dem vorigen Lauf (+49).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796052518096</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-11-30T15:28:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">103 statt 59 Fahrzeuge im Feed seit dem vorigen Lauf (+44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796051166991</id>
+    <title>NS OV Fiets: Flotte gewachsen in Arnhem</title>
+    <updated>2026-11-30T15:06:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 28 Fahrzeuge im Feed seit dem vorigen Lauf (+31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796025380760</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-11-30T07:56:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 50 Fahrzeuge im Feed seit dem vorigen Lauf (−50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796024018647</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-11-30T07:33:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">50 statt 168 Fahrzeuge im Feed seit dem vorigen Lauf (−118).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98123077:NS%20OV%20Fiets:1796022655587</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Arnhem</title>
+    <updated>2026-11-30T07:10:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98123077#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">168 statt 264 Fahrzeuge im Feed seit dem vorigen Lauf (−96).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92837532.xml</id>
+  <title>Mobility Pulse – Shizuoka</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T02:51:14Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92837532.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92837532#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92837532:-:1797043874042</id>
+    <title>Nachfrage in Shizuoka deutlich über Plan (+73 %)</title>
+    <updated>2026-12-12T02:51:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92837532#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 652 Fahrtbeginne statt geplant 376 (+73 %, 11 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92837532:HELLO%20CYCLING:1796814379306</id>
+    <title>HELLO CYCLING: Flotte gewachsen in Shizuoka</title>
+    <updated>2026-12-09T11:06:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92837532#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">685 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+685).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92837532:HELLO%20CYCLING:1796813100410</id>
+    <title>HELLO CYCLING: Flotte geschrumpft in Shizuoka</title>
+    <updated>2026-12-09T10:45:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92837532#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 682 Fahrzeuge im Feed seit dem vorigen Lauf (−682).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92837532:-:1796525638409</id>
+    <title>Nachfrage in Shizuoka deutlich unter Plan (−51 %)</title>
+    <updated>2026-12-06T02:53:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92837532#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 199 Fahrtbeginne statt geplant 407 (−51 %, 10 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+</feed>

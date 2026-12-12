@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90941733.xml</id>
+  <title>Mobility Pulse – Delft</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T15:27:18Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90941733.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90941733:-:1797089238653</id>
+    <title>Nachfrage in Delft deutlich unter Plan (−73 %)</title>
+    <updated>2026-12-12T15:27:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 83 Fahrtbeginne statt geplant 302 (−73 %, 15 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:90941733:2026-12-13</id>
+    <title>Fahrplanwechsel in Delft: Linien 1 neu, 2 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.611 statt 1.798 Fahrten (−10 %). Neu: S51. Entfallen: Intercity, Sprinter. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90941733:-:1796924529494</id>
+    <title>Nachfrage in Delft deutlich über Plan (+46 %)</title>
+    <updated>2026-12-10T17:42:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 439 Fahrtbeginne statt geplant 301 (+46 %, 18 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">312 statt 196 Fahrzeuge im Feed seit dem vorigen Lauf (+116).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796890371619</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-12-10T08:12:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">136 statt 254 Fahrzeuge im Feed seit dem vorigen Lauf (−118).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">205 statt 312 Fahrzeuge im Feed seit dem vorigen Lauf (−107).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">312 statt 144 Fahrzeuge im Feed seit dem vorigen Lauf (+168).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:90941733:NS%20OV%20Fiets:1796702661270</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T04:04:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 24 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">181 statt 312 Fahrzeuge im Feed seit dem vorigen Lauf (−131).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">312 statt 181 Fahrzeuge im Feed seit dem vorigen Lauf (+131).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796315534034</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-03T16:32:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">192 statt 118 Fahrzeuge im Feed seit dem vorigen Lauf (+74).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796314181690</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-03T16:09:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">118 statt 79 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796312795501</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-03T15:46:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">79 statt 48 Fahrzeuge im Feed seit dem vorigen Lauf (+31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796229638790</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-02T16:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">229 statt 175 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796228270969</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-02T16:17:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">175 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (+52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796226959903</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-02T15:55:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 88 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">312 statt 101 Fahrzeuge im Feed seit dem vorigen Lauf (+211).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796143222366</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-01T16:40:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">239 statt 165 Fahrzeuge im Feed seit dem vorigen Lauf (+74).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">165 statt 99 Fahrzeuge im Feed seit dem vorigen Lauf (+66).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">99 statt 64 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796115121596</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-12-01T08:52:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">27 statt 60 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796112389075</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-12-01T08:06:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">88 statt 175 Fahrzeuge im Feed seit dem vorigen Lauf (−87).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">175 statt 278 Fahrzeuge im Feed seit dem vorigen Lauf (−103).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">312 statt 132 Fahrzeuge im Feed seit dem vorigen Lauf (+180).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796053870075</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-11-30T15:51:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">132 statt 92 Fahrzeuge im Feed seit dem vorigen Lauf (+40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796028093249</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-11-30T08:41:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 63 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796026749455</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-11-30T08:19:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">63 statt 121 Fahrzeuge im Feed seit dem vorigen Lauf (−58).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1796025380760</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-11-30T07:56:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">121 statt 223 Fahrzeuge im Feed seit dem vorigen Lauf (−102).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Delft</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">174 statt 312 Fahrzeuge im Feed seit dem vorigen Lauf (−138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">312 statt 71 Fahrzeuge im Feed seit dem vorigen Lauf (+241).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:NS%20OV%20Fiets:1795903646093</id>
+    <title>NS OV Fiets: Flotte gewachsen in Delft</title>
+    <updated>2026-11-28T22:07:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">71 statt 32 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94029261-op-first-direct-bank-arena.xml</id>
+  <title>Mobility Pulse – Leeds: First Direct Bank Arena</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T16:52:21Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94029261-op-first-direct-bank-arena.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94029261&amp;op=First%20Direct%20Bank%20Arena#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:94029261:Q6515833:1797102900000</id>
+    <title>First Direct Bank Arena: Überhang nach Culture Club erwartet</title>
+    <updated>2026-12-12T16:52:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94029261&amp;op=First%20Direct%20Bank%20Arena#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 23:15) bleiben dort meist rund 11 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: Beryl rund 11 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 01:15 vor.</summary>
+  </entry>
+</feed>

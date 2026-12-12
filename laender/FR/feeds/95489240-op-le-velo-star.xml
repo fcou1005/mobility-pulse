@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95489240-op-le-velo-star.xml</id>
+  <title>Mobility Pulse – Rennes: LE vélo STAR</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-07T23:52:38Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95489240-op-le-velo-star.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95489240&amp;op=LE%20v%C3%A9lo%20STAR#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95489240:LE%20v%C3%A9lo%20STAR:2026-W49</id>
+    <title>LE vélo STAR in Rennes, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95489240&amp;op=LE%20v%C3%A9lo%20STAR#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 7.327, Anteil 93 % aller Fahrten in Rennes (Rang 1 von 2).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95489240:LE%20v%C3%A9lo%20STAR:1796530681631</id>
+    <title>LE vélo STAR: Flotte gewachsen in Rennes</title>
+    <updated>2026-12-06T04:18:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95489240&amp;op=LE%20v%C3%A9lo%20STAR#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">452 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+452).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95489240:LE%20v%C3%A9lo%20STAR:1796529359071</id>
+    <title>LE vélo STAR: Flotte geschrumpft in Rennes</title>
+    <updated>2026-12-06T03:55:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95489240&amp;op=LE%20v%C3%A9lo%20STAR#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 464 Fahrzeuge im Feed seit dem vorigen Lauf (−464).</summary>
+  </entry>
+</feed>

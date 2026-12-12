@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94094852-op-vilvolt.xml</id>
+  <title>Mobility Pulse – Capavenir Vosges: Vilvolt</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-07T23:52:38Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94094852-op-vilvolt.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094852&amp;op=Vilvolt#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94094852:Vilvolt:2026-W49</id>
+    <title>Vilvolt in Capavenir Vosges, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094852&amp;op=Vilvolt#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 615, Anteil 100 % aller Fahrten in Capavenir Vosges (Rang 1 von 1).</summary>
+  </entry>
+</feed>

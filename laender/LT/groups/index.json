@@ -1,0 +1,1 @@
+{"version":1,"months":[],"counts":{},"events":0,"first":null,"last":null,"fields":["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"],"min":4,"radiusM":40,"rules":{"demandMain":{"from":7,"to":22},"stationBound":0.5,"deployMinBattery":85,"since":"2026-11-02a"},"night30":{},"updatedAt":1797099381323}

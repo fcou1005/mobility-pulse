@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93102090.xml</id>
+  <title>Mobility Pulse – Apeldoorn</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:25:22Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93102090.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:93102090:2026-12-13</id>
+    <title>Fahrplanwechsel in Apeldoorn: Linien 1 neu, 2 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.855 statt 1.960 Fahrten (−5 %). Neu: S70. Entfallen: Intercity, Sprinter. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">372 statt 232 Fahrzeuge im Feed seit dem vorigen Lauf (+140).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">232 statt 372 Fahrzeuge im Feed seit dem vorigen Lauf (−140).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">333 statt 231 Fahrzeuge im Feed seit dem vorigen Lauf (+102).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">316 statt 230 Fahrzeuge im Feed seit dem vorigen Lauf (+86).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796838665650</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-09T17:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">356 statt 231 Fahrzeuge im Feed seit dem vorigen Lauf (+125).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796837422834</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-09T17:30:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">231 statt 353 Fahrzeuge im Feed seit dem vorigen Lauf (−122).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">324 statt 231 Fahrzeuge im Feed seit dem vorigen Lauf (+93).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93102090:NS%20OV%20Fiets:1796702661270</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T04:04:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 24 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796563251174</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-06T13:20:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">346 statt 230 Fahrzeuge im Feed seit dem vorigen Lauf (+116).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">230 statt 346 Fahrzeuge im Feed seit dem vorigen Lauf (−116).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">314 statt 230 Fahrzeuge im Feed seit dem vorigen Lauf (+84).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">382 statt 230 Fahrzeuge im Feed seit dem vorigen Lauf (+152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">230 statt 382 Fahrzeuge im Feed seit dem vorigen Lauf (−152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">382 statt 230 Fahrzeuge im Feed seit dem vorigen Lauf (+152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">230 statt 382 Fahrzeuge im Feed seit dem vorigen Lauf (−152).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796312795501</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-03T15:46:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">224 statt 170 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796259075681</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-03T00:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">360 statt 218 Fahrzeuge im Feed seit dem vorigen Lauf (+142).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796257786103</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-03T00:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">218 statt 360 Fahrzeuge im Feed seit dem vorigen Lauf (−142).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796194720615</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-02T06:58:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">218 statt 327 Fahrzeuge im Feed seit dem vorigen Lauf (−109).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796173480478</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-02T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">348 statt 218 Fahrzeuge im Feed seit dem vorigen Lauf (+130).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796172153255</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-02T00:42:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">218 statt 348 Fahrzeuge im Feed seit dem vorigen Lauf (−130).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796152909420</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-01T19:21:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">332 statt 218 Fahrzeuge im Feed seit dem vorigen Lauf (+114).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796151531964</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-01T18:58:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">218 statt 331 Fahrzeuge im Feed seit dem vorigen Lauf (−113).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">200 statt 135 Fahrzeuge im Feed seit dem vorigen Lauf (+65).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796139039397</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-01T15:30:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">135 statt 87 Fahrzeuge im Feed seit dem vorigen Lauf (+48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796137647742</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-12-01T15:07:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">87 statt 57 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796112389075</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-01T08:06:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">12 statt 72 Fahrzeuge im Feed seit dem vorigen Lauf (−60).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">72 statt 165 Fahrzeuge im Feed seit dem vorigen Lauf (−93).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796109664189</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-12-01T07:21:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">165 statt 242 Fahrzeuge im Feed seit dem vorigen Lauf (−77).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1796056596551</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-11-30T16:36:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">302 statt 217 Fahrzeuge im Feed seit dem vorigen Lauf (+85).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795988438231</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-11-29T21:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">355 statt 217 Fahrzeuge im Feed seit dem vorigen Lauf (+138).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795987072480</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-11-29T21:17:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">217 statt 354 Fahrzeuge im Feed seit dem vorigen Lauf (−137).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795972071299</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-11-29T17:07:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">343 statt 217 Fahrzeuge im Feed seit dem vorigen Lauf (+126).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795970708123</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-11-29T16:45:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">217 statt 340 Fahrzeuge im Feed seit dem vorigen Lauf (−123).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795966597301</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-11-29T15:36:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">338 statt 217 Fahrzeuge im Feed seit dem vorigen Lauf (+121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795965268843</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-11-29T15:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">217 statt 338 Fahrzeuge im Feed seit dem vorigen Lauf (−121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte gewachsen in Apeldoorn</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">325 statt 217 Fahrzeuge im Feed seit dem vorigen Lauf (+108).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93102090:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Apeldoorn</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93102090#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">217 statt 320 Fahrzeuge im Feed seit dem vorigen Lauf (−103).</summary>
+  </entry>
+</feed>

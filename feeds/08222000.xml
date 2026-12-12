@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08222000.xml</id>
+  <title>Mobility Pulse – Mannheim</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T05:19:47Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08222000.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1797052787364</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-12T05:19:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 5 und 6 Uhr fielen 23 % der 155 Halte mit Echtzeit aus, 4 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.176 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:08222000:2026-12-13</id>
+    <title>Fahrplanwechsel in Mannheim: Linien 4 entfallen</title>
+    <updated>2026-12-12T00:23:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 4.813 statt 5.136 Fahrten (−6 %). Entfallen: RNV 5A, RNV 66, RNV 57, RNV E. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1797016128986</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-11T19:08:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 19 und 20 Uhr fielen 21 % der 422 Halte mit Echtzeit aus, 13 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.149 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796966074444</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-11T05:14:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 5 und 6 Uhr fielen 26 % der 409 Halte mit Echtzeit aus, 3 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.197 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796940984461</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-10T22:16:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 22 und 23 Uhr fielen 21 % der 187 Halte mit Echtzeit aus, 11 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.177 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796901556567</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-10T11:19:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 11 und 12 Uhr fielen 19 % der 387 Halte mit Echtzeit aus, 9 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.195 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796846404573</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-09T20:00:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 16 % der 1.205 Halte mit Echtzeit aus, 9 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.178 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796757200479</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-08T19:13:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 19 und 20 Uhr fielen 19 % der 728 Halte mit Echtzeit aus, 13 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.101 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796732040527</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-08T12:14:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 12 und 13 Uhr fielen 16 % der 821 Halte mit Echtzeit aus, 9 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.146 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796706256434</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-08T05:04:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 5 und 6 Uhr fielen 17 % der 363 Halte mit Echtzeit aus, 1 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.173 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796620359069</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-07T05:12:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 5 und 6 Uhr fielen 15 % der 365 Halte mit Echtzeit aus, 3 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.190 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796458787627</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-05T08:19:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 8 und 9 Uhr fielen 17 % der 341 Halte mit Echtzeit aus, 1 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.173 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796415413343</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-04T20:16:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 23 % der 702 Halte mit Echtzeit aus, 5 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.148 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796357470536</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-04T04:11:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 4 und 5 Uhr fielen 24 % der 167 Halte mit Echtzeit aus, 10 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.186 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796314102211</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-03T16:08:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 16 % der 602 Halte mit Echtzeit aus, 27 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.133 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:08222000:-:1796285226778</id>
+    <title>Nachfrage in Mannheim deutlich unter Plan (−40 %)</title>
+    <updated>2026-12-03T08:07:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 309 Fahrtbeginne statt geplant 515 (−40 %, 8 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796241615425</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-12-02T20:00:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 22 % der 650 Halte mit Echtzeit aus, 11 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.159 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1796068822182</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-11-30T20:00:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 17 % der 728 Halte mit Echtzeit aus, 10 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.172 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1795551100400</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-11-24T20:11:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 20 % der 721 Halte mit Echtzeit aus, 5 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.155 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:08222000:-:1795464584306</id>
+    <title>ÖPNV in Mannheim gestört</title>
+    <updated>2026-11-23T20:09:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08222000#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 20 und 21 Uhr fielen 18 % der 473 Halte mit Echtzeit aus, 5 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 1.164 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+</feed>
