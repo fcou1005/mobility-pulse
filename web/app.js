@@ -208,6 +208,7 @@ export let tocTimer = 0, tocSeq = 0;
 export const scheduleToc = () => { clearTimeout(tocTimer); tocTimer = setTimeout(buildToc, 350); };
 export function buildToc() {
   const view = $(`#view-${currentView}`); if (!view) return;
+  clampNotes(view);
   const items = [];
   for (const h of view.querySelectorAll('.panel h2')) {
     if (!h.offsetParent || h.closest('.toc')) continue;
@@ -224,6 +225,16 @@ export function buildToc() {
   toc.dataset.sig = sig; toc.setAttribute('aria-label', t('ux.onThisPage'));
   toc.innerHTML = `<span class="toc-l">${esc(t('ux.onThisPage'))}</span>${items.map(([id, l]) => `<button type="button" class="chip" data-toc="${esc(id)}">${esc(l)}</button>`).join('')}`;
 }
+// X-5 (14.12.2026): lange Hinweise (p.muted.small, meist Methodik unter Karten und Tafeln) am Handy auf drei Zeilen, „mehr“ klappt auf.
+// Der Text bleibt im Dokument (Hilfsmittel lesen ihn ganz, Druck zeigt ihn ganz); auf breiteren Bildschirmen bleibt alles offen.
+export function clampNotes(/** @type {HTMLElement} */ view) {
+  if (!matchMedia('(max-width:640px)').matches) return;
+  for (const p of /** @type {NodeListOf<HTMLElement>} */ (view.querySelectorAll('p.muted.small:not([data-cl])'))) {
+    if (!p.offsetParent || p.closest('.answer,.toc,.hero,details:not([open])')) continue; p.dataset.cl = '1';
+    p.classList.add('clamp'); if (p.scrollHeight <= p.clientHeight + 4) { p.classList.remove('clamp'); continue; }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'clamp-more'; b.textContent = t('ux.more'); b.setAttribute('aria-expanded', 'false'); p.after(b);
+  }
+}
 export function bindOrientation() {
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   document.addEventListener('click', (e) => {
@@ -231,6 +242,10 @@ export function bindOrientation() {
     const box = document.getElementById(b.dataset.toc); if (!box) return;
     box.scrollIntoView({ behavior: calm(), block: 'start' });
     const h = box.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  });
+  document.addEventListener('click', (e) => { // X-5: „mehr“ / „weniger“ unter gekürzten Hinweisen
+    const b = /** @type {HTMLElement|null} */ (e.target)?.closest?.('button.clamp-more'), p = b?.previousElementSibling; if (!b || !p?.classList.contains('clamp')) return;
+    const open = p.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); b.textContent = t(open ? 'ux.less' : 'ux.more');
   });
   const up = $('#to-top');
   if (up) { const upd = () => { up.hidden = window.scrollY < 900; }; addEventListener('scroll', upd, { passive: true }); upd(); up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: calm() })); }
@@ -282,8 +297,8 @@ export function enhanceUi() {
 export function renderFilterSum() {
   const b = $('#filters-sum'); if (!b) return;
   const fs = (FILTERS[currentView] || 'scope op type mode').split(' ');
-  const parts = [CFG.LAND !== 'DE' ? landName() : null, fs.includes('scope') ? scopeLabel() : null, fs.includes('op') ? (state.operator === 'all' ? t('app.allOperatorsOnSite') : state.operator) : null, fs.includes('type') ? (state.type === 'all' ? t('html.allVehicleTypes') : TYPE[state.type] || state.type) : null].filter(Boolean);
-  b.textContent = parts.join(', ');
+  const parts = [CFG.LAND !== 'DE' ? landName() : null, fs.includes('scope') ? scopeLabel() : null, fs.includes('op') ? (state.operator === 'all' ? t('app.allOpsShort') : state.operator) : null, fs.includes('type') ? (state.type === 'all' ? t('app.allTypesShort') : TYPE[state.type] || state.type) : null].filter(Boolean);
+  b.textContent = parts.join(' · '); // X-7: kurz, damit die Zeile am Handy einzeilig bleibt
   b.hidden = !parts.length; // Ansicht ohne Filter (#status): keine leere Zusammenfassung
 }
 export async function init() {

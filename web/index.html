@@ -269,7 +269,7 @@ tr.row-excl td:first-child{box-shadow:inset 3px 0 0 var(--warn)}
 .calib-rules{margin:0 0 var(--s3);padding-left:1.3em;color:var(--fg-2);display:grid;gap:var(--s1);max-width:110ch}.calib-rules b{color:var(--fg)}
 .calib-tbl td{min-width:12ch}.calib-tbl td.n{white-space:normal;max-width:24ch}.calib-tbl td .sub-line{font-family:var(--sans);line-height:1.35;margin-top:2px}.calib-tbl td:first-child{max-width:24ch}.calib-tbl td.small{max-width:22ch}.calib-tbl td:last-child{min-width:26ch;max-width:44ch}
 /* Orientierung auf langen Seiten: Sprungleiste (app.js buildToc) und Nach-oben-Knopf */
-.toc{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}.toc .toc-l{font-size:.75rem;font-weight:500;color:var(--muted);margin-right:var(--s1)}
+.toc{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}.toc .toc-l{flex:none;white-space:nowrap;font-size:.75rem;font-weight:500;color:var(--muted);margin-right:var(--s1)}
 @media (max-width:560px){.toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.toc button.chip{flex:none}}
 .toc button.chip{min-height:28px;background:var(--panel);max-width:100%;overflow:hidden;text-overflow:ellipsis}.toc button.chip:hover{border-color:var(--accent)}
 .to-top{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:55;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--panel);box-shadow:var(--shadow);font-size:1.25rem}
@@ -337,12 +337,25 @@ svg.chart .mon-pt{stroke:var(--panel);stroke-width:2}svg.chart .mon-pt.warn{fill
   .tbl td:first-child:not(.empty),.tbl th:first-child{position:sticky;left:0;z-index:1;background:var(--th-bg,var(--panel));box-shadow:1px 0 0 var(--line)}
   .tbl th:first-child{z-index:2}.tbl td:first-child:not(.empty){min-width:9.5em;max-width:44vw}
   .tbl td.n:first-child,.tbl th.n:first-child{min-width:0}
-  /* Segmente brechen um statt zu scrollen: jedes Segment bleibt sichtbar, das aktive trägt die Fläche selbst */
-  .seg{flex-wrap:wrap;overflow:visible;max-width:100%}.seg::before{display:none}.seg a[aria-current]{background:var(--thumb);box-shadow:inset 0 0 0 1px var(--line-2)}
+  /* Segmente in einer wischbaren Zeile (14.12.2026, X-1; vorher umgebrochen: am Handy mit 44-px-Flächen bis zu drei Zeilen, die Antwort rutschte unter die Hälfte
+     des Bildschirms). Das aktive wird mittig geholt, ausgeblendete Ränder zeigen, dass es weitergeht (fl/fr aus app-router.js). */
+  .seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;overscroll-behavior-x:contain}.seg::-webkit-scrollbar{display:none}.seg a{flex:none;white-space:nowrap}.seg::before{display:none}.seg a[aria-current]{background:var(--thumb);box-shadow:inset 0 0 0 1px var(--line-2)}
+  .seg.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}.seg.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}.seg.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+  .health .hc-l{display:none}#filter-count .health .hc-s{display:inline}
   /* Filter eingeklappt: eine Zeile mit der aktuellen Wahl, aufklappbar */
   .filters-sum{display:flex}.filters:not(.open)>label{display:none}.filters{padding:0 0 var(--s2);gap:var(--s2)}.filters label{flex:1 1 100%}.filters .count{flex-basis:100%;min-height:0}
   .tools-m{display:block}
 }
+/* X-3: Tastatur-Hinweise unter Karten nur, wo es Tastatur oder Maus gibt (bleiben über aria-describedby für Hilfsmittel erhalten) */
+@media (pointer:coarse){.mk-hint{display:none}}
+/* X-5: lange Hinweise am Handy auf drei Zeilen, „mehr“ klappt auf (app.js clampNotes); Druck zeigt alles */
+.health .hc-s{display:none}p.clamp:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+button.clamp-more{display:inline-flex;align-items:center;background:none;border:0;padding:0;margin:-10px 0 0;color:var(--accent);font-size:.8125rem;font-weight:500;min-height:36px;cursor:pointer}
+@media print{p.clamp{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}}
+/* X-6: Anbieter-Tabelle am Handy ohne Quellenspalte (steht unter Prüfen › Quellen) */
+@media (max-width:640px){#tbl-operators th:nth-child(2),#tbl-operators td:nth-child(2){display:none}
+  /* X-8: Kacheln der Übersicht, die die Antwort darüber wiederholen (verfügbar, gesperrt, Quellen), am Handy aus */
+  #live-tiles .tile:nth-child(1),#live-tiles .tile:nth-child(2),#live-tiles .tile:nth-child(5){display:none}}
 /* Finger statt Maus: Bedienelemente mindestens 44 px */
 @media (pointer:coarse){
   button,select,input[type=number],input[type=search],input[type=text]{min-height:44px}

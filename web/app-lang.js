@@ -73,7 +73,7 @@ export function renderHeader() {
   // Veralteter Stand: keine Abdeckungszahlen („0 von 290 nutzbar“ wäre nur das Alter in anderer Form), sondern eine klare Aussage; ab 6 Std. rot
   const lvl = h.staleRun ? (Date.now() - state.latest.at > 6 * 36e5 ? 'bad' : 'warn') : h.level, head = h.staleRun ? t('ux.dataStale') : h.label;
   const age = showAge ? `, ${t(isClient() ? 'app.dataOld' : 'app.collectorRunOld', { v0: ageText(Date.now() - state.latest.at) })}` : '';
-  const counts = !isClient() && !h.staleRun && h.counted ? `, ${t('app.ofReachableSourcesCurrent', { usable: fmt(h.usable), fresh: fmt(h.fresh), counted: fmt(h.counted) })}` : '';
+  const counts = !isClient() && !h.staleRun && h.counted ? `<span class="hc-l">, ${t('app.ofReachableSourcesCurrent', { usable: fmt(h.usable), fresh: fmt(h.fresh), counted: fmt(h.counted) })}</span><span class="hc-s"> · ${t('app.srcShort', { usable: fmt(h.usable), counted: fmt(h.counted) })}</span>` : ''; // X-2: am Handy kurz
   el.innerHTML = `<span class="health ${lvl}"><i></i>${head}${counts}${age}</span>`;
   el.title = isClient() ? gl('fresh') : h.detail;
   renderAttribution(); renderFilterSum();

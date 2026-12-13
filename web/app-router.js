@@ -105,8 +105,12 @@ export function renderSegments(group, name) {
   // schmale Leiste, die scrollt (statt umzubrechen): aktives Segment in den sichtbaren Bereich holen
   const cur = seg.querySelector('a[aria-current]');
   if (cur && seg.scrollWidth > seg.clientWidth + 1) seg.scrollLeft = Math.max(0, cur.offsetLeft - (seg.clientWidth - cur.offsetWidth) / 2);
+  if (!seg.dataset.fade) { seg.dataset.fade = '1'; seg.addEventListener('scroll', () => segFade(seg), { passive: true }); addEventListener('resize', () => segFade(seg), { passive: true }); }
+  segFade(seg);
   requestAnimationFrame(() => requestAnimationFrame(() => seg.classList.remove('instant')));
 }
+// X-1: ausgeblendete Ränder der wischbaren Segmentzeile, solange es links bzw. rechts weitergeht
+const segFade = (/** @type {HTMLElement} */ s) => { const m = s.scrollWidth - s.clientWidth; s.classList.toggle('fl', m > 2 && s.scrollLeft > 2); s.classList.toggle('fr', m > 2 && s.scrollLeft < m - 2); };
 // Gleitender Indikator: Position und Breite des aktiven Segments; ohne Messung bleibt der schlichte Hintergrund
 export function placeSeg() {
   const seg = $('#seg'); const a = seg && !seg.hidden && seg.querySelector('a[aria-current]');

@@ -35,6 +35,20 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 - **Auswerten › Umfeld (`#umfeld`, `web/umfeld.js`):** Versorgung der Einwohner mit Fahrzeugen in 150, 200 und 300 m, Unfall-Schwerpunkte, ÖPNV-Zubringer, Umwegfaktor und Abstellflächen-Planer (Methoden in [umfeld.md](umfeld.md)). Der Planer lädt OpenStreetMap erst auf Knopfdruck.
 
 - **Telefon (30.11.2026):** alle 24 Ansichten auf 390 px Breite ohne seitliches Verschieben geprüft (Stuttgart, Großbritannien). Die Ebenen-Auswahl im Kopf der Live-Karte schob die Seite um 37 px nach rechts; bis 600 px Breite steht sie in einer eigenen Zeile und füllt sie.
+- **Telefon, Rundgang 14.12.2026 (Runde X):** Mit Fingerbedienung (44-px-Flächen) brauchten Kopf, Bereichsreiter, Segmente, Filter und Datenlage in
+  „Auswerten“ über die Hälfte des ersten Bildschirms; die Antwort begann erst bei rund 520 px. Seitdem gilt bis 820 px Breite:
+  - Die Segmente eines Bereichs stehen in einer wischbaren Zeile statt in bis zu drei. Das aktive wird mittig geholt, und ausgeblendete Ränder zeigen,
+    dass es weitergeht (`segFade` in `web/app-router.js`).
+  - Die Datenlage ist kurz („Datenlage gut · 10/11 Quellen“), die Filterzeile ebenso („Stuttgart (BW) · alle Anbieter · alle Arten“).
+  - Die Sprungleiste „Auf dieser Seite“ bricht ihr Etikett nicht mehr Wort für Wort um.
+
+  Bis 640 px Breite gilt zusätzlich:
+  - Lange Hinweise (`p.muted.small`, meist Methodik unter Karten und Tafeln) zeigen drei Zeilen, „mehr“ klappt auf (`clampNotes` in `web/app.js`). Der
+    Text bleibt im Dokument und im Druck vollständig.
+  - Die Anbieter-Tabelle der Übersicht hat keine Quellenspalte; die steht unter Prüfen › Quellen.
+  - Die Übersicht lässt die Kacheln weg, die die Antwort wiederholen (verfügbar, gesperrt, Quellen).
+
+  Auf Geräten mit Fingerbedienung entfallen die Tastatur-Hinweise unter den Karten. Für Hilfsmittel bleiben sie über `aria-describedby` erhalten.
 
 ## Sprache
 
