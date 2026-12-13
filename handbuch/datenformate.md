@@ -21,7 +21,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [markt](#markt) | 1.3 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.4 | `akku/<AGS>.json`, `akku/bewertung.json` |
 | [geo](#geo) | 1.3 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
-| [oepnv](#oepnv) | 1.24 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
+| [oepnv](#oepnv) | 1.25 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
@@ -772,7 +772,7 @@ Seit 1.3: Übersicht der Streckenverläufe je Stadt (Verbindungen, mit Verlauf, 
 
 ÖPNV – Halte je Station, geschätzte Fahrzeugwege, Wirkung auf Sharing (Reiter ÖPNV). oepnv/&lt;AGS&gt;.json (Stationen und Stunden einer Gemeinde), oepnv/live/&lt;AGS&gt;.json (geschätzte Fahrzeugwege der nächsten Minuten), oepnv/wirkung.json und oepnv/index.json. Quelle: GTFS-Realtime von gtfs.de (CC BY-SA 4.0), Fahrplan und Haltestellen CC BY 4.0 (seit 1.9 auch Fahrten ohne Echtzeit nach Fahrplan). Fahrzeugwege sind aus Haltezeiten geschätzt, keine Ortung. Keine Fahrzeugkennungen, keine Fahrgastzahlen.
 
-Version 1.24 · Schema: [schemas/oepnv.schema.json](../schemas/oepnv.schema.json)
+Version 1.25 · Schema: [schemas/oepnv.schema.json](../schemas/oepnv.schema.json)
 
 ### oepnv · ags
 
@@ -848,6 +848,7 @@ Sharing-Fahrtbeginne in gestörten Stunden gegen die übrigen Stunden derselben 
 | --- | --- | --- |
 | `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
 | `at` | ja | number |
+| `datenlage` |  | array von array – Seit 1.25 (14.12.2026, W-3): Gemeinden mit Datenlücke, nach Anteil aufsteigend: \[AGS, Art, Anteil, seit\]. Art 'fahrplan' = Fahrplan-Abdeckung unter 50 % (Feld fahrplan der Gemeinde-Datei), 'echtzeit' = Echtzeit-Halte unter 30 % derselben Stunden der Vorwoche (Feld rueckgang); seit = erster Tag der Lücke (bleibt, solange sie höchstens 2 Tage nicht erkannt wird). |
 | `feedAt` |  | number / null |
 | `license` |  | string |
 | `attribution` |  | string |

@@ -128,9 +128,11 @@ export async function run(ctx) {
     // Fahrplanwechsel (P-1): Push nur für die Briefing-Gemeinden, sonst stünden je Lauf bis zu 20 Städte im Handy; beim einmaligen Ersatz gar nicht
     const pushFpw = fpwFix ? [] : (process.env.BRIEFING_AGS || BR.BRIEFING.pushDefault.join(',')).split(',').map(x => x.trim());
     // Lizenz (T-1): eine Nachricht je Anbieter und Wechsel statt je Gemeinde
-    const pushB = [...freshB.filter((/** @type {any} */ x) => x.kind !== 'lizenz' && (x.kind !== 'fahrplan' || pushFpw.includes(x.ags))), ...lz.pushes.slice(0, 5)];
+    // W-1: ab AL.PUSH.minKind Einträgen einer Art im Lauf eine Sammelnachricht (Unwetter in 37 Gemeinden = eine Push-Nachricht statt 20)
+    const pushB = [...AL.pushBundle(freshB.filter((/** @type {any} */ x) => x.kind !== 'lizenz' && (x.kind !== 'fahrplan' || pushFpw.includes(x.ags))), name, now), ...lz.pushes.slice(0, 5)];
+    if (pushB.some((/** @type {any} */ x) => x.bundled)) log(`Push: ${pushB.length} Nachrichten, gebündelt ${pushB.filter((/** @type {any} */ x) => x.bundled).map((/** @type {any} */ x) => `${AL.KIND_DE[/** @type {keyof typeof AL.KIND_DE} */ (x.kind)] || x.kind} ${x.bundled}`).join(', ')}`);
     if (topic && pushB.length) for (const x of pushB.slice(0, 20)) {
-      await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: latin1(x.title), Tags: x.kind, Priority: x.level === 'bad' ? '4' : x.follow ? '2' : '3', Click: x.ags === 'DE' ? `${BASE}#sources` : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
+      await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, { method: 'POST', body: x.text, headers: { Title: latin1(x.title), Tags: x.kind, Priority: x.level === 'bad' ? '4' : x.follow ? '2' : '3', Click: x.ags === 'DE' ? (x.kind === 'source' || x.kind === 'gap' ? `${BASE}#sources` : BASE) : `${BASE}?scope=${x.ags}#stadt` }, signal: AbortSignal.timeout(8000) }).catch(e => log(`ntfy: ${e.message}`));
     }
   } catch (e) { log(`Alarme: ${e.message}`); }
 }

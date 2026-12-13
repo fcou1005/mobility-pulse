@@ -144,5 +144,13 @@ assert(!empty.includes('<entry>') && empty.includes(`<updated>${new Date(1794500
   const a = AL.snapshot({ latest: { sources: [fz], groups: {} } }), b = AL.snapshot({ latest: { sources: [src('stella', 'stella', 'live', null, ['08111000'])], groups: { '08111000|stella|moped': { total: 150 } } } }), c = AL.snapshot({ latest: { sources: [src('stella', 'stella', 'error', null, ['08111000'])], groups: {} } });
   const e = AL.detect(a, b, { now }).filter(x => x.kind === 'source'), f = AL.detect(a, c, { now }).filter(x => x.kind === 'source');
   assert(e.length === 1 && e[0].title === 'stella: Feed läuft wieder' && e[0].level === 'info' && e[0].text.includes('seit gut 30 Stunden') && !f.some(x => /läuft wieder/.test(x.title)), `Feed läuft wieder: „${e[0]?.title}“, nicht bei Wechsel auf Fehler`); }
+// W-1 (14.12.2026): Push je Lauf bündeln – ab 4 Einträgen einer Art eine Sammelnachricht, darunter einzeln; Stufe die schärfste
+{ const nm = { '08111000': 'Stuttgart', '05315000': 'Köln', '09162000': 'München', '11000000': 'Berlin', '02000000': 'Hamburg' };
+  const st = (ags, w, lv = 'warn') => ({ id: `storm:${ags}:${w}`, at: 1, ags, kind: 'storm', op: null, level: lv, title: `Unwetter in ${nm[ags]}: ${w} ab So., 01:00`, text: 'x' });
+  const items = [st('08111000', 'GLÄTTE'), st('05315000', 'GLÄTTE'), st('09162000', 'GLÄTTE', 'bad'), st('11000000', 'FROST'), { id: 'f', at: 1, ags: '08111000', kind: 'fleet', level: 'info', title: 'Voi: Flotte gewachsen in Stuttgart', text: 'y' }];
+  const pb = AL.pushBundle(items, (a) => nm[a] || a, 7), s = pb.find(x => x.kind === 'storm');
+  assert(pb.length === 2 && s.bundled === 4 && s.ags === 'DE' && s.level === 'bad' && s.title === 'Unwetter: 4 Meldungen – GLÄTTE ab So., 01:00 (3), FROST ab So., 01:00 (1)'
+    && s.text === 'Gemeinden: Stuttgart, Köln, München, Berlin. Einzeln in den Feeds der Städte.' && s.id === 'push:storm:7' && pb.find(x => x.kind === 'fleet').id === 'f', `W-1: Sammel-Push (${s?.title})`);
+  assert(AL.pushBundle(items.slice(0, 3)).length === 3 && AL.pushBundle([]).length === 0, 'W-1: unter 4 Einträgen einzeln'); }
 console.log(`${bad ? '✗' : '✓'} alarme: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

@@ -61,6 +61,12 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   assert(d.ags['08111000'].ptN[h] === 25 && d.ags['08111000'].ptSkip[h] === 5 && d.ags['08111000'].pt[h] === 1, 'Maximum über die Läufe: späterer Lauf mit weniger Halten ändert nichts');
   OE.addPt(docs, new Map([['08111000', new Map([[h0, [40, 1, 2]]])]]));
   assert(d.ags['08111000'].ptN[h] === 40 && d.ags['08111000'].pt[h] === 0, 'mehr Halte: neue Zahlen, Kennzeichen neu berechnet');
+  // W-2 (14.12.2026): Datenlücke – unter 30 % der Halte derselben Stunde der Vorwoche kein Kennzeichen „gestört“, darüber wie bisher
+  { const day = T.dayOf(h0), wk = new Date(Date.parse(`${day}T12:00:00Z`) - 7 * 86400e3).toISOString().slice(0, 10), pw = new Map([[wk, { ags: { '08111000': { ptN: Array(24).fill(2000) }, '08416041': { ptN: Array(24).fill(100) } } }]]);
+    const dd = new Map(), wg = OE.addPt(dd, new Map([['08111000', new Map([[h0, [170, 0, 100]]])], ['08416041', new Map([[h0, [20, 0, 15]]])]]), new Map(), { prevWeek: (d) => pw.get(new Date(Date.parse(`${d}T12:00:00Z`) - 7 * 86400e3).toISOString().slice(0, 10)) });
+    const dx = dd.get(day), d2 = new Map(); OE.addPt(d2, new Map([['08111000', new Map([[h0, [700, 0, 400]]])]]), new Map(), { prevWeek: (d) => pw.get(new Date(Date.parse(`${d}T12:00:00Z`) - 7 * 86400e3).toISOString().slice(0, 10)) });
+    assert(dx.ags['08111000'].pt[T.hourOf(h0)] === 0 && dx.ags['08111000'].ptN[T.hourOf(h0)] === 170 && wg.gaps === 1 && dx.ags['08416041'].pt[T.hourOf(h0)] === 1 && d2.get(day).ags['08111000'].pt[T.hourOf(h0)] === 1,
+      `W-2: Datenlücke nicht gestört, Zahlen bleiben; Vorwoche unter 300 Halten oder über 30 % wie bisher (${JSON.stringify(wg)})`); }
   // Gebietszählung (27.11.2026): Halt 1 liegt draußen, Halt 2 drinnen; nur Gemeinden mit Gebiet bekommen ptNg…, das Dokument ptGebiet
   { const inArea = new Map([['1', false], ['2', true]]), rg = OE.ptCounts(buf, lookup, now, { keep: new Set(['08111000', '08416041']), inArea });
     const cs = rg.by.get('08111000')?.get(h0), ct = rg.by.get('08416041')?.get(h0), dg = new Map(); OE.addPt(dg, rg.by, new Map(), { areaAgs: new Set(['08111000']) });
@@ -192,6 +198,11 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
     const p = RTC.planDoc(S.H, '2026-12-13'), q = RTC.planDoc(S.H, '2026-12-12'), few = RTC.planDoc([['2026-12-13', 10, 90]], '2026-12-13');
     assert(p.anteil === 0.46 && p.luecke && p.schwach && q.anteil === 0.925 && !q.luecke && !q.schwach && p.tage.length === 4 && few === null,
       `Fahrplan-Abdeckung: letzte 2 Tage, Lücke unter 50 %, schwach unter 85 %, unter 200 Fahrten nichts (${p.anteil}, ${q.anteil})`);
+    // W-3: Datenlage-Zeilen mit Beginn; ein Lauf ohne Erkennung behält den Beginn höchstens 2 Tage
+    { const G = {}, P1 = new Map([['14511000', { luecke: true, anteil: 0.01 }], ['08111000', { luecke: false, anteil: 1 }]]), D1 = new Map([['02000000', { luecke: true, anteil: 0.12 }]]);
+      const r1 = RTC.gapRows(G, P1, D1, '2026-12-13'), r2 = RTC.gapRows(G, new Map(), new Map(), '2026-12-14'), r3 = RTC.gapRows(G, P1, D1, '2026-12-15'), r4 = RTC.gapRows(G, new Map(), new Map(), '2026-12-18'), r5 = RTC.gapRows(G, P1, new Map(), '2026-12-18');
+      assert(JSON.stringify(r1) === '[["14511000","fahrplan",0.01,"2026-12-13"],["02000000","echtzeit",0.12,"2026-12-13"]]' && r2.length === 0 && r3[1][3] === '2026-12-13' && r4.length === 0 && r5[0][3] === '2026-12-18',
+        `Datenlage: Beginn bleibt bei kurzer Pause, fällt nach 2 Tagen weg (${JSON.stringify(r3)})`); }
     // V-2b: Echtzeit-Halte heute bis zur letzten vollen Stunde gegen die Vorwoche (Hamburg 13.12.: 170 statt 7.000 je Stunde)
     const pv = Array.from({ length: 24 }, (_, h) => (h >= 6 ? 7000 : 500)), td = pv.map((x, h) => (h < 4 ? x : 170)), dr = RTC.rtDrop(td, pv, 12);
     assert(dr.vorwoche === 3000 + 7 * 7000 && dr.heute === 2000 + 9 * 170 && dr.luecke && dr.bis === 12 && RTC.rtDrop(null, pv, 12).anteil === 0 && RTC.rtDrop(td, pv.map(() => 10), 12) === null && !RTC.rtDrop(pv.map(x => x * 0.6), pv, 12).luecke,

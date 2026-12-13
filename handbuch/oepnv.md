@@ -81,6 +81,11 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 
 - Thema `oepnv` in den Alarmen und Feeds je Gemeinde: Die letzte volle Stunde wechselt auf stark gestört, das heißt mindestens 15 % der Halte ausgefallen oder 50 % verspätet (`PT_ALARM`; strenger als das Kennzeichen „gestört“, weil im Feierabendverkehr des 16.11. 13 Großstädte in einem Lauf bei 30 bis 44 % verspätet lagen). Nur Gemeinden ab 100 Fahrzeugen und 150 Halten mit Echtzeit in der Stunde (mit 20 Fahrzeugen ohne Halte-Grenze kamen am 16.11. in drei Stunden 42 Alarme, 34 aus Kleinstädten), höchstens ein Alarm je Gemeinde in 6 Stunden, der erste Lauf meldet nichts.
 - Der Text nennt Stunde, Anteile und die verfügbaren Sharing-Fahrzeuge im Stadtgebiet; Push über ntfy wie bei den anderen Themen.
+- Datenlücke ist keine Störung (seit 14.12.2026, W-2, `PT_GAP` in `lib/pulse-oepnv.js`): Hat eine Stunde weniger als 30 % der Echtzeit-Halte derselben
+  Stunde eine Woche vorher (ab 300 Halten), ist der Rest keine Stichprobe des Netzes. Am 13.12. um 6 Uhr meldete der Alarm „ÖPNV in Hamburg gestört
+  (58 % verspätet)“ aus 170 Halten, fast nur verspäteten Zügen, weil der HVV in den Daten fehlte. Solche Stunden bekommen kein Kennzeichen `pt`/`ptg`
+  (die Zahlen bleiben stehen) und keinen Alarm. Damit fließen sie weder in die Störungswirkung noch in die Prognose-Merkmale noch in das Lernen.
+  Protokollzeile „ÖPNV: n Stunden mit Datenlücke nicht als gestört gezählt“.
 
 ## Geschäftsgebiet in den Rechnungen (27.11.2026)
 
@@ -201,6 +206,9 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   (Feld `rueckgang`, oepnv 1.24). `luecke` unter 30 % – Feiertage liegen meist deutlich darüber, ein fehlender Verbund bei wenigen Prozent. Die Antwort
   der Stadt nennt Halte heute und in der Vorwoche; der Fahrplanwechsel-Vergleich übernimmt die Lücke (`lueckeArt: 'vorwoche'`). Protokollzeile
   „ÖPNV-Echtzeit gegen Vorwoche“.
+- Datenlage (seit 14.12.2026, W-3, `gapRows`): `index.json` → `datenlage` listet die Gemeinden mit eigener ÖPNV-Datei und Lücke als `[AGS, Art, Anteil, seit]` (Art
+  `fahrplan` oder `echtzeit`). Der Beginn bleibt erhalten, wenn die Lücke einzelne Läufe nicht erkannt wird (früh am Morgen unter 1.000 Halten der
+  Vorwoche), höchstens 2 Tage lang. Die Deutschland-Ansicht des Reiters ÖPNV zeigt die Liste als Tafel „Datenlage“ über der Städteliste.
 - Anzeige: Bei `luecke` sagt die Antwort der Stadt im Reiter ÖPNV, dass ein Verbund im Fahrplan fehlt und was dadurch unvollständig ist, bei
   `schwach` ein kurzer Hinweis. Der Wochenbericht nennt den Anteil der Woche unter 50 %. Das Protokoll listet je Lauf die Gemeinden mit Lücke
   („ÖPNV-Fahrplan-Abdeckung: …“).
