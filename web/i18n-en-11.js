@@ -490,7 +490,7 @@ export default {
   "pt.fpwTitle": "Timetable change {name} ({d})",
   "pt.fpwSub": "Usual trips on a weekday (Mon–Fri) before the change ({b}) versus {a} weekdays after, per timetable; listing new, discontinued and lines changing by at least 20 %.",
   "pt.fpwKorr": "Unlike first reported, these keep running: {l}.",
-  "pt.fpwGap": "Timetable incompletely submitted: only {p} of real-time stops belong to a line in the published timetable. Vehicles keep running; “discontinued” lines are uncertain and dispatch does not use their stops as targets.",
+  "pt.fpwGap": "Timetable incompletely submitted: only {p} of real-time trips are in the published timetable. Vehicles keep running; “discontinued” lines are uncertain and dispatch does not use their stops as targets.",
   "pt.fpwPart": "“Before” taken from the first report: lines not listed there count as unchanged.",
   "pt.fpwKorrRt": "per real-time data",
   "pt.fpwKorrPlan": "added to the timetable later",

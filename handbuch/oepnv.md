@@ -185,13 +185,16 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
 
 ## Fahrplan-Abdeckung (`planDoc` in `lib/pulse-oepnv-rt.js`, seit 13.12.2026)
 
-- Umgekehrt zur Echtzeit-Abdeckung: Anteil der Echtzeit-Halte, deren Linie der veröffentlichte Fahrplan kennt (`abfCollector.cover`: alle Halte im
-  Abschnitt seit dem letzten Lauf, mit Linie über `route_id` oder die Fahrt im Fahrplan, ohne ausgefallene). Bewertet über die letzten 2 Tage ab 200
-  Halten, damit eine Nachlieferung schnell wirkt (Feld `fahrplan`, oepnv 1.23; in `index.json` als achter Wert je Stadt, der siebte ist dann `null`,
-  wenn die Echtzeit-Abdeckung fehlt). `luecke` unter 50 %, `schwach` unter 85 %. Arbeitsliste V-2.
-- Anlass: Nach dem Fahrplanwechsel am 13.12.2026 fehlten HVV (Hamburg) und VVO (Dresden) im Fahrplan von gtfs.de. Die Fahrzeuge fuhren, aber nur
-  2–5 % ihrer Echtzeit-Halte ließen sich einer Linie zuordnen. Alles aus dem Fahrplan Gerechnete war dort unvollständig: Abfahrtstafel, Prognose je
-  Fahrt, Taktlücken, Linienwerte und der Fahrplanwechsel-Vergleich (31.141 → 2.319 Werktagsfahrten, 239 „entfallene“ Linien).
+- Umgekehrt zur Echtzeit-Abdeckung: Anteil der Echtzeit-Fahrten, die der veröffentlichte Fahrplan kennt (`abfCollector.cover`): jede nicht
+  ausgefallene Fahrt des Stroms einmal je Lauf und Gemeinde ihrer Halte, „bekannt“ mit Linie (über `route_id` oder die Fahrt im Fahrplan) und Uhrzeit
+  (aus dem Strom oder Fahrplanzeit plus Verspätung). Bewertet über die letzten 2 Tage ab 200 Fahrten, damit eine Nachlieferung schnell wirkt (Feld
+  `fahrplan`, oepnv 1.23; in `index.json` als achter Wert je Stadt, der siebte ist dann `null`, wenn die Echtzeit-Abdeckung fehlt). `luecke` unter
+  50 %, `schwach` unter 85 %. In vollständig gemeldeten Städten liegt der Anteil bei 100 %. Arbeitsliste V-2.
+- Anlass: Nach dem Fahrplanwechsel am 13.12.2026 fehlten HVV (Hamburg) und VVO (Dresden) im Fahrplan von gtfs.de. Ihre Fahrzeuge fuhren, der Strom
+  meldet für sie aber nur Verspätungen ohne Uhrzeit, und ohne Fahrt im Fahrplan fehlt die Zeit: Diese Halte fielen überall heraus (Protokoll
+  „… ohne Zeit“, am 13.12. mittags rund 41.000 je Lauf). Hamburg zählte am Sonntagmittag rund 170 Echtzeit-Halte je Stunde, eine Woche vorher 4.000 bis 8.000. Alles aus dem
+  Fahrplan Gerechnete war dort unvollständig: Abfahrtstafel, Prognose je Fahrt, Taktlücken, Linienwerte und der Fahrplanwechsel-Vergleich
+  (31.141 → 2.319 Werktagsfahrten, 239 „entfallene“ Linien).
 - Anzeige: Bei `luecke` sagt die Antwort der Stadt im Reiter ÖPNV, dass ein Verbund im Fahrplan fehlt und was dadurch unvollständig ist, bei
   `schwach` ein kurzer Hinweis. Der Wochenbericht nennt den Anteil der Woche unter 50 %. Das Protokoll listet je Lauf die Gemeinden mit Lücke
   („ÖPNV-Fahrplan-Abdeckung: …“).

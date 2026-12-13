@@ -175,5 +175,5 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
     fahrplanwechsel: { tag: '2026-12-13', gesamt: [31141, 2319], rows: [['U1', 'ubahn', 477, 0]], luecke: 0.03 } };
   const pt = W.ptWeek(doc, { von: '2026-12-07', bis: '2026-12-13' }, '2026-12-14');
   const tx = W.weeklyText({ name: 'Hamburg', week: { kw: 50, von: '2026-12-07', bis: '2026-12-13' }, fig: { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null }, pt })?.text || '';
-  assert(Math.abs(pt.pl - (0.9 * 900 + 0.03 * 5000) / 5900) < 1e-9 && / Der veröffentlichte Fahrplan kannte nur die Linien von 16,3 % der Echtzeit-Halte/.test(tx)
-    && /^Fahrplanwechsel am 13\.12\.: Fahrplan unvollständig gemeldet \(nur 3,0 % der Echtzeit-Halte/m.test(tx) && !/entfallen: U1/.test(tx), `Wochenbericht Fahrplanlücke: ${tx.split('\n').filter(l => /Fahrplan/.test(l)).join(' | ')}`); }
+  assert(Math.abs(pt.pl - (0.9 * 900 + 0.03 * 5000) / 5900) < 1e-9 && / Der veröffentlichte Fahrplan kannte nur 16,3 % der Echtzeit-Fahrten/.test(tx)
+    && /^Fahrplanwechsel am 13\.12\.: Fahrplan unvollständig gemeldet \(nur 3,0 % der Echtzeit-Fahrten/m.test(tx) && !/entfallen: U1/.test(tx), `Wochenbericht Fahrplanlücke: ${tx.split('\n').filter(l => /Fahrplan/.test(l)).join(' | ')}`); }

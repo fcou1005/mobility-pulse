@@ -12,7 +12,7 @@ import * as FW from '../../lib/pulse-oepnv-fpw.js';
  * der Linien, die entfallen oder seltener fahren, als Feld halte (Ziele der Disposition). Rückgabe (AGS) → Feld fahrplanwechsel; .all = alle Vergleiche (Feed).
  * seen (12.12.2026, Q-1): Map AGS → Linien mit Echtzeit-Halten in diesem Lauf. Ab dem Wechsel: Nachher aus jedem neueren Fahrplan neu, Linien mit Echtzeit
  * nicht als entfallen; Feld korrigiert = [[Linie, 'echtzeit' | 'fahrplan']] für Linien, die die erste Fassung als entfallen nannte.
- * gaps (13.12.2026, V-1): Map AGS → Anteil der Echtzeit-Halte mit Linie im Fahrplan, für Gemeinden mit Fahrplanlücke (lib/pulse-oepnv-rt.js planDoc).
+ * gaps (13.12.2026, V-1): Map AGS → Anteil der Echtzeit-Fahrten, die der Fahrplan kennt, für Gemeinden mit Fahrplanlücke (lib/pulse-oepnv-rt.js planDoc).
  * Dort sind „entfallene“ Linien unsicher: Feld luecke, keine Halte als Ziele der Disposition, einmal ein Feed-Eintrag (fpwAlarms).
  * @param {any} ctx @param {{ einC: Map<string, Map<string, number[]>>|null, day0: string|null, skip: Set<number>, today: string, sfx: string, stops?: (want: Map<string, Set<string>>) => Map<string, any[][]>, seen?: Map<string, Set<string>>, gaps?: Map<string, number> }} o
  */

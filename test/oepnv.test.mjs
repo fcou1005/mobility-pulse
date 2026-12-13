@@ -183,15 +183,15 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   // Abfahrts-Prognose (11.12.2026): Selbstprüfungs-Halte nur im Abschnitt seit dem letzten Lauf (U6 vor 20 Min. fällt heraus), mit Verspätungsangabe, Linie; ausgefallene und Fahrten ohne Linie nicht
   { const ev = abc.result().get('08111000') || []; assert(ev.length === 2 && ev[0].join() === `U6,ubahn,Stadtmitte,${now - 10 * m},60` && ev[1].join() === `42,bus,Hauptbahnhof,${now - 5 * m},0`, `Abfahrts-Prognose: Halte für die Selbstprüfung (${JSON.stringify(ev)})`); }
   // Fahrplan-Abdeckung (V-2): alle Halte im Abschnitt, auch ohne Verspätung; Fahrt c ohne Linie im Fahrplan zählt als „ohne Linie“, ausgefallene Halte nicht
-  assert(JSON.stringify(abc.cover().get('08111000')) === '[2,1]', `Fahrplan-Abdeckung: Halte mit und ohne Linie (${JSON.stringify([...abc.cover()])})`);
-  // mit agsLk (alle Halte, auch ohne Station): ein Halt ohne Station des fehlenden Verbunds zählt mit
+  assert(JSON.stringify(abc.cover().get('08111000')) === '[2,1]', `Fahrplan-Abdeckung: Fahrten bekannt und unbekannt, je Gemeinde einmal (${JSON.stringify([...abc.cover()])})`);
+  // mit agsLk (alle Halte, auch ohne Station): Halt ohne Station zählt mit; Linie bekannt, aber nur Verspätung ohne Uhrzeit (Fahrt nicht im Fahrplan) = unbekannt
   { const lk = new Map([...OE.stopLookup(ix), ['de:02000:99', '02000000']]), ab2 = LN.abfCollector(sl, ix, { routeOf: of, from: now - 15 * m, to: now, agsLk: lk });
-    ab2.onTrip('z', null, false, [{ stop: 'de:02000:99', tt: now - 3 * m, delay: 0 }, { stop: 'unbekannt', tt: now - 2 * m }]);
-    assert(JSON.stringify(ab2.cover().get('02000000')) === '[0,1]' && ab2.cover().size === 1, `Fahrplan-Abdeckung: Halt ohne Station über agsLk (${JSON.stringify([...ab2.cover()])})`); }
+    ab2.onTrip('z', null, false, [{ stop: 'de:02000:99', t: now - 3 * m, delay: 0 }, { stop: 'unbekannt', t: now - 2 * m }]); ab2.onTrip('a', null, false, [{ stop: 'de:02000:99', delay: 60 }]);
+    assert(JSON.stringify(ab2.cover().get('02000000')) === '[0,2]' && ab2.cover().size === 1, `Fahrplan-Abdeckung: über agsLk, Fahrt ohne Uhrzeit unbekannt (${JSON.stringify([...ab2.cover()])})`); }
   { const RTC = await import('../lib/pulse-oepnv-rt.js'), S = /** @type {Record<string, any[][]>} */ ({}); for (const [d, a, b] of /** @type {Array<[string, number, number]>} */ ([['2026-12-10', 900, 100], ['2026-12-11', 950, 50], ['2026-12-12', 900, 100], ['2026-12-13', 20, 980]])) RTC.rtAdd(S, 'H', d, a, b);
     const p = RTC.planDoc(S.H, '2026-12-13'), q = RTC.planDoc(S.H, '2026-12-12'), few = RTC.planDoc([['2026-12-13', 10, 90]], '2026-12-13');
     assert(p.anteil === 0.46 && p.luecke && p.schwach && q.anteil === 0.925 && !q.luecke && !q.schwach && p.tage.length === 4 && few === null,
-      `Fahrplan-Abdeckung: letzte 2 Tage, Lücke unter 50 %, schwach unter 85 %, unter 200 Halten nichts (${p.anteil}, ${q.anteil})`); }
+      `Fahrplan-Abdeckung: letzte 2 Tage, Lücke unter 50 %, schwach unter 85 %, unter 200 Fahrten nichts (${p.anteil}, ${q.anteil})`); }
   const st = NZ.emptyNetzState(); NZ.mergeCounts(st, lines.result(), now);
   const rows = LN.lineRows(NZ.stationTotals(st, '2026-11-16')).get('08111000');
   assert(lines.trips() === 2 && rows.length === 2 && rows[1].join() === 'U6,ubahn,2,0,1,3.8,2,0,1' && rows[0].slice(0, 5).join() === '42,bus,2,1,0',

@@ -85,7 +85,7 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
     `V-1: nachgelieferter Fahrplan korrigiert, Vorher-Summe bleibt, Bus B (nicht in den Zeilen) gilt als unverändert (${JSON.stringify(T.gesamt)}, ${JSON.stringify(T.korrigiert)})`);
   assert(H.luecke === 0.02 && H.halte.length === 0 && H.weg === 2 && H.gesamt[0] === 300 && H.gesamt[1] === 20, `V-1: Fahrplanlücke – keine Ziele (${JSON.stringify(H.halte)}), Zahlen bleiben`);
   const al = FW.fpwAlarms(/** @type {any} */ (r).all, { now: 1, today: '2026-12-13', veh: { H: 500, T: 500 }, name: (a) => (a === 'H' ? 'Hamburg' : 'Tstadt') }), lu = al.find(x => x.id === 'fpw-luecke:H:2026-12-13');
-  assert(lu && lu.title === 'Fahrplan für Hamburg unvollständig gemeldet' && /nur 20 statt 300 Fahrten, aber nur 2 % der Echtzeit-Halte/.test(lu.text) && /Die 2 als entfallen gezählten Linien sind unsicher/.test(lu.text)
+  assert(lu && lu.title === 'Fahrplan für Hamburg unvollständig gemeldet' && /nur 20 statt 300 Fahrten, und nur 2 % der Echtzeit-Fahrten stehen darin/.test(lu.text) && /Die 2 als entfallen gezählten Linien sind unsicher/.test(lu.text)
     && !al.some(x => x.id === 'fpw:H:2026-12-13') && al.some(x => x.id === 'fpw-korr:T:2026-12-13'), `V-1: Feed „unvollständig gemeldet“ statt „entfallen“ (${al.map(x => x.id)})`);
   // nachgeliefert: Lücke weg → Halte wieder aus den Linien bestimmt, kein zweiter Hinweis
   const einC2 = new Map([...einC, ['H', new Map([['5|bus', d3.map(() => 20)], ['U1|ubahn', d3.map(() => 100)], ['U3|ubahn', d3.map(() => 120)]])]]);
