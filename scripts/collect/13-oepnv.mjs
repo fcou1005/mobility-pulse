@@ -150,13 +150,13 @@ export async function run(ctx) {
       const served = new Map(Object.entries(st.gebiet?.served || {}).map(([a, c]) => [a, new Set(/** @type {string[]} */ (c))])), areaAgs = GB.areaAgs(served), inArea = GB.stopAreaLookup(ix, served);
       // Abfahrts-Prognose (11.12.2026, ÖPNV-1): Halte seit dem letzten Lauf (höchstens 40 Min.) für die Selbstprüfung gegen die Datei des vorigen Laufs
       // v 2 (11.12.): Selbstprüfung einmal neu, die ersten zwei Läufe rechneten die laufende Stunde mit dem Tagesmittel
-      if (st.abf?.v !== 2) st.abf = { v: 2, at: null, days: {} }; const abfCol = LN.abfCollector(stLk, ix, { routeOf, from: Math.max(st.abf.at ?? 0, now - 40 * 60e3), to: now });
+      if (st.abf?.v !== 2) st.abf = { v: 2, at: null, days: {} }; const stAgs = OE.stopLookup(ix), abfCol = LN.abfCollector(stLk, ix, { routeOf, from: Math.max(st.abf.at ?? 0, now - 40 * 60e3), to: now, agsLk: stAgs }); // V-2: Abdeckung über alle Halte
       // Ankunfts-Prognose (11.12.2026, ÖPNV-2): Änderung der Verspätung entlang der Fahrt, Paare seit dem letzten Lauf (höchstens 40 Min.)
       if (st.ank?.v !== AN.ANK.version) st.ank = AN.emptyAnk(); const ankCol = AN.ankCollector(stLk, ix, { routeOf, from: Math.max(st.ank.at ?? 0, now - 40 * 60e3), to: now });
       // Wo entsteht Verspätung (11.12.2026, ÖPNV-4): Zuwachs je Abschnitt, Zustand in eigener Datei des Zwischenspeichers
       const segFile = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, `oepnv-abschnitte${sfx}.json.gz`) : null; let segSt = null; try { segSt = segFile && existsSync(segFile) ? JSON.parse(gunzipSync(await readFile(segFile)).toString('utf8')) : null; } catch { segSt = null; }
       if (segSt?.v !== SG.ABS.version) segSt = SG.emptySeg(); const segCol = SG.segCollector(stLk, ix, { routeOf, from: Math.max(segSt.at ?? 0, now - 40 * 60e3), to: now });
-      const { by, cancel, stats } = OE.ptCounts(buf, OE.stopLookup(ix), now, { keep, timeOf, inArea, onStop: (s, t, sk, d) => { counter.onStop(s, t, sk, d); recent.onStop(s, t, sk, d); }, onTrip: (id, rid, canc, stu, date) => { paths.onTrip(id, rid, canc, stu, date); lines.onTrip(id, rid, canc, stu); abfCol.onTrip(id, rid, canc, stu); ankCol.onTrip(id, rid, canc, stu); segCol.onTrip(id, rid, canc, stu); } });
+      const { by, cancel, stats } = OE.ptCounts(buf, stAgs, now, { keep, timeOf, inArea, onStop: (s, t, sk, d) => { counter.onStop(s, t, sk, d); recent.onStop(s, t, sk, d); }, onTrip: (id, rid, canc, stu, date) => { paths.onTrip(id, rid, canc, stu, date); lines.onTrip(id, rid, canc, stu); abfCol.onTrip(id, rid, canc, stu); ankCol.onTrip(id, rid, canc, stu); segCol.onTrip(id, rid, canc, stu); } });
       paths.planPass();
       // alle Tage laden, die addPt berührt (Fenster der Halte, ganz ausgefallene Fahrten gestern bis morgen), sonst überschriebe ein leeres Dokument die Datei
       const docs = await incidentDocs([T.dayOf(now - OE.OEPNV.backH * 3600e3), T.dayOf(now - 86400e3), T.dayOf(now - 12 * 3600e3), T.dayOf(now), T.dayOf(now + 86400e3)]), w = OE.addPt(docs, by, cancel, { areaAgs });
