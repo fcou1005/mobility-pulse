@@ -169,3 +169,11 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
   assert(S.X.length === 8 && S.X[0][0] === '2026-12-06' && S.X.at(-1)[1] === 60 && !('Y' in S) && d.anteil === 0.3 && d.duenn && d.tage.length === 8 && Math.abs(pt.rt - 0.3) < 1e-9 && R.rows[0].rt === 0.3
     && / Echtzeit gab es nur für 30,0 % der laufenden Fahrten; die Werte gelten für diesen Teil\./.test(tx) && RTC.rtShare(S.X, '2026-12-01', '2026-12-01') === null,
     `Echtzeit-Abdeckung: ${JSON.stringify(d)} · Woche ${pt.rt}`); }
+// Fahrplan-Abdeckung (13.12.2026, V-2): Hinweis im Bericht unter 50 %, Fahrplanwechsel mit Lücke ohne Liste entfallener Linien
+{ const H = { days: ['2026-12-13'], n: [new Array(24).fill(100)], late: [new Array(24).fill(0)], skip: [new Array(24).fill(0)] };
+  const doc = { hours: H, fahrplan: { anteil: 0.03, luecke: true, schwach: true, tage: [['2026-12-12', 0.9, 900], ['2026-12-13', 0.03, 5000]] },
+    fahrplanwechsel: { tag: '2026-12-13', gesamt: [31141, 2319], rows: [['U1', 'ubahn', 477, 0]], luecke: 0.03 } };
+  const pt = W.ptWeek(doc, { von: '2026-12-07', bis: '2026-12-13' }, '2026-12-14');
+  const tx = W.weeklyText({ name: 'Hamburg', week: { kw: 50, von: '2026-12-07', bis: '2026-12-13' }, fig: { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null }, pt })?.text || '';
+  assert(Math.abs(pt.pl - (0.9 * 900 + 0.03 * 5000) / 5900) < 1e-9 && / Der veröffentlichte Fahrplan kannte nur die Linien von 16,3 % der Echtzeit-Halte/.test(tx)
+    && /^Fahrplanwechsel am 13\.12\.: Fahrplan unvollständig gemeldet \(nur 3,0 % der Echtzeit-Halte/m.test(tx) && !/entfallen: U1/.test(tx), `Wochenbericht Fahrplanlücke: ${tx.split('\n').filter(l => /Fahrplan/.test(l)).join(' | ')}`); }

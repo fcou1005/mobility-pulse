@@ -182,6 +182,12 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   { const r = ank.result().get('08111000'), l = r?.get('ubahn|3|1'); assert(r?.size === 1 && l?.length === 1 && Math.abs(l[0] - (60 - 400) / 60) < 1e-9, `Ankunfts-Prognose: Paare aus vergangenen Halten derselben Fahrt (${JSON.stringify(r && [...r])})`); }
   // Abfahrts-Prognose (11.12.2026): Selbstprüfungs-Halte nur im Abschnitt seit dem letzten Lauf (U6 vor 20 Min. fällt heraus), mit Verspätungsangabe, Linie; ausgefallene und Fahrten ohne Linie nicht
   { const ev = abc.result().get('08111000') || []; assert(ev.length === 2 && ev[0].join() === `U6,ubahn,Stadtmitte,${now - 10 * m},60` && ev[1].join() === `42,bus,Hauptbahnhof,${now - 5 * m},0`, `Abfahrts-Prognose: Halte für die Selbstprüfung (${JSON.stringify(ev)})`); }
+  // Fahrplan-Abdeckung (V-2): alle Halte im Abschnitt, auch ohne Verspätung; Fahrt c ohne Linie im Fahrplan zählt als „ohne Linie“, ausgefallene Halte nicht
+  assert(JSON.stringify(abc.cover().get('08111000')) === '[2,1]', `Fahrplan-Abdeckung: Halte mit und ohne Linie (${JSON.stringify([...abc.cover()])})`);
+  { const RTC = await import('../lib/pulse-oepnv-rt.js'), S = /** @type {Record<string, any[][]>} */ ({}); for (const [d, a, b] of /** @type {Array<[string, number, number]>} */ ([['2026-12-10', 900, 100], ['2026-12-11', 950, 50], ['2026-12-12', 900, 100], ['2026-12-13', 20, 980]])) RTC.rtAdd(S, 'H', d, a, b);
+    const p = RTC.planDoc(S.H, '2026-12-13'), q = RTC.planDoc(S.H, '2026-12-12'), few = RTC.planDoc([['2026-12-13', 10, 90]], '2026-12-13');
+    assert(p.anteil === 0.46 && p.luecke && p.schwach && q.anteil === 0.925 && !q.luecke && !q.schwach && p.tage.length === 4 && few === null,
+      `Fahrplan-Abdeckung: letzte 2 Tage, Lücke unter 50 %, schwach unter 85 %, unter 200 Halten nichts (${p.anteil}, ${q.anteil})`); }
   const st = NZ.emptyNetzState(); NZ.mergeCounts(st, lines.result(), now);
   const rows = LN.lineRows(NZ.stationTotals(st, '2026-11-16')).get('08111000');
   assert(lines.trips() === 2 && rows.length === 2 && rows[1].join() === 'U6,ubahn,2,0,1,3.8,2,0,1' && rows[0].slice(0, 5).join() === '42,bus,2,1,0',

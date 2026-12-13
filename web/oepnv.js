@@ -70,7 +70,7 @@ export async function renderOepnv(el, ctx) {
   const today = last >= 0 ? dayRow(last) : null, liveN = live ? (live.trips || []).filter(r => r[7] !== 'fahrplan').length : 0; // nur Fahrten mit Echtzeit (nach Fahrplan gezeigte zählen nicht)
   // ---------- Antwort ----------
   if (city && today && today.n) {
-    putAnswer(el, { id: 'oepnv', sentence: t('pt.answer', { name, p: `<strong>${pct(ctx, today.ok)}</strong>`, n: f(today.n), skip: f(today.sk), late: f(today.la), day: dayTxt(today.day) }) + (doc.echtzeit?.duenn ? ` ${t('pt.rtThin', { p: pct(ctx, doc.echtzeit.anteil) })}` : ''),
+    putAnswer(el, { id: 'oepnv', sentence: t('pt.answer', { name, p: `<strong>${pct(ctx, today.ok)}</strong>`, n: f(today.n), skip: f(today.sk), late: f(today.la), day: dayTxt(today.day) }) + (doc.echtzeit?.duenn ? ` ${t('pt.rtThin', { p: pct(ctx, doc.echtzeit.anteil) })}` : '') + (doc.fahrplan?.luecke ? ` <strong>${t('pt.planGap', { p: pct(ctx, doc.fahrplan.anteil) })}</strong>` : doc.fahrplan?.schwach ? ` ${t('pt.planWeak', { p: pct(ctx, doc.fahrplan.anteil) })}` : ''),
       kpis: [{ label: t('pt.kOk'), value: pct(ctx, today.ok), n: today.ok * 100, cmp: t('pt.kOkCmp'), eq: '#pt-days tbody tr:first-child td.pt-ok' },
         { label: t('pt.kSkip'), value: pct(ctx, today.sk / today.n, 1), cmp: t('pt.kSkipCmp', { n: f(today.cancel) }) },
         { label: t('pt.kLive'), value: f(liveN), cmp: doc.echtzeit ? t('pt.kLiveCov', { p: pct(ctx, doc.echtzeit.anteil) }) : t('pt.kLiveCmp') }], how: t('pt.how'), asOf: timeTxt(doc.at) });

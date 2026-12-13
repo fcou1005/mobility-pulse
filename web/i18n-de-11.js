@@ -490,6 +490,8 @@ export default {
   "pt.fpwTitle": "Fahrplanwechsel {name} ({d})",
   "pt.fpwSub": "Übliche Fahrten eines Werktags (Mo–Fr) vor dem Wechsel ({b}) gegen {a} Werktage danach, laut Fahrplan; genannt sind neue, entfallene und um mindestens 20 % geänderte Linien.",
   "pt.fpwKorr": "Anders als zuerst gemeldet fahren weiter: {l}.",
+  "pt.fpwGap": "Fahrplan unvollständig gemeldet: Nur {p} der Echtzeit-Halte gehören zu einer Linie im veröffentlichten Fahrplan. Die Fahrzeuge fahren weiter; „entfallene“ Linien sind unsicher, die Disposition nennt ihre Halte nicht als Ziele.",
+  "pt.fpwPart": "Vorher aus der ersten Meldung übernommen: Linien, die dort nicht standen, gelten als unverändert.",
   "pt.fpwKorrRt": "laut Echtzeit",
   "pt.fpwKorrPlan": "nachgemeldet",
   "pt.fpwSum": "Montag bis Freitag fahren nach dem Wechsel {a} statt {b} Fahrten ({p}); Linien: {n} neu, {g} entfallen.",

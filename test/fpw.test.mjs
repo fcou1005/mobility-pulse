@@ -68,5 +68,30 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
     && k && k.title === 'Fahrplanwechsel in S: 2 Linien fahren doch' && /fahren U1, U3 auch nach dem Wechsel \(U1 laut Echtzeit; U3 laut nachgemeldetem Fahrplan\)/.test(k.text),
     `Fahrplanwechsel nachgerechnet: ${JSON.stringify(r2('S')?.korrigiert)} · ${k?.text}`); }
 
+// V-1 (13.12.2026): Zustand im alten Format (vor Q-1 geschrieben) wird übernommen, Q-1 rechnet nach; Fahrplanlücke ohne Ziele und mit Feed-Eintrag
+{ const { fpwRun } = await import('../scripts/collect/fpw.mjs'), os = await import('node:os'), fs = await import('node:fs/promises'), path = await import('node:path'), zlib = await import('node:zlib');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fpw4-')), logs = [], ctx = { TRACK_DIR: dir, DATA: dir, log: (m) => logs.push(m) };
+  // v1 wie am 12.12. um 01:07 UTC: Hamburg (H) mit U1, U3 entfallen (Verbund fehlt), Bus 5 unverändert und darum nicht in den Zeilen; Stadt T mit U1 entfallen
+  const v1 = { v: 1, tag: '2026-12-13', at: 1, nb: 2, by: {
+    H: { tag: '2026-12-13', vorher: ['2026-12-10', '2026-12-11'], nachher: ['2026-12-14'], gesamt: [300, 20], neu: 0, weg: 2, fields: FW.FPW_FIELDS, rows: [['U1', 'ubahn', 160, 0], ['U3', 'ubahn', 120, 0]], more: 0, halte: [['Hbf', 53.5, 10, 99]] },
+    T: { tag: '2026-12-13', vorher: ['2026-12-10', '2026-12-11'], nachher: ['2026-12-14'], gesamt: [150, 50], neu: 0, weg: 1, fields: FW.FPW_FIELDS, rows: [['U1', 'ubahn', 100, 0]], more: 0, halte: [['Mitte', 48, 9, 50]] } } };
+  await fs.writeFile(path.join(dir, 'oepnv-fpw.json.gz'), zlib.gzipSync(JSON.stringify(v1)));
+  const d3 = Array.from({ length: 14 }, (_, i) => new Date(Date.parse('2026-12-13T12:00:00Z') + i * 86400e3).toISOString().slice(0, 10));
+  const einC = new Map([['H', new Map([['5|bus', d3.map(() => 20)]])], ['T', new Map([['U1|ubahn', d3.map(() => 95)], ['B|bus', d3.map(() => 50)]])]]);
+  const r = await fpwRun(ctx, { einC, day0: '2026-12-13', skip: new Set(), today: '2026-12-13', sfx: '', gaps: new Map([['H', 0.02]]), stops: (want) => new Map([...want].map(([g]) => [g, [['Neu', 1, 1, 1]]])) });
+  const H = r('H'), T = r('T'), st = JSON.parse(zlib.gunzipSync(await fs.readFile(path.join(dir, 'oepnv-fpw.json.gz'))).toString());
+  assert(st.v === 2 && st.weg0.H.join() === 'U1,U3' && st.teil.H === 300 && logs.some(l => /aus dem alten Format übernommen \(2 Gemeinden/.test(l)), `V-1: alter Zustand übernommen (${logs[0]})`);
+  assert(T.weg === 0 && JSON.stringify(T.korrigiert) === '[["U1","fahrplan"]]' && T.gesamt[0] === 150 && T.gesamt[1] === 145 && T.teilweise && T.halte.length === 0,
+    `V-1: nachgelieferter Fahrplan korrigiert, Vorher-Summe bleibt, Bus B (nicht in den Zeilen) gilt als unverändert (${JSON.stringify(T.gesamt)}, ${JSON.stringify(T.korrigiert)})`);
+  assert(H.luecke === 0.02 && H.halte.length === 0 && H.weg === 2 && H.gesamt[0] === 300 && H.gesamt[1] === 20, `V-1: Fahrplanlücke – keine Ziele (${JSON.stringify(H.halte)}), Zahlen bleiben`);
+  const al = FW.fpwAlarms(/** @type {any} */ (r).all, { now: 1, today: '2026-12-13', veh: { H: 500, T: 500 }, name: (a) => (a === 'H' ? 'Hamburg' : 'Tstadt') }), lu = al.find(x => x.id === 'fpw-luecke:H:2026-12-13');
+  assert(lu && lu.title === 'Fahrplan für Hamburg unvollständig gemeldet' && /nur 20 statt 300 Fahrten, aber nur 2 % der Echtzeit-Halte/.test(lu.text) && /Die 2 als entfallen gezählten Linien sind unsicher/.test(lu.text)
+    && !al.some(x => x.id === 'fpw:H:2026-12-13') && al.some(x => x.id === 'fpw-korr:T:2026-12-13'), `V-1: Feed „unvollständig gemeldet“ statt „entfallen“ (${al.map(x => x.id)})`);
+  // nachgeliefert: Lücke weg → Halte wieder aus den Linien bestimmt, kein zweiter Hinweis
+  const einC2 = new Map([...einC, ['H', new Map([['5|bus', d3.map(() => 20)], ['U1|ubahn', d3.map(() => 100)], ['U3|ubahn', d3.map(() => 120)]])]]);
+  const r2 = await fpwRun(ctx, { einC: einC2, day0: '2026-12-13', skip: new Set(), today: '2026-12-14', sfx: '', gaps: new Map(), stops: (want) => new Map([...want].map(([g]) => [g, [['Hbf', 53.5, 10, 99]]])) });
+  assert(r2('H').luecke === undefined && r2('H').halte.length === 1 && JSON.stringify(r2('H').korrigiert) === '[["U1","fahrplan"],["U3","fahrplan"]]' && FW.fpwAlarms(/** @type {any} */ (r2).all, { now: 2, today: '2026-12-14', veh: { H: 500 }, seen: new Set(['fpw-luecke:H:2026-12-13']) }).every(x => !x.id.startsWith('fpw-luecke')),
+    `V-1: Lücke geschlossen – Ziele wieder da (${JSON.stringify(r2('H').halte)})`); }
+
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

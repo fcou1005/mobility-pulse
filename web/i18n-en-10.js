@@ -17,6 +17,8 @@ export default {
   "pt.kLiveCmp": "next 70 minutes, last run",
   "pt.kLiveCov": "now; {p} of all running trips (8 days)",
   "pt.rtThin": "Only {p} of running trips here have real-time data; punctuality and cancellations apply to that share.",
+  "pt.planGap": "The published timetable only knows the lines of {p} of real-time stops in the last 2 days: an operator is missing from the timetable (usually not yet submitted after a timetable change). Departure board, per-trip forecast, service gaps and timetable change are incomplete here.",
+  "pt.planWeak": "The timetable knows the lines of {p} of real-time stops; anything computed from the timetable may be incomplete.",
   "pt.colRt": "Real-time",
   "pt.kCities": "{n} cities",
   "pt.kLateCmp": "{p} at least 5 minutes late",

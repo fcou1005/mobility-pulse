@@ -183,6 +183,19 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   schreibt unter 50 % „Echtzeit gab es nur für 30,0 % der laufenden Fahrten; die Werte gelten für diesen Teil.“; der ÖPNV-Städtevergleich zeigt
   ihn als Spalte. Stand 12.12.2026 (Momentaufnahme eines Laufs): Berlin 25 %, München 85 %, Stuttgart 67 %.
 
+## Fahrplan-Abdeckung (`planDoc` in `lib/pulse-oepnv-rt.js`, seit 13.12.2026)
+
+- Umgekehrt zur Echtzeit-Abdeckung: Anteil der Echtzeit-Halte, deren Linie der veröffentlichte Fahrplan kennt (`abfCollector.cover`: alle Halte im
+  Abschnitt seit dem letzten Lauf, mit Linie über `route_id` oder die Fahrt im Fahrplan, ohne ausgefallene). Bewertet über die letzten 2 Tage ab 200
+  Halten, damit eine Nachlieferung schnell wirkt (Feld `fahrplan`, oepnv 1.23; in `index.json` als achter Wert je Stadt, der siebte ist dann `null`,
+  wenn die Echtzeit-Abdeckung fehlt). `luecke` unter 50 %, `schwach` unter 85 %. Arbeitsliste V-2.
+- Anlass: Nach dem Fahrplanwechsel am 13.12.2026 fehlten HVV (Hamburg) und VVO (Dresden) im Fahrplan von gtfs.de. Die Fahrzeuge fuhren, aber nur
+  2–5 % ihrer Echtzeit-Halte ließen sich einer Linie zuordnen. Alles aus dem Fahrplan Gerechnete war dort unvollständig: Abfahrtstafel, Prognose je
+  Fahrt, Taktlücken, Linienwerte und der Fahrplanwechsel-Vergleich (31.141 → 2.319 Werktagsfahrten, 239 „entfallene“ Linien).
+- Anzeige: Bei `luecke` sagt die Antwort der Stadt im Reiter ÖPNV, dass ein Verbund im Fahrplan fehlt und was dadurch unvollständig ist, bei
+  `schwach` ein kurzer Hinweis. Der Wochenbericht nennt den Anteil der Woche unter 50 %. Das Protokoll listet je Lauf die Gemeinden mit Lücke
+  („ÖPNV-Fahrplan-Abdeckung: …“).
+
 ## Anschluss-Hotspots (`lib/pulse-oepnv-umstieg.js`, seit 12.12.2026)
 
 - Tafel „Anschluss-Hotspots“ im Reiter ÖPNV einer Stadt: Stationen, an denen Umstiege am häufigsten platzen, mit Anteil, Zahl der gezählten
@@ -221,6 +234,15 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   gemeldet fahren weiter: …“, und der Feed meldet einmal je Gemeinde „Fahrplanwechsel in Berlin: 3 Linien fahren doch“ (Kennung
   `fpw-korr:<AGS>:<Tag>`, bis 14 Tage nach dem Wechsel). Die Halte für die Disposition werden dann neu bestimmt. Anlass: Berlin meldete am
   12.12.2026 U1, U3 und U4 ohne Fahrten nach dem 13.12. – vermutlich fehlten die Daten der BVG.
+- Übernahme des alten Zustands (seit 13.12.2026, V-1, `fpwMigrate`): Q-1 lief bis dahin nie. Der Vergleich war am 12.12. um 01:07 UTC im alten
+  Format (ohne Fahrten je Linie) gespeichert worden, und kein späterer Lauf ersetzte ihn, weil das Fahrplanfenster danach weniger Werktage vor dem
+  Wechsel enthielt. Jetzt kommen Vorher und die erste Liste entfallener Linien aus den gemeldeten Zeilen (höchstens 30). Linien außerhalb der Zeilen
+  gelten als unverändert, die Summe vorher bleibt die gemeldete (`teilweise`, Hinweis unter der Tafel).
+- Fahrplanlücke (V-1): Liegt die Fahrplan-Abdeckung der Gemeinde unter 50 % und nennt der Fahrplan nachher weniger als 60 % der Fahrten vorher,
+  bekommt der Vergleich das Feld `luecke` (Anteil). „Entfallene“ Linien
+  gelten dann als unsicher: keine Halte als Ziele der Disposition, keine Feed-Meldung „Linien entfallen“, dafür einmal „Fahrplan für Hamburg
+  unvollständig gemeldet“ (Kennung `fpw-luecke:<AGS>:<Tag>`, bis 14 Tage nach dem Wechsel); Tafel und Wochenbericht sagen es ebenso. Liefert der Verbund
+  nach, fällt `luecke` weg, und Q-1 rechnet mit dem neuen Fahrplan nach.
 - Wirkung auf Sharing: Fahrtbeginne der Gemeinde in den 7 Tagen ab dem Wechsel gegen die 7 Tage davor, geteilt durch dasselbe Verhältnis für ganz
   Deutschland (aus `events/daily-summary.json`), ab 7 Tagen danach; ohne Bereinigung von Wetter und Ferien (Weihnachtsferien beginnen kurz danach).
   Seit 13.12.2026 (T-3): vorher ab 2 vollen Tagen vorläufig – jeder volle Tag ab dem Wechsel gegen denselben Wochentag der Vorwoche (`sharing.vorlaeufig`,

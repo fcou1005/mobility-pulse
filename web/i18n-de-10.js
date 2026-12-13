@@ -17,6 +17,8 @@ export default {
   "pt.kLiveCmp": "nächste 70 Minuten, letzter Lauf",
   "pt.kLiveCov": "jetzt; {p} aller laufenden Fahrten (8 Tage)",
   "pt.rtThin": "Echtzeit gibt es hier nur für {p} der laufenden Fahrten; Pünktlichkeit und Ausfälle gelten für diesen Teil.",
+  "pt.planGap": "Der veröffentlichte Fahrplan kennt nur die Linien von {p} der Echtzeit-Halte der letzten 2 Tage: Ein Verbund fehlt im Fahrplan (meist nach einem Fahrplanwechsel noch nicht gemeldet). Abfahrtstafel, Prognose je Fahrt, Taktlücken und Fahrplanwechsel sind hier unvollständig.",
+  "pt.planWeak": "Der Fahrplan kennt die Linien von {p} der Echtzeit-Halte; was aus dem Fahrplan gerechnet ist, kann lückenhaft sein.",
   "pt.colRt": "Echtzeit",
   "pt.kCities": "{n} Städte",
   "pt.kLateCmp": "{p} mindestens 5 Minuten verspätet",

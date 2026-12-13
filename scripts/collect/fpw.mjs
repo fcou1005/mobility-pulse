@@ -12,11 +12,17 @@ import * as FW from '../../lib/pulse-oepnv-fpw.js';
  * der Linien, die entfallen oder seltener fahren, als Feld halte (Ziele der Disposition). Rückgabe (AGS) → Feld fahrplanwechsel; .all = alle Vergleiche (Feed).
  * seen (12.12.2026, Q-1): Map AGS → Linien mit Echtzeit-Halten in diesem Lauf. Ab dem Wechsel: Nachher aus jedem neueren Fahrplan neu, Linien mit Echtzeit
  * nicht als entfallen; Feld korrigiert = [[Linie, 'echtzeit' | 'fahrplan']] für Linien, die die erste Fassung als entfallen nannte.
- * @param {any} ctx @param {{ einC: Map<string, Map<string, number[]>>|null, day0: string|null, skip: Set<number>, today: string, sfx: string, stops?: (want: Map<string, Set<string>>) => Map<string, any[][]>, seen?: Map<string, Set<string>> }} o
+ * gaps (13.12.2026, V-1): Map AGS → Anteil der Echtzeit-Halte mit Linie im Fahrplan, für Gemeinden mit Fahrplanlücke (lib/pulse-oepnv-rt.js planDoc).
+ * Dort sind „entfallene“ Linien unsicher: Feld luecke, keine Halte als Ziele der Disposition, einmal ein Feed-Eintrag (fpwAlarms).
+ * @param {any} ctx @param {{ einC: Map<string, Map<string, number[]>>|null, day0: string|null, skip: Set<number>, today: string, sfx: string, stops?: (want: Map<string, Set<string>>) => Map<string, any[][]>, seen?: Map<string, Set<string>>, gaps?: Map<string, number> }} o
  */
-export async function fpwRun(ctx, { einC, day0, skip, today, sfx, stops, seen = new Map() }) {
+export async function fpwRun(ctx, { einC, day0, skip, today, sfx, stops, seen = new Map(), gaps = new Map() }) {
   const file = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, `oepnv-fpw${sfx}.json.gz`) : null; let st = null;
   try { st = file && existsSync(file) ? JSON.parse(gunzipSync(await readFile(file)).toString('utf8')) : null; } catch { st = null; }
+  // V-1: Zustand im alten Format (v1, vor Q-1 geschrieben – am 12.12. um 01:07 UTC; danach ersetzte ihn kein Lauf, weil das Fenster weniger Werktage
+  // vorher hatte, und Q-1 lief nie). Vorher und die erste Liste entfallener Linien aus den gemeldeten Zeilen; Linien außerhalb der Zeilen gelten als
+  // unverändert, die Summe vorher bleibt die gemeldete (teil = Summe).
+  if (st?.tag && st.by && !st.vor) { const m = FW.fpwMigrate(st); st = m; ctx.log(`ÖPNV-Fahrplanwechsel: Zustand aus dem alten Format übernommen (${Object.keys(st.by).length} Gemeinden, Vorher aus den gemeldeten Zeilen)`); }
   if (einC && day0) {
     const by = {}, vor = {}, aft = {}; let tag = null; for (const [g, lines] of einC) { const d = FW.fpwDoc(lines, day0, skip); if (d) { vor[g] = d.vor; aft[g] = d.aft; delete d.vor; delete d.aft; by[g] = d; tag = d.tag; } }
     if (stops && tag) try { const want = new Map(); for (const [g, d] of Object.entries(by)) { const k = FW.fpwCutKeys(d, einC.get(g)?.keys() || []); if (k.size) want.set(g, k); } for (const [g, h] of stops(want)) by[g].halte = h; } catch (e) { ctx.log(`ÖPNV-Fahrplanwechsel (Halte): ${/** @type {any} */ (e).message}`); }
@@ -32,16 +38,17 @@ export async function fpwRun(ctx, { einC, day0, skip, today, sfx, stops, seen = 
     const changed = new Map();
     for (const g of Object.keys(st.by)) {
       const sn = new Set([...(st.seen?.[g] || []), ...(seen.get(g) || [])]); (st.seen ||= {})[g] = [...sn];
-      const r = FW.fpwRefresh(st.by[g], st.vor[g], st.aft?.[g] || null, einC?.get(g), day0, skip, sn); if (!r) continue;
+      const r = FW.fpwRefresh(st.by[g], st.vor[g], st.aft?.[g] || null, einC?.get(g), day0, skip, sn, st.teil?.[g] ?? null); if (!r) continue;
+      if (gaps.has(g) && r.gesamt[1] < FW.FPW.gapDrop * r.gesamt[0]) r.luecke = gaps.get(g); else delete r.luecke; // V-1: Abdeckung unter 50 % und Fahrplan stark geschrumpft
       const aftN = r.aft; delete r.aft; const gone = new Set(FW.fpwGone(st.vor[g], aftN)), ges = new Set(r.gesehen || []);
       const korr = (st.weg0?.[g] || []).filter((/** @type {string} */ k) => !gone.has(k)).map((/** @type {string} */ k) => [k, ges.has(k) ? 'echtzeit' : 'fahrplan']); delete r.gesehen;
       if (korr.length) r.korrigiert = korr; else delete r.korrigiert;
-      const was = JSON.stringify([st.by[g].rows, st.by[g].gesamt, st.by[g].korrigiert || null]);
+      const was = JSON.stringify([st.by[g].rows, st.by[g].gesamt, st.by[g].korrigiert || null, st.by[g].luecke ?? null]);
       st.by[g] = { ...r, halte: st.by[g].halte }; st.aft[g] = aftN;
-      if (JSON.stringify([r.rows, r.gesamt, r.korrigiert || null]) !== was) changed.set(g, FW.fpwCutKeys(r, einC?.get(g)?.keys() || []));
+      if (JSON.stringify([r.rows, r.gesamt, r.korrigiert || null, r.luecke ?? null]) !== was) changed.set(g, r.luecke != null ? new Set() : FW.fpwCutKeys(r, einC?.get(g)?.keys() || []));
     }
-    if (stops && changed.size) try { const hs = stops(new Map([...changed].filter(([, k]) => k.size))); for (const g of changed.keys()) st.by[g].halte = hs.get(g) || []; } catch (e) { ctx.log(`ÖPNV-Fahrplanwechsel (Halte): ${/** @type {any} */ (e).message}`); }
-    if (changed.size) ctx.log(`ÖPNV-Fahrplanwechsel: ${changed.size} Gemeinden mit neuerem Fahrplan oder Echtzeit nachgerechnet, ${Object.values(st.by).filter((/** @type {any} */ d) => d.korrigiert).length} mit Korrekturen`);
+    if (changed.size) try { const hs = stops ? stops(new Map([...changed].filter(([, k]) => k.size))) : new Map(); for (const [g, k] of changed) if (stops || !k.size) st.by[g].halte = hs.get(g) || []; } catch (e) { ctx.log(`ÖPNV-Fahrplanwechsel (Halte): ${/** @type {any} */ (e).message}`); }
+    if (changed.size) ctx.log(`ÖPNV-Fahrplanwechsel: ${changed.size} Gemeinden mit neuerem Fahrplan oder Echtzeit nachgerechnet, ${Object.values(st.by).filter((/** @type {any} */ d) => d.korrigiert).length} mit Korrekturen, ${Object.values(st.by).filter((/** @type {any} */ d) => d.luecke != null).length} mit Fahrplanlücke`);
   }
   if (st?.tag && file) await writeFile(file, gzipSync(JSON.stringify(st)));
   const until = st?.tag ? new Date(Date.parse(`${st.tag}T12:00:00Z`) + FW.FPW.keepDays * 864e5).toISOString().slice(0, 10) : null;
