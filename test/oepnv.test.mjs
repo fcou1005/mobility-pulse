@@ -191,7 +191,11 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   { const RTC = await import('../lib/pulse-oepnv-rt.js'), S = /** @type {Record<string, any[][]>} */ ({}); for (const [d, a, b] of /** @type {Array<[string, number, number]>} */ ([['2026-12-10', 900, 100], ['2026-12-11', 950, 50], ['2026-12-12', 900, 100], ['2026-12-13', 20, 980]])) RTC.rtAdd(S, 'H', d, a, b);
     const p = RTC.planDoc(S.H, '2026-12-13'), q = RTC.planDoc(S.H, '2026-12-12'), few = RTC.planDoc([['2026-12-13', 10, 90]], '2026-12-13');
     assert(p.anteil === 0.46 && p.luecke && p.schwach && q.anteil === 0.925 && !q.luecke && !q.schwach && p.tage.length === 4 && few === null,
-      `Fahrplan-Abdeckung: letzte 2 Tage, Lücke unter 50 %, schwach unter 85 %, unter 200 Fahrten nichts (${p.anteil}, ${q.anteil})`); }
+      `Fahrplan-Abdeckung: letzte 2 Tage, Lücke unter 50 %, schwach unter 85 %, unter 200 Fahrten nichts (${p.anteil}, ${q.anteil})`);
+    // V-2b: Echtzeit-Halte heute bis zur letzten vollen Stunde gegen die Vorwoche (Hamburg 13.12.: 170 statt 7.000 je Stunde)
+    const pv = Array.from({ length: 24 }, (_, h) => (h >= 6 ? 7000 : 500)), td = pv.map((x, h) => (h < 4 ? x : 170)), dr = RTC.rtDrop(td, pv, 12);
+    assert(dr.vorwoche === 3000 + 7 * 7000 && dr.heute === 2000 + 9 * 170 && dr.luecke && dr.bis === 12 && RTC.rtDrop(null, pv, 12).anteil === 0 && RTC.rtDrop(td, pv.map(() => 10), 12) === null && !RTC.rtDrop(pv.map(x => x * 0.6), pv, 12).luecke,
+      `Echtzeit gegen Vorwoche: Rückgang, ohne Daten heute 0, unter 1.000 Halten der Vorwoche nichts, Feiertag (60 %) keine Lücke (${JSON.stringify(dr)})`); }
   const st = NZ.emptyNetzState(); NZ.mergeCounts(st, lines.result(), now);
   const rows = LN.lineRows(NZ.stationTotals(st, '2026-11-16')).get('08111000');
   assert(lines.trips() === 2 && rows.length === 2 && rows[1].join() === 'U6,ubahn,2,0,1,3.8,2,0,1' && rows[0].slice(0, 5).join() === '42,bus,2,1,0',

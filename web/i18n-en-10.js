@@ -19,6 +19,7 @@ export default {
   "pt.rtThin": "Only {p} of running trips here have real-time data; punctuality and cancellations apply to that share.",
   "pt.planGap": "The published timetable only knows {p} of real-time trips in the last 2 days: an operator is missing from the timetable (usually not yet submitted after a timetable change). Departure board, per-trip forecast, service gaps and timetable change are incomplete here.",
   "pt.planWeak": "The timetable knows {p} of real-time trips; anything computed from the timetable may be incomplete.",
+  "pt.rtDrop": "Real-time data today until {h}:00: {a} stops, only {p} of the same weekday last week ({b}). An operator is probably missing from the data (timetable and real-time) or its real-time feed is down; punctuality, cancellations and line figures only cover the rest.",
   "pt.colRt": "Real-time",
   "pt.kCities": "{n} cities",
   "pt.kLateCmp": "{p} at least 5 minutes late",

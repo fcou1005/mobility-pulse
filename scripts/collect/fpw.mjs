@@ -12,9 +12,10 @@ import * as FW from '../../lib/pulse-oepnv-fpw.js';
  * der Linien, die entfallen oder seltener fahren, als Feld halte (Ziele der Disposition). Rückgabe (AGS) → Feld fahrplanwechsel; .all = alle Vergleiche (Feed).
  * seen (12.12.2026, Q-1): Map AGS → Linien mit Echtzeit-Halten in diesem Lauf. Ab dem Wechsel: Nachher aus jedem neueren Fahrplan neu, Linien mit Echtzeit
  * nicht als entfallen; Feld korrigiert = [[Linie, 'echtzeit' | 'fahrplan']] für Linien, die die erste Fassung als entfallen nannte.
- * gaps (13.12.2026, V-1): Map AGS → Anteil der Echtzeit-Fahrten, die der Fahrplan kennt, für Gemeinden mit Fahrplanlücke (lib/pulse-oepnv-rt.js planDoc).
+ * gaps (13.12.2026, V-1): Map AGS → { art: 'fahrplan' (Anteil der Echtzeit-Fahrten im Fahrplan, planDoc) | 'vorwoche' (Echtzeit-Halte gegen die Vorwoche,
+ * rtDrop), anteil } für Gemeinden mit Datenlücke (lib/pulse-oepnv-rt.js).
  * Dort sind „entfallene“ Linien unsicher: Feld luecke, keine Halte als Ziele der Disposition, einmal ein Feed-Eintrag (fpwAlarms).
- * @param {any} ctx @param {{ einC: Map<string, Map<string, number[]>>|null, day0: string|null, skip: Set<number>, today: string, sfx: string, stops?: (want: Map<string, Set<string>>) => Map<string, any[][]>, seen?: Map<string, Set<string>>, gaps?: Map<string, number> }} o
+ * @param {any} ctx @param {{ einC: Map<string, Map<string, number[]>>|null, day0: string|null, skip: Set<number>, today: string, sfx: string, stops?: (want: Map<string, Set<string>>) => Map<string, any[][]>, seen?: Map<string, Set<string>>, gaps?: Map<string, { art: string, anteil: number }> }} o
  */
 export async function fpwRun(ctx, { einC, day0, skip, today, sfx, stops, seen = new Map(), gaps = new Map() }) {
   const file = ctx.TRACK_DIR ? path.join(ctx.TRACK_DIR, `oepnv-fpw${sfx}.json.gz`) : null; let st = null;
@@ -39,13 +40,13 @@ export async function fpwRun(ctx, { einC, day0, skip, today, sfx, stops, seen = 
     for (const g of Object.keys(st.by)) {
       const sn = new Set([...(st.seen?.[g] || []), ...(seen.get(g) || [])]); (st.seen ||= {})[g] = [...sn];
       const r = FW.fpwRefresh(st.by[g], st.vor[g], st.aft?.[g] || null, einC?.get(g), day0, skip, sn, st.teil?.[g] ?? null); if (!r) continue;
-      if (gaps.has(g) && r.gesamt[1] < FW.FPW.gapDrop * r.gesamt[0]) r.luecke = gaps.get(g); else delete r.luecke; // V-1: Abdeckung unter 50 % und Fahrplan stark geschrumpft
+      const gp = gaps.get(g); if (gp && r.gesamt[1] < FW.FPW.gapDrop * r.gesamt[0]) { r.luecke = gp.anteil; r.lueckeArt = gp.art; } else { delete r.luecke; delete r.lueckeArt; } // V-1: Datenlücke und Fahrplan stark geschrumpft
       const aftN = r.aft; delete r.aft; const gone = new Set(FW.fpwGone(st.vor[g], aftN)), ges = new Set(r.gesehen || []);
       const korr = (st.weg0?.[g] || []).filter((/** @type {string} */ k) => !gone.has(k)).map((/** @type {string} */ k) => [k, ges.has(k) ? 'echtzeit' : 'fahrplan']); delete r.gesehen;
       if (korr.length) r.korrigiert = korr; else delete r.korrigiert;
-      const was = JSON.stringify([st.by[g].rows, st.by[g].gesamt, st.by[g].korrigiert || null, st.by[g].luecke ?? null]);
+      const was = JSON.stringify([st.by[g].rows, st.by[g].gesamt, st.by[g].korrigiert || null, st.by[g].luecke != null]);
       st.by[g] = { ...r, halte: st.by[g].halte }; st.aft[g] = aftN;
-      if (JSON.stringify([r.rows, r.gesamt, r.korrigiert || null, r.luecke ?? null]) !== was) changed.set(g, r.luecke != null ? new Set() : FW.fpwCutKeys(r, einC?.get(g)?.keys() || []));
+      if (JSON.stringify([r.rows, r.gesamt, r.korrigiert || null, r.luecke != null]) !== was) changed.set(g, r.luecke != null ? new Set() : FW.fpwCutKeys(r, einC?.get(g)?.keys() || []));
     }
     if (changed.size) try { const hs = stops ? stops(new Map([...changed].filter(([, k]) => k.size))) : new Map(); for (const [g, k] of changed) if (stops || !k.size) st.by[g].halte = hs.get(g) || []; } catch (e) { ctx.log(`ÖPNV-Fahrplanwechsel (Halte): ${/** @type {any} */ (e).message}`); }
     if (changed.size) ctx.log(`ÖPNV-Fahrplanwechsel: ${changed.size} Gemeinden mit neuerem Fahrplan oder Echtzeit nachgerechnet, ${Object.values(st.by).filter((/** @type {any} */ d) => d.korrigiert).length} mit Korrekturen, ${Object.values(st.by).filter((/** @type {any} */ d) => d.luecke != null).length} mit Fahrplanlücke`);

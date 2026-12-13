@@ -491,6 +491,7 @@ export default {
   "pt.fpwSub": "Usual trips on a weekday (Mon–Fri) before the change ({b}) versus {a} weekdays after, per timetable; listing new, discontinued and lines changing by at least 20 %.",
   "pt.fpwKorr": "Unlike first reported, these keep running: {l}.",
   "pt.fpwGap": "Timetable incompletely submitted: only {p} of real-time trips are in the published timetable. Vehicles keep running; “discontinued” lines are uncertain and dispatch does not use their stops as targets.",
+  "pt.fpwGapDrop": "Timetable incompletely submitted: the city's real-time data today is at {p} of the same weekday last week – the operator is missing from timetable and real-time, its vehicles keep running. “Discontinued” lines are uncertain and dispatch does not use their stops as targets.",
   "pt.fpwPart": "“Before” taken from the first report: lines not listed there count as unchanged.",
   "pt.fpwKorrRt": "per real-time data",
   "pt.fpwKorrPlan": "added to the timetable later",

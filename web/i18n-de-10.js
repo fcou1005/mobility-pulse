@@ -19,6 +19,7 @@ export default {
   "pt.rtThin": "Echtzeit gibt es hier nur für {p} der laufenden Fahrten; Pünktlichkeit und Ausfälle gelten für diesen Teil.",
   "pt.planGap": "Der veröffentlichte Fahrplan kennt nur {p} der Echtzeit-Fahrten der letzten 2 Tage: Ein Verbund fehlt im Fahrplan (meist nach einem Fahrplanwechsel noch nicht gemeldet). Abfahrtstafel, Prognose je Fahrt, Taktlücken und Fahrplanwechsel sind hier unvollständig.",
   "pt.planWeak": "Der Fahrplan kennt {p} der Echtzeit-Fahrten; was aus dem Fahrplan gerechnet ist, kann lückenhaft sein.",
+  "pt.rtDrop": "Echtzeit-Daten heute bis {h} Uhr: {a} Halte, nur {p} desselben Wochentags der Vorwoche ({b}). Vermutlich fehlt ein Verbund in den Daten (Fahrplan und Echtzeit) oder sein Echtzeit-Strom ist ausgefallen; Pünktlichkeit, Ausfälle und Linienwerte gelten nur für den Rest.",
   "pt.colRt": "Echtzeit",
   "pt.kCities": "{n} Städte",
   "pt.kLateCmp": "{p} mindestens 5 Minuten verspätet",

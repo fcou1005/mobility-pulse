@@ -491,6 +491,7 @@ export default {
   "pt.fpwSub": "Übliche Fahrten eines Werktags (Mo–Fr) vor dem Wechsel ({b}) gegen {a} Werktage danach, laut Fahrplan; genannt sind neue, entfallene und um mindestens 20 % geänderte Linien.",
   "pt.fpwKorr": "Anders als zuerst gemeldet fahren weiter: {l}.",
   "pt.fpwGap": "Fahrplan unvollständig gemeldet: Nur {p} der Echtzeit-Fahrten stehen im veröffentlichten Fahrplan. Die Fahrzeuge fahren weiter; „entfallene“ Linien sind unsicher, die Disposition nennt ihre Halte nicht als Ziele.",
+  "pt.fpwGapDrop": "Fahrplan unvollständig gemeldet: Die Echtzeit-Daten der Stadt liegen heute bei {p} desselben Wochentags der Vorwoche – der Verbund fehlt in Fahrplan und Echtzeit, seine Fahrzeuge fahren weiter. „Entfallene“ Linien sind unsicher, die Disposition nennt ihre Halte nicht als Ziele.",
   "pt.fpwPart": "Vorher aus der ersten Meldung übernommen: Linien, die dort nicht standen, gelten als unverändert.",
   "pt.fpwKorrRt": "laut Echtzeit",
   "pt.fpwKorrPlan": "nachgemeldet",

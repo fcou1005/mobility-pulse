@@ -78,12 +78,12 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
   await fs.writeFile(path.join(dir, 'oepnv-fpw.json.gz'), zlib.gzipSync(JSON.stringify(v1)));
   const d3 = Array.from({ length: 14 }, (_, i) => new Date(Date.parse('2026-12-13T12:00:00Z') + i * 86400e3).toISOString().slice(0, 10));
   const einC = new Map([['H', new Map([['5|bus', d3.map(() => 20)]])], ['T', new Map([['U1|ubahn', d3.map(() => 95)], ['B|bus', d3.map(() => 50)]])]]);
-  const r = await fpwRun(ctx, { einC, day0: '2026-12-13', skip: new Set(), today: '2026-12-13', sfx: '', gaps: new Map([['H', 0.02]]), stops: (want) => new Map([...want].map(([g]) => [g, [['Neu', 1, 1, 1]]])) });
+  const r = await fpwRun(ctx, { einC, day0: '2026-12-13', skip: new Set(), today: '2026-12-13', sfx: '', gaps: new Map([['H', { art: 'fahrplan', anteil: 0.02 }]]), stops: (want) => new Map([...want].map(([g]) => [g, [['Neu', 1, 1, 1]]])) });
   const H = r('H'), T = r('T'), st = JSON.parse(zlib.gunzipSync(await fs.readFile(path.join(dir, 'oepnv-fpw.json.gz'))).toString());
   assert(st.v === 2 && st.weg0.H.join() === 'U1,U3' && st.teil.H === 300 && logs.some(l => /aus dem alten Format übernommen \(2 Gemeinden/.test(l)), `V-1: alter Zustand übernommen (${logs[0]})`);
   assert(T.weg === 0 && JSON.stringify(T.korrigiert) === '[["U1","fahrplan"]]' && T.gesamt[0] === 150 && T.gesamt[1] === 145 && T.teilweise && T.halte.length === 0,
     `V-1: nachgelieferter Fahrplan korrigiert, Vorher-Summe bleibt, Bus B (nicht in den Zeilen) gilt als unverändert (${JSON.stringify(T.gesamt)}, ${JSON.stringify(T.korrigiert)})`);
-  assert(H.luecke === 0.02 && H.halte.length === 0 && H.weg === 2 && H.gesamt[0] === 300 && H.gesamt[1] === 20, `V-1: Fahrplanlücke – keine Ziele (${JSON.stringify(H.halte)}), Zahlen bleiben`);
+  assert(H.luecke === 0.02 && H.lueckeArt === 'fahrplan' && H.halte.length === 0 && H.weg === 2 && H.gesamt[0] === 300 && H.gesamt[1] === 20, `V-1: Fahrplanlücke – keine Ziele (${JSON.stringify(H.halte)}), Zahlen bleiben`);
   const al = FW.fpwAlarms(/** @type {any} */ (r).all, { now: 1, today: '2026-12-13', veh: { H: 500, T: 500 }, name: (a) => (a === 'H' ? 'Hamburg' : 'Tstadt') }), lu = al.find(x => x.id === 'fpw-luecke:H:2026-12-13');
   assert(lu && lu.title === 'Fahrplan für Hamburg unvollständig gemeldet' && /nur 20 statt 300 Fahrten, und nur 2 % der Echtzeit-Fahrten stehen darin/.test(lu.text) && /Die 2 als entfallen gezählten Linien sind unsicher/.test(lu.text)
     && !al.some(x => x.id === 'fpw:H:2026-12-13') && al.some(x => x.id === 'fpw-korr:T:2026-12-13'), `V-1: Feed „unvollständig gemeldet“ statt „entfallen“ (${al.map(x => x.id)})`);
@@ -91,7 +91,12 @@ assert(Math.abs(sh.get('S').wirkung - Math.round((1.2 / de - 1) * 1000) / 1000) 
   const einC2 = new Map([...einC, ['H', new Map([['5|bus', d3.map(() => 20)], ['U1|ubahn', d3.map(() => 100)], ['U3|ubahn', d3.map(() => 120)]])]]);
   const r2 = await fpwRun(ctx, { einC: einC2, day0: '2026-12-13', skip: new Set(), today: '2026-12-14', sfx: '', gaps: new Map(), stops: (want) => new Map([...want].map(([g]) => [g, [['Hbf', 53.5, 10, 99]]])) });
   assert(r2('H').luecke === undefined && r2('H').halte.length === 1 && JSON.stringify(r2('H').korrigiert) === '[["U1","fahrplan"],["U3","fahrplan"]]' && FW.fpwAlarms(/** @type {any} */ (r2).all, { now: 2, today: '2026-12-14', veh: { H: 500 }, seen: new Set(['fpw-luecke:H:2026-12-13']) }).every(x => !x.id.startsWith('fpw-luecke')),
-    `V-1: Lücke geschlossen – Ziele wieder da (${JSON.stringify(r2('H').halte)})`); }
+    `V-1: Lücke geschlossen – Ziele wieder da (${JSON.stringify(r2('H').halte)})`);
+  // V-2b: Lücke aus dem Rückgang gegen die Vorwoche – eigener Text; ohne starken Rückgang des Fahrplans (Tstadt 150 → 145) keine Lücke
+  const r3 = await fpwRun(ctx, { einC, day0: '2026-12-13', skip: new Set(), today: '2026-12-15', sfx: '', gaps: new Map([['H', { art: 'vorwoche', anteil: 0.03 }], ['T', { art: 'vorwoche', anteil: 0.1 }]]) });
+  const a3 = FW.fpwAlarms(/** @type {any} */ (r3).all, { now: 3, today: '2026-12-15', veh: { H: 500 }, name: () => 'Hamburg' }).find(x => x.id === 'fpw-luecke:H:2026-12-13');
+  assert(r3('H').lueckeArt === 'vorwoche' && r3('T').luecke === undefined && /Echtzeit-Daten der Stadt liegen heute bei 3 % desselben Wochentags der Vorwoche: Der Verbund fehlt in Fahrplan und Echtzeit/.test(a3?.text || ''),
+    `V-2b: Lücke aus dem Rückgang (${a3?.text?.slice(0, 160)})`); }
 
 console.log(`${oks} ok, ${fails} Fehler`);
 if (fails) process.exitCode = 1;

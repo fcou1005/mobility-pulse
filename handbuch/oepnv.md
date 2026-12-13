@@ -195,6 +195,12 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   „… ohne Zeit“, am 13.12. mittags rund 41.000 je Lauf). Hamburg zählte am Sonntagmittag rund 170 Echtzeit-Halte je Stunde, eine Woche vorher 4.000 bis 8.000. Alles aus dem
   Fahrplan Gerechnete war dort unvollständig: Abfahrtstafel, Prognose je Fahrt, Taktlücken, Linienwerte und der Fahrplanwechsel-Vergleich
   (31.141 → 2.319 Werktagsfahrten, 239 „entfallene“ Linien).
+- Echtzeit gegen Vorwoche (seit 13.12.2026, V-2b, `rtDrop`): Fehlt ein Verbund in Fahrplan und Echtzeit zugleich, sieht die Fahrplan-Abdeckung nichts –
+  so war es am 13.12. bei gtfs.de (HVV, VVO: Hamburg 95 % Abdeckung, weil die übrigen Fahrten bekannt waren). Darum zusätzlich: Echtzeit-Halte heute
+  bis zur letzten vollen Ortsstunde gegen dieselben Stunden desselben Wochentags der Vorwoche (`ptN` der Tagesdateien), ab 1.000 Halten der Vorwoche
+  (Feld `rueckgang`, oepnv 1.24). `luecke` unter 30 % – Feiertage liegen meist deutlich darüber, ein fehlender Verbund bei wenigen Prozent. Die Antwort
+  der Stadt nennt Halte heute und in der Vorwoche; der Fahrplanwechsel-Vergleich übernimmt die Lücke (`lueckeArt: 'vorwoche'`). Protokollzeile
+  „ÖPNV-Echtzeit gegen Vorwoche“.
 - Anzeige: Bei `luecke` sagt die Antwort der Stadt im Reiter ÖPNV, dass ein Verbund im Fahrplan fehlt und was dadurch unvollständig ist, bei
   `schwach` ein kurzer Hinweis. Der Wochenbericht nennt den Anteil der Woche unter 50 %. Das Protokoll listet je Lauf die Gemeinden mit Lücke
   („ÖPNV-Fahrplan-Abdeckung: …“).
