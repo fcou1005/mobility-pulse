@@ -104,8 +104,8 @@ const CSS = `
   --rp-na:repeating-linear-gradient(135deg,color-mix(in srgb,var(--muted) 34%,transparent) 0 1.5px,transparent 1.5px 6px)}
 .rp-s0{--rp-f:var(--rp-seq-0)}.rp-s1{--rp-f:var(--rp-seq-1)}.rp-s2{--rp-f:var(--rp-seq-2)}.rp-s3{--rp-f:var(--rp-seq-3)}.rp-s4{--rp-f:var(--rp-seq-4)}.rp-s5{--rp-f:var(--rp-seq-5)}.rp-s6{--rp-f:var(--rp-seq-6)}.rp-s7{--rp-f:var(--rp-seq-7)}.rp-s8{--rp-f:var(--rp-seq-8)}
 .rp-root.rp-busy>:not(.panel-head){opacity:.55;transition:opacity .2s}
-.rp-ctl{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center}
-.rp-ctl label{display:inline-flex;gap:var(--s2);align-items:center;font-size:.875rem;color:var(--fg-2)}
+.rp-ctl{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;min-width:0;max-width:100%}
+.rp-ctl label{display:inline-flex;gap:var(--s2);align-items:center;font-size:.875rem;color:var(--fg-2);min-width:0;max-width:100%}.rp-ctl select{min-width:0;max-width:100%}
 .rp-report{display:flex;flex-direction:column;gap:var(--s5);min-width:0}
 .rp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);flex-wrap:wrap;padding-bottom:var(--s3);border-bottom:1px solid var(--line)}
 .rp-kicker{font-size:.75rem;font-weight:500;color:var(--muted)}

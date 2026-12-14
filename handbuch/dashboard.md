@@ -136,6 +136,24 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     dadurch 4,5 KB weniger (Budget 265,3 statt 269,9 von 270 KB).
 
   Mit Testdaten: Seite 9.456 → 8.735 px, sichtbare Wörter 2.319 → 1.733, Karte beginnt bei 1.315 statt 1.715 px.
+- **Auswerten und Prüfen am Handy, 15.12.2026 (Runde AD):** Alle 24 Ansichten live gemessen (Stuttgart, 390 und 1440 px). Am Handy waren
+  Grundlagen & Kontrolle 24.400 px lang, ÖPNV 21.700, Quellen 18.300, Bericht 18.000, Städte und Prognose je 17.300. Der Bericht ließ sich
+  seitlich verschieben (Auswahl „Zeitraum“ breiter als der Bildschirm). Jetzt:
+  - Ansichten mit mindestens vier Abschnitten in der Sprungleiste zeigen bis 640 px den ersten Abschnitt offen, die übrigen nur mit Titel,
+    einer Zeile Beschreibung und Pfeil. Ein Tipp auf den Kopf öffnet oder schließt, „Alle aufklappen“ steht vorn in der Sprungleiste. Der
+    Zustand bleibt je Ansicht gemerkt (`localStorage` `mp-fold`, Schlüssel ohne Gebietsnamen und Zahlen). Sprungleiste, Springen (Strg K)
+    und Verweise aus anderen Ansichten (`a[data-jump]`) öffnen ihr Ziel (`secFold`, `openSec` in `web/app.js`). Die Disposition bleibt
+    ausgenommen (Runde AC). Zugeklappter Inhalt wird weiter in voller Breite gezeichnet, nur unsichtbar und abgeschnitten. Grafiken,
+    Tabellen und Karten haben deshalb beim Öffnen schon ihre richtige Größe. Druck und breitere Fenster zeigen alles.
+  - Bericht, Städte („Anbieter“) und Lizenz-Assistent: Auswahl- und Textfelder passen in Karte und Bildschirm (`.rp-ctl` darf schrumpfen,
+    Anfrage-Text in Karten ohne Mindestbreite). Die Seite lässt sich nicht mehr seitlich verschieben.
+  - Sprungleiste im Bericht: „Stuttgart AGS …“ und „Anhang“ sprangen an den Anfang des Kommunal-Berichts, weil sie im selben Abschnitt
+    stehen. Jetzt springen sie zu ihrer eigenen Überschrift (`buildToc`).
+  - Rechner: Wird der Platz für die Datenlage neben den Filtern knapp (unter 430 px), steht dort die kurze Form wie am Handy
+    („Datenlage gut · 8/8 Quellen“, Container-Abfrage). Vorher brach die Zeile in „Datenlage / gut“ um.
+
+  Mit Testdaten (Seitenhöhe am Handy vorher → nachher): Grundlagen & Kontrolle 21.932 → 2.210 px, Quellen 19.426 → 3.437, Bericht
+  14.136 → 6.981, Prognose 14.074 → 2.590, ÖPNV 13.479 → 3.083, Nutzung 7.837 → 2.608, Markt 7.599 → 2.120, Leistung 6.057 → 1.491.
 
 ## Sprache
 

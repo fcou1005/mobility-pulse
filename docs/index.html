@@ -464,6 +464,21 @@ nav#nav .ni{display:none}
    AC-2: Reihenfolge-Vergleich je Tour auf eine Zeile mit „mehr“  AC-3: Deploy-Spots am Handy erst mit Rang/Lage, Bedarf, Bestand, Fehlmenge */
 @media (max-width:640px){.ops-form.fold:not(.open),.ops-form.fold:not(.open)~details.ops-params{display:none}.ops-fsum{margin-bottom:var(--s2)}.ops-fsum[aria-expanded="true"]::after{transform:rotate(-135deg);margin-bottom:-3px}.tbl.few .cx,.tbl.few td.n .sub-line{display:none}.tbl.few td:first-child:not(.empty){min-width:0;max-width:35vw}.tbl.few th{white-space:normal}.tbl.few :is(th,td){padding-left:6px;padding-right:6px}}
 .ops-seq.clamp:not(.open){-webkit-line-clamp:1;line-clamp:1}button.cols-b{margin:0 0 var(--s2)}
+/* AD-1: lange Ansichten am Telefon mit zuklappbaren Abschnitten (.secf/.shut aus app-tidy.js). Zu: nur Titel und eine Zeile Beschreibung; der Inhalt
+   bleibt gezeichnet (volle Breite, unsichtbar, unter dem Rand abgeschnitten), damit Grafiken und Karten beim Öffnen stimmen. Nur Bildschirm, Druck zeigt alles. */
+@media screen and (max-width:640px){.panel.secf{position:relative}.panel.secf>.panel-head{position:relative;padding-right:36px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .secf-b{position:absolute;top:-12px;right:-12px;width:44px;height:44px;min-height:44px;padding:0;border:0;background:none;color:var(--fg-2);border-radius:var(--r-sm)}
+  .secf-b::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-135deg);margin-top:5px}
+  .panel.shut .secf-b::after{transform:rotate(45deg);margin-top:-3px}.panel.secf>.panel-head:hover .secf-b{color:var(--fg)}
+  .panel.shut{overflow:hidden;overflow:clip;padding-top:var(--s3);padding-bottom:var(--s3)}.panel.shut>.panel-head{margin-bottom:0}
+  .panel.shut>:not(.panel-head){position:absolute!important;left:var(--s4);right:var(--s4);top:100%;visibility:hidden!important;pointer-events:none}
+  .panel.shut>.panel-head>:not(:has(h2)):not(.secf-b),.panel.shut>.panel-head .clamp-more{display:none}
+  .panel.shut>.panel-head .sub{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden;margin-top:2px}
+  .toc button.secf-all{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line-2));font-weight:600}}
+/* AD-2: Text- und Auswahlfelder passen in Karte und Bildschirm (Anfrage-Text im Lizenz-Assistenten war am Handy 16 rem breit)
+   AD-4: Datenlage-Zeile am Rechner: wird der Platz neben den Filtern knapp, die kurze Form wie am Handy statt „Datenlage / gut“ über zwei Zeilen */
+.tbl.stack textarea{min-width:0!important}
+#filter-count{container-type:inline-size}@container (max-width:430px){#filter-count .health .hc-l{display:none}#filter-count .health .hc-s{display:inline}}
 /* AB-4: Antwort-Platz bis zur ersten Antwort als ruhiger Platzhalter in ungefährer Endhöhe (vorher leer, dann rutschte alles darunter nach unten) */
 .view-answer:empty:not([data-none]){min-height:13.5rem;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(var(--line),var(--line)) var(--s4) 1.1rem/70% .8rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 2.3rem/45% .8rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 4.4rem/27% 3.4rem no-repeat,linear-gradient(var(--line),var(--line)) 50% 4.4rem/27% 3.4rem no-repeat,linear-gradient(var(--line),var(--line)) calc(100% - var(--s4)) 4.4rem/27% 3.4rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 9.6rem/22% .7rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 11.4rem/30% .7rem no-repeat,var(--panel);animation:skel-p 1.6s ease-in-out infinite}
 @keyframes skel-p{50%{opacity:.6}}
@@ -856,6 +871,6 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mxnjht98"></script>
+<script type="module" src="app.js?v=mxnljp55"></script>
 </body>
 </html>

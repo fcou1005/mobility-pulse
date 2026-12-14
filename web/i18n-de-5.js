@@ -61,6 +61,8 @@ export default {
   "ux.rowsLess": "Weniger Zeilen zeigen",
   "ux.colsAll": "Alle {n} Spalten zeigen",
   "ux.colsLess": "Weniger Spalten zeigen",
+  "ux.foldAll": "Alle aufklappen",
+  "ux.foldNone": "Alle zuklappen",
   "pal.title": "Springen",
   "pal.ph": "Ansicht, Abschnitt, Gemeinde oder Aktion …",
   "pal.sections": "Abschnitt",

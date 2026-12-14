@@ -151,7 +151,7 @@ export function bind() {
   // Abdeckung: Gebiet aufheben bzw. wieder anwenden
   $('#cov-sub').addEventListener('click', async (e) => { if (!e.target.closest('[data-cov-all]')) return; const m = await SRCM(); m.toggleCovAll(); m.renderCoverage(); $('#cov-sub [data-cov-all]')?.focus(); });
   // Sprung in einen Abschnitt einer anderen Ansicht (z. B. Nutzung → Quellen › Kalibrierung)
-  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-jump]'); if (!a) return; e.preventDefault(); location.hash = a.getAttribute('href'); setTimeout(() => { const el = document.getElementById(a.dataset.jump); if (el) { el.scrollIntoView({ block: 'start' }); el.tabIndex = -1; el.focus({ preventScroll: true }); } }, 250); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-jump]'); if (!a) return; e.preventDefault(); location.hash = a.getAttribute('href'); setTimeout(() => { const el = document.getElementById(a.dataset.jump); if (el) { el.dataset.keepOpen = '1'; openSec(el); el.scrollIntoView({ block: 'start' }); el.tabIndex = -1; el.focus({ preventScroll: true }); } }, 250); });
   $('#sig-filter').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; setSigFilter(b.dataset.cat); renderSignals(); });
   { const cov = () => SRCM().then(m => m.renderCoverage()); $('#cov-search').addEventListener('input', cov); $('#cov-dir').addEventListener('change', cov); }
   { const tbl = () => SRCM().then(m => m.renderSourceTable()); $('#src-search').addEventListener('input', tbl); $('#src-status').addEventListener('change', tbl); }
@@ -206,6 +206,8 @@ export function scrollRegion(d) {
 // Ab 4 sichtbaren Panels mit Überschrift zeigt die Ansicht unter dem Titel eine Leiste, die zu den Panels springt. Die Ansicht bleibt vollständig
 // (nichts gefaltet: Strg+F und Druck sehen alles). Keine Links mit „#…“: der Hash wählt die Ansicht, darum Knöpfe mit scrollIntoView.
 export let tocTimer = 0, tocSeq = 0;
+// AD-1: Abschnitt öffnen, falls am Telefon zugeklappt (Knopf und Zustand aus app-tidy.js; ohne geladenes Modul gibt es nichts zu öffnen)
+export const openSec = (/** @type {Element|null} */ el) => /** @type {HTMLElement|null|undefined} */ (el?.closest('.panel.secf.shut')?.querySelector(':scope > .panel-head > .secf-b'))?.click();
 export const scheduleToc = () => { clearTimeout(tocTimer); tocTimer = setTimeout(buildToc, 350); };
 export function buildToc() {
   const view = $(`#view-${currentView}`); if (!view) return;
@@ -215,7 +217,8 @@ export function buildToc() {
     if (!h.offsetParent || h.closest('.toc')) continue;
     const c = h.cloneNode(true); c.querySelectorAll('.pill,.badge,button,.chip,sup').forEach(x => x.remove());
     const label = c.textContent.replace(/\s+/g, ' ').trim(); if (!label) continue;
-    const box = h.closest('.panel') || h; if (!box.id) box.id = `sec-${currentView}-${++tocSeq}`;
+    let box = h.closest('.panel') || h; if (box.id && items.some(i => i[0] === box.id)) box = h; // AD-3: weitere Überschrift im selben Abschnitt (Kommunal-Bericht) springt zu sich selbst
+    if (!box.id) box.id = `sec-${currentView}-${++tocSeq}`;
     items.push([box.id, label.length > 44 ? `${label.slice(0, 42)}…` : label]);
   }
   let toc = view.querySelector(':scope > .toc');
@@ -231,8 +234,9 @@ export function bindOrientation() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest?.('.toc [data-toc]'); if (!b) return;
     const box = document.getElementById(b.dataset.toc); if (!box) return;
+    openSec(box); // AD-1: zugeklappten Abschnitt am Telefon erst öffnen
     box.scrollIntoView({ behavior: calm(), block: 'start' });
-    const h = box.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    const h = box.matches('h2') ? box : box.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   });
   const up = $('#to-top');
   if (up) { const upd = () => { up.hidden = window.scrollY < 900; }; addEventListener('scroll', upd, { passive: true }); upd(); up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: calm() })); }

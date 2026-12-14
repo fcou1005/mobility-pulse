@@ -67,7 +67,54 @@ export function tidyTables(/** @type {HTMLElement} */ view) {
     btn.setAttribute('aria-expanded', String(open));
   }
 }
-export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); opsFold(view); fewCols(view); }
+export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); opsFold(view); fewCols(view); secFold(view); }
+
+// AD-1: lange Ansichten am Telefon (ab vier Abschnitten in der Sprungleiste): der erste Abschnitt offen, die übrigen nur mit Titel und einer
+// Zeile Beschreibung; Tipp auf den Kopf öffnet und schließt. Gemerkt je Ansicht (localStorage mp-fold). Der Inhalt bleibt im Dokument und wird
+// weiter gezeichnet (unsichtbar, in voller Breite), damit Grafiken, Tabellen und Karten beim Öffnen stimmen; Sprungleiste, Springen (Strg K)
+// und Verweise öffnen ihr Ziel. Disposition ausgenommen (Runde AC), Druck zeigt alles (Regeln nur für den Bildschirm).
+const FOLD_SKIP = new Set(['view-ops']);
+let foldMem = /** @type {Record<string, Record<string, number>>|null} */ (null);
+const fmem = () => { if (!foldMem) { try { foldMem = JSON.parse(localStorage.getItem('mp-fold') || '{}') || {}; } catch { foldMem = {}; } } return /** @type {Record<string, Record<string, number>>} */ (foldMem); };
+const fsave = () => { try { localStorage.setItem('mp-fold', JSON.stringify(fmem())); } catch { /* privat/voll */ } };
+// Schlüssel ohne Gebietsnamen und Zahlen („Wochenbericht Stuttgart, KW 50“ → „wochenbericht kw“), damit er Gebiets- und Wochenwechsel übersteht
+function foldKey(/** @type {Element} */ h) {
+  const sc = /** @type {HTMLSelectElement|null} */ (document.getElementById('sel-scope')), name = sc && sc.selectedIndex >= 0 ? sc.options[sc.selectedIndex].text.split(' (')[0].trim() : '';
+  let s = (h.textContent || '').replace(/\s+/g, ' '); if (name.length > 2) s = s.split(name).join(' ');
+  return s.toLowerCase().replace(/[\d.,:;!?()[\]„“"'’–—\-·/&+]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48);
+}
+const foldPanels = (/** @type {HTMLElement} */ view) => { const toc = view.querySelector(':scope > .toc'); if (!toc) return []; const ps = /** @type {HTMLElement[]} */ ([]); for (const b of toc.querySelectorAll('[data-toc]')) { const p = document.getElementById(/** @type {HTMLElement} */ (b).dataset.toc || '')?.closest('.panel'); if (p instanceof HTMLElement && !ps.includes(p) && p.querySelector(':scope > .panel-head h2')) ps.push(p); } return ps; };
+function secFold(/** @type {HTMLElement} */ view) {
+  const ps = foldPanels(view), on = phone() && !FOLD_SKIP.has(view.id) && ps.length >= 4, toc = view.querySelector(':scope > .toc');
+  for (const p of /** @type {NodeListOf<HTMLElement>} */ (view.querySelectorAll('.panel.secf'))) if (!on || !ps.includes(p)) { p.classList.remove('secf', 'shut'); p.querySelector(':scope > .panel-head > .secf-b')?.remove(); }
+  let all = /** @type {HTMLButtonElement|null} */ (toc?.querySelector('.secf-all') || null);
+  if (!on || !toc) { all?.remove(); return; }
+  const m = fmem()[view.id] || {}, keep = /** @type {HTMLElement|null} */ (view.querySelector('[data-keep-open]')); let folded = false;
+  ps.forEach((p, i) => {
+    const head = /** @type {HTMLElement} */ (p.querySelector(':scope > .panel-head')), h = /** @type {HTMLElement} */ (head.querySelector('h2'));
+    let b = /** @type {HTMLButtonElement|null} */ (head.querySelector(':scope > .secf-b'));
+    const key = foldKey(h);
+    if (!b) { // erstes Mal gesehen: gemerkter Zustand, sonst erster Abschnitt offen, Rest zu (danach bleibt der Zustand, bis man tippt)
+      b = document.createElement('button'); b.type = 'button'; b.className = 'secf-b'; head.append(b);
+      p.classList.add('secf'); p.classList.toggle('shut', !(keep && p.contains(keep)) && (key in m ? !m[key] : i > 0)); folded ||= p.classList.contains('shut');
+    }
+    p.dataset.fk = key;
+    const open = !p.classList.contains('shut'), lab = (h.textContent || '').replace(/\s+/g, ' ').trim();
+    if (b.getAttribute('aria-expanded') !== String(open)) b.setAttribute('aria-expanded', String(open));
+    if (b.getAttribute('aria-label') !== lab) b.setAttribute('aria-label', lab);
+  });
+  // Sprung aus einer anderen Ansicht (a[data-jump]): Ziel bleibt offen; klappen Abschnitte darüber erst jetzt zu, wieder hinscrollen
+  if (keep && ps.some(p => p.contains(keep))) { delete keep.dataset.keepOpen; if (folded) keep.scrollIntoView({ block: 'start' }); }
+  if (!all) { all = document.createElement('button'); all.type = 'button'; all.className = 'chip secf-all'; const l = toc.querySelector('.toc-l'); if (l) l.after(all); else toc.prepend(all); }
+  const txt = t(ps.some(p => p.classList.contains('shut')) ? 'ux.foldAll' : 'ux.foldNone');
+  if (all.textContent !== txt) all.textContent = txt;
+}
+function setFold(/** @type {HTMLElement} */ p, /** @type {boolean} */ open) {
+  p.classList.toggle('shut', !open); p.querySelector(':scope > .panel-head > .secf-b')?.setAttribute('aria-expanded', String(open));
+  const v = p.closest('.view'); if (v && p.dataset.fk) { (fmem()[v.id] ||= {})[p.dataset.fk] = open ? 1 : 0; fsave(); }
+}
+// für Sprungleiste, Springen und Verweise: Abschnitt öffnen, bevor dorthin gescrollt wird
+export function unfold(/** @type {Element|null} */ el) { const p = /** @type {HTMLElement|null} */ (el?.closest('.panel.secf.shut') || null); if (p) { setFold(p, true); const v = /** @type {HTMLElement|null} */ (p.closest('.view')); if (v) secFold(v); } }
 
 // AC-1: Planungs-Auswahl der Disposition am Handy als eine Zeile wie der Filter („Voi · E-Scooter · Jetzt (Nachmittag) · Priorität mittel ⌄“),
 // aufklappbar; der Plan rechnet bei jeder Änderung selbst neu. Vorher standen Auswahl, Regler und Knopf rund 400 px zwischen Antwort und Karte.
@@ -152,9 +199,15 @@ export function bindHandy() {
   if (bound) return; bound = true;
   document.addEventListener('click', (e) => {
     const tgt = /** @type {HTMLElement|null} */ (e.target);
+    // AD-1: Kopf eines Abschnitts (Knopf oder freie Fläche, nicht Verweise und Bedienelemente darin) klappt auf und zu; „Alle aufklappen“
+    const fh = /** @type {HTMLElement|null} */ (tgt?.closest?.('.panel.secf > .panel-head') || null);
+    if (fh && (tgt?.closest('button.secf-b') || !tgt?.closest('a,button,input,select,textarea,label,summary,abbr,[role=button],[tabindex]:not([tabindex="-1"])'))) {
+      const p = /** @type {HTMLElement} */ (fh.parentElement); setFold(p, p.classList.contains('shut')); const v = /** @type {HTMLElement|null} */ (p.closest('.view')); if (v) secFold(v); return;
+    }
+    if (tgt?.closest?.('button.secf-all')) { const v = /** @type {HTMLElement|null} */ (tgt.closest('.view')); if (!v) return; const ps = foldPanels(v), open = ps.some(p => p.classList.contains('shut')); for (const p of ps) setFold(p, open); secFold(v); return; }
     if (tgt?.closest?.('#secm-b')) { secOpen(!!document.getElementById('secm-l')?.hidden); return; } // AA-3: Abschnittsmenü
     const sb = /** @type {HTMLElement|null} */ (tgt?.closest?.('#secm-l [data-sec]'));
-    if (sb) { secOpen(false); const box = document.getElementById(sb.dataset.sec || ''); if (box) { box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); const h = box.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } return; }
+    if (sb) { secOpen(false); const box = document.getElementById(sb.dataset.sec || ''); if (box) { box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); const h = box.matches('h2') ? box : box.querySelector('h2'); if (h instanceof HTMLElement) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } return; }
     if (!tgt?.closest?.('#secm')) secOpen(false);
     const nl = tgt?.closest?.('#nav a'); // Z-1: Tipp auf den Bereich, in dessen Startansicht man schon ist, führt nach oben
     if (nl && nl.getAttribute('href') === location.hash && scrollY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
@@ -171,6 +224,7 @@ export function bindHandy() {
     c.textContent = cut ? t('ux.rowsAll', { n: fmt(n) }) : t('ux.rowsLess'); c.setAttribute('aria-expanded', String(!cut));
     if (cut) w.scrollIntoView({ block: 'nearest' });
   });
+  matchMedia('(max-width:640px)').addEventListener('change', () => { const v = /** @type {HTMLElement|null} */ (document.querySelector('.view.active')); if (v) pass(v); }); // gedreht oder Fenster verbreitert
   document.addEventListener('input', (e) => { const v = /** @type {HTMLElement|null} */ (/** @type {HTMLElement} */ (e.target)?.closest?.('#view-ops')); if (v && phone()) opsFold(v); }); // AC-1: Zeile folgt der Auswahl
   document.addEventListener('keydown', (e) => { // AA-3: Abschnittsmenü mit Pfeiltasten, Esc schließt und gibt den Fokus an den Knopf zurück
     const l = document.getElementById('secm-l'); if (!l || l.hidden) return;

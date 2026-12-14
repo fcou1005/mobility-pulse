@@ -58,6 +58,8 @@ export default {
   "ux.rowsLess": "Show fewer rows",
   "ux.colsAll": "Show all {n} columns",
   "ux.colsLess": "Show fewer columns",
+  "ux.foldAll": "Expand all",
+  "ux.foldNone": "Collapse all",
   "pal.title": "Jump to",
   "pal.ph": "View, section, municipality or action …",
   "pal.sections": "Section",

@@ -126,7 +126,7 @@ details.fv-data{margin-top:var(--s3)}details.fv-data summary{cursor:pointer;font
 .fv-verdict-in.ok i{background:var(--ok)}.fv-verdict-in.near i{background:var(--warn)}.fv-verdict-in.bad i{background:var(--bad)}
 .fv-j{display:inline-block;padding:0 9px;border-radius:999px;font-size:.75rem;line-height:21px;font-weight:600;white-space:nowrap;border:1px solid var(--line-2);color:var(--fg-2)}
 .fv-j.better{color:var(--ok);border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
-.fv-j.worse{color:var(--bad);border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.fv-j.worse{color:color-mix(in srgb,var(--bad) 82%,var(--fg));border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
 .fv-tbl td .lv{display:block;font-weight:500;color:var(--fg)}.fv-tbl td .lvs{display:block;font-size:.75rem;line-height:1.35;color:var(--muted);white-space:normal}
 .fv-dl{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3);font-size:.75rem;color:var(--fg-2)}
 .fv-curve svg{display:block;width:100%;height:auto;max-width:1100px}

@@ -24,8 +24,8 @@ function items(/** @type {string} */ raw) {
     add({ kind: 'view', label: `${g.label} › ${l}`, hint: v === currentView ? t('pal.here') : '', run: () => { location.hash = `#${v}`; } }, `${l} ${g.label} ${v}`, q ? 0 : (v === currentView ? -1 : g.id === mine ? 1 : 0));
   }
   for (const b of document.querySelectorAll(`#view-${currentView} > .toc [data-toc]`)) {
-    const id = /** @type {HTMLElement} */ (b).dataset.toc || '', l = b.textContent || '';
-    add({ kind: 'sec', label: l, hint: t('pal.sections'), run: () => { const box = document.getElementById(id); box?.scrollIntoView({ block: 'start' }); const h = box?.querySelector('h2'); if (h) { /** @type {HTMLElement} */ (h).tabIndex = -1; /** @type {HTMLElement} */ (h).focus({ preventScroll: true }); } } }, l, q ? 0.2 : 2);
+    const l = b.textContent || ''; // AD-1: wie ein Tipp auf die Sprungleiste (öffnet am Telefon den zugeklappten Abschnitt)
+    add({ kind: 'sec', label: l, hint: t('pal.sections'), run: () => { /** @type {HTMLElement} */ (b).click(); } }, l, q ? 0.2 : 2);
   }
   const sel = /** @type {HTMLSelectElement|null} */ ($('#sel-scope'));
   if (sel && q.length >= 2) {

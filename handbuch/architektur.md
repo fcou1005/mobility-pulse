@@ -78,7 +78,7 @@ Gemeinsame Bausteine der Oberfläche: `web/answer.js` (Antwort-Komponente), `web
 Die nachgeladenen Ansichten sind ebenso geteilt: `web/ops.js` (Disposition), `web/report.js` (Bericht) und `web/forecast.js` (Prognose) sind
 Fassaden mit `export *` aus `ops-data|plan|extra.js`, `report-core|maps|watch|avail|more.js` und `forecast-data|parts|view.js`. Erst bei
 Bedarf geladen: `web/ops-method.js` (Klappe „Methode“ der Disposition, Bereich `opsm`), `web/palette.js` (Suche, Bereich `pal`) und
-`web/app-tidy.js`, `web/app-touch.js` (Aufräumen nach dem Zeichnen, Fingerbedienung). Das
+`web/app-tidy.js` (Aufräumen nach dem Zeichnen, am Handy auch zuklappbare Abschnitte) und `web/app-touch.js` (Fingerbedienung). Das
 Wörterbuch `web/i18n-dict.js` fügt `web/i18n-de-1…7.js` und `web/i18n-en-1…7.js` in der ursprünglichen Reihenfolge zusammen.
 
 ## Rechenkerne in `lib/`

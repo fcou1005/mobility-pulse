@@ -193,6 +193,25 @@ try {
     if (after[0] !== 'all' || /[?&](type|op)=/.test(after[1])) fail(`Disposition → Übersicht: Filter ${after[0]}, Adresse ${after[1]} (in der Disposition ${inOps})`);
     else console.log(`✓ Disposition → Übersicht: Filter bleibt „alle Arten“ (Disposition ${inOps})`);
   }
+  // AD-1/AD-2 (15.12.2026): lange Ansichten am Handy – erster Abschnitt offen, Rest zu; Sprungleiste öffnet ihr Ziel; „Alle aufklappen“
+  // und zurück; Zustand gemerkt. Bericht und Quellen ohne seitliches Verschieben.
+  if (!ONLY) {
+    const o = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 390, height: 844 }, hash: 'prognose' });
+    await settledText(o.page, 'prognose'); await o.page.waitForFunction(() => document.querySelector('#view-prognose .secf-all'), null, { timeout: 8000 }).catch(() => null);
+    const r = /** @type {any} */ (await o.page.evaluate(async () => {
+      const v = /** @type {HTMLElement} */ (document.getElementById('view-prognose')), ps = [...v.querySelectorAll('.panel.secf')], st = () => ps.map(p => (p.classList.contains('shut') ? 0 : 1)).join('');
+      const all = /** @type {HTMLElement|null} */ (v.querySelector('.secf-all')), out = { n: ps.length, start: st(), chip: false, all: '', allTxt: '', none: '', mem: '' };
+      const chip = /** @type {HTMLElement|undefined} */ (v.querySelectorAll('.toc [data-toc]')[3]);
+      if (chip) { chip.click(); await new Promise((ok) => setTimeout(ok, 300)); out.chip = !document.getElementById(chip.dataset.toc || '')?.closest('.panel')?.classList.contains('shut'); }
+      all?.click(); out.all = st(); out.allTxt = all?.textContent || ''; all?.click(); out.none = st(); out.mem = localStorage.getItem('mp-fold') || '';
+      return out;
+    }));
+    const wide = {}; for (const v of ['bericht', 'sources']) { await o.page.evaluate((x) => { location.hash = x; }, v); await settledText(o.page, v); await o.page.waitForTimeout(800); wide[v] = await o.page.evaluate(() => document.documentElement.scrollWidth); }
+    await o.close();
+    const n = r.n, ok = n >= 4 && r.start === `1${'0'.repeat(n - 1)}` && r.chip && r.all === '1'.repeat(n) && r.allTxt === 'Alle zuklappen' && r.none === '0'.repeat(n) && /view-prognose/.test(r.mem) && wide.bericht <= 390 && wide.sources <= 390;
+    if (!ok) fail(`Abschnitte am Handy: ${JSON.stringify({ ...r, mem: r.mem.slice(0, 80), wide })}`);
+    else console.log(`✓ Abschnitte am Handy: Prognose ${n} Abschnitte, erster offen, Sprungleiste öffnet, alle auf/zu, gemerkt; Bericht und Quellen ${wide.bericht}/${wide.sources} px breit`);
+  }
   // S5.5: Kommunal-Bericht im Druck – Antwort und Kennzahlen vorn, der Kern endet nach höchstens zwei A4-Seiten (Inhalt 186 × 269 mm), Anhang danach
   if (!ONLY) {
     const o = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 703, height: 1016 }, hash: 'bericht' });
