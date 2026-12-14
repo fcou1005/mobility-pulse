@@ -101,6 +101,9 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     `pal`, erst beim ersten Öffnen geladen).
   - Fließtext ist ab 821 px auf 110 Zeichen je Zeile begrenzt; Tabellen, Kacheln und Antwortkarten bleiben breit. Ab 2000 px wächst der Inhalt bis
     1760 px statt bis 1440 px.
+  - Tab in die Kopf- oder Seitenleiste schob die Seite jedes Mal um eine halbe Bildschirmhöhe nach oben (`scroll-padding-top` am Dokument galt
+    auch für die klebenden Leisten). Der Abstand unter der Kopfleiste hängt jetzt als `scroll-margin-top` nur am Inhalt: Sprünge und Fokus im
+    Inhalt landen weiter knapp unter der Kopfleiste, die Leisten selbst verschieben nichts mehr.
 
   Bis 640 px bleibt alles wie in Runde X bis Z; Suche und Abschnittsmenü erscheinen am Handy nicht, dort führt die untere Leiste. Für das
   Budget der Disposition entfielen 14 weitere ungenutzte Wörterbuch-Schlüssel.

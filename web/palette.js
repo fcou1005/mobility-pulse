@@ -56,12 +56,12 @@ function draw() {
 }
 function close(/** @type {boolean} */ restore = true) {
   if (!box) return; box.remove(); box = null;
-  if (restore) back?.focus?.();
+  if (restore) back?.focus?.({ preventScroll: true }); // Fokus zurück, ohne die Seite zu verschieben
 }
 function run(/** @type {number} */ i) { const it = list[i]; if (!it) return; close(it.kind !== 'sec'); it.run(); }
 
 export async function openPalette() {
-  if (box) { /** @type {HTMLElement} */ (box.querySelector('#pal-q')).focus(); return; }
+  if (box) { /** @type {HTMLElement} */ (box.querySelector('#pal-q')).focus({ preventScroll: true }); return; }
   await ensureI18n(['pal']);
   back = /** @type {HTMLElement|null} */ (document.activeElement); sel = 0;
   box = document.createElement('div'); box.id = 'pal'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', t('pal.title'));
@@ -77,5 +77,5 @@ export async function openPalette() {
   });
   box.addEventListener('mousedown', (e) => { if (e.target === box) { e.preventDefault(); close(); } });
   box.addEventListener('click', (e) => { const li = /** @type {HTMLElement|null} */ (/** @type {HTMLElement} */ (e.target).closest('[data-i]')); if (li) run(+(li.dataset.i || 0)); });
-  draw(); q.focus();
+  draw(); q.focus({ preventScroll: true });
 }

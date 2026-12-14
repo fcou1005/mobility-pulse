@@ -176,7 +176,7 @@ export function exportCsv() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `mobility-pulse_${state.scope}_${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-// Seitenweite Ergänzungen: Rahmenschutz, Hinweisband für abweichenden Datenstand, Höhe der Kopfleiste für scroll-padding,
+// Seitenweite Ergänzungen: Rahmenschutz, Hinweisband für abweichenden Datenstand, Höhe der Kopfleiste für scroll-margin,
 // Leaflet-Bedienelemente in der Sprache der Seite (alle Karten, auch die der Module), Schriftausgleich für Diagramme mit festem viewBox
 export function relabelLeaflet(root = document) {
   for (const [sel, key] of [['.leaflet-control-zoom-in', 'common.zoomIn'], ['.leaflet-control-zoom-out', 'common.zoomOut']]) for (const a of root.querySelectorAll(sel)) { a.title = t(key); a.setAttribute('aria-label', t(key)); }

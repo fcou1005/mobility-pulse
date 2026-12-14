@@ -108,7 +108,7 @@ function secFit(/** @type {HTMLElement} */ box) {
 function secOpen(/** @type {boolean} */ on) {
   const b = document.getElementById('secm-b'), l = document.getElementById('secm-l'); if (!b || !l || l.hidden === !on) return;
   l.hidden = !on; b.setAttribute('aria-expanded', String(on));
-  if (on) /** @type {HTMLElement|null} */ (l.querySelector('[aria-current]') || l.querySelector('button'))?.focus();
+  if (on) /** @type {HTMLElement|null} */ (l.querySelector('[aria-current]') || l.querySelector('button'))?.focus({ preventScroll: true }); // Kopfleiste klebt: Fokus dort soll die Seite nie verschieben
 }
 
 let bound = false;
@@ -133,9 +133,9 @@ export function bindHandy() {
   });
   document.addEventListener('keydown', (e) => { // AA-3: Abschnittsmenü mit Pfeiltasten, Esc schließt und gibt den Fokus an den Knopf zurück
     const l = document.getElementById('secm-l'); if (!l || l.hidden) return;
-    if (e.key === 'Escape') { secOpen(false); document.getElementById('secm-b')?.focus(); return; }
+    if (e.key === 'Escape') { secOpen(false); document.getElementById('secm-b')?.focus({ preventScroll: true }); return; }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     const bs = [...l.querySelectorAll('button')], i = bs.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement)); if (i < 0) return;
-    e.preventDefault(); bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus();
+    e.preventDefault(); bs[(i + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length].focus({ preventScroll: true });
   });
 }
