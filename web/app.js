@@ -294,7 +294,8 @@ export function enhanceUi() {
 }
 // AE-1/AE-2: zuletzt gewählte Gebiete im Browser (mp-scope = letztes, mp-recent = bis zu 6 ohne „Deutschlandweit“); nur eigene Wahl, nicht Links
 export const recentScopes = () => { try { const r = JSON.parse(localStorage.getItem('mp-recent') || '[]'); return Array.isArray(r) ? r.filter(v => typeof v === 'string') : []; } catch { return []; } };
-function rememberScope(/** @type {string} */ v) { try { localStorage.setItem('mp-scope', v); if (v !== 'DE') localStorage.setItem('mp-recent', JSON.stringify([v, ...recentScopes().filter(x => x !== v)].slice(0, 6))); } catch { /* privat/voll */ } }
+// Gebiet aus einem Link kommt nur in die Schnellwahl, nicht als Start (ein geteilter Link soll den nächsten Start nicht bestimmen)
+function rememberScope(/** @type {string} */ v, start = true) { try { if (start) localStorage.setItem('mp-scope', v); if (v !== 'DE') localStorage.setItem('mp-recent', JSON.stringify([v, ...recentScopes().filter(x => x !== v)].slice(0, 6))); } catch { /* privat/voll */ } }
 // Schnellwahl oben in der Gebietsliste: „In meiner Nähe“ (nur mit Standortdienst) und die zuletzt gewählten Gebiete
 function scopeTop() {
   const items = /** @type {any[]} */ (navigator.geolocation && window.isSecureContext !== false ? [{ action: nearMe, text: t('ux.nearMe'), hint: t('ux.nearHint'), cls: 'combo-near' }] : []);
@@ -351,10 +352,12 @@ export async function init() {
   populateScope();
   let deep = applyUrlParams(); // Deep-Link: Gebiet, Anbieter, Fahrzeugart aus der URL
   // AE-1: ohne Gebiet im Link das zuletzt selbst gewählte Gebiet; Links und eingebettete Seiten behalten ihr Gebiet
-  if (!QS.has('scope') && !QS.has('ags') && !QS.has('embed')) try {
-    const v = localStorage.getItem('mp-scope'), sel = /** @type {HTMLSelectElement} */ ($('#sel-scope'));
-    if (v && v !== state.scope && [...sel.options].some(o => o.value === v && !o.disabled)) { state.scope = v; sel.value = v; populateOperators(); deep = v !== 'DE'; }
-  } catch { /* ohne Speicher: Deutschlandweit */ }
+  if (!QS.has('scope') && !QS.has('ags') && !QS.has('embed')) {
+    try {
+      const v = localStorage.getItem('mp-scope'), sel = /** @type {HTMLSelectElement} */ ($('#sel-scope'));
+      if (v && v !== state.scope && [...sel.options].some(o => o.value === v && !o.disabled)) { state.scope = v; sel.value = v; populateOperators(); deep = v !== 'DE'; }
+    } catch { /* ohne Speicher: Deutschlandweit */ }
+  } else if (deep && !QS.has('embed')) rememberScope(state.scope, false); // Gebiet aus dem Link: nur Schnellwahl
   bindTableCsv(); bindGlossTips(); renderAll(); syncUrl();
   firstVisit(); bindStartPick(); // S4.8, AB-2: einmal fragen, wofür die Seite genutzt wird – erst wenn die erste Antwort steht
   import('./app-land.js').then(m => m.initLand({ CFG, state, getJson, populateScope, esc })).catch(() => { /* Länderliste fehlt: Auswahl zeigt nur das aktuelle Land */ });

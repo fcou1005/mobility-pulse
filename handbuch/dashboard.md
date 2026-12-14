@@ -157,7 +157,7 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 - **Schneller zum eigenen Gebiet, 15.12.2026 (Runde AE):** Die Bedienwege am iPhone live geprüft (Gebiet wählen, Suchen, Karte). Das
   Gebietsfeld ist schon ein Suchfeld („tüb“ → Tübingen); umständlich waren der Weg dorthin bei jedem Start und die Lage auf der Karte:
   - Ohne Gebiet im Link startet die Seite im zuletzt selbst gewählten Gebiet (`mp-scope`). Links und eingebettete Seiten behalten ihr
-    Gebiet, gemerkt wird nur die eigene Wahl.
+    Gebiet; das Gebiet aus einem Link kommt nur in die Schnellwahl, nicht als Start.
   - Schnellwahl oben in der Gebietsliste (`searchable(sel, { top })` in `web/combo.js`): „In meiner Nähe“ und bis zu fünf zuletzt gewählte
     Gebiete (`mp-recent`). Die Suche (Strg K) zeigt dieselben Gebiete ohne Eingabe oben.
   - „In meiner Nähe“ fragt den Standort im Browser ab und wählt den nächsten Ortsmittelpunkt (`municipalities[].c` aus `latest.json`) unter

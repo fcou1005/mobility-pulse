@@ -213,7 +213,8 @@ try {
     else console.log(`✓ Abschnitte am Handy: Prognose ${n} Abschnitte, erster offen, Sprungleiste öffnet, alle auf/zu, gemerkt; Bericht und Quellen ${wide.bericht}/${wide.sources} px breit`);
   }
   // AE (15.12.2026): Gebiet schneller wählen – Schnellwahl oben in der Gebietsliste („In meiner Nähe“, zuletzt gewählt), „Fertig“ unter dem
-  // Filter am Handy, „Mein Standort“ auf der Karte, Start ohne Gebiet im Link im zuletzt gewählten Gebiet
+  // Filter am Handy, „Mein Standort“ auf der Karte, Start ohne Gebiet im Link im zuletzt gewählten Gebiet (das Gebiet aus dem Link,
+  // Stuttgart, steht nur in der Schnellwahl)
   if (!ONLY) {
     const o = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 390, height: 844 }, hash: 'live' });
     await o.context.grantPermissions(['geolocation']); await o.context.setGeolocation({ latitude: 48.5216, longitude: 9.0576 }); // Tübingen
@@ -232,7 +233,7 @@ try {
     await o.page.goto(`http://127.0.0.1:${PORT}/?data=/d/#live`, { waitUntil: 'load' }); await settledText(o.page, 'live');
     const back = await o.page.evaluate(() => new URLSearchParams(location.search).get('scope'));
     await o.close();
-    const ok = /In meiner Nähe/.test(r.top[0] || '') && r.scope === '08416041' && r.stored[0] === '08416041' && r.stored[1] === '["08416041"]' && r.closed && r.dots === 2 && back === '08416041';
+    const ok = /In meiner Nähe/.test(r.top[0] || '') && r.scope === '08416041' && r.stored[0] === '08416041' && r.stored[1] === '["08416041","08111000"]' && r.closed && r.dots === 2 && back === '08416041';
     if (!ok) fail(`Gebiet schneller wählen: ${JSON.stringify({ ...r, back })}`);
     else console.log('✓ Gebiet schneller wählen: In meiner Nähe → Tübingen, gemerkt, Fertig klappt zu, Mein Standort auf der Karte, Start ohne Gebiet in Tübingen');
   }
