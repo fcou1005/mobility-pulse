@@ -391,10 +391,30 @@ button.tbl-cut{display:none}
   :is(.cmp-tog,.fl-tog,.fv-tog,.sp-tog,.ops-gkind) button,.toc button.chip,.ct-tbl-btn,.more-rows{min-height:40px!important}
   .fv-pill button{width:32px!important;height:32px!important}
   input[type=radio]{width:20px;height:20px}
+  /* Z-3: Safari zoomt beim Tippen in Felder unter 16 px hinein – Felder darum mit 1rem (16 px) */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea{font-size:1rem!important}
+  /* Z-4: Infos aus title per Tippen (app-touch.js); cursor:pointer, damit Safari den Tipp überhaupt meldet */
+  main [title]:not(a,button,input,select,textarea,abbr){cursor:pointer}
 }
+/* Z-2: Hinweis auf Karten bei Fingerbedienung (app-touch.js touchGate) */
+.mk-touch{position:absolute;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--s4);pointer-events:none;background:rgba(0,0,0,.4);color:#fff;font-size:1rem;font-weight:600;text-align:center;opacity:0;transition:opacity .2s}
+.mk-touch.on{opacity:1}
+/* Z-1: Hauptbereiche am Telefon als Leiste am unteren Rand – mit dem Daumen erreichbar, auch tief in einer langen Ansicht */
+nav#nav .ni{display:none}
+@media (max-width:640px){
+  nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:50;flex:none;flex-direction:row;overflow:visible;gap:0;margin:0;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--panel);border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -6px 18px rgba(15,23,42,.07)}
+  nav#nav a{flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:6px 2px 4px;margin:0;border-bottom:0;border-top:2px solid transparent;border-radius:0;font-size:.75rem;line-height:1.2;color:var(--fg-2)}
+  nav#nav a b{font-weight:500}
+  nav#nav a.active{border-top-color:var(--accent);color:var(--accent);background:none;box-shadow:none}
+  nav#nav a.active b{font-weight:600}
+  nav#nav .ni{display:block;width:22px;height:22px;flex:none}
+  main{padding-bottom:calc(64px + 58px + env(safe-area-inset-bottom,0px))}
+  .to-top{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:820px){aside{padding-left:max(var(--s4),env(safe-area-inset-left,0px));padding-right:max(var(--s4),env(safe-area-inset-right,0px))}} /* Z-5: Notch im Querformat */
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}}
 /* Druck / Kundenmodus auf Papier: helles Schema, keine Bedienelemente, nichts abgeschnitten */
-#gloss-pop{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 16px));padding:var(--s2,8px) var(--s3,12px);border-radius:8px;background:var(--panel);color:var(--fg);border:1px solid var(--line-2);box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:.85rem;line-height:1.4}abbr[tabindex]{cursor:help;text-decoration:underline dotted}@media print{#gloss-pop{display:none}}
+#gloss-pop,#title-pop{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 16px));padding:var(--s2,8px) var(--s3,12px);border-radius:8px;background:var(--panel);color:var(--fg);border:1px solid var(--line-2);box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:.85rem;line-height:1.4}abbr[tabindex]{cursor:help;text-decoration:underline dotted}@media print{#gloss-pop,#title-pop{display:none}}
 @media print{.tbl-csv{display:none!important}
   :root,:root[data-theme]{--bg:#ffffff;--bg-2:#eaeef2;--panel:#ffffff;--panel-2:#f6f8fa;--line:#dbe2ea;--line-2:#c9d3de;--fg:#111820;--fg-2:#3b4855;--muted:#5f6b78;--accent:#0f766e;--accent-2:#0b5e58;--accent-ink:#ffffff;--ok:#1e7b38;--warn:#8f5d0f;--bad:#c93c3c;--info:#2b6fd6;--thumb:var(--panel);--shadow:none;--shadow-sm:none;color-scheme:light}
   aside,.filters,#notice,.seg,.toc,.to-top,#lang-switch,.leaflet-control-zoom,button,.toolbar,.chips,#ops-layers,.ops-form,details.ops-params>summary,.inline-form label,.inline-form input,.inline-form select,.skip,input.calib,.tools-m{display:none!important}
@@ -452,10 +472,10 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
   <a class="brand" href="#live"><span class="logo">⌁</span><span data-i18n="html.mobilityPulseSharingGermany"><b>Mobility Pulse</b><small>Sharing, Deutschland</small></span></a>
   <nav data-i18n-aria-label="html.mainSections" id="nav" aria-label="Hauptbereiche">
     <div data-i18n="html.sections" class="nav-h">Bereiche</div>
-    <a href="#live" data-group="heute"><span class="k">01</span><span data-i18n="html.navToday"><b>Heute</b><small>Bestand, Prognose und Auffälligkeiten jetzt</small></span></a>
-    <a href="#ops" data-group="planen"><span class="k">02</span><span data-i18n="html.navPlan"><b>Planen</b><small>Wohin Fahrzeuge gebracht werden sollten, Spots</small></span></a>
-    <a href="#usage" data-group="auswerten"><span class="k">03</span><span data-i18n="html.navAnalyse"><b>Auswerten</b><small>Nutzung, Städte, Anbieter und Kommunal-Bericht</small></span></a>
-    <a href="#sources" data-group="pruefen"><span class="k">04</span><span data-i18n="html.navCheck"><b>Prüfen</b><small>Quellen, Sammler, Grundlagen und Begriffe</small></span></a>
+    <a href="#live" data-group="heute"><span class="k">01</span><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span data-i18n="html.navToday"><b>Heute</b><small>Bestand, Prognose und Auffälligkeiten jetzt</small></span></a>
+    <a href="#ops" data-group="planen"><span class="k">02</span><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><span data-i18n="html.navPlan"><b>Planen</b><small>Wohin Fahrzeuge gebracht werden sollten, Spots</small></span></a>
+    <a href="#usage" data-group="auswerten"><span class="k">03</span><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span data-i18n="html.navAnalyse"><b>Auswerten</b><small>Nutzung, Städte, Anbieter und Kommunal-Bericht</small></span></a>
+    <a href="#sources" data-group="pruefen"><span class="k">04</span><svg class="ni" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.2 19 6v5.2c0 4.4-3 8.2-7 9.6-4-1.4-7-5.2-7-9.6V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><span data-i18n="html.navCheck"><b>Prüfen</b><small>Quellen, Sammler, Grundlagen und Begriffe</small></span></a>
   </nav>
   <div class="side-foot">
     <div data-i18n="html.openDataCheckedAndMergedNo">Offene Daten, geprüft und zusammengeführt. Kein Anbieterzugang, keine Fahrzeugwege.</div>
@@ -767,6 +787,6 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mxmi0q6p"></script>
+<script type="module" src="app.js?v=mxmkd81d"></script>
 </body>
 </html>

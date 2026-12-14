@@ -71,6 +71,21 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   Ergebnis (Fixture Stuttgart): 12 % kürzer insgesamt, Disposition −25 %, Grundlagen −23 %, Marktindex −31 %, Vergleich −48 %. Spot-Abgleich
   und Ausschreibungen sind länger, weil die Karten alles zeigen, was vorher seitlich verborgen war. axe am Handy: 0 Verstöße in den geänderten
   Ansichten.
+- **Telefon, dritter Rundgang 14.12.2026 (Runde Z):** Diesmal ging es um die Bedienung mit dem Finger, nicht nur um die Darstellung.
+  - Bis 640 px Breite stehen die vier Hauptbereiche als Leiste am unteren Rand, mit Symbol und Namen (`nav#nav`, 56 px hoch, mit Abstand zur
+    Home-Leiste). Vorher lagen sie oben und waren tief in einer langen Ansicht (ÖPNV rund 14.000 px) nur über „nach oben“ erreichbar. Der Kopf
+    ist dadurch rund 55 px niedriger. Ein Tipp auf den Bereich, dessen Startansicht schon offen ist, führt an den Anfang.
+  - Karten fangen das Scrollen nicht mehr ab. Bei Fingerbedienung scrollt ein Finger die Seite, zwei Finger verschieben und zoomen die Karte.
+    Wischt ein Finger über die Karte, erscheint „Karte mit zwei Fingern verschieben“ (`touchGate` in `web/app-touch.js`, für jede Leaflet-Karte
+    über `L.Map.addInitHook`). Tippen auf Marker und Zellen wirkt wie bisher. Der Fahrermodus lädt das Modul nicht und bleibt bei einem Finger.
+  - Eingabefelder und Auswahllisten haben bei Fingerbedienung 16 px Schrift. Darunter zoomt Safari beim Antippen in die Seite.
+  - Was am Rechner beim Drüberfahren erscheint (`title`), zeigt bei Fingerbedienung ein Tippen als kleine Erklärung (`bindTouchTips`), z. B. die
+    Aufschlüsselung hinter „Datenlage gut · 10/11 Quellen“. Das gilt nur für Elemente, die selbst nichts tun; Begriffe (`abbr`) behalten ihre
+    eigene Erklärung.
+  - Im Querformat hält der Kopf Abstand zur Kamera-Aussparung (`safe-area-inset-left/right`).
+
+  `web/app-touch.js` lädt `app.js` nur bei Fingerbedienung nach. Damit die Disposition im Budget von 270 KB bleibt, entfielen 21 Wörterbuch-Schlüssel,
+  die kein Code mehr benutzt (u. a. `app.methodFactorKOfficialTrips`, `html.forecastNav`).
 
 ## Sprache
 

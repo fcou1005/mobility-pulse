@@ -62,7 +62,6 @@ export default {
   "fv.segVerlauf": "Timeline",
   "fv.segSpots": "Spots",
   "fv.segBasis": "Basis & checks",
-  "html.forecastNav": "<b>Forecast</b><small>What to expect today and tomorrow, and how well it holds</small>",
   "html.forecastSpotsHero": "Rate spots",
   "html.forecastSpotsHeroSub": "Importance, target, actual and shortfall of the known deploy and parking spots of a municipality – computed with the operator's forecast instead of only the last measurement.",
   "html.forecastBasisHero": "Basis & checks",

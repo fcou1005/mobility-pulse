@@ -65,7 +65,6 @@ export default {
   "fv.segVerlauf": "Verlauf",
   "fv.segSpots": "Spots",
   "fv.segBasis": "Grundlagen & Kontrolle",
-  "html.forecastNav": "<b>Prognose</b><small>Was heute und morgen erwartet wird – und wie gut das stimmt</small>",
   "html.forecastSpotsHero": "Spots bewerten",
   "html.forecastSpotsHeroSub": "Wichtigkeit, Soll, Ist und Fehlbestand der bekannten Deploy- und Parkspots einer Gemeinde – gerechnet mit der Prognose des Anbieters statt nur mit der letzten Messung.",
   "html.forecastBasisHero": "Grundlagen & Kontrolle",

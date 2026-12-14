@@ -292,6 +292,12 @@ export async function init() {
   applyStatic(); renderLangSwitch(); bindLangSwitch(); onLang(onLanguage); renderLangHint();
   if (QS.get('kunde') === '1') { document.body.classList.add('mode-client'); $('#btn-client').setAttribute('aria-pressed', 'true'); $('#btn-share').textContent = t('app.copyClientLink'); }
   if (DEMO) document.body.classList.add('mode-demo');
+  // Z-2, Z-4: Fingerbedienung – Karten mit zwei Fingern, Infos (title) per Tippen; Modul nur dann nachladen (app-touch.js)
+  if (matchMedia('(pointer:coarse)').matches) {
+    const T = () => import('./app-touch.js');
+    /** @type {any} */ (window).L?.Map?.addInitHook(function () { const m = this; T().then(x => x.touchGate(m)).catch(() => {}); });
+    T().then(x => x.bindTouchTips()).catch(() => {});
+  }
   initMap(); bind(); enhanceUi();
   // Disposition (web/ops.js) wird erst beim ersten Öffnen geladen und dann mit opsCtx() eingerichtet (S3.4)
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); }); // Glossar-Tooltips aus einer Quelle
