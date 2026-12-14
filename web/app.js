@@ -12,8 +12,9 @@ import { ENERGY, energyOfOp, renderHistory } from './app-energy.js';
 import { renderSignals, resetSignalData, setSigFilter } from './app-signals.js';
 import { renderEcon, renderUsage, renderUsageChart, setCalibMode } from './app-usage.js';
 import { renderCalibPanel, setCalib } from './app-calib.js';
-import { firstVisit } from './app-terms.js';
+import { bindStartPick, firstVisit } from './app-terms.js';
 import { searchable } from './combo.js';
+import { CHROME } from './tokens.js';
 
 // ---------- Steuerung ----------
 export function populateScope() {
@@ -157,7 +158,7 @@ export function bind() {
   $('#btn-supply').addEventListener('click', () => SRCM().then(m => m.checkSupply()));
   $('#btn-supply-map').addEventListener('click', () => SRCM().then(m => { m.renderSupplyLayer(); location.hash = '#live'; }));
   $('#btn-csv').addEventListener('click', exportCsv);
-  $('#btn-theme').addEventListener('click', () => { const cur = document.documentElement.dataset.theme; const next = cur === 'light' ? 'dark' : cur === 'dark' ? '' : 'light'; if (next) document.documentElement.dataset.theme = next; else delete document.documentElement.dataset.theme; try { localStorage.setItem('mp-theme', next); } catch {} if (dataReady) renderAll(); });
+  $('#btn-theme').addEventListener('click', () => { const cur = document.documentElement.dataset.theme; const next = cur === 'light' ? 'dark' : cur === 'dark' ? '' : 'light'; if (next) document.documentElement.dataset.theme = next; else delete document.documentElement.dataset.theme; try { localStorage.setItem('mp-theme', next); } catch {} themeColor(); if (dataReady) renderAll(); });
   // Anbieter- und Ebenenfarben haben je Thema eigene Stufen: bei Themenwechsel (Knopf oder System) neu zeichnen
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (dataReady && !document.documentElement.dataset.theme) renderAll(); });
   document.addEventListener('click', (e) => { const a = e.target.closest('.pick-muni'); if (!a) return; e.preventDefault(); $('#sel-scope').value = a.dataset.ags; $('#sel-scope').dispatchEvent(new Event('change')); location.hash = '#live'; window.scrollTo({ top: 0 }); });
@@ -275,7 +276,7 @@ export function enhanceUi() {
   const placeTools = () => {
     const mob = mq.matches, side = $('#side-tools'), menu = $('#tools-m-body');
     if (!side || !menu) return;
-    for (const id of ['stand-pill', 'btn-share', 'btn-client', 'lang-switch', 'btn-theme']) { const el = $(`#${id}`); if (el) (mob ? menu : side).appendChild(el); }
+    for (const id of ['stand-pill', 'btn-share', 'btn-client', 'lang-switch', 'btn-theme', 'start-pick']) { const el = $(`#${id}`); if (el) (mob ? menu : side).appendChild(el); }
     // Telefon: „Live abrufen“ und „⋯“ sitzen neben der Marke (spart die eigene Zeile unter den Segmenten), am Desktop wieder in der Kopfleiste
     const brand = $('aside .brand'), live = $('#btn-live'), tm = $('#tools-m'), stand = $('.stand');
     if (brand && live && tm && stand) { if (mob) brand.after(live, tm); else stand.append(live, tm); }
@@ -294,8 +295,14 @@ export function renderFilterSum() {
   b.textContent = parts.join(' · '); // X-7: kurz, damit die Zeile am Handy einzeilig bleibt
   b.hidden = !parts.length; // Ansicht ohne Filter (#status): keine leere Zusammenfassung
 }
+// AB-5: Farbe der Browserleiste (meta theme-color) wie der Kopf; ohne eigene Wahl folgt sie dem System (media in index.html)
+function themeColor() {
+  const th = document.documentElement.dataset.theme;
+  for (const m of /** @type {NodeListOf<HTMLMetaElement>} */ (document.querySelectorAll('meta[name="theme-color"]'))) m.content = th === 'dark' || th === 'light' ? CHROME[th] : (/dark/.test(m.media) ? CHROME.dark : CHROME.light);
+}
 export async function init() {
   try { const tq = localStorage.getItem('mp-theme'); if (tq) document.documentElement.dataset.theme = tq; } catch {}
+  themeColor();
   applyStatic(); renderLangSwitch(); bindLangSwitch(); onLang(onLanguage); renderLangHint();
   if (QS.get('kunde') === '1') { document.body.classList.add('mode-client'); $('#btn-client').setAttribute('aria-pressed', 'true'); $('#btn-share').textContent = t('app.copyClientLink'); }
   if (DEMO) document.body.classList.add('mode-demo');
@@ -310,12 +317,12 @@ export async function init() {
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); }); // Glossar-Tooltips aus einer Quelle
   // Platzhalter-Kacheln in der späteren Anzahl: die Seite springt nicht, wenn die Zahlen kommen (CLS)
   for (const [id, n] of [['#live-tiles', 5], ['#lab-tiles', 4], ['#usage-tiles', 5], ['#econ-tiles', 5], ['#cov-tiles', isClient() ? 3 : 4], ['#src-tiles', 4]]) { const el = $(id); if (el && !el.children.length) el.innerHTML = '<div class="tile skel" aria-hidden="true"><div class="l">&nbsp;</div><div class="v">–</div><div class="s">&nbsp;</div></div>'.repeat(n); }
-  firstVisit(); // S4.8: einmal fragen, wofür die Seite genutzt wird
   setView(location.hash.slice(1) || (QS.has('embed') ? 'stadt' : ROLE_START[roleOf()]) || 'live'); // S5.6: ohne Ansicht im Link die Startansicht der Rolle
   await loadBase(currentView);
   populateScope();
   const deep = applyUrlParams(); // Deep-Link: Gebiet, Anbieter, Fahrzeugart aus der URL
   bindTableCsv(); bindGlossTips(); renderAll(); syncUrl();
+  firstVisit(); bindStartPick(); // S4.8, AB-2: einmal fragen, wofür die Seite genutzt wird – erst wenn die erste Antwort steht
   import('./app-land.js').then(m => m.initLand({ CFG, state, getJson, populateScope, esc })).catch(() => { /* Länderliste fehlt: Auswahl zeigt nur das aktuelle Land */ });
   if (deep) autoLive();
   if (DEMO) return; // Demo-Stand: kein Nachladen

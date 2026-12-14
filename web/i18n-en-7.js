@@ -293,7 +293,7 @@ export default {
   "ux.failedFiles": "Files that could not be loaded in this session:",
   "ux.missing404": "missing",
   "ux.firstQ": "What do you use Mobility Pulse for?",
-  "ux.firstSub": "Your choice decides which view appears first next time; you can change it any time via the menu.",
+  "ux.firstSub": "The page then opens straight in the matching view. You can change this any time under “Open with”.",
   "ux.role.stadt": "For a city or municipality",
   "ux.role.betrieb": "For running a fleet",
   "ux.role.analyse": "For analysis and the market view",

@@ -296,7 +296,7 @@ export default {
   "ux.failedFiles": "Nicht ladbare Dateien in dieser Sitzung:",
   "ux.missing404": "fehlt",
   "ux.firstQ": "Wofür nutzen Sie Mobility Pulse?",
-  "ux.firstSub": "Die Wahl legt fest, welche Ansicht beim nächsten Öffnen zuerst erscheint; ändern lässt sie sich jederzeit über das Menü.",
+  "ux.firstSub": "Die Seite öffnet dann gleich mit der passenden Ansicht. Ändern lässt sich das jederzeit unter „Beim Öffnen“.",
   "ux.role.stadt": "Für eine Stadt oder Gemeinde",
   "ux.role.betrieb": "Für den Betrieb einer Flotte",
   "ux.role.analyse": "Für Analysen und Marktbild",

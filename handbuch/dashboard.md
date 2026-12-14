@@ -12,7 +12,7 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 
 ## Oberfläche (Sprint 4 und 5, 14.11.2026)
 
-- **Navigation nach Aufgaben (S5.6):** vier Gruppen Heute (Übersicht, Meine Stadt, Prognose, Signale), Planen (Disposition, Spot-Abgleich, Spots bewerten), Auswerten (Nutzung, Leistung, Städte, Vergleich, Bericht, Ausschreibungen, Abdeckung) und Prüfen (Datenauflagen, Quellen, Status, Grundlagen, Begriffe). Startansicht nach Rolle: `?rolle=stadt|betrieb|analyse` oder die Wahl auf der Erstbesuch-Karte „Wofür nutzen Sie Mobility Pulse?“ (gemerkt im Browser); ein Link mit `#ansicht` geht vor. Alte Adressen bleiben als Alias (`web/app-router.js` `VIEW_ALIAS`), der Browser-Test öffnet jede.
+- **Navigation nach Aufgaben (S5.6):** vier Gruppen Heute (Übersicht, Meine Stadt, Prognose, Signale), Planen (Disposition, Spot-Abgleich, Spots bewerten), Auswerten (Nutzung, Leistung, Städte, Vergleich, Bericht, Ausschreibungen, Abdeckung) und Prüfen (Datenauflagen, Quellen, Status, Grundlagen, Begriffe). Startansicht nach Rolle: `?rolle=stadt|betrieb|analyse` oder die Wahl auf der Erstbesuch-Karte „Wofür nutzen Sie Mobility Pulse?“ (gemerkt im Browser, später änderbar unter „Beim Öffnen“ in der Seitenleiste bzw. im Menü ⋯); ein Link mit `#ansicht` geht vor. Alte Adressen bleiben als Alias (`web/app-router.js` `VIEW_ALIAS`), der Browser-Test öffnet jede.
 - **Antwort zuerst (S4.1, `web/answer.js`):** jede Hauptansicht beginnt unter der Überschrift mit genau einer Antwort: ein Satz mit Verb vorn, drei Kennzahlen mit Vergleichswert, Klappe „Wie gerechnet?“, Stand. Der Browser-Test prüft: eine Antwort vor dem ersten Diagramm, drei Kennzahlen, Antwortwert = Tabellenwert (`data-eq`), auf dem Handy (390 × 844) im ersten Bildschirm.
 - **Eine Zahl, eine Quelle (S4.2):** Quellenzahlen nur aus `dataHealth()` (Kopfzeile, Übersicht, Quellen, Bericht); ein Prognose-Urteil je Bildschirm, nur aus `gradeOf()`.
 - **Farben und Diagramme (S4.3, S4.6):** Palette MP-7 plus Grau in `web/tokens.js`, feste Plätze je Anbieter, übrige als „Weitere“ zusammengefasst; Hex-Werte nur dort (`test/palette.test.mjs`, prüft auch Farbsehschwäche hell und dunkel).
@@ -107,6 +107,22 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 
   Bis 640 px bleibt alles wie in Runde X bis Z; Suche und Abschnittsmenü erscheinen am Handy nicht, dort führt die untere Leiste. Für das
   Budget der Disposition entfielen 14 weitere ungenutzte Wörterbuch-Schlüssel.
+- **Erster Eindruck, 15.12.2026 (Runde AB):** Erstbesuch auf der Live-Seite mit frischem Browser gemessen (390 px mit Finger, hell und dunkel,
+  1440 px), dazu dieselbe Folge mit Testdaten und um 0,7 s verzögertem `app.js`. Bis das Skript lief, zeigte das Handy Werkzeugknöpfe in zwei
+  Reihen und eine auf Bildschirmhöhe gestreckte Kopfzeile; danach sprang alles um. Die Frage „Wofür nutzen Sie Mobility Pulse?“ stand oben
+  im Inhalt (am Handy 278 px), die Antwort begann erst bei 699 px. Layout-Sprünge (CLS) mit Testdaten: Handy 1,03, Rechner 0,33. Jetzt:
+  - Vor dem Skript steht die Seite in ihrer späteren Form: Werkzeuge, die `app.js` in Seitenleiste oder Menü ⋯ setzt, erscheinen erst dort,
+    die Kopfzeile behält ihre Höhe (Platz der Segmente vorgehalten), statt leerer Flächen ruhige Platzhalter (`.boot`, leere Filterzeile).
+  - Antwort-Plätze (`.view-answer`) zeigen bis zur ersten Antwort einen Platzhalter in ungefährer Endhöhe (13,5 rem, am Handy 17,5 rem).
+    `clearAnswer` setzt `data-none` und beendet ihn für Ansichten ohne Antwort.
+  - Die Erstbesuch-Frage ist eine Karte am unteren Rand (am Handy über der Leiste, am Rechner rechts unten), erscheint erst nach der ersten
+    Antwort und wartet, bis ein Sprachvorschlag entschieden ist; × oder Esc heißt „Nicht jetzt“. Die Wahl lässt sich unter „Beim Öffnen“
+    (Seitenleiste bzw. Menü ⋯) ändern; das versprach die Karte schon vorher, es gab aber keinen Ort dafür (`bindStartPick` in `web/app-terms.js`).
+  - „Live abrufen“ neben der Marke am Handy als ruhiger Knopf statt grün gefüllt; im Menü ⋯ Sprache in zwei gleich breiten Hälften und
+    Hell/Dunkel mit Namen.
+  - Farbe der Browserleiste (`meta theme-color`) wie der Kopf, hell und dunkel getrennt, folgt auch der eigenen Wahl (`CHROME` in `web/tokens.js`).
+
+  Ergebnis mit Testdaten: CLS Handy 0,09, Rechner 0,07; die Antwort beginnt am Handy bei 405 px.
 
 ## Sprache
 

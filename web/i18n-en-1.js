@@ -195,7 +195,6 @@ export default {
   "html.checkingDataCoverage": "Checking data coverage …",
   "html.seeOperation": "Overview",
   "html.availableVehiclesStationsAnd": "Available vehicles, stations and data freshness per municipality and operator.",
-  "html.loadingData": "Loading data …",
   "html.map": "Map",
   "html.vehiclesAndStations": "Vehicles and stations",
   "html.layer": "Layer",

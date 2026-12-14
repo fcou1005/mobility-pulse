@@ -197,7 +197,6 @@ export default {
   "html.checkingDataCoverage": "Datenlage wird geprüft …",
   "html.seeOperation": "Übersicht",
   "html.availableVehiclesStationsAnd": "Verfügbare Fahrzeuge, Stationen und Datenfrische je Gemeinde und Anbieter.",
-  "html.loadingData": "Daten werden geladen …",
   "html.map": "Karte",
   "html.vehiclesAndStations": "Fahrzeuge und Stationen",
   "html.layer": "Ebene",
