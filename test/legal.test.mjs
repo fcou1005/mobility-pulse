@@ -32,3 +32,18 @@ assert(hosts.size >= 8, `Hosts im Browser-Code gefunden (${hosts.size})`);
 assert(!missing.length, `jeder angefragte Host steht in der Datenschutzerklärung${missing.length ? `, es fehlen: ${missing.map(h => `${h} (${[...hosts.get(h)].join(', ')})`).join('; ')}` : ''}`);
 assert(!/open-meteo\.com/i.test(files.map(read).join('\n').replace(/href=\\?["'][^"'\\]*/gi, '')), 'kein Abruf mehr bei Open-Meteo (S0.6; Link in der Quellenangabe der Länder erlaubt)');
 assert(existsSync('web/datenschutz.html'), 'Seite liegt in web/');
+
+// AE (15.12.2026): jeder Eintrag im Browser-Speicher (localStorage/sessionStorage) steht in der Datenschutzerklärung – direkt als Text im
+// Aufruf oder über eine Konstante derselben Datei; Schlüssel mit Platzhalter (`mp-tour:${…}`) zählen mit ihrem festen Anfang
+const keys = new Map();
+for (const f of files.filter(x => x.endsWith('.js'))) {
+  const s = read(f); if (!/(local|session)Storage/.test(s)) continue;
+  const consts = new Map([...s.matchAll(/\b([A-Z_][A-Z0-9_]*)\s*=\s*(?:text\s*\?\s*)?['"`]([^'"`$]+)/g)].map(m => [m[1], m[2]]));
+  for (const m of s.matchAll(/(?:(?:local|session)Storage\.(?:get|set|remove)Item|\bstore\.(?:get|set))\(\s*(?:(['"`])([^'"`$]+)|([A-Z_][A-Z0-9_]*))/g)) { // store: eigene Hülle (i18n.js, fahrer.js)
+    const k = m[2] || consts.get(m[3] || ''); if (k) { if (!keys.has(k)) keys.set(k, new Set()); keys.get(k).add(f); }
+  }
+}
+const noDoc = [...keys.keys()].filter(k => !dsg.includes(`<code>${k}`));
+assert(keys.size >= 18, `Speicher-Einträge im Browser-Code gefunden (${keys.size})`);
+assert(!noDoc.length, `jeder Speicher-Eintrag steht in der Datenschutzerklärung${noDoc.length ? `, es fehlen: ${noDoc.map(k => `${k} (${[...keys.get(k)].join(', ')})`).join('; ')}` : ''}`);
+assert(/<h2>Standort<\/h2>/.test(dsg) && dsg.includes('<b>Location:</b>'), 'Standort (In meiner Nähe, Mein Standort) in der Datenschutzerklärung, Deutsch und Englisch');

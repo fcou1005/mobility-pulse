@@ -82,12 +82,12 @@ export function populateOperators(prefer = 'type') {
 }
 export function bind() {
   // Gebiet und Anbieter mit Suchfeld (web/combo.js): Tippen filtert, Enter oder Klick wählt; das <select> bleibt dahinter die Quelle der Werte
-  searchable($('#sel-scope')); searchable($('#sel-operator'));
+  searchable($('#sel-scope'), { top: scopeTop }); searchable($('#sel-operator'));
   // Gebietswahl: Grenzen lädt erst der Live-Abruf (Ortszuordnung) bzw. die Grenz-Ebene; die Karte zeigt bis dahin die Sammler-Positionen
   // Pfeiltasten auf der geschlossenen Liste lösen je Schritt „change“ aus: per Tastatur erst nach 400 ms Ruhe wechseln (Enter sofort),
   // sonst startet jeder Schritt einen Gebietswechsel samt Live-Abruf aller Feeds
   const resetScope = (v) => { state.scope = v; state.live = null; state.supply = null; setPendingLive(false); clearNotice('scope'); if (state.mode === 'live') state.mode = 'collector', $('#sel-mode').value = 'collector'; };
-  const applyScope = (v) => { if (v === state.scope) return; resetScope(v); populateOperators(); syncUrl(true); renderAll(); autoLive(); };
+  const applyScope = (v) => { if (v === state.scope) return; resetScope(v); rememberScope(v); populateOperators(); syncUrl(true); renderAll(); autoLive(); };
   let scopeT = null, scopeByKey = false;
   $('#sel-scope').addEventListener('keydown', (e) => { if (e.key === 'Enter' && scopeT) { clearTimeout(scopeT); scopeT = null; applyScope(e.target.value); return; } if (/^(Arrow|Page)|^(Home|End)$/.test(e.key) || e.key.length === 1) scopeByKey = true; });
   $('#sel-scope').addEventListener('change', (e) => { clearTimeout(scopeT); scopeT = null; const v = e.target.value; if (scopeByKey) { scopeByKey = false; scopeT = setTimeout(() => { scopeT = null; applyScope(v); }, 400); } else applyScope(v); });
@@ -289,7 +289,32 @@ export function enhanceUi() {
   placeTools(); mq.addEventListener?.('change', placeTools);
   document.addEventListener('click', (e) => { const m = $('#tools-m'); if (m?.open && !m.contains(e.target)) m.open = false; });
   // Filter am Telefon eingeklappt: Zusammenfassung als Knopf
+  $('#filters-done')?.addEventListener('click', () => { $('#filters-sum')?.click(); $('#filters-sum')?.focus({ preventScroll: true }); }); // AE-4: „Fertig“ unter dem aufgeklappten Filter
   $('#filters-sum')?.addEventListener('click', () => { const f = $('#filters'), open = !f.classList.contains('open'); f.classList.toggle('open', open); $('#filters-sum').setAttribute('aria-expanded', String(open)); });
+}
+// AE-1/AE-2: zuletzt gewählte Gebiete im Browser (mp-scope = letztes, mp-recent = bis zu 6 ohne „Deutschlandweit“); nur eigene Wahl, nicht Links
+export const recentScopes = () => { try { const r = JSON.parse(localStorage.getItem('mp-recent') || '[]'); return Array.isArray(r) ? r.filter(v => typeof v === 'string') : []; } catch { return []; } };
+function rememberScope(/** @type {string} */ v) { try { localStorage.setItem('mp-scope', v); if (v !== 'DE') localStorage.setItem('mp-recent', JSON.stringify([v, ...recentScopes().filter(x => x !== v)].slice(0, 6))); } catch { /* privat/voll */ } }
+// Schnellwahl oben in der Gebietsliste: „In meiner Nähe“ (nur mit Standortdienst) und die zuletzt gewählten Gebiete
+function scopeTop() {
+  const items = /** @type {any[]} */ (navigator.geolocation && window.isSecureContext !== false ? [{ action: nearMe, text: t('ux.nearMe'), hint: t('ux.nearHint'), cls: 'combo-near' }] : []);
+  for (const v of recentScopes().slice(0, 5)) items.push({ value: v, cls: 'combo-recent' });
+  return { label: t('ux.quickPick'), items };
+}
+// AE-3: Standort bleibt im Browser; gewählt wird der nächste Ortsmittelpunkt (latest.json municipalities[].c) unter den Gebieten der Liste
+const km = (/** @type {number} */ a, /** @type {number} */ b, /** @type {number} */ c, /** @type {number} */ d) => { const x = (d - b) * Math.cos((a + c) * Math.PI / 360), y = c - a; return Math.sqrt(x * x + y * y) * 111.32; };
+function nearMe() {
+  if (!navigator.geolocation) { notice(() => t('ux.nearNo'), 'warn', 'scope'); return; }
+  notice(() => t('ux.nearWait'), '', 'scope');
+  navigator.geolocation.getCurrentPosition((p) => {
+    const la = p.coords.latitude, lo = p.coords.longitude, sel = /** @type {HTMLSelectElement} */ ($('#sel-scope')), mu = state.latest?.municipalities || {};
+    let best = /** @type {HTMLOptionElement|null} */ (null), bd = Infinity;
+    for (const o of sel.options) { const c = mu[o.value]?.c; if (o.disabled || !Array.isArray(c)) continue; const d = km(la, lo, c[0], c[1]); if (d < bd) { bd = d; best = o; } }
+    if (!best) { notice(() => t('ux.nearNone'), 'warn', 'scope'); return; }
+    const inside = bd <= Math.sqrt((mu[best.value].areaKm2 || 0) / Math.PI) * 1.2 + 1, name = (best.textContent || '').trim(), dist = fmt(bd, bd < 10 ? 1 : 0);
+    if (sel.value !== best.value) { sel.value = best.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (inside) clearNotice('scope'); else notice(() => t('ux.nearNext', { name: esc(name), km: dist }), '', 'scope');
+  }, () => notice(() => t('ux.nearNo'), 'warn', 'scope'), { enableHighAccuracy: false, timeout: 15000, maximumAge: 30000 });
 }
 // Zusammenfassung der Filterleiste (Telefon): Gebiet · Anbieter · Fahrzeugart, nur die in der Ansicht wirksamen
 export function renderFilterSum() {
@@ -324,7 +349,12 @@ export async function init() {
   setView(location.hash.slice(1) || (QS.has('embed') ? 'stadt' : ROLE_START[roleOf()]) || 'live'); // S5.6: ohne Ansicht im Link die Startansicht der Rolle
   await loadBase(currentView);
   populateScope();
-  const deep = applyUrlParams(); // Deep-Link: Gebiet, Anbieter, Fahrzeugart aus der URL
+  let deep = applyUrlParams(); // Deep-Link: Gebiet, Anbieter, Fahrzeugart aus der URL
+  // AE-1: ohne Gebiet im Link das zuletzt selbst gewählte Gebiet; Links und eingebettete Seiten behalten ihr Gebiet
+  if (!QS.has('scope') && !QS.has('ags') && !QS.has('embed')) try {
+    const v = localStorage.getItem('mp-scope'), sel = /** @type {HTMLSelectElement} */ ($('#sel-scope'));
+    if (v && v !== state.scope && [...sel.options].some(o => o.value === v && !o.disabled)) { state.scope = v; sel.value = v; populateOperators(); deep = v !== 'DE'; }
+  } catch { /* ohne Speicher: Deutschlandweit */ }
   bindTableCsv(); bindGlossTips(); renderAll(); syncUrl();
   firstVisit(); bindStartPick(); // S4.8, AB-2: einmal fragen, wofür die Seite genutzt wird – erst wenn die erste Antwort steht
   import('./app-land.js').then(m => m.initLand({ CFG, state, getJson, populateScope, esc })).catch(() => { /* Länderliste fehlt: Auswahl zeigt nur das aktuelle Land */ });

@@ -3,6 +3,7 @@
 import { t, ensureI18n, lang } from './i18n.js';
 import { $, esc, isClient } from './app-core.js';
 import { GROUPS_DEF, CLIENT_HIDDEN, currentView } from './app-router.js';
+import { recentScopes } from './app.js';
 
 const norm = (/** @type {string} */ s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, ' ').trim();
 /** Treffergüte: Wortanfang vor Teilstück, kürzere Namen vor längeren; 0 = kein Treffer */
@@ -28,6 +29,11 @@ function items(/** @type {string} */ raw) {
     add({ kind: 'sec', label: l, hint: t('pal.sections'), run: () => { /** @type {HTMLElement} */ (b).click(); } }, l, q ? 0.2 : 2);
   }
   const sel = /** @type {HTMLSelectElement|null} */ ($('#sel-scope'));
+  // AE-2: ohne Eingabe die zuletzt gewählten Gebiete (wie oben in der Gebietsliste)
+  if (sel && !q) for (const v of recentScopes().slice(0, 5)) {
+    const o = [...sel.options].find(x => x.value === v && !x.disabled); if (!o || o.selected) continue;
+    add({ kind: 'place', label: o.text, hint: t('pal.recent'), run: () => { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); } }, o.text, 1.5);
+  }
   if (sel && q.length >= 2) {
     let n = 0;
     for (const o of sel.options) {

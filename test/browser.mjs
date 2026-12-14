@@ -212,6 +212,30 @@ try {
     if (!ok) fail(`Abschnitte am Handy: ${JSON.stringify({ ...r, mem: r.mem.slice(0, 80), wide })}`);
     else console.log(`✓ Abschnitte am Handy: Prognose ${n} Abschnitte, erster offen, Sprungleiste öffnet, alle auf/zu, gemerkt; Bericht und Quellen ${wide.bericht}/${wide.sources} px breit`);
   }
+  // AE (15.12.2026): Gebiet schneller wählen – Schnellwahl oben in der Gebietsliste („In meiner Nähe“, zuletzt gewählt), „Fertig“ unter dem
+  // Filter am Handy, „Mein Standort“ auf der Karte, Start ohne Gebiet im Link im zuletzt gewählten Gebiet
+  if (!ONLY) {
+    const o = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 390, height: 844 }, hash: 'live' });
+    await o.context.grantPermissions(['geolocation']); await o.context.setGeolocation({ latitude: 48.5216, longitude: 9.0576 }); // Tübingen
+    await settledText(o.page, 'live');
+    const r = /** @type {any} */ (await o.page.evaluate(async () => {
+      const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), out = { top: /** @type {string[]} */ ([]), scope: '', stored: /** @type {any[]} */ ([]), closed: false, dots: 0 };
+      document.getElementById('filters-sum')?.click(); /** @type {HTMLElement} */ (document.querySelector('label[data-f="scope"] .combo input')).click(); await wait(200);
+      out.top = [...document.querySelectorAll('label[data-f="scope"] .combo-pop [role=group] [role=option]')].map(x => (x.textContent || '').trim());
+      /** @type {HTMLElement|null} */ (document.querySelector('label[data-f="scope"] .combo-pop .combo-near'))?.click(); await wait(1500);
+      out.scope = new URLSearchParams(location.search).get('scope') || ''; out.stored = [localStorage.getItem('mp-scope'), localStorage.getItem('mp-recent')];
+      document.getElementById('filters-done')?.click(); out.closed = !document.getElementById('filters')?.classList.contains('open');
+      /** @type {HTMLElement|null} */ (document.querySelector('#map .mk-locate a'))?.click(); await wait(1500);
+      out.dots = document.querySelectorAll('#map .leaflet-mk-loc-pane path').length;
+      return out;
+    }));
+    await o.page.goto(`http://127.0.0.1:${PORT}/?data=/d/#live`, { waitUntil: 'load' }); await settledText(o.page, 'live');
+    const back = await o.page.evaluate(() => new URLSearchParams(location.search).get('scope'));
+    await o.close();
+    const ok = /In meiner Nähe/.test(r.top[0] || '') && r.scope === '08416041' && r.stored[0] === '08416041' && r.stored[1] === '["08416041"]' && r.closed && r.dots === 2 && back === '08416041';
+    if (!ok) fail(`Gebiet schneller wählen: ${JSON.stringify({ ...r, back })}`);
+    else console.log('✓ Gebiet schneller wählen: In meiner Nähe → Tübingen, gemerkt, Fertig klappt zu, Mein Standort auf der Karte, Start ohne Gebiet in Tübingen');
+  }
   // S5.5: Kommunal-Bericht im Druck – Antwort und Kennzahlen vorn, der Kern endet nach höchstens zwei A4-Seiten (Inhalt 186 × 269 mm), Anhang danach
   if (!ONLY) {
     const o = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 703, height: 1016 }, hash: 'bericht' });
@@ -228,7 +252,8 @@ try {
     else if (!m.answerFirst || m.core > 2 * page) fail(`Bericht im Druck: Kern ${(m.core / page).toFixed(2)} Seiten${m.answerFirst ? '' : ', Antwort nicht vorn'}`);
     else console.log(`✓ Bericht im Druck: Antwort vorn, Kern ${(m.core / page).toFixed(2)} Seiten (höchstens 2), Anhang ab neuer Seite`);
   }
-  // Suchfeld der Gebietswahl (web/combo.js, 14.11.2026): Tippen filtert, Enter wählt und setzt das Gebiet, Escape stellt die Wahl wieder her
+  // Suchfeld der Gebietswahl (web/combo.js, 14.11.2026): Tippen filtert, Enter wählt und setzt das Gebiet, Escape stellt die Wahl wieder her.
+  // Ohne Suche steht seit AE-3 (15.12.2026) die Schnellwahl „In meiner Nähe“ oben, dann die ganze Liste
   if (!ONLY) {
     const { page, errs, close } = await openFixturePage(browser, { port: PORT, fx, scope: 'DE', viewport: { width: 1280, height: 900 } });
     await page.waitForSelector('#sel-scope option[value="08416041"]', { state: 'attached', timeout: 30000 });
@@ -240,7 +265,7 @@ try {
     await inp.click(); await inp.fill('xyz'); const none = await page.$eval('label[data-f="scope"] .combo-note', e => e.textContent || '');
     await inp.press('Escape'); const v2 = await inp.inputValue();
     await close();
-    const ok = all.length === 3 && hit.length === 1 && /^Tübingen/.test(hit[0]) && scope === '08416041' && v1 === 'Tübingen' && exp === 'false' && /Nichts passt zu „xyz“/.test(none) && v2 === 'Tübingen' && !errs.length;
+    const ok = all.length === 4 && /In meiner Nähe/.test(all[0]) && hit.length === 1 && /^Tübingen/.test(hit[0]) && scope === '08416041' && v1 === 'Tübingen' && exp === 'false' && /Nichts passt zu „xyz“/.test(none) && v2 === 'Tübingen' && !errs.length;
     if (ok) console.log('✓ Suchfeld Gebiet: „tüb“ zeigt nur Tübingen, Enter wählt (scope=08416041), kein Treffer mit Hinweis, Escape stellt die Wahl wieder her');
     else fail(`Suchfeld Gebiet: ${JSON.stringify({ all, hit, scope, v1, exp, none, v2, errs: errs.slice(0, 3) })}`);
   }

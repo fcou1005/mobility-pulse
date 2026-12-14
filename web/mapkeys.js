@@ -20,7 +20,11 @@ const STYLE = `
 @media print{.mk-hint{display:none}}
 .mk-wheel{position:absolute;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:none;background:rgba(0,0,0,.35);color:${NEUTRAL.white};font:500 15px/1.4 var(--sans,system-ui);opacity:0;transition:opacity .2s}
 .mk-wheel.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.mk-wheel{transition:none}}`;
+.mk-loc-tip{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:1000;width:max-content;max-width:calc(100% - 120px);padding:6px 12px;border-radius:999px;background:var(--panel);color:var(--fg);border:1px solid var(--line);box-shadow:var(--shadow);font:500 .8125rem/1.35 var(--sans,system-ui);text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}
+.mk-loc-tip.on{opacity:1}
+.mk-locate a{display:flex;align-items:center;justify-content:center;color:var(--fg-2)}.mk-locate a.on{color:var(--info)}
+.mk-locate a.busy svg{animation:mk-pulse 1s ease-in-out infinite}@keyframes mk-pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.mk-wheel,.mk-loc-tip{transition:none}.mk-locate a.busy svg{animation:none}}`;
 let styled = false, seq = 0;
 function injectStyle() {
   if (styled || typeof document === 'undefined') return; styled = true;
@@ -65,6 +69,23 @@ function wheelGate(map, box) {
     tip.textContent = t(MAC ? 'maps.wheelMac' : 'maps.wheel'); tip.classList.add('on');
     clearTimeout(tm); tm = setTimeout(() => tip.classList.remove('on'), 1200);
   }, { capture: true, passive: true });
+}
+// AE-5: „Mein Standort“ auf den großen Karten (Übersicht, Disposition): Knopf unter dem Zoom; das Bestimmen und Zeichnen lädt erst der
+// erste Tipp (web/maploc.js). Der Standort bleibt im Browser (map.locate → navigator.geolocation), gespeichert und gesendet wird nichts.
+export function locateControl(map) {
+  const L = typeof window !== 'undefined' ? window.L : null;
+  if (!L || !map || map._mkLoc || typeof navigator === 'undefined' || !navigator.geolocation) return;
+  map._mkLoc = true; injectStyle();
+  const Ctl = L.Control.extend({ options: { position: 'topleft' }, onAdd() {
+    const bar = L.DomUtil.create('div', 'leaflet-bar mk-locate'), btn = L.DomUtil.create('a', '', bar);
+    btn.href = '#'; btn.setAttribute('role', 'button');
+    const lab = () => { btn.title = t('maps.locate'); btn.setAttribute('aria-label', t('maps.locate')); }; lab(); onLang(lab);
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="7.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>';
+    L.DomEvent.disableClickPropagation(bar);
+    L.DomEvent.on(btn, 'click', (e) => { L.DomEvent.preventDefault(e); import('./maploc.js').then(m => m.locate(map, btn, OWN)).catch(() => {}); });
+    return bar;
+  } });
+  map.addControl(new Ctl());
 }
 export function mapKeys(map, opts = {}) {
   const L = typeof window !== 'undefined' ? window.L : null;

@@ -479,6 +479,11 @@ nav#nav .ni{display:none}
    AD-4: Datenlage-Zeile am Rechner: wird der Platz neben den Filtern knapp, die kurze Form wie am Handy statt „Datenlage / gut“ über zwei Zeilen */
 .tbl.stack textarea{min-width:0!important}
 #filter-count{container-type:inline-size}@container (max-width:430px){#filter-count .health .hc-l{display:none}#filter-count .health .hc-s{display:inline}}
+/* AE-2/AE-3: Schnellwahl oben in der Gebietsliste – „In meiner Nähe“ mit Standort-Zeichen, zuletzt gewählte Gebiete; AE-4: „Fertig“ unter dem
+   aufgeklappten Filter am Handy (klappt zu, Fokus zurück auf die Zusammenfassung) */
+.combo-near{color:var(--accent);font-weight:500}.combo-near>span{display:inline-flex;align-items:center;gap:8px}
+.combo-near>span::before{content:"";width:9px;height:9px;flex:none;border:2px solid currentColor;border-radius:50%;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.filters-done{display:none}@media (max-width:820px){.filters.open .filters-done{display:flex;flex:1 1 100%}}
 /* AB-4: Antwort-Platz bis zur ersten Antwort als ruhiger Platzhalter in ungefährer Endhöhe (vorher leer, dann rutschte alles darunter nach unten) */
 .view-answer:empty:not([data-none]){min-height:13.5rem;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(var(--line),var(--line)) var(--s4) 1.1rem/70% .8rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 2.3rem/45% .8rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 4.4rem/27% 3.4rem no-repeat,linear-gradient(var(--line),var(--line)) 50% 4.4rem/27% 3.4rem no-repeat,linear-gradient(var(--line),var(--line)) calc(100% - var(--s4)) 4.4rem/27% 3.4rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 9.6rem/22% .7rem no-repeat,linear-gradient(var(--line),var(--line)) var(--s4) 11.4rem/30% .7rem no-repeat,var(--panel);animation:skel-p 1.6s ease-in-out infinite}
 @keyframes skel-p{50%{opacity:.6}}
@@ -592,6 +597,7 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
     <label data-f="type"><span data-i18n="html.vehicleType">Fahrzeugart</span><select id="sel-type"><option data-i18n="html.allVehicleTypes" value="all">Alle Fahrzeugarten</option><option data-i18n="html.eScooters" value="scooter">E-Scooter</option><option value="ebike">E-Bikes</option><option data-i18n="html.regularBikes" value="bike">Normale Fahrräder</option><option data-i18n="html.cargoBikes" value="cargo">Lastenräder</option><option data-i18n="html.mopeds" value="moped">E-Roller</option><option data-i18n="html.carSharing" value="car">Carsharing</option><option data-i18n="html.vehicleTypeUnclear" value="unknown">Fahrzeugart unbekannt</option></select></label>
     <label data-f="mode" class="internal live-only"><span data-i18n="html.dataSnapshot">Datenstand</span><select id="sel-mode"><option data-i18n="html.collectorSnapshotEvery20Min" value="collector">Sammler-Stand (alle 20 Min.)</option><option data-i18n="html.liveFetchInBrowser" value="live">Live-Abruf im Browser</option></select></label>
     <div data-i18n="html.checkingDataCoverage" class="count" id="filter-count" aria-live="polite">Datenlage wird geprüft …</div>
+    <button type="button" class="filters-done" id="filters-done" data-i18n="html.filtersDone">Fertig</button>
   </div>
   <div id="notice" role="status" aria-live="polite"></div>
 
@@ -871,6 +877,6 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mxnlrra5"></script>
+<script type="module" src="app.js?v=mxnpjg12"></script>
 </body>
 </html>

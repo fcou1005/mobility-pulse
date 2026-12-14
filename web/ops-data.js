@@ -3,7 +3,7 @@ import * as O from './pulse-ops.js';
 import { cellsExpand, boxInside } from './pulse-split.js';
 import { parseJsonSafe } from './pulse-core.js';
 import { t, tMap, lang, fmtLocale, dateFmt } from './i18n.js';
-import { mapKeys } from './mapkeys.js';
+import { locateControl, mapKeys } from './mapkeys.js';
 import { POP, SPOT_COLS, computePlan, drawLayers, drawMap, drawRoutes, fitAll, focusRun, legend, markFocus, openShared, planStatus, renderRuns, renderSpots, renderTiles, replanRuns, spotHead } from './ops-plan.js';
 import { drawViol, groupsEmpty, initCollect, initGroupsUi, renderCollect, renderGroups, renderMethod, routeRuns } from './ops-extra.js';
 import { IDLE, NEUTRAL, RUN } from './tokens.js';
@@ -162,6 +162,7 @@ export function ensureMap() {
   for (const k of ['demand', 'fleet']) S.layers[k].on('click', openShared); // Klicks der Canvas-Marker steigen zur Gruppe auf
   S.map.on('click', (e) => { if (!S.pickDepot || !S.plan) return; S.depot[S.plan.ags] = { lat: e.latlng.lat, lon: e.latlng.lng }; syncDepotUrl(S.depot[S.plan.ags]); S.pickDepot = false; $('#ops-depot').classList.remove('primary'); computePlan(); });
   // Tastatur (web/mapkeys.js): N/P zeigt auch das gemeinsame Popup der Canvas-Ebenen; im Depot-Modus setzt Enter das Depot in die Kartenmitte
+  locateControl(S.map); // AE-5: Mein Standort
   mapKeys(S.map, { open: (l, ll) => (POP.has(l) ? (openShared({ layer: l, latlng: ll }), true) : false), centerClick: () => (S.pickDepot && S.plan ? t('maps.depotPlaced') : null), hintExtra: () => t('maps.hintDepot') });
 }
 

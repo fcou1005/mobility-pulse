@@ -8,7 +8,9 @@ export const fold = (s) => String(s ?? '').toLowerCase().normalize('NFD').replac
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const MAX = 300; // so viele Treffer werden gezeichnet; den Rest kündigt die Liste an
 
-/** @typedef {{ value: string, text: string, group: string, disabled: boolean, el: HTMLOptionElement }} ComboItem */
+/** @typedef {{ value: string, text: string, group: string, disabled: boolean, el: HTMLOptionElement|null, action?: () => void, cls?: string }} ComboItem */
+/** AE-2/AE-3: ohne Suche oben eine eigene Gruppe (Gebiet: „In meiner Nähe“, „Zuletzt gewählt“); Werte, die es in der Liste nicht gibt, entfallen
+ * @typedef {{ label: string, items: Array<{ value?: string, text?: string, hint?: string, action?: () => void, cls?: string }> }} ComboTop */
 
 /** Treffer: jedes Wort steht im Text oder in der Gruppe (Land); zuerst Anfang des Namens, dann Wortanfang, dann irgendwo. null = keine Suche */
 export function matchOptions(/** @type {ComboItem[]} */ items, /** @type {string} */ q) {
@@ -26,7 +28,7 @@ export function matchOptions(/** @type {ComboItem[]} */ items, /** @type {string
 
 let seq = 0;
 /** Macht aus einem <select> ein Suchfeld mit Liste; mehrfacher Aufruf ist harmlos */
-export function searchable(/** @type {HTMLSelectElement | null} */ sel) {
+export function searchable(/** @type {HTMLSelectElement | null} */ sel, /** @type {{ top?: () => ComboTop|null }} */ opts = {}) {
   if (!sel || sel.dataset.combo) return;
   sel.dataset.combo = '1';
   const id = `combo${++seq}`, wrap = document.createElement('span'), input = document.createElement('input');
@@ -72,12 +74,23 @@ export function searchable(/** @type {HTMLSelectElement | null} */ sel) {
     const add = (/** @type {ComboItem} */ it, /** @type {Node} */ parent, withGroup) => {
       const d = document.createElement('div'), s = document.createElement('span');
       d.id = `${id}-o${shown.length}`; d.className = 'combo-opt'; d.dataset.i = String(shown.length);
-      d.setAttribute('role', 'option'); d.setAttribute('aria-selected', String(it.el.selected));
+      d.setAttribute('role', 'option'); d.setAttribute('aria-selected', String(!!it.el?.selected)); if (it.cls) d.classList.add(it.cls);
       s.textContent = it.text; d.append(s);
       if (withGroup && it.group) { const g = document.createElement('small'); g.textContent = it.group; d.append(' ', g); }
       shown.push(it); parent.appendChild(d);
     };
     if (!hits) { // ohne Suche die ganze Liste wie im <select>, mit den Ländern als Zwischenüberschrift
+      const top = opts.top?.(), tops = /** @type {ComboItem[]} */ ([]);
+      for (const x of top?.items || []) {
+        if (x.action) tops.push({ value: '', text: x.text || '', group: x.hint || '', disabled: false, el: null, action: x.action, cls: x.cls });
+        else { const it = all.find(a => a.value === x.value && !a.disabled); if (it && !it.el?.selected) tops.push({ ...it, group: x.hint ?? it.group, cls: x.cls }); }
+      }
+      if (top && tops.length) {
+        const g = document.createElement('div'), h = document.createElement('div');
+        g.setAttribute('role', 'group'); g.setAttribute('aria-label', top.label); h.className = 'combo-grp'; h.setAttribute('aria-hidden', 'true'); h.textContent = top.label; g.append(h);
+        for (const it of tops) add(it, g, true);
+        frag.appendChild(g);
+      }
       let grp = null; /** @type {HTMLElement | null} */ let box = null;
       for (const it of all) {
         if (it.disabled) continue;
@@ -94,7 +107,7 @@ export function searchable(/** @type {HTMLSelectElement | null} */ sel) {
     note.hidden = !note.textContent;
     live.textContent = hits ? t('combo.count', { n: hits.length }) : '';
     if (hits) { pop.scrollTop = 0; setActive(shown.length ? 0 : -1); }
-    else { const i = shown.findIndex(it => it.el.selected); setActive(i, false); const el = optEl(i); pop.scrollTop = el ? Math.max(0, el.offsetTop - pop.clientHeight / 2) : 0; }
+    else { const i = shown.findIndex(it => it.el?.selected), j = shown.findIndex(it => !it.el || it.cls); setActive(i, false); const el = optEl(i); pop.scrollTop = j >= 0 || !el ? 0 : Math.max(0, el.offsetTop - pop.clientHeight / 2); } // mit eigener Gruppe oben bleibt die Liste oben
   };
   const show = () => {
     if (open || input.disabled) return;
@@ -109,6 +122,7 @@ export function searchable(/** @type {HTMLSelectElement | null} */ sel) {
   const start = () => { query = ''; show(); render(); };
   const choose = (i) => {
     const it = shown[i]; if (!it) return;
+    if (it.action) { hide(); sync(); it.action(); return; }
     hide(); input.value = it.text;
     if (sel.value !== it.value) { sel.value = it.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
   };

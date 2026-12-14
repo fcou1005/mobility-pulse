@@ -30,7 +30,7 @@ code{font:13px 'IBM Plex Mono',ui-monospace,monospace}
 <main>
 <p class="back"><a href="./">← Zurück zu Mobility Pulse</a> · <a href="#en" lang="en">English</a></p>
 <h1>Datenschutzerklärung</h1>
-<p class="stand">Stand: 13. November 2026</p>
+<p class="stand">Stand: 15. Dezember 2026</p>
 
 <h2>Verantwortlicher</h2>
 <p>Verantwortlich ist der Betreiber des Projekts Mobility Pulse (GitHub-Konto <a href="https://github.com/fcou1005">fcou1005</a>). Kontakt über die <a href="https://github.com/fcou1005/mobility-pulse/issues">Issues des Projekts</a>.</p>
@@ -69,9 +69,18 @@ code{font:13px 'IBM Plex Mono',ui-monospace,monospace}
 <tr><td><code>mp-calib-mode</code>, <code>mp-calib</code></td><td>gewählte Rechenweise und eigene Korrekturfaktoren je Anbieter</td><td>bis Sie ihn löschen</td></tr>
 <tr><td><code>fv-norm</code></td><td>Darstellung der Prognose</td><td>bis Sie ihn löschen</td></tr>
 <tr><td><code>mp-fl-routes-v1</code>, <code>mp-fl-view</code></td><td>Zwischenspeicher für höchstens 300 berechnete Routen, Karte oder Tabelle</td><td>bis Sie ihn löschen; älteste Routen fallen zuerst heraus</td></tr>
+<tr><td><code>mp-scope</code>, <code>mp-recent</code></td><td>zuletzt gewähltes Gebiet (Start ohne Gebiet im Link) und bis zu sechs zuletzt gewählte Gebiete für die Schnellwahl</td><td>bis Sie ihn löschen</td></tr>
+<tr><td><code>mp-rolle</code>, <code>mp-first-done</code></td><td>Ansicht beim Öffnen, Erstbesuch-Frage beantwortet</td><td>bis Sie ihn löschen</td></tr>
+<tr><td><code>mp-fold</code></td><td>am Handy auf- oder zugeklappte Abschnitte je Ansicht</td><td>bis Sie ihn löschen</td></tr>
+<tr><td><code>pt-meine</code></td><td>gemerkte Verbindungen im ÖPNV (höchstens 10)</td><td>bis Sie ihn löschen</td></tr>
+<tr><td><code>mp-lz-angefragt</code></td><td>Lizenz-Anfragen, die Sie als angefragt markiert haben</td><td>bis Sie ihn löschen</td></tr>
+<tr><td><code>mp-plan-kontrolle</code>, <code>mp.shiftCost</code>, <code>mp-tour:…</code>, <code>mp-tour-last</code></td><td>Plan-Kontrolle und Schichtkosten der Disposition, abgehakte Stopps und zuletzt geöffnete Tour im Fahrermodus</td><td>bis Sie ihn löschen</td></tr>
 <tr><td><code>mp-geo</code> (Sitzungsspeicher)</td><td>Zwischenspeicher der Ortssuche</td><td>bis Sie den Tab schließen</td></tr>
 </tbody>
 </table></div>
+
+<h2>Standort</h2>
+<p>Nur wenn Sie „In meiner Nähe“ in der Gebietswahl oder „Mein Standort“ auf einer Karte antippen, fragt Ihr Browser nach Ihrem Standort. Er wird nur im Browser verwendet: für die Wahl des nächsten Gebiets mit Daten und den Punkt auf der Karte. Mobility Pulse speichert ihn nicht und sendet ihn an niemanden. Wie bei jedem Verschieben der Karte lädt der Browser dabei die Kartenkacheln dieser Gegend von <code>tile.openstreetmap.org</code>. Rechtsgrundlage: Ihre Einwilligung im Browser (Art. 6 Abs. 1 lit. a DSGVO), widerrufbar in den Browser-Einstellungen.</p>
 
 <h2>Welche Fahrzeugdaten ausgewertet werden</h2>
 <p>Ausgewertet werden die offenen Fahrzeugdaten der Sharing-Anbieter (GBFS): Standort, Ladestand und Verfügbarkeit von Fahrzeugen. Angaben zu Fahrgästen enthalten sie nicht. Fahrzeugkennungen verarbeitet der Sammler nur intern, als Hash mit privatem Schlüssel (HMAC). Er löscht sie spätestens 24 Stunden, nachdem ein Fahrzeug verschwunden ist; veröffentlicht werden sie nicht.</p>
@@ -107,7 +116,8 @@ code{font:13px 'IBM Plex Mono',ui-monospace,monospace}
 <li>in the Live view only: the operators' feeds and directories, e.g. <code>api.citybik.es</code>, partly outside the EU</li>
 </ul>
 <p>Legal basis: Art. 6(1)(f) GDPR. No other data is shared.</p>
-<p><b>Browser storage:</b> no cookies. Settings stay on your device until you delete them: language (<code>mp-lang</code>, <code>mp-lang-hint</code>), theme (<code>mp-theme</code>), calibration (<code>mp-calib-mode</code>, <code>mp-calib</code>), forecast display (<code>fv-norm</code>), up to 300 cached routes (<code>mp-fl-routes-v1</code>, <code>mp-fl-view</code>). Place-search cache (<code>mp-geo</code>) is kept until you close the tab. Legal basis: § 25(2) no. 2 TDDDG.</p>
+<p><b>Browser storage:</b> no cookies. Settings stay on your device until you delete them: language (<code>mp-lang</code>, <code>mp-lang-hint</code>), theme (<code>mp-theme</code>), calibration (<code>mp-calib-mode</code>, <code>mp-calib</code>), forecast display (<code>fv-norm</code>), up to 300 cached routes (<code>mp-fl-routes-v1</code>, <code>mp-fl-view</code>), last chosen areas (<code>mp-scope</code>, <code>mp-recent</code>), start view (<code>mp-rolle</code>, <code>mp-first-done</code>), folded sections on phones (<code>mp-fold</code>), saved connections (<code>pt-meine</code>), licence requests marked as sent (<code>mp-lz-angefragt</code>), plan check, shift costs and ticked stops and last tour in driver mode (<code>mp-plan-kontrolle</code>, <code>mp.shiftCost</code>, <code>mp-tour:…</code>, <code>mp-tour-last</code>). Place-search cache (<code>mp-geo</code>) is kept until you close the tab. Legal basis: § 25(2) no. 2 TDDDG.</p>
+<p><b>Location:</b> only when you tap “Near me” in the area picker or “My location” on a map does your browser ask for your location. It is used only in the browser (nearest area with data, dot on the map), never stored or sent. As with any map move, the browser loads the map tiles of that area from <code>tile.openstreetmap.org</code>. Legal basis: your consent in the browser (Art. 6(1)(a) GDPR), revocable in the browser settings.</p>
 <p><b>Vehicle data:</b> open GBFS data of the operators (location, battery, availability; no rider data).</p>
 <ul>
 <li>Vehicle IDs are only hashed internally (HMAC) and deleted at the latest 24 hours after a vehicle disappears.</li>

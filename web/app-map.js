@@ -1,7 +1,7 @@
 // Dashboard: Karte und Karten-Ebenen (S3.9: aus web/app.js geschnitten, Einstieg bleibt web/app.js).
 import * as C from './pulse-core.js';
 import * as R from './pulse-report.js';
-import { mapKeys } from './mapkeys.js';
+import { locateControl, mapKeys } from './mapkeys.js';
 import { t, lang } from './i18n.js';
 import { idleClassText } from './pulse-idle.js';
 import { $, CFG, DISABLED_COL, homeView, TYPE, ageText, bgColor, cl, esc, fmt, isClient, isDark, opColor, state, timeText, tok } from './app-core.js';
@@ -19,7 +19,7 @@ export const REDUCED = () => matchMedia('(prefers-reduced-motion: reduce)').matc
 export function initMap() {
   const map = L.map('map', { preferCanvas: true, zoomControl: true, zoomAnimation: !REDUCED(), fadeAnimation: !REDUCED(), markerZoomAnimation: !REDUCED() }).setView([51.1, 10.4], 6);
   state.tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: t('app.openstreetmapContributors') }).addTo(map);
-  state.map = map; mapKeys(map); // Tastatur: N/P durch die Objekte im Ausschnitt, Enter wie Klick (web/mapkeys.js)
+  state.map = map; mapKeys(map); locateControl(map); // AE-5: Mein Standort; Tastatur: N/P durch die Objekte im Ausschnitt, Enter wie Klick (web/mapkeys.js)
   state.layers = { vehicles: L.layerGroup().addTo(map), stations: L.layerGroup().addTo(map), muni: L.layerGroup().addTo(map), wfs: L.layerGroup().addTo(map), supply: L.layerGroup().addTo(map), events: L.layerGroup().addTo(map), bubbles: L.layerGroup().addTo(map), grid: L.layerGroup().addTo(map), zones: L.layerGroup().addTo(map) };
   map.on('moveend', () => { if ($('#chk-wfs').checked) loadWfs(); });
 }

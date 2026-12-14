@@ -154,6 +154,20 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 
   Mit Testdaten (Seitenhöhe am Handy vorher → nachher): Grundlagen & Kontrolle 21.932 → 2.210 px, Quellen 19.426 → 3.437, Bericht
   14.136 → 6.981, Prognose 14.074 → 2.590, ÖPNV 13.479 → 3.083, Nutzung 7.837 → 2.608, Markt 7.599 → 2.120, Leistung 6.057 → 1.491.
+- **Schneller zum eigenen Gebiet, 15.12.2026 (Runde AE):** Die Bedienwege am iPhone live geprüft (Gebiet wählen, Suchen, Karte). Das
+  Gebietsfeld ist schon ein Suchfeld („tüb“ → Tübingen); umständlich waren der Weg dorthin bei jedem Start und die Lage auf der Karte:
+  - Ohne Gebiet im Link startet die Seite im zuletzt selbst gewählten Gebiet (`mp-scope`). Links und eingebettete Seiten behalten ihr
+    Gebiet, gemerkt wird nur die eigene Wahl.
+  - Schnellwahl oben in der Gebietsliste (`searchable(sel, { top })` in `web/combo.js`): „In meiner Nähe“ und bis zu fünf zuletzt gewählte
+    Gebiete (`mp-recent`). Die Suche (Strg K) zeigt dieselben Gebiete ohne Eingabe oben.
+  - „In meiner Nähe“ fragt den Standort im Browser ab und wählt den nächsten Ortsmittelpunkt (`municipalities[].c` aus `latest.json`) unter
+    den Gebieten der Liste. Liegt er außerhalb dieses Gebiets, nennt ein Hinweis das gewählte Gebiet und die Entfernung.
+  - „Fertig“ unter dem aufgeklappten Filter am Handy klappt ihn zu.
+  - Karten der Übersicht und der Disposition haben unter dem Zoom „Mein Standort“ (`locateControl` in `web/mapkeys.js`, Bestimmen und
+    Zeichnen in `web/maploc.js`, erst beim ersten Tipp geladen). Ergebnis: Punkt mit Genauigkeitskreis, die Karte springt hin, Hinweis oben
+    auf der Karte und für Bildschirmleser.
+  - Der Standort wird nirgends gespeichert oder gesendet. Die Datenschutzerklärung beschreibt das und listet alle Einträge im
+    Browser-Speicher; `test/legal.test.mjs` bricht, sobald der Code einen neuen Eintrag nutzt, der dort fehlt.
 
 ## Sprache
 
