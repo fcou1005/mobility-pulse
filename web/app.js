@@ -295,7 +295,7 @@ export function renderFilterSum() {
   b.textContent = parts.join(' · '); // X-7: kurz, damit die Zeile am Handy einzeilig bleibt
   b.hidden = !parts.length; // Ansicht ohne Filter (#status): keine leere Zusammenfassung
 }
-// AB-5: Farbe der Browserleiste (meta theme-color) wie der Kopf; ohne eigene Wahl folgt sie dem System (media in index.html)
+// AB-6: Farbe der Browserleiste (meta theme-color) wie der Kopf; ohne eigene Wahl folgt sie dem System (media in index.html)
 function themeColor() {
   const th = document.documentElement.dataset.theme;
   for (const m of /** @type {NodeListOf<HTMLMetaElement>} */ (document.querySelectorAll('meta[name="theme-color"]'))) m.content = th === 'dark' || th === 'light' ? CHROME[th] : (/dark/.test(m.media) ? CHROME.dark : CHROME.light);

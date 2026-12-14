@@ -31,7 +31,7 @@ export function setAnswer(el, a) {
 export const viewSlot = (el) => el?.closest?.('.view')?.querySelector(':scope > .view-answer') || null;
 /** Antwort in den Platz der Ansicht setzen und '' liefern; ohne Platz (eingebettet, Druck) das HTML zum Einsetzen */
 export function putAnswer(el, a) { const slot = viewSlot(el); if (slot) { setAnswer(slot, a); return ''; } return answerHtml(a); }
-/** Platz leeren (Ansicht ohne Antwort, z. B. keine Gemeinde gewählt); data-none beendet den Platzhalter (AB-3, CSS .view-answer:empty) */
+/** Platz leeren (Ansicht ohne Antwort, z. B. keine Gemeinde gewählt); data-none beendet den Platzhalter (AB-4, CSS .view-answer:empty) */
 export function clearAnswer(el) { const slot = viewSlot(el); if (slot) { slot.setAttribute('data-none', ''); slot.innerHTML = ''; } }
 /** Antwort für „noch keine Daten“: Satz mit Grund, drei leere Kennzahlen */
 export const answerEmpty = (id, sentence) => answerHtml({ id, sentence, kpis: [] });

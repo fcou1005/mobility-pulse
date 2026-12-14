@@ -9,7 +9,7 @@ export const MP7 = Object.freeze({
 });
 export const MORE = Object.freeze({ light: '#a7b0b9', dark: '#5b6573' }); // „Weitere“
 export const SURFACE = Object.freeze({ light: '#ffffff', dark: '#161d26' }); // Fläche der Panels (index.html --panel)
-export const CHROME = Object.freeze({ light: '#eaeef2', dark: '#121820' }); // Browserleiste (meta theme-color) = Kopf (index.html --bg-2), AB-5
+export const CHROME = Object.freeze({ light: '#eaeef2', dark: '#121820' }); // Browserleiste (meta theme-color) = Kopf (index.html --bg-2), AB-6
 /** fester Platz (0–6) je Anbieter; alle anderen: „Weitere“ */
 export const OP_SLOT = Object.freeze({ nextbike: 0, Dott: 1, Voi: 2, Lime: 3, Donkey: 4, Bolt: 5, 'DB Connect': 6 });
 export const SLOTS = MP7.light.length;

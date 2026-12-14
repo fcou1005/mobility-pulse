@@ -43,7 +43,7 @@ export function firstVisit() {
   box.addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('button[data-role]'); if (b instanceof HTMLElement) done(b.dataset.role || ''); });
   box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); done(''); } });
 }
-// Startansicht später ändern (das versprach die Karte schon vorher, es gab aber keinen Ort dafür): Auswahl „Beim Öffnen“ in Seitenleiste bzw. Menü ⋯
+// AB-3: Startansicht später ändern (das versprach die Karte schon vorher, es gab aber keinen Ort dafür): Auswahl „Beim Öffnen“ in Seitenleiste bzw. Menü ⋯
 export function bindStartPick() {
   const sel = /** @type {HTMLSelectElement|null} */ ($('#sel-start')); if (!sel) return;
   try { const r = localStorage.getItem('mp-rolle'); sel.value = r && ROLE_START[r] ? r : ''; } catch { /* ohne Speicher: Standard */ }
