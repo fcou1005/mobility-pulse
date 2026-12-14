@@ -9,12 +9,16 @@ const phone = () => matchMedia('(max-width:640px)').matches;
 
 // X-6 / Y-2: lange Hinweise und Methodik-Absätze auf drei Zeilen, „mehr“ klappt auf. Gekürzt wird erst ab rund fünf Zeilen,
 // damit kein Knopf nur eine Zeile spart. Nur reine Textblöcke (keine Blöcke, Tabellen oder Bedienelemente darin).
-const NOTE_SEL = 'p.muted.small, p.small, p.note, p.fv-sub, p.pt-infl, div.note, div.fv-sub, div.sub, div.muted.small, .muted.small > p, #ops-status';
+const NOTE_SEL = 'p.muted.small, p.small, p.note, p.fv-sub, p.pt-infl, div.note, div.fv-sub, div.sub, div.muted.small, .muted.small > p, #ops-status, #ops-col-head';
 const NOTE_SKIP = '.answer,.toc,.hero,details:not([open]),table,.tile,.empty,.map-legend,.toolbar,.inline-form,.foot,.fv-lead,.view-answer,.data-origin,#notice,.lz-asked';
 export function clampNotes(/** @type {HTMLElement} */ view) {
   if (!phone()) return;
   for (const p of /** @type {NodeListOf<HTMLElement>} */ (view.querySelectorAll(NOTE_SEL))) {
-    if (p.dataset.cl || !p.offsetParent || p.closest(NOTE_SKIP)) continue;
+    if (!p.offsetParent || p.closest(NOTE_SKIP)) continue;
+    // AC-2: schon geprüft – nur neu, wenn sich der Text geändert hat (Statuszeile und Spot-Kopf füllen sich erst nach dem Rechnen; vorher blieben sie ungekürzt)
+    const tl = String((p.textContent || '').length);
+    if (p.dataset.cl) { if (p.dataset.cl === '0' || p.dataset.tl === tl || p.classList.contains('open')) continue; if (p.nextElementSibling?.classList.contains('clamp-more')) p.nextElementSibling.remove(); p.classList.remove('clamp'); }
+    p.dataset.tl = tl;
     if (p.querySelector('p,div,ul,ol,table,button,input,select,textarea,details') || /flex|grid/.test(getComputedStyle(p).display)) { p.dataset.cl = '0'; continue; }
     p.dataset.cl = '1';
     const lh = parseFloat(getComputedStyle(p).lineHeight) || 20;
@@ -63,7 +67,39 @@ export function tidyTables(/** @type {HTMLElement} */ view) {
     btn.setAttribute('aria-expanded', String(open));
   }
 }
-export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); }
+export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); opsFold(view); fewCols(view); }
+
+// AC-1: Planungs-Auswahl der Disposition am Handy als eine Zeile wie der Filter („Voi · E-Scooter · Jetzt (Nachmittag) · Priorität mittel ⌄“),
+// aufklappbar; der Plan rechnet bei jeder Änderung selbst neu. Vorher standen Auswahl, Regler und Knopf rund 400 px zwischen Antwort und Karte.
+function opsFold(/** @type {HTMLElement} */ view) {
+  const form = /** @type {HTMLElement|null} */ (view.querySelector(':scope > .panel > .ops-form')); if (!form) return;
+  let b = /** @type {HTMLButtonElement|null} */ (form.previousElementSibling?.classList.contains('ops-fsum') ? form.previousElementSibling : null);
+  if (!phone()) { if (b) { b.remove(); form.classList.remove('fold', 'open'); } return; }
+  if (!b) {
+    b = document.createElement('button'); b.type = 'button'; b.className = 'filters-sum ops-fsum'; b.setAttribute('aria-expanded', 'false');
+    if (!form.id) form.id = 'ops-form-main'; b.setAttribute('aria-controls', form.id); form.before(b); form.classList.add('fold');
+  }
+  const sel = (/** @type {string} */ id) => { const s = /** @type {HTMLSelectElement|null} */ (view.querySelector(id)); return s && s.selectedIndex >= 0 ? s.options[s.selectedIndex].text.replace(/\s*\(\d[^)]*\)\s*$/, '').trim() : ''; };
+  const prio = (form.querySelector('.ops-prio [role=status], .ops-prio output')?.textContent || '').replace(/\s*\(λ[^)]*\)/, '').trim();
+  const txt = [sel('#ops-op'), sel('#ops-type'), sel('#ops-band'), prio].filter(Boolean).join(' · ');
+  if (b.textContent !== txt) b.textContent = txt;
+}
+// AC-3: breite Zahlentabellen am Handy erst mit den Spalten, nach denen man handelt; „Alle n Spalten zeigen“ holt den Rest
+// (Deploy-Spots: Rang und Lage, Bedarf, Bestand, Fehlmenge statt 11 Spalten, die seitlich weit über den Bildschirm ragten)
+const FEW = /** @type {Record<string, number[]>} */ ({ 'ops-spots': [0, 5, 6, 7] });
+function fewCols(/** @type {HTMLElement} */ view) {
+  for (const [id, keep] of Object.entries(FEW)) {
+    const tb = /** @type {HTMLTableElement|null} */ (view.querySelector(`#${id}`)), w = /** @type {HTMLElement|null} */ (tb?.closest('.tbl') || null); if (!tb || !w) continue;
+    let b = /** @type {HTMLButtonElement|null} */ (w.previousElementSibling?.classList.contains('cols-b') ? w.previousElementSibling : null);
+    const n = tb.tHead?.rows[0]?.cells.length || 0;
+    if (!phone() || n <= keep.length) { b?.remove(); w.classList.remove('few'); continue; }
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'tbl-cut cols-b'; w.before(b); if (w.dataset.cols !== '1') w.classList.add('few'); }
+    for (const r of [...(tb.tHead?.rows || []), ...(tb.tBodies[0]?.rows || [])]) [...r.cells].forEach((c, i) => c.classList.toggle('cx', c.colSpan === 1 && !keep.includes(i)));
+    const few = w.classList.contains('few'), txt = few ? t('ux.colsAll', { n: fmt(n) }) : t('ux.colsLess');
+    if (b.textContent !== txt) b.textContent = txt;
+    b.setAttribute('aria-expanded', String(!few));
+  }
+}
 
 // AA-3: Abschnittsmenü in der Leiste (Rechner). Sobald die Sprungleiste „Auf dieser Seite“ oben aus dem Bild ist, zeigt die Leiste den
 // Abschnitt, in dem man gerade liest; ein Klick öffnet die Liste aller Abschnitte. Gleiche Ziele wie die Sprungleiste (buildToc in app.js).
@@ -124,6 +160,10 @@ export function bindHandy() {
     if (nl && nl.getAttribute('href') === location.hash && scrollY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
     const b = tgt?.closest?.('button.clamp-more'), p = b?.previousElementSibling; // „mehr“ / „weniger“ unter gekürzten Hinweisen
     if (b && p?.classList.contains('clamp')) { const open = p.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); b.textContent = t(open ? 'ux.less' : 'ux.more'); return; }
+    const fs = /** @type {HTMLElement|null} */ (tgt?.closest?.('button.ops-fsum')), ff = fs?.nextElementSibling; // AC-1: Planungs-Auswahl auf/zu
+    if (fs && ff) { const open = ff.classList.toggle('open'); fs.setAttribute('aria-expanded', String(open)); return; }
+    const cb = /** @type {HTMLElement|null} */ (tgt?.closest?.('button.cols-b')), cw = /** @type {HTMLElement|null} */ (cb?.nextElementSibling); // AC-3: alle Spalten / weniger
+    if (cb && cw?.classList.contains('tbl')) { const few = cw.classList.toggle('few'); cw.dataset.cols = few ? '0' : '1'; const v = /** @type {HTMLElement|null} */ (cw.closest('.view')); if (v) fewCols(v); return; }
     const c = tgt?.closest?.('button.tbl-cut'), w = /** @type {HTMLElement|null} */ (c?.previousElementSibling); // alle Zeilen / weniger
     if (!c || !w?.classList.contains('tbl')) return;
     const cut = w.classList.toggle('cut'); w.dataset.open = cut ? '0' : '1';
@@ -131,6 +171,7 @@ export function bindHandy() {
     c.textContent = cut ? t('ux.rowsAll', { n: fmt(n) }) : t('ux.rowsLess'); c.setAttribute('aria-expanded', String(!cut));
     if (cut) w.scrollIntoView({ block: 'nearest' });
   });
+  document.addEventListener('input', (e) => { const v = /** @type {HTMLElement|null} */ (/** @type {HTMLElement} */ (e.target)?.closest?.('#view-ops')); if (v && phone()) opsFold(v); }); // AC-1: Zeile folgt der Auswahl
   document.addEventListener('keydown', (e) => { // AA-3: Abschnittsmenü mit Pfeiltasten, Esc schließt und gibt den Fokus an den Knopf zurück
     const l = document.getElementById('secm-l'); if (!l || l.hidden) return;
     if (e.key === 'Escape') { secOpen(false); document.getElementById('secm-b')?.focus({ preventScroll: true }); return; }

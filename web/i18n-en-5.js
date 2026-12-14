@@ -56,6 +56,8 @@ export default {
   "ux.less": "less",
   "ux.rowsAll": "Show all {n} rows",
   "ux.rowsLess": "Show fewer rows",
+  "ux.colsAll": "Show all {n} columns",
+  "ux.colsLess": "Show fewer columns",
   "pal.title": "Jump to",
   "pal.ph": "View, section, municipality or action …",
   "pal.sections": "Section",

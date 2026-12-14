@@ -123,6 +123,19 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Farbe der Browserleiste (`meta theme-color`) wie der Kopf, hell und dunkel getrennt, folgt auch der eigenen Wahl (`CHROME` in `web/tokens.js`).
 
   Ergebnis mit Testdaten: CLS Handy 0,09, Rechner 0,07; die Antwort beginnt am Handy bei 405 px.
+- **Disposition am Handy, 15.12.2026 (Runde AC):** Live gemessen (Stuttgart, Voi, 390 px): rund 10.900 px Seite mit 2.660 Wörtern. Zwischen
+  Antwort und Karte standen Auswahl, Regler und „Plan berechnen“ (rund 400 px) und eine acht Zeilen lange Statuszeile; Deploy-Spots hatten
+  11 Spalten und einen 14-zeiligen Kopftext; je Tour vier Zeilen Reihenfolge-Vergleich. Jetzt bis 640 px:
+  - Die Planungs-Auswahl ist eine Zeile wie der Filter („Voi · E-Scooter · Jetzt (Nachmittag) · Priorität mittel“, `opsFold` in
+    `web/app-tidy.js`); Antippen klappt Auswahl und Parameter auf. Der Plan rechnet bei jeder Änderung selbst neu.
+  - Statuszeile, Kopf der Deploy-Spots und Zählung der Einsammelliste sind auf drei Zeilen gekürzt, auch wenn sich ihr Text erst nach dem
+    Rechnen füllt (`clampNotes` prüft bei geändertem Text neu; vorher blieben sie lang, weil sie beim ersten Blick noch kurz waren).
+    Der Reihenfolge-Vergleich je Tour steht auf einer Zeile mit „mehr“.
+  - Deploy-Spots zeigen erst Rang und Lage, Bedarf, Bestand und Fehlmenge; „Alle 11 Spalten zeigen“ holt den Rest (`fewCols`, `FEW`).
+  - Die Klappe „Methode“ lädt ihren Inhalt erst beim Aufklappen (`web/ops-method.js`, Wörterbuch-Bereich `opsm`). Die Disposition lädt
+    dadurch 4,5 KB weniger (Budget 265,3 statt 269,9 von 270 KB).
+
+  Mit Testdaten: Seite 9.456 → 8.735 px, sichtbare Wörter 2.319 → 1.733, Karte beginnt bei 1.315 statt 1.715 px.
 
 ## Sprache
 

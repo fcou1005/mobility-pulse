@@ -59,6 +59,8 @@ export default {
   "ux.less": "weniger",
   "ux.rowsAll": "Alle {n} Zeilen zeigen",
   "ux.rowsLess": "Weniger Zeilen zeigen",
+  "ux.colsAll": "Alle {n} Spalten zeigen",
+  "ux.colsLess": "Weniger Spalten zeigen",
   "pal.title": "Springen",
   "pal.ph": "Ansicht, Abschnitt, Gemeinde oder Aktion …",
   "pal.sections": "Abschnitt",

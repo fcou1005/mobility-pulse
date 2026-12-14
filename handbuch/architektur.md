@@ -76,7 +76,9 @@ N s gewartet“, wenn das länger als eine halbe Sekunde dauert. Vorher kostete 
 Gemeinsame Bausteine der Oberfläche: `web/answer.js` (Antwort-Komponente), `web/charttip.js` (Hover-Layer für alle Diagramme), `web/tokens.js` (Farben), `web/app-terms.js` (Begriffe, Erstbesuch). Das Stadt-Paket (`web/stadt.js`) lädt wie die anderen Ansichten erst beim Öffnen.
 
 Die nachgeladenen Ansichten sind ebenso geteilt: `web/ops.js` (Disposition), `web/report.js` (Bericht) und `web/forecast.js` (Prognose) sind
-Fassaden mit `export *` aus `ops-data|plan|extra.js`, `report-core|maps|watch|avail|more.js` und `forecast-data|parts|view.js`. Das
+Fassaden mit `export *` aus `ops-data|plan|extra.js`, `report-core|maps|watch|avail|more.js` und `forecast-data|parts|view.js`. Erst bei
+Bedarf geladen: `web/ops-method.js` (Klappe „Methode“ der Disposition, Bereich `opsm`), `web/palette.js` (Suche, Bereich `pal`) und
+`web/app-tidy.js`, `web/app-touch.js` (Aufräumen nach dem Zeichnen, Fingerbedienung). Das
 Wörterbuch `web/i18n-dict.js` fügt `web/i18n-de-1…7.js` und `web/i18n-en-1…7.js` in der ursprünglichen Reihenfolge zusammen.
 
 ## Rechenkerne in `lib/`

@@ -1,6 +1,6 @@
 // Mobility Pulse — Disposition (Ansicht) – vermutete Deploy-Spots, Straßenkilometer (OSRM), Einsammelliste (aus ops.js geschnitten; ops.js bleibt die Fassade für alle Importe).
 import * as O from './pulse-ops.js';
-import { t, lang, fmtLocale } from './i18n.js';
+import { t, lang, fmtLocale, ensureI18n } from './i18n.js';
 import { $, AHP_L, DAY_BERLIN, S, X, allRuns, ascii, download, idleCls, slug, status, tick, tok, zoneSource } from './ops-data.js';
 import { DAYMON, avgText, computePlan, drawLayers, drawRoutes, legend, markFocus, osmLink, planStatus, renderRuns, renderTiles, spotTitle, typesText, whenText } from './ops-plan.js';
 
@@ -375,24 +375,16 @@ function flyViol(i) {
   S.map.setView([v.lat, v.lon], Math.max(17, S.map.getZoom()), { animate: !reduced() });
   S.violMk[i]?.openPopup(); box.focus({ preventScroll: true });
 }
-// Methode als aufklappbarer Block über die volle Breite (das Panel trägt .prose mit 76ch; Breite hier per Inline-Stil aufgehoben),
-// innen Spalten mit lesbarer Zeilenlänge
+// Methode als aufklappbarer Block über die volle Breite (das Panel trägt .prose mit 76ch; Breite hier per Inline-Stil aufgehoben).
+// AC-0: der Inhalt (rund 11.000 Zeichen Text) kommt erst beim Aufklappen: Modul ops-method.js mit eigenem Wörterbuch-Bereich „opsm“,
+// damit die Disposition beim Öffnen weniger lädt (Budget 270 KB stand bei 269,9)
 export function renderMethod() {
-  const A = O.AHP, f = (x) => x < 1 ? `1/${Math.round(1 / x)}` : String(x), el = $('#ops-method'), D = O.DEFAULTS;
+  const el = $('#ops-method');
   el.style.maxWidth = 'none';
-  el.innerHTML = `<details><summary style="cursor:pointer"><h2 style="display:inline;margin:0">${t('ops.method')}</h2> <span class="muted small">${t('ops.demandDeploySpotsAhpRuns')}</span></summary>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,44ch),1fr));gap:0 var(--s5);margin-top:var(--s2)">
-  <section><h3>${t('ops.measuredDemandNetOutflow')}</h3><p>${t('ops.perCell250MAndTimeOfDayBand', { prelimH: D.prelimH })}</p>
-  <h3>${t('ops.needFleetShortfall')}</h3><p>${t('ops.needMax0NetOutflowHHorizon', { horizonH: D.horizonH, baseH: D.baseH, minPerSpot: D.minPerSpot, maxPerSpot: D.maxPerSpot, spotRadiusM: D.spotRadiusM })}</p>
-  <h3>${t('ops.deploySpotsMcda')}</h3><p>${t('ops.factorsStandardisedTo0195th')}</p>
-  <h3>${t('ops.uncertaintyH')}</h3><p>${t('ops.uncertaintyText', { z: O.BOOT.z, draws: O.BOOT.draws, minShare: O.BOOT.minShare * 100 })}</p></section>
-  <section><h3>${t('ops.weightsAhp')}</h3><div class="tbl"><table><thead><tr><th>AHP</th>${A.criteria.map(c => `<th class="n">${AHP_L[c]}</th>`).join('')}<th class="n">${t('ops.weight')}</th></tr></thead><tbody>${A.criteria.map((c, i) => `<tr><td>${AHP_L[c]}</td>${A.matrix[i].map(x => `<td class="n mono">${f(x)}</td>`).join('')}<td class="n mono"><b>${A.weights[c].toFixed(3)}</b></td></tr>`).join('')}</tbody></table></div>
-  <p class="small">${t('ops.saatyScale1EquallyImportant3', { lambdaMax: X.fmt(A.lambdaMax, 3), cr: X.fmt(A.cr, 4) })}</p></section>
-  <section><h3>${t('ops.runs')}</h3><p>${t('ops.rebalanceSurplusMeans', { minBatteryForMove: D.minBatteryForMove, v1: D.maxPickupM / 1000, swapThreshold: f(D.swapThreshold), swapRangeKm: f(D.swapRangeKm) })}</p>
-  <p>${t('ops.swapRangeRule', { share: Math.round(O.RANGE_LIMIT.share * 100), maxP95: O.RANGE_LIMIT.maxP95Km, minN: O.RANGE_LIMIT.minN, std: f(D.swapRangeKm) })}</p>
-  <p>${t('ops.bundlingByAreaOpenJob', { v0: D.maxRunMin / 60 })}</p>
-  <p>${t('ops.orderPerRunPrio', { levels: O.PRIO_LEVELS.map((l, i) => `${i} = λ ${X.fmt(l, l % 1 ? 1 : 0)}`).join(', '), exactMax: O.EXACT_MAX, osrmMax: OSRM_MAX, detour: X.fmt(D.detour, 2), speedKmh: D.speedKmh })}</p>
-  <p>${t('ops.prioValues', { energyW: X.fmt(O.PRIO.energyW, 1), idleW: X.fmt(O.PRIO.idleW, 1), idleRefH: O.PRIO.idleRefH, longIdleH: O.PRIO.longIdleH, longIdleBonus: X.fmt(O.PRIO.longIdleBonus, 1), needRef: O.PRIO.needRef, emptyBonus: X.fmt(O.PRIO.emptyBonus, 1), fullStation: X.fmt(O.PRIO.fullStation, 1) })}</p></section>
-  <section><h3>${t('ops.limits')}</h3><p>${t('ops.idleTimeCountsFromFirst')}</p></section>
-  </div></details>`;
+  el.innerHTML = `<details><summary style="cursor:pointer"><h2 style="display:inline;margin:0">${t('ops.method')}</h2> <span class="muted small">${t('ops.demandDeploySpotsAhpRuns')}</span></summary><div class="opsm-b"></div></details>`;
+  const d = el.querySelector('details'), b = el.querySelector('.opsm-b');
+  d.addEventListener('toggle', () => {
+    if (!d.open || b.childElementCount) return;
+    Promise.all([import('./ops-method.js'), ensureI18n(['opsm'])]).then(([m]) => { b.innerHTML = m.methodBody(OSRM_MAX); }).catch(() => { b.textContent = t('ops.tryAgain'); });
+  });
 }
