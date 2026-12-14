@@ -538,7 +538,7 @@ export function renderSpots() {
     const osm = osmLink(s.lat, s.lon);
     const place = s.park ? esc(parkLabel(s.park)) : t('ops.cellCentre');
     const main = s.rank > GEO_TOP ? place : `<span class="geo-main" translate="no" data-geo="${k}" data-fallback="${place}">${g ? esc(g) : g === null ? place : `<span class="muted">${t('ops.lookingUpAddress')}</span>`}</span>`;
-    return `<tr><td><span class="mono muted">${s.rank}.</span> ${main}<div class="sub-line">${osm}${s.rank <= GEO_TOP ? `, ${place}` : ''}</div></td>
+    return `<tr><td><span class="mono muted">${s.rank}.</span> ${main}<div class="sub-line">${osm}${s.rank <= GEO_TOP ? `<span class="geo-place"${g === null ? ' hidden' : ''}>, ${place}</span>` : ''}</div></td>
     <td class="n">${f(s.startsPerHourOp, 2)}<div class="sub-line">${t('ops.market', { startsPerHour: f(s.startsPerHour, 2) })}</div></td><td class="n">${f(s.endsPerHourOp, 2)}<div class="sub-line">${t('ops.endsCountedK', { counted: f(s.endsPerHour, 2), k: f(s.balanceK ?? 1, 2) })}</div></td>
     <td class="n"><b>${sgn(s.outPerHourOp)}</b><div class="sub-line">${t('ops.outRange', { se: f(s.outSeOp, 2), lo: sgn(s.outLoOp ?? 0), hi: sgn(s.outHiOp ?? 0), low: f(s.outLowOp ?? 0, 2) })}${fl ? `, ${t('ops.flowsOutIn2', { v0: f(s.flow?.out || 0), v1: f(s.flow?.in || 0) })}` : ''}</div></td>
     <td class="n">${f(s.hours, 1)} h<div class="sub-line">${t('ops.startsEnds', { starts: f(s.starts), ends: f(s.ends) })}</div></td>

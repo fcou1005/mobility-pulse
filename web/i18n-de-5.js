@@ -57,6 +57,8 @@ export default {
   "ux.dataStale": "Stand veraltet",
   "ux.more": "mehr",
   "ux.less": "weniger",
+  "ux.rowsAll": "Alle {n} Zeilen zeigen",
+  "ux.rowsLess": "Weniger Zeilen zeigen",
   "app.srcShort": "{usable}/{counted} Quellen",
   "app.allOpsShort": "alle Anbieter",
   "app.allTypesShort": "alle Arten",

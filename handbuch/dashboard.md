@@ -43,12 +43,34 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Die Sprungleiste „Auf dieser Seite“ bricht ihr Etikett nicht mehr Wort für Wort um.
 
   Bis 640 px Breite gilt zusätzlich:
-  - Lange Hinweise (`p.muted.small`, meist Methodik unter Karten und Tafeln) zeigen drei Zeilen, „mehr“ klappt auf (`clampNotes` in `web/app.js`). Der
+  - Lange Hinweise (meist Methodik unter Karten und Tafeln) zeigen drei Zeilen, „mehr“ klappt auf (`clampNotes` in `web/app-handy.js`). Der
     Text bleibt im Dokument und im Druck vollständig.
   - Die Anbieter-Tabelle der Übersicht hat keine Quellenspalte; die steht unter Prüfen › Quellen.
   - Die Übersicht lässt die Kacheln weg, die die Antwort wiederholen (verfügbar, gesperrt, Quellen).
 
   Auf Geräten mit Fingerbedienung entfallen die Tastatur-Hinweise unter den Karten. Für Hilfsmittel bleiben sie über `aria-describedby` erhalten.
+- **Telefon, zweiter Rundgang 14.12.2026 (Runde Y):** Die 24 Ansichten waren auf 390 px zusammen rund 205.000 px lang, vor allem wegen langer
+  Tabellen (Vergleich 100 Zeilen, Preisänderungen 48, Soll je Tageszeit 41). Texttabellen ragten seitlich weit über den Bildschirm; ihre Zeilen
+  wurden bis zu 470 px hoch, weil eine schmale Spalte den langen Text trug. `web/app-handy.js` (nur bis 640 px Breite, von `app.js` nachgeladen,
+  nicht im Startpaket) ändert nach jedem Zeichnen der Ansicht:
+  - Tabellen mit mehr als 12 Zeilen zeigen 10, darunter „Alle n Zeilen zeigen“ (`tidyTables`). Tabellen mit eigenem „weitere zeigen“ werden erst ab
+    30 Zeilen gekürzt.
+  - Texttabellen werden zu Karten: je Zeile ein Block, die erste Zelle als Titel, jede weitere Zelle mit ihrer Spaltenüberschrift links daneben.
+    Karten werden Tabellen mit 3 bis 8 Spalten, die breiter als der Bildschirm sind und lange Texte (im Mittel ab 20 Zeichen) oder hohe Zeilen
+    (ab 120 px) haben. Dazu kommen zweispaltige Tabellen mit langem Text (ab 80 Zeichen), bei denen der Text unter dem Begriff steht. Betroffen
+    sind z. B. Ausschreibungen, der Lizenz-Assistent, „Fehlt bei mir“ im Spot-Abgleich und „Modell“ unter Grundlagen. Zahlentabellen bleiben
+    Tabellen.
+  - „mehr“ kürzt jetzt auch Untertitel (`div.sub`), Methodik der Prognose (`fv-sub`), Notizen (`note`) und die Parameterzeile der Disposition,
+    jeweils erst ab rund fünf Zeilen.
+  - Disposition: Die Kacheln Flotte, Spots und Touren entfallen, weil die Antwort sie nennt. Unter den Deploy-Spots steht der Ort nicht doppelt,
+    wenn keine Adresse gefunden wurde.
+
+  Auf Geräten mit Fingerbedienung sind Umschalter (`*-tog`), Sprungleiste, „Als Tabelle“ und „weitere zeigen“ mindestens 40 px hoch. Deren eigene
+  Regeln hatten die 44 px von oben überschrieben. Optionsfelder sind 20 px groß.
+
+  Ergebnis (Fixture Stuttgart): 12 % kürzer insgesamt, Disposition −25 %, Grundlagen −23 %, Marktindex −31 %, Vergleich −48 %. Spot-Abgleich
+  und Ausschreibungen sind länger, weil die Karten alles zeigen, was vorher seitlich verborgen war. axe am Handy: 0 Verstöße in den geänderten
+  Ansichten.
 
 ## Sprache
 

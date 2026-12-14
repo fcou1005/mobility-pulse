@@ -348,10 +348,34 @@ svg.chart .mon-pt{stroke:var(--panel);stroke-width:2}svg.chart .mon-pt.warn{fill
 }
 /* X-3: Tastatur-Hinweise unter Karten nur, wo es Tastatur oder Maus gibt (bleiben über aria-describedby für Hilfsmittel erhalten) */
 @media (pointer:coarse){.mk-hint{display:none}}
-/* X-5: lange Hinweise am Handy auf drei Zeilen, „mehr“ klappt auf (app.js clampNotes); Druck zeigt alles */
-.health .hc-s{display:none}p.clamp:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
-button.clamp-more{display:inline-flex;align-items:center;background:none;border:0;padding:0;margin:-10px 0 0;color:var(--accent);font-size:.8125rem;font-weight:500;min-height:36px;cursor:pointer}
-@media print{p.clamp{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}}
+/* X-5, Y-2: lange Hinweise am Handy auf drei Zeilen, „mehr“ klappt auf (app-handy.js clampNotes); Druck zeigt alles */
+.health .hc-s{display:none}:is(p,div).clamp:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+button.clamp-more{display:flex;width:fit-content;align-self:flex-start;align-items:center;background:none;border:0;padding:0;margin:-4px auto 0 0;color:var(--accent);font-size:.8125rem;font-weight:500;min-height:36px;cursor:pointer}
+p.clamp+button.clamp-more{margin-top:-10px}
+@media print{.clamp{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}button.clamp-more{display:none!important}}
+/* Y-1, Y-3 (app-handy.js tidyTables): lange Tabellen am Handy mit 10 Zeilen und „Alle n Zeilen zeigen“; Texttabellen als Karten
+   (je Zeile ein Block, Spaltenüberschrift vor jedem Wert); Druck und breitere Bildschirme zeigen die Tabelle wie bisher */
+button.tbl-cut{display:none}
+@media (max-width:640px){
+  .tbl.cut tbody tr:nth-child(n+11){display:none}
+  button.tbl-cut{display:inline-flex;align-items:center;margin:var(--s2) 0 0;min-height:40px;padding:0 var(--s4);border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--accent);font-size:.8125rem;font-weight:500;cursor:pointer}
+  .tbl.stack{overflow:visible;max-height:none;background:none}
+  .tbl.stack>table{display:block;width:auto;min-width:0}
+  .tbl.stack>table>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tbl.stack>table>tbody{display:block}
+  .tbl.stack>table>tbody>tr{display:block;padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+  .tbl.stack>table>tbody>tr>td:nth-child(n){display:flow-root;border:0;padding:2px 0;text-align:left;position:static;min-width:0;max-width:none;width:auto;box-shadow:none;background:none;white-space:normal}
+  .tbl.stack>table>tbody>tr>td:first-child{font-weight:600;padding-bottom:var(--s1)}
+  .tbl.stack>table>tbody>tr>td[data-label]:not(:first-child){position:relative;padding-left:calc(38% + var(--s2));min-height:1.6em}
+  .tbl.stack>table>tbody>tr>td.st-l2[data-label]:not(:first-child){min-height:3.1em}
+  .tbl.stack>table>tbody>tr>td[data-label]:not(:first-child)::before{content:attr(data-label);position:absolute;left:0;top:2px;width:38%;color:var(--muted);font-weight:400;font-size:.8125rem;line-height:1.5}
+  .tbl.stack.st2>table>tbody>tr>td[data-label]:not(:first-child){padding-left:0;min-height:0}.tbl.stack.st2>table>tbody>tr>td[data-label]:not(:first-child)::before{content:none}
+  .tbl.stack>table>tbody>tr>td:nth-child(n):empty,.tbl.stack>table>tbody>tr>td.st-x:nth-child(n){display:none}
+  .panel-head .inline-form select{min-width:8.5em} /* Auswahl im Tafelkopf nicht auf „Morge…“ stauchen */
+  /* Y-4: Disposition – Kacheln, die die Antwort wiederholen (Flotte, Spots, Touren), am Handy aus */
+  #ops-tiles .tile:nth-child(1),#ops-tiles .tile:nth-child(3),#ops-tiles .tile:nth-child(7){display:none}
+}
+@media print{.tbl.cut tbody tr{display:table-row!important}button.tbl-cut{display:none!important}}
 /* X-6: Anbieter-Tabelle am Handy ohne Quellenspalte (steht unter Prüfen › Quellen) */
 @media (max-width:640px){#tbl-operators th:nth-child(2),#tbl-operators td:nth-child(2){display:none}
   /* X-8: Kacheln der Übersicht, die die Antwort darüber wiederholen (verfügbar, gesperrt, Quellen), am Handy aus */
@@ -363,6 +387,10 @@ button.clamp-more{display:inline-flex;align-items:center;background:none;border:
   .combo-opt{min-height:40px;align-items:center}
   .leaflet-bar a{width:44px!important;line-height:44px!important}
   input[type=checkbox]{width:22px;height:22px}
+  /* Y-5: Umschalter, Sprungleiste und Knöpfe, deren eigene Regeln (später geladen oder spezifischer) die 44 px oben überschrieben */
+  :is(.cmp-tog,.fl-tog,.fv-tog,.sp-tog,.ops-gkind) button,.toc button.chip,.ct-tbl-btn,.more-rows{min-height:40px!important}
+  .fv-pill button{width:32px!important;height:32px!important}
+  input[type=radio]{width:20px;height:20px}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}}
 /* Druck / Kundenmodus auf Papier: helles Schema, keine Bedienelemente, nichts abgeschnitten */

@@ -54,6 +54,8 @@ export default {
   "ux.dataStale": "Snapshot outdated",
   "ux.more": "more",
   "ux.less": "less",
+  "ux.rowsAll": "Show all {n} rows",
+  "ux.rowsLess": "Show fewer rows",
   "app.srcShort": "{usable}/{counted} sources",
   "app.allOpsShort": "all operators",
   "app.allTypesShort": "all types",
