@@ -348,17 +348,16 @@ svg.chart .mon-pt{stroke:var(--panel);stroke-width:2}svg.chart .mon-pt.warn{fill
 }
 /* X-3: Tastatur-Hinweise unter Karten nur, wo es Tastatur oder Maus gibt (bleiben über aria-describedby für Hilfsmittel erhalten) */
 @media (pointer:coarse){.mk-hint{display:none}}
-/* X-5, Y-2: lange Hinweise am Handy auf drei Zeilen, „mehr“ klappt auf (app-handy.js clampNotes); Druck zeigt alles */
+/* X-5, Y-2: lange Hinweise am Handy auf drei Zeilen, „mehr“ klappt auf (app-tidy.js clampNotes); Druck zeigt alles */
 .health .hc-s{display:none}:is(p,div).clamp:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 button.clamp-more{display:flex;width:fit-content;align-self:flex-start;align-items:center;background:none;border:0;padding:0;margin:-4px auto 0 0;color:var(--accent);font-size:.8125rem;font-weight:500;min-height:36px;cursor:pointer}
 p.clamp+button.clamp-more{margin-top:-10px}
 @media print{.clamp{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}button.clamp-more{display:none!important}}
-/* Y-1, Y-3 (app-handy.js tidyTables): lange Tabellen am Handy mit 10 Zeilen und „Alle n Zeilen zeigen“; Texttabellen als Karten
+/* Y-1, Y-3 (app-tidy.js tidyTables): lange Tabellen am Handy mit 10 Zeilen und „Alle n Zeilen zeigen“; Texttabellen als Karten
    (je Zeile ein Block, Spaltenüberschrift vor jedem Wert); Druck und breitere Bildschirme zeigen die Tabelle wie bisher */
-button.tbl-cut{display:none}
+button.tbl-cut{display:inline-flex;align-items:center;margin:var(--s2) 0 0;min-height:40px;padding:0 var(--s4);border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--accent);font-size:.8125rem;font-weight:500;cursor:pointer}
 @media (max-width:640px){
   .tbl.cut tbody tr:nth-child(n+11){display:none}
-  button.tbl-cut{display:inline-flex;align-items:center;margin:var(--s2) 0 0;min-height:40px;padding:0 var(--s4);border:1px solid var(--line-2);border-radius:999px;background:var(--panel);color:var(--accent);font-size:.8125rem;font-weight:500;cursor:pointer}
   .tbl.stack{overflow:visible;max-height:none;background:none}
   .tbl.stack>table{display:block;width:auto;min-width:0}
   .tbl.stack>table>thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -375,6 +374,40 @@ button.tbl-cut{display:none}
   /* Y-4: Disposition – Kacheln, die die Antwort wiederholen (Flotte, Spots, Touren), am Handy aus */
   #ops-tiles .tile:nth-child(1),#ops-tiles .tile:nth-child(3),#ops-tiles .tile:nth-child(7){display:none}
 }
+/* Runde AA (Rechner, app-tidy.js): Tabellen, die in die Breite passen, ohne eigenen Scrollkasten – die Kopfzeile bleibt unter der Leiste stehen;
+   ab 25 Zeilen 20 sichtbar mit „Alle n Zeilen zeigen“. Abschnittsmenü in der Leiste, Springen (palette.js), Zeilenlänge bei breitem Bildschirm */
+@media (min-width:641px){
+  .tbl.pg{overflow:visible;max-height:none}
+  .tbl.pg th{top:var(--topbar-h,56px)}
+  .tbl.cut tbody tr:nth-child(n+21){display:none}
+}
+.secm{position:relative;min-width:0}
+#secm-b{display:inline-flex;align-items:center;gap:6px;max-width:min(40vw,520px);background:var(--panel);border:1px solid var(--line-2)}
+#secm-b .secm-k{color:var(--muted);flex:none;font-weight:400}
+#secm-c{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.secm-l{position:absolute;top:calc(100% + 6px);left:0;z-index:60;display:flex;flex-direction:column;min-width:260px;max-width:440px;max-height:60vh;overflow:auto;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 40px rgba(15,23,42,.18)}
+.secm-l button{justify-content:flex-start;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;min-height:36px;font-weight:500}
+.secm-l button:hover,.secm-l button:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.secm-l button[aria-current]{color:var(--accent);font-weight:600}
+.jump{display:inline-flex;align-items:center;gap:var(--s2);justify-content:flex-start;color:var(--muted);background:var(--panel);border:1px solid var(--line-2)}
+.jump>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}@media (min-width:1700px){.jump{min-width:11rem}.jump>span{position:static;width:auto;height:auto;overflow:visible;clip:auto}} /* bis 1700 px nur Lupe und Tastenkürzel, damit die Leiste einzeilig bleibt */
+.secm.mini .secm-k{display:none}.secm.mini #secm-c{max-width:10rem}
+.jump svg{flex:none}
+.jump kbd{margin-left:auto;padding:1px 5px;border:1px solid var(--line-2);border-radius:4px;font:inherit;font-size:.6875rem;color:var(--muted);background:var(--bg)}
+@media (max-width:640px){.secm,#btn-jump{display:none!important}}
+#pal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:12vh var(--s4) var(--s4);background:rgba(15,23,42,.38)}
+.pal-box{width:min(640px,100%);overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(15,23,42,.28)}
+#pal-q{width:100%;height:52px;padding:0 var(--s4);border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--fg);font-size:1rem;outline:none}
+#pal-list{list-style:none;margin:0;padding:6px;max-height:min(60vh,480px);overflow:auto}
+#pal-list li{display:flex;gap:var(--s3);align-items:baseline;padding:10px 12px;border-radius:8px;cursor:pointer}
+#pal-list li[aria-selected=true]{background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.pal-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pal-h{flex:none;font-size:.75rem;color:var(--muted)}
+#pal-list li.pal-none{color:var(--muted);cursor:default;white-space:normal}
+.pal-foot{margin:0;padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
+@media (min-width:821px){main :is(p,div.sub,div.note,div.fv-sub):not(.empty):not(td *):not(.tile *):not(.answer *){max-width:110ch}}
+@media (min-width:2000px){main{max-width:1760px}}
+@media print{#pal,.secm,#btn-jump{display:none!important}}
 @media print{.tbl.cut tbody tr{display:table-row!important}button.tbl-cut{display:none!important}}
 /* X-6: Anbieter-Tabelle am Handy ohne Quellenspalte (steht unter Prüfen › Quellen) */
 @media (max-width:640px){#tbl-operators th:nth-child(2),#tbl-operators td:nth-child(2){display:none}
@@ -491,6 +524,7 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
     <div class="crumbs"><span data-i18n="html.marketView" id="crumb-group">Marktbild</span><span aria-hidden="true">/</span><b data-i18n="html.allOfGermany" id="crumb-scope">Deutschlandweit</b></div>
     <nav data-i18n-aria-label="html.viewWithinSection" class="seg" id="seg" aria-label="Ansicht im Bereich" hidden></nav>
     <div class="stand">
+      <button type="button" id="btn-jump" class="jump" data-i18n-title="html.jumpTitle" title="Ansicht, Abschnitt, Gemeinde oder Aktion suchen (Strg K oder /)" aria-keyshortcuts="Control+K Meta+K /"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg><span data-i18n="html.jump">Springen</span><kbd data-i18n="html.jumpKey">Strg K</kbd></button>
       <span class="pill demo" id="demo-badge" hidden></span>
       <span data-i18n="html.asOf" class="pill plain mono live-only" id="stand-pill">Stand –</span>
       <div class="mode-toggle" id="lang-switch" role="group" aria-label="Sprache"><button type="button" data-lang="de" lang="de" aria-label="DE – Deutsch" aria-pressed="true">DE</button><button type="button" data-lang="en" lang="en" aria-label="EN – English" aria-pressed="false" tabindex="-1">EN</button></div>

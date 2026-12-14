@@ -43,7 +43,7 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Die Sprungleiste „Auf dieser Seite“ bricht ihr Etikett nicht mehr Wort für Wort um.
 
   Bis 640 px Breite gilt zusätzlich:
-  - Lange Hinweise (meist Methodik unter Karten und Tafeln) zeigen drei Zeilen, „mehr“ klappt auf (`clampNotes` in `web/app-handy.js`). Der
+  - Lange Hinweise (meist Methodik unter Karten und Tafeln) zeigen drei Zeilen, „mehr“ klappt auf (`clampNotes` in `web/app-tidy.js`). Der
     Text bleibt im Dokument und im Druck vollständig.
   - Die Anbieter-Tabelle der Übersicht hat keine Quellenspalte; die steht unter Prüfen › Quellen.
   - Die Übersicht lässt die Kacheln weg, die die Antwort wiederholen (verfügbar, gesperrt, Quellen).
@@ -51,8 +51,8 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   Auf Geräten mit Fingerbedienung entfallen die Tastatur-Hinweise unter den Karten. Für Hilfsmittel bleiben sie über `aria-describedby` erhalten.
 - **Telefon, zweiter Rundgang 14.12.2026 (Runde Y):** Die 24 Ansichten waren auf 390 px zusammen rund 205.000 px lang, vor allem wegen langer
   Tabellen (Vergleich 100 Zeilen, Preisänderungen 48, Soll je Tageszeit 41). Texttabellen ragten seitlich weit über den Bildschirm; ihre Zeilen
-  wurden bis zu 470 px hoch, weil eine schmale Spalte den langen Text trug. `web/app-handy.js` (nur bis 640 px Breite, von `app.js` nachgeladen,
-  nicht im Startpaket) ändert nach jedem Zeichnen der Ansicht:
+  wurden bis zu 470 px hoch, weil eine schmale Spalte den langen Text trug. `web/app-tidy.js` (bis Runde AA `app-handy.js`; von `app.js`
+  nachgeladen, nicht im Startpaket) ändert bis 640 px Breite nach jedem Zeichnen der Ansicht:
   - Tabellen mit mehr als 12 Zeilen zeigen 10, darunter „Alle n Zeilen zeigen“ (`tidyTables`). Tabellen mit eigenem „weitere zeigen“ werden erst ab
     30 Zeilen gekürzt.
   - Texttabellen werden zu Karten: je Zeile ein Block, die erste Zelle als Titel, jede weitere Zelle mit ihrer Spaltenüberschrift links daneben.
@@ -86,6 +86,24 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
 
   `web/app-touch.js` lädt `app.js` nur bei Fingerbedienung nach. Damit die Disposition im Budget von 270 KB bleibt, entfielen 21 Wörterbuch-Schlüssel,
   die kein Code mehr benutzt (u. a. `app.methodFactorKOfficialTrips`, `html.forecastNav`).
+- **Rechner, Rundgang 14.12.2026 (Runde AA):** Geprüft auf 1280, 1440 und 1920 px Breite. Tabellen lagen in eigenen Scrollkästen (bis 680 px
+  hoch) in der langen Seite: zwei Scrollbalken übereinander, und das Mausrad blieb im Kasten hängen. Absätze liefen bis 190 Zeichen breit (bei 1920 px
+  bis 266), die Sprungleiste „Auf dieser Seite“ stand nur am Anfang, und Tastenkürzel gab es keine. Ab 641 px Breite gilt jetzt:
+  - Tabellen, die in die Breite passen, scrollen mit der Seite; ihre Kopfzeile bleibt unter der Kopfleiste stehen (`.tbl.pg`, `tidyTables` in
+    `web/app-tidy.js`). Nur zu breite Tabellen (z. B. Deploy-Spots mit 11 Spalten) behalten den Kasten.
+  - Tabellen mit mehr als 25 Zeilen zeigen 20, darunter „Alle n Zeilen zeigen“; mit eigenem „weitere zeigen“ erst ab 60 Zeilen.
+  - Sobald die Sprungleiste aus dem Bild scrollt, steht in der Kopfleiste „Auf dieser Seite:“ mit dem aktuellen Abschnitt mit Liste aller Abschnitte (`secMenu`).
+    Der Eintrag folgt dem Scrollen; Pfeiltasten, Enter und Esc bedienen die Liste. Passt das Menü nicht in die Zeile, entfällt erst das Etikett,
+    dann das Menü.
+  - Strg K (Mac ⌘ K), „/“ außerhalb von Eingabefeldern oder die Lupe in der Kopfleiste öffnen eine Suche über alle Ansichten, die Abschnitte der
+    offenen Seite, Gemeinden ab zwei Buchstaben und Aktionen (Hell/Dunkel, Link kopieren, Live abrufen, Kundenansicht, Sprache). Ohne Eingabe
+    stehen die Abschnitte der Seite oben. Die Suche ignoriert Groß- und Kleinschreibung und Akzente (`web/palette.js`, eigener Wörterbuch-Bereich
+    `pal`, erst beim ersten Öffnen geladen).
+  - Fließtext ist ab 821 px auf 110 Zeichen je Zeile begrenzt; Tabellen, Kacheln und Antwortkarten bleiben breit. Ab 2000 px wächst der Inhalt bis
+    1760 px statt bis 1440 px.
+
+  Bis 640 px bleibt alles wie in Runde X bis Z; Suche und Abschnittsmenü erscheinen am Handy nicht, dort führt die untere Leiste. Für das
+  Budget der Disposition entfielen 14 weitere ungenutzte Wörterbuch-Schlüssel.
 
 ## Sprache
 

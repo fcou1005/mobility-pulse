@@ -208,7 +208,7 @@ export let tocTimer = 0, tocSeq = 0;
 export const scheduleToc = () => { clearTimeout(tocTimer); tocTimer = setTimeout(buildToc, 350); };
 export function buildToc() {
   const view = $(`#view-${currentView}`); if (!view) return;
-  if (matchMedia('(max-width:640px)').matches) import('./app-handy.js').then(m => m.phonePass(view)).catch(() => {}); // X-6, Y-1–Y-3: nur am Telefon nachgeladen
+  import('./app-tidy.js').then(m => m.pass(view)).catch(() => {}); // X-6, Y-1–Y-3, AA-1–AA-3: aufräumen nach dem Zeichnen (nachgeladen)
   const items = [];
   for (const h of view.querySelectorAll('.panel h2')) {
     if (!h.offsetParent || h.closest('.toc')) continue;
@@ -236,6 +236,13 @@ export function bindOrientation() {
   const up = $('#to-top');
   if (up) { const upd = () => { up.hidden = window.scrollY < 900; }; addEventListener('scroll', upd, { passive: true }); upd(); up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: calm() })); }
   onLang(scheduleToc);
+  // AA-4: Springen – Strg K / ⌘ K überall, „/“ außerhalb von Eingabefeldern; palette.js wird erst beim ersten Öffnen geladen
+  const pal = () => { import('./palette.js').then(m => m.openPalette()).catch(() => {}); };
+  document.addEventListener('keydown', (e) => {
+    const el = /** @type {HTMLElement} */ (e.target), typing = /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable, mod = e.ctrlKey || e.metaKey;
+    if ((mod && !e.altKey && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !typing && !mod && !e.altKey)) { e.preventDefault(); pal(); }
+  });
+  $('#btn-jump')?.addEventListener('click', pal);
 }
 export function enhanceUi() {
   if (QS.has('embed')) document.body.classList.add('embed'); // S5.4: gewollt eingebettet (Stadtseite) – kein Hinweis auf fremden Rahmen

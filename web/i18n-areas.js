@@ -17,6 +17,7 @@ export const AREAS = Object.freeze({
   oepnv: ['pt'],
   lizenz: ['lz'],
   welt: ['wl', 'tk'],
+  pal: ['pal'],
 });
 const BY_PREFIX = Object.fromEntries(Object.entries(AREAS).flatMap(([a, ps]) => ps.map(p => [p, a])));
 /** Bereich eines Schlüssels ohne die Startliste (Build); core für alles Übrige */
