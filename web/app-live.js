@@ -23,6 +23,7 @@ export function autoLive() {
 }
 export async function liveFetch() {
   if (DEMO) return; // Demo-Stand bleibt eingefroren
+  if (navigator.onLine === false) return; // AG-1: ohne Netz kein Live-Abruf (auch nicht automatisch beim Öffnen eines Links mit Gebiet)
   if (state.latest?.lite && !(await ensureFullLatest())) return; // Live-Abgleich braucht die vollen Quellen (S3.8 Rest)
   const cat = state.catalog?.sources || [];
   const recs = sourcesForScope();
