@@ -2,7 +2,7 @@
 export default {
   // Gestaltungs- und Qualitätsprüfung Runde 2 (Ansichten, Signale, Karten, Bedienung)
   "app.latestBroken": "Der Datenstand (latest.json) ist beschädigt und lässt sich nicht lesen. Seite neu laden; hilft das nicht, den nächsten Sammler-Lauf abwarten (alle 20 Minuten).",
-  "app.latestUnreachable": "Der Datenstand ist gerade nicht erreichbar ({err}). Seite in einigen Minuten neu laden.",
+  "app.latestUnreachable": "Der Datenstand ist gerade nicht erreichbar ({err}).",
   "common.showAllMore": "Alle {n} weiteren zeigen",
   "common.show100More": "100 weitere zeigen (danach noch {n})",
   "common.zoomIn": "Vergrößern",
@@ -458,7 +458,7 @@ export default {
   "app.reportedEmptyOfWhichWith": "als leer gemeldet: {rep}, davon {near} mit verfügbaren Fahrzeugen ≤ {v2} m (Fahrzeuge der Station nicht zugeordnet)",
   "app.reportedEmpty": "als leer gemeldet: {rep}",
   "app.tooLarge": "zu groß",
-  "app.chunkReload": "Diese Ansicht ließ sich nicht laden – die Seite wurde vermutlich inzwischen aktualisiert. Bitte neu laden.",
+  "app.chunkReload": "Diese Ansicht ließ sich nicht laden – vermutlich gibt es inzwischen eine neue Version der Seite.",
   "app.schemaMismatch": "Datenformat passt nicht zur Seite: <code>{file}</code> hat Version {got}, die Seite erwartet {expected}. Zahlen aus dieser Datei können falsch sein. Seite neu laden; bleibt der Hinweis, sind Seite und Datenstand verschieden alt.",
   "app.notJson": "kein JSON",
   "app.noData": "Keine Daten",

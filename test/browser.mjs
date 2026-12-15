@@ -11,6 +11,7 @@ import path from 'node:path';
 import { startFixtureServer, FIX } from './fixture-server.mjs';
 import { openFixturePage, settledText, mask } from './browser-lib.mjs';
 import { driverChecks } from './browser-fahrer.mjs';
+import { netChecks } from './browser-net.mjs';
 
 const PORT = +process.env.BROWSER_PORT || 8766, RUNS = Math.max(1, +process.env.BROWSER_RUNS || 1);
 const ONLY = process.env.VIEWS ? process.env.VIEWS.split(',') : null;
@@ -391,6 +392,7 @@ try {
   }
   // S6.2/S6.6: Fahrermodus mit 20 Stopps im Flugmodus, Trefferflächen, Blatt ohne Sprung
   if (!ONLY || ONLY.includes('fahrer')) await driverChecks(browser, PORT, fail);
+  if (!ONLY || ONLY.includes('netz')) await netChecks(browser, PORT, fx, fail); // AG: offline, Datenstand nicht erreichbar, Öffnen ohne Netz
 } finally { await browser.close(); server.close(); }
 const firstDiff = (h0, h1) => { const a = (TEXTS.get(h0) || '').split(' '), b = (TEXTS.get(h1) || '').split(' '); let i = 0; while (i < a.length && a[i] === b[i]) i++; return `\n    Lauf 1: …${a.slice(Math.max(0, i - 12), i + 18).join(' ')}…\n    dieser: …${b.slice(Math.max(0, i - 12), i + 18).join(' ')}…`; };
 if (RUNS > 1) for (let r = 1; r < RUNS; r++) for (const side of ['a', 'b']) for (const v of VIEWS) if (runs[r][side][v] !== runs[0][side][v]) fail(`Lauf ${r + 1} weicht ab: ${side === 'a' ? 'Desktop' : 'Handy'} ${v} (${runs[0][side][v]} ≠ ${runs[r][side][v]})${firstDiff(runs[0][side][v], runs[r][side][v])}`);

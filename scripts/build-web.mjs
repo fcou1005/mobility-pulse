@@ -38,6 +38,18 @@ await writeFile(path.join(out, 'sw-fahrer.js'), (await readFile(path.join(ROOT, 
 const html = (await readFile(path.join(ROOT, 'web', 'index.html'), 'utf8')).replace('src="app.js"', `src="app.js?v=${v}"`);
 await writeFile(path.join(out, 'index.html'), html);
 
+// 3b. AG-4: Service Worker der Startseite – vorab gehalten werden Seite, Einstieg mit seinen festen Teilen, deutsches Kern-Wörterbuch,
+// Schriften, Leaflet und Symbole (alles, was die Seite vor dem ersten Datenstand braucht); der Rest kommt beim Laden dazu
+{
+  const entry = Object.values(res.metafile.outputs).find(o => o.entryPoint && /web[\\/]app\.js$/.test(o.entryPoint));
+  const chunks = (entry?.imports || []).filter(i => i.kind === 'import-statement').map(i => path.relative(out, path.resolve(i.path)).split(path.sep).join('/'));
+  const links = [...html.matchAll(/(?:src|href)="((?:vendor|icons)\/[^"]+|manifest\.webmanifest)"/g)].map(m => m[1]);
+  const fonts = [...(await readFile(path.join(out, 'vendor', 'fonts.css'), 'utf8').catch(() => '')).matchAll(/url\(["']?(fonts\/[^"')]+)["']?\)/g)].map(m => `vendor/${m[1]}`).filter(f => !/-ext-/.test(f)); // nur Latein; Erweiterungen lädt der Browser bei Bedarf
+  const core = [...new Set(['./', `app.js?v=${v}`, ...chunks, `i18n/de/core.json?v=${v}`, ...links, ...fonts])];
+  const sw = (await readFile(path.join(ROOT, 'web', 'sw.js'), 'utf8')).replace('__MP_BUILD__', v).replace('/*__MP_CORE__*/', core.map(u => JSON.stringify(u)).join(', '));
+  await writeFile(path.join(out, 'sw.js'), sw);
+}
+
 // 4. Wörterbuch je Sprache und Bereich
 const { DE, EN } = await import(path.join(ROOT, 'web', 'i18n-dict.js'));
 const { AREAS, areaOfKey } = await import(path.join(ROOT, 'web', 'i18n-areas.js'));

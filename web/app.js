@@ -5,7 +5,7 @@ import { $, $$, CFG, DEMO, DIRS, QS, STATUS, TYPE, esc, fmt, gl, isClient, state
 import { LITE_VIEWS, REQ, cached, clearNotice, fresh, getJson, loadBase, loadLatest, notice, resetCache, resetDaily } from './app-load.js';
 import { muniInfo, muniName, operatorRows, scopeLabel } from './app-scope.js';
 import { autoLive, liveFetch, setPendingLive } from './app-live.js';
-import { FILTERS, M, SRCM, VIEWS, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf } from './app-router.js';
+import { FILTERS, M, SRCM, VIEWS, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf, retryView } from './app-router.js';
 import { bindLangSwitch, onLanguage, renderHeader, renderLangHint, renderLangSwitch, renderStamp } from './app-lang.js';
 import { fitMap, initMap, loadWfs, renderMap, renderZonesLayer } from './app-map.js';
 import { ENERGY, energyOfOp, renderHistory } from './app-energy.js';
@@ -15,6 +15,7 @@ import { renderCalibPanel, setCalib } from './app-calib.js';
 import { bindStartPick, firstVisit } from './app-terms.js';
 import { searchable } from './combo.js';
 import { CHROME } from './tokens.js';
+import { dataRetry, initNet, netUi } from './app-net.js';
 
 // ---------- Steuerung ----------
 export function populateScope() {
@@ -318,8 +319,12 @@ function nearMe() {
   }, () => notice(() => t('ux.nearNo'), 'warn', 'scope'), { enableHighAccuracy: false, timeout: 15000, maximumAge: 30000 });
 }
 // Zusammenfassung der Filterleiste (Telefon): Gebiet · Anbieter · Fahrzeugart, nur die in der Ansicht wirksamen
+// AG-5: Gebiet aus Link oder Gedächtnis steht erst mit dem Datenstand fest – bis dahin keine Zusammenfassung „Deutschlandweit“
+let scopePending = true;
 export function renderFilterSum() {
   const b = $('#filters-sum'); if (!b) return;
+  if (scopePending && (QS.has('scope') || QS.has('ags') || (() => { try { const v = localStorage.getItem('mp-scope'); return !!v && v !== 'DE'; } catch { return false; } })())) { b.textContent = ''; b.classList.add('pending'); b.setAttribute('aria-label', t('net.scopeWait')); return; }
+  if (b.classList.contains('pending')) { b.classList.remove('pending'); b.removeAttribute('aria-label'); }
   const fs = (FILTERS[currentView] || 'scope op type mode').split(' ');
   const parts = [CFG.LAND !== 'DE' ? landName() : null, fs.includes('scope') ? scopeLabel() : null, fs.includes('op') ? (state.operator === 'all' ? t('app.allOpsShort') : state.operator) : null, fs.includes('type') ? (state.type === 'all' ? t('app.allTypesShort') : TYPE[state.type] || state.type) : null].filter(Boolean);
   b.textContent = parts.join(' · '); // X-7: kurz, damit die Zeile am Handy einzeilig bleibt
@@ -329,6 +334,34 @@ export function renderFilterSum() {
 function themeColor() {
   const th = document.documentElement.dataset.theme;
   for (const m of /** @type {NodeListOf<HTMLMetaElement>} */ (document.querySelectorAll('meta[name="theme-color"]'))) m.content = th === 'dark' || th === 'light' ? CHROME[th] : (/dark/.test(m.media) ? CHROME.dark : CHROME.light);
+}
+// Gebiet beim Start und nach dem ersten erreichbaren Datenstand (AG-3): Deep-Link (Gebiet, Anbieter, Fahrzeugart), sonst das zuletzt
+// selbst gewählte Gebiet (AE-1); Links und eingebettete Seiten behalten ihr Gebiet. true = Gebiet aus Link oder Gedächtnis
+function startScope() {
+  populateScope();
+  let deep = applyUrlParams();
+  // AE-1: ohne Gebiet im Link das zuletzt selbst gewählte Gebiet; Links und eingebettete Seiten behalten ihr Gebiet
+  if (!QS.has('scope') && !QS.has('ags') && !QS.has('embed')) {
+    try {
+      const v = localStorage.getItem('mp-scope'), sel = /** @type {HTMLSelectElement} */ ($('#sel-scope'));
+      if (v && v !== state.scope && [...sel.options].some(o => o.value === v && !o.disabled)) { state.scope = v; sel.value = v; populateOperators(); deep = v !== 'DE'; }
+    } catch { /* ohne Speicher: Deutschlandweit */ }
+  } else if (deep && !QS.has('embed')) rememberScope(state.scope, false); // Gebiet aus dem Link: nur Schnellwahl
+  scopePending = !state.latest; renderFilterSum(); // ohne Datenstand ist das Gebiet aus dem Link noch nicht gesetzt (AG-3)
+  return deep;
+}
+// Bei neuem Sammler-Lauf alles neu laden (Ereignis-, Zonen- und Flottendateien inklusive); auch beim Wiederverbinden (AG-1)
+async function checkStatus() {
+  const s = await getJson(fresh('status.json'));
+  if (s.ok && (s.stored ?? null) !== state.storedAt) { state.storedAt = s.stored ?? null; netUi(); } // AG-4: Stand aus dem Offline-Speicher oder wieder aus dem Netz
+  if (!s.ok || s.json.at === state.status?.at) return;
+  const l = await loadLatest(s.json, !!state.latest?.lite && LITE_VIEWS.has(currentView)); if (!l.ok) return; // weiter mit dem Kern, solange nur die Disposition offen war
+  state.status = s.json; state.latest = l.json; state.hist = {}; state.usage.docs = {}; state.usage.docsSt = {}; state.usage.hourTotals = null; state.usage.opsInputIndex = null; state.usage.opsFleetIndex = null; state.usage.index = null; state.usage.cells = {}; state.usage.profile = null; state.usage.archiveDays = null; state.usage.zones = {};
+  for (const k of ['idle', 'idleLong', 'quota', 'reliability', 'consistency', 'zonesIndex', 'pricing', 'runs', 'archiveIndex', 'groups']) state.usage[k] = null;
+  const keepB = [...REQ].filter(([k]) => k.startsWith('boundaries')); resetCache(); if (state.bIndex) for (const [k, p] of keepB) REQ.set(k, p); // Grenzen ändern sich nicht je Lauf
+  resetSignalData(); resetDaily(); state.daily = null; state.fleet.clear(); ENERGY.clear(); M.ops?.resetCaches?.(); M.rp?.resetReportCaches?.(); M.cov?.resetCoverageCache?.(); M.cmp?.resetCompareCache?.(); M.fv?.resetForecastCache?.(); M.sp?.resetSpotsCache?.();
+  const hi = await cached('history/index.json', 25000); if (hi.ok) state.histIndex = hi.json;
+  populateScope(); populateOperators(); clearNotice('stale'); renderAll();
 }
 export async function init() {
   try { const tq = localStorage.getItem('mp-theme'); if (tq) document.documentElement.dataset.theme = tq; } catch {}
@@ -349,31 +382,20 @@ export async function init() {
   for (const [id, n] of [['#live-tiles', 5], ['#lab-tiles', 4], ['#usage-tiles', 5], ['#econ-tiles', 5], ['#cov-tiles', isClient() ? 3 : 4], ['#src-tiles', 4]]) { const el = $(id); if (el && !el.children.length) el.innerHTML = '<div class="tile skel" aria-hidden="true"><div class="l">&nbsp;</div><div class="v">–</div><div class="s">&nbsp;</div></div>'.repeat(n); }
   setView(location.hash.slice(1) || (QS.has('embed') ? 'stadt' : ROLE_START[roleOf()]) || 'live'); // S5.6: ohne Ansicht im Link die Startansicht der Rolle
   await loadBase(currentView);
-  populateScope();
-  let deep = applyUrlParams(); // Deep-Link: Gebiet, Anbieter, Fahrzeugart aus der URL
-  // AE-1: ohne Gebiet im Link das zuletzt selbst gewählte Gebiet; Links und eingebettete Seiten behalten ihr Gebiet
-  if (!QS.has('scope') && !QS.has('ags') && !QS.has('embed')) {
-    try {
-      const v = localStorage.getItem('mp-scope'), sel = /** @type {HTMLSelectElement} */ ($('#sel-scope'));
-      if (v && v !== state.scope && [...sel.options].some(o => o.value === v && !o.disabled)) { state.scope = v; sel.value = v; populateOperators(); deep = v !== 'DE'; }
-    } catch { /* ohne Speicher: Deutschlandweit */ }
-  } else if (deep && !QS.has('embed')) rememberScope(state.scope, false); // Gebiet aus dem Link: nur Schnellwahl
-  bindTableCsv(); bindGlossTips(); renderAll(); syncUrl();
+  const deep = startScope();
+  bindTableCsv(); bindGlossTips(); renderAll(); if (state.latest) syncUrl(); // AG-3: ohne Datenstand den Link (Gebiet) nicht überschreiben
   firstVisit(); bindStartPick(); // S4.8, AB-2: einmal fragen, wofür die Seite genutzt wird – erst wenn die erste Antwort steht
   import('./app-land.js').then(m => m.initLand({ CFG, state, getJson, populateScope, esc })).catch(() => { /* Länderliste fehlt: Auswahl zeigt nur das aktuelle Land */ });
   if (deep) autoLive();
+  initNet({ refresh: DEMO ? () => {} : checkStatus, retryView }); // AG: Offline-Anzeige, Wiederverbinden, Service Worker
   if (DEMO) return; // Demo-Stand: kein Nachladen
-  // Sammler-Stand alle 2 Min. prüfen; bei neuem Lauf alles neu laden (Ereignis-, Zonen- und Flottendateien inklusive)
-  setInterval(async () => {
-    const s = await getJson(fresh('status.json')); if (!s.ok || s.json.at === state.status?.at) return;
-    const l = await loadLatest(s.json, !!state.latest?.lite && LITE_VIEWS.has(currentView)); if (!l.ok) return; // weiter mit dem Kern, solange nur die Disposition offen war
-    state.status = s.json; state.latest = l.json; state.hist = {}; state.usage.docs = {}; state.usage.docsSt = {}; state.usage.hourTotals = null; state.usage.opsInputIndex = null; state.usage.opsFleetIndex = null; state.usage.index = null; state.usage.cells = {}; state.usage.profile = null; state.usage.archiveDays = null; state.usage.zones = {};
-    for (const k of ['idle', 'idleLong', 'quota', 'reliability', 'consistency', 'zonesIndex', 'pricing', 'runs', 'archiveIndex', 'groups']) state.usage[k] = null;
-    const keepB = [...REQ].filter(([k]) => k.startsWith('boundaries')); resetCache(); if (state.bIndex) for (const [k, p] of keepB) REQ.set(k, p); // Grenzen ändern sich nicht je Lauf
-    resetSignalData(); resetDaily(); state.daily = null; state.fleet.clear(); ENERGY.clear(); M.ops?.resetCaches?.(); M.rp?.resetReportCaches?.(); M.cov?.resetCoverageCache?.(); M.cmp?.resetCompareCache?.(); M.fv?.resetForecastCache?.(); M.sp?.resetSpotsCache?.();
-    const hi = await cached('history/index.json', 25000); if (hi.ok) state.histIndex = hi.json;
-    populateScope(); populateOperators(); clearNotice('stale'); renderAll();
-  }, 2 * 60e3);
+  // AG-3: Datenstand nicht erreichbar – von selbst erneut versuchen; danach wie beim Start Gebiet aus Link oder Gedächtnis
+  if (!state.latest) dataRetry(async () => {
+    await loadBase(currentView); if (!state.latest) return false;
+    if (state.mode === 'live' && QS.get('mode') !== 'live') { state.mode = 'collector'; $('#sel-mode').value = 'collector'; } // ohne Stand war Live-Abruf eingestellt
+    if (startScope()) autoLive(); renderAll(); syncUrl(); return true;
+  });
+  setInterval(checkStatus, 2 * 60e3); // Sammler-Stand alle 2 Min. prüfen
   setInterval(renderStamp, 30e3);
 }
 init();

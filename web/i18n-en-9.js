@@ -254,5 +254,17 @@ export default {
   "fv.gapHours": "{n} h",
   "fv.weekFleet": "Assumes about {n} vehicles on daily average (as last observed; {d}: {seen}).",
   "fv.weekFleetOff": "Note: the outlook assumes about {n} vehicles on daily average, on {d} there were {seen} ({pct}) – fleet changed or data missing; the values are off accordingly.",
-  "fv.evUnread": "Without a readable programme (largest venues, seats): {list}. An entry in data/veranstaltungskalender.json (with \"land\": \"{land}\" and ort = Wikidata ID) adds a programme page."
+  "fv.evUnread": "Without a readable programme (largest venues, seats): {list}. An entry in data/veranstaltungskalender.json (with \"land\": \"{land}\" and ort = Wikidata ID) adds a programme page.",
+  "net.offBtn": "Offline",
+  "net.offTitle": "No connection – live fetch works again once you are back online",
+  "net.off": "Offline: showing the snapshot from {at}. New views and “Fetch live” work again once you are back online.",
+  "net.stored": "Slow connection: showing the saved snapshot from {at}. The next check tries again on its own.",
+  "net.back": "Back online.",
+  "net.viewOff": "“{view}” cannot be opened without a connection. It loads on its own once you are back online.",
+  "net.reload": "Reload",
+  "net.retryAt": "Next attempt on its own at {at}.",
+  "net.retryNow": "Try again now",
+  "net.retrying": "Trying again …",
+  "net.retryOnline": "Trying again once you are back online.",
+  "net.scopeWait": "Filters – loading area",
 };

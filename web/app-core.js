@@ -119,5 +119,7 @@ export const state = {
   live: null, // {at, systems: Map(id→sys), groups, vehicles, stations, recs: Map}
   thresholds: { charge: 20, range: 5 },
   map: null, layers: {}, supply: null, histDay: null,
+  /** AG: Stand kam aus dem Offline-Speicher (Service Worker) bzw. nächster Versuch, den Datenstand zu laden (−1: läuft) */
+  storedAt: /** @type {string|null} */ (null), retryAt: /** @type {number|null} */ (null),
 };
 homeSource(() => state.latest?.municipalities);

@@ -174,6 +174,9 @@ main{min-width:0;padding:0 max(var(--gut),env(safe-area-inset-right,0px)) 64px m
 .note{padding:6px var(--s3);border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--panel-2);font-size:.75rem;line-height:1.4;color:var(--fg-2)}
 .note.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line-2));box-shadow:inset 3px 0 0 var(--warn)}.note.bad{border-color:color-mix(in srgb,var(--bad) 50%,var(--line-2));box-shadow:inset 3px 0 0 var(--bad)}
 .note .chip{margin-left:var(--s2)}
+.note.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line-2));box-shadow:inset 3px 0 0 var(--ok)}
+.note .note-act{min-height:30px;margin-left:var(--s1);padding:2px 10px;font-size:.75rem;font-weight:500}
+#btn-live[data-off],aside #btn-live[data-off]{background:var(--panel-2);color:var(--fg-2);border:1px dashed var(--line-2);opacity:1;cursor:not-allowed}
 .progress{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:6px}.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
 
 /* Ansichten */
@@ -305,7 +308,7 @@ details.more{margin-top:var(--s3)}details.more>summary{font-size:.875rem;font-we
 .prose{max-width:76ch;color:var(--fg-2)}.prose h2{margin-bottom:var(--s2)}.prose h3{color:var(--fg);margin:var(--s4) 0 var(--s1);font-size:.875rem}.prose p{margin:0 0 var(--s2)}
 .hbar{display:grid;grid-template-columns:90px 1fr 60px;gap:var(--s2);align-items:center;font-size:.75rem;margin:6px 0}.hbar .bar{height:10px}.hbar .n{text-align:right}
 .leaflet-container{font:.75rem var(--sans);background:var(--bg-2)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}.leaflet-popup-content{margin:10px 12px;font-size:.75rem;line-height:1.45}
-.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;color:var(--muted)!important}.leaflet-control-attribution a{color:var(--fg-2)!important}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;color:var(--muted)!important}.leaflet-control-attribution a{color:var(--fg-2)!important;text-decoration:underline;text-underline-offset:2px}
 .leaflet-bar a{background:var(--panel);color:var(--fg);border-bottom-color:var(--line)}.leaflet-bar a:hover{background:var(--panel-2)}.leaflet-bar a.leaflet-disabled{background:var(--panel-2);color:var(--muted)}
 
 /* Disposition */
@@ -884,6 +887,6 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mxo6w6om"></script>
+<script type="module" src="app.js?v=mxobh4fa"></script>
 </body>
 </html>

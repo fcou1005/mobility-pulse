@@ -2,7 +2,7 @@
 export default {
   // Design and quality review round 2 (views, signals, maps, controls)
   "app.latestBroken": "The data snapshot (latest.json) is damaged and cannot be read. Reload the page; if that does not help, wait for the next collector run (every 20 minutes).",
-  "app.latestUnreachable": "The data snapshot cannot be reached right now ({err}). Reload the page in a few minutes.",
+  "app.latestUnreachable": "The data snapshot cannot be reached right now ({err}).",
   "common.showAllMore": "Show all {n} more",
   "common.show100More": "Show 100 more ({n} left after that)",
   "common.zoomIn": "Zoom in",
@@ -456,7 +456,7 @@ export default {
   "app.reportedEmptyOfWhichWith": "reported empty: {rep}, of which {near} with available vehicles ≤ {v2} m (vehicles not assigned to the station)",
   "app.reportedEmpty": "reported empty: {rep}",
   "app.tooLarge": "too large",
-  "app.chunkReload": "This view could not be loaded – the page has probably been updated in the meantime. Please reload.",
+  "app.chunkReload": "This view could not be loaded – there is probably a newer version of the page.",
   "app.schemaMismatch": "Data format does not match this page: <code>{file}</code> has version {got}, the page expects {expected}. Figures from this file may be wrong. Reload the page; if this stays, page and data are from different releases.",
   "app.notJson": "not JSON",
   "app.noData": "No data",

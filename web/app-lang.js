@@ -10,6 +10,7 @@ import { energyFor, energyOfOp, energySub, energyVal } from './app-energy.js';
 import { computeSignals, sigCard } from './app-signals.js';
 import { populateOperators, populateScope, renderFilterSum } from './app.js';
 import { LAND, ZONE } from './pulse-zone.js';
+import { netUi } from './app-net.js';
 
 // ---------- Sprache (DE | EN) ----------
 // Umschalter in der Kopfleiste (auch Kundenansicht). Wechsel ohne Neuladen der Daten: statische Texte (data-i18n), Kopf, Hinweise,
@@ -43,7 +44,7 @@ export function renderLangHint2(sug) {
 export function onLanguage() {
   applyStatic();
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); });
-  const share = $('#btn-share'); clearTimeout(copyLink.t); share.classList.remove('done'); share.textContent = shareLabel();
+  const share = $('#btn-share'); clearTimeout(copyLink.t); share.classList.remove('done'); share.textContent = shareLabel(); netUi(); // AG-1: „Offline“ statt „Live abrufen“ auch nach dem Sprachwechsel
   renderLangSwitch(); clearNotice('lang'); refreshNotices();
   if (state.map && state.tiles) { const prev = state.tiles.options.attribution, next = t('app.openstreetmapContributors'); if (prev !== next) { state.tiles.options.attribution = next; state.map.attributionControl?.removeAttribution(prev).addAttribution(next); } }
   if (state.latest) { populateScope(); populateOperators(); }

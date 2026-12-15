@@ -178,6 +178,18 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     Gebiet nutzt (`setTitle` in `web/app-router.js`, auch bei Gebietswechsel). Der Titel gilt für Tabs, Verlauf, Lesezeichen und Teilen.
   - Teilen am Handy: Der Knopf heißt „Link teilen“, wenn er den Teilen-Dialog öffnet (sonst weiter „Link kopieren“). Der Dialog bekommt
     den Antwortsatz der Ansicht als Text mit, ohne den Datenzustand („Verfügbar sind 529 Fahrzeuge in Tübingen, dazu 1 Auffälligkeit.“).
+- **Schlechtes oder kein Netz, 15.12.2026 (Runde AG):** Ohne Netz hieß es bisher „die Seite wurde vermutlich aktualisiert, bitte neu
+  laden“, und Neuladen zeigte dann gar nichts mehr. Jetzt (`web/app-net.js`, `web/sw.js`):
+  - Offline: Der Knopf „Live abrufen“ wird zu „Offline“ (gesperrt), ein Hinweis nennt den angezeigten Stand. Eine Ansicht, die noch nicht
+    geladen war, sagt, dass sie ohne Verbindung nicht aufgeht, und lädt von selbst, sobald das Netz zurück ist („Wieder verbunden.“).
+    Mit Netz wird ein fehlgeschlagener Teil einmal still neu versucht, erst dann kommt der Hinweis auf eine neue Version mit „Neu laden“.
+  - Datenstand nicht erreichbar: neuer Versuch von selbst (20 s, 40 s, 80 s, 160 s, dann alle 5 Min.) und Knopf „Jetzt erneut versuchen“.
+    Das Gebiet aus dem Link bleibt dabei erhalten (vorher fiel der Link auf „Deutschlandweit“ zurück).
+  - Öffnen ohne Netz: Der Service Worker `web/sw.js` hält die Seite mit ihren Startteilen und die zuletzt geladenen Dateien des Datenstands
+    (höchstens 120). Die Seite öffnet dann mit dem letzten Stand und dem Hinweis „Offline“. Antwortet das Netz 8 s lang nicht, kommt die
+    gespeicherte Datei (Kopfzeile `x-mp-stored`, Hinweis „Langsame Verbindung“). In Browser-Tests nur mit `?sw=1`
+    (`test/browser-net.mjs`). Der Build schreibt die Startteile in `docs/sw.js`.
+  - Beim Laden steht im Filter nicht mehr kurz „Deutschlandweit“, wenn das Gebiet aus Link oder Gedächtnis noch kommt.
 
 ## Sprache
 

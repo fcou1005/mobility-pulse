@@ -5,6 +5,7 @@ import { checkMajor } from './pulse-schema.js';
 import { $, $$, CFG, DEMO, QS, ageText, cl, esc, fmt, isClient, state } from './app-core.js';
 import { scopeState } from './app-usage.js';
 import { ZONE } from './pulse-zone.js';
+import { retryHtml } from './app-net.js';
 
 // ---------- Laden ----------
 // raw.githubusercontent cacht bis zu 5 Min.; ein eindeutiger Parameter holt den aktuellen Stand
@@ -32,7 +33,7 @@ export async function getJson(url, { timeout = 25000 } = {}) {
         } catch (e) { error = e.message === t('app.tooLarge') ? t('app.tooLarge') : e.name === 'AbortError' ? 'Timeout' : t('app.notJson'); }
       }
     }
-    return { ok: r.ok && !!json, status: r.status, json, error, latencyMs: Math.round(performance.now() - t0) };
+    return { ok: r.ok && !!json, status: r.status, json, error, latencyMs: Math.round(performance.now() - t0), stored: r.headers.get('x-mp-stored') }; // AG-4: aus dem Offline-Speicher (web/sw.js)
   } catch (e) { return { ok: false, status: 0, json: null, error: e.name === 'AbortError' ? 'Timeout' : t('common.netCors'), latencyMs: Math.round(performance.now() - t0) }; }
   finally { clearTimeout(tq); }
 }
@@ -109,7 +110,7 @@ export async function loadBase(view = null) {
   const pCal = cached('calendar.json', 25000).then(r => { state.calendar = r.json?.version === 1 ? r.json : null; }); // Tagtyp-Kalender (Sammler, OpenHolidays); fehlt er: lokale Feiertagsrechnung
   const status = await getJson(fresh('status.json'));
   const [latest, hist] = await Promise.all([loadLatest(status.json, lite), pHist]);
-  state.status = status.json; state.latest = latest.json; state.histIndex = hist.json; await pCal;
+  state.status = status.json; state.latest = latest.json; state.histIndex = hist.json; state.storedAt = status.ok ? status.stored ?? null : null; await pCal;
   if (!latest.ok) FAILED.set('latest.json', latest.status || latest.error); // für die Leerzeilen der Tabellen
   if (!state.latest?.lite) { await pSrc; await loadCatalog(); } else state.catalog = null;
   const standTxt = state.status?.at ? new Date(state.status.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) : '';
@@ -127,7 +128,7 @@ export async function loadBase(view = null) {
   if (!state.latest) {
     // Ursache nennen: 404 = noch kein Stand, 200 ohne JSON = Datei beschädigt, sonst Netz/Timeout
     const f = FAILED.get('latest.json');
-    notice(() => f === 404 ? t('app.collectorHasNotPublishedData', { REPO: CFG.REPO }) : f === t('app.notJson') || latest.status === 200 ? t('app.latestBroken') : t('app.latestUnreachable', { err: esc(String(f ?? latest.error ?? '')) }), f === 404 ? 'warn' : 'bad', 'nolatest');
+    notice(() => (f === 404 ? t('app.collectorHasNotPublishedData', { REPO: CFG.REPO }) : f === t('app.notJson') || latest.status === 200 ? t('app.latestBroken') : t('app.latestUnreachable', { err: esc(String(f ?? latest.error ?? '')) })) + retryHtml(), f === 404 ? 'warn' : 'bad', 'nolatest'); // AG-3: nächster Versuch und Knopf
     state.mode = 'live'; $('#sel-mode').value = 'live';
   }
 }

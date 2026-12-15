@@ -6,6 +6,7 @@ import { clearNotice, ensureFullLatest, getJson, loadBoundaries, notice } from '
 import { sourcesForScope } from './app-scope.js';
 import { currentView, renderAll } from './app-router.js';
 import { populateOperators } from './app.js';
+import { netUi } from './app-net.js';
 
 // ---------- Live-Abruf ----------
 // Automatischer Live-Abruf nach Gebietswahl/Deep-Link nur in der Übersicht (dort sind Positionen zu sehen); in anderen Ansichten erst beim
@@ -107,7 +108,7 @@ export async function liveFetch() {
     for (const ags of r.municipalities || []) { if (have.has(`${ags}|${r.operator}`)) continue; for (const [k, st] of Object.entries(state.latest?.groups || {})) if (k.startsWith(`${ags}|${r.operator}|`)) groups.set(k, { ...st }); }
   }
   state.live = { at: now, systems, groups, vehicles: dv.vehicles, stations: ds.stations, recs: recsOut, dedupe: { ...dv.stats, stationDuplicates: ds.duplicates }, targets: targets.length };
-  clearNotice('live'); btn.disabled = false;
+  clearNotice('live'); btn.disabled = false; netUi(); // AG-1: offline geworden während des Abrufs → wieder „Offline“
   // eine ausgefallene Quelle zählt nicht, wenn derselbe Anbieter über eine andere Quelle aktuell liefert (z. B. CityBikes-Spiegel neben dem GBFS-Feed)
   const okOps = new Set([...recsOut.values()].filter(r => ['live', 'delayed', 'collector'].includes(r.status)).map(r => r.operator));
   const failed = [...recsOut.values()].filter(r => !['live', 'delayed', 'collector'].includes(r.status) && !okOps.has(r.operator));

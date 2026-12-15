@@ -21,12 +21,23 @@ export const LAZY = { ops: [() => import('./ops.js'), 'ops'], rp: [() => import(
   cmp: [() => import('./compare.js'), 'compare'], sp: [() => import('./spots.js'), 'spots'], fv: [() => import('./forecast.js'), 'forecast'], st: [() => import('./status.js'), 'status'],
   sd: [() => import('./stadt.js'), 'stadt'], zw: [() => import('./zonen.js'), 'zonen'], mk: [() => import('./markt.js'), 'markt'], uf: [() => import('./umfeld.js'), 'umfeld'], pt: [() => import('./oepnv.js'), 'oepnv'], lz: [() => import('./lizenz.js'), 'lizenz'], wl: [() => import('./welt.js'), 'welt'] }; // S5: Stadt-Startseite, Datenauflagen, Ausschreibungen; S6.1 Zonen-Werkbank
 export const M = {}, MP = {};
-// Teil nicht ladbar (z. B. nach einer neuen Version liegen die Teile unter anderen Namen): Hinweis zum Neuladen, nächster Versuch lädt erneut
-export const mod = (k) => MP[k] || (MP[k] = Promise.all([LAZY[k][0](), ensureI18n([LAZY[k][1]])]).then(([m]) => { M[k] = m; if (k === 'ops') m.initOps(opsCtx()); return m; })
-  .catch((e) => { delete MP[k]; notice(() => t('app.chunkReload'), 'warn', 'chunk'); throw e; }));
+// Teil nicht ladbar. AG-2: ohne Netz Hinweis und neuer Versuch beim Wiederverbinden (web/app-net.js → retryView); mit Netz einmal still
+// neu versuchen, scheitert auch das, liegen die Teile vermutlich nach einer neuen Version unter anderen Namen: Hinweis mit „Neu laden“
+const FAILV = new Map();
+const viewLabel = (v) => GROUPS_DEF().flatMap(g => g.segs).find(([x]) => x === v)?.[1] || '';
+export const mod = (k) => MP[k] || (MP[k] = Promise.all([LAZY[k][0](), ensureI18n([LAZY[k][1]])]).then(([m]) => { M[k] = m; if (FAILV.delete(k)) clearNotice('chunk'); if (k === 'ops') m.initOps(opsCtx()); return m; })
+  .catch((e) => {
+    delete MP[k]; const n = (FAILV.get(k) || 0) + 1; FAILV.set(k, n);
+    if (navigator.onLine === false) notice(() => t('net.viewOff', { view: esc(viewLabel(currentView)) }), 'warn', 'chunk');
+    else if (n === 1) setTimeout(retryView, 1200);
+    else notice(() => `${t('app.chunkReload')} <button type="button" class="note-act" data-act="reload">${t('net.reload')}</button>`, 'warn', 'chunk');
+    throw e;
+  }));
+/** AG-2: offene Ansicht nach einem Ladefehler neu zeichnen (beim Wiederverbinden und als stiller zweiter Versuch) */
+export function retryView() { if (navigator.onLine === false || !dataReady) return; clearNotice('chunk'); for (const v of VIEWS) dirty.add(v); renderView(currentView); }
 export const renderOps = () => mod('ops').then(m => m.renderOps());
 export const opsFleet = () => M.ops?.opsFleet() || null;
-export const applyOpsParams = (p) => { mod('ops').then(m => m.applyOpsParams(p)); };
+export const applyOpsParams = (p) => { mod('ops').then(m => m.applyOpsParams(p)).catch(() => { /* Hinweis kommt aus mod() */ }); };
 
 // ---------- Rendering ----------
 // Vier Hauptbereiche; die alten Ansichten bleiben Sections und werden als Segmente gezeigt. Alte Hashes funktionieren weiter.
@@ -54,6 +65,7 @@ export function setView(name) {
   if (name !== 'usage') { const fl = document.getElementById('fl-panel'); if (fl) M.fl?.abortFlows?.(fl); }
   const group = GROUPS_DEF().find(g => g.segs.some(([v]) => v === name));
   const changed = viewShown && name !== currentView; viewShown = true;
+  if (changed) clearNotice('chunk'); // AG-2: der Hinweis gehört zur Ansicht, die nicht laden konnte
   currentView = name;
   const fs = (FILTERS[name] || 'scope op type mode').split(' ');
   $$('.filters label[data-f]').forEach(l => { l.hidden = l.dataset.f === 'land' ? name === 'laender' : !fs.includes(l.dataset.f); }); // Land gilt in jeder Ansicht (Datenstand)

@@ -254,5 +254,17 @@ export default {
   "fv.gapHours": "{n} Std.",
   "fv.weekFleet": "Rechnet mit rund {n} Fahrzeugen im Tagesmittel (wie zuletzt beobachtet; {d}: {seen}).",
   "fv.weekFleetOff": "Achtung: Der Ausblick rechnet mit rund {n} Fahrzeugen im Tagesmittel, am {d} waren es {seen} ({pct}) – Flotte verändert oder Daten fehlen; die Werte liegen entsprechend daneben.",
-  "fv.evUnread": "Ohne lesbares Programm (größte Orte, Plätze): {list}. Ein Eintrag in data/veranstaltungskalender.json (mit \"land\": \"{land}\" und ort = Wikidata-ID) holt eine Programmseite dazu."
+  "fv.evUnread": "Ohne lesbares Programm (größte Orte, Plätze): {list}. Ein Eintrag in data/veranstaltungskalender.json (mit \"land\": \"{land}\" und ort = Wikidata-ID) holt eine Programmseite dazu.",
+  "net.offBtn": "Offline",
+  "net.offTitle": "Keine Verbindung – Live-Abruf geht wieder mit Netz",
+  "net.off": "Offline: Angezeigt wird der Stand von {at}. Neue Ansichten und „Live abrufen“ gehen wieder mit Netz.",
+  "net.stored": "Langsame Verbindung: Angezeigt wird der gespeicherte Stand von {at}. Der nächste Abruf versucht es von selbst erneut.",
+  "net.back": "Wieder verbunden.",
+  "net.viewOff": "Ohne Verbindung lässt sich „{view}“ nicht öffnen. Die Ansicht lädt von selbst, sobald das Netz zurück ist.",
+  "net.reload": "Neu laden",
+  "net.retryAt": "Nächster Versuch von selbst um {at}.",
+  "net.retryNow": "Jetzt erneut versuchen",
+  "net.retrying": "Wird erneut versucht …",
+  "net.retryOnline": "Neuer Versuch, sobald das Netz zurück ist.",
+  "net.scopeWait": "Filter – Gebiet wird geladen",
 };
