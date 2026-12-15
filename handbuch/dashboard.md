@@ -211,6 +211,9 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     Kanten, die es berühren. Gleiches Ergebnis, geprüft gegen das einfache Verfahren in `test/core.test.mjs`.
   - Gebietsgruppen gemerkt, bis Datenbasis, Gebiet, Anbieter oder Art wechseln (`scopeGroups`); eine MediaQueryList je Abfrage
     (`media` in `web/tokens.js`); Kürzen von Hinweisen und Tabellen liest erst alle Maße und schreibt dann (`web/app-tidy.js`).
+  - Die Filterzeile zeigt die neue Wahl sofort; der Hinweis „… Quellen lieferten keine verwertbaren Live-Daten“ des alten Gebiets
+    verschwindet beim Gebietswechsel. `lib/pulse-econ.js` und `lib/pulse-report-base.js` nutzen `hourOf` und `dayOf` statt eigener
+    Formatierer (Disposition-Paket wieder mit Luft: 269,8 von 270 KB).
 
 ## Sprache
 

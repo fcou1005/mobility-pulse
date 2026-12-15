@@ -87,14 +87,14 @@ export function bind() {
   // Gebietswahl: Grenzen lädt erst der Live-Abruf (Ortszuordnung) bzw. die Grenz-Ebene; die Karte zeigt bis dahin die Sammler-Positionen
   // Pfeiltasten auf der geschlossenen Liste lösen je Schritt „change“ aus: per Tastatur erst nach 400 ms Ruhe wechseln (Enter sofort),
   // sonst startet jeder Schritt einen Gebietswechsel samt Live-Abruf aller Feeds
-  const resetScope = (v) => { state.scope = v; state.live = null; state.supply = null; setPendingLive(false); clearNotice('scope'); if (state.mode === 'live') state.mode = 'collector', $('#sel-mode').value = 'collector'; };
-  const applyScope = (v) => { if (v === state.scope) return; resetScope(v); rememberScope(v); populateOperators(); syncUrl(true); afterPaint(() => { renderAll(); autoLive(); }); }; // AI: erst Auswahl zeigen, dann zeichnen
+  const resetScope = (v) => { state.scope = v; state.live = null; state.supply = null; setPendingLive(false); clearNotice('scope'); clearNotice('livefail'); if (state.mode === 'live') state.mode = 'collector', $('#sel-mode').value = 'collector'; };
+  const applyScope = (v) => { if (v === state.scope) return; resetScope(v); rememberScope(v); populateOperators(); syncUrl(true); renderFilterSum(); afterPaint(() => { renderAll(); autoLive(); }); }; // AI: erst Auswahl zeigen, dann zeichnen
   let scopeT = null, scopeByKey = false;
   $('#sel-scope').addEventListener('keydown', (e) => { if (e.key === 'Enter' && scopeT) { clearTimeout(scopeT); scopeT = null; applyScope(e.target.value); return; } if (/^(Arrow|Page)|^(Home|End)$/.test(e.key) || e.key.length === 1) scopeByKey = true; });
   $('#sel-scope').addEventListener('change', (e) => { clearTimeout(scopeT); scopeT = null; const v = e.target.value; if (scopeByKey) { scopeByKey = false; scopeT = setTimeout(() => { scopeT = null; applyScope(v); }, 400); } else applyScope(v); });
   // verknüpfte Filter: nach jeder Wahl die andere Liste neu (Anbieter nur mit der gewählten Art, Arten nur des gewählten Anbieters)
-  $('#sel-operator').addEventListener('change', (e) => { state.operator = e.target.value; populateOperators('op'); syncUrl(true); afterPaint(renderAll); });
-  $('#sel-type').addEventListener('change', (e) => { state.type = e.target.value; populateOperators('type'); syncUrl(true); afterPaint(renderAll); });
+  $('#sel-operator').addEventListener('change', (e) => { state.operator = e.target.value; populateOperators('op'); syncUrl(true); renderFilterSum(); afterPaint(renderAll); });
+  $('#sel-type').addEventListener('change', (e) => { state.type = e.target.value; populateOperators('type'); syncUrl(true); renderFilterSum(); afterPaint(renderAll); });
   // Zurück/Vorwärts: Gebiet, Anbieter, Art, Kundenansicht, Sprache und Ansicht aus der Adresszeile übernehmen, ohne automatischen Live-Abruf
   // (sonst startet jeder Schritt durch den Verlauf einen Abruf aller Feeds). Erst den Zustand setzen, dann zeichnen: setClient/setLang
   // schreiben die URL des gerade betretenen Eintrags (replaceState) und dürfen dabei keinen alten Stand hineinschreiben.
