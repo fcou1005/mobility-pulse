@@ -201,7 +201,9 @@ export async function copyLink() {
   const btn = $('#btn-share'), url = location.href; let ok = false;
   // Handy: nativer Teilen-Dialog, sonst Zwischenablage. AF-3: mit dem Antwortsatz der Ansicht als Text („Verfügbar sind 452 Fahrzeuge in Tübingen …“)
   const sEl = /** @type {HTMLElement|null} */ (document.querySelector('.view.active .view-answer .ans-s')?.cloneNode(true) || null);
-  sEl?.querySelectorAll('.health').forEach(x => x.remove()); // Zustand der Daten („Daten aktuell“) gehört nicht in den geteilten Satz
+  // nicht in den geteilten Satz: Zustand der Daten („Daten aktuell“), Zeichen nur fürs Auge (✓, !) und ein Verweis am Ende („Details“)
+  sEl?.querySelectorAll('.health, [aria-hidden="true"]').forEach(x => x.remove());
+  const last = sEl?.lastElementChild; if (last?.matches('a[href^="#"]') && !(last.nextSibling?.textContent || '').trim() && (last.textContent || '').trim().length <= 14) last.remove();
   const said = (sEl?.textContent || '').replace(/\s+/g, ' ').trim();
   const text = said.length > 240 ? `${said.slice(0, 237).replace(/\s\S*$/, '')} …` : said;
   if (canShare()) { try { await navigator.share({ title: document.title, ...(text ? { text } : {}), url }); return; } catch (e) { if (e?.name === 'AbortError') return; } }
