@@ -401,3 +401,18 @@ assert(sys.ghosts === 1 && sys.vehicles.length === 2 && sys.vehicles.some(v => v
 // Bestandsliste in der Lage (10.12.2026, addVehicle/sumStats inventory): zählt im Bestand, nicht als verfügbar; Feld nur, wenn > 0
 { const a = C.emptyStats(), b = C.emptyStats(); C.addVehicle(a, { inventory: true }); C.addVehicle(a, {}); C.addVehicle(b, {}); const s = C.sumStats([a, b]);
   assert(a.total === 2 && a.available === 1 && a.inventory === 1 && !('inventory' in b) && s.total === 3 && s.available === 2 && s.inventory === 1 && !('inventory' in C.sumStats([b])), 'Bestandsliste: im Bestand, nicht verfügbar, Summe trägt inventory mit'); }
+// Runde AI: Punkt im Ring mit Bandindex (große Ringe) gleich dem einfachen Strahlverfahren, auch auf Ecken- und Kantenbreiten
+{ const naive = (ring, lon, lat) => { let o = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) o = !o; } return o; };
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  let bad = 0, n = 0;
+  for (let r = 0; r < 6; r++) {
+    const m = [40, 300, 1500][r % 3], ring = [];
+    for (let k = 0; k < m; k++) { const a = (k / m) * 2 * Math.PI, d = 0.01 * (0.4 + rnd()); ring.push([9.18 + d * Math.cos(a), 48.78 + (r > 3 ? 0 : d * Math.sin(a))]); }
+    ring.push(ring[0]);
+    const pts = []; for (let k = 0; k < 3000; k++) pts.push([9.165 + rnd() * 0.03, 48.765 + rnd() * 0.03]);
+    for (const p of ring) pts.push([p[0] - 1e-6, p[1]], [p[0] + 1e-6, p[1]]); // genau auf Eckenbreite
+    for (const [x, y] of pts) { n++; if (C.ringContains(ring, x, y) !== naive(ring, x, y)) bad++; }
+  }
+  const sq = [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], big = []; for (let k = 0; k <= 400; k++) big.push([k / 400, 0]); big.push([1, 1], [0, 1], [0, 0]);
+  assert(bad === 0 && n > 20000 && C.ringContains(big, 0.5, 0.5) && !C.ringContains(big, 0.5, 1) && C.ringContains(big, 0.5, 0) === naive(big, 0.5, 0) && C.ringContains(sq, 0.5, 0.5), `Bandindex: ${n} Punkte gleich dem einfachen Strahlverfahren`);
+}

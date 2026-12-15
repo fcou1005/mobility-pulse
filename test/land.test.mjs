@@ -211,5 +211,17 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   const w = WL.datexClosures(xml, now, { skipSource: WL.WORKS_LAND.NL.skipSource });
   assert(w.items.length === 2 && w.items[0].lat === 52.1 && w.items[0].lon === 5.1 && w.items[1].lat === 52.37 && w.stat.features === 9 && w.stat.closed === 8 && w.stat.skipped === 1 && w.stat.noPos === 1,
     `NDW-Sperrungen: nur frische, laufende Voll- und Fahrbahnsperrungen, Mitte der Linie, ohne Rijkswaterstaat, ohne beendete (${JSON.stringify(w.stat)})`); }
+// Runde AI: offsetMs, hourOf und dayOf je Viertelstunde zwischengespeichert – gleich der frischen Rechnung, auch an Zeitumstellungen und bei
+// Zonen mit halben und Dreiviertelstunden (Kolkata +5:30, Kathmandu +5:45, Lord Howe mit 30 Min. Sommerzeit)
+{ const { hourOf, dayOf } = await import('../lib/pulse-track-rules.js');
+  const fresh = (ms, tz) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ms)).map(x => [x.type, x.value])); return { off: Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(ms / 60e3) * 60e3, h: +p.hour % 24, d: `${p.year}-${p.month}-${p.day}` }; };
+  let miss = 0, n = 0, seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const around = [Date.parse('2026-03-29T01:00:00Z'), Date.parse('2026-10-25T01:00:00Z'), Date.parse('2026-04-04T15:00:00Z'), Date.parse('2026-10-03T16:00:00Z'), Date.parse('2026-12-15T00:00:00Z')];
+  for (const tz of ['Europe/Berlin', 'Asia/Tokyo', 'Europe/London', 'Asia/Kolkata', 'Asia/Kathmandu', 'Australia/Lord_Howe']) for (const c of around) for (let k = 0; k < 400; k++) {
+    const ms = Math.round(c + (rnd() - 0.5) * 6 * 3600e3), f = fresh(ms, tz); n++;
+    if (offsetMs(ms, tz) !== f.off || hourOf(ms, tz) !== f.h || dayOf(ms, tz) !== f.d) miss++;
+  }
+  assert(miss === 0 && n === 12000, `Zeitzone je Viertelstunde gemerkt: ${n} Zeitpunkte gleich der frischen Rechnung`);
+}
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;

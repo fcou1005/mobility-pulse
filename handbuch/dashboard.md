@@ -200,6 +200,17 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Prognose ohne eigene Reihe: Die Antwort nennt die nächsten Gemeinden mit Prognose (Luftlinie) und „Deutschland gesamt“ als Knöpfe.
   - Antworten ganz ohne Werte zeigen keine Zeile „– noch kein Wert“ mehr (`ans-none` in `web/answer.js`).
   - Disposition: „Soll … an … Spots“ zählt alle Ziele des Plans (auch ÖPNV-Lücken), nicht nur die Deploy-Spots.
+- **Flüssiger am Handy, 15.12.2026 (Runde AI):** Gemessen auf einem nachgestellten Mittelklasse-Handy (iPhone-Größe, CPU vierfach gebremst).
+  - Erst ein Bild, dann zeichnen (`afterPaint` in `web/app-router.js`): Nach einem Wechsel von Ansicht, Gebiet, Anbieter oder Art sind Reiter
+    und Auswahl im nächsten Bild zu sehen. Die Ansicht trägt `aria-busy`, bis sie gezeichnet ist; der alte Stand wird nach 0,15 s leicht
+    abgeblendet. Die Übersicht zeichnet weiter sofort (Karte und Zuschnitt hängen daran). Gebietswechsel: Rückmeldung nach rund 20 ms statt
+    0,3 s (Tübingen) bzw. 0,9 s (Deutschland).
+  - Zeitzonen-Rechnung je Viertelstunde gemerkt (`perQuarter` in `lib/pulse-zone.js` für `offsetMs`, `hourOf`, `dayOf`). Die Prognose
+    rechnete für Tausende Termine je einmal `formatToParts`; ihre längste Aufgabe fiel von 0,83 s auf 0,31 s.
+  - Punkt im Polygon mit Bandindex (`ringContains` in `lib/pulse-core-base.js`, auch von der Disposition genutzt): je Breitenband nur die
+    Kanten, die es berühren. Gleiches Ergebnis, geprüft gegen das einfache Verfahren in `test/core.test.mjs`.
+  - Gebietsgruppen gemerkt, bis Datenbasis, Gebiet, Anbieter oder Art wechseln (`scopeGroups`); eine MediaQueryList je Abfrage
+    (`media` in `web/tokens.js`); Kürzen von Hinweisen und Tabellen liest erst alle Maße und schreibt dann (`web/app-tidy.js`).
 
 ## Sprache
 

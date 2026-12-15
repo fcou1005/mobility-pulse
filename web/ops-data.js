@@ -6,7 +6,7 @@ import { t, tMap, lang, fmtLocale, dateFmt } from './i18n.js';
 import { locateControl, mapKeys } from './mapkeys.js';
 import { POP, SPOT_COLS, computePlan, drawLayers, drawMap, drawRoutes, fitAll, focusRun, legend, markFocus, openShared, planStatus, renderRuns, renderSpots, renderTiles, replanRuns, spotHead } from './ops-plan.js';
 import { drawViol, groupsEmpty, initCollect, initGroupsUi, renderCollect, renderGroups, renderMethod, routeRuns } from './ops-extra.js';
-import { IDLE, NEUTRAL, RUN } from './tokens.js';
+import { IDLE, NEUTRAL, RUN, themed } from './tokens.js';
 import { ZONE } from './pulse-zone.js';
 
 export let X; // Kontext aus app.js: state, CFG, getJson, esc, fmt, opColor, muniName, notice, clearNotice, loadBoundaries, loadUsageIndex, loadCells, loadOnce, loadGroups, TYPE
@@ -15,10 +15,9 @@ export const S = { map: null, layers: {}, canvas: {}, spotMarkers: [], ops: {}, 
   // Gruppen-Monatsdateien (groups/<JJJJ-MM>.json) und Ströme (flows/<Tag>.json): fertige Monate/Tage bleiben gecacht; index und laufender Monat werden bei neuem Stand neu geladen
   gidx: undefined, gdocs: {}, flowsIdx: undefined, flowDocs: {}, gf: null, area: {} };
 // Farben je Thema: hell die dunkleren Stufen (≥ 3:1 auf Weiß und entsättigtem Kartengrund), dunkel die hellen; Ebenen aus den Themen-Tokens
-const dk = () => document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
 export const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || NEUTRAL.fallback;
-export const RUN_COLOR = { get rebalance() { return RUN.rebalance[dk() ? 'dark' : 'light']; }, get swap() { return RUN.swap[dk() ? 'dark' : 'light']; }, get workshop() { return RUN.workshop[dk() ? 'dark' : 'light']; }, get station() { return RUN.station[dk() ? 'dark' : 'light']; } };
-export const IDLE_COL = () => IDLE[dk() ? 'dark' : 'light'];
+export const RUN_COLOR = { get rebalance() { return themed(RUN.rebalance); }, get swap() { return themed(RUN.swap); }, get workshop() { return themed(RUN.workshop); }, get station() { return themed(RUN.station); } };
+export const IDLE_COL = () => themed(IDLE);
 // Standzeit als Mindestwert (Z6, linkszensiert): Fahrzeuge tragen idleCensored (ops-Feld 13); Stopps nur die gerundete Stunde – sie gilt als „≥“,
 // wenn sie bis auf einen Lauf (45 Min.) der Zeit seit Beginn der Verfolgung (ops trackStart) entspricht
 const idleAtLeast = (h) => { const p = S.plan; return h != null && p?.trackStart != null && p.at != null && h >= (p.at - p.trackStart - 45 * 60e3) / 3600e3 - 0.5; };

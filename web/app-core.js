@@ -1,7 +1,7 @@
 // Dashboard: Grundlagen: Einstellungen, Formatierung, Farben, Glossar, Zustand (S3.9: aus web/app.js geschnitten, Einstieg bleibt web/app.js).
 import * as C from './pulse-core.js';
 import { t, tx, tMap, numFmt, dateFmt } from './i18n.js';
-import { NEUTRAL, SURFACE, moreColor, seriesColor, slotColor } from './tokens.js';
+import { NEUTRAL, SURFACE, isDark, moreColor, seriesColor, slotColor } from './tokens.js';
 import { ZONE, LAND, landRoot } from './pulse-zone.js';
 import { homeSource } from './home-view.js';
 import { setLandText } from './i18n.js';
@@ -64,7 +64,7 @@ export const DIRS = { get mobilitydata() { return t('app.mobilitydataOperators')
 // Farben aus web/tokens.js (S4.3): Palette MP-7 mit festem Platz je Anbieter, alle übrigen grau als „Weitere“; Reihen ohne Anbieter der
 // Reihe nach, ab der achten grau (keine zyklische Palette, S4.6)
 export const DISABLED_COL = NEUTRAL.disabled; // gesperrt: neutrales Grau
-export const isDark = () => document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+export { isDark }; // Runde AI: aus tokens.js, eine MediaQueryList (tokens.media)
 export const palette = (i) => seriesColor(i);
 // S4.6: Reihen mit eigener Farbe bleiben, alle grauen („Weitere“) werden zu einer Reihe zusammengezählt – keine Reihe fällt weg.
 // Nur für Zählwerte und Anteile am selben Ganzen (Summe sinnvoll). label: „Weitere“ in der Sprache der Seite.

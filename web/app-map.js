@@ -11,11 +11,11 @@ import { currentView, dirty } from './app-router.js';
 import { rangeOnly } from './app-energy.js';
 import { groupInScope, loadCells, loadOnce, loadUsageIndex, scopeState } from './app-usage.js';
 import { CELL_LAT, CELL_LON, cellCenterOf, cellsForScope } from './app-calib.js';
-import { ZONE, moreColor, themed } from './tokens.js';
+import { ZONE, media, moreColor, themed } from './tokens.js';
 import { stationName } from './ui-shared.js';
 
 // ---------- Karte ----------
-export const REDUCED = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const REDUCED = () => media('(prefers-reduced-motion: reduce)');
 export function initMap() {
   const map = L.map('map', { preferCanvas: true, zoomControl: true, zoomAnimation: !REDUCED(), fadeAnimation: !REDUCED(), markerZoomAnimation: !REDUCED() }).setView([51.1, 10.4], 6);
   state.tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: t('app.openstreetmapContributors') }).addTo(map);

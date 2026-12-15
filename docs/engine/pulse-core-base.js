@@ -200,11 +200,21 @@ export function haversineM(lat1, lon1, lat2, lon2) {
   return 2 * R * Math.asin(Math.sqrt(a));
 }
 
-function ringContains(ring, lon, lat) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
-    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+// Punkt im Ring (Strahlverfahren). Runde AI: mit Bandindex – je Breitenband nur die Kanten, die es berühren (beim ersten Aufruf gebaut, je Ring
+// gemerkt). Gleiches Ergebnis: nur Kanten, deren Breitenbereich lat enthält, können den Strahl kreuzen. Die Disposition prüft Tausende Zellen
+// gegen Betreiberzonen mit Hunderten Ecken (Profil 15.12.2026: 0,25 s bei vierfach gebremster CPU), der Live-Abruf jedes Fahrzeug gegen Gemeinden.
+const BAND = new WeakMap();
+export function ringContains(ring, lon, lat) {
+  let ix = BAND.get(ring), inside = false;
+  if (!ix) {
+    let y0 = Infinity, y1 = -Infinity; for (const p of ring) { if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+    const n = Math.min(256, ring.length >> 3) || 1, h = (y1 - y0) / n || 1, at = (y) => Math.min(n - 1, Math.floor((y - y0) / h)), b = Array.from({ length: n }, () => []);
+    ring.forEach((p, i) => { const q = ring[i ? i - 1 : ring.length - 1]; for (let k = at(Math.min(p[1], q[1])), e = at(Math.max(p[1], q[1])); k <= e; k++) b[k].push(i); });
+    BAND.set(ring, (ix = { y0, y1, at, b }));
+  }
+  if (lat >= ix.y0 && lat <= ix.y1) for (const i of ix.b[ix.at(lat)]) { // außerhalb kreuzt keine Kante den Strahl
+    const p = ring[i], q = ring[i ? i - 1 : ring.length - 1];
+    if ((p[1] > lat) !== (q[1] > lat) && lon < ((q[0] - p[0]) * (lat - p[1])) / (q[1] - p[1]) + p[0]) inside = !inside;
   }
   return inside;
 }

@@ -78,8 +78,9 @@ export function setView(name) {
   setTitle();
   if (name === 'live') setTimeout(() => { state.map?.invalidateSize(); if (!dirty.has('live')) fitMap(); }, 50);
   // nur die aktive Ansicht ist gerendert; beim Wechsel wird sie nachgezogen, wenn sich seit dem letzten Zeichnen etwas geändert hat
-  if (dirty.has(name)) renderView(name);
-  else if (name === 'ops') renderOps(); // prüft selbst, ob der Plan neu gerechnet werden muss
+  // Runde AI: bei einem echten Wechsel erst Reiter und Ansicht zeigen, dann zeichnen (Übersicht sofort: Karte und Zuschnitt hängen daran)
+  const draw = () => { if (currentView !== name) return; if (dirty.has(name)) renderView(name); else if (name === 'ops') renderOps(); }; // Disposition prüft selbst, ob der Plan neu gerechnet werden muss
+  if (dirty.has(name) || name === 'ops') { if (changed && name !== 'live') afterPaint(draw); else draw(); }
   if (name === 'live' && pendingLive && dataReady) { setPendingLive(false); liveFetch(); }
   syncUrl(); scheduleToc();
   // echter Wechsel: an den Anfang der neuen Ansicht und Fokus auf ihre Überschrift (Screenreader hören den Namen der Ansicht)
@@ -101,6 +102,14 @@ export function renderView(name) {
   // S3.8 Rest: gestartet mit latest-core.json (Disposition) – andere Ansichten erst mit dem vollen latest.json zeichnen
   if (state.latest?.lite && !LITE_VIEWS.has(name)) { dirty.add(name); ensureFullLatest().then(ok => { if (ok) { populateOperators(); renderAll(); } }); return; }
   dirty.delete(name); (VIEW_RENDER[name] || []).forEach(safe);
+}
+// Runde AI: erst ein Bild zeigen (Reiter, Auswahl, alter Stand leicht abgeblendet), dann zeichnen. Vorher stand die Seite nach einem Tipp bis zu
+// 4 s (Disposition, Handy der Mittelklasse) ohne jede Rückmeldung. aria-busy an der Ansicht, bis alle wartenden Aufträge gezeichnet sind.
+let busyN = 0;
+export function afterPaint(/** @type {() => void} */ fn) {
+  if (document.hidden) { fn(); return; }
+  busyN++; $$('section.view.active').forEach(s => s.setAttribute('aria-busy', 'true'));
+  requestAnimationFrame(() => setTimeout(() => { try { fn(); } finally { if (!--busyN) $$('section.view[aria-busy]').forEach(s => s.removeAttribute('aria-busy')); } }, 0));
 }
 export const markDirty = (...names) => { for (const n of names) if (n === currentView) renderView(n); else dirty.add(n); };
 export function renderSegments(group, name) {

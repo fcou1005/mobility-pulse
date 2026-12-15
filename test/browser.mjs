@@ -291,14 +291,17 @@ try {
     const inp = page.locator('label[data-f="scope"] input[role="combobox"]'), opts = () => page.$$eval('label[data-f="scope"] [role="option"]', o => o.map(x => (x.textContent || '').trim()));
     await inp.click(); const all = await opts();
     await inp.pressSequentially('tüb'); const hit = await opts();
+    // AI-1: erst ein Bild, dann zeichnen – die Ansicht trägt dazwischen aria-busy, danach nicht mehr
+    await page.evaluate(() => { const w = /** @type {any} */ (window); w.__busy = []; new MutationObserver(ms => ms.forEach(m => w.__busy.push(`${/** @type {Element} */ (m.target).id}:${/** @type {Element} */ (m.target).getAttribute('aria-busy')}`))).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['aria-busy'] }); });
     await inp.press('Enter'); const scope = await page.waitForFunction(() => new URL(location.href).searchParams.get('scope') === '08416041', null, { timeout: 5000 }).then(() => '08416041', () => new URL(page.url()).searchParams.get('scope'));
+    const busy = await page.waitForFunction(() => !document.querySelector('section.view[aria-busy]') && /** @type {any} */ (window).__busy.length >= 2, null, { timeout: 15000 }).then(() => page.evaluate(() => /** @type {any} */ (window).__busy.join(',')), () => 'Zeitüberschreitung');
     const v1 = await inp.inputValue(), exp = await inp.getAttribute('aria-expanded');
     await inp.click(); await inp.fill('xyz'); const none = await page.$eval('label[data-f="scope"] .combo-note', e => e.textContent || '');
     await inp.press('Escape'); const v2 = await inp.inputValue();
     await close();
-    const ok = all.length === 4 && /In meiner Nähe/.test(all[0]) && hit.length === 1 && /^Tübingen/.test(hit[0]) && scope === '08416041' && v1 === 'Tübingen' && exp === 'false' && /Nichts passt zu „xyz“/.test(none) && v2 === 'Tübingen' && !errs.length;
-    if (ok) console.log('✓ Suchfeld Gebiet: „tüb“ zeigt nur Tübingen, Enter wählt (scope=08416041), kein Treffer mit Hinweis, Escape stellt die Wahl wieder her');
-    else fail(`Suchfeld Gebiet: ${JSON.stringify({ all, hit, scope, v1, exp, none, v2, errs: errs.slice(0, 3) })}`);
+    const ok = all.length === 4 && /In meiner Nähe/.test(all[0]) && hit.length === 1 && /^Tübingen/.test(hit[0]) && scope === '08416041' && v1 === 'Tübingen' && exp === 'false' && /Nichts passt zu „xyz“/.test(none) && v2 === 'Tübingen' && busy === 'view-live:true,view-live:null' && !errs.length;
+    if (ok) console.log('✓ Suchfeld Gebiet: „tüb“ zeigt nur Tübingen, Enter wählt (scope=08416041), Ansicht kurz aria-busy, kein Treffer mit Hinweis, Escape stellt die Wahl wieder her');
+    else fail(`Suchfeld Gebiet: ${JSON.stringify({ all, hit, scope, v1, exp, none, v2, busy, errs: errs.slice(0, 3) })}`);
   }
   // S3.7: passt die MAJOR-Version einer Datei nicht zur Seite, erscheint ein Hinweis (hier status.json mit 9.0)
   if (!ONLY) {

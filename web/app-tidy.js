@@ -4,8 +4,9 @@
 // Rechner ab 641 px (Runde AA): Tabellen ohne eigenen Scrollkasten mit Kopfzeile unter der Leiste, 20 Zeilen je Tabelle, Abschnittsmenü in der Leiste.
 import { t } from './i18n.js';
 import { fmt } from './app-core.js';
+import { media } from './tokens.js';
 
-const phone = () => matchMedia('(max-width:640px)').matches;
+const phone = () => media('(max-width:640px)');
 
 // X-6 / Y-2: lange Hinweise und Methodik-Absätze auf drei Zeilen, „mehr“ klappt auf. Gekürzt wird erst ab rund fünf Zeilen,
 // damit kein Knopf nur eine Zeile spart. Nur reine Textblöcke (keine Blöcke, Tabellen oder Bedienelemente darin).
@@ -13,18 +14,27 @@ const NOTE_SEL = 'p.muted.small, p.small, p.note, p.fv-sub, p.pt-infl, div.note,
 const NOTE_SKIP = '.answer,.toc,.hero,details:not([open]),table,.tile,.empty,.map-legend,.toolbar,.inline-form,.foot,.fv-lead,.view-answer,.data-origin,#notice,.lz-asked';
 export function clampNotes(/** @type {HTMLElement} */ view) {
   if (!phone()) return;
+  // Runde AI: erst alles lesen, dann schreiben, dann einmal messen. Vorher erzwang jeder Absatz ein eigenes Layout (bis 170 ms je Ansicht, CPU ×4).
+  const look = /** @type {{ p: HTMLElement, tl: string, ok: boolean, old: boolean, lh: number }[]} */ ([]);
   for (const p of /** @type {NodeListOf<HTMLElement>} */ (view.querySelectorAll(NOTE_SEL))) {
     if (!p.offsetParent || p.closest(NOTE_SKIP)) continue;
     // AC-2: schon geprüft – nur neu, wenn sich der Text geändert hat (Statuszeile und Spot-Kopf füllen sich erst nach dem Rechnen; vorher blieben sie ungekürzt)
-    const tl = String((p.textContent || '').length);
-    if (p.dataset.cl) { if (p.dataset.cl === '0' || p.dataset.tl === tl || p.classList.contains('open')) continue; if (p.nextElementSibling?.classList.contains('clamp-more')) p.nextElementSibling.remove(); p.classList.remove('clamp'); }
-    p.dataset.tl = tl;
-    if (p.querySelector('p,div,ul,ol,table,button,input,select,textarea,details') || /flex|grid/.test(getComputedStyle(p).display)) { p.dataset.cl = '0'; continue; }
-    p.dataset.cl = '1';
-    const lh = parseFloat(getComputedStyle(p).lineHeight) || 20;
-    p.classList.add('clamp'); if (p.scrollHeight <= p.clientHeight + lh * 1.5) { p.classList.remove('clamp'); continue; }
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'clamp-more'; b.textContent = t('ux.more'); b.setAttribute('aria-expanded', 'false'); p.after(b);
+    const tl = String((p.textContent || '').length), old = !!p.dataset.cl;
+    if (old && (p.dataset.cl === '0' || p.dataset.tl === tl || p.classList.contains('open'))) continue;
+    const ok = !p.querySelector('p,div,ul,ol,table,button,input,select,textarea,details') && (old || !/flex|grid/.test(getComputedStyle(p).display));
+    look.push({ p, tl, ok, old, lh: ok ? parseFloat(getComputedStyle(p).lineHeight) || 20 : 0 });
   }
+  for (const x of look) {
+    x.p.dataset.tl = x.tl; x.p.dataset.cl = x.ok ? '1' : '0';
+    if (x.old && x.p.nextElementSibling?.classList.contains('clamp-more')) x.p.nextElementSibling.remove();
+    x.p.classList.toggle('clamp', x.ok);
+  }
+  const fits = look.map(x => !x.ok || x.p.scrollHeight <= x.p.clientHeight + x.lh * 1.5);
+  look.forEach((x, i) => {
+    if (!x.ok) return;
+    if (fits[i]) { x.p.classList.remove('clamp'); return; }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'clamp-more'; b.textContent = t('ux.more'); b.setAttribute('aria-expanded', 'false'); x.p.after(b);
+  });
 }
 
 // Y-1: lange Tabellen am Telefon mit den ersten 10 Zeilen, darunter „Alle n Zeilen zeigen“. Tabellen mit eigenem „weitere zeigen“ erst ab 30 Zeilen.
@@ -46,20 +56,27 @@ function stackable(/** @type {HTMLTableElement} */ tb, /** @type {HTMLElement} *
 }
 export function tidyTables(/** @type {HTMLElement} */ view) {
   const on = phone(), [max] = ROWS[on ? 'phone' : 'pc'];
+  // Runde AI: Maße aller Tabellen zuerst lesen, danach schreiben (ein Layout statt eines je Tabelle)
+  const all = [];
   for (const w of /** @type {NodeListOf<HTMLElement>} */ (view.querySelectorAll('.tbl'))) {
     const tb = /** @type {HTMLTableElement|null} */ (w.querySelector(':scope > table')); if (!tb) continue;
-    const rows = [...(tb.tBodies[0]?.rows || [])].filter(r => !r.querySelector('td.empty'));
-    // AA-1: am Rechner Tabellen, die in die Breite passen, ohne eigenen Scrollkasten (kein Scrollen im Scrollen); die Kopfzeile bleibt unter der Leiste stehen
-    if (!on && w.offsetParent) w.classList.toggle('pg', tb.scrollWidth <= w.clientWidth + 2);
+    const rows = [...(tb.tBodies[0]?.rows || [])].filter(r => !r.querySelector('td.empty')), vis = !!w.offsetParent;
     // Karten: Spaltenüberschriften an die Zellen schreiben (bei jedem Zeichnen neu, Sortieren und Filtern ersetzen den Tabellenkörper)
-    if (on && w.offsetParent && (w.classList.contains('stack') || stackable(tb, w, rows))) {
+    const stack = on && vis && (w.classList.contains('stack') || stackable(tb, w, rows)), heads = stack ? [...(tb.tHead?.rows[0]?.cells || [])] : [];
+    all.push({ w, tb, rows, stack, heads, hidden: heads.map(h => getComputedStyle(h).display === 'none'),
+      // AA-1: am Rechner Tabellen, die in die Breite passen, ohne eigenen Scrollkasten (kein Scrollen im Scrollen); die Kopfzeile bleibt unter der Leiste stehen
+      fit: !on && vis ? tb.scrollWidth <= w.clientWidth + 2 : null,
+      long: rows.length > max && (rows.length > (on ? 30 : 60) || !pagerNear(w)) && vis }); // mit eigenem „weitere zeigen“ erst ab 30 (Rechner 60) Zeilen
+  }
+  for (const { w, tb, rows, stack, heads, hidden, fit, long } of all) {
+    if (fit != null) w.classList.toggle('pg', fit);
+    if (stack) {
       w.classList.add('stack'); w.classList.toggle('st2', (tb.tHead?.rows[0]?.cells.length || 0) === 2);
-      const heads = [...(tb.tHead?.rows[0]?.cells || [])], hidden = heads.map(h => getComputedStyle(h).display === 'none'), labels = heads.map(cellText);
+      const labels = heads.map(cellText);
       for (const r of rows) [...r.cells].forEach((c, i) => { if (labels[i] && c.dataset.label !== labels[i]) c.dataset.label = labels[i]; c.classList.toggle('st-x', !!hidden[i]); c.classList.toggle('st-l2', labels[i].length > 17); });
     }
     // Zeilen kürzen
     let btn = /** @type {HTMLButtonElement|null} */ (w.nextElementSibling?.classList.contains('tbl-cut') ? w.nextElementSibling : null);
-    const long = rows.length > max && (rows.length > (on ? 30 : 60) || !pagerNear(w)) && !!w.offsetParent; // mit eigenem „weitere zeigen“ erst ab 30 (Rechner 60) Zeilen
     if (!long) { if (btn) { btn.remove(); w.classList.remove('cut'); } continue; }
     if (!btn) { btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-cut'; w.after(btn); if (w.dataset.open !== '1') w.classList.add('cut'); }
     const open = !w.classList.contains('cut'), txt = open ? t('ux.rowsLess') : t('ux.rowsAll', { n: fmt(rows.length) });

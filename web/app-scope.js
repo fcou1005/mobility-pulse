@@ -15,9 +15,13 @@ export function keyMatches(key) {
   if (state.type !== 'all' && ty !== state.type) return false;
   return true;
 }
-// Gruppen der aktuellen Datenbasis (Sammler oder Live) auf den Scope gefiltert
+// Gruppen der aktuellen Datenbasis (Sammler oder Live) auf den Scope gefiltert. Runde AI: gemerkt, bis Datenbasis, Gebiet, Anbieter oder Art
+// wechseln – eine Ansicht fragt bis zu sechsmal, für Deutschland kostete jedes Mal 40 ms (CPU ×4). Aufrufer ändern die Map nicht.
+let sgMemo = /** @type {{ raw: any, key: string, out: Map<string, any> }|null} */ (null);
 export function scopeGroups() {
-  const src = state.mode === 'live' && state.live ? state.live.groups : new Map(Object.entries(state.latest?.groups || {}));
+  const raw = state.mode === 'live' && state.live ? state.live.groups : state.latest?.groups || null, key = `${state.scope}|${state.operator}|${state.type}`;
+  if (sgMemo && sgMemo.raw === raw && sgMemo.key === key) return sgMemo.out;
+  const src = raw instanceof Map ? raw : new Map(Object.entries(raw || {}));
   const out = new Map();
   for (const [k, st] of src) {
     const [ags, op, ty] = k.split('|');
@@ -27,6 +31,7 @@ export function scopeGroups() {
     if (state.type !== 'all' && ty !== state.type) continue;
     out.set(k, st);
   }
+  sgMemo = { raw, key, out };
   return out;
 }
 export function sourcesForScope() {

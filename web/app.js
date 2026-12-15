@@ -5,7 +5,7 @@ import { $, $$, CFG, DEMO, DIRS, QS, STATUS, TYPE, esc, fmt, gl, isClient, state
 import { LITE_VIEWS, REQ, cached, clearNotice, fresh, getJson, loadBase, loadLatest, notice, resetCache, resetDaily } from './app-load.js';
 import { muniInfo, muniName, operatorRows, scopeLabel } from './app-scope.js';
 import { autoLive, liveFetch, setPendingLive } from './app-live.js';
-import { FILTERS, M, SRCM, VIEWS, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf, retryView } from './app-router.js';
+import { FILTERS, M, SRCM, VIEWS, afterPaint, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf, retryView } from './app-router.js';
 import { bindLangSwitch, onLanguage, renderHeader, renderLangHint, renderLangSwitch, renderStamp } from './app-lang.js';
 import { fitMap, initMap, loadWfs, renderMap, renderZonesLayer } from './app-map.js';
 import { ENERGY, energyOfOp, renderHistory } from './app-energy.js';
@@ -88,13 +88,13 @@ export function bind() {
   // Pfeiltasten auf der geschlossenen Liste lösen je Schritt „change“ aus: per Tastatur erst nach 400 ms Ruhe wechseln (Enter sofort),
   // sonst startet jeder Schritt einen Gebietswechsel samt Live-Abruf aller Feeds
   const resetScope = (v) => { state.scope = v; state.live = null; state.supply = null; setPendingLive(false); clearNotice('scope'); if (state.mode === 'live') state.mode = 'collector', $('#sel-mode').value = 'collector'; };
-  const applyScope = (v) => { if (v === state.scope) return; resetScope(v); rememberScope(v); populateOperators(); syncUrl(true); renderAll(); autoLive(); };
+  const applyScope = (v) => { if (v === state.scope) return; resetScope(v); rememberScope(v); populateOperators(); syncUrl(true); afterPaint(() => { renderAll(); autoLive(); }); }; // AI: erst Auswahl zeigen, dann zeichnen
   let scopeT = null, scopeByKey = false;
   $('#sel-scope').addEventListener('keydown', (e) => { if (e.key === 'Enter' && scopeT) { clearTimeout(scopeT); scopeT = null; applyScope(e.target.value); return; } if (/^(Arrow|Page)|^(Home|End)$/.test(e.key) || e.key.length === 1) scopeByKey = true; });
   $('#sel-scope').addEventListener('change', (e) => { clearTimeout(scopeT); scopeT = null; const v = e.target.value; if (scopeByKey) { scopeByKey = false; scopeT = setTimeout(() => { scopeT = null; applyScope(v); }, 400); } else applyScope(v); });
   // verknüpfte Filter: nach jeder Wahl die andere Liste neu (Anbieter nur mit der gewählten Art, Arten nur des gewählten Anbieters)
-  $('#sel-operator').addEventListener('change', (e) => { state.operator = e.target.value; populateOperators('op'); syncUrl(true); renderAll(); });
-  $('#sel-type').addEventListener('change', (e) => { state.type = e.target.value; populateOperators('type'); syncUrl(true); renderAll(); });
+  $('#sel-operator').addEventListener('change', (e) => { state.operator = e.target.value; populateOperators('op'); syncUrl(true); afterPaint(renderAll); });
+  $('#sel-type').addEventListener('change', (e) => { state.type = e.target.value; populateOperators('type'); syncUrl(true); afterPaint(renderAll); });
   // Zurück/Vorwärts: Gebiet, Anbieter, Art, Kundenansicht, Sprache und Ansicht aus der Adresszeile übernehmen, ohne automatischen Live-Abruf
   // (sonst startet jeder Schritt durch den Verlauf einen Abruf aller Feeds). Erst den Zustand setzen, dann zeichnen: setClient/setLang
   // schreiben die URL des gerade betretenen Eintrags (replaceState) und dürfen dabei keinen alten Stand hineinschreiben.

@@ -66,7 +66,7 @@ export function energyFor(keep = null) {
   for (const [k, st] of scopeGroups()) { if (keep && !keep(k)) continue; const e = groupEnergy(k, st); if (e.pending) { out.pending = true; continue; } if (e.approx) out.approx = true; for (const f of ['known', 'low', 'rangeOnly', 'rangeOnlyLow']) out[f] += e[f] || 0; }
   return out;
 }
-export const energyOfOp = (op) => energyFor(k => k.split('|')[1] === op);
+export const energyOfOp = (op) => energyFor(k => k.includes(`|${op}|`)); // Schlüssel Gebiet|Anbieter|Art; ohne split (Runde AI, je Anbieterzeile über alle Gruppen)
 export const energyRule = () => { const l = energyLimits(); return t('app.chargeAndRangeKm', { charge: fmt(l.charge), range: fmt(l.range) }); };
 export const energyVal = (e) => (e.pending ? '…' : e.known ? `${e.approx ? '≈ ' : ''}${pctf(e.low, e.known)}` : t('common.na'));
 export const energySub = (e) => (e.pending ? t('app.evaluatingEnergyPerVehicle') : e.known ? t('app.ofWithEnergyData', { v0: energyRule(), low: fmt(e.low), known: fmt(e.known), v3: e.rangeOnly ? ` ${t('app.ofWhichRangeOnly', { rangeOnly: fmt(e.rangeOnly) })}` : '', v4: e.approx ? `, ${t('app.upperBoundWithoutIndividual')}` : '' }) : t('app.noEnergyData'));
@@ -87,7 +87,7 @@ export function renderLab() {
   // Fahrzeugarten
   const byType = new Map();
   for (const [k, s] of groups) { const ty = k.split('|')[2]; byType.set(ty, [...(byType.get(ty) || []), s]); }
-  $('#tbl-types tbody').innerHTML = [...byType].map(([ty, list]) => { const s = sumStats(list); const e = energyFor(k => k.split('|')[2] === ty); return `<tr><td>${esc(TYPE[ty] || ty)}</td><td class="n">${fmt(s.total)}</td><td class="n">${fmt(s.available)}<div class="sub-line">${pctf(s.available, s.total)}</div></td><td class="n">${fmt(s.disabled)}</td><td class="n">${energyVal(e)}<div class="sub-line">${!e.pending && e.known ? `n = ${fmt(e.known)}${e.rangeOnly ? `, ${t('app.rangeOnly2', { rangeOnly: fmt(e.rangeOnly) })}` : ''}` : ''}</div></td><td class="n">${s.rangeKnown ? pctf(s.lowRange, s.rangeKnown) : t('common.na')}</td></tr>`; }).sort().join('') || emptyRow(6, t('app.noVehiclesInFilter'), t('app.setVehicleTypeOrOperatorTo'));
+  $('#tbl-types tbody').innerHTML = [...byType].map(([ty, list]) => { const s = sumStats(list); const e = energyFor(k => k.endsWith(`|${ty}`)); return `<tr><td>${esc(TYPE[ty] || ty)}</td><td class="n">${fmt(s.total)}</td><td class="n">${fmt(s.available)}<div class="sub-line">${pctf(s.available, s.total)}</div></td><td class="n">${fmt(s.disabled)}</td><td class="n">${energyVal(e)}<div class="sub-line">${!e.pending && e.known ? `n = ${fmt(e.known)}${e.rangeOnly ? `, ${t('app.rangeOnly2', { rangeOnly: fmt(e.rangeOnly) })}` : ''}` : ''}</div></td><td class="n">${s.rangeKnown ? pctf(s.lowRange, s.rangeKnown) : t('common.na')}</td></tr>`; }).sort().join('') || emptyRow(6, t('app.noVehiclesInFilter'), t('app.setVehicleTypeOrOperatorTo'));
   // Stationen je Anbieter
   const byOp = new Map();
   for (const [k, s] of groups) { const op = k.split('|')[1]; byOp.set(op, [...(byOp.get(op) || []), s]); }
