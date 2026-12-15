@@ -1,7 +1,7 @@
 // Lizenz-Assistent in „Quellen“ (12.12.2026, R-4, F25): Zweck wählen → welche Quellen erlaubt, verboten oder ungeklärt sind, Hinweise
 // (gleiche Bedingungen, nur nicht kommerziell) und eine Namensnennung zum Kopieren. Rechnet in lib/pulse-lizenz.js; keine Rechtsberatung.
 // U-2 (13.12.2026): Anfragen als „angefragt“ merken (nur in diesem Browser) und gegen die aktuelle Lizenzangabe prüfen.
-import { t, lang, dateFmt } from './i18n.js';
+import { t, lang, dateFmt, tx } from './i18n.js';
 import * as LZ from './pulse-lizenz.js';
 
 let purpose = 'oeffentlich', inScope = true;
@@ -40,7 +40,7 @@ export function renderLicenceHelper(el, ctx) {
     ${V?.total ? `<p>${t('lz.veh', { ok: pc(V.ok), n: fmt(V.ok), all: fmt(V.total), ask: pc(V.fragen), no: pc(V.nein) })}</p>` : ''}
     ${notes.map(n => `<p class="muted small">${n}</p>`).join('')}${askedHtml}
     ${bad.length ? `<div class="tbl" tabindex="0" role="region" aria-label="${t('lz.tableLabel')}"><table><thead><tr><th>${t('lz.colOp')}</th><th>${t('lz.colLic')}</th><th>${t('lz.colVerdict')}</th><th class="n">${t('lz.colN')}</th><th class="n">${t('lz.colVeh')}</th></tr></thead><tbody>
-      ${bad.slice(0, 15).map((g, i) => `<tr><td>${esc(g.operator)}</td><td>${lic(g)}${g.licence || g.why !== 'ohne Angabe' ? `<div class="sub-line">${esc(g.why)}</div>` : ''}</td><td>${t(`lz.v.${g.urteil}`)}${g.feeds.length ? `<details class="lz-req"><summary>${t('lz.request')}</summary><textarea readonly rows="9" style="width:100%;min-width:16rem;font:inherit" aria-label="${esc(t('lz.requestFor', { op: g.operator }))}">${esc(LZ.requestText({ operator: g.operator, feeds: g.feeds, why: g.why, purpose, lang: lang() }))}</textarea>${markHtml(g.operator, i)}</details>` : ''}</td><td class="n">${fmt(g.n)}</td><td class="n">${g.veh == null ? '–' : fmt(g.veh)}</td></tr>`).join('')}</tbody></table></div>
+      ${bad.slice(0, 15).map((g, i) => `<tr><td>${esc(g.operator)}</td><td>${lic(g)}${g.licence || g.why !== 'ohne Angabe' ? `<div class="sub-line">${esc(tx(g.why))}</div>` : ''}</td><td>${t(`lz.v.${g.urteil}`)}${g.feeds.length ? `<details class="lz-req"><summary>${t('lz.request')}</summary><textarea readonly rows="9" style="width:100%;min-width:16rem;font:inherit" aria-label="${esc(t('lz.requestFor', { op: g.operator }))}">${esc(LZ.requestText({ operator: g.operator, feeds: g.feeds, why: g.why, purpose, lang: lang() }))}</textarea>${markHtml(g.operator, i)}</details>` : ''}</td><td class="n">${fmt(g.n)}</td><td class="n">${g.veh == null ? '–' : fmt(g.veh)}</td></tr>`).join('')}</tbody></table></div>
       ${bad.length > 15 ? `<div class="muted small">${t('lz.more', { n: fmt(bad.length - 15) })}</div>` : ''}` : ''}
     <label for="lz-attr" style="display:block;margin-top:var(--s3)">${t('lz.attrLabel')}</label>
     <textarea id="lz-attr" readonly rows="4" style="width:100%;font:inherit">${esc(attributionText(A.attribution))}</textarea>

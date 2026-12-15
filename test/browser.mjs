@@ -106,6 +106,9 @@ async function pass(run, { scope, viewport, checks, tag, lang = null, query = ''
     // offene Platzhalter aus dem Wörterbuch ({d}, {unit} …): Text mit falschem Schlüssel oder ohne Werte gezeichnet (16.11.2026: Urteil „schlechter“)
     { const ph = txt.match(/\{[a-zA-Z][\w$]{0,20}\}/g); if (ph) res.push(`offene Platzhalter: ${[...new Set(ph)].slice(0, 5).join(' ')}`); }
     if (checks) for (const [name, re] of CHECKS[v]) if (!re.test(txt)) res.push(`fehlt: ${name}`);
+    // Runde AJ: feste deutsche Texte aus lib/ und dem Datenstand (Feed-Prüfung, Lizenzen) erscheinen englisch – tx() fand sie im Browser nicht,
+    // weil das deutsche Wörterbuch bei englischer Seite fehlt (jetzt „libde.*“ im Kernbereich)
+    if (lang === 'en') { const de = /Basisprüfung|Reichweite aus dem Ladestand|Nutzung nur für interne|ohne Lizenzangabe: Dott|eigene Bedingungen des Betreibers|Namensnennung, gleiche/.exec(txt); if (de) res.push(`deutscher lib-Text: „${de[0]}“`); }
     // S4.8: jeder Leerzustand nennt eine Handlung (Knopf, Link, Auswahl) oder eine Zeitangabe
     if (!lang) for (const p of await page.evaluate((x) => [...document.querySelectorAll(`#view-${x} div.empty, #view-${x} p.empty, #view-${x} td.empty[colspan]`)].filter(e => /** @type {HTMLElement} */ (e).offsetParent !== null && !e.querySelector('a, button, select')
       && !/\d+ ?(Min|Minuten|Stunden?|Std|Tagen?|h)\b|nächste[nmr]? (Lauf|Läufen)|morgen|ab \d|um \d\d:\d\d|seit |mit (dem|den) (nächsten|kommenden)/i.test(e.textContent || '')).map(e => (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90)), v)) res.push(`Leerzustand ohne Handlung/Zeit: „${p}“`);

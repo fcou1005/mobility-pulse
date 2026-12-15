@@ -179,3 +179,21 @@ assert(W.weeklyText({ name: 'X', week: wk, fig: { ...fig, trips: 50 } }) === nul
     && /^Fahrplanwechsel am 13\.12\.: Fahrplan unvollständig gemeldet \(nur 3,0 % der Echtzeit-Fahrten/m.test(tx) && !/entfallen: U1/.test(tx), `Wochenbericht Fahrplanlücke: ${tx.split('\n').filter(l => /Fahrplan/.test(l)).join(' | ')}`);
   const tv = W.weeklyText({ name: 'Hamburg', week: { kw: 50, von: '2026-12-07', bis: '2026-12-13' }, fig: { trips: 5000, prevTrips: 5000, days: 7, prevDays: 7, ops: [['Voi', 5000, 5000]], perVeh: null }, pt: W.ptWeek({ ...doc, fahrplanwechsel: { ...doc.fahrplanwechsel, lueckeArt: 'vorwoche' } }, { von: '2026-12-07', bis: '2026-12-13' }, '2026-12-14') })?.text || '';
   assert(/^Fahrplanwechsel am 13\.12\.: Fahrplan unvollständig gemeldet \(Echtzeit-Daten bei 3,0 % der Vorwoche\)/m.test(tv), 'Wochenbericht Fahrplanlücke aus dem Rückgang'); }
+// Runde AJ: Wochenbericht englisch für die Oberfläche (textEn), alle Teile – ohne deutsche Wörter, Zahlen englisch
+{ const week = { kw: 50, von: '2026-12-07', bis: '2026-12-13' };
+  const figE = { trips: 42871, prevTrips: 49850, days: 7, prevDays: 7, perVeh: 1.3, prevPerVeh: 1.4, ops: [['Voi', 16792, 18868, 1.8, 2.0, 1300, 1310], ['Bolt', 11225, 13206, 0.6, 1.0, 1000, 1010]] };
+  const pt = { n: 190000, punkt: 0.937, ausfall: 0.005, lines: [['MEX13', 'x', 0.448]], segs: [['U6', 'Hauptbahnhof', 'Stadtmitte', 1.2]], ein: [['2026-12-16', 0.12], ['2026-12-17', 0, 0, 40]], rt: 0.3, pl: 0.4,
+    ums: { share: 0.045, n: 192380, top: [['Sommerrain', 0.298]] }, fpw: { tag: '2026-12-13', gesamt: [11302, 11178], rows: [['U16', 'u', 10, 0], ['N9', 'b', 0, 5]], mode: 'change' } };
+  const wb = { ops: [['Voi', 120, 110]], changed: 14, both: 300, moves: [['Bolt', 'Voi', 6]] };
+  const o = { name: 'Stuttgart', week, fig: figE, alarms: { event: 2, fahrplan: 1, storm: 1, zone: 1 }, events: [{ titel: 'PUR', ort: 'Hanns-Martin-Schleyer-Halle', tag: 'Fr., 20:00', ms: Date.parse('2026-12-18T19:00:00Z'), wirkung: '×7' }], nextCount: 6,
+    targets: { n: 2, hit: 0, limited: 1, less: 0, more: 1 }, overhang: { n: 1, yes: 1, part: 0, no: 0 }, feeds: [['RegioRad Stuttgart', 0.26, 123, 68], ['Voi', 1, 0, 0]], weak: [['RegioRad Stuttgart', [[49, 0.5], [50, 0.26]]]], pt, wb };
+  const e = W.weeklyText(o, 'en'), d = W.weeklyText(o);
+  const de = /\b(und|oder|der|die|das|mit|für|nicht|statt|gegen|Fahrten|Fahrzeug|Anbieter|Woche|Termine?|Halte|pünktlich|ausgefallen|geplatzt|Fahrplan|Wettbewerb|Uhr)\b|[äöüß]/;
+  const bad = (e?.text || '').split('\n').filter(l => de.test(l.replace(/Hanns-Martin-Schleyer-Halle|Hauptbahnhof|Stadtmitte|Sommerrain/g, '')));
+  assert(e && e.title === 'Weekly report Stuttgart, week 50 (7 Dec to 13 Dec)' && !bad.length && /^Trips: 42,871 \(−14 %\); per available vehicle and day 1\.3 \(previous week 1\.4\)\.$/m.test(e.text)
+    && /^Alerts: 5 \(event 2, timetable 1, severe weather 1, zones 1\)\.$/m.test(e.text) && /^Feeds: RegioRad Stuttgart delivered in 26 % of runs \(about 123 hours down: 68 unreachable, 55 stale or frozen\); the other one throughout\.$/m.test(e.text)
+    && /^This week: 6 events, the largest: PUR \(Hanns-Martin-Schleyer-Halle, Fri 20:00\) – last time ×7 trip starts nearby\.$/m.test(e.text) && /Announced: Wed 16 Dec about 12 % fewer trips, Thu 17 Dec replacement service\./.test(e.text)
+    && /^Timetable change on 13 Dec: 11,178 instead of 11,302 trips on weekdays; new: N9; dropped: U16\.$/m.test(e.text),
+  `Wochenbericht englisch:\n${e?.text}\nmit deutschen Resten: ${JSON.stringify(bad)}`);
+  // Deutsch unverändert bis auf die Alarm-Arten (zone, storm, fahrplan standen als Kennung da)
+  assert(d && d.text.split('\n').length === e.text.split('\n').length && /^Alarme: 5 \(Veranstaltung 2, Fahrplan 1, Unwetter 1, Zonen 1\)\.$/m.test(d.text) && /Fr\., 20:00/.test(d.text), `Deutsch: gleiche Zeilen, Alarm-Arten benannt\n${d?.text}`); }

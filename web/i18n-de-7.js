@@ -387,6 +387,7 @@ export default {
   "sd.kind_briefing": "Tagesbriefing",
   "sd.briefTitle": "Tagesbriefing",
   "sd.briefSub": "Heute, erstellt {time}: Prognose, Akku, ÖPNV, Veranstaltungen und Obergrenze in Kürze; als Feed und (für ausgewählte Städte) als Push",
+  "sd.briefSubDe": "Heute, erstellt {time}: Prognose, Akku, ÖPNV, Veranstaltungen und Obergrenze in Kürze; als Feed und (für ausgewählte Städte) als Push",
   "sd.kind_cap": "Obergrenze",
   "sd.kind_source": "Quelle aus",
   "sd.kind_zone": "Zonen geändert",

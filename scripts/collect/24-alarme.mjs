@@ -112,9 +112,10 @@ export async function run(ctx) {
       for (const ags of agsList) {
         const [pt, ak] = await Promise.all([rd(path.join(DATA, 'oepnv', `${ags}.json`)).catch(() => null), rd(path.join(DATA, 'akku', `${ags}.json`)).catch(() => null)]);
         const cap = (ctx.caps || []).find(c => c.ags === ags), ev = evs.filter((/** @type {any} */ e) => (e.ags || []).includes(ags)).sort((a, b) => (b.cap || 0) - (a.cap || 0)).map((/** @type {any} */ e) => ({ titel: e.titel, ort: e.ort, cap: e.cap, zeit: e.noTime ? null : hhmm(e.beginn) }));
-        const b = BR.briefingText({ name: name(ags), day: bDay, fc: BR.dayForecast(fc, ags, bDay), akku: ak?.totals || null, pt: BR.ptBrief(pt, yday), events: ev, cap: cap ? { total: cap.total, limit: cap.limit } : null,
-          review: (zt?.items || []).filter((/** @type {any} */ z) => z.ags === ags && z.day === yday && z.measured && z.need > 0).sort((a, b) => b.need - a.need).map((/** @type {any} */ z) => ({ place: z.place, v: EP.targetVerdict(z), extra: z.measured.extra, need: z.need })) });
-        if (b) out[ags] = { id: `briefing:${ags}:${bDay}`, at: now, ags, kind: 'briefing', op: null, level: 'info', ...b };
+        const parts = { name: name(ags), day: bDay, fc: BR.dayForecast(fc, ags, bDay), akku: ak?.totals || null, pt: BR.ptBrief(pt, yday), events: ev, cap: cap ? { total: cap.total, limit: cap.limit } : null,
+          review: (zt?.items || []).filter((/** @type {any} */ z) => z.ags === ags && z.day === yday && z.measured && z.need > 0).sort((a, b) => b.need - a.need).map((/** @type {any} */ z) => ({ place: z.place, v: EP.targetVerdict(z), extra: z.measured.extra, need: z.need })) };
+        const b = BR.briefingText(parts), en = b && BR.briefingText(parts, 'en'); // Runde AJ: textEn für die englische Oberfläche (Feed und Push deutsch)
+        if (b) out[ags] = { id: `briefing:${ags}:${bDay}`, at: now, ags, kind: 'briefing', op: null, level: 'info', ...b, ...(en ? { textEn: en.text } : {}) };
       }
       doc.briefings = out; doc.briefingDay = bDay; await writeFile(logFile, JSON.stringify(doc));
       for (const [ags, b] of Object.entries(out)) await writeFile(path.join(DATA, 'feeds', `${ags}-briefing.xml`), AL.atomFeed({ ags, name: name(ags), kind: 'briefing', items: [b], base: BASE, dataBase: DATA_BASE, since }));

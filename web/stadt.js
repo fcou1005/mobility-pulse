@@ -5,7 +5,7 @@
 import * as R from './pulse-report.js';
 import * as AU from './pulse-auflagen.js';
 import { KIND_DE, FEED_KINDS } from './pulse-alarme.js';
-import { t, dateFmt } from './i18n.js';
+import { t, dateFmt, lang } from './i18n.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { ZONE } from './pulse-zone.js';
 import { smallBars } from './bars-small.js';
@@ -73,18 +73,22 @@ export async function renderStadt(el, ctx) {
   const lv = latest?.municipalities ? vehicleCoverage(latest.sources || [], latest.municipalities, 'kommerziell', { ags }) : null, lr = lv?.byOp.find(x => x.urteil !== 'ok');
   const licLine = lv?.total ? `<p class="muted small">${t(lr ? 'sd.licLine' : 'sd.licLineAll', { p: pct(ctx, lv.ok / lv.total), op: ctx.esc(lr?.operator || ''), v: t(lr?.urteil === 'nein' ? 'sd.licNo' : 'sd.licAsk'), n: ctx.fmt(lr?.n || 0) })}</p>` : '';
   const feed = (k) => `${ctx.CFG.DATA}feeds/${ags}${k ? `-${k}` : ''}.xml`;
-  const alarmList = open.length ? `<ul class="sd-alarms">${open.slice(0, 10).map(x => `<li><span class="k">${lvlChip(x.level === 'bad' ? 'bad' : x.level === 'warn' ? 'near' : 'ok', ctx.esc(KIND_DE[x.kind] || x.kind))}</span><b>${ctx.esc(x.title)}</b><small>${stamp(x.at)}: ${ctx.esc(x.text)}</small></li>`).join('')}</ul>`
+  // Runde AJ: Art in der Sprache der Seite; Titel und Text schreibt der Sammler deutsch (wie die Feeds) – in anderen Sprachen als Deutsch ausgezeichnet
+  const en = lang() !== 'de', deAttr = en ? ' lang="de"' : '', kindName = (/** @type {string} */ k) => (en ? t(`sd.kind_${k}`) : '') || KIND_DE[k] || k;
+  const alarmList = open.length ? `<ul class="sd-alarms">${open.slice(0, 10).map(x => `<li><span class="k">${lvlChip(x.level === 'bad' ? 'bad' : x.level === 'warn' ? 'near' : 'ok', ctx.esc(kindName(x.kind)))}</span><b${deAttr}>${ctx.esc(x.title)}</b><small>${stamp(x.at)}: <span${deAttr}>${ctx.esc(x.text)}</span></small></li>`).join('')}</ul>`
     : `<div class="empty"><b>${t('sd.noAlarms')}</b>${t('sd.noAlarmsHint')}</div>`;
   const embed = `<iframe src="${ctx.esc(new URL('.', location.href).href)}?embed=1&amp;scope=${ags}#stadt" title="Mobility Pulse – ${ctx.esc(name)}" width="100%" height="560" loading="lazy" style="border:0"></iframe>`;
   // F32: Tagesbriefing des Sammlers (heute ab 6 Uhr, auflagen/alarme.json briefings; Text deutsch wie die Feeds)
-  const br = alarms?.briefings?.[ags], brOk = br && alarms?.briefingDay === new Intl.DateTimeFormat('sv-SE', { timeZone: ZONE }).format(new Date());
-  const brief = brOk ? `<div class="panel c12" id="sd-briefing"><div class="panel-head"><div><h2>${t('sd.briefTitle')}</h2><div class="sub">${t('sd.briefSub', { time: stamp(br.at) })}</div></div></div><ul class="sd-brief">${String(br.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul></div>` : '';
+  // Runde AJ: englischer Text (textEn, seit auflagen 1.13), sonst der deutsche mit lang="de" und Hinweis
+  const br = alarms?.briefings?.[ags], brOk = br && alarms?.briefingDay === new Intl.DateTimeFormat('sv-SE', { timeZone: ZONE }).format(new Date()), brEn = en && br?.textEn, brDe = en && !brEn ? deAttr : '';
+  const brief = brOk ? `<div class="panel c12" id="sd-briefing"><div class="panel-head"><div><h2>${t('sd.briefTitle')}</h2><div class="sub">${t(brDe ? 'sd.briefSubDe' : 'sd.briefSub', { time: stamp(br.at) })}</div></div></div><ul class="sd-brief"${brDe}>${String(brEn || br.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul></div>` : '';
   // Wochenbericht vom Montag (7.12.2026, auflagen/wochenbericht.json, lib/pulse-weekly.js): bis zum nächsten Montag sichtbar
   const wb = weekDoc?.gemeinden?.[ags], wbOk = wb && Date.now() - (weekDoc.at || 0) < 7 * 864e5;
   // Verlauf der Kalenderwochen (8.12.2026, verlauf: [Woche, KW, Montag, Fahrten, je Fahrzeug]): Säulen ab zwei vollständigen Wochen
   const wv = weekDoc?.verlauf?.[ags] || [], dm = (/** @type {string} */ d) => `${d.slice(8, 10)}.${d.slice(5, 7)}.`;
   const chart = wv.length >= 2 ? `<div class="sd-week-chart"><p class="muted small">${t('sd.weekChart', { n: ctx.fmt(wv.length) })}</p>${smallBars({ labels: wv.map((/** @type {any[]} */ r) => `KW ${r[1]}`), heads: wv.map((/** @type {any[]} */ r) => t('sd.weekHead', { kw: r[1], from: dm(r[2]) })), values: wv.map((/** @type {any[]} */ r) => r[3]), fmt: (v) => ctx.fmt(v), label: t('sd.weekChart', { n: ctx.fmt(wv.length) }), colHead: t('sd.weekCol'), col: t('sd.weekTrips') })}</div>` : '';
-  const weekly = wbOk ? `<div class="panel c12" id="sd-weekly"><div class="panel-head"><div><h2>${ctx.esc(wb.title)}</h2><div class="sub">${t('sd.weekSub', { time: stamp(weekDoc.at) })}</div></div></div><ul class="sd-brief">${String(wb.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul>${chart}</div>` : '';
+  const wbEn = en && wb?.textEn, wbDe = en && !wbEn ? deAttr : '';
+  const weekly = wbOk ? `<div class="panel c12" id="sd-weekly"><div class="panel-head"><div><h2${wbDe}>${ctx.esc(wbEn ? wb.titleEn || wb.title : wb.title)}</h2><div class="sub">${t(wbDe ? 'sd.weekSubDe' : 'sd.weekSub', { time: stamp(weekDoc.at) })}</div></div></div><ul class="sd-brief"${wbDe}>${String(wbEn || wb.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul>${chart}</div>` : '';
   el.innerHTML = `<div class="grid">${brief}${weekly}
     <div class="panel c8"><div class="panel-head"><div><h2>${t('sd.alarmsTitle')}</h2><div class="sub">${t('sd.alarmsSub')}</div></div></div>${alarmList}
       <div class="sd-links"><a class="chip" href="#bericht">${t('sd.toReport')}</a><a class="chip" href="#auflagen">${t('sd.toAuflagen')}</a><a class="chip" href="#ausschreibungen">${t('sd.toTenders')}</a></div>${licLine}</div>
@@ -148,9 +152,11 @@ export async function renderTenders(el, ctx) {
       { label: t('aus.kChecked'), value: doc?.stand ? dayShort(doc.stand) : '–', cmp: t('aus.kCheckedCmp', { n: ctx.fmt(list.length) }) },
     ],
     how: t('aus.how'), asOf: doc?.stand ? dayTxt(doc.stand) : '' });
-  const row = (x, open) => `<tr class="${open ? 'open' : ''}"><td><b>${ctx.esc(x.stadt)}</b>${x.ags ? `<div class="sub-line mono">${ctx.esc(x.ags)}</div>` : ''}</td><td>${ctx.esc(x.verfahren || '–')}</td><td class="n">${x.frist ? dayTxt(x.frist) : '–'}${x.fristArt ? `<div class="sub-line">${ctx.esc(x.fristArt)}</div>` : ''}</td>
-    <td class="n">${x.obergrenze != null ? ctx.fmt(x.obergrenze) : '–'}${x.jeAnbieter != null ? `<div class="sub-line">${t('aus.perOp', { n: ctx.fmt(x.jeAnbieter) })}</div>` : ''}</td><td class="n">${x.anbieter != null ? ctx.fmt(x.anbieter) : '–'}</td><td>${ctx.esc(x.gebuehren || '–')}</td>
-    <td>${/^https:\/\//.test(x.quelle_url || '') ? `<a href="${ctx.esc(x.quelle_url)}" target="_blank" rel="noopener">${ctx.esc(x.quelle || t('aus.source'))}</a>` : ctx.esc(x.quelle || '–')}<div class="sub-line">${t('aus.checked', { d: dayTxt(x.geprueft) })}${x.hinweis ? `. ${ctx.esc(x.hinweis)}` : ''}</div></td></tr>`;
+  // Runde AJ: englische Felder (…En in data/ausschreibungen.json), sonst der deutsche Text
+  const L = (/** @type {any} */ x, /** @type {string} */ k) => (lang() !== 'de' && x[`${k}En`]) || x[k];
+  const row = (x, open) => `<tr class="${open ? 'open' : ''}"><td><b>${ctx.esc(x.stadt)}</b>${x.ags ? `<div class="sub-line mono">${ctx.esc(x.ags)}</div>` : ''}</td><td>${ctx.esc(L(x, 'verfahren') || '–')}</td><td class="n">${x.frist ? dayTxt(x.frist) : '–'}${x.fristArt ? `<div class="sub-line">${ctx.esc(L(x, 'fristArt'))}</div>` : ''}</td>
+    <td class="n">${x.obergrenze != null ? ctx.fmt(x.obergrenze) : '–'}${x.jeAnbieter != null ? `<div class="sub-line">${t('aus.perOp', { n: ctx.fmt(x.jeAnbieter) })}</div>` : ''}</td><td class="n">${x.anbieter != null ? ctx.fmt(x.anbieter) : '–'}</td><td>${ctx.esc(L(x, 'gebuehren') || '–')}</td>
+    <td>${/^https:\/\//.test(x.quelle_url || '') ? `<a href="${ctx.esc(x.quelle_url)}" target="_blank" rel="noopener">${ctx.esc(x.quelle || t('aus.source'))}</a>` : ctx.esc(x.quelle || '–')}<div class="sub-line">${t('aus.checked', { d: dayTxt(x.geprueft) })}${x.hinweis ? `. ${ctx.esc(L(x, 'hinweis'))}` : ''}</div></td></tr>`;
   const head = `<thead><tr><th>${t('aus.colCity')}</th><th>${t('aus.colProc')}</th><th class="n">${t('aus.colDeadline')}</th><th class="n">${t('aus.colCap')}</th><th class="n">${t('aus.colOps')}</th><th>${t('aus.colFees')}</th><th>${t('aus.colSource')}</th></tr></thead>`;
   const byMonth = new Map(); for (const x of next) { const m = x.frist.slice(0, 7); if (!byMonth.has(m)) byMonth.set(m, []); byMonth.get(m).push(x); }
   el.innerHTML = `<div class="panel-head"><div><h2>${t('aus.title')}</h2><div class="sub">${t('aus.sub')}</div></div></div>

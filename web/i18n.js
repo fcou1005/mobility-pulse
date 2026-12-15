@@ -126,7 +126,9 @@ const enNum = (x) => String(x).replace(/(\d)\.(\d{3})(?!\d)/g, '$1\u0000$2').rep
 export function tx(text) {
   if (text == null || cur === 'de') return text;
   const s = String(text);
-  if (!REV) { REV = new Map(); for (const [k, v] of Object.entries(DICT.de)) if (k.startsWith('lib.') && !/\{/.test(v)) REV.set(v, k); }
+  // deutscher Wortlaut: aus dem deutschen Wörterbuch (Node, oder wenn geladen), sonst aus „libde.*“ im Kernbereich der Sprache (Build, Runde AJ)
+  if (!REV) { REV = new Map(); for (const [k, v] of Object.entries(DICT.de)) if (k.startsWith('lib.') && !/\{/.test(v)) REV.set(v, k);
+    for (const [k, v] of Object.entries(DICT[cur] || {})) if (k.startsWith('libde.')) REV.set(v, `lib.${k.slice(6)}`); }
   const k = REV.get(s); if (k) return t(k);
   const h = /^HTTP (\d+) (.+)$/.exec(s); if (h) return `HTTP ${h[1]} ${tx(h[2])}`;
   for (const [re, key, names] of PATTERNS) { const m = re.exec(s); if (!m) continue; if (!key) return s; return t(key, Object.fromEntries(names.map((n, i) => [n, enNum(m[i + 1])]))); }

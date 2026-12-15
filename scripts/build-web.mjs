@@ -62,10 +62,19 @@ for (const f of CORE_FILES) {
   for (const m of src.matchAll(/data-i18n(?:-[a-z-]+)?=["']([^"']+)["']/g)) coreUse.add(m[1]);
 }
 const areaOf = (k) => (coreUse.has(k) ? 'core' : areaOfKey(k));
+// Runde AJ: lib-Texte, die nur tx() über den deutschen Wortlaut findet (nie t('lib.…') im Code), braucht das deutsche Wörterbuch im Browser
+// nicht: Deutsch zeigt den Originaltext. Sie stehen dann nur noch als „libde.*“ in den anderen Sprachen (spart Platz im Startpaket).
+const libUsed = new Set();
+for (const f of (await readdir(path.join(ROOT, 'web'))).filter(f => /\.(js|html)$/.test(f) && !/^i18n-(de|en)-\d+\.js$|^i18n-dict\.js$/.test(f))) {
+  for (const m of (await readFile(path.join(ROOT, 'web', f), 'utf8')).matchAll(/['"`](lib\.[\w$-]+)['"`]/g)) libUsed.add(m[1]);
+}
 const sizes = {};
 for (const [l, D] of [['de', DE], ['en', EN]]) {
   const by = Object.fromEntries(['core', ...Object.keys(AREAS)].map(a => [a, {}]));
-  for (const [k, s] of Object.entries(D)) by[areaOf(k)][k] = s;
+  for (const [k, s] of Object.entries(D)) if (l !== 'de' || !k.startsWith('lib.') || libUsed.has(k)) by[areaOf(k)][k] = s;
+  // Runde AJ: tx() erkennt deutsche lib-Texte am deutschen Wortlaut; in anderen Sprachen ist das deutsche Wörterbuch nicht geladen. Darum steht
+  // der deutsche Wortlaut fester lib-Texte (ohne Platzhalter) unter „libde.<Name>“ im Kernbereich der Sprache (nur Browser; Node hat beide).
+  if (l !== 'de') for (const [k, s] of Object.entries(DE)) if (k.startsWith('lib.') && !/\{/.test(s)) by.core[`libde.${k.slice(4)}`] = s;
   await mkdir(path.join(out, 'i18n', l), { recursive: true });
   for (const [a, d] of Object.entries(by)) { const j = JSON.stringify(d); await writeFile(path.join(out, 'i18n', l, `${a}.json`), j); sizes[`i18n/${l}/${a}.json`] = gzipSync(j, { level: 9 }).length; }
 }

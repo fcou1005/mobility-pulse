@@ -214,6 +214,16 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Die Filterzeile zeigt die neue Wahl sofort; der Hinweis „… Quellen lieferten keine verwertbaren Live-Daten“ des alten Gebiets
     verschwindet beim Gebietswechsel. `lib/pulse-econ.js` und `lib/pulse-report-base.js` nutzen `hourOf` und `dayOf` statt eigener
     Formatierer (Disposition-Paket wieder mit Luft: 269,8 von 270 KB).
+- **Englische Oberfläche, 16.12.2026 (Runde AJ):**
+  - `tx()` (Texte aus `lib/` und dem Datenstand) fand im Browser bei englischer Seite nichts, weil das deutsche Wörterbuch dort nicht geladen
+    ist. Der Build schreibt den deutschen Wortlaut fester `lib.*`-Texte als `libde.*` in den Kernbereich der anderen Sprachen; das deutsche
+    Wörterbuch enthält nur noch `lib.*`-Schlüssel, die der Code mit `t()` aufruft (spart rund 1 KB im Startpaket).
+  - Tagesbriefing und Wochenbericht schreibt der Sammler zusätzlich englisch (`briefings[AGS].textEn`, auflagen 1.13;
+    `wochenbericht.json` `gemeinden[AGS].titleEn`/`textEn`), `lib/pulse-briefing.js` und `lib/pulse-weekly.js` nehmen `lang`. Feed und
+    Push bleiben deutsch. „Meine Stadt“ zeigt den englischen Text, sonst den deutschen mit `lang="de"` und Hinweis.
+  - Alarme in „Meine Stadt“: Art englisch (`sd.kind_*`), Titel und Text weiter deutsch mit `lang="de"`.
+  - Lizenzgründe (`LICENSE_TERMS`, `commercialUse`) als `lib.lic*`; Ausschreibungs-Radar mit `verfahrenEn`, `fristArtEn`, `gebuehrenEn`,
+    `hinweisEn` in `data/ausschreibungen.json`.
 
 ## Sprache
 

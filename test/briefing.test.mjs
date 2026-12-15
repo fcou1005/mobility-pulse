@@ -19,6 +19,12 @@ assert(b.title === 'Briefing Stuttgart, 19.11.2026' && /Prognose: 5\.700 Fahrtbe
 assert(BR.briefingText({ name: 'X', day: '2026-11-19' }) === null, 'ohne Daten kein Briefing');
 { const r = BR.briefingText({ name: 'Köln', day: '2026-12-09', review: [{ place: 'Lanxess Arena', v: 'limited', extra: 28.4, need: 60 }, { place: 'RheinEnergieStadion', v: 'hit', extra: -3, need: 20 }] });
   assert(r?.text === 'Gestern: Lanxess Arena Angebot zu knapp (28 statt rund 60 zusätzliche Fahrten); RheinEnergieStadion getroffen (0 statt rund 20 zusätzliche Fahrten).', `Rückblick auf die Veranstaltungsziele von gestern (${r?.text})`); }
+// Runde AJ: englischer Text für die Oberfläche (Feed bleibt deutsch)
+{ const e = BR.briefingText({ name: 'Stuttgart', day: '2026-11-19', fc: f, akku: { morning: 38, nowLow: 155 }, pt, events: [{ titel: 'PITBULL', ort: 'Hanns-Martin-Schleyer-Halle', cap: 15500, zeit: '20:00' }], cap: { total: 4906, limit: 6000 }, review: [{ place: 'MHPArena', v: 'more', extra: 89, need: 65 }] }, 'en');
+  assert(e?.title === 'Briefing Stuttgart, 19/11/2026' && e.text === ['Forecast: 5,700 trip starts, peak 17:00–18:00 (600).', 'Battery: 155 vehicles below 20 % now, 38 more by 08:00.',
+    'Public transport: 90 % on time yesterday; next 3 hours 6.0 % expected late, 1.0 % cancelled (most affected: S4, S5, U6).', 'Events: PITBULL (Hanns-Martin-Schleyer-Halle, 15,500 seats) 20:00.',
+    'Yesterday: MHPArena more than estimated (89 instead of about 65 extra trips).', 'Cap: 4,906 of 6,000 e-scooters (82 %).'].join('\n'), `englischer Text:\n${e?.text}`);
+  assert(!/[äöüß]|Uhr|Fahrten|Fahrzeuge/.test(e?.text || ''), 'englischer Text ohne deutsche Wörter'); }
 assert(!BR.briefingDue(null, '2026-11-19', 5) && BR.briefingDue(null, '2026-11-19', 6) && !BR.briefingDue('2026-11-19', '2026-11-19', 9) && BR.briefingDue('2026-11-18', '2026-11-19', 7), 'einmal je Ortstag ab 6 Uhr');
 console.log(`${bad ? '✗' : '✓'} briefing: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);
