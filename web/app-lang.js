@@ -155,7 +155,8 @@ export function renderLede() {
   const filt = [state.operator !== 'all' ? state.operator : null, state.type !== 'all' ? TYPE[state.type] : null].filter(Boolean).join(', ');
   const dataTxt = h.level === 'ok' ? t('app.dataCurrent') : h.staleRun ? t('app.old', { v0: cl(t('app.collectorSnapshot'), t('app.data2')), v1: ageText(Date.now() - state.latest.at) }) : h.level === 'warn' ? t('app.dataPartlyDelayed') : h.level === 'bad' ? t('app.dataIncomplete') : cl(t('app.noSources'), t('app.noData2'));
   const sigTxt = state.scope === 'DE' ? t(sig === 1 ? 'app.anomalyCrit1' : 'app.anomaliesCrit', { n: fmt(sig) }) : `${fmt(sig)} ${sig === 1 ? t('app.anomaly') : t('app.anomalies')}`;
-  const sentence = t('ans.live', { available: `<strong>${fmt(st.available)}</strong>`, place: `<b>${esc(place)}</b>`, filt: filt ? ` (${esc(filt)})` : '', sig: isClient() ? sigTxt : `<a href="#signals">${sigTxt}</a>` })
+  // AH-1: „ohne Auffälligkeiten“ statt „dazu 0 Auffälligkeiten“
+  const sentence = t(sig === 0 && state.scope !== 'DE' ? 'ans.liveCalm' : 'ans.live', { available: `<strong>${fmt(st.available)}</strong>`, place: `<b>${esc(place)}</b>`, filt: filt ? ` (${esc(filt)})` : '', sig: isClient() ? sigTxt : `<a href="#signals">${sigTxt}</a>` })
     + ` <span class="health ${h.level}" title="${esc(isClient() ? gl('fresh') : h.detail)}"><i></i>${dataTxt}</span>`;
   const disShare = st.total ? st.disabled / st.total : null, at = state.mode === 'live' && state.live ? Date.now() : state.latest?.at;
   setAnswer(el, { id: 'live', sentence,

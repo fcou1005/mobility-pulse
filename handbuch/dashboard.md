@@ -190,6 +190,16 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     gespeicherte Datei (Kopfzeile `x-mp-stored`, Hinweis „Langsame Verbindung“). In Browser-Tests nur mit `?sw=1`
     (`test/browser-net.mjs`). Der Build schreibt die Startteile in `docs/sw.js`.
   - Beim Laden steht im Filter nicht mehr kurz „Deutschlandweit“, wenn das Gebiet aus Link oder Gedächtnis noch kommt.
+- **Kleine Gemeinden, 15.12.2026 (Runde AH):** Alle Ansichten für Orte mit 10 bis 20 Fahrzeugen durchgesehen (Rottenburg am Neckar,
+  Bad Friedrichshall, Fellbach, Hartheim am Rhein). Keine kaputten Werte (NaN, undefined), aber die Antwortsätze lasen sich bei 0 und 1
+  holprig. Jetzt:
+  - Zahl mit passendem Wort im Wörterbuch: `{n|# Tour|# Touren}` (eins, mehr) oder `{n|keine Tour|# Tour|# Touren}` (null, eins, mehr), `#`
+    steht für den Wert (`countForm` in `web/i18n.js`). Damit „geplant ist 1 Tour“, „keiner fiel aus“, „keine Lücken oder Taschen“,
+    „zusammen 1 Fahrt am Tag“. Eigene Sätze für „ohne Auffälligkeiten“, den einzigen Anbieter (Vergleich, Auflagen), Orte ohne E-Scooter
+    (Meine Stadt) und „Bei Voi fehlt kein Spot“.
+  - Prognose ohne eigene Reihe: Die Antwort nennt die nächsten Gemeinden mit Prognose (Luftlinie) und „Deutschland gesamt“ als Knöpfe.
+  - Antworten ganz ohne Werte zeigen keine Zeile „– noch kein Wert“ mehr (`ans-none` in `web/answer.js`).
+  - Disposition: „Soll … an … Spots“ zählt alle Ziele des Plans (auch ÖPNV-Lücken), nicht nur die Deploy-Spots.
 
 ## Sprache
 

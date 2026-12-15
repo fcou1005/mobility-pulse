@@ -180,7 +180,7 @@ export default {
   "ops.days": "days",
   "ops.computedInFleetOfDemandFrom": "<b>Computed {hhmm}</b>, {op} in {muniName}, fleet of {v3}, demand from {days} {v5} ({hours} measured hours){v7}{osmNote}",
   "ops.reScoringSpotsWithOsm": "{p}, re-scoring spots with OSM surroundings …",
-  "ops.noPlan": "<b>No plan.</b>{why}",
+  "ops.noPlan": "<b>No plan.</b> {why}",
   "ops.noRuns": "<b>No runs.</b>{why}",
   "ops.fleet": "Fleet",
   "ops.availableReportedDisabled": "available / reported, {disabled} disabled, share of recorded vehicles {v1} %",

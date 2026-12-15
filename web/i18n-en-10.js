@@ -6,7 +6,7 @@ export default {
   "pt.loading": "Loading public transport data …",
   "pt.germany": "Germany",
   "pt.city": "City",
-  "pt.answer": "In {name}, {p} of the {n} stops with real-time data were on time so far on {day}; {skip} were cancelled and {late} were at least 5 minutes late.",
+  "pt.answer": "In {name}, {p} of the {n} stops with real-time data were on time so far on {day}; {skip|none was cancelled|# was cancelled|# were cancelled} and {late|none was|# was|# were} at least 5 minutes late.",
   "pt.answerDe": "Across {cities} cities with a sharing fleet, {p} of the {n} stops with real-time data were on time so far today.",
   "pt.answerNone": "There are no public transport figures for {name} yet; they appear with the collector's next run (about every 20 minutes).",
   "pt.kOk": "On time today",

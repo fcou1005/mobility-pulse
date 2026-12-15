@@ -182,7 +182,7 @@ export default {
   "ops.days": "Tagen",
   "ops.computedInFleetOfDemandFrom": "<b>Berechnet {hhmm}</b>, {op} in {muniName}, Flotte vom {v3}, Nachfrage aus {days} {v5} ({hours} Messstunden){v7}{osmNote}",
   "ops.reScoringSpotsWithOsm": "{p}, Spots mit OSM-Umgebung neu bewerten …",
-  "ops.noPlan": "<b>Kein Plan.</b>{why}",
+  "ops.noPlan": "<b>Kein Plan.</b> {why}",
   "ops.noRuns": "<b>Keine Touren.</b>{why}",
   "ops.fleet": "Flotte",
   "ops.availableReportedDisabled": "verfügbar / gemeldet, {disabled} gesperrt, Anteil an erfassten Fahrzeugen {v1} %",

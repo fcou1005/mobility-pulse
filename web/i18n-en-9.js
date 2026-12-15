@@ -267,4 +267,13 @@ export default {
   "net.retrying": "Trying again …",
   "net.retryOnline": "Trying again once you are back online.",
   "net.scopeWait": "Filters – loading area",
+  "ans.liveCalm": "There are {available} vehicles available in {place}{filt}, with no anomalies.",
+  "ans.stadtNone": "The feeds report no e-scooters in {name}, only other vehicles; an e-scooter cap does not apply here. {alarms|No alerts|# alert|# alerts} in the last 7 days.",
+  "ans.spotsNoneMissing": "{own} lacks no spot: every spot of another operator has an own spot within {r} m.",
+  "ans.cmpOnly": "{op} is the only operator in {name}, with {n} vehicles.",
+  "ans.auflagenOneOk": "The only operator in {name} met the availability of {target} in {year}.",
+  "ans.auflagenOneBad": "The only operator in {name} did not meet the availability of {target} in {year}.",
+  "fv.nearSeries": "Nearest municipalities with a forecast:",
+  "fv.nearKm": "{name}, {km} km",
+  "fv.allDe": "Germany overall",
 };

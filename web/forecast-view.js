@@ -13,7 +13,7 @@ import { weatherFor, weatherSvg } from './weather.js';
 import { chartExtra } from './charttip.js';
 import { markGaps, markPauses } from './forecast-bands.js';
 import { profileBlock, bindProfile } from './forecast-profile.js';
-import { putAnswer } from './answer.js';
+import { putAnswer, viewSlot } from './answer.js';
 import { FAM, LAST_RATED, TZ, accRows, accuracyPanel, addDays, badge, berlinNow, blendTxt, ensTxt, corrNote, corrPanel, css, dayStats, dayTxt, gateTxt, famFile, famNow, fj, head, learnPanel, memo, modelName, n0, n1, pc, pickScope, raceOf, scopePanel, seriesOf, sg, st, sum, tile, timeline } from './forecast-data.js';
 import { NOT_KEYS, NOT_STATE, bindDl, bindTop, csvBtn, curvePanel, dlRow, download, envHtml, fileTag, fillGaps, gapsShell, gradeOf, gradePanel, verdictMain, verdictMore, judge, paintSpots, paramRows, spotsPanelShell, topBar } from './forecast-parts.js';
 
@@ -114,7 +114,10 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   // Lernphase (neues Land, 28.11.2026): statt „Auswahl zu klein“ sagen, wann der erste Plan kommt (Tage vor heute zählen, GATES.minTrainDays)
   const learn = noSeries && L?.status === 'insufficient' ? { title: t('fv.learnPhase'), txt: t('fv.learnEta', { have: L.trainDays ?? 0, need: L.gates?.minTrainDays ?? 2, eval: L.gates?.minEvalDays ?? 3, date: dayTxt(addDays(S0.today || T, Math.max(1, (L.gates?.minTrainDays ?? 2) - (L.trainDays ?? 0)))) }) } : null;
   const noTitle = learn ? learn.title : t('fv.noScope'), noHint = learn ? learn.txt : t('fv.noScopeHint');
-  const answer = noSeries ? putAnswer(el, { id: 'prognose', sentence: `<b>${esc(noTitle)}</b> ${esc(noHint)}`, kpis: [] }) : putAnswer(el, { id: 'prognose',
+  // AH-2: kleine Gemeinde ohne eigene Reihe – Weg heraus statt Sackgasse: nächste Gemeinden mit Prognose und Deutschland gesamt
+  const near = noSeries && !learn && sel.ags && sel.ags !== 'DE' ? nearSeries(S0, ctx, sel.ags) : null;
+  const nearHtml = near ? ` <span class="fv-near">${esc(t('fv.nearSeries'))} ${[...near.map(([a, km]) => `<button type="button" class="chip" data-fv-ags="${esc(a)}">${esc(t('fv.nearKm', { name: ctx.muniName?.(a) || a, km: n0(km) }))}</button>`), `<button type="button" class="chip" data-fv-ags="DE">${esc(t('fv.allDe'))}</button>`].join(' ')}</span>` : '';
+  const answer = noSeries ? putAnswer(el, { id: 'prognose', sentence: `<b>${esc(noTitle)}</b> ${esc(noHint)}${nearHtml}`, kpis: [] }) : putAnswer(el, { id: 'prognose',
     sentence: `${t('ans.fc', { n: `<strong>${n0(expectDay)}</strong>`, scope: `<b>${esc(scopeLabel(ctx, sel, true))}</b>` })} <span class="fv-verdict-in ${g.lvl}"><i aria-hidden="true">${gIco}</i> ${esc(verdictMain(g))}</span> <a href="#fv-grade" class="fv-gdet">${t('fv.gDetails')}</a>`,
     kpis: [
       { label: t('fv.kSoFar'), value: n0(doneIst), n: Math.round(doneIst), cmp: stT ? t('ans.kPlanSame', { plan: n0(stT.plan), d: sg(stT.bias, 1) }) : t('fv.kNoPlan') },
@@ -125,7 +128,7 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   const tiles = noSeries ? '' : '<div class="tiles">'
     + `${tile(t('fv.kTomorrow'), totalM == null ? '–' : n0(totalM), totalM != null && expectDay > 0 ? t('fv.kTomorrowSub', { d: sg(totalM / expectDay - 1, 0) }) : t('fv.kNoPlan'))}`
     + (view === 'ahead' ? `${pkTile(peaks[0], stale ? t('fv.kPeakD', { d: dayTxt(T) }) : t('fv.kPeakToday'))}${pkTile(peaks[1], stale ? t('fv.kPeakD', { d: dayTxt(TM) }) : t('fv.kPeakTomorrow'))}` : pkTile(peaks[0], t('fv.kPeakD', { d: dayTxt(view) }))) + '</div>';
-  const lead = noSeries ? `<div class="empty"><b>${esc(noTitle)}</b>${esc(noHint)}</div>` : '';
+  const lead = noSeries && !near ? `<div class="empty"><b>${esc(noTitle)}</b>${esc(noHint)}</div>` : ''; // mit Ausweg steht alles in der Antwort oben
   const dataTable = noSeries ? '' : `<details class="fv-data"><summary>${t('fv.tableToggle')}</summary><div class="tbl" tabindex="0" role="region" aria-label="${esc(t('fv.tableToggle'))}"><table><thead><tr><th>${t('fv.colDay')}</th><th class="n">${t('fv.colHour')}</th><th class="n">${t('fv.colIst')}</th><th class="n">${t('fv.colPlan')}</th><th class="n">${t('fv.colLive')}</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(dayTxt(r.day))}</td><td class="n">${String(r.h).padStart(2, '0')}:00</td><td class="n">${n0(r.a)}</td><td class="n">${n0(r.p)}</td><td class="n">${n0(r.l)}</td></tr>`).join('')}</tbody></table></div></details>`;
   const notes = [S0.status === 'learning' && !noSeries ? t('fv.nLearning', { n: n0(L?.trainDays ?? 0) }) : '', sel.partial ? t('fv.nPartial') : '', sel.ignored ? t('fv.nIgnored') : '', corrNote(ctx, L, sel), S0.generatedAt ? t('fv.asOf', { time: dateFmt({ dateStyle: 'short', timeStyle: 'short', timeZone: TZ }).format(new Date(S0.generatedAt)) }) : ''].filter(Boolean).join(' ');
   const accRowsNow = accRows(S0, sel, G);
@@ -137,6 +140,7 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
     + `${weekShell(ctx, L, sel)}${gradePanel(ctx, S0, sel, G, L)}${famNow(ctx) === 'micro' ? gapsShell() : ''}${scopePanel(ctx, S0, sel, G, L)}`
     + `${eventsMainShell(ctx, sel)}${accuracyPanel(ctx, S0, sel, G, L)}${curvePanel(ctx, G, L, el.clientWidth - 40)}${learnPanel(ctx, L, G)}<p class="fv-sub">${t('fv.moreBasis')} <a href="#prognose-basis">${t('fv.segBasis')}</a>.</p></div>`;
   bindTop(el, ctx); bindDl(el, ctx, S0, L, G, sel);
+  for (const b of [...el.querySelectorAll('[data-fv-ags]'), ...(viewSlot(el)?.querySelectorAll('[data-fv-ags]') || [])]) b.addEventListener('click', () => ctx.setScope?.(/** @type {HTMLElement} */ (b).dataset.fvAgs));
   el.querySelectorAll('.fv-tog button[data-v]').forEach(b => b.addEventListener('click', () => { s.day = b.dataset.v; renderForecastView(el, ctx, { part: 'verlauf' }); }));
   el.querySelectorAll('.fv-norm button').forEach(b => b.addEventListener('click', () => { s.norm = b.dataset.n === '1'; try { localStorage.setItem('fv-norm', s.norm ? '1' : '0'); } catch {} renderForecastView(el, ctx, { part: 'verlauf' }); }));
   el.querySelector('a.fv-gdet')?.addEventListener('click', (e) => { e.preventDefault(); el.querySelector('#fv-grade')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -549,4 +553,13 @@ async function freshActual(ctx, S0, sel, today) {
     for (const k of sel.keys) { const a = A.get(k); if (!a) continue; a.forEach((v, h) => { if (v != null) out[h] = (out[h] || 0) + v; }); }
     return out.some(x => x != null) ? { a: out, obs: D.obsEnd ?? D.hourMin } : null;
   } catch { return null; }
+}
+
+/** AH-2: bis zu drei nächste Gemeinden mit eigener Reihe (Luftlinie zum Ortsmittelpunkt), [AGS, km] */
+function nearSeries(S0, ctx, ags) {
+  const m = ctx.state.latest?.municipalities || {}, c0 = m[ags]?.c; if (!c0) return null;
+  const keys = new Set(Object.values(S0?.days || {}).flatMap(d => Object.keys(d)).filter(k => k.startsWith('ags:')).map(k => k.slice(4)));
+  const km = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return 6371 * Math.hypot(x, y); };
+  const list = [...keys].filter(a => a !== ags && m[a]?.c).map(a => /** @type {[string, number]} */ ([a, km(c0, m[a].c)])).sort((p, q) => p[1] - q[1]).slice(0, 3);
+  return list.length ? list : null;
 }

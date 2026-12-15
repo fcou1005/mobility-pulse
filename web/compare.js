@@ -95,7 +95,8 @@ function compareAnswer(ctx, res, s, name) {
   const T = res.total, top = res.rows.slice().sort((a, b) => b.vehicles - a.vehicles)[0], share = top && T.vehicles ? top.vehicles / T.vehicles : null;
   const empty = res.rows.reduce((a, r) => a + (r.emptyStations || 0), 0);
   return putAnswer(s.el, { id: 'vergleich',
-    sentence: t('ans.cmp', { op: `<b>${ctx.esc(top?.op || '–')}</b>`, n: `<strong>${num(ctx, top?.vehicles)}</strong>`, share: pct(ctx, share), name: `<b>${ctx.esc(name)}</b>`, k: ctx.fmt(res.rows.length) }),
+    // AH-1: einziger Anbieter statt „unter 1 Anbietern“
+    sentence: t(res.rows.length === 1 ? 'ans.cmpOnly' : 'ans.cmp', { op: `<b>${ctx.esc(top?.op || '–')}</b>`, n: `<strong>${num(ctx, top?.vehicles)}</strong>`, share: pct(ctx, share), name: `<b>${ctx.esc(name)}</b>`, k: ctx.fmt(res.rows.length) }),
     kpis: [
       { label: t('ans.kVehicles'), value: num(ctx, T.vehicles), n: T.vehicles, cmp: t('ans.kOps', { k: ctx.fmt(res.rows.length) }), eq: '.cmp-kpi tr.cmp-sum td:nth-child(2)' },
       { label: t('ans.kTopShare'), value: pct(ctx, share), cmp: top ? t('ans.kTopShareCmp', { op: top.op, n: num(ctx, top.vehicles) }) : '' },

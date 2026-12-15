@@ -124,7 +124,7 @@ export default {
   "zw.status": "Checked with {spots} spots ({own} of them from your own CSV); OSM reasons: {osm}.",
   "zw.osmDone": "{n} points from OpenStreetMap",
   "zw.osmNot": "not queried yet",
-  "zw.answer": "{op} has {n} zones in {name}: {ov} overlaps of the same type, {gaps} gaps or pockets and {spots} spots in a restricted zone.",
+  "zw.answer": "{op} has {n|# zone|# zones} in {name}: {ov|no overlaps of the same type|# overlap of the same type|# overlaps of the same type}, {gaps|no gaps or pockets|# gap or pocket|# gaps or pockets} and {spots|no spot|# spot|# spots} in a restricted zone.",
   "zw.kpiOverlaps": "Overlaps",
   "zw.kpiOverlapsCmp": "zones of the same type stacked by more than 1 m²",
   "zw.kpiGaps": "Gaps and pockets",

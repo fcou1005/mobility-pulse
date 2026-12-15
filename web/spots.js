@@ -181,7 +181,8 @@ function lead(ctx, res, s) {
   const v = { own: ctx.esc(res.own), n: ctx.fmt(own?.spots || 0), others: ctx.esc(list) };
   const has = !own?.spots ? t('spots.leadNone', v) : own.spots === 1 ? t('spots.lead1', v) : t('spots.lead', v);
   return putAnswer(s.el, { id: 'spots',
-    sentence: `${t('ans.spots', { own: `<b>${ctx.esc(res.own)}</b>`, n: `<strong>${ctx.fmt(res.missing.length)}</strong>`, r: ctx.fmt(s.radius) })} ${has}`,
+    // AH-1: nichts fehlt – mit Spots anderer Anbieter „fehlt kein Spot“, ohne sie nur der Satz zu den eigenen Spots
+    sentence: res.missing.length ? `${t('ans.spots', { own: `<b>${ctx.esc(res.own)}</b>`, n: `<strong>${ctx.fmt(res.missing.length)}</strong>`, r: ctx.fmt(s.radius) })} ${has}` : others.length ? `${t('ans.spotsNoneMissing', { own: `<b>${ctx.esc(res.own)}</b>`, r: ctx.fmt(s.radius) })} ${has}` : has,
     kpis: [
       { label: t('spots.list.missing'), value: ctx.fmt(res.missing.length), n: res.missing.length, cmp: t('ans.kMissingCmp', { r: ctx.fmt(s.radius) }), tone: res.missing.length ? 'warn' : 'ok' },
       { label: t('ans.kOwnSpots'), value: ctx.fmt(own?.spots || 0), n: own?.spots || 0, cmp: others.length ? t('ans.kOwnSpotsCmp', { op: others.slice().sort((a, b) => b.spots - a.spots)[0].op, n: ctx.fmt(Math.max(...others.map(r => r.spots))) }) : t('spots.leadNoOthers'), eq: '.sp-root tbody tr.sp-own td:nth-child(2)' },

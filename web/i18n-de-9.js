@@ -267,4 +267,13 @@ export default {
   "net.retrying": "Wird erneut versucht …",
   "net.retryOnline": "Neuer Versuch, sobald das Netz zurück ist.",
   "net.scopeWait": "Filter – Gebiet wird geladen",
+  "ans.liveCalm": "Verfügbar sind {available} Fahrzeuge in {place}{filt}, ohne Auffälligkeiten.",
+  "ans.stadtNone": "In {name} melden die Feeds keine E-Scooter, nur andere Fahrzeuge; eine Obergrenze für E-Scooter greift hier nicht. {alarms|Keine Alarme|# Alarm|# Alarme} in den letzten 7 Tagen.",
+  "ans.spotsNoneMissing": "Bei {own} fehlt kein Spot: An jedem Spot anderer Anbieter liegt ein eigener im Umkreis von {r} m.",
+  "ans.cmpOnly": "{op} ist mit {n} Fahrzeugen der einzige Anbieter in {name}.",
+  "ans.auflagenOneOk": "Erfüllt hat in {name} der einzige Anbieter die Verfügbarkeit von {target} im Jahr {year}.",
+  "ans.auflagenOneBad": "Nicht erfüllt hat in {name} der einzige Anbieter die Verfügbarkeit von {target} im Jahr {year}.",
+  "fv.nearSeries": "Nächste Gemeinden mit Prognose:",
+  "fv.nearKm": "{name}, {km} km",
+  "fv.allDe": "Deutschland gesamt",
 };

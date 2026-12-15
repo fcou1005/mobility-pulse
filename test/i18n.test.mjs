@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import * as I from '../web/i18n.js';
 const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); process.exitCode = 1; } else console.log('ok:', m); };
 const { DICT } = I;
-const ph = (s) => [...String(s).matchAll(/\{([\w$]+)\}/g)].map(m => m[1]).sort().join(',');
+const ph = (s) => [...String(s).matchAll(/\{([\w$]+)(?:\|[^{}]*)?\}/g)].map(m => m[1]).sort().join(','); // AH-1: auch {n|# Tour|# Touren}
 const tags = (s) => [...String(s).matchAll(/<[^>]+>/g)].map(m => m[0].replace(/\b(title|aria-label|placeholder|alt)="[^"]*"/g, '$1=""').replace(/\s+/g, ' ')).sort().join('|');
 
 // ---------- Wörterbuch ----------
@@ -46,6 +46,9 @@ assert(!/\b(Umsetzung|Akkutausch|Sperrquote|Obergrenze|Gemeinde|Sammler|Kennungs
 
 // ---------- t(), Platzhalter, Rückfall ----------
 assert(I.lang() === 'de' && I.fmtLocale() === 'de-DE' && I.t('app.copyLink') === 'Link kopieren', 'ohne Wahl: Deutsch (Node ohne localStorage/location)');
+// AH-1: Zahl mit passendem Wort (null, eins, mehr; # = Wert, auch mit HTML)
+{ const z = (r, n) => I.t('ans.ops', { op: 'Voi', muni: 'X', need: n, spots: n, runs: r, kinds: '' });
+  assert(z(0, '1') === 'Ausbringen sollte Voi in X 1 Fahrzeug an 1 Spot; geplant ist keine Tour.' && z('<strong>1</strong>', '2') === 'Ausbringen sollte Voi in X 2 Fahrzeuge an 2 Spots; geplant ist <strong>1</strong> Tour.' && z('1.234', '0,5') === 'Ausbringen sollte Voi in X 0,5 Fahrzeuge an 0,5 Spots; geplant sind 1.234 Touren.', `Zahlformen: ${z(0, '1')} | ${z('<strong>1</strong>', '2')}`); }
 assert(I.t('app.sourcesMunicipalities', { v0: '1.234', v1: 5 }) === '1.234 Quellen, 5 Gemeinden' && I.t('gibt.es.nicht') === 'gibt.es.nicht', 'Platzhalter ersetzt; unbekannter Schlüssel liefert den Schlüssel');
 const calls = []; const off = I.onLang((l) => calls.push(l));
 assert(I.setLang('en') === true && I.lang() === 'en' && I.fmtLocale() === 'en-GB' && calls.join() === 'en' && I.t('app.copyLink') === 'Copy link', 'setLang: Sprache, Gebietsschema, Abonnent');

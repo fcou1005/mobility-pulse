@@ -6,7 +6,7 @@ export default {
   "pt.loading": "ÖPNV-Daten werden geladen …",
   "pt.germany": "Deutschland",
   "pt.city": "Stadt",
-  "pt.answer": "In {name} waren am {day} bisher {p} der {n} Halte mit Echtzeit pünktlich; {skip} fielen aus, {late} waren mindestens 5 Minuten verspätet.",
+  "pt.answer": "In {name} waren am {day} bisher {p} der {n} Halte mit Echtzeit pünktlich; {skip|keiner fiel aus|# fiel aus|# fielen aus}, {late|keiner war|# war|# waren} mindestens 5 Minuten verspätet.",
   "pt.answerDe": "In {cities} Städten mit Sharing-Flotte waren heute bisher {p} der {n} Halte mit Echtzeit pünktlich.",
   "pt.answerNone": "Für {name} liegen noch keine ÖPNV-Zahlen vor; sie erscheinen mit dem nächsten Lauf des Sammlers (etwa alle 20 Minuten).",
   "pt.kOk": "Pünktlich heute",

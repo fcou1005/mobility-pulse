@@ -277,7 +277,8 @@ function rangeText(vehicles, setting) {
 }
 export function renderTiles() {
   const p = S.plan, k = p.kpi, f = X.fmt;
-  const need = p.rebalance.needs.reduce((s, n) => s + n.need, 0), target = p.spots.spots.reduce((s, x) => s + x.target, 0);
+  // AH-4: Soll über alle Ziele des Plans (Deploy-Spots und Zusatzziele wie ÖPNV-Lücken), sonst „6 fehlen, Soll 0 an 0 Spots“
+  const need = p.rebalance.needs.reduce((s, n) => s + n.need, 0), target = p.rebalance.needs.length ? p.rebalance.needs.reduce((s, n) => s + (n.target || 0), 0) : p.spots.spots.reduce((s, x) => s + x.target, 0);
   const runs = allRuns(); const km = runs.reduce((s, r) => s + r.km, 0), min = runs.reduce((s, r) => s + r.totalMin, 0);
   const cl = [...p.model.cells.values()], sph = cl.reduce((s, c) => s + (c.startsPerHour || 0), 0);
   const drainCells = cl.filter(c => (c.outPerHour ?? 0) > 0), drain = drainCells.reduce((s, c) => s + c.outPerHour, 0);
@@ -301,7 +302,7 @@ export function renderTiles() {
     sentence: t(need > 0 ? 'ans.ops' : 'ans.opsNone', { need: `<strong>${f(need)}</strong>`, spots: f(p.rebalance.needs.filter(n => n.need > 0).length), op: `<b>${X.esc(p.op)}</b>`, muni: X.esc(X.muniName(p.ags)), runs: f(runs.length),
       kinds: runs.length ? ` (${RUN_KINDS.map(k => [k, runs.filter(r => r.kind === k).length]).filter(([, n]) => n).map(([k, n]) => `${f(n)} ${RUN_LABEL[k]}`).join(', ')})` : '' }), // Touren nach Art: sonst klingt es, als verteilten sich die Ausbringungen auf alle Touren
     kpis: [
-      { label: t('ans.kNeed'), value: f(need), n: need, cmp: t('ans.kNeedCmp', { target: f(target), n: f(p.spots.spots.length) }), tone: need > 0 ? 'warn' : 'ok', eq: '#ops-spots tbody td.need', eqSum: true },
+      { label: t('ans.kNeed'), value: f(need), n: need, cmp: t('ans.kNeedCmp', { target: f(target), n: f(p.rebalance.needs.length || p.spots.spots.length) }), tone: need > 0 ? 'warn' : 'ok', eq: '#ops-spots tbody td.need', eqSum: true },
       { label: t('ops.fleet'), value: f(k.available), n: k.available, cmp: t('ans.kFleetCmp', { total: f(k.total), disabled: f(k.disabled) }) },
       { label: t('ops.runs'), value: f(runs.length), n: runs.length, cmp: t('ans.kRunsCmp', { km: f(km, 1), h: f(min / 60, 1) }) },
     ],

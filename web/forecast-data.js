@@ -89,6 +89,7 @@ ${WX_CSS}
 .fv-link{all:unset;cursor:pointer;color:var(--fg);font-weight:500;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;border-radius:3px}
 .fv-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .fv-munis{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s2)}
+.fv-near{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:var(--s2);font-size:.875rem}
 .fv-sub{font-size:.875rem;color:var(--fg-2);margin:var(--s2) 0 0;max-width:100ch}
 details.fv-data{margin-top:var(--s3)}details.fv-data summary{cursor:pointer;font-size:.75rem;color:var(--fg-2)}
 .fv-top{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin:0 0 var(--s4);padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel-2)}

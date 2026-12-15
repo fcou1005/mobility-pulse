@@ -54,7 +54,7 @@ async function answerProblems(page, v, mobile) {
     const ans = /** @type {HTMLElement[]} */ ([...(view?.querySelectorAll('.answer') || [])]).filter(a => a.offsetParent !== null);
     if (ans.length !== 1) return [`${ans.length} statt genau einer Antwort`];
     const a = ans[0], kpis = /** @type {NodeListOf<HTMLElement>} */ (a.querySelectorAll('.ans-kpi'));
-    if (kpis.length !== 3) out.push(`${kpis.length} statt drei Kennzahlen`);
+    if (kpis.length !== 3 && !(kpis.length === 0 && a.classList.contains('ans-none'))) out.push(`${kpis.length} statt drei Kennzahlen`); // AH-3: ohne jeden Wert keine Kennzahlen
     const chart = /** @type {HTMLElement[]} */ ([...view.querySelectorAll('svg.chart, svg[data-ct], .fv-chart svg, .rp-chart svg, .leaflet-container')]).find(c => c.offsetParent !== null);
     if (chart && !(a.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING)) out.push('Antwort steht nicht vor dem ersten Diagramm');
     const first = (el) => { const c = el.cloneNode(true); c.querySelectorAll('.sub-line, div').forEach(d => d.remove()); const m = (c.textContent || '').replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/); return m ? +m[0] : 0; };
@@ -252,6 +252,20 @@ try {
     const ok = r.lab === 'Link teilen' && r.title === 'Übersicht – Stuttgart – Mobility Pulse' && r.shared?.title === r.title && /^Verfügbar sind .+ Fahrzeuge in Stuttgart.*\.$/.test(r.shared?.text || '') && /scope=08111000/.test(r.shared?.url || '');
     if (!ok) fail(`Teilen am Handy: ${JSON.stringify(r)}`);
     else console.log(`✓ Teilen am Handy: „${r.lab}“, Titel „${r.title}“, Text „${r.shared.text}“`);
+  }
+  // AH-2/AH-3 (15.12.2026): Gemeinde ohne eigene Prognose – Ausweg zur nächsten Gemeinde mit Reihe statt Sackgasse, keine Zeile „noch kein Wert“
+  if (!ONLY || ONLY.includes('prognose')) {
+    const drop = (d) => { for (const day of Object.values(d.days || {})) for (const k of Object.keys(day)) if (k === 'ags:08416041' || k.startsWith('g:08416041|')) delete day[k]; return d; };
+    const o = await openFixturePage(browser, { port: PORT, fx, scope: '08416041', viewport: { width: 390, height: 844 }, hash: 'prognose', touch: true, patch: { 'forecast/series.json': drop } });
+    await o.page.waitForSelector('#view-prognose .view-answer [data-fv-ags]', { timeout: 30000 }).catch(() => null);
+    const r = await o.page.evaluate(() => { const a = document.querySelector('#view-prognose .view-answer .answer'); return { s: a?.querySelector('.ans-s')?.textContent?.replace(/\s+/g, ' ').trim(), k: a?.querySelectorAll('.ans-kpi').length, none: a?.classList.contains('ans-none'), chips: [...(a?.querySelectorAll('[data-fv-ags]') || [])].map(b => b.textContent) }; });
+    await o.page.click('#view-prognose .view-answer [data-fv-ags="08111000"]').catch(() => null);
+    await o.page.waitForFunction(() => /^Erwartet werden .+ in Stuttgart/.test(document.querySelector('#view-prognose .view-answer .ans-s')?.textContent?.trim() || ''), null, { timeout: 20000 }).catch(() => null);
+    const after = await o.page.evaluate(() => document.querySelector('#view-prognose .view-answer .ans-s')?.textContent?.replace(/\s+/g, ' ').trim() || '');
+    await o.close();
+    const ok = /^Für diese Auswahl gibt es keine eigene Prognose\. .*Nächste Gemeinden mit Prognose:/.test(r.s || '') && r.k === 0 && r.none && r.chips[0] === 'Stuttgart, 29 km' && r.chips.at(-1) === 'Deutschland gesamt' && /^Erwartet werden .+ in Stuttgart/.test(after);
+    if (!ok) fail(`Prognose ohne eigene Reihe: ${JSON.stringify(r)} → „${after.slice(0, 80)}“`);
+    else console.log(`✓ Prognose ohne eigene Reihe: ${r.chips.join(' | ')}, ohne leere Kennzahlen; Tipp führt nach Stuttgart`);
   }
   // S5.5: Kommunal-Bericht im Druck – Antwort und Kennzahlen vorn, der Kern endet nach höchstens zwei A4-Seiten (Inhalt 186 × 269 mm), Anhang danach
   if (!ONLY) {

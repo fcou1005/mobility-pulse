@@ -54,7 +54,14 @@ export function t(key, vars) {
   }
   if (s.includes('{CELL')) s = s.replace(/\{(CELL\w*)\}/g, (m, k) => FIXED[k] ?? m);
   if (LAND !== 'DE' && /Deutschland|Germany|Bundesl|federal state/.test(s)) s = landText(s);
-  return vars ? s.replace(/\{([\w$]+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s;
+  return vars ? s.replace(/\{([\w$]+)(?:\|([^{}]*))?\}/g, (m, k, forms) => (k in vars ? (forms == null ? String(vars[k]) : countForm(String(vars[k]), forms)) : m)) : s;
+}
+// AH-1: Zahl mit passendem Wort – {n|# Tour|# Touren} (eins, mehr) oder {n|keine Tour|# Tour|# Touren} (null, eins, mehr); # steht für den
+// Wert (auch mit HTML wie <strong>1</strong>), ohne # nur der Text. Der Wert zählt ohne Tags und Tausenderpunkte; nicht lesbar = Mehrzahl.
+function countForm(v, forms) {
+  const f = forms.split('|'), n = Number(v.replace(/<[^>]*>/g, '').replace(/[.\s\u00a0\u202f]/g, '').replace(',', '.'));
+  const pick = f.length > 2 && n === 0 ? f[0] : n === 1 ? f[f.length - 2] : f[f.length - 1];
+  return pick.replace('#', v);
 }
 const warned = new Set();
 // Länder-Datenstand (?land=FR, lib/pulse-zone.js): dieselben Texte mit dem Namen des Landes statt Deutschland, Regionen statt Bundesländern

@@ -124,7 +124,7 @@ export default {
   "zw.status": "Geprüft mit {spots} Spots (davon {own} aus der eigenen CSV); OSM-Gründe: {osm}.",
   "zw.osmDone": "{n} Punkte aus OpenStreetMap",
   "zw.osmNot": "noch nicht abgefragt",
-  "zw.answer": "{op} hat in {name} {n} Zonen: {ov} Überlappungen gleicher Art, {gaps} Lücken oder Taschen und {spots} Spots in einer Verbotszone.",
+  "zw.answer": "{op} hat in {name} {n|# Zone|# Zonen}: {ov|keine Überlappungen gleicher Art|# Überlappung gleicher Art|# Überlappungen gleicher Art}, {gaps|keine Lücken oder Taschen|# Lücke oder Tasche|# Lücken oder Taschen} und {spots|keinen Spot|# Spot|# Spots} in einer Verbotszone.",
   "zw.kpiOverlaps": "Überlappungen",
   "zw.kpiOverlapsCmp": "Zonen gleicher Art über 1 m² übereinander",
   "zw.kpiGaps": "Lücken und Taschen",

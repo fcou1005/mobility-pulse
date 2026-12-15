@@ -10,10 +10,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 /** @param {{ id: string, sentence: string, kpis: Array<{ label: string, value: string, cmp?: string, tone?: string, n?: number|null, eq?: string, eqSum?: boolean }>, how?: string, asOf?: string }} a */
 export function answerHtml({ id, sentence, kpis, how = '', asOf = '' }) {
-  const k = (kpis || []).slice(0, 3);
-  while (k.length < 3) k.push({ label: '', value: '–', cmp: t('ans.noValue') }); // genau drei: fehlende Werte sichtbar als „–“
+  const k = (kpis || []).slice(0, 3), none = !k.length;
+  while (k.length && k.length < 3) k.push({ label: '', value: '–', cmp: t('ans.noValue') }); // drei: einzelne fehlende Werte sichtbar als „–“; AH-3: ganz ohne Werte keine Zeile „noch kein Wert“
   const kpi = (x) => `<div class="ans-kpi${x.tone ? ` ${esc(x.tone)}` : ''}"${x.eq ? ` data-eq="${esc(x.eq)}"${x.eqSum ? ' data-eq-sum="1"' : ''}` : ''}><dt>${esc(x.label)}</dt><dd class="ans-v"${Number.isFinite(x.n) ? ` data-n="${x.n}"` : ''}>${esc(x.value)}</dd>${x.cmp ? `<dd class="ans-cmp">${esc(x.cmp)}</dd>` : ''}</div>`;
-  return `<section class="answer" data-answer="${esc(id)}" aria-label="${esc(t('ans.aria'))}"><p class="ans-s">${sentence}</p><dl class="ans-k">${k.map(kpi).join('')}</dl>`
+  return `<section class="answer${none ? ' ans-none' : ''}" data-answer="${esc(id)}" aria-label="${esc(t('ans.aria'))}"><p class="ans-s">${sentence}</p>${none ? '' : `<dl class="ans-k">${k.map(kpi).join('')}</dl>`}`
     + `${how ? `<details class="ans-how"><summary>${esc(t('ans.how'))}</summary><div class="ans-how-b">${how}</div></details>` : ''}`
     + `${asOf ? `<p class="ans-asof">${esc(t('ans.asOf', { at: asOf }))}</p>` : ''}</section>`;
 }
@@ -33,5 +33,5 @@ export const viewSlot = (el) => el?.closest?.('.view')?.querySelector(':scope > 
 export function putAnswer(el, a) { const slot = viewSlot(el); if (slot) { setAnswer(slot, a); return ''; } return answerHtml(a); }
 /** Platz leeren (Ansicht ohne Antwort, z. B. keine Gemeinde gewählt); data-none beendet den Platzhalter (AB-4, CSS .view-answer:empty) */
 export function clearAnswer(el) { const slot = viewSlot(el); if (slot) { slot.setAttribute('data-none', ''); slot.innerHTML = ''; } }
-/** Antwort für „noch keine Daten“: Satz mit Grund, drei leere Kennzahlen */
+/** Antwort für „noch keine Daten“: Satz mit Grund, ohne Kennzahlen (AH-3) */
 export const answerEmpty = (id, sentence) => answerHtml({ id, sentence, kpis: [] });

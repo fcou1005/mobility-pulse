@@ -61,7 +61,8 @@ export async function renderStadt(el, ctx) {
   const week = Date.now() - 7 * 864e5, open = (alarms?.items || []).filter(x => x.ags === ags && x.at >= week);
   const capLvl = cap ? (cap.status === 'over' ? 'bad' : cap.status === 'near' ? 'warn' : 'ok') : '';
   putAnswer(el, { id: 'stadt',
-    sentence: t(cap ? 'ans.stadt' : 'ans.stadtNoCap', { name: ctx.esc(name), n: `<strong>${ctx.fmt(cap?.total ?? scooters)}</strong>`, limit: cap ? ctx.fmt(cap.limit) : '', alarms: ctx.fmt(open.length) }),
+    // AH-1: ohne E-Scooter kein „0 E-Scooter“
+    sentence: t(cap ? 'ans.stadt' : scooters ? 'ans.stadtNoCap' : 'ans.stadtNone', { name: ctx.esc(name), n: `<strong>${ctx.fmt(cap?.total ?? scooters)}</strong>`, limit: cap ? ctx.fmt(cap.limit) : '', alarms: ctx.fmt(open.length) }),
     kpis: [
       { label: t('sd.kCap'), value: cap ? pct(ctx, cap.total / cap.limit) : ctx.fmt(scooters), n: cap ? cap.total : scooters, cmp: cap ? t('sd.kCapCmp', { n: ctx.fmt(cap.total), limit: ctx.fmt(cap.limit) }) : t('sd.noCap'), tone: capLvl },
       { label: t('sd.kAvail'), value: worst ? pct(ctx, worst.avail, 1) : '–', cmp: worst ? t('sd.kAvailCmp', { op: worst.op, target: pct(ctx, AU.AVAIL_TARGET) }) : t('sd.noLedger'), tone: worst ? (worst.level === 'ok' ? 'ok' : worst.level === 'near' ? 'warn' : 'bad') : '' },
@@ -106,7 +107,8 @@ export async function renderAuflagen(el, ctx) {
   const ok = rows.filter(r => r.level === 'ok').length, judged = rows.filter(r => r.level !== 'unknown').length, worst = rows.filter(r => r.avail != null).sort((a, b) => a.avail - b.avail)[0];
   const from = rows.map(r => r.from).filter(Boolean).sort()[0] || null;
   putAnswer(el, { id: 'auflagen',
-    sentence: t('ans.auflagen', { name: `<b>${ctx.esc(name)}</b>`, ok: `<strong>${ctx.fmt(ok)}</strong>`, n: ctx.fmt(judged), target: pct(ctx, AU.AVAIL_TARGET), year: ledger?.year ?? yearNow() }),
+    // AH-1: ein Anbieter statt „1 von 1 Anbietern“
+    sentence: t(judged === 1 ? (ok ? 'ans.auflagenOneOk' : 'ans.auflagenOneBad') : 'ans.auflagen', { name: `<b>${ctx.esc(name)}</b>`, ok: `<strong>${ctx.fmt(ok)}</strong>`, n: ctx.fmt(judged), target: pct(ctx, AU.AVAIL_TARGET), year: ledger?.year ?? yearNow() }),
     kpis: [
       { label: t('aufl.kOk'), value: t('ans.ofN', { a: ctx.fmt(ok), b: ctx.fmt(judged) }), n: ok, cmp: t('aufl.kOkCmp', { target: pct(ctx, AU.AVAIL_TARGET) }), tone: judged && ok === judged ? 'ok' : judged ? 'warn' : '' },
       { label: t('aufl.kWorst'), value: worst ? pct(ctx, worst.avail, 1) : '–', cmp: worst ? worst.op : t('sd.noLedger'), tone: worst ? (worst.level === 'ok' ? 'ok' : worst.level === 'near' ? 'warn' : 'bad') : '' },
