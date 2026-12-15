@@ -224,6 +224,15 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Alarme in „Meine Stadt“: Art englisch (`sd.kind_*`), Titel und Text weiter deutsch mit `lang="de"`.
   - Lizenzgründe (`LICENSE_TERMS`, `commercialUse`) als `lib.lic*`; Ausschreibungs-Radar mit `verfahrenEn`, `fristArtEn`, `gebuehrenEn`,
     `hinweisEn` in `data/ausschreibungen.json`.
+- **Fachbegriffe in Spaltenköpfen, 16.12.2026 (Runde AK):**
+  - `web/app-gloss.js` (über `web/app-tidy.js` nachgeladen) legt um Fachbegriffe in Spaltenköpfen ein `<abbr title>`: antippen oder Enter
+    zeigt die Erklärung (`bindGlossTips`). Sortierbare Köpfe behalten ihren Knopf, die Erklärung steht dann als `title` am Kopf.
+  - Erklärungen im Wörterbuch-Bereich `gl` (`gl.<id>` Erklärung, `gl.<id>.l` Kopf-Texte mit `|`, `gl.<id>.n` Name auf der Seite „Begriffe“).
+    Gleiche Wörter mit anderer Bedeutung („Soll“ in Disposition und Spot-Prognose) haben je Ansicht einen eigenen Eintrag; die Ansichten
+    stehen in `TERMS`. Die Seite „Begriffe“ zeigt die Einträge mit eigener Erklärung mit.
+  - `node test/gloss.test.mjs` prüft: Kopf-Texte und Erklärung in beiden Sprachen, jeder Kopf-Text kommt so in der Oberfläche vor, kein
+    Kopf-Text in einer Ansicht doppelt belegt.
+  - `perQuarter` (`lib/pulse-zone.js`) rechnet Datumstext und `Date` direkt, ohne sie zu merken.
 
 ## Sprache
 

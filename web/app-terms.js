@@ -16,10 +16,12 @@ const TERMS = [
 ];
 const def = (k) => (k.startsWith('gloss:') ? GLOSS[k.slice(6)] : t(k));
 
-export function renderTerms() {
+// AK-1: dazu die Begriffe aus den Spaltenköpfen (web/app-gloss.js, nachgeladen); erst die feste Liste, dann einmal mit den nachgeladenen
+export function renderTerms(/** @type {string[][]|null} */ more = null) {
   const el = $('#terms'); if (!el) return;
-  const list = TERMS.map(([id, term, d]) => [id, t(term), def(d)]).sort((a, b) => a[1].localeCompare(b[1], 'de'));
+  const list = [...TERMS.map(([id, term, d]) => [id, t(term), def(d)]), ...(more || [])].sort((a, b) => a[1].localeCompare(b[1], 'de'));
   el.innerHTML = list.map(([id, term, d]) => `<div class="term" id="b-${id}"><dt>${esc(term)}</dt><dd>${esc(d)}</dd></div>`).join('');
+  if (!more) import('./app-gloss.js').then(m => m.glossTerms()).then(x => { if (x.length) renderTerms(x); }).catch(() => {});
 }
 
 // Erstbesuch: einmal fragen, wofür die Seite genutzt wird; die Wahl setzt die Startansicht (gemerkt, ?rolle= im Link geht vor).

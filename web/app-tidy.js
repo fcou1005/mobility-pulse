@@ -5,6 +5,7 @@
 import { t } from './i18n.js';
 import { fmt } from './app-core.js';
 import { media } from './tokens.js';
+import { glossHeads } from './app-gloss.js';
 
 const phone = () => media('(max-width:640px)');
 
@@ -84,7 +85,7 @@ export function tidyTables(/** @type {HTMLElement} */ view) {
     btn.setAttribute('aria-expanded', String(open));
   }
 }
-export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); opsFold(view); fewCols(view); secFold(view); }
+export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); opsFold(view); fewCols(view); secFold(view); glossHeads(view); } // AK-1: Fachbegriffe
 
 // AD-1: lange Ansichten am Telefon (ab vier Abschnitten in der Sprungleiste): der erste Abschnitt offen, die übrigen nur mit Titel und einer
 // Zeile Beschreibung; Tipp auf den Kopf öffnet und schließt. Gemerkt je Ansicht (localStorage mp-fold). Der Inhalt bleibt im Dokument und wird

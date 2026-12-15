@@ -222,6 +222,10 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
     if (offsetMs(ms, tz) !== f.off || hourOf(ms, tz) !== f.h || dayOf(ms, tz) !== f.d) miss++;
   }
   assert(miss === 0 && n === 12000, `Zeitzone je Viertelstunde gemerkt: ${n} Zeitpunkte gleich der frischen Rechnung`);
+  // AK-4: Datumstext und Date werden nicht unter NaN gemerkt – zwei verschiedene Texte ergeben ihre eigenen Stunden und Tage
+  const a = /** @type {any} */ ('2026-12-15T08:10:00Z'), b = /** @type {any} */ ('2026-12-16T21:40:00Z'), db = /** @type {any} */ (new Date(b));
+  assert(hourOf(a, 'Europe/Berlin') === 9 && hourOf(b, 'Europe/Berlin') === 22 && dayOf(a, 'Europe/Berlin') === '2026-12-15' && dayOf(b, 'Europe/Berlin') === '2026-12-16'
+    && hourOf(db, 'Asia/Tokyo') === 6 && dayOf(db, 'Asia/Tokyo') === '2026-12-17', 'Zeitzone: Text und Date nicht unter NaN gemerkt');
 }
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;

@@ -19,6 +19,7 @@ export const AREAS = Object.freeze({
   welt: ['wl', 'tk'],
   pal: ['pal'],
   opsm: ['opsm'], // AC-0: Methode der Disposition, erst beim Aufklappen
+  gl: ['gl'], // AK-1: Erklärungen der Fachbegriffe in Spaltenköpfen (web/app-gloss.js, nachgeladen)
 });
 const BY_PREFIX = Object.fromEntries(Object.entries(AREAS).flatMap(([a, ps]) => ps.map(p => [p, a])));
 /** Bereich eines Schlüssels ohne die Startliste (Build); core für alles Übrige */
