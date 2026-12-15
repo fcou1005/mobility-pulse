@@ -237,6 +237,21 @@ try {
     if (!ok) fail(`Gebiet schneller wählen: ${JSON.stringify({ ...r, back })}`);
     else console.log('✓ Gebiet schneller wählen: In meiner Nähe → Tübingen, gemerkt, Fertig klappt zu, Mein Standort auf der Karte, Start ohne Gebiet in Tübingen');
   }
+  // AF (15.12.2026): Teilen am Handy – Knopf „Link teilen“, Titel mit Gebiet, Teilen-Dialog mit Antwortsatz ohne Datenzustand
+  if (!ONLY) {
+    const o = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 390, height: 844 }, hash: 'live', touch: true });
+    await o.page.addInitScript(() => { /** @type {any} */ (navigator).share = async (/** @type {any} */ d) => { /** @type {any} */ (window).__shared = d; }; });
+    await o.page.reload(); await settledText(o.page, 'live');
+    const r = /** @type {any} */ (await o.page.evaluate(async () => {
+      const lab = document.getElementById('btn-share')?.textContent, title = document.title;
+      document.getElementById('btn-share')?.click(); await new Promise((ok) => setTimeout(ok, 300));
+      return { lab, title, shared: /** @type {any} */ (window).__shared };
+    }));
+    await o.close();
+    const ok = r.lab === 'Link teilen' && r.title === 'Übersicht – Stuttgart – Mobility Pulse' && r.shared?.title === r.title && /^Verfügbar sind .+ Fahrzeuge in Stuttgart.*\.$/.test(r.shared?.text || '') && /scope=08111000/.test(r.shared?.url || '');
+    if (!ok) fail(`Teilen am Handy: ${JSON.stringify(r)}`);
+    else console.log(`✓ Teilen am Handy: „${r.lab}“, Titel „${r.title}“, Text „${r.shared.text}“`);
+  }
   // S5.5: Kommunal-Bericht im Druck – Antwort und Kennzahlen vorn, der Kern endet nach höchstens zwei A4-Seiten (Inhalt 186 × 269 mm), Anhang danach
   if (!ONLY) {
     const o = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 703, height: 1016 }, hash: 'bericht' });

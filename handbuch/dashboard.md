@@ -168,6 +168,16 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     auf der Karte und für Bildschirmleser.
   - Der Standort wird nirgends gespeichert oder gesendet. Die Datenschutzerklärung beschreibt das und listet alle Einträge im
     Browser-Speicher; `test/legal.test.mjs` bricht, sobald der Code einen neuen Eintrag nutzt, der dort fehlt.
+- **Teilen, 15.12.2026 (Runde AF):** Die Diagramme geben ihre Werte am Handy schon per Tippen heraus (`web/charttip.js`). Schwach war
+  das Teilen:
+  - Geteilte Links (LinkedIn, WhatsApp, iMessage, Slack) zeigten kein Bild und keine Beschreibung. Jetzt tragen Startseite und
+    Fahrermodus Open-Graph- und Twitter-Angaben mit Vorschaubild `web/icons/og-card.png` (1200 × 630). Das Bild zeigt Deutschland aus
+    Punkten, einen je Gemeinde mit Fahrzeugen, die Fläche nach der Zahl der Fahrzeuge. Neu erzeugen mit
+    `node scripts/og-card.mjs <latest-core.json>` (Playwright, Schriften eingebettet). `test/web-static.test.mjs` prüft Maße und Angaben.
+  - Seitentitel mit Gebiet: „Prognose – Stuttgart – Mobility Pulse“ statt „Prognose – Heute – Mobility Pulse“, sobald die Ansicht ein
+    Gebiet nutzt (`setTitle` in `web/app-router.js`, auch bei Gebietswechsel). Der Titel gilt für Tabs, Verlauf, Lesezeichen und Teilen.
+  - Teilen am Handy: Der Knopf heißt „Link teilen“, wenn er den Teilen-Dialog öffnet (sonst weiter „Link kopieren“). Der Dialog bekommt
+    den Antwortsatz der Ansicht als Text mit, ohne den Datenzustand („Verfügbar sind 529 Fahrzeuge in Tübingen, dazu 1 Auffälligkeit.“).
 
 ## Sprache
 

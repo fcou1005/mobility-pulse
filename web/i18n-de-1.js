@@ -546,6 +546,8 @@ export default {
   "app.areaFromLinkIsNotInCurrent": "Gebiet <span class=\"mono\">{sc}</span> aus dem Link ist im aktuellen Sammler-Stand nicht enthalten (Gemeindeschlüssel unbekannt oder dort kein Angebot) – gezeigt wird Deutschlandweit.",
   "app.copyClientLink": "Kundenlink kopieren",
   "app.copyLink": "Link kopieren",
+  "app.shareLink": "Link teilen",
+  "app.shareClientLink": "Kundenlink teilen",
   "app.copied": "Kopiert ✓",
   "app.copyingNotPossible": "Kopieren nicht möglich",
   "app.asOf": "Stand –",

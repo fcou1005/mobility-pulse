@@ -4,7 +4,7 @@ import { setAnswer } from './answer.js';
 import { $, $$, DEMO, DIRS, STATUS, TYPE, ageText, cl, emptyTip, esc, fmt, gl, isClient, opColor, pctf, state, timeText } from './app-core.js';
 import { clearNotice, emptyRow, failedText, notice, refreshNotices } from './app-load.js';
 import { USABLE, effStatus, liveRec, muniName, operatorRows, scopeGroups, scopeLabel, sourcesForScope, sumStats } from './app-scope.js';
-import { M, VIEWS, copyLink, currentView, dataReady, dirty, safe, setView } from './app-router.js';
+import { M, VIEWS, copyLink, currentView, dataReady, dirty, safe, setView, shareLabel } from './app-router.js';
 import { renderMap } from './app-map.js';
 import { energyFor, energyOfOp, energySub, energyVal } from './app-energy.js';
 import { computeSignals, sigCard } from './app-signals.js';
@@ -43,7 +43,7 @@ export function renderLangHint2(sug) {
 export function onLanguage() {
   applyStatic();
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); });
-  const share = $('#btn-share'); clearTimeout(copyLink.t); share.classList.remove('done'); share.textContent = isClient() ? t('app.copyClientLink') : t('app.copyLink');
+  const share = $('#btn-share'); clearTimeout(copyLink.t); share.classList.remove('done'); share.textContent = shareLabel();
   renderLangSwitch(); clearNotice('lang'); refreshNotices();
   if (state.map && state.tiles) { const prev = state.tiles.options.attribution, next = t('app.openstreetmapContributors'); if (prev !== next) { state.tiles.options.attribution = next; state.map.attributionControl?.removeAttribution(prev).addAttribution(next); } }
   if (state.latest) { populateScope(); populateOperators(); }

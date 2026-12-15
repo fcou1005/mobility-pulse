@@ -63,9 +63,7 @@ export function setView(name) {
   $('#crumb-group').textContent = group.label;
   { const h1 = document.querySelector(`#view-${name} > .hero h1`)?.textContent?.trim(); const same = !!h1 && h1.toLowerCase() === group.label.toLowerCase(); $('#crumb-group').classList.toggle('vh', same); $('#crumb-group').nextElementSibling?.classList.toggle('vh', same); } // S4.9: kein doppelter Titel (Pfad = Überschrift)
   renderSegments(group, name);
-  const segLabel = group.segs.length > 1 ? group.segs.find(([v]) => v === name)?.[1] : null;
-  // Titel ohne Dopplung: gleicher Name von Gruppe und Teilansicht nur einmal
-  document.title = `${segLabel && segLabel.toLowerCase() !== group.label.toLowerCase() ? `${segLabel} – ` : ''}${group.label} – Mobility Pulse`;
+  setTitle();
   if (name === 'live') setTimeout(() => { state.map?.invalidateSize(); if (!dirty.has('live')) fitMap(); }, 50);
   // nur die aktive Ansicht ist gerendert; beim Wechsel wird sie nachgezogen, wenn sich seit dem letzten Zeichnen etwas geändert hat
   if (dirty.has(name)) renderView(name);
@@ -155,7 +153,7 @@ export function applyUrlParams(q = QS, back = false) {
 export function setClient(on) {
   document.body.classList.toggle('mode-client', on);
   $('#btn-client').setAttribute('aria-pressed', String(on));
-  $('#btn-share').textContent = on ? t('app.copyClientLink') : t('app.copyLink');
+  $('#btn-share').textContent = shareLabel();
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); });
   setView(currentView); if (dataReady) renderAll(); // alle Texte in der passenden Sprache (Kunde: ohne Methodik-Begriffe)
 }
@@ -195,15 +193,23 @@ export function bindTableCsv() {
   });
   let tm = 0; new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(add, 200); }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true }); add();
 }
+// AF-4: am Handy öffnet der Knopf den Teilen-Dialog des Systems; dann heißt er „Link teilen“ statt „Link kopieren“
+const canShare = () => !!navigator.share && matchMedia('(pointer:coarse)').matches;
+export const shareLabel = () => t(isClient() ? (canShare() ? 'app.shareClientLink' : 'app.copyClientLink') : (canShare() ? 'app.shareLink' : 'app.copyLink'));
 export async function copyLink() {
   syncUrl();
   const btn = $('#btn-share'), url = location.href; let ok = false;
-  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: document.title, url }); return; } catch (e) { if (e?.name === 'AbortError') return; } } // Handy: nativer Teilen-Dialog, sonst Zwischenablage
+  // Handy: nativer Teilen-Dialog, sonst Zwischenablage. AF-3: mit dem Antwortsatz der Ansicht als Text („Verfügbar sind 452 Fahrzeuge in Tübingen …“)
+  const sEl = /** @type {HTMLElement|null} */ (document.querySelector('.view.active .view-answer .ans-s')?.cloneNode(true) || null);
+  sEl?.querySelectorAll('.health').forEach(x => x.remove()); // Zustand der Daten („Daten aktuell“) gehört nicht in den geteilten Satz
+  const said = (sEl?.textContent || '').replace(/\s+/g, ' ').trim();
+  const text = said.length > 240 ? `${said.slice(0, 237).replace(/\s\S*$/, '')} …` : said;
+  if (canShare()) { try { await navigator.share({ title: document.title, ...(text ? { text } : {}), url }); return; } catch (e) { if (e?.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); ok = true; } catch {
     try { const tq = document.createElement('textarea'); tq.value = url; tq.setAttribute('readonly', ''); tq.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(tq); tq.select(); ok = document.execCommand('copy'); tq.remove(); } catch { ok = false; }
   }
   btn.textContent = ok ? t('app.copied') : t('app.copyingNotPossible'); btn.classList.toggle('done', ok);
-  clearTimeout(copyLink.t); copyLink.t = setTimeout(() => { btn.textContent = isClient() ? t('app.copyClientLink') : t('app.copyLink'); btn.classList.remove('done'); }, 1600);
+  clearTimeout(copyLink.t); copyLink.t = setTimeout(() => { btn.textContent = shareLabel(); btn.classList.remove('done'); }, 1600);
 }
 // Nach neuem Datenstand oder Filterwechsel: Kopf sofort, Ansichten als veraltet markieren, nur die aktive zeichnen
 // Berichtsmodul (web/report.js): bekommt die Helfer und Lader der Seite, teilt deren Cache
@@ -233,8 +239,18 @@ VIEW_RENDER['prognose-spots'] = [fv('spots', 'fv-spots-panel')];
 VIEW_RENDER['prognose-basis'] = [fv('basis', 'fv-basis-panel')];
 VIEW_RENDER.spots = [() => { const el = document.getElementById('spots-panel'); if (el) return mod('sp').then(m => m.renderSpots(el, { ...rpCtx(), loadOnce })); }]; // Spot-Abgleich braucht dazu stations-quota und Zonen-Index
 VIEW_RENDER.sources.push(rp('lz', 'renderLicenceHelper', 'lz-panel'), rp('cov', 'renderCoverage', 'cov-panel'), rp('rp', 'renderFeedChecks', 'rp-feedchecks'), rp('rp', 'renderPriceLog', 'rp-pricelog'), () => renderCalibPanel());
+// Titel ohne Dopplung (gleicher Name von Gruppe und Teilansicht nur einmal). AF-2: mit Gebiet statt Bereich, wenn die Ansicht ein Gebiet
+// nutzt („Prognose – Stuttgart – Mobility Pulse“) – für Tabs, Verlauf, Lesezeichen und den Teilen-Dialog; deutschlandweit wie bisher
+export function setTitle() {
+  const group = GROUPS_DEF().find(g => g.segs.some(([v]) => v === currentView)); if (!group) return;
+  const seg = group.segs.length > 1 ? group.segs.find(([v]) => v === currentView)?.[1] : null, own = seg && seg.toLowerCase() !== group.label.toLowerCase() ? seg : null;
+  const sel = /** @type {HTMLSelectElement|null} */ ($('#sel-scope')), uses = (FILTERS[currentView] || 'scope op type mode').split(' ').includes('scope');
+  const place = uses && state.scope && state.scope !== 'DE' && sel && sel.selectedIndex >= 0 ? (sel.options[sel.selectedIndex].text || '').trim() : '';
+  const parts = place ? [own || group.label, place] : own ? [own, group.label] : [group.label];
+  document.title = [...parts, 'Mobility Pulse'].join(' – ');
+}
 export function renderAll() {
-  dataReady = true;
+  dataReady = true; setTitle();
   safe(renderHeader);
   for (const v of VIEWS) dirty.add(v);
   renderView(currentView);

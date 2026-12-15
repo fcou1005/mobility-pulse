@@ -11,5 +11,14 @@ for (const f of files) (await readFile(new URL(f, dir), 'utf8')).split('\n').for
   if (cut >= 0 && /\)\.(addTo|bindPopup|bindTooltip)\(/.test(line.slice(cut))) hits.push(`${f}:${i + 1}`);
 });
 assert(hits.length === 0, `kein .addTo/.bindPopup hinter einem Zeilenkommentar (${hits.join(', ') || 'keine Fundstelle'}; ${files.length} Dateien)`);
+
+// AF-1 (15.12.2026): Vorschau beim Teilen – Startseite und Fahrermodus nennen ein Bild, das unter web/icons liegt und 1200 × 630 PNG ist
+const png = await readFile(new URL('icons/og-card.png', dir));
+const pw = png.readUInt32BE(16), ph = png.readUInt32BE(20);
+assert(png.subarray(1, 4).toString() === 'PNG' && pw === 1200 && ph === 630 && png.length < 400 * 1024, `Vorschaubild web/icons/og-card.png 1200 × 630 PNG unter 400 KB (${pw} × ${ph}, ${(png.length / 1024).toFixed(0)} KB)`);
+for (const f of ['index.html', 'fahrer.html']) {
+  const h = await readFile(new URL(f, dir), 'utf8'), meta = (p) => (h.match(new RegExp(`<meta property="${p}" content="([^"]+)"`)) || [])[1] || '';
+  assert(meta('og:image') === 'https://fcou1005.github.io/mobility-pulse/icons/og-card.png' && meta('og:image:width') === '1200' && meta('og:image:height') === '630' && meta('og:title') && meta('og:description') && /name="twitter:card" content="summary_large_image"/.test(h), `${f}: Open-Graph-Angaben mit Bild, Titel, Beschreibung und großer Twitter-Karte`);
+}
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

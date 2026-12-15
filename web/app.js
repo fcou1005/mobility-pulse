@@ -5,7 +5,7 @@ import { $, $$, CFG, DEMO, DIRS, QS, STATUS, TYPE, esc, fmt, gl, isClient, state
 import { LITE_VIEWS, REQ, cached, clearNotice, fresh, getJson, loadBase, loadLatest, notice, resetCache, resetDaily } from './app-load.js';
 import { muniInfo, muniName, operatorRows, scopeLabel } from './app-scope.js';
 import { autoLive, liveFetch, setPendingLive } from './app-live.js';
-import { FILTERS, M, SRCM, VIEWS, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf } from './app-router.js';
+import { FILTERS, M, SRCM, VIEWS, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf } from './app-router.js';
 import { bindLangSwitch, onLanguage, renderHeader, renderLangHint, renderLangSwitch, renderStamp } from './app-lang.js';
 import { fitMap, initMap, loadWfs, renderMap, renderZonesLayer } from './app-map.js';
 import { ENERGY, energyOfOp, renderHistory } from './app-energy.js';
@@ -333,8 +333,8 @@ function themeColor() {
 export async function init() {
   try { const tq = localStorage.getItem('mp-theme'); if (tq) document.documentElement.dataset.theme = tq; } catch {}
   themeColor();
-  applyStatic(); renderLangSwitch(); bindLangSwitch(); onLang(onLanguage); renderLangHint();
-  if (QS.get('kunde') === '1') { document.body.classList.add('mode-client'); $('#btn-client').setAttribute('aria-pressed', 'true'); $('#btn-share').textContent = t('app.copyClientLink'); }
+  applyStatic(); $('#btn-share').textContent = shareLabel(); renderLangSwitch(); bindLangSwitch(); onLang(onLanguage); renderLangHint();
+  if (QS.get('kunde') === '1') { document.body.classList.add('mode-client'); $('#btn-client').setAttribute('aria-pressed', 'true'); $('#btn-share').textContent = shareLabel(); }
   if (DEMO) document.body.classList.add('mode-demo');
   // Z-2, Z-4: Fingerbedienung – Karten mit zwei Fingern, Infos (title) per Tippen; Modul nur dann nachladen (app-touch.js)
   if (matchMedia('(pointer:coarse)').matches) {

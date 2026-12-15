@@ -544,6 +544,8 @@ export default {
   "app.areaFromLinkIsNotInCurrent": "Area <span class=\"mono\">{sc}</span> from the link is not in the current collector snapshot (municipality key unknown or no service there) – showing all of Germany.",
   "app.copyClientLink": "Copy client link",
   "app.copyLink": "Copy link",
+  "app.shareLink": "Share link",
+  "app.shareClientLink": "Share client link",
   "app.copied": "Copied ✓",
   "app.copyingNotPossible": "Copying not possible",
   "app.asOf": "As of –",
