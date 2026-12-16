@@ -572,6 +572,7 @@ button{max-width:100%}
 :is(.cmp-tog,.fl-tog,.ops-gkind){flex-wrap:wrap;max-width:100%}
 :is(.sp-ctl,.cmp-ctl,.fv-ctl,.cov-ctl,.inline-form) label{max-width:100%;min-width:0;flex-wrap:wrap}
 :is(.sp-ctl,.cmp-ctl,.fv-ctl,.cov-ctl,.inline-form) :is(select,input){min-width:0;max-width:100%}
+main :is(.fv-list,.sd-brief,.sd-alarms,.sd-cal,.zw-ex,.rp-capinfo ul,.calib-rules){grid-template-columns:minmax(0,1fr)} /* einspaltige Listen-Raster: Spalte nie breiter als der Platz */
 main select{max-width:100%}main :is(h2,h3) .pill,main .rp-status{white-space:normal;max-width:100%}main :is(p,li,dd) :is(.mono,code){overflow-wrap:anywhere} /* Dateinamen wie system_pricing_plans.json */
 input[type=file]{max-width:100%}
 .rp-ramp{flex-wrap:wrap;max-width:100%}
@@ -580,7 +581,7 @@ input[type=file]{max-width:100%}
 @media (max-width:240px){.tiles,.tiles.rp-tiles{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:340px){main .rp-prof .card dl{grid-template-columns:minmax(0,1fr);row-gap:0}main .rp-prof .card dd+dt{margin-top:var(--s2)}} /* Bericht-Steckbrief: Begriff über dem Wert */
 @media (max-width:300px){.hbar{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.hbar .bar{grid-column:1/-1;grid-row:2}} /* Balkenzeile: Name und Wert oben, Balken darunter */
-main{overflow-wrap:break-word}@media (max-width:640px){main{hyphens:auto}main :is(.mono,code,a[href^="http"]){hyphens:manual}} /* lange Wörter („Innenstadtbezirke“) brechen statt überzustehen */
+main{overflow-wrap:break-word}@media (max-width:640px){main :is(dd,dt,td){hyphens:auto}main :is(.mono,code,a[href^="http"]){hyphens:manual}} /* lange Wörter („Innenstadtbezirke“) brechen statt überzustehen; Silbentrennung nur in schmalen Spalten, nicht im Fließtext */
 label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk){display:inline-flex;align-items:flex-start;gap:.4em}
 label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{flex:none;margin-top:.2em}
 </style>
