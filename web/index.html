@@ -570,13 +570,14 @@ button{max-width:100%}
   .tbl.stack>table>tbody>tr>td .sub-line{white-space:normal}.tbl.stack>table>tbody>tr>td{overflow-wrap:break-word}
 }
 :is(.cmp-tog,.fl-tog,.ops-gkind){flex-wrap:wrap;max-width:100%}
-:is(.sp-ctl,.cmp-ctl,.fv-ctl,.inline-form) label{max-width:100%;min-width:0;flex-wrap:wrap}
-:is(.sp-ctl,.cmp-ctl,.fv-ctl,.inline-form) :is(select,input){min-width:0;max-width:100%}
+:is(.sp-ctl,.cmp-ctl,.fv-ctl,.cov-ctl,.inline-form) label{max-width:100%;min-width:0;flex-wrap:wrap}
+:is(.sp-ctl,.cmp-ctl,.fv-ctl,.cov-ctl,.inline-form) :is(select,input){min-width:0;max-width:100%}
+main select{max-width:100%}main :is(h2,h3) .pill{white-space:normal;max-width:100%}
 input[type=file]{max-width:100%}
 .rp-ramp{flex-wrap:wrap;max-width:100%}
 .ans-kpi dt,.tile .l{hyphens:auto}
 @media (max-width:340px){.ans-k{grid-template-columns:minmax(0,1fr)}} /* ab ~115 % Schrift: Kennzahlen untereinander statt drei schmale Spalten */
-@media (max-width:240px){.tiles{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:240px){.tiles,.tiles.rp-tiles{grid-template-columns:minmax(0,1fr)}}
 label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk){display:inline-flex;align-items:flex-start;gap:.4em}
 label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{flex:none;margin-top:.2em}
 </style>
