@@ -1,7 +1,7 @@
 # Mobility Pulse
 
 Sharing-Daten für Deutschland (E-Scooter, Bikesharing, Lastenräder, E-Roller, Carsharing frei und stationsgebunden) aus offenen
-Quellen – gesammelt, geprüft, zusammengeführt. Ein Sammler ruft alle 20 Minuten rund 490 Quellen ab, zählt Bestand, Fahrten,
+Quellen – gesammelt, geprüft, zusammengeführt. Ein Sammler prüft alle 20 Minuten rund 490 Quellen (rund 330 eigenständige, der Rest Dubletten und abgeschaltete), zählt Bestand, Fahrten,
 Umsetzungen und Akkutausch je Gemeinde, Anbieter und Fahrzeugart und veröffentlicht nur Summen. Das Dashboard zeigt Marktbild,
 Prognose, Disposition und Datenqualität für jede Gemeinde. Seit 28.11.2026 dasselbe für die übrigen Länder Europas und Japan
 (Filter „Land“, ein Sammler-Lauf je Land, Datenstand `laender/<Land>/`, [Quellen](handbuch/quellen.md#länder-filter-land)).
@@ -21,6 +21,7 @@ Prognose, Disposition und Datenqualität für jede Gemeinde. Seit 28.11.2026 das
 | [Kennzahlen](handbuch/kennzahlen.md), [Disposition](handbuch/disposition.md), [Prognose](handbuch/prognose.md) | Methoden der Ansichten |
 | [Dashboard](handbuch/dashboard.md) | Bedienung, Ansichten, Sprache |
 | [Betrieb](handbuch/betrieb.md) | Workflows, Sammler-Kette, lokal arbeiten, Tests |
+| [Laptop-Schritte](handbuch/laptop.md) | was nur im Browser unter `fcou1005` geht, Schritt für Schritt (`node scripts/laptop-check.mjs`) |
 | [Entscheidungen](handbuch/entscheidungen.md) | warum etwas so gebaut ist |
 
 ## Schnellstart

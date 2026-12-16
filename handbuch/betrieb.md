@@ -21,7 +21,8 @@ unter dem Konto, das die Datei zuletzt geändert hat. Vorlagen liegen in `script
 | `geo.yml` | `scripts/geo-workflow.yml` | Zensus, Unfallatlas, Fahrplan, Fußwegenetz für die Ansicht Umfeld in den Branch `geo`, monatlich ([Umfeld](umfeld.md#datenfluss)) |
 | `test.yml` | `scripts/test-workflow.yml` | Tests, Typprüfung, Build-Budget, Browser, Barrierefreiheit, Lighthouse |
 
-Sammler-Läufe von Hand nur über Actions → Sammler → Run workflow.
+Sammler-Läufe von Hand nur über Actions → Sammler → Run workflow. Alle Schritte, die den Laptop brauchen, stehen mit Prüfung und Rückweg in
+[Laptop-Schritte](laptop.md).
 
 Ausfall-Wächter (Schritt „Ausfall melden“, Urteil `healthCheck` in `lib/pulse-status.js`): Ein Lauf wird rot und legt ein Issue
 „ausfall“ an, wenn weniger als 90 % der üblichen Quellen liefern oder weniger als 85 % der üblichen Fahrzeuge da sind. Quellen, deren

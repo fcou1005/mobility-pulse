@@ -566,6 +566,7 @@ export default {
   "app.dataOld": "Data {v0} old",
   "app.catalogFallback": "Directory {dirs} could not be reached: its {n} sources are kept from the catalogue of {since}; new or removed systems there are not visible until it is back.",
   "app.ofReachableSourcesCurrent": "{usable} of {counted} sources usable, {fresh} of them current",
+  "app.sourcesEmpty": "{n} without service (feed answers empty)",
   "app.sourcesNotCounted": "{all} checked, {n} of them not counted (duplicates, gone, abroad)",
   "app.collectorRunOld": "Collector run {v0} old",
   "app.dataCoverageGood": "Data coverage good",

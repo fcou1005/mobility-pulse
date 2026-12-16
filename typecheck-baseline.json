@@ -1,6 +1,6 @@
 {
   "note": "Fehler je Datei aus scripts/typecheck.mjs; darf nur sinken. lib/ fehlerfrei.",
-  "total": 382,
+  "total": 381,
   "files": {
     "scripts/build-catalog.mjs": 1,
     "scripts/collect/06-betriebsgebiete.mjs": 1,
@@ -31,7 +31,7 @@
     "web/app-lang.js": 2,
     "web/app-map.js": 2,
     "web/app-router.js": 7,
-    "web/app-sources.js": 2,
+    "web/app-sources.js": 1,
     "web/app-usage.js": 3,
     "web/app.js": 17,
     "web/compare.js": 1,

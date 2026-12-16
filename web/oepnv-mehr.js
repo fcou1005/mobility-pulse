@@ -5,6 +5,7 @@ import { t, dateFmt } from './i18n.js';
 import { modeTxt as artTxt } from './oepnv-karte.js';
 import * as TF from './pulse-oepnv-tafel.js';
 import { BANDS } from './pulse-track-rules.js';
+import { ZONE } from './pulse-zone.js';
 import { chartSpec, tableButton } from './charttip.js';
 
 const csvNum = (/** @type {number | null} */ x, d = 1) => (x == null ? '' : (+x).toFixed(d).replace('.', ','));
@@ -19,7 +20,7 @@ export function nowPanel(ctx, doc, name, hints, mine, corr = null) {
   const eff = mine && (mine.verdict === 'mehr' || mine.verdict === 'weniger') ? t(mine.verdict === 'mehr' ? 'pt.nowEffMore' : 'pt.nowEffLess', { name, e: `${f(Math.abs(mine.effect) * 100, 1)} %` }) : t('pt.nowEffOpen', { name });
   // Prognose: Störungskorrektur für diese Stadt (läuft mit, wirkt nach Freigabe – Prognose › Grundlagen › Korrekturen)
   const g = corr?.gate, sgn = (/** @type {number} */ x, d = 1) => `${x >= 0 ? '+' : '−'}${f(Math.abs(x), d)}`;
-  const fcTxt = corr && corr.share != null ? `<p id="pt-now-fc">${t('pt.nowFc', { name, p: `<b>${sgn(corr.share * 100)} %</b>`, h: f(corr.hours), ex: sgn(corr.extra, 0) })} ${corr.on ? t('pt.nowFcOn', { d: g?.since ? dateFmt({ day: 'numeric', month: 'numeric' }).format(new Date(g.since)) : '–' })
+  const fcTxt = corr && corr.share != null ? `<p id="pt-now-fc">${t('pt.nowFc', { name, p: `<b>${sgn(corr.share * 100)} %</b>`, h: f(corr.hours), ex: sgn(corr.extra, 0) })} ${corr.on ? t('pt.nowFcOn', { d: g?.since ? dateFmt({ day: 'numeric', month: 'numeric', timeZone: ZONE }).format(new Date(g.since)) : '–' })
     : g?.why === 'learning' ? t('pt.nowFcLearn', { until: corr.learnUntil ? dateFmt({ day: 'numeric', month: 'numeric', timeZone: 'UTC' }).format(new Date(`${corr.learnUntil}T12:00:00Z`)) : '–' }) : t('pt.nowFcProbe', { n: f(g?.n ?? 0), min: f(g?.need?.minN ?? 7) })} <a href="#prognose-basis">${t('pt.nowFcMore')}</a></p>` : '';
   return `<div class="panel" id="pt-now-panel"><div class="panel-head"><div><h2>${t('pt.nowTitle')}</h2><div class="sub">${t('pt.nowSub', { h: f(J.windowH) })}</div></div>
     <div class="panel-actions"><button class="chip" type="button" id="pt-now-csv"${hints.length ? '' : ' disabled'}>${t('pt.csv')}</button></div></div>

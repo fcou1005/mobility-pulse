@@ -59,7 +59,7 @@ export function renderStamp() {
   const pill = $('#stand-pill');
   if (pill) { pill.textContent = !at ? t('app.asOf') : live ? `Live ${timeText(at)}` : t('app.ago', { v0: cl(t('app.collector'), t('app.asOf2')), at: timeText(at), v2: ageText(Date.now() - at) }); pill.classList.toggle('stale', !live && !DEMO && !!at && Date.now() - at > 45 * 60e3); pill.title = at ? t('app.dataAsOf', { v0: new Date(at).toLocaleString(fmtLocale(), { dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }) }) : ''; }
   const el = $('#side-stamp'); if (!el) return;
-  el.textContent = state.latest ? t('app.sourcesMunicipalities', { v0: fmt(state.latest.counts?.sources), v1: fmt(state.latest.counts?.municipalitiesShown ?? state.latest.counts?.municipalities) }) : cl(t('app.collectorNoRunYet'), t('app.noDataYet'));
+  el.textContent = state.latest ? t('app.sourcesMunicipalities', { v0: fmt((() => { const h = dataHealth({ ags: 'DE' }); return h.counted + h.empty || state.latest.counts?.sources; })()), v1: fmt(state.latest.counts?.municipalitiesShown ?? state.latest.counts?.municipalities) }) : cl(t('app.collectorNoRunYet'), t('app.noDataYet'));
 }
 export function renderHeader() {
   $('#crumb-scope').textContent = scopeLabel();
@@ -89,7 +89,11 @@ export function dataHealth({ ags } = {}) {
   const recs = (ags === undefined ? sourcesForScope() : ags === 'DE' ? all : all.filter(r => (r.municipalities || []).includes(ags))).map(r => liveRec(r.id) || r);
   const eff = recs.map(effStatus);
   const by = {}; for (const e of eff) by[e.status] = (by[e.status] || 0) + 1;
-  const counted = eff.filter((e, i) => { const r = recs[i]; return !NOT_COUNTED.has(e.status) && !(r.candidate && !['live', 'delayed', 'stale', 'unknown', 'empty'].includes(e.status)); });
+  // 17.12.2026: „leer“ (Feed antwortet ohne Fehler, meldet aber weder Fahrzeuge noch Stationen, z. B. Winterpause) ist keine Datenlücke und
+  // zählt nicht in den Nenner – vorher stand Deutschland dadurch dauerhaft auf „eingeschränkt“ (30 leere Feeds, davon 23 Zeus). Bricht ein
+  // Feed unerwartet weg, melden das die Datenlücken (gaps) des Sammlers.
+  const empty = eff.filter((e, i) => e.status === 'empty' && !NOT_COUNTED.has(e.status)).length;
+  const counted = eff.filter((e, i) => { const r = recs[i]; return e.status !== 'empty' && !NOT_COUNTED.has(e.status) && !(r.candidate && !['live', 'delayed', 'stale', 'unknown'].includes(e.status)); });
   const fresh = counted.filter(e => e.status === 'live').length, delayed = counted.filter(e => e.status === 'delayed').length, stale = counted.filter(e => e.status === 'stale').length;
   const usable = counted.filter(e => USABLE.has(e.status)).length;
   const staleRun = !DEMO && !!state.latest && !(state.mode === 'live' && state.live) && Date.now() - state.latest.at > 45 * 60e3;
@@ -98,7 +102,7 @@ export function dataHealth({ ags } = {}) {
   if (staleRun && level === 'ok') level = 'warn';
   const label = { ok: t('app.dataCoverageGood'), warn: t('app.dataCoverageLimited'), bad: t('app.dataCoverageWeak'), none: state.latest ? cl(t('app.noSourcesInArea'), t('app.noDataInArea')) : cl(t('app.noCollectorSnapshotYet'), t('app.noDataYet')) }[level];
   const detail = t('app.sourcesInAreaCurrentDataAge', { length: recs.length, v1: Object.entries(by).map(([k, v]) => `${v} ${STATUS[k] || k}`).join(', '), v2: state.live ? `, ${t('app.liveDuplicatesRemoved', { duplicates: state.live.dedupe.duplicates })}` : '' });
-  return { level, label, fresh, delayed, stale, usable, counted: counted.length, staleRun, detail };
+  return { level, label, fresh, delayed, stale, usable, empty, counted: counted.length, staleRun, detail };
 }
 // Namensnennung: Anbieter/Attribution und Lizenzen der Quellen im Gebiet (Vertrag 2), Verzeichnisse und BKG – kompakt für Karte und Fußzeile
 export const LIC_SHORT = (l) => { if (!l) return null; const s = String(l); const m = s.match(/creativecommons\.org\/licenses\/([a-z-]+)\/(\d\.\d)/i); if (m) return `CC ${m[1].toUpperCase()} ${m[2]}`; if (/publicdomain\/zero|CC0/i.test(s)) return 'CC0'; if (/dl-de\/by-2-0|DL-DE.?BY.?2/i.test(s)) return 'dl-de/by-2-0'; if (/odbl/i.test(s)) return 'ODbL'; if (/^https?:/.test(s)) { try { return new URL(s).hostname.replace(/^www\./, ''); } catch { return s; } } return s.length > 24 ? `${s.slice(0, 22)}…` : s; };
@@ -154,7 +158,7 @@ export function renderLede() {
   const place = state.scope === 'DE' ? t('app.germany') : muniName(state.scope);
   const filt = [state.operator !== 'all' ? state.operator : null, state.type !== 'all' ? TYPE[state.type] : null].filter(Boolean).join(', ');
   const dataTxt = h.level === 'ok' ? t('app.dataCurrent') : h.staleRun ? t('app.old', { v0: cl(t('app.collectorSnapshot'), t('app.data2')), v1: ageText(Date.now() - state.latest.at) }) : h.level === 'warn' ? t('app.dataPartlyDelayed') : h.level === 'bad' ? t('app.dataIncomplete') : cl(t('app.noSources'), t('app.noData2'));
-  const sigTxt = state.scope === 'DE' ? t(sig === 1 ? 'app.anomalyCrit1' : 'app.anomaliesCrit', { n: fmt(sig) }) : `${fmt(sig)} ${sig === 1 ? t('app.anomaly') : t('app.anomalies')}`;
+  const sigTxt = state.scope === 'DE' ? t(sig === 0 ? 'app.anomalyCrit0' : sig === 1 ? 'app.anomalyCrit1' : 'app.anomaliesCrit', { n: fmt(sig) }) : `${fmt(sig)} ${sig === 1 ? t('app.anomaly') : t('app.anomalies')}`;
   // AH-1: „ohne Auffälligkeiten“ statt „dazu 0 Auffälligkeiten“
   const sentence = t(sig === 0 && state.scope !== 'DE' ? 'ans.liveCalm' : 'ans.live', { available: `<strong>${fmt(st.available)}</strong>`, place: `<b>${esc(place)}</b>`, filt: filt ? ` (${esc(filt)})` : '', sig: isClient() ? sigTxt : `<a href="#signals">${sigTxt}</a>` })
     + ` <span class="health ${h.level}" title="${esc(isClient() ? gl('fresh') : h.detail)}"><i></i>${dataTxt}</span>`;
@@ -184,8 +188,8 @@ export function renderLive() {
     tile(t('app.stationsWithVehicles'), `${fmt(st.stationsRenting - st.stationsEmpty)} <small>/ ${fmt(st.stations)}</small>`, st.stations ? t('app.emptyFull', { stationsEmpty: fmt(st.stationsEmpty), v1: dockKnown ? ` ${t('app.docksZonesParen', { docks: fmt(st.stationsEmptyDock), zones: fmt(st.stationsEmptyVirtual) })}` : '', stationsFull: fmt(st.stationsFull) }) : t('app.noStationsInArea'), '', st.stations ? emptyTip(st) : ''),
     tile(t('app.lowEnergy'), energyVal(en), energySub(en), lowE > 0.3 ? 'warn' : ''),
     // ein Nenner mit der Kopfzeile (dataHealth: ohne Dubletten, verschwundene, Ausland), Farbe aus derselben Ampel (Audit UXM-08/DES-11)
-    (() => { const hh = dataHealth(), notCounted = recs.length - hh.counted;
-      return tile(cl(t('app.sources2'), t('app.dataFreshness')), `${fmt(hh.usable)} <small>/ ${fmt(hh.counted)}</small>`, t('app.currentDelayedStale', { length: hh.fresh, length2: hh.delayed, length3: hh.stale, v3: (gaps ? `, ${gaps} ${cl(gaps > 1 ? t('app.dataGaps') : t('app.dataGap'), t('app.operatorsWithoutData'))}` : '') + (notCounted > 0 && !isClient() ? `, ${t('app.sourcesNotCounted', { all: fmt(recs.length), n: fmt(notCounted) })}` : '') }), hh.level === 'bad' ? 'bad' : hh.level === 'warn' ? 'warn' : '', gl('fresh')); })(),
+    (() => { const hh = dataHealth(), notCounted = recs.length - hh.counted - hh.empty;
+      return tile(cl(t('app.sources2'), t('app.dataFreshness')), `${fmt(hh.usable)} <small>/ ${fmt(hh.counted)}</small>`, t('app.currentDelayedStale', { length: hh.fresh, length2: hh.delayed, length3: hh.stale, v3: (hh.empty ? `, ${t('app.sourcesEmpty', { n: fmt(hh.empty) })}` : '') + (gaps ? `, ${gaps} ${cl(gaps > 1 ? t('app.dataGaps') : t('app.dataGap'), t('app.operatorsWithoutData'))}` : '') + (notCounted > 0 && !isClient() ? `, ${t('app.sourcesNotCounted', { all: fmt(recs.length), n: fmt(notCounted) })}` : '') }), hh.level === 'bad' ? 'bad' : hh.level === 'warn' ? 'warn' : '', gl('fresh')); })(),
   ].join('');
   // Tabelle: „Δ Sammler“ nur, wenn es etwas zeigt (Live-Abruf mit Abweichung); Lizenzen stehen unter Datenvertrauen › Quellen
   const showDelta = rows.some(r => r.delta && r.delta.diff !== 0);

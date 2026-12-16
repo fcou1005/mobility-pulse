@@ -13,6 +13,7 @@ import { openFixturePage, settledText, mask } from './browser-lib.mjs';
 import { driverChecks } from './browser-fahrer.mjs';
 import { netChecks } from './browser-net.mjs';
 import { bigTextChecks } from './browser-gross.mjs';
+import { tzChecks } from './browser-tz.mjs';
 
 const PORT = +process.env.BROWSER_PORT || 8766, RUNS = Math.max(1, +process.env.BROWSER_RUNS || 1);
 const ONLY = process.env.VIEWS ? process.env.VIEWS.split(',') : null;
@@ -419,6 +420,7 @@ try {
   if (!ONLY || ONLY.includes('fahrer')) await driverChecks(browser, PORT, fail);
   if (!ONLY || ONLY.includes('netz')) await netChecks(browser, PORT, fx, fail); // AG: offline, Datenstand nicht erreichbar, Öffnen ohne Netz
   if (!ONLY || ONLY.includes('gross')) await bigTextChecks(browser, PORT, fx, fail); // AL: große Schrift (260/195 px), Tastatur
+  if (!ONLY || ONLY.includes('tz')) await tzChecks(browser, PORT, fx, fail); // Zeitzone des Geräts ändert die Anzeige nicht
 } finally { await browser.close(); server.close(); }
 const firstDiff = (h0, h1) => { const a = (TEXTS.get(h0) || '').split(' '), b = (TEXTS.get(h1) || '').split(' '); let i = 0; while (i < a.length && a[i] === b[i]) i++; return `\n    Lauf 1: …${a.slice(Math.max(0, i - 12), i + 18).join(' ')}…\n    dieser: …${b.slice(Math.max(0, i - 12), i + 18).join(' ')}…`; };
 if (RUNS > 1) for (let r = 1; r < RUNS; r++) for (const side of ['a', 'b']) for (const v of VIEWS) if (runs[r][side][v] !== runs[0][side][v]) fail(`Lauf ${r + 1} weicht ab: ${side === 'a' ? 'Desktop' : 'Handy'} ${v} (${runs[0][side][v]} ≠ ${runs[r][side][v]})${firstDiff(runs[0][side][v], runs[r][side][v])}`);

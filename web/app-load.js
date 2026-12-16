@@ -120,7 +120,7 @@ export async function loadBase(view = null) {
     if (cf.length && !isClient()) notice(() => t('app.catalogFallback', { dirs: esc(cf.map(x => ({ mobidrom_nrw: 'MOBIDROM NRW', mobidata_bw: 'MobiData BW', citybikes: 'CityBikes', mobilitydata: 'MobilityData' }[x.dir] || x.dir)).join(', ')), n: fmt(cf.reduce((a, x) => a + (x.n || 0), 0)), since: cf[0].since ? new Date(cf[0].since).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) : '–' }), 'warn', 'catfb'); }
   if (DEMO) {
     const at = state.status?.at || state.latest?.at;
-    const b = $('#demo-badge'); b.hidden = false; b.textContent = at ? t('app.demoSnapshotOf', { v0: new Date(at).toLocaleString(fmtLocale(), { dateStyle: 'medium', timeStyle: 'short' }) }) : t('app.demoSnapshot');
+    const b = $('#demo-badge'); b.hidden = false; b.textContent = at ? t('app.demoSnapshotOf', { v0: new Date(at).toLocaleString(fmtLocale(), { dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }) }) : t('app.demoSnapshot');
     b.title = t('app.frozenDataSnapshotNoLive');
     if (!state.latest) notice(() => t('app.demoSnapshotCannotBeLoaded'), 'warn', 'nolatest');
     return;

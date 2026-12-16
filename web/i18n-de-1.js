@@ -568,6 +568,7 @@ export default {
   "app.dataOld": "Daten {v0} alt",
   "app.catalogFallback": "Verzeichnis {dirs} nicht erreichbar: seine {n} Quellen stehen weiter aus dem Katalog vom {since}; neue oder entfernte Systeme dort sind erst wieder sichtbar, wenn es zurück ist.",
   "app.ofReachableSourcesCurrent": "{usable} von {counted} Quellen nutzbar, {fresh} davon aktuell",
+  "app.sourcesEmpty": "{n} ohne Angebot (Feed antwortet leer)",
   "app.sourcesNotCounted": "{all} geprüft, davon {n} nicht gezählt (Dubletten, verschwunden, Ausland)",
   "app.collectorRunOld": "Sammler-Lauf {v0} alt",
   "app.dataCoverageGood": "Datenlage gut",

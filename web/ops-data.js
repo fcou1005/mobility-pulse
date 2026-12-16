@@ -65,7 +65,8 @@ function applyTypePreset() {
 }
 export const abbr = (text, title) => `<abbr title="${X.esc(title)}">${text}</abbr>`;
 export const sig2 = (x) => { const p = 10 ** Math.max(0, Math.floor(Math.log10(Math.abs(x) || 1)) - 1); return Math.round(x / p) * p; };
-export const hhmm = () => new Date().toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit' });
+// Zeiten in der Zeitzone des Gebiets, nicht des Geräts (17.12.2026: in Tokio stand „Berechnet 01:38 … Daten von 17:36“ nebeneinander)
+export const hhmm = () => new Date().toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit', timeZone: ZONE });
 // Tageszeit-Bänder (lib/pulse-track.js BANDS, Kennung 0–5) und Stabilität (lib/pulse-ops.js stabilityLabel) in der Sprache der Seite
 export const bandLabel = (id) => t(`band.${id}`);
 export const STAB = tMap('stab', { stabil: 1, mittel: 1, unsicher: 1 });

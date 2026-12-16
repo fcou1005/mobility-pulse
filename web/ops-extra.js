@@ -1,6 +1,7 @@
 // Mobility Pulse — Disposition (Ansicht) – vermutete Deploy-Spots, Straßenkilometer (OSRM), Einsammelliste (aus ops.js geschnitten; ops.js bleibt die Fassade für alle Importe).
 import * as O from './pulse-ops.js';
 import { t, lang, fmtLocale, ensureI18n } from './i18n.js';
+import { ZONE } from './pulse-zone.js';
 import { $, AHP_L, DAY_BERLIN, S, X, allRuns, ascii, download, idleCls, slug, status, tick, tok, zoneSource } from './ops-data.js';
 import { DAYMON, avgText, computePlan, drawLayers, drawRoutes, legend, markFocus, osmLink, planStatus, renderRuns, renderTiles, spotTitle, typesText, whenText } from './ops-plan.js';
 
@@ -93,7 +94,7 @@ export function renderGroups() {
   const rows = groupView(kind), scope = gf.op === 'all' ? all : all.filter(s => s.op === gf.op);
   const where = t('ops.in', { v0: gf.op === 'all' ? t('ops.allOperators3') : gf.op, v1: X.muniName(p.ags) }), ev = scope.reduce((a, s) => a + s.count, 0), first = scope.length ? Math.min(...scope.map(s => s.first)) : null;
   const src = p.groupSrc?.source === 'groups' ? `${f(p.groupSrc.months.length)} ${p.groupSrc.months.length === 1 ? t('ops.monthlyFile') : t('ops.monthlyFiles')}${p.groupSrc.months.length ? ` (${p.groupSrc.months[0]}${p.groupSrc.months.length > 1 ? ` ${t('ops.to3', { v0: p.groupSrc.months[p.groupSrc.months.length - 1] })}` : ''})` : ''}` : t('ops.groupsJson30Days');
-  $('#ops-groups-sub').textContent = t('ops.data', { v0: scope.length ? `${t('ops.atSince', { ev: f(ev), noun, length: f(scope.length), v3: scope.length === 1 ? t('ops.place') : t('ops.places'), v4: new Date(first).toLocaleDateString(fmtLocale()) })}, ` : '', where, src });
+  $('#ops-groups-sub').textContent = t('ops.data', { v0: scope.length ? `${t('ops.atSince', { ev: f(ev), noun, length: f(scope.length), v3: scope.length === 1 ? t('ops.place') : t('ops.places'), v4: new Date(first).toLocaleDateString(fmtLocale(), { timeZone: ZONE }) })}, ` : '', where, src });
   $('#ops-gf-count').textContent = t('ops.ofPlacesShown', { length: f(rows.length), length2: f(all.length) });
   const tb = tbl.querySelector('tbody'), muni = esc(X.muniName(p.ags));
   if (!rows.length) {
@@ -318,7 +319,7 @@ export function renderCollect() {
   $('#ops-col-csv').disabled = !(c?.state === 'ok' && c.res.list.length);
   syncViolToggle(); drawViol();
   if (S.plan && c && S.plan.ags === c.ags && S.plan.op === c.op) legend();
-  head.innerHTML = ''; sub.textContent = c ? t('col.sub', { op: c.op, muni: X.muniName(c.ags), at: new Date(c.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short' }) }) : '';
+  head.innerHTML = ''; sub.textContent = c ? t('col.sub', { op: c.op, muni: X.muniName(c.ags), at: new Date(c.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) }) : '';
   if (!c) { show(t('col.noFleet')); return; }
   if (c.state === 'loading') { show(t('col.loading')); return; }
   if (c.state === 'fail') { show(`${t('col.failed')} <button type="button" class="chip" data-col-retry>${t('ops.tryAgain')}</button>`); return; }

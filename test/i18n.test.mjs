@@ -71,3 +71,19 @@ assert(calls.length === 2 && I.setLang('xx') === false && I.lang() === 'de', 'ab
 const allTxt = [...Object.values(DICT.de), ...Object.values(DICT.en)];
 assert(I.t('cmp.cellsTip').includes(I.FIXED.CELL) && I.t('flows.originDestinationFlowsEst', { v0: 'a', v1: 'b' }).includes(I.FIXED.CELL500) && !/\{CELL/.test(I.t('html.gridOfAbout250250M'))
   && !allTxt.some(s => /≈ ?250[ -]m|250 × 250|500-m-Zell|weniger als \{MIN_COUNT\}|fewer than \{MIN_COUNT\}/.test(s)), 'Zellmaß aus FIXED ({CELL} ersetzt), keine abweichenden Angaben „≈ 250 m“, „weniger als {MIN_COUNT}“');
+
+// Länder mit Artikel (17.12.2026): „in den Niederlanden“ statt „in Niederlande“, auch fett und am Satzanfang; andere Länder und Englisch unverändert
+{
+  const I = await import('../web/i18n.js');
+  const keep = I.lang(); I.setLang('de');
+  I.DICT.de['test.landIn'] = 'Verfügbar in {place}. In Deutschland zählt der Sammler.'; I.DICT.en['test.landIn'] = 'Available in {place}.';
+  const run = (cc, place) => { I.setLandText(cc); return I.t('test.landIn', { place }); };
+  assert(run('NL', '<b>Niederlande</b>') === 'Verfügbar in den <b>Niederlanden</b>. In den Niederlanden zählt der Sammler.', `Niederlande mit Artikel (${run('NL', '<b>Niederlande</b>')})`);
+  assert(run('CH', 'Schweiz') === 'Verfügbar in der Schweiz. In der Schweiz zählt der Sammler.', 'Schweiz mit Artikel');
+  assert(run('GB', '<strong>Vereinigtes Königreich</strong>').startsWith('Verfügbar im <strong>Vereinigten Königreich</strong>.'), 'Vereinigtes Königreich gebeugt');
+  assert(run('FR', 'Frankreich') === 'Verfügbar in Frankreich. In Frankreich zählt der Sammler.', 'Frankreich unverändert');
+  assert(run('CH', 'Schweizerhalle').startsWith('Verfügbar in Schweizerhalle.'), 'Ortsnamen, die mit dem Ländernamen beginnen, bleiben');
+  I.setLang('en'); assert(run('NL', 'Netherlands') === 'Available in Netherlands.', 'Englisch unverändert');
+  I.setLandText('DE'); I.setLang(keep); delete I.DICT.de['test.landIn']; delete I.DICT.en['test.landIn'];
+  console.log('ok: Länder mit Artikel („in den Niederlanden“, „in der Schweiz“, „im Vereinigten Königreich“)');
+}

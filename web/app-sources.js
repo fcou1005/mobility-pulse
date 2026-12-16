@@ -12,7 +12,7 @@ import { durText, loadOnce } from './app-usage.js';
 import { hourOf } from './app-calib.js';
 import { opTypeIndex } from './app.js';
 import { chartSpec, tableButton } from './charttip.js';
-import { LAND } from './pulse-zone.js';
+import { LAND, ZONE } from './pulse-zone.js';
 import { dayOf, hourOf as hourAt } from './pulse-track.js';
 
 // ---------- Abdeckung ----------
@@ -66,7 +66,7 @@ export const MORE_RENDER = { cov: () => renderCoverage(), src: () => renderSourc
 export function renderSources() {
   const recs = state.latest?.sources || []; const cat = state.catalog;
   const by = {}; for (const r of recs) by[r.status] = (by[r.status] || 0) + 1;
-  $('#src-tiles').innerHTML = [tile(t('app.sourcesChecked'), fmt(recs.length), t('app.catalogueEntries', { v0: cat?.count ?? '–', v1: state.latest ? new Date(state.latest.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short' }) : '–' })), (() => { const hA = dataHealth({ ags: 'DE' }); return tile(t('app.current'), `${fmt(hA.fresh)} <small>/ ${fmt(hA.counted)}</small>`, t('app.delayedStale', { v0: fmt(hA.delayed), v1: fmt(hA.stale) }), hA.level === 'ok' ? 'ok' : 'warn'); })(), tile(t('app.notUsable'), fmt((by.gone || 0) + (by.error || 0) + (by.auth || 0) + (by.empty || 0) + (by.unknown || 0)), t('app.goneErrorsTimeUnclearEmpty', { v0: fmt(by.gone || 0), v1: fmt(by.error || 0), v2: fmt(by.unknown || 0), v3: fmt(by.empty || 0), v4: by.duplicate || by.retired ? `, ${t('app.notCountedDuplicatesGoneFor', { v0: fmt(by.duplicate || 0), v1: fmt(by.retired || 0) })}` : '' })), tile(t('app.duplicatesRemoved'), fmt(state.latest?.dedupe?.duplicates), t('app.stationDuplicatesIdsReused', { v0: fmt(state.latest?.dedupe?.stationDuplicates), v1: fmt(state.latest?.dedupe?.reusedIds) }))].join('');
+  $('#src-tiles').innerHTML = [tile(t('app.sourcesChecked'), fmt(recs.length), t('app.catalogueEntries', { v0: cat?.count ?? '–', v1: state.latest ? dateTimeText(state.latest.at, { dateStyle: 'short', timeStyle: 'short' }) : '–' })), (() => { const hA = dataHealth({ ags: 'DE' }); return tile(t('app.current'), `${fmt(hA.fresh)} <small>/ ${fmt(hA.counted)}</small>`, t('app.delayedStale', { v0: fmt(hA.delayed), v1: fmt(hA.stale) }), hA.level === 'ok' ? 'ok' : 'warn'); })(), tile(t('app.notUsable'), fmt((by.gone || 0) + (by.error || 0) + (by.auth || 0) + (by.empty || 0) + (by.unknown || 0)), t('app.goneErrorsTimeUnclearEmpty', { v0: fmt(by.gone || 0), v1: fmt(by.error || 0), v2: fmt(by.unknown || 0), v3: fmt(by.empty || 0), v4: by.duplicate || by.retired ? `, ${t('app.notCountedDuplicatesGoneFor', { v0: fmt(by.duplicate || 0), v1: fmt(by.retired || 0) })}` : '' })), tile(t('app.duplicatesRemoved'), fmt(state.latest?.dedupe?.duplicates), t('app.stationDuplicatesIdsReused', { v0: fmt(state.latest?.dedupe?.stationDuplicates), v1: fmt(state.latest?.dedupe?.reusedIds) }))].join('');
   const dirCount = {}; for (const r of recs) for (const d of r.directories || []) dirCount[d] = (dirCount[d] || 0) + 1;
   const dirInfo = {
     mobilitydata: [t('app.connected'), t('app.allSystemsOfGbfsCatalogue'), 'https://github.com/MobilityData/gbfs/blob/master/systems.csv'],
@@ -105,7 +105,7 @@ export function gapsNow(L, now = Date.now()) {
 function renderGaps() {
   const box = $('#src-gaps'); if (!box) return; const list = gapsNow(state.usage.fcLatest);
   box.hidden = !list.length; if (!list.length) { box.innerHTML = ''; return; }
-  const d = (s) => new Date(`${s}T12:00:00Z`).toLocaleDateString(fmtLocale(), { day: 'numeric', month: 'numeric' });
+  const d = (s) => new Date(`${s}T12:00:00Z`).toLocaleDateString(fmtLocale(), { day: 'numeric', month: 'numeric', timeZone: 'UTC' });
   box.innerHTML = `<div class="card warn"><div class="k">${t('app.gapsTitle')}</div><ul>${list.map(g => `<li>${t('app.gapsLine', { op: `<b>${esc(g.op)}</b>`, since: esc(d(g.since)), pct: fmt(Math.round(g.share * 100)), n: fmt(g.munis) })}</li>`).join('')}</ul><div class="foot">${t('app.gapsFoot')}</div></div>`;
 }
 // ---------- Datenvertrauen: Sammler-Monitor, Datenqualität, Lizenzen ----------
@@ -145,7 +145,7 @@ export async function renderMonitor() {
   for (const v of [lo, hi]) g += `<line class="grid" x1="${P.l}" x2="${W - P.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>${med != null && Math.abs(y(v) - y(med)) < 12 ? '' : `<text x="${P.l - 6}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${fmt(v * 100)} %</text>`}`;
   // Tagesmarken: Wochentag nur, wenn ein Tag ≥ 90 px breit ist; unter 48 px nur jeder zweite Tag
   const dayPx = plotW / Math.max(1, span / 86400e3), dayOpt = dayPx >= 90 ? { weekday: 'short', day: '2-digit', month: '2-digit' } : { day: '2-digit', month: '2-digit' };
-  if (span > 30 * 3600e3) { const d = new Date(t0); d.setHours(24, 0, 0, 0); let k = 0; for (let tq = +d; tq < t1; tq += 86400e3, k++) { const lab = new Date(tq).toLocaleDateString(fmtLocale(), dayOpt); g += `<line class="grid" x1="${x(tq).toFixed(1)}" x2="${x(tq).toFixed(1)}" y1="${P.t}" y2="${H - P.b}"/>${(dayPx >= 48 || !(k % 2)) && x(tq) + 4 + lab.length * 6.8 <= W ? `<text x="${(x(tq) + 4).toFixed(1)}" y="${H - 8}">${lab}</text>` : ''}`; } }
+  if (span > 30 * 3600e3) { let k = -1; for (let tq = Math.ceil(t0 / 900e3) * 900e3; tq < t1; tq += 900e3) { if (dayOf(tq, ZONE) === dayOf(tq - 900e3, ZONE)) continue; k++; const lab = dateTimeText(tq, /** @type {any} */ (dayOpt)); g += `<line class="grid" x1="${x(tq).toFixed(1)}" x2="${x(tq).toFixed(1)}" y1="${P.t}" y2="${H - P.b}"/>${(dayPx >= 48 || !(k % 2)) && x(tq) + 4 + lab.length * 6.8 <= W ? `<text x="${(x(tq) + 4).toFixed(1)}" y="${H - 8}">${lab}</text>` : ''}`; } }
   else { const fit = Math.max(1, Math.floor(plotW / 56)), step = [1, 2, 3, 4, 6, 12].find(s => span / (s * 3600e3) <= fit) || 12; for (let tq = Math.ceil(t0 / 3600e3) * 3600e3; tq < t1; tq += 3600e3) { if (hourOf(tq) % step) continue; g += `<text x="${x(tq).toFixed(1)}" y="${H - 8}" text-anchor="middle">${timeText(tq)}</text>`; } }
   for (const [a, b, open] of gaps) g += `<rect class="gap" x="${x(a).toFixed(1)}" y="${P.t}" width="${Math.max(2, x(b) - x(a)).toFixed(1)}" height="${H - P.t - P.b}"/>`;
   if (med != null) g += `<line class="mon-med" x1="${P.l}" x2="${W - P.r}" y1="${y(med).toFixed(1)}" y2="${y(med).toFixed(1)}"/><text class="mon-med-t" x="${P.l - 6}" y="${(y(med) + 3).toFixed(1)}" text-anchor="end">${fmt(med * 100)} %</text>`;
@@ -162,8 +162,7 @@ export async function renderMonitor() {
   const mon = chartSpec({ n: buckets.length, x: (i) => xc(buckets[i]), top: P.t, bottom: H - P.b, head: (i) => `${dt(buckets[i].s)}–${timeText(buckets[i].s + BMS)}`, label: t('app.collectorRunsOfLast7Days'), colHead: t('ct.timeCol'),
     cols: [t('ct.runs'), t('ct.median'), t('ct.lowest')], cell: (i, k) => [fmt(buckets[i].runs.length), pct(buckets[i].med), pct(buckets[i].min)][k],
     rows: (i) => { const b = buckets[i], gp = gapAt(b); return [{ label: t('ct.runs'), value: fmt(b.runs.length) }, { label: t('ct.median'), value: pct(b.med) }, { label: t('ct.lowest'), value: pct(b.min) }, ...(b.low ? [{ label: t('ct.lowestRun'), value: runTip(b.low).replace(/<[^>]+>/g, '') }] : []), ...(gp ? [{ label: t('ct.gap'), value: t('app.gapToWithoutRun', { a: dt(gp[0]), v1: gp[2] ? t('app.now') : dt(gp[1]), v2: durText(gp[1] - gp[0]) }) }] : [])]; } });
-  const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
-  const today = runs.filter(r => r[ix.at] >= +midnight).length;
+  const dayNow = dayOf(Date.now(), ZONE), today = runs.filter(r => dayOf(r[ix.at], ZONE) === dayNow).length; // „heute“ in der Zeitzone des Gebiets
   const trig = {}; for (const r of runs) { const k = r[ix.ausloeser] || t('app.unknown'); trig[k] = (trig[k] || 0) + 1; }
   const trigTxt = Object.entries(trig).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${fmt(n)} ${esc(TRIGGER[k] || k)}`).join(', ');
   const closed = gaps.filter(gp => !gp[2]); const longest = closed.length ? Math.max(...closed.map(([a, b]) => b - a)) : 0;
@@ -172,7 +171,7 @@ export async function renderMonitor() {
   const hh = dataHealth(), avgMin = runs.length > 1 ? (last[ix.at] - runs[0][ix.at]) / (runs.length - 1) / 60e3 : null, daysN = Math.max(1, Math.round((last[ix.at] - runs[0][ix.at]) / 86400e3));
   const longestAll = Math.max(longest, ...gaps.filter(gp => gp[2]).map(([a, b]) => b - a));
   setAnswer($('#sources-answer'), { id: 'sources',
-    sentence: t('ans.sources', { ago: DEMO ? esc(new Date(last[ix.at]).toLocaleDateString(fmtLocale())) : esc(t('app.ago2', { lastAge: ageText(lastAge) })), a: `<strong>${fmt(hh.usable)}</strong>`, b: fmt(hh.counted) }),
+    sentence: t('ans.sources', { ago: DEMO ? esc(new Date(last[ix.at]).toLocaleDateString(fmtLocale(), { timeZone: ZONE })) : esc(t('app.ago2', { lastAge: ageText(lastAge) })), a: `<strong>${fmt(hh.usable)}</strong>`, b: fmt(hh.counted) }),
     kpis: [
       { label: t('app.lastRun'), value: timeText(last[ix.at]), cmp: last[ix.dauer_ms] == null ? t('ans.noDuration') : t('ans.kRunDur', { s: fmt(last[ix.dauer_ms] / 1000, 1) }), tone: !DEMO && lastAge > GAP ? 'warn' : 'ok' },
       { label: t('ans.kRunsToday'), value: fmt(today), n: today, cmp: t('ans.kRunsTodayCmp', { n: fmt(runs.length), d: fmt(daysN), avg: avgMin == null ? '–' : fmt(avgMin, 1) }) },

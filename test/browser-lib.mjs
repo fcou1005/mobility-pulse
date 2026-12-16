@@ -5,10 +5,10 @@
  * @param {import('playwright').Browser} browser
  * @param {{ port: number, fx: { at: number }, scope: string, viewport: { width: number, height: number }, lang?: string|null,
  *   blocked?: Map<string, number>, bypassCSP?: boolean, hash?: string, onConsole?: (text: string, cur: string) => void,
- *   patch?: Record<string, (doc: any) => any>, missing?: string[], firstVisit?: boolean, query?: string, touch?: boolean }} o  touch: Finger-Bedienung (pointer: coarse); firstVisit: Erstbesuch-Karte zeigen (sonst als gesehen markiert); query: weitere URL-Parameter  patch: Fixture-Datei (Pfad unter /d/) → Änderung am JSON vor der Auslieferung; missing: Dateien mit 404
+ *   patch?: Record<string, (doc: any) => any>, missing?: string[], firstVisit?: boolean, query?: string, touch?: boolean, tz?: string }} o  touch: Finger-Bedienung (pointer: coarse); firstVisit: Erstbesuch-Karte zeigen (sonst als gesehen markiert); query: weitere URL-Parameter  patch: Fixture-Datei (Pfad unter /d/) → Änderung am JSON vor der Auslieferung; missing: Dateien mit 404
  */
-export async function openFixturePage(browser, { port, fx, scope, viewport, lang = null, blocked = new Map(), bypassCSP = false, hash = 'live', onConsole = null, patch = null, missing = [], firstVisit = false, query = '', touch = false }) {
-  const context = await browser.newContext({ viewport, locale: 'de-DE', timezoneId: 'Europe/Berlin', bypassCSP, ...(touch ? { hasTouch: true, isMobile: true } : {}) }); // touch: Finger-Bedienung (pointer: coarse)
+export async function openFixturePage(browser, { port, fx, scope, viewport, lang = null, blocked = new Map(), bypassCSP = false, hash = 'live', onConsole = null, patch = null, missing = [], firstVisit = false, query = '', touch = false, tz = 'Europe/Berlin' }) {
+  const context = await browser.newContext({ viewport, locale: 'de-DE', timezoneId: tz, bypassCSP, ...(touch ? { hasTouch: true, isMobile: true } : {}) }); // touch: Finger-Bedienung (pointer: coarse)
   const page = await context.newPage();
   if (!firstVisit) await context.addInitScript(() => { try { localStorage.setItem('mp-first-done', '1'); } catch { /* ohne Speicher */ } }); // S4.8: Erstbesuch-Karte nur im eigenen Test
   await page.clock.install({ time: fx.at + 2 * 60e3 });

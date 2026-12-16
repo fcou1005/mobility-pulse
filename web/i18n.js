@@ -54,8 +54,15 @@ export function t(key, vars) {
   }
   if (s.includes('{CELL')) s = s.replace(/\{(CELL\w*)\}/g, (m, k) => FIXED[k] ?? m);
   if (LAND !== 'DE' && /Deutschland|Germany|Bundesl|federal state/.test(s)) s = landText(s);
-  return vars ? s.replace(/\{([\w$]+)(?:\|([^{}]*))?\}/g, (m, k, forms) => (k in vars ? (forms == null ? String(vars[k]) : countForm(String(vars[k]), forms)) : m)) : s;
+  const out = vars ? s.replace(/\{([\w$]+)(?:\|([^{}]*))?\}/g, (m, k, forms) => (k in vars ? (forms == null ? String(vars[k]) : countForm(String(vars[k]), forms)) : m)) : s;
+  return cur === 'de' && LAND_IN[LAND] && out.includes(LAND_IN[LAND][0]) ? out.replace(LAND_IN[LAND][3], (m, a = '', b = '') => `${m[0] === 'I' ? LAND_IN[LAND][1][0].toUpperCase() + LAND_IN[LAND][1].slice(1) : LAND_IN[LAND][1]} ${a}${LAND_IN[LAND][2]}${b}`) : out;
 }
+// Länder mit Artikel (17.12.2026): „in den Niederlanden“, „in der Schweiz“, „im Vereinigten Königreich“ statt „in Niederlande“ – der Name kommt
+// als Variable ({place}) oder aus „Deutschland“ im Text, auch fett (<b>, <strong>). [Name, Vorwort, Ortsform, Muster]
+const landIn = (/** @type {string} */ n, /** @type {string} */ prep, /** @type {string} */ loc) => [n, prep, loc, new RegExp(`\\b[Ii]n (<(?:b|strong)>)?${n}(</(?:b|strong)>)?(?![\\wäöüß-])`, 'g')];
+/** @type {Record<string, any[]>} */
+const LAND_IN = { NL: landIn('Niederlande', 'in den', 'Niederlanden'), CH: landIn('Schweiz', 'in der', 'Schweiz'), GB: landIn('Vereinigtes Königreich', 'im', 'Vereinigten Königreich'),
+  TR: landIn('Türkei', 'in der', 'Türkei'), SK: landIn('Slowakei', 'in der', 'Slowakei'), UA: landIn('Ukraine', 'in der', 'Ukraine') };
 // AH-1: Zahl mit passendem Wort – {n|# Tour|# Touren} (eins, mehr) oder {n|keine Tour|# Tour|# Touren} (null, eins, mehr); # steht für den
 // Wert (auch mit HTML wie <strong>1</strong>), ohne # nur der Text. Der Wert zählt ohne Tags und Tausenderpunkte; nicht lesbar = Mehrzahl.
 function countForm(v, forms) {

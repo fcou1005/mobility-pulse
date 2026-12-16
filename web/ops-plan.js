@@ -222,8 +222,8 @@ function extNote(p) {
 }
 export function planStatus(p) {
   const osm = p.osm, loading = $('#ops-osm').checked && !osm && S.osm[p.ags]?.state === 'loading';
-  const osmNote = !$('#ops-osm').checked ? '' : osm ? `, ${t('ops.surroundingsOsm', { v0: osm.from === 'Sammler' ? t('ops.osmFromCollector', { v0: new Date(osm.at).toLocaleDateString(fmtLocale()) }) : X.esc(osm.from) })}` : loading ? `, ${t('ops.publicTransportAndParking')}` : '';
-  return t('ops.computedInFleetOfDemandFrom', { hhmm: p.hhmm, op: X.esc(p.op), muniName: X.esc(X.muniName(p.ags)), v3: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short' }), days: p.model.days, v5: p.model.days === 1 ? t('ops.day') : t('ops.days'), hours: X.fmt(p.model.hours, 1), v7: p.bandNote ? `, ${p.bandNote}` : '', osmNote }) + extNote(p);
+  const osmNote = !$('#ops-osm').checked ? '' : osm ? `, ${t('ops.surroundingsOsm', { v0: osm.from === 'Sammler' ? t('ops.osmFromCollector', { v0: new Date(osm.at).toLocaleDateString(fmtLocale(), { timeZone: ZONE }) }) : X.esc(osm.from) })}` : loading ? `, ${t('ops.publicTransportAndParking')}` : '';
+  return t('ops.computedInFleetOfDemandFrom', { hhmm: p.hhmm, op: X.esc(p.op), muniName: X.esc(X.muniName(p.ags)), v3: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }), days: p.model.days, v5: p.model.days === 1 ? t('ops.day') : t('ops.days'), hours: X.fmt(p.model.hours, 1), v7: p.bandNote ? `, ${p.bandNote}` : '', osmNote }) + extNote(p);
 }
 /** Nach der Overpass-Antwort: nur Spots (ÖPNV, Abstellflächen) und das davon abhängige Umsetzen neu rechnen.
  *  Akkutausch, Werkstatt und Stationsausgleich hängen nicht von Spots ab und behalten Reihenfolge und Straßenrouting. */
@@ -335,7 +335,7 @@ function groupSvg(kind, color, size, css = 'display:inline-block;vertical-align:
   const shape = kind === 'deploy' ? '12,1.5 22.5,12 12,22.5 1.5,12' : '6.5,2.5 17.5,2.5 23,12 17.5,21.5 6.5,21.5 1,12';
   return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" style="${css}overflow:visible"><polygon points="${shape}" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"${kind === 'collect' ? ' stroke-dasharray="4 3"' : ''}/></svg>`;
 }
-export const WHEN = { format: (ms) => dateFmt({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(ms) }, DAYMON = { format: (ms) => dateFmt({ day: '2-digit', month: '2-digit' }).format(ms) };
+export const WHEN = { format: (ms) => dateFmt({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(ms) }, DAYMON = { format: (ms) => dateFmt({ day: '2-digit', month: '2-digit', timeZone: ZONE }).format(ms) };
 export const whenText = (ms) => WHEN.format(ms); // feste Formatierer statt toLocaleString je Tabellenzeile
 export const avgText = (x) => X.fmt(x, Number.isInteger(x) ? 0 : 1);
 export const typesText = (tq) => Object.entries(tq || {}).sort((a, b) => b[1] - a[1]).map(([k]) => X.TYPE[k] || k).join(', ');

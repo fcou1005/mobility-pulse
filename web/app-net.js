@@ -57,7 +57,7 @@ export function retryHtml() {
   const at = state.retryAt;
   if (at == null || DEMO) return online() ? '' : ` ${t('net.retryOnline')}`;
   if (at < 0) return ` ${t('net.retrying')}`;
-  return ` ${t('net.retryAt', { at: new Date(at).toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit', second: '2-digit' }) })} <button type="button" class="note-act" data-act="net-retry">${t('net.retryNow')}</button>`;
+  return ` ${t('net.retryAt', { at: new Date(at).toLocaleTimeString(fmtLocale(), { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: ZONE }) })} <button type="button" class="note-act" data-act="net-retry">${t('net.retryNow')}</button>`;
 }
 
 /** Service Worker der Startseite anmelden: nicht im Demo-Stand, nicht eingebettet, in Browser-Tests nur mit ?sw=1 (eigene Prüfung) */
