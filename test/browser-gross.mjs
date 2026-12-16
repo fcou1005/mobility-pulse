@@ -5,7 +5,7 @@
 import { openFixturePage } from './browser-lib.mjs';
 
 const WIDE = ['live', 'stadt', 'oepnv', 'signals', 'ops', 'spots', 'zonen', 'prognose-spots', 'vergleich', 'laender', 'bericht', 'auflagen', 'sources', 'usage', 'staedte', 'prognose-basis'];
-const NARROW = ['live', 'stadt', 'ops', 'zonen', 'bericht', 'auflagen'];
+const NARROW = ['live', 'stadt', 'ops', 'zonen', 'bericht', 'auflagen', 'sources', 'usage'];
 
 /** @param {import('playwright').Page} page @param {(v: string) => void} setCur @param {string} v */
 async function open(page, setCur, v) {
@@ -31,7 +31,10 @@ export async function bigTextChecks(browser, port, fx, fail) {
           const bad = [['enterkeyhint', 'search'], ['autocapitalize', 'off'], ['autocorrect', 'off'], ['spellcheck', 'false']].filter(([k, val]) => i.getAttribute(k) !== val).map(([k]) => k);
           if (bad.length) miss.push(`${i.id || 'Suche'} ohne ${bad.join('/')}`);
         }
-        return { dw, who, miss };
+        // ragt etwas über den rechten Rand, ohne die Seite zu verbreitern (abgeschnitten)? Tabellen, Karten und Leisten scrollen absichtlich
+        const cut = [...document.querySelectorAll(`#view-${x} *`)].filter(e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.right > W + 1 && !e.closest('.tbl, .leaflet-container, .seg, .toc, pre, [data-scrollx], .rp-weekwrap'); });
+        if (cut.length && !who) { const e = cut.find(c => !cut.includes(/** @type {Element} */ (c.parentElement))) || cut[0]; who = `abgeschnitten: ${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? `.${e.className.split(' ')[0]}` : ''} „${(e.textContent || '').trim().slice(0, 30)}“`; }
+        return { dw: cut.length ? Math.max(dw, W + 1) : dw, who, miss };
       }, /** @type {[string, number]} */ ([v, w]));
       if (r.dw > w) wide.push(`${v} ${r.dw} px (${r.who})`);
       if (w === 260 && r.miss.length) keys.push(`${v}: ${r.miss.slice(0, 4).join(', ')}`);

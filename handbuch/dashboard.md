@@ -238,12 +238,14 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     darf dann breiter werden, sonst zoomt Safari heraus. Raster nehmen `minmax(min(…px,100%),1fr)`, Knöpfe brechen am Handy um
     (außer Inhaltsleiste und Tabellenköpfe), Umschalter-Gruppen und Auswahlzeilen brechen in die nächste Zeile, Kennzahlen der Antwort
     stehen ab etwa 115 % Schrift untereinander, Kacheln ab 200 % einspaltig. Häkchen-Beschriftungen laufen in der zweiten Zeile neben
-    dem Kästchen weiter.
+    dem Kästchen weiter. Lange Wörter brechen (am Handy mit Silbentrennung), Auswahllisten und Abzeichen werden nie breiter als ihr
+    Platz, im Bericht-Steckbrief steht der Begriff ab etwa 115 % über dem Wert, Balkenzeilen zeigen ab 200 % den Balken unter Name
+    und Wert.
   - `keyboards()` in `web/app-tidy.js`: Zahlenfelder ohne `inputmode` bekommen das Ziffernfeld (`decimal`, wenn der Schritt
     Nachkommastellen hat; Felder mit negativem Minimum behalten die volle Tastatur). Suchfelder bekommen die Taste „Suchen“, keine
     Großschreibung, keine Autokorrektur; „Suchen“ schließt bei Fingerbedienung die Tastatur.
-  - `test/browser-gross.mjs` (in `node test/browser.mjs`, einzeln `VIEWS=gross`) prüft 16 Ansichten bei 260 px, 6 bei 195 px und die
-    Felder.
+  - `test/browser-gross.mjs` (in `node test/browser.mjs`, einzeln `VIEWS=gross`) prüft 16 Ansichten bei 260 px und 8 bei 195 px
+    (Seite nicht breiter, nichts über den rechten Rand abgeschnitten; Tabellen, Karten und Leisten scrollen absichtlich) und die Felder.
 
 ## Sprache
 
