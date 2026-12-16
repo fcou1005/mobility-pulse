@@ -24,9 +24,15 @@ export const M = {}, MP = {};
 // Teil nicht ladbar. AG-2: ohne Netz Hinweis und neuer Versuch beim Wiederverbinden (web/app-net.js → retryView); mit Netz einmal still
 // neu versuchen, scheitert auch das, liegen die Teile vermutlich nach einer neuen Version unter anderen Namen: Hinweis mit „Neu laden“
 const FAILV = new Map();
+// Chrome bis Version 15x merkt sich einen gescheiterten dynamischen Import (z. B. offline) und liefert beim nächsten Versuch denselben
+// Fehler, ohne neu zu laden (Safari und neues Chrome laden neu; 16.12.2026, Test „Wieder online“ in Chrome 153). Die Fehlermeldung nennt die
+// Adresse des Teils: der nächste Versuch lädt ihn mit Zusatz ?r= (neue Adresse, dieselben gemeinsamen Teile).
+const FAILURL = new Map();
+const load = (k) => { const u = FAILURL.get(k); return u ? import(`${u}?r=${Date.now().toString(36)}`) : LAZY[k][0](); };
 const viewLabel = (v) => GROUPS_DEF().flatMap(g => g.segs).find(([x]) => x === v)?.[1] || '';
-export const mod = (k) => MP[k] || (MP[k] = Promise.all([LAZY[k][0](), ensureI18n([LAZY[k][1]])]).then(([m]) => { M[k] = m; if (FAILV.delete(k)) clearNotice('chunk'); if (k === 'ops') m.initOps(opsCtx()); return m; })
+export const mod = (k) => MP[k] || (MP[k] = Promise.all([load(k), ensureI18n([LAZY[k][1]])]).then(([m]) => { M[k] = m; FAILURL.delete(k); if (FAILV.delete(k)) clearNotice('chunk'); if (k === 'ops') m.initOps(opsCtx()); return m; })
   .catch((e) => {
+    { const u = /https?:\/\/[^\s'"?#]+\.m?js/.exec(String(e?.message || ''))?.[0]; if (u && new URL(u).origin === location.origin) FAILURL.set(k, u); }
     delete MP[k]; const n = (FAILV.get(k) || 0) + 1; FAILV.set(k, n);
     if (navigator.onLine === false) notice(() => t('net.viewOff', { view: esc(viewLabel(currentView)) }), 'warn', 'chunk');
     else if (n === 1) setTimeout(retryView, 1200);

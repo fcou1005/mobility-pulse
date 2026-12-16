@@ -118,12 +118,11 @@ export async function run(ctx) {
     // Ausfall-Wächter (HEALTH_FILE, z. B. für Healthchecks.io im Workflow): Zeile 1 „ok“ oder „fail“, Zeile 2 Grund. „fail“, wenn weniger als
     // HEALTH.minShare der Quellen aktuell oder verzögert liefern als im Median der letzten 7 Tage (grüner Lauf mit Teilausfall)
     if (process.env.HEALTH_FILE) {
-      const okOf = (r) => (r[3] || 0) + (r[4] || 0), prev = doc.runs.slice(0, -1).map(okOf).sort((a, b) => a - b);
-      const med = prev.length >= 12 ? prev[Math.floor(prev.length / 2)] : null, cur = okOf(doc.runs[doc.runs.length - 1]);
-      // Audit OPS-01: auch die Fahrzeugzahl (8.11.: −29 % Fahrzeuge bei „grünem“ Lauf, weil ein ganzes Verzeichnis fehlte)
-      const vPrev = doc.runs.slice(0, -1).map(r => r[7] || 0).filter(v => v > 0).sort((a, b) => a - b), vMed = vPrev.length >= 12 ? vPrev[Math.floor(vPrev.length / 2)] : null, vCur = doc.runs[doc.runs.length - 1][7] || 0;
-      const failSrc = med != null && cur < HEALTH.minShare * med, failVeh = vMed != null && vCur < HEALTH.minVehShare * vMed, fail = failSrc || failVeh;
-      await writeFile(process.env.HEALTH_FILE, `${fail ? 'fail' : 'ok'}\n${cur} Quellen aktuell/verzögert${med != null ? ` (Median 7 Tage ${med}, Schwelle ${Math.ceil(HEALTH.minShare * med)})` : ''} · ${dv.vehicles.length} Fahrzeuge${vMed != null ? ` (Median ${vMed}, Schwelle ${Math.ceil(HEALTH.minVehShare * vMed)})` : ''}${catalog.catalogFallback?.length ? ` · Verzeichnis nicht erreichbar: ${catalog.catalogFallback.map(x => x.dir).join(', ')}` : ''} · ${((Date.now() - now) / 1000).toFixed(0)} s\n`);
+      // Audit OPS-01: auch die Fahrzeugzahl (8.11.: −29 % Fahrzeuge bei „grünem“ Lauf, weil ein ganzes Verzeichnis fehlte); Portal-Ausfälle
+      // (Manifest des Verzeichnisses weg) zählen bei den Quellen nicht gegen den Sammler (SS.healthCheck)
+      const { fail, cur, med, vMed, portal, excused } = SS.healthCheck(doc.runs, sourceOut, HEALTH);
+      const portalTxt = excused ? ` · Portal ausgefallen, nicht gewertet: ${portal.map(([d, n]) => `${d} ${n} Quellen`).join(', ')}` : '';
+      await writeFile(process.env.HEALTH_FILE, `${fail ? 'fail' : 'ok'}\n${cur} Quellen aktuell/verzögert${med != null ? ` (Median 7 Tage ${med}, Schwelle ${Math.ceil(HEALTH.minShare * med)})` : ''} · ${dv.vehicles.length} Fahrzeuge${vMed != null ? ` (Median ${vMed}, Schwelle ${Math.ceil(HEALTH.minVehShare * vMed)})` : ''}${catalog.catalogFallback?.length ? ` · Verzeichnis nicht erreichbar: ${catalog.catalogFallback.map(x => x.dir).join(', ')}` : ''}${portalTxt} · ${((Date.now() - now) / 1000).toFixed(0)} s\n`);
     }
   }
   // status.json v2 (S3.2): Laufzeit, Zeit je Phase, Budget und Trend aus runs.json; RUNTIME_FILE für den Workflow (Issue „laufzeit“)

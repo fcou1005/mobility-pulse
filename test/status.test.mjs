@@ -22,3 +22,18 @@ assert(doc.schemaVersion === '2.0' && doc.level === 'warn' && JSON.stringify(doc
 const line = SS.runtimeLine(doc).split('\n');
 assert(line[0] === 'alarm' && /6 Läufe 260 s/.test(line[1]) && /abruf 3 s/.test(line[1]), `Zeile für den Workflow: ${line[1]}`);
 assert(SS.runtimeLine(SS.statusDoc({ at: 1, runMs: 100e3, phases: [], runs })).startsWith('ok\nLaufzeit 100 s (ok)'), 'Zeile ohne Alarm: ok und Laufzeit');
+
+// Ausfall-Wächter (healthCheck, 16.12.2026): Portal-Ausfall (Manifest weg) zählt nicht gegen den Sammler, fehlende Fahrzeuge weiter schon
+{
+  const H = { minShare: 0.9, minVehShare: 0.85 }, base = Array.from({ length: 30 }, (_, i) => [i, 1, 0, 270, 5, 0, 0, 120800]);
+  const src = (n) => /** @type {any[]} */ (Array.from({ length: n }, (_, i) => ({ id: `mobidrom_x${i}`, parent: 'mobidrom_nextbike-nrw', directories: ['mobidrom_nrw'], status: 'error', errors: ['Manifest ausgefallen'] })));
+  const own = /** @type {any[]} */ (Array.from({ length: 30 }, (_, i) => ({ id: `q${i}`, status: 'error', errors: ['Timeout'] })));
+  const h1 = SS.healthCheck(base.concat([[99, 1, 0, 242, 4, 0, 0, 120746]]), src(47).concat(own.slice(0, 5)), H);
+  assert(!h1.fail && h1.excused === 47 && JSON.stringify(h1.portal) === '[["mobidrom_nrw",47]]' && h1.med === 275 && h1.cur === 246,
+    `16.12. 05:10: 246 von 275 Quellen, 47 davon wegen Portal-Ausfall, Fahrzeuge normal → ok (${JSON.stringify(h1)})`);
+  const h2 = SS.healthCheck(base.concat([[99, 1, 0, 242, 4, 0, 0, 120746]]), own, H);
+  assert(h2.fail && h2.failSrc && !h2.failVeh && h2.excused === 0, 'gleiche Zahl, aber eigene Fehler (Zeitüberschreitung) → fail');
+  const h3 = SS.healthCheck(base.concat([[99, 1, 0, 242, 4, 0, 0, 90000]]), src(47), H);
+  assert(h3.fail && !h3.failSrc && h3.failVeh, 'Portal-Ausfall mit fehlenden Fahrzeugen (unter 85 %) → fail über die Fahrzeugzahl');
+  assert(!SS.healthCheck(base.slice(0, 5).concat([[99, 1, 0, 10, 0, 0, 0, 10]]), [], H).fail, 'unter 12 Vergleichsläufen kein Urteil');
+}

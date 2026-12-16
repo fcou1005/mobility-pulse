@@ -23,6 +23,12 @@ unter dem Konto, das die Datei zuletzt geändert hat. Vorlagen liegen in `script
 
 Sammler-Läufe von Hand nur über Actions → Sammler → Run workflow.
 
+Ausfall-Wächter (Schritt „Ausfall melden“, Urteil `healthCheck` in `lib/pulse-status.js`): Ein Lauf wird rot und legt ein Issue
+„ausfall“ an, wenn weniger als 90 % der üblichen Quellen liefern oder weniger als 85 % der üblichen Fahrzeuge da sind. Quellen, deren
+Verzeichnis-Manifest im Lauf ausfiel (Fehler „Manifest ausgefallen“, z. B. MOBIDROM NRW), zählen bei den Quellen nicht mit: der Ausfall
+liegt beim Portal. Die Grundzeile nennt sie („Portal ausgefallen, nicht gewertet“); fehlen dadurch Fahrzeuge, schlägt die Fahrzeug-Schwelle
+an (16.12.2026: ein wackelndes NRW-Portal färbte vorher jeden zweiten Lauf rot).
+
 ## Lokal
 
 ```sh
