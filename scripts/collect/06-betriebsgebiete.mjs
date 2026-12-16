@@ -8,6 +8,7 @@ import * as T from '../../lib/pulse-track.js';
 import * as E from '../../lib/pulse-econ.js';
 import * as V from '../../lib/pulse-coverage.js';
 import * as SV from '../../lib/pulse-schema.js';
+import { LAND } from '../../lib/pulse-zone.js';
 
 export async function run(ctx) {
   const { DATA, catalog, chargeThreshold, ds, dupOf, dv, fetchJson, groups, groupsOut, log, mirrorInfo, muniOut, munis, now, rangeOnlyOps, rangeThreshold, sourceOut } = ctx;
@@ -25,7 +26,9 @@ export async function run(ctx) {
   for (const [k, st] of groups) { const ty = k.split('|')[2]; totals[ty] ??= C.emptyStats(); for (const f of Object.keys(st)) totals[ty][f] = (totals[ty][f] || 0) + st[f]; }
   // Datenlücken (bekannte Betreiber ohne öffentliche Daten) prüfen
   const gaps = [];
-  for (const gap of catalog.known_gaps || []) {
+  // 17.12.2026: Die Liste (data/sources-manual.json) beschreibt Deutschland; in den Länder-Läufen stand sie mit in latest.json, die Seite zeigte
+  // für Frankreich, die Niederlande usw. „13 Datenlücken“ (Dott Tübingen, Ryde Köln …).
+  for (const gap of LAND === 'DE' ? catalog.known_gaps || [] : []) {
     const r = gap.probe_url ? await fetchJson(gap.probe_url) : null;
     gaps.push({ ...gap, probeStatus: r?.status ?? null, probeOk: !!r?.ok, checkedAt: now });
   }

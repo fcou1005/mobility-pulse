@@ -227,5 +227,10 @@ assert(L.OEPNV_LAND.NO?.headers?.['ET-Client-Name'] && L.OEPNV_LAND.NL?.rt && !(
   assert(hourOf(a, 'Europe/Berlin') === 9 && hourOf(b, 'Europe/Berlin') === 22 && dayOf(a, 'Europe/Berlin') === '2026-12-15' && dayOf(b, 'Europe/Berlin') === '2026-12-16'
     && hourOf(db, 'Asia/Tokyo') === 6 && dayOf(db, 'Asia/Tokyo') === '2026-12-17', 'Zeitzone: Text und Date nicht unter NaN gemerkt');
 }
+// 17.12.2026: bekannte Datenlücken (data/sources-manual.json) beschreiben Deutschland und gehören nicht in die Länder-Datenstände
+{
+  const src = (await import('node:fs')).readFileSync(new URL('../scripts/collect/06-betriebsgebiete.mjs', import.meta.url), 'utf8');
+  assert(/LAND === 'DE' \? catalog\.known_gaps/.test(src), 'Datenlücken-Liste nur im deutschen Lauf (sonst „13 Datenlücken“ in jedem Land)');
+}
 console.log(`${bad ? '✗' : '✓'} land: ${ok} ok, ${bad} fehlgeschlagen`);
 if (bad) process.exitCode = 1;
