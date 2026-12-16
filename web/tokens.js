@@ -27,20 +27,25 @@ export const ZONE = Object.freeze({ slow: { light: '#7c3aed', dark: '#c084fc' } 
 // Touren der Disposition: Linienstil trägt die Art (S4.7), Farbe zusätzlich
 export const RUN = Object.freeze({
   rebalance: { light: '#2563eb', dark: '#60a5fa' }, swap: { light: '#047857', dark: '#34d399' },
-  workshop: { light: '#c93c3c', dark: '#ef6b6b' }, station: { light: '#b45309', dark: '#f59e0b' },
+  workshop: { light: '#c93c3c', dark: '#ef6b6b' }, station: { light: '#c08a00', dark: '#f59e0b' }, // AM: Station hell vorher #b45309 (ΔE 7,5 zu Werkstatt)
 });
 export const IDLE = Object.freeze({ light: '#7c3aed', dark: '#c084fc' }); // lange Standzeit
 // Prognose: Modelle (Reihen ohne Anbieter) und Trefferbilanz
 export const MODEL = Object.freeze({ chronos: '#14b8a6', blend: '#f59e0b', hybrid: '#8b5cf6', ens: '#e11d48' }); // ens: Kombination aller Modelle (21.11.2026)
 export const HIT = Object.freeze({ miss: '#e3703d', ok: '#2fa36b', over: '#4f8fe0', none: '#8a949e' });
-// ÖPNV-Karte (17.11.2026): Ausfälle eigene Farbe neben „verspätet“ (HIT.miss), dazu eigene Form (×, gestrichelt) – nie Farbe allein
-export const PT_CANCEL = Object.freeze({ light: '#b3245e', dark: '#f0609a' });
+// ÖPNV-Karte (17.11.2026): Ausfälle eigene Farbe neben „verspätet“, dazu eigene Form (×, gestrichelt) – nie Farbe allein.
+// Runde AM (16.12.2026): Verspätung pünktlich → 2–5 Min. → ab 5 Min. und Ausfall bei Farbsehschwäche unterscheidbar (vorher Grün, Gelb, Orange:
+// bei Rot-Grün-Schwäche fast gleich, ΔE 3,7). Alle Paare geprüft (test/palette.test.mjs): hell CVD ΔE ≥ 13, dunkel ≥ 7 zwischen 2–5 und ab
+// 5 Min. – dafür steht die Verspätung als „+7“ im Fahrzeug-Schild.
+export const PT_CANCEL = Object.freeze({ light: '#8b3fd9', dark: '#9f7aea' });
+export const DELAY = Object.freeze({
+  ok: Object.freeze({ light: '#1d7a8c', dark: '#2aa3bd' }), late2: Object.freeze({ light: '#c08a00', dark: '#c4911a' }),
+  late5: Object.freeze({ light: '#b3261e', dark: '#e5484d' }), none: Object.freeze({ light: '#8a949e', dark: '#6b7480' }), // ohne Echtzeit
+});
 // Druck (Bericht): helle Werte wie @media print in index.html
 export const PRINT = Object.freeze({ accent: '#0f766e', panel: '#ffffff' });
-// Zonen-Beobachtung: Reihen je Zone (kleine Vielfache, höchstens sechs)
 // Zeitraffer-GIF (F33, web/map-zeitraffer.js): feste Druckfarben, fünf Stufen Bestand von hell nach PRINT.accent, Schrift, Rahmen
 export const TIMELAPSE = Object.freeze({ ramp: ['#d7efec', '#a6dcd4', '#62bdb0', '#26968a', '#0f766e'], ink: '#1f2933', muted: '#5b6573', line: '#d5dbe1', bg: '#ffffff' });
-export const ZONE_SERIES = Object.freeze(['#0f766e', '#c2410c', '#6d28d9', '#a16207', '#be185d', '#1d4ed8']);
 
 // Runde AI: eine MediaQueryList je Abfrage (matches bleibt aktuell); matchMedia() je Aufruf kostete beim Start 90 ms (Farben je Marke, CPU ×4)
 const MQ = new Map();
@@ -50,6 +55,8 @@ const dark = isDark;
 const mode = () => (dark() ? 'dark' : 'light');
 /** Farbe für Ausfälle auf der ÖPNV-Karte */
 export const ptCancelColor = () => PT_CANCEL[mode()];
+/** Farbe nach Verspätung in Sekunden (null = ohne Echtzeit) */
+export const delayColor = (/** @type {number | null} */ d) => (d == null ? DELAY.none[mode()] : (d >= 300 ? DELAY.late5 : d >= 120 ? DELAY.late2 : DELAY.ok)[mode()]);
 /** Farbe eines Anbieters: fester Platz oder Grau („Weitere“) */
 export const slotColor = (op) => (Object.hasOwn(OP_SLOT, op) ? MP7[mode()][OP_SLOT[op]] : MORE[mode()]);
 /** i-te Reihe ohne Anbieter: Plätze der Reihe nach, ab dem achten Grau */

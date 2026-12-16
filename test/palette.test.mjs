@@ -2,7 +2,7 @@
 // Hex-Werte stehen nur in web/tokens.js. Abstand = OKLab-Distanz × 100; Farbsehschwäche nach Machado, Oliveira & Fernandes (2009),
 // Schweregrad 1,0 (Protanopie, Deuteranopie), Nachbarpaare der festen Reihenfolge.
 import { readFileSync, readdirSync } from 'node:fs';
-import { MP7, MORE, SURFACE } from '../web/tokens.js';
+import { MP7, MORE, SURFACE, DELAY, PT_CANCEL, RUN } from '../web/tokens.js';
 
 let ok = 0, bad = 0;
 const check = (c, m) => { if (c) { ok++; console.log(`ok: ${m}`); } else { bad++; console.log(`FEHLER ${m}`); } };
@@ -33,6 +33,19 @@ for (const mode of ['light', 'dark']) {
   const lmin = Math.min(...p.map(c => oklab(sim(c))[0])), lmax = Math.max(...p.map(c => oklab(sim(c))[0]));
   check(lmax - lmin < 0.3, `${mode}: Helligkeit im Band (OKLab L ${lmin.toFixed(2)}–${lmax.toFixed(2)})`);
   check(Math.min(...p.map(c => dE(c, MORE[mode]))) >= 10, `${mode}: „Weitere“ (${MORE[mode]}) unterscheidbar von allen sieben`);
+}
+// Runde AM (16.12.2026): Verspätungsstufen der ÖPNV-Karte und Ausfall, alle Paare (auf der Karte kann jedes neben jedem stehen). Hell CVD ≥ 8;
+// dunkel ist ≥ 6 die Untergrenze, erlaubt nur mit zweiter Kennung (Schild zeigt „+7“, Ausfall × und gestrichelt). Normalsicht überall ≥ 15.
+const pairsMin = (list, k) => { let m = Infinity; for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) m = Math.min(m, ...(k ? k.map(x => dE(list[i], list[j], x)) : [dE(list[i], list[j])])); return m; };
+for (const mode of ['light', 'dark']) {
+  const d = [DELAY.ok[mode], DELAY.late2[mode], DELAY.late5[mode], PT_CANCEL[mode]];
+  const cvd = pairsMin(d, ['protan', 'deutan']), nv = pairsMin(d), floor = mode === 'light' ? 8 : 6;
+  check(cvd >= floor, `${mode}: Verspätung und Ausfall bei Farbsehschwäche ΔE ≥ ${floor}, alle Paare (kleinster ${cvd.toFixed(1)})`);
+  check(nv >= 15, `${mode}: Verspätung und Ausfall Normalsicht ΔE ≥ 15 (kleinster ${nv.toFixed(1)})`);
+  check(Math.min(...d.map(c => contrast(c, SURFACE[mode]))) >= 3, `${mode}: Verspätung und Ausfall Kontrast ≥ 3:1 gegen ${SURFACE[mode]}`);
+  check(Math.min(...d.map(c => dE(c, DELAY.none[mode]))) >= 10, `${mode}: „ohne Echtzeit“ (${DELAY.none[mode]}) unterscheidbar`);
+  const runs = Object.values(RUN).map(r => r[mode]);
+  check(pairsMin(runs) >= 15 && pairsMin(runs, ['protan', 'deutan']) >= 6, `${mode}: Tourenarten Normalsicht ≥ 15, Farbsehschwäche ≥ 6 (Linienstil trägt die Art) – ${pairsMin(runs).toFixed(1)} / ${pairsMin(runs, ['protan', 'deutan']).toFixed(1)}`);
 }
 // Hex-Werte nur in web/tokens.js (Themen-Variablen in index.html bleiben dort)
 const web = new URL('../web/', import.meta.url);

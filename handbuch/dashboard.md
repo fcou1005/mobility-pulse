@@ -246,6 +246,14 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     Großschreibung, keine Autokorrektur; „Suchen“ schließt bei Fingerbedienung die Tastatur.
   - `test/browser-gross.mjs` (in `node test/browser.mjs`, einzeln `VIEWS=gross`) prüft 16 Ansichten bei 260 px und 9 bei 195 px
     (Seite nicht breiter, nichts über den rechten Rand abgeschnitten; Tabellen, Karten und Leisten scrollen absichtlich) und die Felder.
+- **Farben bei Farbsehschwäche, 16.12.2026 (Runde AM):** alle Paletten mit dem Prüfskript gemessen (Rot-Grün-Schwäche, Normalsicht,
+  Kontrast). Wo Farbe allein eine Aussage trug, steht jetzt eine zweite Kennung daneben:
+  - ÖPNV-Karte: neue Verspätungsfarben (`DELAY`), Ausfall Violett statt Magenta, Verspätung als Zahl im Schild ([ÖPNV](oepnv.md)).
+  - Lückenfüller und Spot-Prognose: „passt“ bzw. „meist Sharing da“ als Ring, „fehlt“ bzw. „meist keins“ gefüllt.
+  - Anschluss-Ampel: ✓, ! und ✕ statt eines farbigen Punkts.
+  - Touren: Station hell Gelb statt Braun (zu nah an Werkstatt-Rot, auch bei Normalsicht).
+  - Zonen-Beobachtung im Bericht: Plätze von MP-7 statt einer eigenen Reihe (Blau und Violett bei Rot-Grün-Schwäche gleich), nicht mehr zyklisch.
+  - `test/palette.test.mjs` prüft Verspätung, Ausfall und Tourenarten (alle Paare), `test/browser.mjs` die Zahl im Schild.
 
 ## Sprache
 

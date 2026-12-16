@@ -388,6 +388,10 @@ try {
   if (!ONLY || ONLY.includes('oepnv')) {
     const { page, errs, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1280, height: 900 }, hash: 'oepnv' });
     const veh = await page.waitForSelector('.pt-veh', { timeout: 30000 }).then(() => true, () => false);
+    // Runde AM: Verspätung ab 2 Min. steht im Schild („+7“), nicht nur als Farbe des Rahmens
+    const dl = await page.evaluate(() => [...document.querySelectorAll('.pt-veh .pt-dl')].map(e => e.textContent));
+    if (!dl.length || !dl.every(x => /^\+\d+$/.test(x || ''))) fail(`ÖPNV-Schild ohne Verspätung als Zahl: ${JSON.stringify(dl.slice(0, 5))}`);
+    else console.log(`✓ ÖPNV-Schilder zeigen die Verspätung als Zahl (${dl.length}, z. B. ${dl.slice(0, 3).join(', ')})`);
     if (veh) await page.locator('.pt-veh').first().click({ force: true });
     const pop = veh ? await page.waitForFunction(() => document.querySelector('.leaflet-popup-content')?.textContent || null, null, { timeout: 10000 }).then(h => h.jsonValue()).catch(() => null) : null;
     const p = String(pop || '');

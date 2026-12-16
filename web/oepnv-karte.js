@@ -8,7 +8,7 @@
 import * as NZ from './pulse-oepnv-karte.js';
 import * as WG from './pulse-oepnv-wege.js';
 import * as AN from './pulse-oepnv-ankunft.js';
-import { HIT, MODEL, seriesColor, moreColor, ptCancelColor } from './tokens.js';
+import { HIT, DELAY, seriesColor, moreColor, ptCancelColor, delayColor, themed } from './tokens.js';
 import { t, dateFmt } from './i18n.js';
 import { findHtml, bindFind } from './oepnv-tafel.js';
 import { bindMeine } from './oepnv-meine.js';
@@ -23,7 +23,8 @@ const MODE_KEY = { bus: 'pt.artBus', tram: 'pt.artTram', ubahn: 'pt.artUbahn', s
 export const modeTxt = (/** @type {string} */ a) => t(MODE_KEY[/** @type {keyof typeof MODE_KEY} */ (a)] || 'pt.artSonst');
 const MODE_ORDER = ['bus', 'tram', 'ubahn', 'sbahn', 'regio', 'fern', 'bahn', 'sonst'];
 const modeColor = (/** @type {string} */ a) => { const i = MODE_ORDER.indexOf(a); return i >= 0 && i < 6 ? seriesColor(i) : moreColor(); };
-const delayColor = (/** @type {number | null} */ d) => (d == null ? HIT.none : d >= 300 ? HIT.miss : d >= 120 ? MODEL.blend : HIT.ok);
+/** Verspätung im Schild ab 2 Min. („+7“): trägt die Stufe auch ohne Farbe (Runde AM) */
+const delayTag = (/** @type {number | null} */ d) => (d != null && d >= 120 ? `<b class="pt-dl">+${Math.round(d / 60)}</b>` : '');
 /** Fahrt ohne Echtzeit, nach Fahrplan (Format 1.9, achtes Feld) */
 const isPlan = (/** @type {any[]} */ r) => r[7] === 'fahrplan';
 const timeTxt = (/** @type {number} */ ms) => (ms ? dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms)) : '–');
@@ -47,6 +48,7 @@ export const KARTE_CSS = `#pt-prog .fv-bar{display:inline-block;height:.5rem;bac
 .pt-legend i.dash{width:16px;height:0;border-radius:0;border-top:2px dashed var(--x);background:transparent!important}
 .pt-legend b.x{color:var(--x);margin-right:6px}
 .pt-dest{display:none;font-weight:500}
+.pt-dl{margin-left:3px;font-weight:700;color:color-mix(in srgb,var(--c) 70%,var(--fg))}
 .pt-near .pt-dest{display:inline}
 .pt-pop{font-size:.8125rem;line-height:1.4}
 .pt-pop ol{margin:4px 0 0;padding-left:0;list-style:none}
@@ -56,9 +58,9 @@ export const KARTE_CSS = `#pt-prog .fv-bar{display:inline-block;height:.5rem;bac
 .pt-ans li{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .pt-amp{font-weight:600;white-space:nowrap}
 .pt-amp::before{content:'●';margin-right:4px}
-.pt-amp.ok::before{color:var(--ok)}
-.pt-amp.knapp::before{color:var(--warn)}
-.pt-amp.wackelt::before{color:var(--bad)}
+.pt-amp.ok::before{content:'✓';color:var(--ok)}
+.pt-amp.knapp::before{content:'!';color:var(--warn)}
+.pt-amp.wackelt::before{content:'✕';color:var(--bad)}
 .pt-save{border:0;background:none;color:var(--accent);cursor:pointer;font-size:1em;padding:0 2px;min-width:24px;min-height:24px}`;
 
 /** Abschnitte mit Verspätungszuwachs (11.12.2026, ÖPNV-4) als rote Linien; rows = abschnitte.tag bzw. bands[b], leer = entfernen @param {any[][]} rows */
@@ -75,12 +77,13 @@ export function showHot(rows) {
   for (const r of rows) L.circleMarker([r[1], r[2]], { radius: 5 + Math.min(12, r[5] * 60), weight: 2, color: c, fillColor: c, fillOpacity: 0.45 }).bindTooltip(`${r[0]}: ${Math.round(r[5] * 1000) / 10} %`).addTo(M.gaps);
   M.map.fitBounds(/** @type {any} */ (rows.map(r => [r[1], r[2]])), { padding: [30, 30], maxZoom: 15 }); return true;
 }
-/** Lückenfüller (11.12.2026, ÖPNV-9): Haltestellen mit Taktlücke, Farbe nach Sharing in der Lücke (grün ≥ 50 % der Läufe, rot darunter, grau unbeobachtet) @param {any[][]} rows */
+/** Lückenfüller (11.12.2026, ÖPNV-9): Haltestellen mit Taktlücke nach Sharing in der Lücke – meist keins (unter 50 % der Läufe): gefüllter Kreis,
+ * meist da: Ring, unbeobachtet: grau gestrichelt. Seit Runde AM trägt die Form die Aussage, die Farbe (rot/grün) nur zusätzlich. @param {any[][]} rows */
 export function showGaps(rows) {
   if (!M.map || typeof L === 'undefined') return false; M.gaps ||= L.layerGroup().addTo(M.map); M.gaps.clearLayers(); if (!rows?.length) return true;
   const css = (/** @type {string} */ v, /** @type {string} */ fb) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb, seen = new Set();
-  for (const r of rows) { const k = `${r[1]},${r[2]}`; if (seen.has(k)) continue; seen.add(k); const c = r[8] == null ? HIT.none : r[8] >= 0.5 ? css('--ok', HIT.ok) : css('--bad', HIT.miss);
-    L.circleMarker([r[1], r[2]], { radius: 7, weight: 2, color: c, fillColor: c, fillOpacity: 0.5 }).bindTooltip(`${r[0]}: ${String(Math.floor(r[4] / 60)).padStart(2, '0')}:${String(r[4] % 60).padStart(2, '0')}–${String(Math.floor(r[5] / 60) % 24).padStart(2, '0')}:${String(r[5] % 60).padStart(2, '0')}`).addTo(M.gaps); }
+  for (const r of rows) { const k = `${r[1]},${r[2]}`; if (seen.has(k)) continue; seen.add(k); const unk = r[8] == null, has = !unk && r[8] >= 0.5, c = unk ? HIT.none : has ? css('--ok', HIT.ok) : css('--bad', HIT.miss);
+    L.circleMarker([r[1], r[2]], { radius: has ? 6 : 7, weight: has ? 3 : 2, color: c, fillColor: c, fillOpacity: unk ? 0.15 : has ? 0 : 0.75, dashArray: unk ? '3 3' : undefined }).bindTooltip(`${r[0]}: ${String(Math.floor(r[4] / 60)).padStart(2, '0')}:${String(r[4] % 60).padStart(2, '0')}–${String(Math.floor(r[5] / 60) % 24).padStart(2, '0')}:${String(r[5] % 60).padStart(2, '0')}`).addTo(M.gaps); }
   M.map.fitBounds(/** @type {any} */ (rows.map(r => [r[1], r[2]])), { padding: [30, 30], maxZoom: 15 }); return true;
 }
 export function stopTimer() { if (M.timer) { clearInterval(M.timer); M.timer = 0; } }
@@ -93,7 +96,7 @@ export function mapPanel(ctx, name, live, lineRows = []) {
   return `<div class="panel"><div class="panel-head"><div><h2>${t('pt.mapTitle', { name })}</h2><div class="sub">${t('pt.mapSub')}</div></div></div>
     <fieldset class="pt-modes" id="pt-modes"><legend class="small muted">${t('pt.modesLegend')}</legend>${modes.map(a => `<label><input type="checkbox" data-mode="${a}"${M.off.has(a) ? '' : ' checked'}><i style="background:${modeColor(a)}"></i>${modeTxt(a)} (${ctx.fmt(cnt[a])})</label>`).join('')}</fieldset>
     <div class="pt-bar"><label><input type="checkbox" id="pt-paths"${M.showPaths ? ' checked' : ''}> ${t('pt.pathsToggle')}</label><label><input type="checkbox" id="pt-cancel"${M.showCancel ? ' checked' : ''}> ${t('pt.cancelToggle')}</label>${nPlan ? `<label><input type="checkbox" id="pt-plan"${M.showPlan ? ' checked' : ''}> ${t('pt.planToggle', { n: ctx.fmt(nPlan) })}</label>` : ''}<label><input type="checkbox" id="pt-share"${M.showShare ? ' checked' : ''}${M.fleet ? '' : ' disabled'}> ${t('pt.shareToggle')}</label></div>
-    <div class="pt-legend" style="--x:${cc}"><span class="small muted">${t('pt.legDelay')}</span><span><i style="background:${HIT.ok}"></i>${t('pt.legOk')}</span><span><i style="background:${MODEL.blend}"></i>${t('pt.legLate2')}</span><span><i style="background:${HIT.miss}"></i>${t('pt.legLate5')}</span><span><i style="background:${HIT.none}"></i>${t('pt.legNone')}</span>${nPlan ? `<span><i class="plan" style="--c:${HIT.none}"></i>${t('pt.legPlan')}</span>` : ''}<span><i style="background:transparent;border:2px solid ${HIT.miss}"></i>${t('pt.legHotLate')}</span></div>
+    <div class="pt-legend" style="--x:${cc}"><span class="small muted">${t('pt.legDelay')}</span><span><i style="background:${themed(DELAY.ok)}"></i>${t('pt.legOk')}</span><span><i style="background:${themed(DELAY.late2)}"></i>${t('pt.legLate2')}</span><span><i style="background:${themed(DELAY.late5)}"></i>${t('pt.legLate5')}</span><span><i style="background:${themed(DELAY.none)}"></i>${t('pt.legNone')}</span>${nPlan ? `<span><i class="plan" style="--c:${themed(DELAY.none)}"></i>${t('pt.legPlan')}</span>` : ''}<span><i style="background:transparent;border:2px solid ${themed(DELAY.late5)}"></i>${t('pt.legHotLate')}</span></div>
     <div class="pt-legend" style="--x:${cc};margin-top:var(--s2)"><span class="small muted">${t('pt.legCancelHead')}</span><span><b class="x" aria-hidden="true">×</b>${t('pt.legSkipStop')}</span><span><i class="ring"></i>${t('pt.legSkipVeh')}</span><span><i class="dash"></i>${t('pt.legCancel')}</span><span><i class="ring"></i>${t('pt.legHotSkip')}</span><span><i class="sq" style="background:${HIT.over}"></i>${t('pt.legShare')}</span></div>
     <div id="pt-meine" aria-live="polite"></div>
     ${findHtml(ctx, live, lineRows)}
@@ -172,7 +175,7 @@ function rebuild(ctx) {
   // gestörte Stationen der letzten Stunden: Kreis mit 300 m, Farbe nach Ursache (Ausfälle oder Verspätungen), kräftiger, wenn kein Sharing-Fahrzeug in der Nähe steht
   for (const h of M.hot || []) {
     // außerhalb des Geschäftsgebiets (level out): grau, dort kann kein Sharing einspringen
-    const skip = h.n > 0 && h.skip >= M.skipShare * h.n, out = h.level === 'out', col = out ? HIT.none : skip ? cc : HIT.miss;
+    const skip = h.n > 0 && h.skip >= M.skipShare * h.n, out = h.level === 'out', col = out ? themed(DELAY.none) : skip ? cc : themed(DELAY.late5);
     L.circle(/** @type {any} */ ([h.lat, h.lon]), { radius: 300, color: col, weight: h.level === 'none' ? 3 : 1.5, dashArray: h.level === 'none' ? undefined : '4 4', fillOpacity: h.level === 'none' ? 0.18 : out ? 0.03 : 0.06 })
       .bindTooltip(`${ctx.esc(h.name)}: ${t(skip ? 'pt.nowTipSkip' : 'pt.nowTipLate', { skip: ctx.fmt(h.skip), late: ctx.fmt(h.late), n: ctx.fmt(h.n) })}${out ? ` · ${t('pt.nowOut')}` : ''}`).addTo(M.paths);
   }
@@ -184,7 +187,7 @@ function rebuild(ctx) {
   /** @type {Map<string, { p: number[], lines: Set<string> }>} */ const gone = new Map();
   for (const r of trips) {
     const [line, kind, delay, w, skipped, ziel] = r, rail = kind !== 'bus' && kind !== 'tram', ns = skipped ? skipped.length / 2 : 0;
-    const mk = L.marker(/** @type {any} */ ([w[0], w[1]]), { icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<span class="pt-veh${rail ? ' rail' : ''}${ns ? ' skip' : ''}${isPlan(r) ? ' plan' : ''}" style="--c:${delayColor(delay)};--x:${cc}">${ctx.esc(line || '?')}${ziel ? `<span class="pt-dest"> → ${ctx.esc(ziel)}</span>` : ''}</span>` }), keyboard: false, zIndexOffset: rail ? 200 : 0 })
+    const mk = L.marker(/** @type {any} */ ([w[0], w[1]]), { icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<span class="pt-veh${rail ? ' rail' : ''}${ns ? ' skip' : ''}${isPlan(r) ? ' plan' : ''}" style="--c:${delayColor(delay)};--x:${cc}">${ctx.esc(line || '?')}${delayTag(delay)}${ziel ? `<span class="pt-dest"> → ${ctx.esc(ziel)}</span>` : ''}</span>` }), keyboard: false, zIndexOffset: rail ? 200 : 0 })
       .bindTooltip(() => vehTip(ctx, r)).bindPopup(() => vehPopup(ctx, r), { maxWidth: 300 });
     const geo = geomOf(kind, w);
     // Klick: Weg dieses Fahrzeugs hervorheben (bis zu den gemeldeten nächsten Halten, im Streckenverlauf)

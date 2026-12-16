@@ -7,7 +7,7 @@ import { STATUS_DEF, WD, WDL, allDocs, bindOnce, dd, dm, emptyBox, fetchJson, fi
 import { capBlock, capInfoTable } from './report-maps.js';
 import { prep2 } from './report-avail.js';
 import { DERIVED_TXT_DEF, mbAmpelHtml } from './report-more.js';
-import { ZONE_SERIES } from './tokens.js';
+import { MP7, MORE } from './tokens.js';
 import { chartSpec } from './charttip.js';
 import { LAND } from './pulse-zone.js';
 
@@ -124,8 +124,9 @@ function zoneMap(el, s, zones, ctx) {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: t('app.openstreetmapContributors') }).addTo(s.zmap);
     mapKeys(s.zmap); // Tastatur: N/P durch die Teilgebiete im Ausschnitt (web/mapkeys.js)
   }
-  const pal = ZONE_SERIES;
-  const layers = zones.filter(z => z.polys?.length).map((z, i) => L.polygon(z.polys.map(rs => rs.map(r => r.map(([x, y]) => [y, x]))), { color: pal[i % pal.length], weight: 2.5, dashArray: '7 6', fillOpacity: 0.06 })
+  // Runde AM: Zonen in den geprüften Plätzen von MP-7 (vorher eigene Reihe, Blau/Violett bei Rot-Grün-Schwäche gleich, und zyklisch), ab der achten Grau
+  const pal = MP7.light;
+  const layers = zones.filter(z => z.polys?.length).map((z, i) => L.polygon(z.polys.map(rs => rs.map(r => r.map(([x, y]) => [y, x]))), { color: pal[i] || MORE.light, weight: 2.5, dashArray: '7 6', fillOpacity: 0.06 })
     .bindTooltip(`<b>${ctx.esc(z.name)}</b><br>${t('rep.zwAssumed', { m: ctx.fmt(z.accuracyM || 0) })}`, { sticky: true }).addTo(s.zmap));
   s.zmap.fitBounds(L.featureGroup(layers).getBounds(), { padding: [12, 12] });
   setTimeout(() => s.zmap?.invalidateSize(), 0);

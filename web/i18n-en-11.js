@@ -477,7 +477,7 @@ export default {
   "pt.lueShare": "Sharing during the gap",
   "pt.lueObs": "{n} runs observed",
   "pt.lueNone": "On this day no busy stop has a gap over 30 minutes.",
-  "pt.lueNote": "Sharing during the gap: share of collector runs in the gap with at least one available vehicle within {r} m and the average count, from {n} runs; until then the number of runs is shown. Map: green = mostly sharing available, red = mostly not, grey = not observed yet. Values fill in with the next runs.",
+  "pt.lueNote": "Sharing during the gap: share of collector runs in the gap with at least one available vehicle within {r} m and the average count, from {n} runs; until then the number of runs is shown. Map: filled red circle = mostly no sharing, green ring = mostly sharing available, grey dashed = not observed yet. Values fill in with the next runs.",
   "pt.abfEvalCalParts": "Calibrated separately at night (10 pm–6 am) and by day: night ×{n}, day ×{d}.",
   "pt.abfEvalCal": "Unadjusted, the forecast averaged {raw}; for this city it is multiplied by {cal} (calibration from the self-check).",
   "sd.kind_fahrplan": "Timetable change",
