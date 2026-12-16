@@ -85,7 +85,24 @@ export function tidyTables(/** @type {HTMLElement} */ view) {
     btn.setAttribute('aria-expanded', String(open));
   }
 }
-export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); opsFold(view); fewCols(view); secFold(view); glossHeads(view); } // AK-1: Fachbegriffe
+export function pass(/** @type {HTMLElement} */ view) { bindHandy(); clampNotes(view); tidyTables(view); secMenu(view); opsFold(view); fewCols(view); secFold(view); glossHeads(view); keyboards(view); } // AK-1: Fachbegriffe, AL-2: Tastatur
+
+/* AL-2: passende Tastatur am Handy. Zahlenfelder ohne inputmode bekommen das Ziffernfeld (mit Komma, wenn der Schritt Nachkommastellen hat;
+   Felder, die negative Werte erlauben, behalten die volle Tastatur, weil dem Ziffernfeld das Minus fehlt). Suchfelder bekommen die Taste
+   „Suchen“, keine Großschreibung und keine Autokorrektur (Orts- und Anbieternamen); bei Fingerbedienung schließt „Suchen“ die Tastatur,
+   gefiltert wird ohnehin beim Tippen. Auswahlfelder mit Liste (.combo) und die Haltestellensuche regeln Enter selbst. */
+export function keyboards(/** @type {ParentNode} */ root) {
+  for (const i of /** @type {NodeListOf<HTMLInputElement>} */ (root.querySelectorAll('input[type=number]:not([inputmode])'))) {
+    const st = i.getAttribute('step'), mn = i.getAttribute('min');
+    if (mn !== null && Number(mn) < 0) continue;
+    i.inputMode = st && (st === 'any' || !Number.isInteger(Number(st))) ? 'decimal' : 'numeric';
+  }
+  for (const i of /** @type {NodeListOf<HTMLInputElement>} */ (root.querySelectorAll('input[type=search]:not([enterkeyhint])'))) {
+    i.enterKeyHint = 'search';
+    for (const [k, v] of [['autocapitalize', 'off'], ['autocorrect', 'off'], ['spellcheck', 'false'], ['autocomplete', 'off']]) if (!i.hasAttribute(k)) i.setAttribute(k, v);
+    if (!i.closest('.combo, form') && i.id !== 'pt-find') i.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing && media('(pointer:coarse)')) i.blur(); });
+  }
+}
 
 // AD-1: lange Ansichten am Telefon (ab vier Abschnitten in der Sprungleiste): der erste Abschnitt offen, die übrigen nur mit Titel und einer
 // Zeile Beschreibung; Tipp auf den Kopf öffnet und schließt. Gemerkt je Ansicht (localStorage mp-fold). Der Inhalt bleibt im Dokument und wird

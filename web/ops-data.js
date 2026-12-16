@@ -126,7 +126,7 @@ export function initOps(ctx) {
 function injectStyle() {
   if ($('#ops-style')) return;
   const st = document.createElement('style'); st.id = 'ops-style';
-  st.textContent = `.ops-gfilter{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:var(--s3);align-items:end;margin:0 0 var(--s3);container-type:inline-size}
+  st.textContent = `.ops-gfilter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(168px,100%),1fr));gap:var(--s3);align-items:end;margin:0 0 var(--s3);container-type:inline-size}
 @container (min-width:360px){.ops-gfilter .rng.dates{grid-column:span 2}}
 .ops-gfilter label,.ops-gfilter .rng{display:flex;flex-direction:column;gap:var(--s1);font-size:.75rem;font-weight:500;color:var(--muted);min-width:0;margin:0;padding:0;border:0}
 .ops-gfilter .rng>span:last-child{display:flex;gap:var(--s1);align-items:center;text-transform:none;letter-spacing:0;color:var(--fg-2)}

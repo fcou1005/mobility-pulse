@@ -197,7 +197,7 @@ section.view{display:none;flex-direction:column;gap:var(--s4)}section.view.activ
 .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}
 .panel-head .sub{margin-bottom:0}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
-.tiles{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(176px,1fr))}
+.tiles{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(176px,100%),1fr))}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3) var(--s4);min-width:0}
 .tile .l{font-size:.75rem;font-weight:500;color:var(--muted)}
 .tile .v{font-family:var(--sans);font-size:1.75rem;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:var(--s1) 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -240,7 +240,7 @@ tbody tr:hover td.empty{background:none}
 .tbl:has(tbody:empty)::after{content:"Wird geladen …"}:root[lang="en"] .tbl:has(tbody:empty)::after{content:"Loading …"}
 .empty{padding:var(--s5) var(--s4);text-align:center;color:var(--muted);border:1px dashed var(--line-2);border-radius:var(--r-sm);font-size:.875rem}
 .empty b{display:block;color:var(--fg-2);font-weight:600;margin-bottom:2px}
-.cards{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cards{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
 .card{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s1);min-width:0}
 .card .k{font-size:.75rem;font-weight:600}
 .card.bad .k{color:var(--bad)}.card.warn .k{color:var(--warn)}.card.info .k{color:var(--info)}.card.ok .k{color:var(--ok)}
@@ -312,7 +312,7 @@ details.more{margin-top:var(--s3)}details.more>summary{font-size:.875rem;font-we
 .leaflet-bar a{background:var(--panel);color:var(--fg);border-bottom-color:var(--line)}.leaflet-bar a:hover{background:var(--panel-2)}.leaflet-bar a.leaflet-disabled{background:var(--panel-2);color:var(--muted)}
 
 /* Disposition */
-.ops-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s3);align-items:end}
+.ops-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:var(--s3);align-items:end}
 .ops-form label.chk{flex-direction:row;align-items:center;gap:var(--s2);text-transform:none;letter-spacing:0;font-size:.875rem;font-weight:400;color:var(--fg-2);min-height:var(--ctl)}
 .ops-form input[type=number]{width:100%}.ops-actions{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
 details.ops-params{margin-top:var(--s3);padding-top:var(--s3);border-top:1px solid var(--line)}
@@ -328,7 +328,7 @@ details.ops-params>summary{font-size:.875rem;font-weight:500}details.ops-params[
 .ops-group{filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}.ops-group svg{display:block}
 
 /* Datenvertrauen: Sammler-Monitor */
-.mon-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3);margin-bottom:var(--s3)}.mon-stats .mon-sub{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
+.mon-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:var(--s3);margin-bottom:var(--s3)}.mon-stats .mon-sub{display:block;color:var(--muted);font-size:.75rem;margin-top:2px}
 .mon-stats div{font-size:.75rem;color:var(--fg-2)}.mon-stats b{display:block;font-family:var(--sans);font-size:1.25rem;font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
 svg.chart .mon-line{stroke:var(--accent);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}svg.chart .mon-med{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3}svg.chart text.mon-med-t{fill:var(--fg-2)}
 svg.chart .mon-pt{stroke:var(--panel);stroke-width:2}svg.chart .mon-pt.warn{fill:var(--warn)}svg.chart .mon-pt.bad{fill:var(--bad)}svg.chart .mon-stem{stroke-width:1.5}svg.chart .mon-stem.warn{stroke:var(--warn)}svg.chart .mon-stem.bad{stroke:var(--bad)}
@@ -560,6 +560,25 @@ svg[data-ct]{cursor:crosshair;touch-action:pan-y}svg[data-ct]:focus-visible{outl
 .ct-tbl-btn{min-height:28px;margin-top:var(--s2);font-size:.75rem;padding:0 var(--s2)}
 .ct-table{margin-top:var(--s2);max-height:320px}
 @media print{.ct-tip,.ct-xh,.ct-tbl-btn{display:none!important}}
+/* AL-1: große Schrift. Safari vergrößert über „aA“ die ganze Seite, die CSS-Breite sinkt (150 % = 260 px, 200 % = 195 px). Nichts darf dann
+   breiter werden als der Bildschirm, sonst zoomt Safari heraus und macht die Schrift wieder klein. Knöpfe brechen am Handy um statt
+   überzustehen, Umschalter-Gruppen und Auswahlzeilen brechen in die nächste Zeile, Auswahllisten und Dateifelder schrumpfen; Häkchen-
+   Beschriftungen laufen in der zweiten Zeile bündig neben dem Kästchen weiter. */
+button{max-width:100%}
+@media (max-width:640px){
+  main button:where(:not(.th-sort,.toc button,.secf-b)){white-space:normal;overflow-wrap:break-word}main button.chip:where(:not(.toc button)){overflow-wrap:anywhere}
+  .tbl.stack>table>tbody>tr>td .sub-line{white-space:normal}.tbl.stack>table>tbody>tr>td{overflow-wrap:break-word}
+}
+:is(.cmp-tog,.fl-tog,.ops-gkind){flex-wrap:wrap;max-width:100%}
+:is(.sp-ctl,.cmp-ctl,.fv-ctl,.inline-form) label{max-width:100%;min-width:0;flex-wrap:wrap}
+:is(.sp-ctl,.cmp-ctl,.fv-ctl,.inline-form) :is(select,input){min-width:0;max-width:100%}
+input[type=file]{max-width:100%}
+.rp-ramp{flex-wrap:wrap;max-width:100%}
+.ans-kpi dt,.tile .l{hyphens:auto}
+@media (max-width:340px){.ans-k{grid-template-columns:minmax(0,1fr)}} /* ab ~115 % Schrift: Kennzahlen untereinander statt drei schmale Spalten */
+@media (max-width:240px){.tiles{grid-template-columns:minmax(0,1fr)}}
+label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk){display:inline-flex;align-items:flex-start;gap:.4em}
+label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{flex:none;margin-top:.2em}
 </style>
 </head>
 <body>

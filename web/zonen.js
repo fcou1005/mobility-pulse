@@ -128,7 +128,7 @@ function renderExport(el, ctx) {
     if (!d.features.length) return `<div class="row"><span class="zw-k" style="background:${tok(KCOL[k])}"></span><b>${KLBL()[k]}</b> <span class="muted">${t('zw.exNone')}</span></div>`;
     return `<div class="row"><span class="zw-k" style="background:${tok(KCOL[k])}"></span><b>${KLBL()[k]}</b> ${t('zw.exCount', { n: ctx.fmt(d.features.length), pts: ctx.fmt(v.stats.points) })}
       ${v.ok ? `<span class="zw-ok">✓ ${t('zw.exValid')}</span>` : `<span class="zw-bad">✕ ${ctx.esc(v.errors.join('; '))}</span>`}
-      <button type="button" class="chip" data-ex="${k}"${v.ok ? '' : ' disabled'}>${t('zw.exDownload', { file: `${Z.EXPORT_FILES[k]}.geojson` })}</button></div>`;
+      <button type="button" class="chip" data-ex="${k}"${v.ok ? '' : ' disabled'}>${t('zw.exDownload', { file: `${Z.EXPORT_FILES[k]}.geojson`.replace(/[_.]/g, '$&<wbr>') })}</button></div>`;
   }).join('') + `<p class="muted small">${t('zw.exNote')}</p>`;
   box.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => {
     const k = b.getAttribute('data-ex'), a = document.createElement('a'), slug = `${ctx.muniName(S.ags)}_${S.op}`.normalize('NFKD').replace(/[^\w-]+/g, '-');

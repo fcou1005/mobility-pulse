@@ -12,7 +12,7 @@ const STYLE = `
 .tk-sys{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s2) 0}
 .tk-sys button[aria-pressed="false"]{color:var(--fg-2);border-style:dashed;text-decoration:line-through}
 .tk-days{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s2) 0 var(--s3)}
-.tk-charts{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tk-charts{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .tk-map{height:460px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg-2);isolation:isolate;margin-top:var(--s2)}
 .tk-legend{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);align-items:center;font-size:.75rem;color:var(--fg-2);margin-top:var(--s2)}
 .tk-keys{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:.75rem;color:var(--fg-2);margin-top:var(--s2)}

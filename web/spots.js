@@ -61,7 +61,7 @@ const STYLE = `
 .sp-why{min-width:30ch;max-width:52ch;white-space:normal;color:var(--fg-2);font-size:.75rem;line-height:1.45}
 .sp-flag{display:inline-flex;gap:5px;align-items:center;font-size:.75rem;color:var(--fg-2);white-space:nowrap}.sp-flag i{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
 .sp-iss{display:flex;gap:6px;align-items:baseline;white-space:normal;min-width:26ch;max-width:46ch;font-size:.75rem;line-height:1.45}.sp-iss+.sp-iss{margin-top:2px}.sp-iss i{width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none;transform:translateY(-1px)}
-.sp-root .tbl td.n .sub-line{white-space:nowrap}
+.sp-root .tbl:not(.stack) td.n .sub-line{white-space:nowrap}
 .sp-root .tbl tr.sp-sel td{background:color-mix(in srgb,var(--accent) 10%,transparent)}.sp-root .tbl tr.sp-sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 .sp-rank span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--panel);color:var(--fg);box-shadow:0 0 0 1.5px var(--fg-2);font:600 .75rem/1 var(--sans);font-variant-numeric:tabular-nums}
 .leaflet-tooltip.sp-tip{background:var(--panel);color:var(--fg-2);border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:var(--shadow);padding:6px 10px;font:.75rem/1.45 var(--sans);max-width:min(320px,72vw);white-space:normal}

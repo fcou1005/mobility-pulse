@@ -233,6 +233,17 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - `node test/gloss.test.mjs` prüft: Kopf-Texte und Erklärung in beiden Sprachen, jeder Kopf-Text kommt so in der Oberfläche vor, kein
     Kopf-Text in einer Ansicht doppelt belegt.
   - `perQuarter` (`lib/pulse-zone.js`) rechnet Datumstext und `Date` direkt, ohne sie zu merken.
+- **Große Schrift und Tastatur am Handy, 16.12.2026 (Runde AL):**
+  - Safari vergrößert über „aA“ die ganze Seite: bei 150 % hat ein 390-px-iPhone 260 px CSS-Breite, bei 200 % 195 px. Keine Ansicht
+    darf dann breiter werden, sonst zoomt Safari heraus. Raster nehmen `minmax(min(…px,100%),1fr)`, Knöpfe brechen am Handy um
+    (außer Inhaltsleiste und Tabellenköpfe), Umschalter-Gruppen und Auswahlzeilen brechen in die nächste Zeile, Kennzahlen der Antwort
+    stehen ab etwa 115 % Schrift untereinander, Kacheln ab 200 % einspaltig. Häkchen-Beschriftungen laufen in der zweiten Zeile neben
+    dem Kästchen weiter.
+  - `keyboards()` in `web/app-tidy.js`: Zahlenfelder ohne `inputmode` bekommen das Ziffernfeld (`decimal`, wenn der Schritt
+    Nachkommastellen hat; Felder mit negativem Minimum behalten die volle Tastatur). Suchfelder bekommen die Taste „Suchen“, keine
+    Großschreibung, keine Autokorrektur; „Suchen“ schließt bei Fingerbedienung die Tastatur.
+  - `test/browser-gross.mjs` (in `node test/browser.mjs`, einzeln `VIEWS=gross`) prüft 16 Ansichten bei 260 px, 6 bei 195 px und die
+    Felder.
 
 ## Sprache
 

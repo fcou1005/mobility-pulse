@@ -115,7 +115,7 @@ const CSS = `
 .rp-sec{min-width:0}
 .rp-sec>h3{margin:0 0 var(--s1);font-size:.875rem;font-weight:600;color:var(--fg)}
 .rp-sec>.sub{color:var(--muted);font-size:.75rem;margin:0 0 var(--s2)}
-.rp-qual{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s2) var(--s5);padding:var(--s3);border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--panel-2);font-size:.875rem;color:var(--fg-2)}
+.rp-qual{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--s2) var(--s5);padding:var(--s3);border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--panel-2);font-size:.875rem;color:var(--fg-2)}
 .rp-qual.prelim{box-shadow:inset 3px 0 0 var(--warn)}
 .rp-qual dt{font-size:.75rem;font-weight:500;color:var(--muted)}
 .rp-qual dd{margin:2px 0 0;color:var(--fg)}.rp-qual dd .muted{color:var(--muted)}

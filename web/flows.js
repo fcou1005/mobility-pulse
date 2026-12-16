@@ -48,7 +48,7 @@ const STYLE = `
 .leaflet-tooltip.fl-tip{background:var(--panel);color:var(--fg-2);border:1px solid var(--line-2);border-radius:var(--r-sm);box-shadow:var(--shadow);padding:6px 10px;font:.75rem/1.45 var(--sans);width:max-content;max-width:min(300px,70vw);white-space:normal}
 .leaflet-tooltip.fl-tip b{display:block;font-family:var(--sans);font-size:.875rem;font-weight:600;color:var(--fg);font-variant-numeric:tabular-nums}
 .leaflet-tooltip-left.fl-tip::before{border-left-color:var(--line-2)}.leaflet-tooltip-right.fl-tip::before{border-right-color:var(--line-2)}
-@media (max-width:720px){.fl-map{height:340px}.fl-ctl{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s2)}.fl-ctl label{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:.75rem}.fl-ctl select{max-width:none;width:100%}}
+@media (max-width:720px){.fl-map{height:340px}.fl-ctl{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:var(--s2)}.fl-ctl label{display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:.75rem}.fl-ctl select{max-width:none;width:100%}}
 `;
 function injectStyle() {
   if (document.getElementById('fl-style')) return;
