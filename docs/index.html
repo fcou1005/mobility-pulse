@@ -426,9 +426,11 @@ button.tbl-cut{display:inline-flex;align-items:center;margin:var(--s2) 0 0;min-h
 @media print{#pal,.secm,#btn-jump{display:none!important}}
 @media print{.tbl.cut tbody tr{display:table-row!important}button.tbl-cut{display:none!important}}
 /* X-6: Anbieter-Tabelle am Handy ohne Quellenspalte (steht unter Prüfen › Quellen) */
-@media (max-width:640px){#tbl-operators th:nth-child(2),#tbl-operators td:nth-child(2){display:none}
-  /* X-8: Kacheln der Übersicht, die die Antwort darüber wiederholen (verfügbar, gesperrt, Quellen), am Handy aus */
-  #live-tiles .tile:nth-child(1),#live-tiles .tile:nth-child(2),#live-tiles .tile:nth-child(5){display:none}}
+@media (max-width:640px){#tbl-operators th:nth-child(2),#tbl-operators td:nth-child(2){display:none}}
+/* AN-1: erster Bildschirm. Die Datenlage-Zeile unter den Filtern wiederholt in der Übersicht nur die Antwort („Daten aktuell“, Quellen
+   nutzbar); am Handy ersetzt die Antwort den Einleitungssatz (für Screenreader bleibt er da), solange die Ansicht eine Antwort hat */
+body:has(#view-live.active) #filter-count{display:none}
+@media (max-width:640px){.view:has(>.view-answer:not([data-none]))>.hero>p{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 /* Finger statt Maus: Bedienelemente mindestens 44 px */
 @media (pointer:coarse){
   button,select,input[type=number],input[type=search],input[type=text]{min-height:44px}
@@ -528,9 +530,14 @@ body.embed aside,body.embed .topbar,body.embed .filters,body.embed .toc,body.emb
 /* AB-2: Erstbesuch-Frage als Karte am unteren Rand (vorher oben im Inhalt, am Handy 278 px über den Daten): schiebt nichts, erscheint nach der ersten Antwort */
 .first-visit{position:fixed;z-index:56;right:var(--s5);bottom:var(--s5);width:min(23.5rem,calc(100vw - 2*var(--s4)));margin:0;padding:var(--s4);box-shadow:0 10px 30px rgba(0,0,0,.2);transform:translateY(12px);opacity:0;transition:transform .25s ease,opacity .25s ease}
 .first-visit.in{transform:none;opacity:1}.first-visit .fv-q{margin:0 2.5rem var(--s1) 0}.first-visit .fv-sub{margin:0 0 var(--s3);color:var(--muted);font-size:.875rem}
-.first-visit .fv-roles{display:flex;flex-direction:column;gap:var(--s2)}.first-visit .fv-roles button{justify-content:flex-start;text-align:left}
+.first-visit .fv-roles{display:flex;flex-direction:column;gap:var(--s2)}.first-visit .fv-roles button{justify-content:flex-start;text-align:left}.first-visit .fv-short{display:none}
 .first-visit .fv-x{position:absolute;top:var(--s2);right:var(--s2);min-width:var(--ctl);min-height:var(--ctl);padding:0;justify-content:center;border:0;background:none;color:var(--muted);font-size:1.375rem;line-height:1}
-@media (max-width:640px){.first-visit{left:var(--s3);right:var(--s3);width:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:var(--s3) var(--s4)}.first-visit .fv-sub{font-size:.8125rem;margin-bottom:var(--s2)}.first-visit .fv-roles{gap:6px}}
+/* AN-3: am Handy flach (Frage und drei Knöpfe nebeneinander, ohne Erklärsatz), damit die Kennzahlen der Antwort frei bleiben */
+@media (max-width:640px){.first-visit{left:var(--s3);right:var(--s3);width:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));padding:var(--s2) var(--s3)}
+  .first-visit .fv-q{margin-bottom:6px;min-height:1.5rem;display:flex;align-items:center}.first-visit .fv-sub{display:none}.first-visit .fv-x{top:0;right:0}
+  .first-visit .fv-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6.25rem,100%),1fr));gap:6px}
+  .first-visit .fv-roles button{justify-content:center;text-align:center;min-height:2.75rem;padding:4px 6px;font-size:.875rem;line-height:1.2;hyphens:auto}
+  .first-visit .fv-long{display:none}.first-visit .fv-short{display:inline}}
 @media print{.first-visit{display:none!important}}
 /* S4.7: Kartenebenen über die Form – Glyphen für den Fahrzeugzustand, Schraffur für Abstellverbote */
 .ops-glyph{display:inline-grid;place-items:center;font:700 .75rem/1 var(--sans);text-shadow:0 0 2px var(--panel),0 0 2px var(--panel)}.ops-glyph.dis{color:var(--bad)}.ops-glyph.bat{color:var(--warn)}.ops-glyph.idle{color:var(--fg-2)}
@@ -913,6 +920,6 @@ label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{f
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=mxqqd2vj"></script>
+<script type="module" src="app.js?v=mxs4vpfm"></script>
 </body>
 </html>

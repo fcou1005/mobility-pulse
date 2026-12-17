@@ -1,18 +1,18 @@
 // Mobility Pulse — Antwort-Komponente (S4.1): oben in jeder Hauptansicht genau eine Antwort, bevor das erste Diagramm kommt.
 // Ein Satz mit Verb vorn, genau drei Kennzahlen mit Vergleichswert, Klappe „Wie gerechnet?“, Stand-Zeile.
-//   answerHtml({ id, sentence, kpis: [{ label, value, cmp, tone?, n?, eq? } × 3], how, asOf })
-// sentence und how sind fertiges HTML (Aufrufer escapen Nutzdaten); label/value/cmp werden hier escaped.
+//   answerHtml({ id, sentence, kpis: [{ label, value, cmp, cmpHtml?, tone?, n?, eq? } × 3], how, asOf })
+// sentence, how und cmpHtml (hängt hinter cmp) sind fertiges HTML (Aufrufer escapen Nutzdaten); label/value/cmp werden hier escaped.
 // n: Zahl hinter value (für den Test „Antwortwert = Tabellenwert“); eq: Selektor auf die Tabellenzelle/-spalte mit derselben Zahl,
 // eqSum: true = Summe der Spalte (eq trifft dann alle Zellen der Spalte).
 import { t } from './i18n.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/** @param {{ id: string, sentence: string, kpis: Array<{ label: string, value: string, cmp?: string, tone?: string, n?: number|null, eq?: string, eqSum?: boolean }>, how?: string, asOf?: string }} a */
+/** @param {{ id: string, sentence: string, kpis: Array<{ label: string, value: string, cmp?: string, cmpHtml?: string, tone?: string, n?: number|null, eq?: string, eqSum?: boolean }>, how?: string, asOf?: string }} a */
 export function answerHtml({ id, sentence, kpis, how = '', asOf = '' }) {
   const k = (kpis || []).slice(0, 3), none = !k.length;
   while (k.length && k.length < 3) k.push({ label: '', value: '–', cmp: t('ans.noValue') }); // drei: einzelne fehlende Werte sichtbar als „–“; AH-3: ganz ohne Werte keine Zeile „noch kein Wert“
-  const kpi = (x) => `<div class="ans-kpi${x.tone ? ` ${esc(x.tone)}` : ''}"${x.eq ? ` data-eq="${esc(x.eq)}"${x.eqSum ? ' data-eq-sum="1"' : ''}` : ''}><dt>${esc(x.label)}</dt><dd class="ans-v"${Number.isFinite(x.n) ? ` data-n="${x.n}"` : ''}>${esc(x.value)}</dd>${x.cmp ? `<dd class="ans-cmp">${esc(x.cmp)}</dd>` : ''}</div>`;
+  const kpi = (x) => `<div class="ans-kpi${x.tone ? ` ${esc(x.tone)}` : ''}"${x.eq ? ` data-eq="${esc(x.eq)}"${x.eqSum ? ' data-eq-sum="1"' : ''}` : ''}><dt>${esc(x.label)}</dt><dd class="ans-v"${Number.isFinite(x.n) ? ` data-n="${x.n}"` : ''}>${esc(x.value)}</dd>${x.cmp || x.cmpHtml ? `<dd class="ans-cmp">${x.cmp ? esc(x.cmp) : ''}${x.cmpHtml || ''}</dd>` : ''}</div>`;
   return `<section class="answer${none ? ' ans-none' : ''}" data-answer="${esc(id)}" aria-label="${esc(t('ans.aria'))}"><p class="ans-s">${sentence}</p>${none ? '' : `<dl class="ans-k">${k.map(kpi).join('')}</dl>`}`
     + `${how ? `<details class="ans-how"><summary>${esc(t('ans.how'))}</summary><div class="ans-how-b">${how}</div></details>` : ''}`
     + `${asOf ? `<p class="ans-asof">${esc(t('ans.asOf', { at: asOf }))}</p>` : ''}</section>`;

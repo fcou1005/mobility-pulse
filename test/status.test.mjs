@@ -34,6 +34,12 @@ assert(SS.runtimeLine(SS.statusDoc({ at: 1, runMs: 100e3, phases: [], runs })).s
   const h2 = SS.healthCheck(base.concat([[99, 1, 0, 242, 4, 0, 0, 120746]]), own, H);
   assert(h2.fail && h2.failSrc && !h2.failVeh && h2.excused === 0, 'gleiche Zahl, aber eigene Fehler (Zeitüberschreitung) → fail');
   const h3 = SS.healthCheck(base.concat([[99, 1, 0, 242, 4, 0, 0, 90000]]), src(47), H);
-  assert(h3.fail && !h3.failSrc && h3.failVeh, 'Portal-Ausfall mit fehlenden Fahrzeugen (unter 85 %) → fail über die Fahrzeugzahl');
+  assert(h3.fail && !h3.failSrc && h3.failVeh, 'Portal-Ausfall mit fehlenden Fahrzeugen ohne frühere Zahl (unter 85 %) → fail über die Fahrzeugzahl');
+  // 17.12.2026: 120 NRW-Quellen weg, 85.187 statt ~120.444 Fahrzeuge – die fehlenden hatten diese Quellen vorher (lastVehicles) → kein Alarm
+  const nrw = src(120).map((r) => ({ ...r, lastVehicles: 290 }));
+  const h4 = SS.healthCheck(base.concat([[99, 1, 0, 150, 4, 0, 0, 85187]]), nrw, H);
+  assert(!h4.fail && h4.excused === 120 && h4.vExcused === 34800, `Portal-Ausfall erklärt die fehlenden Fahrzeuge → ok (${JSON.stringify(h4)})`);
+  const h5 = SS.healthCheck(base.concat([[99, 1, 0, 150, 4, 0, 0, 60000]]), nrw, H);
+  assert(h5.fail && h5.failVeh, 'fehlen mehr Fahrzeuge, als das Portal erklärt → weiter fail');
   assert(!SS.healthCheck(base.slice(0, 5).concat([[99, 1, 0, 10, 0, 0, 0, 10]]), [], H).fail, 'unter 12 Vergleichsläufen kein Urteil');
 }

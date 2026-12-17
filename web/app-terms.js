@@ -35,7 +35,8 @@ export function firstVisit() {
   box.setAttribute('role', 'region'); box.setAttribute('aria-labelledby', 'fv-q');
   box.innerHTML = `<button type="button" class="fv-x" data-role="" aria-label="${esc(t('ux.firstSkip'))}" title="${esc(t('ux.firstSkip'))}"><span aria-hidden="true">×</span></button>`
     + `<p class="fv-q" id="fv-q"><b>${esc(t('ux.firstQ'))}</b></p><p class="fv-sub">${esc(t('ux.firstSub'))}</p>`
-    + `<div class="fv-roles">${Object.keys(ROLE_START).map(r => `<button type="button" data-role="${r}">${esc(t(`ux.role.${r}`))}</button>`).join('')}</div>`;
+    // AN-3: am Handy kurze Beschriftung in drei Spalten (die Karte deckt sonst die Kennzahlen der Antwort zu); die ausgeblendete zählt nicht zum Namen
+    + `<div class="fv-roles">${Object.keys(ROLE_START).map(r => `<button type="button" data-role="${r}"><span class="fv-long">${esc(t(`ux.role.${r}`))}</span><span class="fv-short">${esc(t(`ux.roleShort.${r}`))}</span></button>`).join('')}</div>`;
   box.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('in')));
   const done = (/** @type {string} */ r) => {
     try { if (r) localStorage.setItem('mp-rolle', r); localStorage.setItem('mp-first-done', '1'); } catch { /* ohne Speicher: nur diese Sitzung */ }

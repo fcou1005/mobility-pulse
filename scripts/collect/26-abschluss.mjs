@@ -120,8 +120,8 @@ export async function run(ctx) {
     if (process.env.HEALTH_FILE) {
       // Audit OPS-01: auch die Fahrzeugzahl (8.11.: −29 % Fahrzeuge bei „grünem“ Lauf, weil ein ganzes Verzeichnis fehlte); Portal-Ausfälle
       // (Manifest des Verzeichnisses weg) zählen bei den Quellen nicht gegen den Sammler (SS.healthCheck)
-      const { fail, cur, med, vMed, portal, excused } = SS.healthCheck(doc.runs, sourceOut, HEALTH);
-      const portalTxt = excused ? ` · Portal ausgefallen, nicht gewertet: ${portal.map(([d, n]) => `${d} ${n} Quellen`).join(', ')}` : '';
+      const { fail, cur, med, vMed, portal, excused, vExcused } = SS.healthCheck(doc.runs, sourceOut, HEALTH);
+      const portalTxt = excused ? ` · Portal ausgefallen, nicht gewertet: ${portal.map(([d, n]) => `${d} ${n} Quellen`).join(', ')}${vExcused ? ` (zuvor ${vExcused} Fahrzeuge)` : ''}` : '';
       await writeFile(process.env.HEALTH_FILE, `${fail ? 'fail' : 'ok'}\n${cur} Quellen aktuell/verzögert${med != null ? ` (Median 7 Tage ${med}, Schwelle ${Math.ceil(HEALTH.minShare * med)})` : ''} · ${dv.vehicles.length} Fahrzeuge${vMed != null ? ` (Median ${vMed}, Schwelle ${Math.ceil(HEALTH.minVehShare * vMed)})` : ''}${catalog.catalogFallback?.length ? ` · Verzeichnis nicht erreichbar: ${catalog.catalogFallback.map(x => x.dir).join(', ')}` : ''}${portalTxt} · ${((Date.now() - now) / 1000).toFixed(0)} s\n`);
     }
   }

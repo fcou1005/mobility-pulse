@@ -134,7 +134,8 @@ export async function run(ctx) {
     }
   }
   // Manifest ausgefallen: Kindquellen tauchen im Lauf gar nicht auf. Aus dem vorigen Stand mit Status error übernehmen (sichtbar, Zuverlässigkeit,
-  // Verfolgung: Quelle ausgefallen statt „alle Fahrzeuge verschwunden“), höchstens 14 Tage (manifestMissingSince)
+  // Verfolgung: Quelle ausgefallen statt „alle Fahrzeuge verschwunden“), höchstens 14 Tage (manifestMissingSince); lastVehicles = Fahrzeuge vor dem
+  // Ausfall, nur aus aktuellen oder verzögerten Quellen ohne Dublette (latest 1.5), damit der Ausfall-Wächter die wegen des Portals fehlenden Fahrzeuge nicht dem Sammler anlastet (17.12.2026)
   {
     const have = new Set(sourceOut.map(r => r.id));
     const failed = new Map(results.filter(r => r.probe && !r.src.parent && /manifest\.json$|systems\.json$/.test(r.src.url || '')).map(r => [r.src.id, r.probe]));
@@ -143,7 +144,7 @@ export async function run(ctx) {
       const since = p.manifestMissingSince ?? now; if (now - since > C.RETIRED_MS) continue;
       const pr = failed.get(p.parent);
       sourceOut.push({ ...p, status: 'error', feedStatus: undefined, duplicateOf: undefined, duplicateKind: undefined, mirror: undefined, errors: ['Manifest ausgefallen'], httpStatus: pr?.status ?? null, latencyMs: pr?.latencyMs ?? null,
-        counts: { vehicles: 0, stations: 0 }, feedAgeMs: null, vehicleFeedAgeMs: null, stationFeedAgeMs: null, checkedAt: now, manifestMissingSince: since, sourceChanged: false });
+        counts: { vehicles: 0, stations: 0 }, lastVehicles: (p.status === 'live' || p.status === 'delayed') && !p.duplicateOf ? p.counts?.vehicles || 0 : p.lastVehicles || 0, feedAgeMs: null, vehicleFeedAgeMs: null, stationFeedAgeMs: null, checkedAt: now, manifestMissingSince: since, sourceChanged: false });
       have.add(p.id);
     }
   }

@@ -163,33 +163,31 @@ export function renderLede() {
   const sentence = t(sig === 0 && state.scope !== 'DE' ? 'ans.liveCalm' : 'ans.live', { available: `<strong>${fmt(st.available)}</strong>`, place: `<b>${esc(place)}</b>`, filt: filt ? ` (${esc(filt)})` : '', sig: isClient() ? sigTxt : `<a href="#signals">${sigTxt}</a>` })
     + ` <span class="health ${h.level}" title="${esc(isClient() ? gl('fresh') : h.detail)}"><i></i>${dataTxt}</span>`;
   const disShare = st.total ? st.disabled / st.total : null, at = state.mode === 'live' && state.live ? Date.now() : state.latest?.at;
+  // AN-2: die Kacheln „Verfügbar“, „Gesperrt“ und „Quellen“ wiederholten diese drei Kennzahlen; was nur dort stand (reserviert, verwaist,
+  // leere Feeds, Datenlücken, nicht gezählte Quellen, Bestandslisten), steht jetzt hier: an der Kennzahl bzw. unter „Wie gerechnet?“
+  const ghosts = ghostsInScope(), recs = sourcesForScope().map(r => liveRec(r.id) || r), gaps = operatorRows().filter(r => r.gap).length;
+  const notCounted = isClient() ? 0 : recs.length - h.counted - h.empty;
+  const now = [h.empty ? t('ans.nowEmpty', { n: fmt(h.empty) }) : '', gaps ? t(gaps === 1 ? 'ans.nowGap1' : 'ans.nowGaps', { n: fmt(gaps) }) : '',
+    notCounted > 0 ? t('ans.nowNotCounted', { n: fmt(notCounted), all: fmt(recs.length) }) : '', st.inventory ? t('ans.nowInventory', { n: fmt(st.inventory) }) : ''].filter(Boolean);
   setAnswer(el, { id: 'live', sentence,
     kpis: [
-      { label: t('ans.kAvailable'), value: fmt(st.available), n: st.available, cmp: t('ans.kAvailableCmp', { total: fmt(st.total) }), eq: '#tbl-operators tbody tr td:nth-child(3)', eqSum: true },
-      { label: t('app.disabled2'), value: disShare == null ? '–' : pctf(st.disabled, st.total), cmp: t('ans.kDisabledCmp', { n: fmt(st.disabled) }), tone: disShare > 0.15 ? 'warn' : '' },
+      { label: t('ans.kAvailable'), value: fmt(st.available), n: st.available, cmp: st.reserved ? t('ans.kAvailableCmpRes', { total: fmt(st.total), reserved: fmt(st.reserved) }) : t('ans.kAvailableCmp', { total: fmt(st.total) }), eq: '#tbl-operators tbody tr td:nth-child(3)', eqSum: true },
+      { label: t('app.disabled2'), value: disShare == null ? '–' : pctf(st.disabled, st.total), cmp: t('ans.kDisabledCmp', { n: fmt(st.disabled) }), cmpHtml: ghosts ? `, ${t('app.orphaned', { ghostsInScope: fmt(ghosts) })}` : '', tone: disShare > 0.15 ? 'warn' : '' },
       { label: t('ans.kSources'), value: t('ans.ofN', { a: fmt(h.usable), b: fmt(h.counted) }), cmp: t('ans.kSourcesCmp', { fresh: fmt(h.fresh), delayed: fmt(h.delayed), stale: fmt(h.stale) }), tone: h.level === 'ok' ? 'ok' : h.level === 'none' ? '' : h.level },
     ],
-    how: t('ans.liveHow'), asOf: at ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(at)) : '' });
+    how: t('ans.liveHow') + (now.length ? `<p>${t('ans.nowHead')} ${now.map(esc).join('; ')}. ${t(isClient() ? 'ans.nowTailClient' : 'ans.nowTail')}</p>` : ''), asOf: at ? dateFmt({ dateStyle: 'medium', timeStyle: 'short', timeZone: ZONE }).format(new Date(at)) : '' });
 }
 export const dirLabel = (d) => esc(DIRS[d] || d);
 export const pillStatus = (s) => `<span class="pill ${esc(s)}">${esc(STATUS[s] || s)}</span>`;
 export function renderLive() {
   const groups = scopeGroups(); const st = sumStats([...groups.values()]);
   const rows = operatorRows();
-  const recs = sourcesForScope().map(r => liveRec(r.id) || r);
-  const eff = recs.map(effStatus);
-  const usable = eff.filter(e => USABLE.has(e.status));
-  const gaps = rows.filter(r => r.gap).length;
   const en = energyFor(), lowE = !en.pending && en.known ? en.low / en.known : null;
   const dockKnown = st.stationsEmptyDock != null;
+  // AN-2: nur, was die Antwort darüber nicht schon sagt (verfügbar, gesperrt und Quellen stehen dort)
   $('#live-tiles').innerHTML = [
-    tile(t('app.availableBookable'), fmt(st.available), `${t('app.reportedReserved', { total: fmt(st.total), reserved: fmt(st.reserved) })}${st.inventory ? `, ${t('app.inventoryOnly', { n: fmt(st.inventory) })}` : ''}`),
-    tile(t('app.disabled2'), fmt(st.disabled), `${st.total ? t('app.ofFleet', { disabled: pctf(st.disabled, st.total) }) : t('app.noVehicleData')}${ghostsInScope() ? `, ${t('app.orphaned', { ghostsInScope: fmt(ghostsInScope()) })}` : ''}`, st.total && st.disabled / st.total > 0.15 ? 'warn' : ''),
     tile(t('app.stationsWithVehicles'), `${fmt(st.stationsRenting - st.stationsEmpty)} <small>/ ${fmt(st.stations)}</small>`, st.stations ? t('app.emptyFull', { stationsEmpty: fmt(st.stationsEmpty), v1: dockKnown ? ` ${t('app.docksZonesParen', { docks: fmt(st.stationsEmptyDock), zones: fmt(st.stationsEmptyVirtual) })}` : '', stationsFull: fmt(st.stationsFull) }) : t('app.noStationsInArea'), '', st.stations ? emptyTip(st) : ''),
     tile(t('app.lowEnergy'), energyVal(en), energySub(en), lowE > 0.3 ? 'warn' : ''),
-    // ein Nenner mit der Kopfzeile (dataHealth: ohne Dubletten, verschwundene, Ausland), Farbe aus derselben Ampel (Audit UXM-08/DES-11)
-    (() => { const hh = dataHealth(), notCounted = recs.length - hh.counted - hh.empty;
-      return tile(cl(t('app.sources2'), t('app.dataFreshness')), `${fmt(hh.usable)} <small>/ ${fmt(hh.counted)}</small>`, t('app.currentDelayedStale', { length: hh.fresh, length2: hh.delayed, length3: hh.stale, v3: (hh.empty ? `, ${t('app.sourcesEmpty', { n: fmt(hh.empty) })}` : '') + (gaps ? `, ${gaps} ${cl(gaps > 1 ? t('app.dataGaps') : t('app.dataGap'), t('app.operatorsWithoutData'))}` : '') + (notCounted > 0 && !isClient() ? `, ${t('app.sourcesNotCounted', { all: fmt(recs.length), n: fmt(notCounted) })}` : '') }), hh.level === 'bad' ? 'bad' : hh.level === 'warn' ? 'warn' : '', gl('fresh')); })(),
   ].join('');
   // Tabelle: „Δ Sammler“ nur, wenn es etwas zeigt (Live-Abruf mit Abweichung); Lizenzen stehen unter Datenvertrauen › Quellen
   const showDelta = rows.some(r => r.delta && r.delta.diff !== 0);

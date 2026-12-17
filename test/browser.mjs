@@ -70,8 +70,11 @@ async function answerProblems(page, v, mobile) {
     // S4.2: höchstens ein Prognose-Urteil je Bildschirm; Quellenzahl der Antwort = Kachel „Quellen“ (ein Nenner, dataHealth)
     const vh = window.innerHeight, verdicts = [...view.querySelectorAll('.fv-verdict, .fv-verdict-in, .fv-gline')].filter(e => /** @type {HTMLElement} */ (e).offsetParent !== null).map(e => e.getBoundingClientRect().top + window.scrollY).sort((p, q) => p - q);
     for (let i = 1; i < verdicts.length; i++) if (verdicts[i] - verdicts[i - 1] < vh) out.push(`zwei Prognose-Urteile auf einem Bildschirm (${Math.round(verdicts[i - 1])} und ${Math.round(verdicts[i])} px)`);
-    if (x === 'live') { const nums = (t) => (t.match(/\d[\d.]*/g) || []).map(z => +z.replace(/\./g, '')).join('/'); const tileV = [...view.querySelectorAll('#live-tiles .tile')].find(tl => /Quellen|Sources/.test(tl.querySelector('.l')?.textContent || ''))?.querySelector('.v');
-      const ansV = kpis[2]?.querySelector('.ans-v'); if (tileV && ansV && nums(tileV.textContent) !== nums(ansV.textContent)) out.push(`Quellen: Antwort ${ansV.textContent} ≠ Kachel ${tileV.textContent}`); }
+    if (x === 'live') { const nums = (t) => (t.match(/\d[\d.]*/g) || []).map(z => +z.replace(/\./g, '')).join('/'); const hcV = document.querySelector('#filter-count .hc-s');
+      const ansV = kpis[2]?.querySelector('.ans-v'); if (hcV && ansV && nums(hcV.textContent) !== nums(ansV.textContent)) out.push(`Quellen: Antwort ${ansV.textContent} ≠ Kopfzeile ${hcV.textContent}`);
+      // AN-2: keine Kachel wiederholt eine Kennzahl der Antwort
+      const kl = [...kpis].map(k => k.querySelector('dt')?.textContent.trim().split(/\s/)[0]).filter(Boolean), dup = [...view.querySelectorAll('#live-tiles .tile .l')].map(e => e.textContent.trim()).filter(l => kl.some(k => l.startsWith(k)));
+      if (dup.length) out.push(`Kacheln wiederholen die Antwort: ${dup.join(', ')}`); }
     if (mob) { window.scrollTo(0, 0); const b = a.querySelector('.ans-k')?.getBoundingClientRect(); if (b && b.bottom + window.scrollY > 844) out.push(`Kennzahlen enden bei ${Math.round(b.bottom + window.scrollY)} px (über 844)`); }
     return out;
   }, [v, mobile]);
@@ -186,6 +189,9 @@ try {
     }
     const fv = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 390, height: 844 }, firstVisit: true });
     const card = await fv.page.waitForSelector('#first-visit:not([hidden]) button[data-role="betrieb"]', { timeout: 15000 }).catch(() => null);
+    // AN-3: die Karte am Handy lässt die Kennzahlen der Antwort frei
+    const cov = await fv.page.evaluate(() => { const k = document.querySelector('#view-live .ans-k')?.getBoundingClientRect(), c = document.querySelector('#first-visit:not([hidden])')?.getBoundingClientRect(); return k && c ? Math.round(k.bottom - c.top) : null; });
+    if (cov == null || cov > 0) fail(`Erstbesuch-Karte deckt die Kennzahlen zu (${cov} px)`); else console.log(`✓ Erstbesuch-Karte lässt die Kennzahlen frei (${-cov} px Abstand)`);
     if (!card) fail('Erstbesuch-Karte fehlt'); else { await card.click(); await fv.page.waitForTimeout(300); const v = await fv.page.evaluate(() => [location.hash, localStorage.getItem('mp-rolle'), !!document.querySelector('#first-visit[hidden]')]);
       if (v[0] !== '#ops' || v[1] !== 'betrieb' || !v[2]) fail(`Erstbesuch-Karte: ${JSON.stringify(v)}`); else console.log('✓ Erstbesuch-Karte: Wahl „Betrieb“ öffnet die Disposition und wird gemerkt'); }
     await fv.close();

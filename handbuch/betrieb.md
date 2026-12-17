@@ -27,8 +27,10 @@ Sammler-Läufe von Hand nur über Actions → Sammler → Run workflow. Alle Sch
 Ausfall-Wächter (Schritt „Ausfall melden“, Urteil `healthCheck` in `lib/pulse-status.js`): Ein Lauf wird rot und legt ein Issue
 „ausfall“ an, wenn weniger als 90 % der üblichen Quellen liefern oder weniger als 85 % der üblichen Fahrzeuge da sind. Quellen, deren
 Verzeichnis-Manifest im Lauf ausfiel (Fehler „Manifest ausgefallen“, z. B. MOBIDROM NRW), zählen bei den Quellen nicht mit: der Ausfall
-liegt beim Portal. Die Grundzeile nennt sie („Portal ausgefallen, nicht gewertet“); fehlen dadurch Fahrzeuge, schlägt die Fahrzeug-Schwelle
-an (16.12.2026: ein wackelndes NRW-Portal färbte vorher jeden zweiten Lauf rot).
+liegt beim Portal. Die Grundzeile nennt sie („Portal ausgefallen, nicht gewertet“, mit den Fahrzeugen, die diese Quellen vorher hatten);
+auch diese Fahrzeuge (`lastVehicles`, latest 1.5) zählen bei der Fahrzeug-Schwelle nicht gegen den Sammler. Fehlen darüber hinaus
+Fahrzeuge, wird der Lauf weiter rot (16.12.2026: ein wackelndes NRW-Portal färbte jeden zweiten Lauf rot; 17.12.2026: 120 NRW-Quellen
+drei Stunden weg, neun rote Läufe nur wegen der Fahrzeugzahl).
 
 ## Lokal
 

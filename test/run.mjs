@@ -347,7 +347,7 @@ const plog = JSON.parse(await readFile('test/out/pricing-log.json', 'utf8'));
 assert(plog.fields.join() === 'at,sourceId,operator,planId,field,old,new' && plog.changes.some(c => c[1] === 'p_test' && c[3] === 'std' && c[4] === 'unlock' && c[5] === 1 && c[6] === 1.5), 'pricing-log.json: Entsperrpreis 1 → 1,5');
 {
   const kid4 = l4.sources.find(s => s.id === 'mf_test:mfkid');
-  assert(kid4?.status === 'error' && kid4.errors[0] === 'Manifest ausgefallen' && kid4.parent === 'mf_test' && kid4.manifestMissingSince > 0 && l4.sources.find(s => s.id === 'mf_test')?.status === 'error', 'M-6: Kind eines ausgefallenen Manifests aus dem vorigen Stand mit Status error (keine Scheinfahrten, siehe runs.json oben)');
+  assert(kid4?.status === 'error' && kid4.errors[0] === 'Manifest ausgefallen' && kid4.parent === 'mf_test' && kid4.manifestMissingSince > 0 && kid4.lastVehicles > 0 && l4.sources.find(s => s.id === 'mf_test')?.status === 'error', 'M-6: Kind eines ausgefallenen Manifests aus dem vorigen Stand mit Status error (keine Scheinfahrten, siehe runs.json oben)');
   const cellsDay = JSON.parse(await readFile(`test/out/cells/${T.dayOf(Date.now())}/BW.json`, 'utf8'));
   assert(cellsDay.taintChecked === T.CELLS_TAINT_VERSION && !(cellsDay.bandTainted || []).some(Boolean) && cellsDay.minCount === 3 && cellsDay.below, 'M-3/M-11: Zellendatei geprüft (taintChecked, kein Altlauf), kleine Zellen unterdrückt (minCount 3, below)');
   const cv = Object.values(cellsDay.munis || {}).flatMap(m => Object.values(m));

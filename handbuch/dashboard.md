@@ -254,6 +254,15 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Touren: Station hell Gelb statt Braun (zu nah an Werkstatt-Rot, auch bei Normalsicht).
   - Zonen-Beobachtung im Bericht: Plätze von MP-7 statt einer eigenen Reihe (Blau und Violett bei Rot-Grün-Schwäche gleich), nicht mehr zyklisch.
   - `test/palette.test.mjs` prüft Verspätung, Ausfall und Tourenarten (alle Paare), `test/browser.mjs` die Zahl im Schild.
+- **Erster Bildschirm, 17.12.2026 (Runde AN):** Übersicht live gemessen (iPhone 13 und SE, 1280 und 1440 px, Erstbesuch und
+  wiederkehrend). Am Handy deckte die Erstbesuch-Karte die Kennzahlen der Antwort ganz zu; „Verfügbar“, „Gesperrt“ und die Quellenzahl
+  standen bis zu viermal auf dem ersten Bildschirm (Datenlage-Zeile, Antwort, Kacheln).
+  - Kacheln der Übersicht nur noch „Stationen mit Angebot“ und „Energie niedrig“; reserviert und verwaist stehen an den Kennzahlen,
+    leere Feeds, Datenlücken, nicht gezählte Quellen und Bestandslisten unter „Wie gerechnet?“.
+  - Die Datenlage-Zeile unter den Filtern fehlt in der Übersicht (die Antwort sagt dasselbe), in den anderen Ansichten bleibt sie.
+  - Am Handy ersetzt die Antwort den Einleitungssatz der Ansicht (für Screenreader bleibt er da), solange die Ansicht eine Antwort hat.
+  - Erstbesuch-Karte am Handy flach: Frage und drei kurze Knöpfe nebeneinander, ohne Erklärsatz; sie lässt die Kennzahlen frei
+    (`test/browser.mjs` misst den Abstand, ebenso, dass keine Kachel eine Kennzahl der Antwort wiederholt).
 
 ## Sprache
 
