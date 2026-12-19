@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90941733-woche.xml</id>
+  <title>Mobility Pulse – Delft: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:03:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90941733-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90941733:2026-W50</id>
+    <title>Wochenbericht Delft, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.866; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,9).
+Anbieter: NS OV Fiets 815, Check Technologies 757, Donkey Republic 701.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 0,7 (Vorwoche 0,6), Check Technologies 1,7 (Vorwoche 1,4), Donkey Republic 1,3 (Vorwoche 1,0).
+Alarme: 7 (Flotte 4, Nachfrage 2, fahrplan 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+ÖPNV: 92,2 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 40 (36,2 %), 172 (19,0 %), 64 (10,8 %); Verspätung entsteht vor allem zwischen Delft, Krakeelpolderweg und Delft, Station Delft (455, +1,4 min je Fahrt) und zwischen Delft, Krakeelpolderweg und Delft, Delft Station (50, +0,7 min je Fahrt). Echtzeit gab es nur für 20,1 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 10,1 % von 6.198 gezählten Umstiegen geplatzt; am häufigsten an Delft, Hovenpassage (20,2 %), Delft, Julianalaan (15,9 %), Delft, Prinsenhof (14,9 %).
+Fahrplanwechsel am 13.12.: werktags 1.611 statt 1.798 Fahrten; neu: S51; entfallen: Intercity, Sprinter.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90941733:2026-W49</id>
+    <title>Wochenbericht Delft, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.103; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,5).
+Anbieter: NS OV Fiets 1.079, Donkey Republic 799, Check Technologies 706.
+Alarme: 20 (Flotte 20).</summary>
+  </entry>
+</feed>

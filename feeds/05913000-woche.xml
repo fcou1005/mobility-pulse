@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05913000-woche.xml</id>
+  <title>Mobility Pulse – Dortmund: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05913000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05913000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05913000:2026-W50</id>
+    <title>Wochenbericht Dortmund, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05913000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 30.704 (−5 %); je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 1,0).
+Anbieter: Lime 12.528 (+7 %), Voi 9.598 (−12 %), Bolt 6.426 (−9 %).
+Fahrten je Fahrzeug und Tag: Lime 0,9 (Vorwoche 0,9), Voi 1,3 (Vorwoche 1,4), Bolt 1,1 (Vorwoche 1,2).
+Alarme: 6 (Quelle 4, fahrplan 1, Nachfrage 1).
+Feeds: cambio lieferte in 0 % der Läufe (rund 144 Stunden aus, veraltet oder eingefroren), Bolt lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar), Lime lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+Veranstaltungsziele: 2 Termine gemessen – 2 weniger als geschätzt.
+ÖPNV: 83,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,3 % ausgefallen; am unpünktlichsten RB50 (59,6 %), RE1 (52,3 %), RB59 (36,8 %); Verspätung entsteht vor allem zwischen Rabbiner-Rülf-Platz und FDS Golfplatz (U44, +2,4 min je Fahrt) und zwischen Dortmund Markgrafenstraße und Dortmund Westfalenpark (U45, +1,8 min je Fahrt). Echtzeit gab es nur für 21,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 18,9 % von 18.375 gezählten Umstiegen geplatzt; am häufigsten an Dortmund Theodor-Fliedner-Heim (33,0 %), Dortmund Barop Parkhaus (24,7 %), Dortmund Stadion (23,7 %).
+Fahrplanwechsel am 13.12.: werktags 9.754 statt 9.821 Fahrten; entfallen: NJ.
+Diese Woche: 2 Termine, die größten: Cavalluna – Die Farben des Lebens (2 Shows) (Westfalenhallen, Sa., 14:00) – dort zuletzt −57 % Fahrtbeginne im Umkreis; Cavalluna – Die Farben des Lebens (Westfalenhallen, So., 13:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05913000:2026-W49</id>
+    <title>Wochenbericht Dortmund, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05913000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 32.471 (+97 %); je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 0,8).
+Anbieter: Lime 11.724, Voi 10.951 (+23 %), Bolt 7.046 (+31 %).
+Alarme: 47 (Quelle 44, Preise 3).
+Diese Woche: 10 Termine, die größten: Borussia Dortmund – Inter Mailand (Signal Iduna Park, Mi., 21:00); Borussia Dortmund – FC Augsburg (Signal Iduna Park, Sa., 15:30); 12 Karrieretag Dortmund (Westfalenhallen, Do) – dort zuletzt −41 % Fahrtbeginne im Umkreis.</summary>
+  </entry>
+</feed>

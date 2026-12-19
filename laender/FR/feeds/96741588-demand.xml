@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96741588-demand.xml</id>
+  <title>Mobility Pulse – Biarritz: Nachfrage weicht ab</title>
+  <subtitle>Alarme zum Thema Nachfrage weicht ab aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-11T17:59:20Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96741588-demand.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96741588#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:96741588:-:1797011960369</id>
+    <title>Nachfrage in Biarritz deutlich unter Plan (−47 %)</title>
+    <updated>2026-12-11T17:59:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96741588#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 169 Fahrtbeginne statt geplant 321 (−47 %, 18 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:96741588:-:1796935819742</id>
+    <title>Nachfrage in Biarritz deutlich unter Plan (−42 %)</title>
+    <updated>2026-12-10T20:50:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96741588#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 188 Fahrtbeginne statt geplant 326 (−42 %, 20 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+</feed>

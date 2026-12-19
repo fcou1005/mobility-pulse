@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93072336-woche.xml</id>
+  <title>Mobility Pulse – Paris: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:53Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93072336-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93072336#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93072336:2026-W50</id>
+    <title>Wochenbericht Paris, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93072336#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 677.223; je verfügbares Fahrzeug und Tag 4,0 (Vorwoche 3,9).
+Anbieter: Lime 280.829, Voi 209.133, Dott 133.054.
+Fahrten je Fahrzeug und Tag: Lime 6,0 (Vorwoche 5,5), Voi 6,0 (Vorwoche 6,0), Dott 3,9 (Vorwoche 3,7).
+Alarme: 20 (Preise 19, Nachfrage 1).
+Feeds: Vélib&apos; lieferte in 51 % der Läufe (rund 82 Stunden aus, veraltet oder eingefroren); die übrigen 7 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93072336:2026-W49</id>
+    <title>Wochenbericht Paris, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93072336#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 696.893; je verfügbares Fahrzeug und Tag 4,1 (Vorwoche 2,9).
+Anbieter: Lime 283.036, Voi 217.555, Dott 137.794.
+Alarme: 53 (Preise 52, Nachfrage 1).</summary>
+  </entry>
+</feed>

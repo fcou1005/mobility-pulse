@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90655504.xml</id>
+  <title>Mobility Pulse – Gorinchem</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-12T00:25:22Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90655504.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:90655504:2026-12-13</id>
+    <title>Fahrplanwechsel in Gorinchem: Linien 1 neu, 1 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 689 statt 688 Fahrten (+0 %). Neu: RS41. Entfallen: Stoptrein. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90655504:Donkey%20Republic:1796161171604</id>
+    <title>Donkey Republic: Flotte gewachsen in Gorinchem</title>
+    <updated>2026-12-01T21:39:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">121 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90655504:Donkey%20Republic:1796159801596</id>
+    <title>Donkey Republic: Flotte geschrumpft in Gorinchem</title>
+    <updated>2026-12-01T21:16:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 121 Fahrzeuge im Feed seit dem vorigen Lauf (−121).</summary>
+  </entry>
+</feed>

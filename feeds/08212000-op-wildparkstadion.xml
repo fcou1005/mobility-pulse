@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08212000-op-wildparkstadion.xml</id>
+  <title>Mobility Pulse – Karlsruhe: Wildparkstadion</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-19T09:45:32Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08212000-op-wildparkstadion.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08212000&amp;op=Wildparkstadion#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event:08212000:Wildparkstadion:1797673532591</id>
+    <title>Wildparkstadion: wenig Fahrzeuge vor Karlsruher SC – Dynamo Dresden</title>
+    <updated>2026-12-19T09:45:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08212000&amp;op=Wildparkstadion#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Beginn 13:00 Uhr. Im Umkreis von 500 m stehen 27 verfügbare Fahrzeuge (Dott 20, Bolt 5, nextbike 2); bei früheren Terminen begannen dort im Fenster 187 statt 12 Fahrten – rund 175 mehr. Je Anbieter (Ziel nach Flottenanteil in der Stadt): stadtmobil 0 von 65, Bolt 5 von 42, nextbike 2 von 31, Dott 20 von 36. Fahrzeuge bis zum Ende (≈ 16:00 Uhr) an die Ausgänge bringen.</summary>
+  </entry>
+</feed>

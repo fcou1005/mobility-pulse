@@ -1,0 +1,1 @@
+{"schemaVersion":"1.8","at":1797678697868,"ags":"13075083","days":[["2026-12-13","2026-12-19"],["2026-12-11","2026-12-12"]],"runs":[440,103],"fields":["zelle","anbieter","bestand","bestand_vorwoche","starts","starts_vorwoche"],"rows":[["21653:3890","nextbike",13.8,14,null,null],["21655:3889","nextbike",5.9,6,null,null],["21660:3900","nextbike",2.9,3,null,null]]}

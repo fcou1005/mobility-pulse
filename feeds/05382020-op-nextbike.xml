@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05382020-op-nextbike.xml</id>
+  <title>Mobility Pulse – Hennef (Sieg): nextbike</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-19T07:35:58Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05382020-op-nextbike.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05382020:nextbike:1797665758166</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T07:35:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-welo meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (16 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05382020:nextbike:1797654309948</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:25:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-welo meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 83 weitere Gemeinden (18 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05382020:nextbike:1797654309948</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:25:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-welo:source-nextbike-welo meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 83 weitere Gemeinden (18 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05382020:nextbike:1797596598928</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T12:23:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-welo meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (12 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05382020:nextbike:1797590220328</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T10:37:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-welo meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (16 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05382020:nextbike:1797586270083</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T09:31:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-welo meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (13 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05382020:nextbike:1797504755296</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T10:52:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-welo:source-nextbike-welo meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 81 weitere Gemeinden (24 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05382020:nextbike:2026-W50</id>
+    <title>nextbike in Hennef (Sieg), KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 159 (−15 %), Anteil 100 % aller Fahrten in Hennef (Sieg) (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,4), Rang 1 von 1; Flotte im Mittel ≈ 62 Fahrzeuge (Vorwoche 69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05382020:nextbike:2026-W49</id>
+    <title>nextbike in Hennef (Sieg), KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05382020&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 187, Anteil 100 % aller Fahrten in Hennef (Sieg) (Rang 1 von 1).</summary>
+  </entry>
+</feed>

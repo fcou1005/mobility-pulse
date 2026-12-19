@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/14612000-woche.xml</id>
+  <title>Mobility Pulse – Dresden: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/14612000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14612000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:14612000:2026-W50</id>
+    <title>Wochenbericht Dresden, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14612000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 30.151 (−17 %); je verfügbares Fahrzeug und Tag 1,5 (Vorwoche 1,7).
+Anbieter: nextbike 21.171 (−16 %), Lime 8.980 (−20 %).
+Fahrten je Fahrzeug und Tag: nextbike 1,8 (Vorwoche 2,1), Lime 1,1 (Vorwoche 1,3).
+Alarme: 5 (fahrplan 2, Veranstaltung 1, storm 1, Nachfrage 1).
+Feeds: alle 3 Anbieter durchgehend.
+Veranstaltungsziele: 1 Termin gemessen – 1 weniger als geschätzt.
+ÖPNV: 90,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 477 (30,7 %), 333 (28,6 %), 261 (28,0 %); Verspätung entsteht vor allem zwischen Wangen Südring / Am Gehrenberg und Bielefeld, Wittekindstraße (160, +0,4 min je Fahrt). Echtzeit gab es nur für 32,7 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 9,6 % von 7.638 gezählten Umstiegen geplatzt; am häufigsten an Dresden Walpurgisstraße (19,6 %), Dresden Pirnaischer Platz (15,4 %), Dresden Wasaplatz (14,7 %).
+Fahrplanwechsel am 13.12.: Fahrplan unvollständig gemeldet (Echtzeit-Daten bei 0,9 % der Vorwoche); der Vergleich der Linien ist ausgesetzt.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:14612000:2026-W49</id>
+    <title>Wochenbericht Dresden, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=14612000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 36.376 (±0 %); je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 1,7).
+Anbieter: nextbike 25.116 (±0 %), Lime 11.260 (+2 %).
+Alarme: 1 (ÖPNV 1).
+Diese Woche: 6 Termine, die größten: Dynamo Dresden – Energie Cottbus (Rudolf-Harbig-Stadion, Sa., 20:30) – dort zuletzt ×5 Fahrtbeginne im Umkreis.</summary>
+  </entry>
+</feed>

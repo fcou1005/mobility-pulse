@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08335043-woche.xml</id>
+  <title>Mobility Pulse – Konstanz: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08335043-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335043#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08335043:2026-W50</id>
+    <title>Wochenbericht Konstanz, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335043#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.824 (−9 %); je verfügbares Fahrzeug und Tag 1,4 (Vorwoche 1,4).
+Anbieter: Lime 1.806 (−10 %), Hopp Konstanz 1.064 (−9 %), Zeus 655 (−13 %).
+Fahrten je Fahrzeug und Tag: Lime 3,4 (Vorwoche 3,3), Hopp Konstanz 1,6 (Vorwoche 1,7), Zeus 1,1 (Vorwoche 1,1).
+Alarme: 8 (storm 6, fahrplan 1, Flotte 1).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 94,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 7394 (22,2 %), 700 (14,1 %), 13 (11,2 %). Echtzeit gab es nur für 38,7 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 5,7 % von 1.463 gezählten Umstiegen geplatzt; am häufigsten an Konstanz Konzilstr./Theater (11,1 %), Wollmatingen Rathaus (9,8 %), Konstanz (8,3 %).
+Fahrplanwechsel am 13.12.: werktags 1.148 statt 1.240 Fahrten; entfallen: 13/4, 4/13.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08335043:2026-W49</id>
+    <title>Wochenbericht Konstanz, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08335043#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 4.198 (−1 %); je verfügbares Fahrzeug und Tag 1,4 (Vorwoche 1,4).
+Anbieter: Lime 1.998 (−3 %), Hopp Konstanz 1.169 (+3 %), Zeus 751 (+5 %).
+Keine Alarme.</summary>
+  </entry>
+</feed>

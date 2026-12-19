@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/02000000.xml</id>
+  <title>Mobility Pulse – Hamburg</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-19T08:42:05Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/02000000.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=02000000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw-korr:02000000:2026-12-13</id>
+    <title>Fahrplanwechsel in Hamburg: 29 Linien fahren doch</title>
+    <updated>2026-12-19T08:42:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=02000000#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Anders als zuerst gemeldet fahren U3, 5, U1, 234, U2, 3, 23, 13, 42, 9, 4, 8, 181, 174, 18, 26, 24, 19, 40, X35, 21, 32, 25, 255, 29, 292, 261, U4, 37 auch nach dem Wechsel (U3, 5, U1, 234, U2, 3, 23, 13, 42, 9, 4, 8, 181, 174, 18, 26, 24, 19, 40, X35, 21, 32, 25, 255, 29, 292, 261, U4, 37 laut nachgemeldetem Fahrplan). Werktags fahren jetzt laut Fahrplan 27.832 statt 31.141 Fahrten; die Disposition nimmt nur noch die Halte tatsächlich gekürzter Linien als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:02000000:-:1797555953087</id>
+    <title>Unwetter in Hamburg: NEBEL ab Fr., 00:00</title>
+    <updated>2026-12-18T01:05:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=02000000#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung NEBEL von Fr., 00:00 bis Fr., 06:00 (Stufe 1 von 4). Im Stadtgebiet stehen 3.874 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+</feed>

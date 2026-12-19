@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95920093-woche.xml</id>
+  <title>Mobility Pulse – Le Bouscat: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:53Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95920093-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95920093#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95920093:2026-W50</id>
+    <title>Wochenbericht Le Bouscat, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95920093#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.666; je verfügbares Fahrzeug und Tag 1,4 (Vorwoche 1,0).
+Anbieter: Dott 581, Le Vélo par TBM 581, Pony 354.
+Fahrten je Fahrzeug und Tag: Dott 2,3 (Vorwoche 1,4), Le Vélo par TBM 0,9 (Vorwoche 0,6), Pony 1,7 (Vorwoche 1,3).
+Alarme: 1 (fahrplan 1).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 84,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,8 % ausgefallen; am unpünktlichsten 33 (22,3 %), 35 (18,6 %), 15 (16,5 %); Verspätung entsteht vor allem zwischen Hippodrome und Avenue du Taillan (23, +0,8 min je Fahrt) und zwischen Tivoli und Barrière du Médoc (av d&apos;Eysines) (9, +0,3 min je Fahrt).
+Anschlüsse: 15,7 % von 2.259 gezählten Umstiegen geplatzt; am häufigsten an Mairie du Bouscat (19,5 %), Polyclinique Bordeaux Nord (19,1 %), Avenue Ausone (18,7 %).
+Fahrplanwechsel am 13.12.: werktags 1.287 statt 0 Fahrten; neu: D, 15, 9, 35.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95920093:2026-W49</id>
+    <title>Wochenbericht Le Bouscat, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95920093#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.666; je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 1,0).
+Anbieter: Dott 627, Le Vélo par TBM 525, Pony 374.
+Alarme: 1 (Preise 1).</summary>
+  </entry>
+</feed>

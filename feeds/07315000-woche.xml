@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/07315000-woche.xml</id>
+  <title>Mobility Pulse – Mainz: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/07315000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07315000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:07315000:2026-W50</id>
+    <title>Wochenbericht Mainz, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07315000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 7.387 (−7 %); je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,1).
+Alarme: 4 (ÖPNV 2, fahrplan 1, einschr 1).
+Feeds: alle 3 Anbieter durchgehend.
+ÖPNV: 86,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten RB31 (34,5 %), S6 (26,5 %), 74 (24,7 %); Verspätung entsteht vor allem zwischen Sulzbach (M) Murrhardter Str. und Alfter Witterschlick Kirche (50, +0,5 min je Fahrt) und zwischen Hellefeld, Wengeler Höhe und Weikerstetten, Ort (63, +0,6 min je Fahrt).
+Anschlüsse: 13,6 % von 4.944 gezählten Umstiegen geplatzt; am häufigsten an Mainz Hbf (15,9 %), Mainz, Pariser Tor (14,1 %), Mainz, Hbf West/Taubertsbergb. (11,5 %).
+Fahrplanwechsel am 13.12.: werktags 3.602 statt 3.710 Fahrten; entfallen: 10A, SEV52, S8E, S8A.
+Diese Woche: 1 Termine, die größten: 1. FSV Mainz 05 – 1. FC Köln (Mewa Arena, Sa., 15:30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:07315000:2026-W49</id>
+    <title>Wochenbericht Mainz, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07315000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 7.954 (−1 %); je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,2).
+Keine Alarme.
+Diese Woche: 1 Termine, die größten: 1. FSV Mainz 05 – SC Freiburg (Mewa Arena, So., 15:30).</summary>
+  </entry>
+</feed>

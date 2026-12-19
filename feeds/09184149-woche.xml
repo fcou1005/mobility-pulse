@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/09184149-woche.xml</id>
+  <title>Mobility Pulse – Unterschleißheim: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/09184149-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09184149#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09184149:2026-W50</id>
+    <title>Wochenbericht Unterschleißheim, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09184149#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 147 (−6 %); je verfügbares Fahrzeug und Tag 0,2 (Vorwoche 0,2).
+Alarme: 9 (storm 7, fahrplan 2).
+Feed nextbike: durchgehend.
+ÖPNV: 92,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten S1 (40,0 %), X202 (16,5 %), X206 (13,0 %).
+Anschlüsse: 10,6 % von 576 gezählten Umstiegen geplatzt; am häufigsten an Lohhof (S) Süd (13,8 %), Unterschleißheim (S/R) Ost (11,0 %), Lohhof, Sportpark (6,8 %).
+Fahrplanwechsel am 13.12.: werktags 909 statt 985 Fahrten; entfallen: 291.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09184149:2026-W49</id>
+    <title>Wochenbericht Unterschleißheim, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09184149#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 156 (−22 %); je verfügbares Fahrzeug und Tag 0,2 (Vorwoche 0,3).
+Keine Alarme.</summary>
+  </entry>
+</feed>

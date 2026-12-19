@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08226095-woche.xml</id>
+  <title>Mobility Pulse – Walldorf: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08226095-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226095#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08226095:2026-W50</id>
+    <title>Wochenbericht Walldorf, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226095#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 917 (−16 %); je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,8).
+Anbieter: nextbike 847 (−14 %), Zeus 70 (−33 %).
+Fahrten je Fahrzeug und Tag: nextbike 0,7 (Vorwoche 0,8), Zeus 0,5 (Vorwoche 0,5).
+Alarme: 1 (fahrplan 1).
+Feeds: Zeus lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+ÖPNV: 70,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 19,7 % ausgefallen; am unpünktlichsten 720 (19,5 %), 749 (13,1 %), 721 (11,0 %). Echtzeit gab es nur für 26,8 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 612 statt 571 Fahrten; entfallen: 7932.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08226095:2026-W49</id>
+    <title>Wochenbericht Walldorf, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08226095#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.087 (+2 %); je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,8).
+Anbieter: nextbike 983 (−1 %), Zeus 104 (+39 %).
+Keine Alarme.</summary>
+  </entry>
+</feed>

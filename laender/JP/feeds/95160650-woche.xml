@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95160650-woche.xml</id>
+  <title>Mobility Pulse – Yokohama: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-13T21:18:14Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95160650-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95160650#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95160650:2026-W50</id>
+    <title>Wochenbericht Yokohama, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-13T21:18:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95160650#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 40.512; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,5).
+Anbieter: HELLO CYCLING 23.324, docomo bike share 17.188.
+Fahrten je Fahrzeug und Tag: HELLO CYCLING 1,0 (Vorwoche 1,4), docomo bike share 1,4 (Vorwoche 1,8).
+Alarme: 6 (Nachfrage 4, Flotte 2).
+Feeds: alle 2 Anbieter durchgehend.
+Veranstaltungsziele: 1 Termin gemessen – 1 weniger als geschätzt.
+Diese Woche: 7 Termine, die größten: .Wed. - .Thu. 米津玄師 2026 TOUR / GHOST (Kアリーナ横浜, Mi); .Sat. 優里 2026年 最後の単独公演 (Kアリーナ横浜, Sa); .Sun. 星降る晩餐会 (Kアリーナ横浜, So).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95160650:2026-W49</id>
+    <title>Wochenbericht Yokohama, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95160650#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 57.207; je verfügbares Fahrzeug und Tag 1,6 (Vorwoche 1,7).
+Anbieter: HELLO CYCLING 32.840, docomo bike share 24.367.
+Alarme: 1 (Nachfrage 1).
+Diese Woche: 3 Termine, die größten: .Fri. - .Sat. 2026 AND2BLE FAN-CON ＜W!nter inside＞ In Yokohama (Kアリーナ横浜, Fr); .Sun. 2026年 最後の単独公演！の1週間前に追加公演 (Kアリーナ横浜, So); モーニング娘。&apos;26 コンサートツアー秋「超 Heartful 11 コスモス」～小田さくら FINAL～ (横浜アリーナ, Fr., 12:00) – dort zuletzt −76 % Fahrtbeginne im Umkreis.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05162022.xml</id>
+  <title>Mobility Pulse – Meerbusch</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-19T10:50:46Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05162022.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797677446873</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T10:50:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797668381294</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T08:19:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 32 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797665758166</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T07:35:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (16 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:sigo:1797659275822</id>
+    <title>sigo: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T05:47:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_sigo-meerbusch:source-sigo-meerbusch meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797656819188</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T05:06:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-duesseldorf:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 7 weitere Gemeinden (3 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797654309948</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:25:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bolt-duesseldorf-moenchengladbach:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 16 weitere Gemeinden (3 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797654309948</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:25:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 83 weitere Gemeinden (18 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:sigo:1797654309948</id>
+    <title>sigo: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:25:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_sigo-meerbusch:source-sigo-meerbusch meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 6 weitere Gemeinden (12 Feeds) – Störung bei sigo, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:sigo:1797654309948</id>
+    <title>sigo: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:25:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_sigo-nrw:source-sigo-meerbusch meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 6 weitere Gemeinden (12 Feeds) – Störung bei sigo, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797654309948</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:25:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 33 weitere Gemeinden (19 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797653061446</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:04:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 33 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797653061446</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-19T04:04:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797650492246</id>
+    <title>Bolt: Feed eingefroren</title>
+    <updated>2026-12-19T03:21:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach liefert seit 24 Stunden dieselben 2.897 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 8 weitere Gemeinden (1 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797626205925</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T20:36:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 33 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797626205925</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T20:36:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797608153677</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T15:35:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 32 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797608153677</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T15:35:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797608153677</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T15:35:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 32 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:sigo:1797606874792</id>
+    <title>sigo: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T15:14:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_sigo-nrw:source-sigo-meerbusch meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 6 weitere Gemeinden (8 Feeds) – Störung bei sigo, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797604317367</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T14:31:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 30 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797604317367</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T14:31:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797600484816</id>
+    <title>Bolt: Feed eingefroren</title>
+    <updated>2026-12-18T13:28:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bolt-duesseldorf-moenchengladbach:source-bolt-duesseldorf-moenchengladbach liefert seit 24 Stunden dieselben 2.897 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 15 weitere Gemeinden (6 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797600484816</id>
+    <title>Bolt: Feed eingefroren</title>
+    <updated>2026-12-18T13:28:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bolt-nrw:source-bolt-duesseldorf-moenchengladbach liefert seit 24 Stunden dieselben 2.897 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 15 weitere Gemeinden (6 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797596598928</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T12:23:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (12 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797592825996</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T11:20:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 30 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797592825996</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T11:20:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 18 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797590220328</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T10:37:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (16 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797586270083</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T09:31:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797586270083</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T09:31:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797586270083</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T09:31:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (13 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797574908263</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T06:21:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 30 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797574908263</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T06:21:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797574908263</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T06:21:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 30 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797559656010</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T02:07:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 32 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797559656010</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-18T02:07:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797548168996</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T22:56:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 32 weitere Gemeinden (12 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797548168996</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T22:56:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797541744980</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T21:09:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 34 weitere Gemeinden (25 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797541744980</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T21:09:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797541744980</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T21:09:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-duesseldorf:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 34 weitere Gemeinden (25 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797541744980</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T21:09:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 34 weitere Gemeinden (25 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797537919871</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T20:05:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 34 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797537919871</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T20:05:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797537919871</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T20:05:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 34 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797536603997</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T19:43:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 36 weitere Gemeinden (5 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797531482365</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T18:18:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 34 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797531482365</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T18:18:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Voi:1797531482365</id>
+    <title>Voi: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T18:18:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_voi-nrw:source-voi-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 34 weitere Gemeinden (24 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797504755296</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T10:52:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 81 weitere Gemeinden (24 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797504755296</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T10:52:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bolt-duesseldorf-moenchengladbach:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (8 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:Bolt:1797504755296</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T10:52:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bolt-nrw:source-bolt-duesseldorf-moenchengladbach meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (8 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:nextbike:1797504755296</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T10:52:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-duesseldorf:source-nextbike-duesseldorf meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 81 weitere Gemeinden (24 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:sigo:1797504755296</id>
+    <title>sigo: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T10:52:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_sigo-meerbusch:source-sigo-meerbusch meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 7 weitere Gemeinden (15 Feeds) – Störung bei sigo, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05162022:sigo:1797504755296</id>
+    <title>sigo: offener Feed nicht erreichbar</title>
+    <updated>2026-12-17T10:52:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05162022#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_sigo-nrw:source-sigo-meerbusch meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 7 weitere Gemeinden (15 Feeds) – Störung bei sigo, nicht nur hier.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/03241001-woche.xml</id>
+  <title>Mobility Pulse – Hannover: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/03241001-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03241001#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03241001:2026-W50</id>
+    <title>Wochenbericht Hannover, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03241001#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 21.490 (−15 %); je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,3).
+Anbieter: Donkey 10.945 (−17 %), Dott 9.583 (−12 %), nextbike 901 (−23 %).
+Fahrten je Fahrzeug und Tag: Donkey 1,7 (Vorwoche 2,2), Dott 1,1 (Vorwoche 1,2), nextbike 0,3 (Vorwoche 0,3).
+Alarme: 2 (fahrplan 1, storm 1).
+Feeds: alle 4 Anbieter durchgehend.
+ÖPNV: 92,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten S1 (32,3 %), S5 (30,8 %), S2 (28,1 %); Verspätung entsteht vor allem zwischen Hannover Dreifaltigkeitskirche und Hannover Wedekindstraße (121, +1,0 min je Fahrt) und zwischen Hannover Thielenplatz/Schausp. und Hannover Hauptbahnhof (121, +0,7 min je Fahrt).
+Anschlüsse: 5,8 % von 109.277 gezählten Umstiegen geplatzt; am häufigsten an Hannover-Nordstadt (29,4 %), Hannover Elsenborner Straße (15,0 %), Hannover Melanchthonstraße (14,1 %).
+Fahrplanwechsel am 13.12.: werktags 8.226 statt 8.299 Fahrten; entfallen: 12.
+Diese Woche: 5 Termine, die größten: Hannover 96 – 1. FC Kaiserslautern (Heinz-von-Heiden-Arena, So., 13:30); UNHEILIG (ZAG-Arena, Fr., 19:15); DIE FANTASTISCHEN VIER (ZAG-Arena, Sa., 20:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03241001:2026-W49</id>
+    <title>Wochenbericht Hannover, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03241001#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 25.280 (+6 %); je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 1,2).
+Anbieter: Donkey 13.126 (+8 %), Dott 10.942 (+4 %), nextbike 1.177 (+11 %).
+Keine Alarme.</summary>
+  </entry>
+</feed>

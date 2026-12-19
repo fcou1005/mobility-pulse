@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91785750.xml</id>
+  <title>Mobility Pulse – Zürich</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-19T09:26:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91785750.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Voi:1797672415988</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T09:26:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 06 Uhr weniger als die Hälfte der üblichen Fahrzeuge (79 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 2 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Lime:1797653163406</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T04:06:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Velospot:1797649373595</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T03:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797598066066</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-18T12:47:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">763 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+762).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Lime:1797590447093</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-18T10:40:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 07 Uhr weniger als die Hälfte der üblichen Fahrzeuge (82 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Velospot:1797575110478</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-18T06:25:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 14 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797575110478</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+48 %)</title>
+    <updated>2026-12-18T06:25:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.348 Fahrtbeginne statt geplant 1.582 (+48 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Voi:1797548294705</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T22:58:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 19 Uhr weniger als die Hälfte der üblichen Fahrzeuge (91 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 7 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bolt:1797529107041</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T17:38:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797490650684</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+79 %)</title>
+    <updated>2026-12-17T06:57:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.459 Fahrtbeginne statt geplant 1.374 (+79 %, 7 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Lime:1797459645592</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T22:20:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 20 Uhr weniger als die Hälfte der üblichen Fahrzeuge (88 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Velospot:1797424056633</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T12:27:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (94 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 17 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797424056633</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-16T12:27:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 3.860 Fahrtbeginne statt geplant 6.525 (−41 %, 12 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797418880178</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-16T11:01:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">770 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+769).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797416302239</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-16T10:18:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 794 Fahrzeuge im Feed seit dem vorigen Lauf (−793).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Voi:1797404689004</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T07:04:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 04 Uhr weniger als die Hälfte der üblichen Fahrzeuge (99 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 6 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bolt:1797400818664</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T06:00:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bolt:1797321154008</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T07:52:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 05 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bird:1797321154008</id>
+    <title>Bird: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T07:52:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797317465688</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−49 %)</title>
+    <updated>2026-12-15T06:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 543 Fahrtbeginne statt geplant 1.063 (−49 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Lime:1797302505703</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T02:41:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797301201190</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-15T02:20:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">779 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+778).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797298741967</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-15T01:39:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 781 Fahrzeuge im Feed seit dem vorigen Lauf (−780).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797295062107</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-15T00:37:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">781 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+780).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797292461159</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-14T23:54:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 778 Fahrzeuge im Feed seit dem vorigen Lauf (−777).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797291095634</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-14T23:31:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">778 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+777).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Velospot:1797275839700</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T19:17:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (79 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 10 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797233650836</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-14T07:34:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">756 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+755).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797232304912</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-14T07:11:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 763 Fahrzeuge im Feed seit dem vorigen Lauf (−762).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Voi:1797229786017</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T06:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797229786017</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−71 %)</title>
+    <updated>2026-12-14T06:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 426 Fahrtbeginne statt geplant 1.473 (−71 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bolt:1797226096600</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T05:28:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797192922949</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-13T20:15:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 774 Fahrzeuge im Feed seit dem vorigen Lauf (−773).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797190429592</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-13T19:33:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">772 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+771).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797187947287</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-13T18:52:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 773 Fahrzeuge im Feed seit dem vorigen Lauf (−772).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Lime:1797172866064</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-13T14:41:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 12 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797160252783</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-13T11:10:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">778 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+777).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1797137695055</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-13T04:54:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 788 Fahrzeuge im Feed seit dem vorigen Lauf (−787).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797055395364</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−60 %)</title>
+    <updated>2026-12-12T06:03:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.996 Fahrtbeginne statt geplant 5.037 (−60 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Voi:1797047823978</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-12T03:57:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bolt:1797016310963</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T19:11:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796966285163</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+60 %)</title>
+    <updated>2026-12-11T05:18:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.155 Fahrtbeginne statt geplant 722 (+60 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796959993729</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-11T03:33:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">782 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+781).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796957523017</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-11T02:52:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 784 Fahrzeuge im Feed seit dem vorigen Lauf (−783).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796953872740</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-11T01:51:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">783 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+782).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Velospot:1796924549230</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T17:42:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (78 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 14 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796920752677</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-10T16:39:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 773 Fahrzeuge im Feed seit dem vorigen Lauf (−772).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Lime:1796890431039</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T08:13:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 06 Uhr weniger als die Hälfte der üblichen Fahrzeuge (92 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Voi:1796841281697</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T18:34:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (86 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 10 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bolt:1796841281697</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T18:34:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796814448989</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-09T11:07:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 780 Fahrzeuge im Feed seit dem vorigen Lauf (−778).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796809240706</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-09T09:40:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">777 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+775).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796806669458</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-09T08:57:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 782 Fahrzeuge im Feed seit dem vorigen Lauf (−780).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796799136904</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−53 %)</title>
+    <updated>2026-12-09T06:52:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 816 Fahrtbeginne statt geplant 1.735 (−53 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Velospot:1796783922397</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T02:38:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 6 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796766214633</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-08T21:43:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">773 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+771).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91785750:Bird:1796702687617</id>
+    <title>Bird: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T04:04:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796621700334</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−80 %)</title>
+    <updated>2026-12-07T05:35:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 886 Fahrtbeginne statt geplant 4.426 (−80 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796552741912</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-06T10:25:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">780 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+778).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796550149803</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-06T09:42:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 775 Fahrzeuge im Feed seit dem vorigen Lauf (−773).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796546324088</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-06T08:38:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">778 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+776).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796545046973</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-06T08:17:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 780 Fahrzeuge im Feed seit dem vorigen Lauf (−778).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796541180391</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-06T07:13:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">775 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+773).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796532030701</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-06T04:40:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 778 Fahrzeuge im Feed seit dem vorigen Lauf (−776).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796525709902</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-06T02:55:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">779 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+777).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796523155233</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-06T02:12:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 776 Fahrzeuge im Feed seit dem vorigen Lauf (−774).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796486462839</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-05T16:01:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 788 Fahrzeuge im Feed seit dem vorigen Lauf (−786).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796483868176</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-05T15:17:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">788 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+786).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796473336472</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-05T12:22:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">773 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+771).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796451045958</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+652 %)</title>
+    <updated>2026-12-05T06:10:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 5.271 Fahrtbeginne statt geplant 701 (+652 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796412934335</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-04T19:35:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 782 Fahrzeuge im Feed seit dem vorigen Lauf (−780).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796410358958</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-04T18:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">784 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+782).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796364097981</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+583 %)</title>
+    <updated>2026-12-04T06:01:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.942 Fahrtbeginne statt geplant 431 (+583 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796301074329</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-03T12:31:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 794 Fahrzeuge im Feed seit dem vorigen Lauf (−792).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796297146657</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-03T11:25:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">798 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+796).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796294578150</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-03T10:42:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 805 Fahrzeuge im Feed seit dem vorigen Lauf (−803).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796287951921</id>
+    <title>Bolt: Flotte gewachsen in Zürich</title>
+    <updated>2026-12-03T08:52:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">780 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+778).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:Bolt:1796252429859</id>
+    <title>Bolt: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-02T23:00:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 800 Fahrzeuge im Feed seit dem vorigen Lauf (−799).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91785750:carvelo%20eCargo-Bike%20Sharing:1796252429859</id>
+    <title>carvelo eCargo-Bike Sharing: Flotte geschrumpft in Zürich</title>
+    <updated>2026-12-02T23:00:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 30 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+</feed>

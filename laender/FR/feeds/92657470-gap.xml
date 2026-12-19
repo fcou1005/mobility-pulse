@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92657470-gap.xml</id>
+  <title>Mobility Pulse – Montrouge: Liefert kaum Fahrzeuge</title>
+  <subtitle>Alarme zum Thema Liefert kaum Fahrzeuge aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-09T10:00:04Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92657470-gap.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92657470#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:92657470:V%C3%A9lib&apos;:1796810404736</id>
+    <title>Vélib&apos;: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T10:00:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92657470#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 07 Uhr weniger als die Hälfte der üblichen Fahrzeuge (60 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Vélib&apos;, nicht nur hier.</summary>
+  </entry>
+</feed>

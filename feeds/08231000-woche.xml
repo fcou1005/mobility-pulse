@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08231000-woche.xml</id>
+  <title>Mobility Pulse – Pforzheim: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08231000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08231000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08231000:2026-W50</id>
+    <title>Wochenbericht Pforzheim, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08231000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.731 (−11 %); je verfügbares Fahrzeug und Tag 2,4 (Vorwoche 2,7).
+Alarme: 2 (fahrplan 2).
+Feeds: Zeus lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+ÖPNV: 79,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 17 (35,3 %), 7 (29,0 %), 715 (28,6 %). Echtzeit gab es nur für 39,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 10,6 % von 6.111 gezählten Umstiegen geplatzt; am häufigsten an Pforzheim Hbf (19,4 %), Pforzheim ZOB (13,0 %), Pforzheim Leopoldplatz (12,2 %).
+Fahrplanwechsel am 13.12.: werktags 2.411 statt 2.691 Fahrten; entfallen: 763, 720, 722.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08231000:2026-W49</id>
+    <title>Wochenbericht Pforzheim, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08231000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.060 (+10 %); je verfügbares Fahrzeug und Tag 2,7 (Vorwoche 2,4).
+Keine Alarme.</summary>
+  </entry>
+</feed>

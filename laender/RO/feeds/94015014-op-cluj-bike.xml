@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94015014-op-cluj-bike.xml</id>
+  <title>Mobility Pulse – Cluj-Napoca: Cluj Bike</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-14T23:54:19Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94015014-op-cluj-bike.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94015014&amp;op=Cluj%20Bike#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94015014:Cluj%20Bike:1797292459916</id>
+    <title>Cluj Bike: Flotte gewachsen in Cluj-Napoca</title>
+    <updated>2026-12-14T23:54:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94015014&amp;op=Cluj%20Bike#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">315 statt 236 Fahrzeuge im Feed seit dem vorigen Lauf (+79).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94015014:Cluj%20Bike:1797291094844</id>
+    <title>Cluj Bike: Flotte gewachsen in Cluj-Napoca</title>
+    <updated>2026-12-14T23:31:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94015014&amp;op=Cluj%20Bike#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">236 statt 115 Fahrzeuge im Feed seit dem vorigen Lauf (+121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94015014:Cluj%20Bike:2026-W50</id>
+    <title>Cluj Bike in Cluj-Napoca, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T04:02:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94015014&amp;op=Cluj%20Bike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 148, Anteil 100 % aller Fahrten in Cluj-Napoca (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,1 (Vorwoche 0,1), Rang 1 von 1; Flotte im Mittel ≈ 293 Fahrzeuge (Vorwoche 299).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94015014:Cluj%20Bike:1797161490978</id>
+    <title>Cluj Bike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-13T11:31:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94015014&amp;op=Cluj%20Bike#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 10 Uhr weniger als die Hälfte der üblichen Fahrzeuge (72 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94015014:Cluj%20Bike:1797150228438</id>
+    <title>Cluj Bike: Flotte geschrumpft in Cluj-Napoca</title>
+    <updated>2026-12-13T08:23:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94015014&amp;op=Cluj%20Bike#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">91 statt 232 Fahrzeuge im Feed seit dem vorigen Lauf (−141).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08121000-woche.xml</id>
+  <title>Mobility Pulse – Heilbronn: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08121000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08121000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08121000:2026-W50</id>
+    <title>Wochenbericht Heilbronn, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08121000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.579 (−23 %); je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 1,1).
+Alarme: 4 (fahrplan 2, storm 1, ÖPNV 1).
+Feeds: alle 3 Anbieter durchgehend.
+ÖPNV: 77,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,7 % ausgefallen; am unpünktlichsten 62 (34,4 %), 662 (33,6 %), 8 (32,7 %).
+Anschlüsse: 18,5 % von 878 gezählten Umstiegen geplatzt; am häufigsten an Heilbronn Hbf (31,7 %), Heilbronn Rathaus (14,9 %).
+Fahrplanwechsel am 13.12.: werktags 1.593 statt 1.554 Fahrten; entfallen: RB10a, RB18.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08121000:2026-W49</id>
+    <title>Wochenbericht Heilbronn, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08121000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 4.652 (+12 %); je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,2).
+Alarme: 2 (ÖPNV 2).</summary>
+  </entry>
+</feed>

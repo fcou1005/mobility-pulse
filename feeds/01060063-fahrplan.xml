@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/01060063-fahrplan.xml</id>
+  <title>Mobility Pulse – Norderstedt: Fahrplanwechsel</title>
+  <subtitle>Alarme zum Thema Fahrplanwechsel aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-19T08:42:05Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/01060063-fahrplan.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01060063#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw-korr:01060063:2026-12-13</id>
+    <title>Fahrplanwechsel in Norderstedt: 21 Linien fahren doch</title>
+    <updated>2026-12-19T08:42:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01060063#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Anders als zuerst gemeldet fahren U1, 24, 192, 191, 178, 278, 293, 492, 493, 193, 194, 494, 393, 593, 395, 295, 594, 378, 394, 7550, 796 auch nach dem Wechsel (796 laut Echtzeit; U1, 24, 192, 191, 178, 278, 293, 492, 493, 193, 194, 494, 393, 593, 395, 295, 594, 378, 394, 7550 laut nachgemeldetem Fahrplan). Werktags fahren jetzt laut Fahrplan 2.336 statt 2.409 Fahrten; die Disposition nimmt nur noch die Halte tatsächlich gekürzter Linien als Ziele.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,1 @@
+{"schemaVersion":"1.8","version":1,"ags":"08335035","at":1797678697868,"zonesAt":1797647944686,"econ":null,"groups":{"months":["2026-11","2026-12"],"fields":["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"],"events":[]},"zones":{"Zeus":{"path":null,"files":[{"file":"zeus_singen.json","at":1797647944686}]}},"parking":{}}

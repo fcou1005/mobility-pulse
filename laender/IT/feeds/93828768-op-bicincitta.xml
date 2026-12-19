@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93828768-op-bicincitta.xml</id>
+  <title>Mobility Pulse – Siena: Bicincittà</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-14T20:18:58Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93828768-op-bicincitta.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93828768&amp;op=Bicincitt%C3%A0#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93828768:Bicincitt%C3%A0:1797279538333</id>
+    <title>Bicincittà: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T20:18:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93828768&amp;op=Bicincitt%C3%A0#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93828768:Bicincitt%C3%A0:1796962405119</id>
+    <title>Bicincittà: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T04:13:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93828768&amp;op=Bicincitt%C3%A0#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 7 weitere Gemeinden – Ausfall bei Bicincittà, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93828768:Bicincitt%C3%A0:2026-W49</id>
+    <title>Bicincittà in Siena, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93828768&amp;op=Bicincitt%C3%A0#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 311, Anteil 100 % aller Fahrten in Siena (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93828768:Bicincitt%C3%A0:1796419328707</id>
+    <title>Bicincittà: Flotte gewachsen in Siena</title>
+    <updated>2026-12-04T21:22:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93828768&amp;op=Bicincitt%C3%A0#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">58 statt 27 Fahrzeuge im Feed seit dem vorigen Lauf (+31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93828768:Bicincitt%C3%A0:1795970823133</id>
+    <title>Bicincittà: Flotte gewachsen in Siena</title>
+    <updated>2026-11-29T16:47:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93828768&amp;op=Bicincitt%C3%A0#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">67 statt 26 Fahrzeuge im Feed seit dem vorigen Lauf (+41).</summary>
+  </entry>
+</feed>

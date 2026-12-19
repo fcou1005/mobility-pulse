@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97344364.xml</id>
+  <title>Mobility Pulse – Eindhoven</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-18T23:06:00Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97344364.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:97344364:-:1797635160175</id>
+    <title>ÖPNV eingeschränkt in Eindhoven: Sonntag, 20.12. rund 5 % weniger Fahrten</title>
+    <updated>2026-12-18T23:06:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Sonntag, 20.12. rund 5 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: 18, 119, 20). Im Stadtgebiet stehen 390 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97344364:NS%20OV%20Fiets:1797628795607</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-18T21:19:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 19 Uhr weniger als die Hälfte der üblichen Fahrzeuge (78 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1797516304203</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-17T14:05:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">4 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−146).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97344364:NS%20OV%20Fiets:1797443776220</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T17:56:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 2 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97344364:NS%20OV%20Fiets:1797393106639</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T03:51:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 24 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97344364:NS%20OV%20Fiets:1797271939976</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T18:12:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 9 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1797233611197</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-14T07:33:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">24 statt 87 Fahrzeuge im Feed seit dem vorigen Lauf (−63).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw-korr:97344364:2026-12-13</id>
+    <title>Fahrplanwechsel in Eindhoven: 1 Linie fährt doch</title>
+    <updated>2026-12-12T23:17:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Anders als zuerst gemeldet fährt 156 auch nach dem Wechsel (156 laut Echtzeit). Werktags fahren jetzt laut Fahrplan 3.415 statt 3.633 Fahrten; die Disposition nimmt nur noch die Halte tatsächlich gekürzter Linien als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:97344364:2026-12-13</id>
+    <title>Fahrplanwechsel in Eindhoven: Linien 6 neu, 9 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 3.349 statt 3.633 Fahrten (−8 %). Neu: 350, 340, S65, S64 und 2 weitere. Entfallen: Intercity, Sprinter, 305, 156 und 5 weitere. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele. Grundlage ist der heute veröffentlichte Fahrplan. Wenn so viele Linien entfallen (hier 9), hat oft ein Verbund den neuen Fahrplan noch nicht vollständig gemeldet.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97344364:NS%20OV%20Fiets:1797028503224</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T22:35:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 18 Uhr weniger als die Hälfte der üblichen Fahrzeuge (80 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">98 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 87 Fahrzeuge im Feed seit dem vorigen Lauf (+63).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">80 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−70).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 80 Fahrzeuge im Feed seit dem vorigen Lauf (+70).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796889118677</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-10T07:51:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">24 statt 59 Fahrzeuge im Feed seit dem vorigen Lauf (−35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796887816713</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-10T07:30:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">59 statt 91 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">89 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−61).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 55 Fahrzeuge im Feed seit dem vorigen Lauf (+95).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796563251174</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-06T13:20:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">78 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796561958725</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-06T12:59:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 76 Fahrzeuge im Feed seit dem vorigen Lauf (+74).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">23 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−127).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 20 Fahrzeuge im Feed seit dem vorigen Lauf (+130).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796369274070</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-04T07:27:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">73 statt 109 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 43 Fahrzeuge im Feed seit dem vorigen Lauf (+107).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796196018550</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-02T07:20:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">105 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">121 statt 85 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">85 statt 49 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">4 statt 63 Fahrzeuge im Feed seit dem vorigen Lauf (−59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796109664189</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-12-01T07:21:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">63 statt 95 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 81 Fahrzeuge im Feed seit dem vorigen Lauf (+69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796025380760</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-11-30T07:56:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">7 statt 41 Fahrzeuge im Feed seit dem vorigen Lauf (−34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1796024018647</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-11-30T07:33:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">41 statt 97 Fahrzeuge im Feed seit dem vorigen Lauf (−56).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1795906269542</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Eindhoven</title>
+    <updated>2026-11-28T22:51:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">65 statt 150 Fahrzeuge im Feed seit dem vorigen Lauf (−85).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97344364:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Eindhoven</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">150 statt 53 Fahrzeuge im Feed seit dem vorigen Lauf (+97).</summary>
+  </entry>
+</feed>

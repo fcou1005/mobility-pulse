@@ -1,0 +1,1 @@
+{"schemaVersion":"1.3","version":1,"rule":{"wetMm":0.5,"hours":[7,22],"minWetHours":8,"minWetDays":3,"minTripsDay":50,"level":0.9},"days":20,"first":"2026-11-28","last":"2026-12-17","rows":[{"ags":"94202467","name":"Aarhus","type":"bike","effect":0.06,"lo":-0.085,"hi":0.305,"wetHours":17,"wetDays":6,"tripsDay":237}],"de":[],"day":"2026-12-19","at":1797635194760}

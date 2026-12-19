@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/09362000-woche.xml</id>
+  <title>Mobility Pulse – Regensburg: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/09362000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09362000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09362000:2026-W50</id>
+    <title>Wochenbericht Regensburg, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09362000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 434 (−20 %); je verfügbares Fahrzeug und Tag 0,2 (Vorwoche 0,3).
+Anbieter: Donkey 362 (+9 %), Zeus 72 (−66 %).
+Fahrten je Fahrzeug und Tag: Donkey 0,5 (Vorwoche 0,4), Zeus 0,1 (Vorwoche 0,2).
+Auffällig: Zeus 0,1 statt 0,2 Fahrten je Fahrzeug und Tag (−61 %) bei gleicher Flotte (≈ 149 Fahrzeuge) – mehr Fahrzeuge als Nachfrage oder ungünstig verteilt.
+Alarme: 8 (storm 6, fahrplan 2).
+Feeds: Zeus lieferte in 97 % der Läufe (rund 5 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+ÖPNV: 89,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,2 % ausgefallen; am unpünktlichsten 16 (37,3 %), 41 (30,2 %), 34 (25,6 %).
+Anschlüsse: 14,3 % von 10.155 gezählten Umstiegen geplatzt; am häufigsten an Graß (17,2 %), Hauptbahnhof (16,0 %), Burgweinting Hermann-Höcherl-Straße (14,4 %).
+Fahrplanwechsel am 13.12.: werktags 3.881 statt 4.056 Fahrten; entfallen: N2.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09362000:2026-W49</id>
+    <title>Wochenbericht Regensburg, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09362000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 543 (+2 %); je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,3).
+Anbieter: Donkey 332 (−17 %), Zeus 211 (+59 %).
+Alarme: 1 (ÖPNV 1).</summary>
+  </entry>
+</feed>

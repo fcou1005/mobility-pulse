@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99063459-woche.xml</id>
+  <title>Mobility Pulse – Porsgrunn: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:03:09Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99063459-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99063459#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99063459:2026-W50</id>
+    <title>Wochenbericht Porsgrunn, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99063459#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 653; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,6).
+Alarme: 2 (ÖPNV 2).
+Feeds: alle 2 Anbieter durchgehend.
+ÖPNV: 78,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 81 (39,3 %), P8 (24,3 %), P5 (23,0 %); Verspätung entsteht vor allem zwischen Bjørndalen und Porsgrunn porselen (M2, +3,0 min je Fahrt) und zwischen Bjørndalen und Pors stadion (M2, +2,1 min je Fahrt). Der veröffentlichte Fahrplan kannte nur 29,2 % der Echtzeit-Fahrten (ein Verbund fehlt im Fahrplan); Linienwerte sind unvollständig.
+Anschlüsse: 15,7 % von 1.579 gezählten Umstiegen geplatzt; am häufigsten an Down Town Franklintorget (22,6 %), Porsgrunn porselen (19,1 %), Meieritorvet (15,8 %).
+Fahrplanwechsel am 13.12.: werktags 794 statt 809 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99063459:2026-W49</id>
+    <title>Wochenbericht Porsgrunn, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99063459#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.761; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,2).
+Alarme: 1 (Nachfrage 1).</summary>
+  </entry>
+</feed>

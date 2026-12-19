@@ -1,0 +1,1 @@
+{"at":1797678706339,"days":7,"sources":{"inurba-budapest":{"runs":508,"live":506,"delayed":0,"stale":0,"err":2,"latencyAvg":1311,"days":8},"donkey_budapest":{"runs":508,"live":0,"delayed":0,"stale":0,"err":508,"latencyAvg":978,"days":8},"citybikes_gyorbike":{"runs":508,"live":0,"delayed":0,"stale":508,"err":0,"latencyAvg":449,"days":8}}}

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98619425.xml</id>
+  <title>Mobility Pulse – Esplugues de Llobregat</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-18T13:50:02Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98619425.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98619425:nextbike:1797601802091</id>
+    <title>nextbike: Flotte geschrumpft in Esplugues de Llobregat</title>
+    <updated>2026-12-18T13:50:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">36 statt 77 Fahrzeuge im Feed seit dem vorigen Lauf (−41).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98619425:nextbike:1797457021954</id>
+    <title>nextbike: Flotte gewachsen in Esplugues de Llobregat</title>
+    <updated>2026-12-16T21:37:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">54 statt 20 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:98619425:nextbike:1797443735036</id>
+    <title>nextbike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T17:55:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (69 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98619425:nextbike:1797344086673</id>
+    <title>nextbike: Flotte geschrumpft in Esplugues de Llobregat</title>
+    <updated>2026-12-15T14:14:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">30 statt 60 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98619425:nextbike:1797341197476</id>
+    <title>nextbike: Flotte geschrumpft in Esplugues de Llobregat</title>
+    <updated>2026-12-15T13:26:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">60 statt 96 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:98619425:-:1797271932730</id>
+    <title>Nachfrage in Esplugues de Llobregat deutlich über Plan (+59 %)</title>
+    <updated>2026-12-14T18:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 489 Fahrtbeginne statt geplant 308 (+59 %, 19 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:98619425:-:1797028486431</id>
+    <title>Nachfrage in Esplugues de Llobregat deutlich über Plan (+40 %)</title>
+    <updated>2026-12-11T22:34:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 625 Fahrtbeginne statt geplant 446 (+40 %, 23 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:98619425:-:1796845148913</id>
+    <title>Nachfrage in Esplugues de Llobregat deutlich über Plan (+61 %)</title>
+    <updated>2026-12-09T19:39:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98619425#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 492 Fahrtbeginne statt geplant 306 (+61 %, 20 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+</feed>

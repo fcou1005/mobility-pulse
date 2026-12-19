@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05315000-woche.xml</id>
+  <title>Mobility Pulse – Köln: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05315000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05315000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05315000:2026-W50</id>
+    <title>Wochenbericht Köln, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05315000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 200.898 (−8 %); je verfügbares Fahrzeug und Tag 2,4 (Vorwoche 2,5).
+Anbieter: nextbike 83.770 (−8 %), Voi 68.583 (−8 %), Bolt 25.272 (−6 %).
+Fahrten je Fahrzeug und Tag: nextbike 5,2 (Vorwoche 5,6), Voi 2,4 (Vorwoche 2,5), Bolt 2,0 (Vorwoche 2,0).
+Alarme: 8 (zone 3, Quelle 2, Veranstaltung 1, fahrplan 1, Nachfrage 1).
+Feeds: cambio lieferte in 0 % der Läufe (rund 144 Stunden aus, veraltet oder eingefroren), Bolt lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar), Voi lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); die übrigen 6 durchgehend.
+Veranstaltungsziele: 4 Termine gemessen – 2 getroffen, 1 weniger als geschätzt, 1 mehr als geschätzt.
+ÖPNV: 82,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,6 % ausgefallen; am unpünktlichsten RE5 (59,0 %), RE1 (53,8 %), SB25 (40,5 %); Verspätung entsteht vor allem zwischen Köln Barbarossaplatz und Köln Poststr. (18, +1,1 min je Fahrt) und zwischen Köln Breslauer Platz/Hbf und Köln Heumarkt (132, +1,0 min je Fahrt).
+Anschlüsse: 12,0 % von 23.265 gezählten Umstiegen geplatzt; am häufigsten an Cologne Central Station (FlixTrain) (27,5 %), Köln Messe/Deutz (26,3 %), Ehrenfeld Bahnhof, Köln (21,5 %).
+Fahrplanwechsel am 13.12.: werktags 11.171 statt 12.260 Fahrten; entfallen: 181, 122, 85710961, 171.
+Diese Woche: 7 Termine, die größten: Kölner Haie vs. Frölunda Göteborg Champions Hockey League - Viertelfinale (Lanxess Arena, Di., 19:30) – dort zuletzt +33 % Fahrtbeginne im Umkreis; Bonez MC &amp; RAF Camora 10 Jahre &quot;Palmen aus Plastik&quot;-Tour (Lanxess Arena, Mi., 19:30); Unheilig &amp; Special Guests Liebe Glaube Monster Tour 2026/27 (Lanxess Arena, Do., 19:15).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05315000:2026-W49</id>
+    <title>Wochenbericht Köln, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05315000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 217.548 (+13 %); je verfügbares Fahrzeug und Tag 2,5 (Vorwoche 2,2).
+Anbieter: nextbike 91.512 (+12 %), Voi 74.320 (+14 %), Bolt 26.890 (+13 %).
+Alarme: 37 (Quelle 37).
+Diese Woche: 8 Termine, die größten: 1. FC Köln – RB Leipzig (RheinEnergieStadion, Sa., 15:30) – dort zuletzt ×13 Fahrtbeginne im Umkreis; Kölner Haie - Krefeld Pinguine (Lanxess Arena, Di., 19:30) – dort zuletzt +57 % Fahrtbeginne im Umkreis; Lisa Eckhart Ich war mal wer (Lanxess Arena, Do., 20:00).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94355207-op-valenbisi.xml</id>
+  <title>Mobility Pulse – València: Valenbisi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-16T23:00:57Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94355207-op-valenbisi.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-result:94355207:Q82992187:1797445800000</id>
+    <title>Roig Arena: Ergebnis nach Valencia Basket vs Emlak Konut</title>
+    <updated>2026-12-16T23:00:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Im Umkreis von 500 m begannen 7 Fahrten mehr als an Tagen ohne Termin (26 statt 19); geschätzt waren rund 21, vor Beginn standen 8 verfügbare Fahrzeuge dort. Lücke je Anbieter vor Beginn: Valenbisi 8 von 21. Das Angebot war die Grenze: mit mehr Fahrzeugen wären vermutlich mehr Fahrten entstanden.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-result:94355207:Q82992187:1797449400000</id>
+    <title>Roig Arena: Ergebnis nach Raya Real - Con Alegría</title>
+    <updated>2026-12-16T23:00:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Im Umkreis von 500 m begannen 7 Fahrten mehr als an Tagen ohne Termin (26 statt 19); geschätzt waren rund 21, vor Beginn standen 17 verfügbare Fahrzeuge dort. Lücke je Anbieter vor Beginn: Valenbisi 17 von 21. Weniger als geschätzt – die Warnung war hier zu vorsichtig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event:94355207:Roig%20Arena:1797446477079</id>
+    <title>Roig Arena: wenig Fahrzeuge vor Raya Real - Con Alegría</title>
+    <updated>2026-12-16T18:41:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Beginn 20:30 Uhr. Im Umkreis von 500 m stehen 10 verfügbare Fahrzeuge (Valenbisi 10); bei früheren Terminen begannen dort im Fenster 27 statt 11 Fahrten – rund 16 mehr. Nach 9 gemessenen Terminen hier angehoben auf rund 21 – 2-mal reichte das Angebot nicht, daher früher gewarnt. Je Anbieter (Ziel nach Flottenanteil in der Stadt): Valenbisi 10 von 21. Fahrzeuge bis zum Ende (≈ 23:30 Uhr) an die Ausgänge bringen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event:94355207:Roig%20Arena:1797431925980</id>
+    <title>Roig Arena: wenig Fahrzeuge vor Valencia Basket vs Emlak Konut</title>
+    <updated>2026-12-16T14:38:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Beginn 19:30 Uhr. Im Umkreis von 500 m stehen 2 verfügbare Fahrzeuge (Valenbisi 2); bei früheren Terminen begannen dort im Fenster 27 statt 11 Fahrten – rund 16 mehr. Nach 9 gemessenen Terminen hier angehoben auf rund 21 – 2-mal reichte das Angebot nicht, daher früher gewarnt. Je Anbieter (Ziel nach Flottenanteil in der Stadt): Valenbisi 2 von 21. Fahrzeuge bis zum Ende (≈ 22:30 Uhr) an die Ausgänge bringen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-result:94355207:Q82992187:1797363000000</id>
+    <title>Roig Arena: Ergebnis nach Valencia Basket vs Dubai Baskteball</title>
+    <updated>2026-12-15T23:11:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Im Umkreis von 500 m begannen 18 Fahrten mehr als an Tagen ohne Termin (37 statt 19); geschätzt waren rund 21, vor Beginn standen 18 verfügbare Fahrzeuge dort. Lücke je Anbieter vor Beginn: Valenbisi 18 von 21. Das Angebot war die Grenze: mit mehr Fahrzeugen wären vermutlich mehr Fahrten entstanden.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-result:94355207:Q82992187:1797364800000</id>
+    <title>Roig Arena: Ergebnis nach The Trouble With The Truth Tour - Macy Gray</title>
+    <updated>2026-12-15T23:11:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Im Umkreis von 500 m begannen 18 Fahrten mehr als an Tagen ohne Termin (37 statt 19); geschätzt waren rund 21, vor Beginn standen 13 verfügbare Fahrzeuge dort. Lücke je Anbieter vor Beginn: Valenbisi 13 von 21. Das Angebot war die Grenze: mit mehr Fahrzeugen wären vermutlich mehr Fahrten entstanden.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event:94355207:Roig%20Arena:1797364310074</id>
+    <title>Roig Arena: wenig Fahrzeuge vor The Trouble With The Truth Tour - Macy Gray</title>
+    <updated>2026-12-15T19:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Beginn 21:00 Uhr. Im Umkreis von 500 m stehen 13 verfügbare Fahrzeuge (Valenbisi 13); bei früheren Terminen begannen dort im Fenster 26 statt 12 Fahrten – rund 14 mehr. Nach 7 gemessenen Terminen hier angehoben auf rund 21. Je Anbieter (Ziel nach Flottenanteil in der Stadt): Valenbisi 13 von 21. Fahrzeuge bis zum Ende (≈ 00:00 Uhr) an die Ausgänge bringen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event:94355207:Roig%20Arena:1797354916663</id>
+    <title>Roig Arena: wenig Fahrzeuge vor Valencia Basket vs Dubai Baskteball</title>
+    <updated>2026-12-15T17:15:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Beginn 20:30 Uhr. Im Umkreis von 500 m stehen 6 verfügbare Fahrzeuge (Valenbisi 6); bei früheren Terminen begannen dort im Fenster 26 statt 12 Fahrten – rund 14 mehr. Nach 7 gemessenen Terminen hier angehoben auf rund 21. Je Anbieter (Ziel nach Flottenanteil in der Stadt): Valenbisi 6 von 21. Fahrzeuge bis zum Ende (≈ 23:30 Uhr) an die Ausgänge bringen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94355207:Valenbisi:2026-W50</id>
+    <title>Valenbisi in València, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 47.273, Anteil 100 % aller Fahrten in València (Rang 1 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 3,2 (Vorwoche 2,3), Rang 1 von 2; Flotte im Mittel ≈ 2.105 Fahrzeuge (Vorwoche 2.177).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94355207:Valenbisi:2026-W49</id>
+    <title>Valenbisi in València, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94355207&amp;op=Valenbisi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 51.037, Anteil 100 % aller Fahrten in València (Rang 1 von 2).</summary>
+  </entry>
+</feed>

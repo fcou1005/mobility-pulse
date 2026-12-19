@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97574395-op-velozef.xml</id>
+  <title>Mobility Pulse – Brest: VéloZef</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-14T05:02:53Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97574395-op-velozef.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97574395&amp;op=V%C3%A9loZef#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97574395:V%C3%A9loZef:2026-W50</id>
+    <title>VéloZef in Brest, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97574395&amp;op=V%C3%A9loZef#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 6.225, Anteil 100 % aller Fahrten in Brest (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 9,4 (Vorwoche 9,0), Rang 1 von 1; Flotte im Mittel ≈ 94 Fahrzeuge (Vorwoche 82).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97574395:V%C3%A9loZef:1797219619259</id>
+    <title>VéloZef: Flotte gewachsen in Brest</title>
+    <updated>2026-12-14T03:40:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97574395&amp;op=V%C3%A9loZef#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">140 statt 62 Fahrzeuge im Feed seit dem vorigen Lauf (+78).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97574395:V%C3%A9loZef:1797213252627</id>
+    <title>VéloZef: Flotte geschrumpft in Brest</title>
+    <updated>2026-12-14T01:54:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97574395&amp;op=V%C3%A9loZef#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">60 statt 141 Fahrzeuge im Feed seit dem vorigen Lauf (−81).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97574395:V%C3%A9loZef:1797210766870</id>
+    <title>VéloZef: Flotte gewachsen in Brest</title>
+    <updated>2026-12-14T01:12:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97574395&amp;op=V%C3%A9loZef#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 61 Fahrzeuge im Feed seit dem vorigen Lauf (+76).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97574395:V%C3%A9loZef:1797209563916</id>
+    <title>VéloZef: Flotte geschrumpft in Brest</title>
+    <updated>2026-12-14T00:52:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97574395&amp;op=V%C3%A9loZef#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 141 Fahrzeuge im Feed seit dem vorigen Lauf (−80).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97574395:V%C3%A9loZef:2026-W49</id>
+    <title>VéloZef in Brest, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97574395&amp;op=V%C3%A9loZef#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 6.316, Anteil 100 % aller Fahrten in Brest (Rang 1 von 1).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,1 @@
+{"at":1797678729321,"days":7,"sources":{"luxembourg":{"runs":508,"live":496,"delayed":1,"stale":8,"err":3,"latencyAvg":765,"days":8},"citybikes_velok":{"runs":508,"live":0,"delayed":0,"stale":508,"err":0,"latencyAvg":531,"days":8},"citybikes_veloh":{"runs":508,"live":423,"delayed":73,"stale":12,"err":0,"latencyAvg":486,"days":8}}}

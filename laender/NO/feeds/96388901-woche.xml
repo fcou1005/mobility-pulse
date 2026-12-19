@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96388901-woche.xml</id>
+  <title>Mobility Pulse – Larvik: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:03:09Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96388901-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96388901#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96388901:2026-W50</id>
+    <title>Wochenbericht Larvik, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96388901#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.469; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5).
+Alarme: 4 (ÖPNV 3, Preise 1).
+Feeds: alle 3 Anbieter durchgehend.
+ÖPNV: 79,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 801 (32,2 %), 800 (28,8 %), 3 (27,4 %); Verspätung entsteht vor allem zwischen Thor Heyerdahl vgs. und Føyka (81, +2,1 min je Fahrt) und zwischen Larvik stasjon und Fritzøe Brygge (4, +1,6 min je Fahrt). Der veröffentlichte Fahrplan kannte nur 18,1 % der Echtzeit-Fahrten (ein Verbund fehlt im Fahrplan); Linienwerte sind unvollständig.
+Anschlüsse: 9,6 % von 571 gezählten Umstiegen geplatzt; am häufigsten an Føyka (19,2 %), Fritzøe Brygge (8,1 %), Larvik sentrumsterminal (6,9 %).
+Fahrplanwechsel am 13.12.: werktags 520 statt 525 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96388901:2026-W49</id>
+    <title>Wochenbericht Larvik, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96388901#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.773; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,0).
+Alarme: 4 (ÖPNV 2, Nachfrage 1, Preise 1).</summary>
+  </entry>
+</feed>

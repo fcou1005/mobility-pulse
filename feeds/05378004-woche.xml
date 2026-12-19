@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05378004-woche.xml</id>
+  <title>Mobility Pulse – Bergisch Gladbach: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:02:52Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05378004-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05378004#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05378004:2026-W50</id>
+    <title>Wochenbericht Bergisch Gladbach, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05378004#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 241 (−16 %); je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,8).
+Alarme: 2 (Quelle 1, fahrplan 1).
+Feeds: Bolt lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 81,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten S11 (31,4 %), 456 (21,3 %), 227 (20,4 %).
+Anschlüsse: 9,0 % von 4.033 gezählten Umstiegen geplatzt; am häufigsten an Bergisch Gladbach Markt (12,6 %), Bergisch Gladbach (S) (8,9 %), Bensberg Busbahnhof (8,7 %).
+Fahrplanwechsel am 13.12.: werktags 2.130 statt 2.180 Fahrten; entfallen: 403, 404, N43.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05378004:2026-W49</id>
+    <title>Wochenbericht Bergisch Gladbach, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05378004#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 286 (−5 %); je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7).
+Alarme: 4 (Quelle 4).</summary>
+  </entry>
+</feed>
