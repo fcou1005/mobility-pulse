@@ -42,9 +42,11 @@ Wochenstunde. Strecken aus OpenStreetMap wie im Geo-Lauf.
 Gebaut am 22.12.2026:
 
 - Sammler-Phase `laden` (`scripts/collect/32-laden.mjs`, Rechenkern `lib/pulse-laden.js`, Test `test/laden.test.mjs`): einmal je
-  Stunde, nur Deutschland. Stamm je Lauf höchstens 60 s, mit 5 s Abstand nach gut einem halben Tag vollständig, danach täglich nur
-  Änderungen. Lage: rund 22 Seiten mit 24 000 nicht freien Ladepunkten, mit Abstand etwa 3 Minuten. Erster Lauf auf GitHub (22.12.)
-  bekam HTTP 429, seitdem mit Abstand und zweitem Versuch; die Quellenliste des letzten Laufs dient als Rückfall.
+  Stunde, nur Deutschland. Solange der Stamm aufgebaut wird, nutzt ein Lauf bis zu 4 Minuten nur dafür (rund 20 Seiten mit 5 s
+  Abstand, nach etwa drei Stunden vollständig); danach täglich nur Änderungen (höchstens 60 s). Lage: rund 22 Seiten mit 24 000
+  nicht freien Ladepunkten, mit Abstand etwa 3 Minuten, Budget 4 Minuten. Die ersten Läufe auf GitHub (22.12.) bekamen HTTP 429
+  bzw. liefen ins Budget; seitdem mit Abstand, zweitem Versuch und getrennten Schritten. Die Quellenliste des letzten Laufs dient als
+  Rückfall.
 - Eigener Workflow statt Phase im Sammler wäre besser (keine 3 Minuten Verzögerung je Stunde): Vorlage und Laptop-Schritt folgen (LD-9).
 - Dateien im Branch `data`: `laden/lage.json` (Datenvertrag `laden` 1.0, siehe [Datenformate](datenformate.md#laden)),
   `laden/stamm.json.gz` und `laden/profil.json.gz` (Zwischenstände).

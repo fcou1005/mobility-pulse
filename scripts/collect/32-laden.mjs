@@ -1,7 +1,7 @@
 // Sammler, Phase „laden“ (22.12.2026): Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (offen, ohne Konto;
 // Echtzeit der Betreiber aus der Mobilithek). Einmal je Stunde, nur Deutschland. Rücksicht auf den öffentlichen Dienst:
-//   Stamm  (Ladepunkt → Gemeinde, Klasse): Standorte der Echtzeit-Quellen mit offener Lizenz, je Lauf höchstens STAMM_BUDGET_MS, bis alle da
-//          sind; danach einmal am Tag nur geänderte (modified_since). Privat: laden/stamm.json.gz.
+//   Stamm  (Ladepunkt → Gemeinde, Klasse): Standorte der Echtzeit-Quellen mit offener Lizenz; solange er aufgebaut wird, je Lauf BUILD_MS
+//          nur dafür (ohne Lage), danach einmal am Tag nur geänderte (modified_since, STAMM_BUDGET_MS). Privat: laden/stamm.json.gz.
 //   Lage   je Stunde: nur Ladepunkte, die nicht frei sind (rund ein Siebtel); frei = Bestand − belegt − gestört − unbekannt.
 //   Profil je Gemeinde, Klasse, Wochenstunde (laden/profil.json.gz) und Prognose der nächsten 12 Stunden.
 // Veröffentlicht: laden/lage.json (Datenvertrag „laden“, schemas/laden.schema.json). LADEN_URL='' schaltet die Phase ab (Tests).
@@ -13,7 +13,7 @@ import * as LD from '../../lib/pulse-laden.js';
 import * as SV from '../../lib/pulse-schema.js';
 import { LAND, ZONE } from '../../lib/pulse-zone.js';
 
-const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
+const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
 
 export async function run(ctx) {
   const { DATA, now, log, UA } = ctx, base = process.env.LADEN_URL ?? LD.LADEN.base;
@@ -24,7 +24,7 @@ export async function run(ctx) {
   const tryFile = path.join(dir, 'versuch.json'); let lastTry = 0; try { lastTry = existsSync(tryFile) ? +JSON.parse(await readFile(tryFile, 'utf8')).at || 0 : 0; } catch { lastTry = 0; }
   if (Math.max(prev?.at || 0, lastTry) > now - EVERY_MS) return;
   await mkdir(dir, { recursive: true }); await writeFile(tryFile, JSON.stringify({ at: now }));
-  let lastErr = ''; const T0 = Date.now();
+  let lastErr = '', deadline = Date.now() + BUDGET_MS;
   const get1 = async (/** @type {string} */ rel) => {
     const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 60000);
     try { const r = await fetch(new URL(rel, base), { signal: ctrl.signal, headers: { 'user-agent': UA, accept: 'application/json' } }); if (r.ok) return await r.json(); lastErr = `HTTP ${r.status}`; await r.body?.cancel().catch(() => {}); return null; }
@@ -36,7 +36,7 @@ export async function run(ctx) {
   let lastAt = 0;
   const get = async (/** @type {string} */ rel) => {
     for (let i = 0; i < 4; i++) {
-      if (Date.now() - T0 > BUDGET_MS) { lastErr = `Zeitbudget ${BUDGET_MS / 1000} s erreicht`; return null; } // den Sammler höchstens BUDGET_MS aufhalten
+      if (Date.now() > deadline) { lastErr = 'Zeitbudget erreicht'; return null; } // den Sammler je Schritt höchstens das Budget aufhalten
       const wait = lastAt + PAUSE_MS - Date.now(); if (wait > 0) await sleep(wait);
       const j = await get1(rel); lastAt = Date.now(); if (j) return j;
       await sleep(lastErr === 'HTTP 429' ? RETRY_MS * (i + 1) : RETRY_MS / 6);
@@ -51,22 +51,27 @@ export async function run(ctx) {
     await mkdir(dir, { recursive: true });
     let st = null; try { st = existsSync(stFile) ? JSON.parse(gunzipSync(await readFile(stFile)).toString('utf8')) : null; } catch (e) { log('Laden: Stamm unlesbar, neu:', /** @type {Error} */ (e).message); }
     if (st?.v !== 1) st = { v: 1, evse: {}, src: {} };
-    // Stamm: je Quelle Seiten bis zum Ende (offset), dann täglich nur Änderungen; Quellen, die weggefallen sind, bleiben bis zur nächsten vollen Runde
+    // Stamm: je Quelle Seiten bis zum Ende (offset), dann täglich nur Änderungen; Quellen, die weggefallen sind, bleiben bis zur nächsten vollen Runde.
+    // Solange der Stamm noch aufgebaut wird, nutzt ein Lauf sein Budget nur dafür (BUILD_MS) und veröffentlicht keine Lage.
+    const building = sources.some(s => !st.src[s.uid]?.full), stammMs = building ? BUILD_MS : STAMM_BUDGET_MS; deadline = t0 + stammMs + 30000;
     for (const s of sources) {
       const q = (st.src[s.uid] ||= { offset: 0, done: false, since: null, full: null });
       if (q.done && q.full && now - q.full < REFRESH_MS) continue;
       if (q.done) { q.since = new Date(q.full).toISOString().slice(0, 19) + 'Z'; q.offset = 0; q.done = false; q.full = null; }
       if (q.offset === 0 && !q.started) q.started = now;
-      while (Date.now() - t0 < STAMM_BUDGET_MS) {
+      while (Date.now() - t0 < stammMs) {
         const page = await get(`locations?source_uid=${encodeURIComponent(s.uid)}&limit=${LD.LADEN.page}&offset=${q.offset}${q.since ? `&modified_since=${q.since}` : ''}`);
         if (!page) break;
         Object.assign(st, LD.addLocations(st, page.items || []));
         q.offset += (page.items || []).length;
         if (!page.next_path || !(page.items || []).length) { q.done = true; q.full = q.started || now; q.started = null; break; }
       }
-      if (Date.now() - t0 >= STAMM_BUDGET_MS) break;
+      if (Date.now() - t0 >= stammMs) break;
     }
     await writeFile(stFile, gzipSync(JSON.stringify(st)));
+    const done = sources.filter(s => st.src[s.uid]?.full).length;
+    if (building && done < sources.length) { log(`Laden: Stamm im Aufbau, ${Object.keys(st.evse).length} Ladepunkte (${done}/${sources.length} Quellen fertig), ${((Date.now() - t0) / 1000).toFixed(0)} s`); return; }
+    deadline = Date.now() + BUDGET_MS;
     // Lage: alle Ladepunkte mit Status ≠ frei, Seite für Seite (erste Seite nennt die Gesamtzahl)
     const nonFree = [], q = (/** @type {number} */ off) => `evses?source_uids=${encodeURIComponent(sources.map(s => s.uid).join(','))}&statuses=${LD.LADEN.statuses.join(',')}&limit=${LD.LADEN.page}&offset=${off}`;
     const first = await get(q(0)); if (!first) { log(`Laden: Lage nicht erreichbar (${lastErr})`); return; }
@@ -89,7 +94,6 @@ export async function run(ctx) {
       (prog[a] ||= {})[cls] = F.map(f => f.rate);
     }
     let weeks = 0; for (const g of Object.values(pr.g || {})) for (const arr of Object.values(/** @type {any} */ (g))) for (const c of arr) if (c && c[1] > weeks) weeks = c[1];
-    const done = sources.filter(s => st.src[s.uid]?.full).length;
     const out = SV.withSchema('laden', { at: now, tz: ZONE, quellen: sources.map(s => ({ uid: s.uid, name: s.name, lizenz: s.license, von: s.by })),
       stamm: { ladepunkte: Object.keys(st.evse).length, quellenFertig: done, quellen: sources.length }, sum: LD.summary(T), g: T, prog, profilWochen: weeks });
     await writeFile(outFile, JSON.stringify(out));
