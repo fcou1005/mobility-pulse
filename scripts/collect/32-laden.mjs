@@ -13,21 +13,41 @@ import * as LD from '../../lib/pulse-laden.js';
 import * as SV from '../../lib/pulse-schema.js';
 import { LAND, ZONE } from '../../lib/pulse-zone.js';
 
-const STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
+const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
 
 export async function run(ctx) {
   const { DATA, now, log, UA } = ctx, base = process.env.LADEN_URL ?? LD.LADEN.base;
   if (!base || LAND !== 'DE') return;
   const dir = path.join(DATA, 'laden'), stFile = path.join(dir, 'stamm.json.gz'), prFile = path.join(dir, 'profil.json.gz'), outFile = path.join(dir, 'lage.json');
   let prev = null; try { prev = existsSync(outFile) ? JSON.parse(await readFile(outFile, 'utf8')) : null; } catch { prev = null; }
-  if (prev?.at && now - prev.at < EVERY_MS) return;
-  const get = async (/** @type {string} */ rel) => {
+  // höchstens ein Versuch je Stunde, auch wenn der letzte nichts veröffentlicht hat (laden/versuch.json)
+  const tryFile = path.join(dir, 'versuch.json'); let lastTry = 0; try { lastTry = existsSync(tryFile) ? +JSON.parse(await readFile(tryFile, 'utf8')).at || 0 : 0; } catch { lastTry = 0; }
+  if (Math.max(prev?.at || 0, lastTry) > now - EVERY_MS) return;
+  await mkdir(dir, { recursive: true }); await writeFile(tryFile, JSON.stringify({ at: now }));
+  let lastErr = ''; const T0 = Date.now();
+  const get1 = async (/** @type {string} */ rel) => {
     const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 60000);
-    try { const r = await fetch(new URL(rel, base), { signal: ctrl.signal, headers: { 'user-agent': UA, accept: 'application/json' } }); return r.ok ? await r.json() : null; } catch { return null; } finally { clearTimeout(tm); }
+    try { const r = await fetch(new URL(rel, base), { signal: ctrl.signal, headers: { 'user-agent': UA, accept: 'application/json' } }); if (r.ok) return await r.json(); lastErr = `HTTP ${r.status}`; await r.body?.cancel().catch(() => {}); return null; }
+    catch (e) { lastErr = /** @type {Error} */ (e).name === 'AbortError' ? 'Zeitüberschreitung' : String(/** @type {any} */ (e)?.cause?.code || /** @type {Error} */ (e).message); return null; } finally { clearTimeout(tm); }
+  };
+  // Der Dienst begrenzt Anfragen (HTTP 429 schon bei einer Anfrage alle 3 s; der Sammler holt dort auch Sharing-Feeds):
+  // nacheinander mit PAUSE_MS Abstand, bei 429 bis zu dreimal länger warten
+  const sleep = (/** @type {number} */ ms) => new Promise(r => setTimeout(r, ms));
+  let lastAt = 0;
+  const get = async (/** @type {string} */ rel) => {
+    for (let i = 0; i < 4; i++) {
+      if (Date.now() - T0 > BUDGET_MS) { lastErr = `Zeitbudget ${BUDGET_MS / 1000} s erreicht`; return null; } // den Sammler höchstens BUDGET_MS aufhalten
+      const wait = lastAt + PAUSE_MS - Date.now(); if (wait > 0) await sleep(wait);
+      const j = await get1(rel); lastAt = Date.now(); if (j) return j;
+      await sleep(lastErr === 'HTTP 429' ? RETRY_MS * (i + 1) : RETRY_MS / 6);
+    }
+    return null;
   };
   try {
-    const t0 = Date.now(), sources = LD.openRealtime((await get('sources?limit=500'))?.items || []);
-    if (!sources.length) { log('Laden: keine Echtzeit-Quellen erreichbar'); return; }
+    const t0 = Date.now(), src = await get('sources');
+    // Quellenliste nicht erreichbar: die des letzten Laufs (gleiche Lizenzen), sonst aufhören
+    const sources = src ? LD.openRealtime(src.items || []) : (prev?.quellen || []).map((/** @type {any} */ q) => ({ uid: q.uid, name: q.name, license: q.lizenz, by: q.von ?? null, url: null }));
+    if (!sources.length) { log(`Laden: keine Echtzeit-Quellen erreichbar (${lastErr || 'leere Liste'})`); return; }
     await mkdir(dir, { recursive: true });
     let st = null; try { st = existsSync(stFile) ? JSON.parse(gunzipSync(await readFile(stFile)).toString('utf8')) : null; } catch (e) { log('Laden: Stamm unlesbar, neu:', /** @type {Error} */ (e).message); }
     if (st?.v !== 1) st = { v: 1, evse: {}, src: {} };
@@ -47,12 +67,12 @@ export async function run(ctx) {
       if (Date.now() - t0 >= STAMM_BUDGET_MS) break;
     }
     await writeFile(stFile, gzipSync(JSON.stringify(st)));
-    // Lage: alle Ladepunkte mit Status ≠ frei; erste Seite nennt die Gesamtzahl, die übrigen zu viert parallel
+    // Lage: alle Ladepunkte mit Status ≠ frei, Seite für Seite (erste Seite nennt die Gesamtzahl)
     const nonFree = [], q = (/** @type {number} */ off) => `evses?source_uids=${encodeURIComponent(sources.map(s => s.uid).join(','))}&statuses=${LD.LADEN.statuses.join(',')}&limit=${LD.LADEN.page}&offset=${off}`;
-    const first = await get(q(0)); if (!first) { log('Laden: Lage nicht erreichbar'); return; }
+    const first = await get(q(0)); if (!first) { log(`Laden: Lage nicht erreichbar (${lastErr})`); return; }
     const offs = []; for (let o = LD.LADEN.page; o < Math.min(+first.total_count || 0, 200 * LD.LADEN.page); o += LD.LADEN.page) offs.push(o);
-    const pages = [first]; for (let i = 0; i < offs.length; i += 4) pages.push(...await Promise.all(offs.slice(i, i + 4).map(o => get(q(o)))));
-    if (pages.some(pg => !pg)) { log('Laden: Lage unvollständig, nicht veröffentlicht'); return; }
+    const pages = [first]; for (const o of offs) { const pg = await get(q(o)); pages.push(pg); if (!pg) break; }
+    if (pages.some(pg => !pg)) { log(`Laden: Lage unvollständig, nicht veröffentlicht (${lastErr})`); return; }
     for (const pg of pages) for (const e of pg.items || []) nonFree.push({ evse_id: e.evse_id, uid: e.uid, status: e.status });
     const T = LD.tally(st, nonFree);
     let pr = null; try { pr = existsSync(prFile) ? JSON.parse(gunzipSync(await readFile(prFile)).toString('utf8')) : null; } catch { pr = null; }

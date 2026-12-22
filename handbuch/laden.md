@@ -17,7 +17,8 @@ keinen Status. Quellen ohne Lizenzangabe (z. B. Eulektro, Midorion, PBW) bleiben
 
 ## Abruf
 
-Rücksicht auf den öffentlichen Dienst: nicht jeder Ladepunkt bei jedem Lauf.
+Rücksicht auf den öffentlichen Dienst: nicht jeder Ladepunkt bei jedem Lauf, und eine Anfrage höchstens alle 5 s (schon bei einer
+Anfrage alle 3 s antwortet er teils mit HTTP 429; der Sammler holt dort auch Sharing-Feeds). Bei 429 wartet die Phase 20 bis 60 s.
 
 - **Stamm** (Ladepunkt → Gemeinde, Leistungsklasse): Standorte der Echtzeit-Quellen aus `/v1/locations`, einmal voll, danach nur
   geänderte (`modified_since`). Gemeinde aus dem Regionalschlüssel (`official_region_code`, 12 Stellen → AGS 8 Stellen).
@@ -41,8 +42,10 @@ Wochenstunde. Strecken aus OpenStreetMap wie im Geo-Lauf.
 Gebaut am 22.12.2026:
 
 - Sammler-Phase `laden` (`scripts/collect/32-laden.mjs`, Rechenkern `lib/pulse-laden.js`, Test `test/laden.test.mjs`): einmal je
-  Stunde, nur Deutschland. Stamm je Lauf höchstens 60 s, nach etwa sechs Läufen vollständig, danach täglich nur Änderungen. Erster
-  Probelauf: rund 128 000 Ladepunkte nach drei Minuten, Lage 24 000 nicht freie Ladepunkte in rund 35 s.
+  Stunde, nur Deutschland. Stamm je Lauf höchstens 60 s, mit 5 s Abstand nach gut einem halben Tag vollständig, danach täglich nur
+  Änderungen. Lage: rund 22 Seiten mit 24 000 nicht freien Ladepunkten, mit Abstand etwa 3 Minuten. Erster Lauf auf GitHub (22.12.)
+  bekam HTTP 429, seitdem mit Abstand und zweitem Versuch; die Quellenliste des letzten Laufs dient als Rückfall.
+- Eigener Workflow statt Phase im Sammler wäre besser (keine 3 Minuten Verzögerung je Stunde): Vorlage und Laptop-Schritt folgen (LD-9).
 - Dateien im Branch `data`: `laden/lage.json` (Datenvertrag `laden` 1.0, siehe [Datenformate](datenformate.md#laden)),
   `laden/stamm.json.gz` und `laden/profil.json.gz` (Zwischenstände).
 - Profil je Wochenstunde für die 400 Gemeinden mit den meisten Ladepunkten, Prognose der nächsten 12 Stunden, sobald eine
@@ -63,3 +66,6 @@ Offen (Backlog):
   schickt Felix.
 - LD-7 `laden/lage.json` je Bundesland teilen, wenn die Datei über 300 KB wächst (Probelauf: 190 KB für 4 758 Gemeinden).
 - LD-8 Ladepunkte in der Disposition (E-Mopeds und Carsharing laden) und auf der Live-Karte als Ebene.
+- LD-9 Eigener Workflow `laden.yml` (stündlich, eigener Branch wie `oepnv-live`); offen: Vorlage `scripts/laden-workflow.yml` und
+  Laptop-Schritt in [laptop.md](laptop.md).
+- LD-10 Vektorkacheln der OCPDB (`/tiles/{z}/{x}/{y}.mvt`, Zählung je Standort: frei, belegt, unbekannt) als leichterer Abruf prüfen.

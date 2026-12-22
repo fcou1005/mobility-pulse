@@ -36,7 +36,7 @@ export function histBaseline(ags, op) {
 // Energie-Stand, Live-Abruf, Kundenansicht oder Sprache geändert haben
 export let sigMemo = null;
 export function computeSignals() {
-  const key = [state.latest?.at, state.scope, state.operator, state.type, state.mode, state.live?.at, state.histDay, Object.keys(state.hist).length, !!state.daily, !!state.usage?.groups, !!state.usage?.consistency, ENERGY.size, energyWait, lang(), state.thresholds.charge, state.thresholds.range].join('|');
+  const key = [state.latest?.at, !!state.latest?.lite, state.scope, state.operator, state.type, state.mode, state.live?.at, state.histDay, Object.keys(state.hist).length, !!state.daily, !!state.usage?.groups, !!state.usage?.consistency, ENERGY.size, energyWait, lang(), state.thresholds.charge, state.thresholds.range].join('|');
   if (sigMemo?.key === key) return sigMemo.out;
   const out = computeSignalsNow();
   sigMemo = { key, out };

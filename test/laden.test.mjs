@@ -58,5 +58,33 @@ assert(near(F[0].rate, 0.4) && near(F[1].rate, 0.45) && F[0].at === Date.UTC(202
 assert(F[2].rate === null && F[2].n === 1, 'zu wenige Messungen → keine Prognose');
 assert(LD.forecast(null, 'x', 'ac', mon10, TZ, 0.5, 2).every(f => f.rate === null), 'ohne Profil keine Prognose');
 
+// Phase „laden“ gegen einen nachgestellten Dienst: Stamm seitenweise, Lage, Datei, höchstens ein Versuch je Stunde, 429 mit zweitem Versuch
+{
+  const http = await import('node:http'), { mkdtemp, readFile, rm } = await import('node:fs/promises'), os = await import('node:os'), path = await import('node:path');
+  let n429 = 1, hits = 0;
+  const L = [loc('081110000000', [{ uid: 1, evse_id: 'DE*A*1', ...ac }, { uid: 2, evse_id: 'DE*A*2', ...ac }, { uid: 3, evse_id: 'DE*A*3', ...ac }, { uid: 4, evse_id: 'DE*A*4', ...ac }, { uid: 5, evse_id: 'DE*A*5', ...ac }]),
+    loc('081110000000', [{ uid: 6, evse_id: 'DE*A*6', ...hpc }])];
+  const srv = http.createServer((req, res) => {
+    hits++; const u = new URL(req.url, 'http://x'), off = +(u.searchParams.get('offset') || 0), lim = +(u.searchParams.get('limit') || 1000);
+    if (u.pathname.endsWith('/sources')) { if (n429-- > 0) { res.writeHead(429); res.end('{}'); return; } res.end(JSON.stringify({ items: [{ uid: 'datex2_x', name: 'X', realtime_status: 'ACTIVE', attribution_license: 'cc-by/4.0', attribution_contributor: 'X AG' }, { uid: 'y', name: 'Y', realtime_status: 'ACTIVE', attribution_license: null }] })); return; }
+    if (u.pathname.endsWith('/locations')) { const items = L.slice(off, off + 1); res.end(JSON.stringify({ items, total_count: L.length, next_path: off + 1 < L.length ? 'x' : null })); return; }
+    if (u.pathname.endsWith('/evses')) { const all = [{ uid: 1, evse_id: 'DE*A*1', status: 'CHARGING' }, { uid: 2, evse_id: 'DE*A*2', status: 'CHARGING' }, { uid: 6, evse_id: 'DE*A*6', status: 'OUTOFORDER' }]; res.end(JSON.stringify({ items: all.slice(off, off + lim), total_count: all.length, next_path: null })); return; }
+    res.writeHead(404); res.end('{}');
+  });
+  await new Promise(r => srv.listen(0, '127.0.0.1', () => r(null)));
+  const port = /** @type {any} */ (srv.address()).port, DATA = await mkdtemp(path.join(os.tmpdir(), 'laden-'));
+  process.env.LADEN_URL = `http://127.0.0.1:${port}/v1/`; process.env.LADEN_PAUSE_MS = '0'; process.env.LADEN_RETRY_MS = '60';
+  const { run } = await import('../scripts/collect/32-laden.mjs'), logs = [], now = Date.UTC(2026, 11, 21, 9, 30);
+  const ctx = { DATA, now, log: (/** @type {any[]} */ ...a) => logs.push(a.join(' ')), UA: 'test' };
+  await run(ctx);
+  const out = JSON.parse(await readFile(path.join(DATA, 'laden/lage.json'), 'utf8'));
+  assert(out.schemaVersion === '1.0' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', `Phase: Stamm aus zwei Seiten, nur offene Quelle (${logs.join(' | ')})`);
+  assert(out.g['08111000'].ac.join() === '5,2,0,0' && out.g['08111000'].hpc.join() === '1,0,1,0', 'Phase: Lage je Klasse');
+  const h0 = hits; await run({ ...ctx, now: now + 30 * 60e3 });
+  assert(hits === h0, 'Phase: höchstens ein Versuch je Stunde');
+  await run({ ...ctx, now: now + 61 * 60e3 }); assert(hits > h0, 'Phase: nach einer Stunde wieder');
+  srv.close(); await rm(DATA, { recursive: true, force: true });
+}
+
 console.log(`\n${ok} ok, ${bad} Fehler`);
 if (bad) process.exit(1);

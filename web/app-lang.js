@@ -83,7 +83,8 @@ export function renderHeader() {
 // B3 (Nacht 3): Punkt an der Leiste (Handy unten, Rechner links), wenn ein Bereich gerade etwas zeigt, das Aufmerksamkeit braucht:
 // „Heute“ bei kritischen Auffälligkeiten im Gebiet, „Prüfen“ bei schwacher Datenlage oder gestörtem Portal. Text für Screenreader im Punkt.
 function navDots(/** @type {any} */ h) {
-  if (!state.latest) return;
+  // Kern-Stand (latest-core.json, Start in der Disposition) hat keine Gruppen: Auffälligkeiten erst mit dem vollen latest.json
+  if (!state.latest || state.latest.lite) return;
   const sig = isClient() ? 0 : computeSignals().filter(s => (state.scope === 'DE' ? s.sev === 'bad' : s.sev !== 'info')).length;
   const dots = { heute: sig ? t(sig === 1 ? 'ux.dotSig1' : 'ux.dotSig', { n: fmt(sig) }) : '', pruefen: !isClient() && (h.level === 'bad' || h.portal) ? t(h.portal ? 'ux.dotPortal' : 'ux.dotData') : '' };
   for (const a of $$('#nav a[data-group]')) {
