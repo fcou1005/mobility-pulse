@@ -94,11 +94,11 @@ function noteOf(s) {
 const titleOf = () => `${X.muniName(S.plan.ags)} · ${S.plan.op}`;
 function shiftTour(id) {
   const d = SH.plan?.drivers.find(x => x.id === id); if (!d) return null;
-  return makeTour({ id: d.id, title: titleOf(), at: S.plan.at || Date.now(), day: DAY_BERLIN.format(new Date()), stops: d.stops.map(s => ({ ...s, note: s.type === 'depot' ? '' : noteOf(s) })) });
+  return makeTour({ id: d.id, title: titleOf(), at: S.plan.at || Date.now(), day: DAY_BERLIN.format(new Date()), tz: ZONE, stops: d.stops.map(s => ({ ...s, note: s.type === 'depot' ? '' : noteOf(s) })) });
 }
 function runTour(r) {
   const note = (s) => (s.type === 'drop' && s.oepnv ? t('ops.noteOepnv', { name: s.oepnv }) : s.type === 'drop' && s.event ? evNote(s.event, s.eventAt) : s.type === 'drop' && s.spotRank != null ? `Spot ${s.spotRank}` : s.type === 'swap' && s.battery?.length ? t('ops.noteBattery', { v0: s.battery.slice(0, 4).join('/') }) : s.type === 'pickup' && s.afterEvent ? t('ops.noteAfter', { name: s.afterEvent }) : '');
-  return makeTour({ id: r.id, title: titleOf(), at: S.plan.at || Date.now(), day: DAY_BERLIN.format(new Date()), depot: S.plan.depot, stops: r.stops.map(s => ({ type: s.type, lat: s.lat, lon: s.lon, count: s.count, note: note(s) })) });
+  return makeTour({ id: r.id, title: titleOf(), at: S.plan.at || Date.now(), day: DAY_BERLIN.format(new Date()), tz: ZONE, depot: S.plan.depot, stops: r.stops.map(s => ({ type: s.type, lat: s.lat, lon: s.lon, count: s.count, note: note(s) })) });
 }
 async function openDriver(tour) {
   if (!tour) return;

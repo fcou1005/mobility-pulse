@@ -51,6 +51,7 @@ Innerhalb der längsten Phasen misst das Protokoll je Teil: „ÖPNV-Zeiten der 
 | `kalibrierung`, `grenzen` | Kalibrierung, Gemeindegrenzen |
 | `gebiet` | Dateien je Gemeinde für die Disposition (`scripts/gebiet.mjs`): `latest-core.json`, `ops-input/cells`, `ops-input/area`, `ops-input/zones` |
 | `alarme` | Alarme je Gemeinde (Obergrenze, Quelle aus, Zonen, Preise, Flottensprung, ÖPNV gestört, Nachfrage weicht ab, liefert kaum Fahrzeuge) → `auflagen/alarme.json`, Atom-Feeds `feeds/<AGS>.xml`; montags Wochenbericht → `auflagen/wochenbericht.json` (`wochenbericht.mjs`) |
+| `laden` | Belegung öffentlicher Ladepunkte je Gemeinde, einmal je Stunde (`lib/pulse-laden.js`, [Ladestationen](laden.md)) → `laden/lage.json` |
 | `datenvertraege`, `abschluss` | Formatversion, Lizenzen und `status.json` |
 
 Die Umgebung der Disposition (`context/<AGS>.json`, Abstellflächen und Haltepunkte aus Overpass) hat ein festes Zeitbudget je Lauf
@@ -71,7 +72,9 @@ N s gewartet“, wenn das länger als eine halbe Sekunde dauert. Vorher kostete 
 | `web/app-router.js` | Ansichten, nachgeladene Module, nur die sichtbare Ansicht zeichnen |
 | `web/app-lang.js` | Sprache, Kopfzeile, Übersicht und Leistung |
 | `web/app-map.js`, `web/app-energy.js`, `web/app-signals.js` | Karte und Ebenen, Energie, Signale |
-| `web/app-sources.js`, `web/app-usage.js`, `web/app-calib.js` | Quellen und Datenvertrauen, Nutzung und Umsatz, Kalibrierung |
+| `web/app-sources.js`, `web/app-usage.js`, `web/app-calib.js` | Quellen und Datenvertrauen; Lader und kleine Helfer für Nutzung, Umsatz und Kalibrierung |
+| `web/usage-view.js`, `web/calib-view.js` | Ansichten Nutzung & Bewegung, Umsatz & Kennzahlen, Kalibrierung, Archiv, Tagesgang; nachgeladen über `mod('us')` und `mod('ca')` (V-1, 21.12.2026: Startpaket 175 → 152 KB gzip) |
+| `web/app-pwa.js` | Als App: Hinweis „Als App nutzen“, neue Version, Hintergrund (Uhren nur bei sichtbarer Seite) |
 
 Gemeinsame Bausteine der Oberfläche: `web/answer.js` (Antwort-Komponente), `web/charttip.js` (Hover-Layer für alle Diagramme), `web/tokens.js` (Farben), `web/app-terms.js` (Begriffe, Erstbesuch). Das Stadt-Paket (`web/stadt.js`) lädt wie die anderen Ansichten erst beim Öffnen.
 

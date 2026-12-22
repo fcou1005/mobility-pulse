@@ -244,7 +244,7 @@ export function bindHandy() {
     const sb = /** @type {HTMLElement|null} */ (tgt?.closest?.('#secm-l [data-sec]'));
     if (sb) { secOpen(false); const box = document.getElementById(sb.dataset.sec || ''); if (box) { box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); const h = box.matches('h2') ? box : box.querySelector('h2'); if (h instanceof HTMLElement) { h.tabIndex = -1; h.focus({ preventScroll: true }); } } return; }
     if (!tgt?.closest?.('#secm')) secOpen(false);
-    const nl = tgt?.closest?.('#nav a'); // Z-1: Tipp auf den Bereich, in dessen Startansicht man schon ist, führt nach oben
+    const nl = tgt?.closest?.('#nav a, #seg a'); // Z-1: Tipp auf den Bereich (B8, Nacht 3: auch den Reiter), in dessen Ansicht man schon ist, führt nach oben
     if (nl && nl.getAttribute('href') === location.hash && scrollY > 0) { e.preventDefault(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
     const b = tgt?.closest?.('button.clamp-more'), p = b?.previousElementSibling; // „mehr“ / „weniger“ unter gekürzten Hinweisen
     if (b && p?.classList.contains('clamp')) { const open = p.classList.toggle('open'); b.setAttribute('aria-expanded', String(open)); b.textContent = t(open ? 'ux.less' : 'ux.more'); return; }

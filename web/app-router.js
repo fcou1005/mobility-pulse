@@ -17,7 +17,7 @@ import { renderTerms } from './app-terms.js';
 import { TYPE_FILTER, populateOperators, populateScope, renderFilterSum, scheduleToc } from './app.js';
 
 // ---------- Ansichtsmodule bei Bedarf laden (S3.4): Modul und sein Wörterbuchbereich zusammen; M[k] = geladenes Modul ----------
-export const LAZY = { ops: [() => import('./ops.js'), 'ops'], rp: [() => import('./report.js'), 'report'], fl: [() => import('./flows.js'), 'flows'], cov: [() => import('./coverage.js'), 'coverage'],
+export const LAZY = { ops: [() => import('./ops.js'), 'ops'], us: [() => import('./usage-view.js'), 'core'], ca: [() => import('./calib-view.js'), 'core'], rp: [() => import('./report.js'), 'report'], fl: [() => import('./flows.js'), 'flows'], cov: [() => import('./coverage.js'), 'coverage'],
   cmp: [() => import('./compare.js'), 'compare'], sp: [() => import('./spots.js'), 'spots'], fv: [() => import('./forecast.js'), 'forecast'], st: [() => import('./status.js'), 'status'],
   sd: [() => import('./stadt.js'), 'stadt'], zw: [() => import('./zonen.js'), 'zonen'], mk: [() => import('./markt.js'), 'markt'], uf: [() => import('./umfeld.js'), 'umfeld'], pt: [() => import('./oepnv.js'), 'oepnv'], lz: [() => import('./lizenz.js'), 'lizenz'], wl: [() => import('./welt.js'), 'welt'] }; // S5: Stadt-Startseite, Datenauflagen, Ausschreibungen; S6.1 Zonen-Werkbank
 export const M = {}, MP = {};
@@ -58,7 +58,12 @@ export const GROUPS_DEF = () => [
 ];
 // S5.6: Startansicht nach Rolle (?rolle=stadt|betrieb|analyse, auch gemerkt aus der Erstbesuch-Karte)
 export const ROLE_START = { stadt: 'stadt', betrieb: 'ops', analyse: 'usage' };
-export function roleOf() { const q = new URLSearchParams(location.search).get('rolle'); if (q && ROLE_START[q]) return q; try { const r = localStorage.getItem('mp-rolle'); return ROLE_START[r] ? r : null; } catch { return null; } }
+export function roleOf() { const q = new URLSearchParams(location.search).get('rolle'); if (q && ROLE_START[q]) return q; try { const r = localStorage.getItem('mp-rolle'); return ROLE_START[r] || r === 'zuletzt' ? r : null; } catch { return null; } }
+/** B10 (Nacht 3): Startansicht einer Rolle; „zuletzt“ = die zuletzt gezeigte Ansicht (mp-last-view, nur gemerkt, solange diese Wahl gilt) */
+export function startViewOf(/** @type {string|null} */ role) {
+  if (role !== 'zuletzt') return role ? ROLE_START[role] || null : null;
+  try { const v = localStorage.getItem('mp-last-view'); return v && VIEWS.includes(v) ? v : null; } catch { return null; }
+}
 export const VIEW_ALIAS = { länder: 'laender', countries: 'laender', welt: 'laender', europa: 'laender', europe: 'laender', japan: 'laender', tokio: 'laender', tokyo: 'laender', 'öpnv': 'oepnv', nahverkehr: 'oepnv', verspaetung: 'oepnv', 'verspätung': 'oepnv', transit: 'oepnv', versorgung: 'umfeld', unfaelle: 'umfeld', unfälle: 'umfeld', zubringer: 'umfeld', umweg: 'umfeld', abstellflaechen: 'umfeld', geo: 'umfeld', surroundings: 'umfeld', index: 'marktindex', 'deutschland-index': 'marktindex', scout: 'marktindex', wirkung: 'marktindex', market: 'marktindex', 'markt-index': 'marktindex', werkbank: 'zonen', zones: 'zonen', 'zonen-werkbank': 'zonen', stadtseite: 'stadt', meinestadt: 'stadt', city: 'stadt', datenauflagen: 'auflagen', auflagen: 'auflagen', obligations: 'auflagen', ausschreibung: 'ausschreibungen', tenders: 'ausschreibungen', radar: 'ausschreibungen', heute: 'live', planen: 'ops', auswerten: 'usage', pruefen: 'sources', prüfen: 'sources', begriff: 'begriffe', glossar: 'begriffe', glossary: 'begriffe', terms: 'begriffe', cities: 'staedte', städte: 'staedte', abdeckung: 'coverage', compare: 'vergleich', anbietervergleich: 'vergleich', report: 'bericht', kommune: 'bericht', markt: 'live', marktbild: 'live', uebersicht: 'live', disposition: 'ops', forecast: 'prognose', vorhersage: 'prognose', forecastdashboard: 'prognose', 'forecast-spots': 'prognose-spots', 'prognose-spot': 'prognose-spots', 'forecast-basis': 'prognose-basis', grundlagen: 'prognose-basis', kontrolle: 'prognose-basis', 'spot-abgleich': 'spots', spotabgleich: 'spots', vertrauen: 'sources', datenvertrauen: 'sources', datenqualität: 'sources', datenqualitaet: 'sources', qualitaet: 'sources' };
 export const CLIENT_HIDDEN = new Set(['usage', 'sources', 'signals', 'prognose-basis', 'status']); // Kundenansicht: ohne Schätzungen und Datenvertrauen
 export let currentView = 'live', urlReady = false;
@@ -73,6 +78,7 @@ export function setView(name) {
   const changed = viewShown && name !== currentView; viewShown = true;
   if (changed) clearNotice('chunk'); // AG-2: der Hinweis gehört zur Ansicht, die nicht laden konnte
   currentView = name;
+  try { if (localStorage.getItem('mp-rolle') === 'zuletzt') localStorage.setItem('mp-last-view', name); } catch { /* ohne Speicher */ }
   const fs = (FILTERS[name] || 'scope op type mode').split(' ');
   $$('.filters label[data-f]').forEach(l => { l.hidden = l.dataset.f === 'land' ? name === 'laender' : !fs.includes(l.dataset.f); }); // Land gilt in jeder Ansicht (Datenstand)
   renderFilterSum();

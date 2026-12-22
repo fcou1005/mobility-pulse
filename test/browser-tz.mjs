@@ -14,7 +14,8 @@ export async function tzChecks(browser, port, fx, fail) {
     for (const v of VIEWS) {
       setCur(v); await page.evaluate((x) => { location.hash = `#${x}`; }, v);
       await page.waitForSelector(`#view-${v}.active`, { timeout: 30000 }).catch(() => {});
-      out[tz][v] = await settledText(page, v, v === 'ops' ? 20000 : 9000);
+      // Abstände zur echten Uhr („vor 3 Minuten“) hängen am Zeitpunkt des Laufs, nicht an der Zeitzone (21.12.2026: einmal 3, einmal 2 Minuten)
+      out[tz][v] = (await settledText(page, v, v === 'ops' ? 20000 : 9000)).replace(/\b(vor|in) \d+ (Sekunden?|Minuten?|Stunden?|Std\.)/g, '$1 N $2');
     }
     await close();
     if (errs.length) fail(`Zeitzone ${tz}: Skriptfehler ${errs.slice(0, 3).join('; ')}`);

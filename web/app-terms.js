@@ -49,9 +49,9 @@ export function firstVisit() {
 // AB-3: Startansicht später ändern (das versprach die Karte schon vorher, es gab aber keinen Ort dafür): Auswahl „Beim Öffnen“ in Seitenleiste bzw. Menü ⋯
 export function bindStartPick() {
   const sel = /** @type {HTMLSelectElement|null} */ ($('#sel-start')); if (!sel) return;
-  try { const r = localStorage.getItem('mp-rolle'); sel.value = r && ROLE_START[r] ? r : ''; } catch { /* ohne Speicher: Standard */ }
+  try { const r = localStorage.getItem('mp-rolle'); sel.value = r && (ROLE_START[r] || r === 'zuletzt') ? r : ''; } catch { /* ohne Speicher: Standard */ }
   sel.addEventListener('change', () => {
-    try { if (sel.value) localStorage.setItem('mp-rolle', sel.value); else localStorage.removeItem('mp-rolle'); localStorage.setItem('mp-first-done', '1'); } catch { /* ohne Speicher */ }
+    try { if (sel.value) localStorage.setItem('mp-rolle', sel.value); else localStorage.removeItem('mp-rolle'); localStorage.setItem('mp-first-done', '1'); if (sel.value !== 'zuletzt') localStorage.removeItem('mp-last-view'); } catch { /* ohne Speicher */ }
     const fv = $('#first-visit'); if (fv) fv.hidden = true;
   });
 }

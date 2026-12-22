@@ -35,6 +35,13 @@ Seit 28.11.2026 (Abend) hat jedes Land Europas und Japan denselben Datenstand wi
 - Abruf: `api.entur.io` bekommt die Kopfzeile `ET-Client-Name` (`HOST_HEADERS`, sonst HTTP 429); CityBikes-Netze in der Reihenfolge des letzten guten Abrufs, damit bei 429 am Ende der Reihe jeweils andere Netze aus dem Zwischenstand kommen. Seit 2.12.2026 lesen alle Läufe eines Sammler-Laufs (Deutschland und die parallelen Länder) den Rest des Stundenkontingents aus den Kopfzeilen `ratelimit-remaining`/`ratelimit-reset` in eine gemeinsame Datei im Temp-Ordner und rufen nach dem Aufbrauchen bis zum Reset nicht mehr ab; Kopien anderer Quellen werden nur alle 12 Stunden nachgeprüft und bleiben bei gescheiterter Nachprüfung Kopie, Netze mit veraltetem Stand an der Quelle nur alle 2 Stunden. Anlass: 2.12.2026 gut 480 Abrufe je Lauf, 109 mit 429, Kroatien, Slowenien, Finnland, Rumänien und Schweden ohne ein einziges CityBikes-Netz.
 - Bis 28.11.2026 (Stufe 1 und 2a) las `scripts/welt.mjs` je Land nur den Bestand (`welt/<Land>/…`); diese Dateien entfallen.
 
+## Ladepunkte (Meine Stadt)
+
+Seit 22.12.2026: Belegung öffentlicher Ladepunkte aus der OCPDB von MobiData BW (`api.mobidata-bw.de/ocpdb`, offen, ohne Konto).
+Die OCPDB liest die Echtzeit der Betreiber aus der Mobilithek (AFIR, DATEX II). Genutzt werden nur Quellen mit Echtzeit und Lizenz
+CC0 oder CC BY 4.0 (u. a. EnBW, Tesla, Eco-Movement, Wirelane, chargecloud, e-clearing.net, EWE); Namensnennung im Kasten.
+Abruf und Rechnung in [Ladestationen](laden.md).
+
 ## Tokio (Auswerten › Länder)
 
 Seit 28.11.2026 als Gegenbild zu Deutschland: stationsgebundene Leihräder in Tokio, im Reiter Länder unter Japan (keine Prognose, kein Archiv). Phase `tokio` (`scripts/collect/30-tokio.mjs`, Rechenlogik `lib/pulse-tokio.js`), Abruf über die offenen GBFS-Feeds des Public Transportation Open Data Center (ODPT, ohne Schlüssel):

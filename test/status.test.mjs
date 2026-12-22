@@ -41,5 +41,16 @@ assert(SS.runtimeLine(SS.statusDoc({ at: 1, runMs: 100e3, phases: [], runs })).s
   assert(!h4.fail && h4.excused === 120 && h4.vExcused === 34800, `Portal-Ausfall erklärt die fehlenden Fahrzeuge → ok (${JSON.stringify(h4)})`);
   const h5 = SS.healthCheck(base.concat([[99, 1, 0, 150, 4, 0, 0, 60000]]), nrw, H);
   assert(h5.fail && h5.failVeh, 'fehlen mehr Fahrzeuge, als das Portal erklärt → weiter fail');
+  // 20.12.2026: Portal halb weg – 59 ohne Verzeichnis, dazu Quellen desselben Servers mit Zeitüberschreitung oder 36 Std. altem Stand
+  const url = (k) => `https://www.mobilitaetsdaten.nrw/api/systemadapter-gbfs-provider/feed/v2.3/${k}/gbfs.json`;
+  const nrw59 = src(59).map((r, i) => ({ ...r, url: url(`m${i}`), lastVehicles: 300 }));
+  const half = Array.from({ length: 35 }, (_, i) => ({ id: `mobidrom_h${i}`, url: url(`h${i}`), directories: ['mobidrom_nrw'], status: i % 2 ? 'stale' : 'error', errors: i % 2 ? [] : ['Timeout'], lastVehicles: 100 }));
+  const h6 = SS.healthCheck(base.concat([[99, 1, 0, 180, 4, 0, 0, 98000]]), nrw59.concat(half, own.slice(0, 3)), H);
+  assert(!h6.fail && h6.excused === 94 && h6.vExcused === 59 * 300 + 35 * 100, `Portal halb weg: Fehler und alte Stände vom selben Server zählen zum Portal (${JSON.stringify(h6)})`);
+  const h7 = SS.healthCheck(base.concat([[99, 1, 0, 180, 4, 0, 0, 120000]]), half, H);
+  assert(h7.fail && h7.excused === 0, 'ohne ausgefallenes Verzeichnis gehen Fehler auf dem Portal-Server nicht aufs Portal');
+  assert(SS.lastVehiclesOf({ status: 'live', counts: { vehicles: 900 }, keptVehicles: 400 }) === 400 && SS.lastVehiclesOf({ status: 'live', counts: { vehicles: 900 } }) === 900
+    && SS.lastVehiclesOf({ status: 'live', duplicateOf: 'x', counts: { vehicles: 900 } }) === 0 && SS.lastVehiclesOf({ status: 'error', lastVehicles: 77 }) === 77 && SS.lastVehiclesOf(undefined) === 0,
+    'lastVehiclesOf: Beitrag nach Dubletten, sonst Zählung; Dubletten 0; ausgefallene tragen weiter');
   assert(!SS.healthCheck(base.slice(0, 5).concat([[99, 1, 0, 10, 0, 0, 0, 10]]), [], H).fail, 'unter 12 Vergleichsläufen kein Urteil');
 }

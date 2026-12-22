@@ -11,7 +11,7 @@ import * as SV from '../lib/pulse-schema.js';
 const srv = spawn('node', ['test/server.mjs'], { stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 800));
 await rm('test/out', { recursive: true, force: true }); await mkdir('test/out', { recursive: true });
-const collect = (env = {}) => new Promise(r => spawn('node', ['scripts/collect.mjs'], { stdio: 'inherit', env: { ...process.env, DATA_DIR: 'test/out', SOURCES_FILE: 'test/sources.json', BOUNDARIES: 'test/boundaries.json', SKIP_CONTEXT: '1', CALENDAR_URL: '', WEATHER_URL: '', AUTOBAHN_URL: '', SPORT_URL: '', WIKIDATA_URL: '', ORTE_URL: '', KALENDER_FILE: '', TSFM_URL: '', STRIKE_URL: '', TERMINE_URL: '', WORKS: '0', OEPNV: '0', TOKIO_URL: '', WELT: '0', ...env } }).on('exit', r));
+const collect = (env = {}) => new Promise(r => spawn('node', ['scripts/collect.mjs'], { stdio: 'inherit', env: { ...process.env, DATA_DIR: 'test/out', SOURCES_FILE: 'test/sources.json', BOUNDARIES: 'test/boundaries.json', SKIP_CONTEXT: '1', CALENDAR_URL: '', WEATHER_URL: '', AUTOBAHN_URL: '', SPORT_URL: '', WIKIDATA_URL: '', ORTE_URL: '', KALENDER_FILE: '', TSFM_URL: '', STRIKE_URL: '', TERMINE_URL: '', WORKS: '0', OEPNV: '0', LADEN_URL: '', TOKIO_URL: '', WELT: '0', ...env } }).on('exit', r));
 for (let i = 0; i < 2; i++) await collect({ TRACK_DIR: '' });
 const d = JSON.parse(await readFile('test/out/latest.json', 'utf8'));
 const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); process.exitCode = 1; } else console.log('ok:', m); };
@@ -346,6 +346,9 @@ assert(clog.fields.join() === 'at,ags,operator,count,limit,dtMs' && clog.rules.l
 const plog = JSON.parse(await readFile('test/out/pricing-log.json', 'utf8'));
 assert(plog.fields.join() === 'at,sourceId,operator,planId,field,old,new' && plog.changes.some(c => c[1] === 'p_test' && c[3] === 'std' && c[4] === 'unlock' && c[5] === 1 && c[6] === 1.5), 'pricing-log.json: Entsperrpreis 1 → 1,5');
 {
+  const kept = l4.sources.filter(s => s.status === 'live' || s.status === 'delayed');
+  assert(kept.length > 0 && kept.every(s => Number.isInteger(s.keptVehicles) && s.keptVehicles <= (s.counts?.vehicles ?? 0)) && kept.some(s => s.keptVehicles > 0),
+    `keptVehicles (latest 1.6) an ${kept.length} aktuellen Quellen, nie mehr als counts.vehicles`);
   const kid4 = l4.sources.find(s => s.id === 'mf_test:mfkid');
   assert(kid4?.status === 'error' && kid4.errors[0] === 'Manifest ausgefallen' && kid4.parent === 'mf_test' && kid4.manifestMissingSince > 0 && kid4.lastVehicles > 0 && l4.sources.find(s => s.id === 'mf_test')?.status === 'error', 'M-6: Kind eines ausgefallenen Manifests aus dem vorigen Stand mit Status error (keine Scheinfahrten, siehe runs.json oben)');
   const cellsDay = JSON.parse(await readFile(`test/out/cells/${T.dayOf(Date.now())}/BW.json`, 'utf8'));

@@ -26,14 +26,13 @@
     "test/termine.test.mjs": 2,
     "test/track.test.mjs": 3,
     "test/train.test.mjs": 1,
-    "web/app-calib.js": 12,
     "web/app-energy.js": 4,
     "web/app-lang.js": 2,
     "web/app-map.js": 2,
     "web/app-router.js": 7,
     "web/app-sources.js": 1,
-    "web/app-usage.js": 3,
     "web/app.js": 17,
+    "web/calib-view.js": 12,
     "web/compare.js": 1,
     "web/coverage.js": 4,
     "web/flows.js": 3,
@@ -51,6 +50,7 @@
     "web/report-more.js": 10,
     "web/report-watch.js": 1,
     "web/spots.js": 1,
+    "web/usage-view.js": 3,
     "web/weather.js": 1
   }
 }

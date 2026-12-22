@@ -10,7 +10,7 @@ import * as WG from './pulse-oepnv-wege.js';
 import * as AN from './pulse-oepnv-ankunft.js';
 import { HIT, DELAY, seriesColor, moreColor, ptCancelColor, delayColor, themed } from './tokens.js';
 import { t, dateFmt } from './i18n.js';
-import { findHtml, bindFind } from './oepnv-tafel.js';
+import { findHtml, bindFind, countdowns } from './oepnv-tafel.js';
 import { bindMeine } from './oepnv-meine.js';
 import { ZONE } from './pulse-zone.js';
 
@@ -94,11 +94,11 @@ export function mapPanel(ctx, name, live, lineRows = []) {
   const cnt = /** @type {Record<string, number>} */ ({}); let nPlan = 0; for (const r of live.trips || []) { cnt[r[1]] = (cnt[r[1]] || 0) + 1; if (isPlan(r)) nPlan++; }
   const modes = MODE_ORDER.filter(a => cnt[a]), cc = ptCancelColor();
   return `<div class="panel"><div class="panel-head"><div><h2>${t('pt.mapTitle', { name })}</h2><div class="sub">${t('pt.mapSub')}</div></div></div>
+    <div id="pt-meine" aria-live="polite"></div>
     <fieldset class="pt-modes" id="pt-modes"><legend class="small muted">${t('pt.modesLegend')}</legend>${modes.map(a => `<label><input type="checkbox" data-mode="${a}"${M.off.has(a) ? '' : ' checked'}><i style="background:${modeColor(a)}"></i>${modeTxt(a)} (${ctx.fmt(cnt[a])})</label>`).join('')}</fieldset>
     <div class="pt-bar"><label><input type="checkbox" id="pt-paths"${M.showPaths ? ' checked' : ''}> ${t('pt.pathsToggle')}</label><label><input type="checkbox" id="pt-cancel"${M.showCancel ? ' checked' : ''}> ${t('pt.cancelToggle')}</label>${nPlan ? `<label><input type="checkbox" id="pt-plan"${M.showPlan ? ' checked' : ''}> ${t('pt.planToggle', { n: ctx.fmt(nPlan) })}</label>` : ''}<label><input type="checkbox" id="pt-share"${M.showShare ? ' checked' : ''}${M.fleet ? '' : ' disabled'}> ${t('pt.shareToggle')}</label></div>
     <div class="pt-legend" style="--x:${cc}"><span class="small muted">${t('pt.legDelay')}</span><span><i style="background:${themed(DELAY.ok)}"></i>${t('pt.legOk')}</span><span><i style="background:${themed(DELAY.late2)}"></i>${t('pt.legLate2')}</span><span><i style="background:${themed(DELAY.late5)}"></i>${t('pt.legLate5')}</span><span><i style="background:${themed(DELAY.none)}"></i>${t('pt.legNone')}</span>${nPlan ? `<span><i class="plan" style="--c:${themed(DELAY.none)}"></i>${t('pt.legPlan')}</span>` : ''}<span><i style="background:transparent;border:2px solid ${themed(DELAY.late5)}"></i>${t('pt.legHotLate')}</span></div>
     <div class="pt-legend" style="--x:${cc};margin-top:var(--s2)"><span class="small muted">${t('pt.legCancelHead')}</span><span><b class="x" aria-hidden="true">×</b>${t('pt.legSkipStop')}</span><span><i class="ring"></i>${t('pt.legSkipVeh')}</span><span><i class="dash"></i>${t('pt.legCancel')}</span><span><i class="ring"></i>${t('pt.legHotSkip')}</span><span><i class="sq" style="background:${HIT.over}"></i>${t('pt.legShare')}</span></div>
-    <div id="pt-meine" aria-live="polite"></div>
     ${findHtml(ctx, live, lineRows)}
     <div id="pt-map" class="pt-map" role="application" aria-label="${ctx.esc(t('pt.mapTitle', { name }))}"></div><p class="small" id="pt-map-status" aria-live="polite"></p>
     <p class="small" id="pt-cancel-sum">${cancelSummary(ctx, live)}</p>
@@ -245,7 +245,7 @@ export function setupMap(ctx, el, rows, reload) {
   M.timer = window.setInterval(async () => {
     if (!document.body.contains(box) || ctx.state.scope !== ags) { stopTimer(); return; }
     if (box.offsetParent === null || document.hidden) return;
-    if (++ticks % Math.round(60000 / every) === 0 && !busy) { busy = true; try { const nl = await reload(); if (nl?.at > (M.live?.at || 0)) { M.live = nl; rebuild(ctx); notes(); } } finally { busy = false; } }
-    tick(ctx, el);
+    if (++ticks % Math.round(60000 / every) === 0 && !busy) { busy = true; try { const nl = await reload(); if (nl?.at > (M.live?.at || 0)) { M.live = nl; rebuild(ctx); notes(); el.dispatchEvent(new Event('pt-live')); } } finally { busy = false; } }
+    tick(ctx, el); if (ticks % Math.round(15000 / every) === 0) countdowns(el); if (ticks % Math.round(300000 / every) === 0) el.dispatchEvent(new Event('pt-live')); // Tafel alle 5 Min. ohne Abgefahrene
   }, every);
 }

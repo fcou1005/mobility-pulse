@@ -1,0 +1,1 @@
+var a=e=>{try{return new URL(String(e)).host}catch{return null}};function o(e){let s=new Set;for(let t of e||[])if(t?.status==="error"&&t.errors?.[0]==="Manifest ausgefallen"){let r=a(t.url);r&&s.add(r)}return{hosts:s,isPortal:t=>!!t&&(t.status==="error"&&t.errors?.[0]==="Manifest ausgefallen"||(t.status==="error"||t.status==="stale")&&s.size>0&&s.has(a(t.url)))}}export{o as a};

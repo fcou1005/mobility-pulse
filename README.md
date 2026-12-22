@@ -23,6 +23,7 @@ Prognose, Disposition und Datenqualität für jede Gemeinde. Seit 28.11.2026 das
 | [Betrieb](handbuch/betrieb.md) | Workflows, Sammler-Kette, lokal arbeiten, Tests |
 | [Laptop-Schritte](handbuch/laptop.md) | was nur im Browser unter `fcou1005` geht, Schritt für Schritt (`node scripts/laptop-check.mjs`) |
 | [Entscheidungen](handbuch/entscheidungen.md) | warum etwas so gebaut ist |
+| [Offene Punkte](handbuch/offen.md) und [Ladestationen](handbuch/laden.md) | Backlog in Kurzform, Belegung öffentlicher Ladepunkte |
 
 ## Schnellstart
 

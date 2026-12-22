@@ -110,6 +110,9 @@ if (has('zone-watch.json')) { const z = await rd('zone-watch.json'); const ids =
 if (has('zones/index.json')) { const zi = await rd('zones/index.json'); await put('zones/index.json', { ...zi, zones: [] }); }
 for (const a of KEEP) if (has(`akku/${a}.json`)) await put(`akku/${a}.json`, await rd(`akku/${a}.json`)); // S6.5 Akku-Prognose
 if (has('akku/bewertung.json')) await put('akku/bewertung.json', await rd('akku/bewertung.json'));
+// Ladepunkte (22.12.2026): nur die Gemeinden des Fixtures
+if (has('laden/lage.json')) { const ld = await rd('laden/lage.json'), pick = (o) => Object.fromEntries(Object.entries(o || {}).filter(([a]) => KEEP.has(a)));
+  await put('laden/lage.json', { ...ld, g: pick(ld.g), prog: pick(ld.prog) }); }
 // Sprint 8 (Umfeld): echte Geo-Dateien, sonst der synthetische Stand aus scripts/geo-fixture.mjs (test/fixtures/geo-synth)
 const GEO_DIRS = ['versorgung', 'unfall', 'umweg', 'abstell'], geoReal = has('versorgung/index.json');
 if (geoReal) {

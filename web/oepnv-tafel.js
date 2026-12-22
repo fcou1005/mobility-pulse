@@ -11,6 +11,9 @@ import { ZONE } from './pulse-zone.js';
 import { saveBtn } from './oepnv-meine.js';
 
 const tm = (/** @type {number} */ ms) => dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms));
+/** E2 (Nacht 5): „in 4 Min.“ neben der Abfahrtszeit; die Uhr der Karte (oepnv-karte.js tick) zählt mit (countdowns) */
+const cdText = (/** @type {number} */ at, now = Date.now()) => { const m = Math.round((at - now) / 60e3); return m <= -2 ? t('pt.cdGone') : m <= 0 ? t('pt.cdNow') : m < 60 ? t('pt.cdIn', { m }) : ''; };
+export function countdowns(/** @type {ParentNode} */ el) { const now = Date.now(); for (const c of el.querySelectorAll('.pt-cd[data-at]')) { const x = cdText(+(/** @type {HTMLElement} */ (c).dataset.at || 0), now); if (c.textContent !== x) c.textContent = x; } }
 const LINE_PREFIX = () => t('pt.findLinePrefix');
 
 /** Suchfeld mit Vorschlägen (Linien und Stationen) und Schnellwahl der Linien mit vielen Ausfällen heute */
@@ -48,21 +51,25 @@ function progOf(ctx, d, M, city, name) {
 }
 /** Abfahrtstafel einer Station; seit 11.12.2026 mit Prognose je Abfahrt (lib/pulse-oepnv-abfahrt.js) */
 /** @param {any} ctx @param {any} live @param {string} name @param {any} [city] */
-function boardHtml(ctx, live, name, city = null) {
+function boardHtml(ctx, live, name, city = null, plan = /** @type {any[]|null} */ (null)) {
   const dep = TF.departures(live, name, Date.now()), M = AB.abfModel(city);
+  // E6 (Nacht 5): „Plan B“ an Fahrten mit Ausweich-Empfehlung (Sharing im Umkreis, unten in #pt-aus)
+  const pb = (/** @type {any} */ d) => (plan?.some(x => x.linie === (d.linie || null) && Math.abs(x.at - d.at) < 90e3) ? ` <button type="button" class="chip pt-planb" data-pt-planb>${t('pt.planB')}</button>` : '');
   if (!dep.length) return `<p class="small">${t('pt.boardNone', { name: ctx.esc(name) })}</p>`;
   const late = (/** @type {{ verspaetung_s: number|null, plan?: boolean }} */ d) => { const s = d.verspaetung_s; return d.plan ? t('pt.planShort') : s == null ? t('pt.noDelay') : s >= 60 ? `+${ctx.fmt(Math.round(s / 60))} min` : t('pt.onTime'); };
   return `<h3>${t('pt.boardTitle', { name: ctx.esc(name) })}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.boardTitle', { name }))}"><table><thead><tr><th>${t('pt.colTime')}</th><th>${t('pt.colLine')}</th><th>${t('pt.colDest')}</th><th class="n">${t('pt.colDelay')}</th>${M ? `<th class="n" title="${ctx.esc(t('pt.colProgTip'))}">${t('pt.colProg')}</th>` : ''}</tr></thead><tbody>
-    ${dep.map(d => `<tr><td>${tm(d.at)}</td><td>${ctx.esc(d.linie || t('pt.noLine'))}${d.endet ? '' : ` ${saveBtn(ctx, name, d)}`}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}</td>${M ? `<td class="n">${progOf(ctx, d, M, city, name)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+    ${dep.map(d => `<tr><td>${tm(d.at)} <span class="pt-cd muted small" data-at="${d.at}">${cdText(d.at)}</span></td><td>${ctx.esc(d.linie || t('pt.noLine'))}${d.endet ? '' : ` ${saveBtn(ctx, name, d)}`}</td><td>${d.endet ? t('pt.boardEnds') : ctx.esc(d.ziel || '–')}</td><td class="n">${late(d)}${pb(d)}</td>${M ? `<td class="n">${progOf(ctx, d, M, city, name)}</td>` : ''}</tr>`).join('')}</tbody></table></div>
     <p class="muted small">${t('pt.boardNote')} ${t('pt.mySaveNote')}${M ? ` ${t('pt.boardProgNote')} ${abfEvalNote(ctx, city)}${city?.ankunft ? ` ${t('pt.boardArrNote')}${arrEvalNote(ctx, city)}` : ''}` : ''}</p>`;
 }
 
-/** Ausweich-Empfehlung (11.12.2026, ÖPNV-7): verspätete (≥ 10 Min.) und ausgefallene Fahrten der nächsten Stunde mit Sharing im Umkreis @param {any} ctx @param {any} live @param {any} st @param {any[]|null} fleet */
-function ausHtml(ctx, live, st, fleet) {
-  if (!fleet || !st) return ''; const A = AU.alternatives(live, st, fleet, Date.now()); if (!A.items.length) return '';
+/** Ausweich-Empfehlung (11.12.2026, ÖPNV-7): verspätete (≥ 10 Min.) und ausgefallene Fahrten der nächsten Stunde mit Sharing im Umkreis */
+const ausOf = (/** @type {any} */ live, /** @type {any} */ st, /** @type {any[]|null} */ fleet) => (fleet && st ? AU.alternatives(live, st, fleet, Date.now()) : null);
+/** @param {any} ctx @param {any} A Ergebnis von ausOf */
+function ausHtml(ctx, A) {
+  if (!A?.items.length) return '';
   const f = ctx.fmt, types = Object.entries(A.near.by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${t(`type.${k}`)} ${f(n)}`).join(', ');
   const li = A.items.map(x => `<li><b>${tm(x.at)}</b> ${ctx.esc(x.linie || t('pt.noLine'))}${x.ziel ? ` → ${ctx.esc(x.ziel)}` : ''}: ${x.cancelled ? t('pt.ausCancel') : t('pt.ausLate', { m: f(x.delayMin) })}${x.hops.length ? ` – ${x.hops.map(h => t(h.busAt ? 'pt.ausHop' : 'pt.ausHopNoBus', { min: f(h.min), name: ctx.esc(h.name || t('pt.ausNextStop')), bus: h.busAt ? tm(h.busAt) : '' })).join('; ')}` : ''}</li>`).join('');
-  return `<h3>${t('pt.ausTitle')}</h3><p class="small">${t('pt.ausLead', { n: f(A.near.n), r: AU.AUS.radiusM, types, best: t(`type.${A.near.best}`) })}</p><ul class="small">${li}</ul><p class="muted small">${t('pt.ausNote', { detour: f(AU.AUS.detour, 2), unlock: f(AU.AUS.unlockMin) })}</p>`;
+  return `<h3 id="pt-aus" tabindex="-1">${t('pt.ausTitle')}</h3><p class="small">${t('pt.ausLead', { n: f(A.near.n), r: AU.AUS.radiusM, types, best: t(`type.${A.near.best}`) })}</p><ul class="small">${li}</ul><p class="muted small">${t('pt.ausNote', { detour: f(AU.AUS.detour, 2), unlock: f(AU.AUS.unlockMin) })}</p>`;
 }
 /** Anschluss-Ampel (11.12.2026, ÖPNV-3): Auswahl der Ankunft und der Umstiegszeit; Liste in #pt-ans-out (ansList) @param {any} ctx @param {any} live @param {string} name */
 function ansHtml(ctx, live, name) {
@@ -122,9 +129,12 @@ export function bindFind(ctx, el, liveOf, fleetOf, cb, cityOf = () => null) {
     const ix = TF.searchIndex(live), ln = q.startsWith(pre) ? q.slice(pre.length) : (ix.lines.find(l => l.name.toLowerCase() === q.toLowerCase())?.name ?? null);
     if (ln != null && ix.lines.some(l => l.name === ln)) { cb.onStation(null); cb.onLine(ln); out.innerHTML = lineHtml(ctx, live, ln, fleetOf(), cityOf()); }
     else { const st = ix.stations.find(s => s.name === q) || ix.stations.find(s => s.name.toLowerCase().includes(q.toLowerCase()));
-      cb.onLine(null); if (st) { cb.onStation(st); out.innerHTML = boardHtml(ctx, live, st.name, cityOf()) + ausHtml(ctx, live, st, fleetOf()) + ansHtml(ctx, live, st.name); bindAns(ctx, out, live, st.name, cityOf()); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
+      cb.onLine(null); if (st) { cb.onStation(st); const A = ausOf(live, st, fleetOf()); out.innerHTML = `<div class="pt-board">${boardHtml(ctx, live, st.name, cityOf(), A?.items)}</div>` + ausHtml(ctx, A) + ansHtml(ctx, live, st.name); bindAns(ctx, out, live, st.name, cityOf()); } else { cb.onStation(null); out.innerHTML = `<p class="small">${t('pt.findNone', { q: ctx.esc(q) })}</p>`; } }
     if (clr) clr.hidden = false;
   };
+  // E3 (Nacht 5): neue Meldung (die Karte lädt jede Minute nach, nur bei sichtbarer Seite) – nur die Tafel neu, Auswahl und Ampel bleiben
+  el.addEventListener('pt-live', () => { const q = last?.trim(), b = out.querySelector('.pt-board'); if (!q || !b) return; const live = liveOf(), st = TF.searchIndex(live).stations.find(s => s.name === q) || TF.searchIndex(live).stations.find(s => s.name.toLowerCase().includes(q.toLowerCase())); if (st) b.innerHTML = boardHtml(ctx, live, st.name, cityOf(), ausOf(live, st, fleetOf())?.items); });
+  out.addEventListener('click', (e) => { if (!(/** @type {HTMLElement} */ (e.target)).closest?.('[data-pt-planb]')) return; const h = /** @type {HTMLElement|null} */ (out.querySelector('#pt-aus')); h?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h?.focus({ preventScroll: true }); });
   inp.addEventListener('change', () => show(inp.value));
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); show(inp.value); } });
   clr?.addEventListener('click', () => { inp.value = ''; show(''); inp.focus(); });

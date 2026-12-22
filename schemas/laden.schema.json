@@ -1,0 +1,165 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/fcou1005/mobility-pulse/schemas/laden.schema.json",
+ "title": "Ladepunkte – Belegung je Gemeinde (22.12.2026)",
+ "description": "laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).",
+ "x-version": "1.0",
+ "$defs": {
+  "lage": {
+   "type": "object",
+   "required": [
+    "schemaVersion",
+    "at",
+    "tz",
+    "quellen",
+    "stamm",
+    "sum",
+    "g",
+    "prog",
+    "profilWochen"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt der Lage (ms)"
+    },
+    "tz": {
+     "type": "string",
+     "description": "Zeitzone der Wochenstunden"
+    },
+    "quellen": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "uid",
+       "name",
+       "lizenz"
+      ],
+      "properties": {
+       "uid": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "lizenz": {
+        "type": "string"
+       },
+       "von": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Namensnennung"
+       }
+      }
+     }
+    },
+    "stamm": {
+     "type": "object",
+     "required": [
+      "ladepunkte",
+      "quellenFertig",
+      "quellen"
+     ],
+     "properties": {
+      "ladepunkte": {
+       "type": "integer",
+       "description": "Ladepunkte mit Gemeinde im Stamm"
+      },
+      "quellenFertig": {
+       "type": "integer",
+       "description": "Quellen, deren Standorte vollständig geladen sind"
+      },
+      "quellen": {
+       "type": "integer"
+      }
+     }
+    },
+    "sum": {
+     "allOf": [
+      {
+       "type": "object",
+       "propertyNames": {
+        "enum": [
+         "ac",
+         "dc",
+         "hpc"
+        ]
+       },
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "minItems": 4,
+        "maxItems": 4,
+        "description": "[Bestand, belegt, gestört, unbekannt]"
+       }
+      }
+     ],
+     "description": "Summen über alle Gemeinden"
+    },
+    "g": {
+     "type": "object",
+     "propertyNames": {
+      "pattern": "^\\d{8}$"
+     },
+     "additionalProperties": {
+      "type": "object",
+      "propertyNames": {
+       "enum": [
+        "ac",
+        "dc",
+        "hpc"
+       ]
+      },
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "minItems": 4,
+       "maxItems": 4,
+       "description": "[Bestand, belegt, gestört, unbekannt]"
+      }
+     },
+     "description": "je Gemeinde (AGS) und Klasse"
+    },
+    "prog": {
+     "type": "object",
+     "propertyNames": {
+      "pattern": "^\\d{8}$"
+     },
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+       }
+      }
+     },
+     "description": "Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn)"
+    },
+    "profilWochen": {
+     "type": "integer",
+     "description": "höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf)"
+    }
+   }
+  }
+ }
+}

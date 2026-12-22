@@ -1,4 +1,5 @@
 {
+ "id": "./",
  "name": "Mobility Pulse",
  "short_name": "Mobility Pulse",
  "description": "Sharing in Deutschland, Europa und Japan aus offenen Daten: Bestand, Fahrten, Prognose, Disposition.",
@@ -8,10 +9,17 @@
  "display": "standalone",
  "background_color": "#f6f7f9",
  "theme_color": "#0f766e",
+ "categories": ["navigation", "business", "utilities"],
  "icons": [
   { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
   { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
   { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
   { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+ ],
+ "shortcuts": [
+  { "name": "Meine Stadt", "short_name": "Meine Stadt", "description": "Lage, Alarme und Prognose der eigenen Stadt", "url": "./#stadt", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+  { "name": "ÖPNV-Abfahrten", "short_name": "ÖPNV", "description": "Abfahrten, Verspätungen und Meine Verbindungen", "url": "./#oepnv", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+  { "name": "Disposition", "short_name": "Disposition", "description": "Touren, Spots und Schichtplan", "url": "./#ops", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+  { "name": "Fahrermodus", "short_name": "Fahrer", "description": "Die zuletzt geöffnete Tour abarbeiten", "url": "./fahrer.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
  ]
 }

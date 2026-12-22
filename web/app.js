@@ -5,7 +5,7 @@ import { $, $$, CFG, DEMO, DIRS, QS, STATUS, TYPE, esc, fmt, gl, isClient, state
 import { LITE_VIEWS, REQ, cached, clearNotice, fresh, getJson, loadBase, loadLatest, notice, resetCache, resetDaily } from './app-load.js';
 import { muniInfo, muniName, operatorRows, scopeLabel } from './app-scope.js';
 import { autoLive, liveFetch, setPendingLive } from './app-live.js';
-import { FILTERS, M, SRCM, VIEWS, afterPaint, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf, retryView } from './app-router.js';
+import { FILTERS, M, SRCM, VIEWS, afterPaint, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf, startViewOf, retryView } from './app-router.js';
 import { bindLangSwitch, onLanguage, renderHeader, renderLangHint, renderLangSwitch, renderStamp } from './app-lang.js';
 import { fitMap, initMap, loadWfs, renderMap, renderZonesLayer } from './app-map.js';
 import { ENERGY, energyOfOp, renderHistory } from './app-energy.js';
@@ -16,6 +16,7 @@ import { bindStartPick, firstVisit } from './app-terms.js';
 import { searchable } from './combo.js';
 import { CHROME } from './tokens.js';
 import { dataRetry, initNet, netUi } from './app-net.js';
+import { initPwa, whileVisible } from './app-pwa.js';
 
 // ---------- Steuerung ----------
 export function populateScope() {
@@ -248,7 +249,7 @@ export function bindOrientation() {
     const el = /** @type {HTMLElement} */ (e.target), typing = /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable, mod = e.ctrlKey || e.metaKey;
     if ((mod && !e.altKey && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !typing && !mod && !e.altKey)) { e.preventDefault(); pal(); }
   });
-  $('#btn-jump')?.addEventListener('click', pal);
+  $('#btn-jump')?.addEventListener('click', pal); $('#btn-jump-m')?.addEventListener('click', pal); // B1: Lupe am Handy
 }
 export function enhanceUi() {
   if (QS.has('embed')) document.body.classList.add('embed'); // S5.4: gewollt eingebettet (Stadtseite) – kein Hinweis auf fremden Rahmen
@@ -380,7 +381,7 @@ export async function init() {
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); }); // Glossar-Tooltips aus einer Quelle
   // Platzhalter-Kacheln in der späteren Anzahl: die Seite springt nicht, wenn die Zahlen kommen (CLS)
   for (const [id, n] of [['#live-tiles', 2], ['#lab-tiles', 4], ['#usage-tiles', 5], ['#econ-tiles', 5], ['#cov-tiles', isClient() ? 3 : 4], ['#src-tiles', 4]]) { const el = $(id); if (el && !el.children.length) el.innerHTML = '<div class="tile skel" aria-hidden="true"><div class="l">&nbsp;</div><div class="v">–</div><div class="s">&nbsp;</div></div>'.repeat(n); }
-  setView(location.hash.slice(1) || (QS.has('embed') ? 'stadt' : ROLE_START[roleOf()]) || 'live'); // S5.6: ohne Ansicht im Link die Startansicht der Rolle
+  setView(location.hash.slice(1) || (QS.has('embed') ? 'stadt' : startViewOf(roleOf())) || 'live'); // S5.6: ohne Ansicht im Link die Startansicht der Rolle
   await loadBase(currentView);
   const deep = startScope();
   bindTableCsv(); bindGlossTips(); renderAll(); if (state.latest) syncUrl(); // AG-3: ohne Datenstand den Link (Gebiet) nicht überschreiben
@@ -388,6 +389,7 @@ export async function init() {
   import('./app-land.js').then(m => m.initLand({ CFG, state, getJson, populateScope, esc })).catch(() => { /* Länderliste fehlt: Auswahl zeigt nur das aktuelle Land */ });
   if (deep) autoLive();
   initNet({ refresh: DEMO ? () => {} : checkStatus, retryView }); // AG: Offline-Anzeige, Wiederverbinden, Service Worker
+  initPwa({ refresh: DEMO ? async () => {} : checkStatus }); // Nacht 2: Installations-Hinweis, neue Version, Hintergrund
   if (DEMO) return; // Demo-Stand: kein Nachladen
   // AG-3: Datenstand nicht erreichbar – von selbst erneut versuchen; danach wie beim Start Gebiet aus Link oder Gedächtnis
   if (!state.latest) dataRetry(async () => {
@@ -395,7 +397,7 @@ export async function init() {
     if (state.mode === 'live' && QS.get('mode') !== 'live') { state.mode = 'collector'; $('#sel-mode').value = 'collector'; } // ohne Stand war Live-Abruf eingestellt
     if (startScope()) autoLive(); renderAll(); syncUrl(); return true;
   });
-  setInterval(checkStatus, 2 * 60e3); // Sammler-Stand alle 2 Min. prüfen
-  setInterval(renderStamp, 30e3);
+  whileVisible(checkStatus, 2 * 60e3); // Sammler-Stand alle 2 Min. prüfen, nur bei sichtbarer Seite (A11; zurück nach > 20 Min.: app-pwa.js)
+  whileVisible(renderStamp, 30e3);
 }
 init();

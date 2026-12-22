@@ -411,6 +411,9 @@ button.tbl-cut{display:inline-flex;align-items:center;margin:var(--s2) 0 0;min-h
 .jump svg{flex:none}
 .jump kbd{margin-left:auto;padding:1px 5px;border:1px solid var(--line-2);border-radius:4px;font:inherit;font-size:.6875rem;color:var(--muted);background:var(--bg)}
 @media (max-width:640px){.secm,#btn-jump{display:none!important}}
+/* B1 (Nacht 3): Suche am Handy als Lupe neben der Filterzeile (oben gibt es dafür keinen Platz) */
+.fsum-jump{display:none}
+@media (max-width:640px){.fsum-jump{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--ctl);min-width:44px;min-height:var(--ctl);padding:0;color:var(--fg-2);background:var(--panel);border:1px solid var(--line-2)}.filters-sum{flex:1 1 0;min-width:0}}
 #pal{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-start;justify-content:center;padding:12vh var(--s4) var(--s4);background:rgba(15,23,42,.38)}
 .pal-box{width:min(640px,100%);overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(15,23,42,.28)}
 #pal-q{width:100%;height:52px;padding:0 var(--s4);border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--fg);font-size:1rem;outline:none}
@@ -450,6 +453,11 @@ body:has(#view-live.active) #filter-count{display:none}
 /* Z-2: Hinweis auf Karten bei Fingerbedienung (app-touch.js touchGate) */
 .mk-touch{position:absolute;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--s4);pointer-events:none;background:rgba(0,0,0,.4);color:#fff;font-size:1rem;font-weight:600;text-align:center;opacity:0;transition:opacity .2s}
 .mk-touch.on{opacity:1}
+/* B3 (Nacht 3): Punkt am Bereich, wenn dort etwas Aufmerksamkeit braucht (Text für Screenreader im Punkt, Farbe nicht allein: Punkt = Hinweis) */
+#nav a{position:relative}
+.nav-dot{position:absolute;top:8px;right:8px;width:.625rem;height:.625rem;border-radius:50%;background:var(--bad);box-shadow:0 0 0 2px var(--panel)}
+.nav-dot[data-kind="pruefen"]{background:var(--warn)}
+@media (max-width:640px){.nav-dot{top:6px;right:auto;left:calc(50% + 6px)}}
 /* Z-1: Hauptbereiche am Telefon als Leiste am unteren Rand – mit dem Daumen erreichbar, auch tief in einer langen Ansicht */
 nav#nav .ni{display:none}
 @media (max-width:640px){
@@ -539,6 +547,13 @@ body.embed aside,body.embed .topbar,body.embed .filters,body.embed .toc,body.emb
   .first-visit .fv-roles button{justify-content:center;text-align:center;min-height:2.75rem;padding:4px 6px;font-size:.875rem;line-height:1.2;hyphens:auto}
   .first-visit .fv-long{display:none}.first-visit .fv-short{display:inline}}
 @media print{.first-visit{display:none!important}}
+/* A2 (Nacht 2): Hinweis „Als App nutzen“ als Karte unten wie die Erstbesuch-Karte (oben schöbe er die Antwort aus dem ersten Bildschirm) */
+.pwa-card{position:fixed;z-index:56;right:var(--s5);bottom:var(--s5);width:min(23.5rem,calc(100vw - 2*var(--s4)));margin:0;padding:var(--s3) var(--s4);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.pwa-card p{margin:0 0 var(--s2);font-size:.875rem;line-height:1.45}.pwa-card .pc-acts{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:flex-end}
+@media (max-width:640px){.pwa-card{left:var(--s3);right:var(--s3);width:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+@media print{.pwa-card{display:none!important}}
+.toast{position:fixed;z-index:70;left:50%;bottom:var(--s5);transform:translateX(-50%);max-width:calc(100vw - 2*var(--s4));padding:var(--s2) var(--s4);border-radius:var(--r-sm);background:var(--fg);color:var(--bg);font-size:.875rem;box-shadow:var(--shadow-sm)}
+@media (max-width:640px){.toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 /* S4.7: Kartenebenen über die Form – Glyphen für den Fahrzeugzustand, Schraffur für Abstellverbote */
 .ops-glyph{display:inline-grid;place-items:center;font:700 .75rem/1 var(--sans);text-shadow:0 0 2px var(--panel),0 0 2px var(--panel)}.ops-glyph.dis{color:var(--bad)}.ops-glyph.bat{color:var(--warn)}.ops-glyph.idle{color:var(--fg-2)}
 .leaflet-marker-icon.ops-glyph{background:none;border:0}
@@ -626,7 +641,7 @@ label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{f
       <div class="mode-toggle" id="lang-switch" role="group" aria-label="Sprache"><button type="button" data-lang="de" lang="de" aria-label="DE – Deutsch" aria-pressed="true">DE</button><button type="button" data-lang="en" lang="en" aria-label="EN – English" aria-pressed="false" tabindex="-1">EN</button></div>
       <button data-i18n="html.copyLink" data-i18n-title="html.copyLinkWithAreaOperator" id="btn-share" title="Link mit Gebiet, Anbieter, Fahrzeugart und Ansicht kopieren">Link kopieren</button>
       <button data-i18n="html.clientView" data-i18n-title="html.clientViewOnlyMarketViewAnd" id="btn-client" aria-pressed="false" title="Kundenansicht: ohne Methodik, Datenqualität und interne Werkzeuge; Schätzungen und Prognosen bleiben sichtbar und sind als solche gekennzeichnet">Kundenansicht</button>
-      <label class="start-pick" id="start-pick" data-i18n-title="html.startViewTitle" title="Welche Ansicht beim Öffnen der Seite zuerst erscheint (gilt in diesem Browser)"><span data-i18n="html.startView">Beim Öffnen</span><select id="sel-start"><option value="" data-i18n="html.startOverview">Übersicht</option><option value="stadt" data-i18n="html.startCity">Meine Stadt</option><option value="betrieb" data-i18n="html.startOps">Disposition</option><option value="analyse" data-i18n="html.startUsage">Nutzung</option></select></label>
+      <label class="start-pick" id="start-pick" data-i18n-title="html.startViewTitle" title="Welche Ansicht beim Öffnen der Seite zuerst erscheint (gilt in diesem Browser)"><span data-i18n="html.startView">Beim Öffnen</span><select id="sel-start"><option value="" data-i18n="html.startOverview">Übersicht</option><option value="stadt" data-i18n="html.startCity">Meine Stadt</option><option value="betrieb" data-i18n="html.startOps">Disposition</option><option value="analyse" data-i18n="html.startUsage">Nutzung</option><option value="zuletzt" data-i18n="html.startLast">Wo ich zuletzt war</option></select></label>
       <button data-i18n="html.fetchLive" data-i18n-title="html.fetchAllSourcesOfChosenArea" id="btn-live" class="primary internal live-only" title="Alle Quellen des gewählten Gebiets jetzt direkt abrufen">↻ Live abrufen</button>
       <button data-i18n-aria-label="html.switchBetweenLightAndDark" data-i18n-title="html.lightDark" id="btn-theme" class="icon" title="Hell/Dunkel" aria-label="Hell oder dunkel umschalten"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
       <details class="tools-m" id="tools-m"><summary data-i18n-aria-label="html.moreTools" data-i18n-title="html.moreTools" aria-label="Weitere Funktionen" title="Weitere Funktionen"><span aria-hidden="true">⋯</span></summary><div class="tools-m-body" id="tools-m-body"></div></details>
@@ -634,6 +649,7 @@ label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{f
   </header>
   <div data-i18n-aria-label="html.filters" class="filters" id="filters" role="group" aria-label="Filter">
     <button type="button" class="filters-sum" id="filters-sum" aria-expanded="false" aria-controls="filters"></button>
+    <button type="button" class="fsum-jump" id="btn-jump-m" data-i18n-aria-label="ux.searchShort" data-i18n-title="html.jumpTitle" aria-label="Suchen" title="Ansicht, Abschnitt, Gemeinde oder Aktion suchen"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.75"/><path d="m10.5 10.5 3.5 3.5"/></svg></button>
     <label data-f="land"><span data-i18n="html.country">Land</span><select id="sel-land"><option value="DE">Deutschland</option></select></label>
     <label data-f="scope"><span data-i18n="html.area">Gebiet</span><select id="sel-scope"><option data-i18n="html.allOfGermany" value="DE">Deutschlandweit</option></select></label>
     <label data-f="op"><span data-i18n="html.operator">Anbieter</span><select id="sel-operator"><option data-i18n="html.allOperatorsOnSite" value="all">Alle Anbieter vor Ort</option></select></label>

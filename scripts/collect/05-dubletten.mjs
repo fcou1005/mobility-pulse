@@ -66,6 +66,13 @@ export async function run(ctx) {
     ctx.mirrorsOut = mr.known.map(k => ({ operator: k.op, of: k.winner, source: k.loser, seen: fresh.has(`${k.op}|${k.winner}|${k.loser}`) ? now : extra.find(e => e.operator === k.op && [e.of, e.source].sort().join('|') === [k.winner, k.loser].sort().join('|'))?.seen ?? now }));
     if (mr.dropped.length) log(`Spiegelquellen (umgeschlüsselt): ${mr.dropped.length} Fahrzeuge verworfen (${dv.stats.mirrorWhole} ganze Quelle je Gemeinde, ${dv.stats.mirrorTwins} Zwillinge) aus ${mirrorInfo.size} Quellen`);
   }
+  // keptVehicles (latest 1.6): was die Quelle nach Dubletten und Spiegeln beiträgt; fällt sie im nächsten Lauf aus, nimmt der Ausfall-Wächter
+  // diese Zahl (lastVehicles) statt counts.vehicles – die enthält Fahrzeuge, die auch eine andere Quelle liefert (20.12.2026: NRW-Portal weg,
+  // 49.184 „fehlende“ Fahrzeuge gegen 118.336 im Median)
+  {
+    const kept = new Map(); for (const v of dv.vehicles) kept.set(v.sourceId, (kept.get(v.sourceId) || 0) + 1);
+    for (const r of sourceOut) if (r.status === 'live' || r.status === 'delayed') r.keptVehicles = kept.get(r.id) || 0;
+  }
   const ds = C.dedupeStations(ctx.allStations);
   ctx.ds = ds;
   log(`Fahrzeuge ${ctx.allVehicles.length} → ${dv.vehicles.length} (Dubletten ${dv.stats.duplicates}, gleiche Fahrzeugnummer ${dv.stats.codeDuplicates || 0}, Kennungs-Wiederverwendung ${dv.stats.reusedIds}, Spiegel ${dv.stats.mirrorDropped}); Stationen ${ctx.allStations.length} → ${ds.stations.length}`);

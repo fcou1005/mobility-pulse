@@ -31,8 +31,9 @@ export async function bigTextChecks(browser, port, fx, fail) {
           const bad = [['enterkeyhint', 'search'], ['autocapitalize', 'off'], ['autocorrect', 'off'], ['spellcheck', 'false']].filter(([k, val]) => i.getAttribute(k) !== val).map(([k]) => k);
           if (bad.length) miss.push(`${i.id || 'Suche'} ohne ${bad.join('/')}`);
         }
-        // ragt etwas über den rechten Rand, ohne die Seite zu verbreitern (abgeschnitten)? Tabellen, Karten und Leisten scrollen absichtlich
-        const cut = [...document.querySelectorAll(`#view-${x} *`)].filter(e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.right > W + 1 && !e.closest('.tbl, .leaflet-container, .seg, .toc, pre, [data-scrollx], .rp-weekwrap'); });
+        // ragt etwas über den rechten Rand, ohne die Seite zu verbreitern (abgeschnitten)? Tabellen, Karten und Leisten scrollen absichtlich;
+        // Inhalt zugeklappter Abschnitte (.panel.shut, AD-1) ist unsichtbar und wird erst beim Öffnen gezeigt
+        const cut = [...document.querySelectorAll(`#view-${x} *`)].filter(e => { const b = e.getBoundingClientRect(); return b.width > 0 && b.right > W + 1 && !e.closest('.tbl, .leaflet-container, .seg, .toc, pre, [data-scrollx], .rp-weekwrap') && !e.closest('.panel.shut > :not(.panel-head)'); });
         if (cut.length && !who) { const e = cut.find(c => !cut.includes(/** @type {Element} */ (c.parentElement))) || cut[0]; who = `abgeschnitten: ${e.tagName.toLowerCase()}${e.className && typeof e.className === 'string' ? `.${e.className.split(' ')[0]}` : ''} „${(e.textContent || '').trim().slice(0, 30)}“`; }
         return { dw: cut.length ? Math.max(dw, W + 1) : dw, who, miss };
       }, /** @type {[string, number]} */ ([v, w]));

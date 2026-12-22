@@ -263,6 +263,22 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Am Handy ersetzt die Antwort den Einleitungssatz der Ansicht (für Screenreader bleibt er da), solange die Ansicht eine Antwort hat.
   - Erstbesuch-Karte am Handy flach: Frage und drei kurze Knöpfe nebeneinander, ohne Erklärsatz; sie lässt die Kennzahlen frei
     (`test/browser.mjs` misst den Abstand, ebenso, dass keine Kachel eine Kennzahl der Antwort wiederholt).
+- **Nachtrunden 21./22.12.2026 (Liste `claude/ideen-150-mobil.md` im Projekt):**
+  - Als App: Kurzbefehle am App-Symbol (Meine Stadt, ÖPNV, Disposition, Fahrermodus), Hinweis „Als App nutzen“ ab dem 3. Besuch als
+    Karte unten, erst nach dem Scrollen (iPhone: Weg über „Teilen“, Android: Knopf „Installieren“), Hinweis „Neue Version“ mit „Neu laden“,
+    Uhren nur bei sichtbarer Seite, nach über 20 Min. im Hintergrund sofort neuer Stand mit kurzer Meldung unten (`web/app-pwa.js`).
+  - Zurechtfinden: Lupe neben der Filterzeile am Handy (Suche), Punkt an der Leiste bei kritischen Auffälligkeiten („Heute“) und
+    schwacher Datenlage oder gestörtem Portal („Prüfen“), Tippen auf den aktiven Reiter führt nach oben, „Beim Öffnen: Wo ich zuletzt war“.
+  - Datenlage: „… Quellen fehlen, weil das Portal MOBIDROM NRW gestört ist“ in der Antwort der Übersicht; 404-Seite mit Weg zurück.
+  - Nutzung, Umsatz und Kalibrierung werden erst beim Öffnen geladen (V-1): Startpaket 175 → 152 KB gzip, Disposition 270 → 248 KB.
+  - Fahrermodus: Reihenfolge nach Nähe (Standort nur im Gerät), Navi wählbar (Google, Apple Karten, Waze), Bildschirm bleibt an
+    (Schalter), Zeiten in der Zeitzone der Tour, nach dem letzten Stopp Zusammenfassung mit Dauer und „Teilen“.
+  - ÖPNV: Abfahrten mit „in 4 Min.“ (zählt alle 15 s mit), Tafel neu bei jeder neuen Meldung und alle 5 Min. ohne Abgefahrene,
+    Knopf „Plan B“ an Fahrten mit Ausweich-Empfehlung, Meine Verbindungen ganz oben (am Handy eine Zeile je Verbindung) und als
+    Karte oben in Meine Stadt (`web/oepnv-live.js` holt die Live-Datei für beide).
+  - Meine Stadt: Hinweis, welche Quellen im Ort gerade fehlen, mit Namen und Grund.
+  - Meine Stadt: Kasten „Ladepunkte jetzt“ (22.12.2026, [Ladestationen](laden.md)).
+  - Tests: `test/browser-handy.mjs` (`VIEWS=handy`).
 
 ## Sprache
 

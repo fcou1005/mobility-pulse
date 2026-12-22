@@ -14,20 +14,13 @@ import { decodeFleet, ptCorrectionOf } from './pulse-ops.js';
 import { t, dateFmt, landName } from './i18n.js';
 import { putAnswer } from './answer.js';
 import { linesPanel, profilePanel, nowPanel, lastMilePanel, bindMehr, atStopsPanel, progPanel, einPanel, segPanel, bindSegs, luePanel, bindLue, fpwPanel, umsPanel, bindUms } from './oepnv-mehr.js';
+import { loadLive } from './oepnv-live.js';
 import { M, KARTE_CSS, mapPanel as mapPanelHtml, setupMap, stopTimer, showSegs, showGaps, showHot } from './oepnv-karte.js';
 import { LAND, ZONE } from './pulse-zone.js';
 
 const cache = new Map(), S = { run: 0, fleet: null, hub: null, rows: null };
 const load = (ctx, url, fresh = false) => { if (fresh || !cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
-// Häufigerer Abruf (11.12.2026, ÖPNV-5): ein eigener Lauf schreibt oepnv/live/ alle 5 Minuten in den Branch oepnv-live (scripts/oepnv-live.mjs).
-// Liegt der Datenstand im Branch data auf GitHub, nimmt die Seite je Stadt die neuere Datei; fehlt der Branch, wird er auf dieser Seite nicht mehr gefragt.
-const FAST = { off: false };
-const fastBase = (/** @type {string} */ D) => (!FAST.off && LAND === 'DE' && /^https:\/\/raw\.githubusercontent\.com\/[\w.-]+\/[\w.-]+\/data\/$/.test(D) ? D.replace(/\/data\/$/, '/oepnv-live/') : null);
-const loadLive = async (ctx, D, ags, q = '') => {
-  const F = fastBase(D), [a, b] = await Promise.all([load(ctx, `${D}oepnv/live/${ags}.json${q}`, true), F ? load(ctx, `${F}oepnv/live/${ags}.json${q}`, true) : null]);
-  if (F && !b && !(await load(ctx, `${F}oepnv/live/index.json`))) FAST.off = true;
-  return b?.at > (a?.at ?? 0) ? b : a;
-};
+// Live-Datei (ÖPNV-5, Branch oepnv-live): web/oepnv-live.js
 const pct = (ctx, x, d = 0) => (x == null || !Number.isFinite(x) ? '–' : `${ctx.fmt(x * 100, d)} %`);
 const osm = (lat, lon, text) => `<a href="https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=17/${lat.toFixed(5)}/${lon.toFixed(5)}" target="_blank" rel="noopener">${text}</a>`;
 const dayTxt = (d) => (d ? dateFmt({ weekday: 'short', day: '2-digit', month: '2-digit', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : '');

@@ -30,7 +30,10 @@ Verzeichnis-Manifest im Lauf ausfiel (Fehler „Manifest ausgefallen“, z. B. M
 liegt beim Portal. Die Grundzeile nennt sie („Portal ausgefallen, nicht gewertet“, mit den Fahrzeugen, die diese Quellen vorher hatten);
 auch diese Fahrzeuge (`lastVehicles`, latest 1.5) zählen bei der Fahrzeug-Schwelle nicht gegen den Sammler. Fehlen darüber hinaus
 Fahrzeuge, wird der Lauf weiter rot (16.12.2026: ein wackelndes NRW-Portal färbte jeden zweiten Lauf rot; 17.12.2026: 120 NRW-Quellen
-drei Stunden weg, neun rote Läufe nur wegen der Fahrzeugzahl).
+drei Stunden weg, neun rote Läufe nur wegen der Fahrzeugzahl). Seit 21.12.2026 zählen auch Quellen desselben Servers mit Fehler oder
+veraltetem Stand zum Portal (`portalOutage` in `lib/pulse-portal.js`; 18.–20.12.: das NRW-Portal war halb weg, sechs rote Läufe), und die
+entschuldigten Fahrzeuge sind die, die eine Quelle nach Dubletten beitrug (`keptVehicles`, latest 1.6). Die Seite sagt dann in der Antwort
+„… Quellen fehlen, weil das Portal MOBIDROM NRW gestört ist“.
 
 ## Lokal
 

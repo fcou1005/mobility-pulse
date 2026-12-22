@@ -76,6 +76,11 @@ const at = (dn, de) => ({ lat: depot.lat + dn / 111320, lon: depot.lon + de / (1
   assert(back && back.stops.length === 22 && back.stops.every((s, i) => s.type === tour.stops[i].type && Math.abs(s.lat - tour.stops[i].lat) <= 5e-6 && Math.abs(s.lon - tour.stops[i].lon) <= 5e-6 && s.count === tour.stops[i].count && s.eta === tour.stops[i].eta) && back.stops[2].note === 'Spot 3 – „Marktplatz“' && back.title === 'Stuttgart · Voi' && back.at === tour.at,
     `S6.2: Link hin und zurück verlustfrei (Lage auf 1 m, Umlaute; ${txt.length} Zeichen für 20 Stopps)`);
   assert(/^[A-Za-z0-9_-]+$/.test(txt) && txt.length < 1200, 'S6.2: Linktext nur Base64url, kurz genug für einen QR-Code');
+  { const tz = F.decodeTour(F.encodeTour(F.makeTour({ id: 'T', at: 0, stops, tz: 'Asia/Tokyo' }))), old = F.decodeTour(txt);
+    assert(tz?.tz === 'Asia/Tokyo' && !('tz' in (old || {})) && F.decodeTour(F.encodeTour({ ...tour, tz: 'x"><script' }))?.tz === undefined, 'F5: Zeitzone im Tour-Link, ältere Links ohne, nur gültige Namen'); }
+  assert(F.navUrl({ lat: 48.1, lon: 9.2 }, 'apple').startsWith('https://maps.apple.com/?daddr=48.100000,9.200000') && F.navUrl({ lat: 48.1, lon: 9.2 }, 'waze').includes('ll=48.100000,9.200000') && F.navUrl({ lat: 48.1, lon: 9.2 }).includes('google.com/maps/dir'), 'F7: Navigation mit Google Maps, Apple Karten, Waze');
+  assert(Math.abs(F.distM({ lat: 48.7758, lon: 9.1829 }, { lat: 48.5216, lon: 9.0576 }) - 29900) < 400, 'F4: Abstand Stuttgart–Tübingen rund 30 km');
+  { const sm = F.tourSummary(tour, { done: { 1: 1000, 2: 1000 + 95 * 60e3 }, issue: {} }); assert(sm.done === 2 && sm.minutes === 95, `F8: Zusammenfassung ${JSON.stringify(sm)}`); }
   assert(F.decodeTour('kaputt') === null && F.decodeTour(txt.slice(0, 40)) === null && F.decodeTour('') === null, 'S6.2: kaputter Link → keine Tour');
   const st = { done: { 1: 1, 2: 1 }, issue: { 3: 'missing', 4: 'broken' } }, p = F.progress(tour, st);
   assert(p.total === 20 && p.done === 2 && p.issues === 2 && p.open === 16 && p.next.i === 5 && !p.complete, 'S6.2: Fortschritt und nächster offener Stopp');

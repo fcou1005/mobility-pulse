@@ -8,7 +8,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | Familie | Version | Dateien |
 | --- | --- | --- |
 | [status](#status) | 2.0 | `status.json` |
-| [latest](#latest) | 1.5 | `latest.json` |
+| [latest](#latest) | 1.6 | `latest.json` |
 | [sources](#sources) | 1.0 | `sources.json` |
 | [history](#history) | 1.0 | `history/index.json`, `history/<Tag>.json` |
 | [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
@@ -25,6 +25,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
+| [laden](#laden) | 1.0 | `laden/lage.json` |
 
 ## status
 
@@ -50,7 +51,7 @@ Version 2.0 · Schema: [schemas/status.schema.json](../schemas/status.schema.jso
 
 latest.json – Bestand des letzten Laufs. Quellen mit Status und Lizenz, Gemeinden, Gruppen je Gemeinde|Anbieter|Art, Summen und Messbasis. latest-core.json (S3.8 Rest): gleiche Datei mit Quellen nur aus den Kernfeldern und leeren groups (lite nennt sie), Start der Disposition.
 
-Version 1.5 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.json)
+Version 1.6 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.json)
 
 | Feld | Pflicht | Typ |
 | --- | --- | --- |
@@ -1018,3 +1019,23 @@ Version 1.4 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 | `at` |  | number |
 | `cities` |  | object – Schlüssel → \[Name, Länge, Breite\] (Mittelpunkt bei der Vergabe); Schlüssel bleiben, auch wenn Grenzen neu geladen werden |
 | `regions` |  | object – Kürzel → Name der Region |
+
+## laden
+
+Ladepunkte – Belegung je Gemeinde (22.12.2026). laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).
+
+Version 1.0 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
+
+### laden · lage
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt der Lage (ms) |
+| `tz` | ja | string – Zeitzone der Wochenstunden |
+| `quellen` | ja | array von object |
+| `stamm` | ja | object |
+| `sum` | ja |  – Summen über alle Gemeinden |
+| `g` | ja | object – je Gemeinde (AGS) und Klasse |
+| `prog` | ja | object – Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn) |
+| `profilWochen` | ja | integer – höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf) |

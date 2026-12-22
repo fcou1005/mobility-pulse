@@ -3,6 +3,7 @@
 import * as C from '../../lib/pulse-core.js';
 import * as T from '../../lib/pulse-track.js';
 import * as OPS from '../../lib/pulse-ops.js';
+import * as SS from '../../lib/pulse-status.js';
 
 export async function run(ctx) {
   const { corsByUrl, manual, now, prev, prevSources, results, vkey } = ctx;
@@ -144,9 +145,14 @@ export async function run(ctx) {
       const since = p.manifestMissingSince ?? now; if (now - since > C.RETIRED_MS) continue;
       const pr = failed.get(p.parent);
       sourceOut.push({ ...p, status: 'error', feedStatus: undefined, duplicateOf: undefined, duplicateKind: undefined, mirror: undefined, errors: ['Manifest ausgefallen'], httpStatus: pr?.status ?? null, latencyMs: pr?.latencyMs ?? null,
-        counts: { vehicles: 0, stations: 0 }, lastVehicles: (p.status === 'live' || p.status === 'delayed') && !p.duplicateOf ? p.counts?.vehicles || 0 : p.lastVehicles || 0, feedAgeMs: null, vehicleFeedAgeMs: null, stationFeedAgeMs: null, checkedAt: now, manifestMissingSince: since, sourceChanged: false });
+        counts: { vehicles: 0, stations: 0 }, lastVehicles: SS.lastVehiclesOf(p), feedAgeMs: null, vehicleFeedAgeMs: null, stationFeedAgeMs: null, checkedAt: now, manifestMissingSince: since, sourceChanged: false });
       have.add(p.id);
     }
+  }
+  // 21.12.2026: auch Quellen mit Fehler oder veraltetem Stand merken sich, was sie zuletzt beitrugen (für den Ausfall-Wächter bei Portal-Störung)
+  {
+    const prevById = new Map((prev?.sources || []).map(p => [p.id, p]));
+    for (const rec of sourceOut) if ((rec.status === 'error' || rec.status === 'stale') && rec.lastVehicles == null) { const v = SS.lastVehiclesOf(prevById.get(rec.id)); if (v > 0) rec.lastVehicles = v; }
   }
   // Seit über 14 Tagen „weg“ (404/410): eigener Status retired, zählt nicht mehr als Fehler (goneSince aus dem vorigen Stand)
   for (const rec of sourceOut) {

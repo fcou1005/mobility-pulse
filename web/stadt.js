@@ -7,7 +7,7 @@ import * as AU from './pulse-auflagen.js';
 import { KIND_DE, FEED_KINDS } from './pulse-alarme.js';
 import { t, dateFmt, lang } from './i18n.js';
 import { clearAnswer, putAnswer } from './answer.js';
-import { ZONE } from './pulse-zone.js';
+import { ZONE, LAND } from './pulse-zone.js';
 import { smallBars } from './bars-small.js';
 import { vehicleCoverage } from './pulse-lizenz.js';
 
@@ -89,14 +89,27 @@ export async function renderStadt(el, ctx) {
   const chart = wv.length >= 2 ? `<div class="sd-week-chart"><p class="muted small">${t('sd.weekChart', { n: ctx.fmt(wv.length) })}</p>${smallBars({ labels: wv.map((/** @type {any[]} */ r) => `KW ${r[1]}`), heads: wv.map((/** @type {any[]} */ r) => t('sd.weekHead', { kw: r[1], from: dm(r[2]) })), values: wv.map((/** @type {any[]} */ r) => r[3]), fmt: (v) => ctx.fmt(v), label: t('sd.weekChart', { n: ctx.fmt(wv.length) }), colHead: t('sd.weekCol'), col: t('sd.weekTrips') })}</div>` : '';
   const wbEn = en && wb?.textEn, wbDe = en && !wbEn ? deAttr : '';
   const weekly = wbOk ? `<div class="panel c12" id="sd-weekly"><div class="panel-head"><div><h2${wbDe}>${ctx.esc(wbEn ? wb.titleEn || wb.title : wb.title)}</h2><div class="sub">${t(wbDe ? 'sd.weekSubDe' : 'sd.weekSub', { time: stamp(weekDoc.at) })}</div></div></div><ul class="sd-brief"${wbDe}>${String(wbEn || wb.text).split('\n').map(l => `<li>${ctx.esc(l)}</li>`).join('')}</ul>${chart}</div>` : '';
-  el.innerHTML = `<div class="grid">${brief}${weekly}
+  // I6 (Nacht 6): Quellen im Ort, die gerade nichts liefern, mit Namen und Grund (Portal gestört, keine Antwort, veralteter Stand)
+  const miss = (latest?.sources || []).filter((/** @type {any} */ x) => (x.municipalities || []).includes(ags) && !x.candidate && (x.status === 'error' || x.status === 'stale'));
+  const why = (/** @type {any} */ x) => (x.errors?.[0] === 'Manifest ausgefallen' ? t('sd.missPortal') : x.status === 'stale' ? t('sd.missStale') : t('sd.missErr'));
+  const missOps = [...new Map(miss.map((/** @type {any} */ x) => [`${x.operator || x.name}|${why(x)}`, x])).values()];
+  const missing = miss.length ? `<div class="note warn c12 sd-missing">${t(miss.length === 1 ? 'sd.missLead1' : 'sd.missLead', { n: ctx.fmt(miss.length) })} ${missOps.slice(0, 6).map((/** @type {any} */ x) => `<b>${ctx.esc(x.operator || x.name)}</b> (${why(x)})`).join(', ')}${missOps.length > 6 ? ', …' : ''}. ${t('sd.missTail')}</div>` : '';
+  el.innerHTML = `<div class="grid">${missing}<div class="panel c12 sd-meine" id="sd-meine" hidden></div>${brief}${weekly}
     <div class="panel c8"><div class="panel-head"><div><h2>${t('sd.alarmsTitle')}</h2><div class="sub">${t('sd.alarmsSub')}</div></div></div>${alarmList}
       <div class="sd-links"><a class="chip" href="#bericht">${t('sd.toReport')}</a><a class="chip" href="#auflagen">${t('sd.toAuflagen')}</a><a class="chip" href="#ausschreibungen">${t('sd.toTenders')}</a></div>${licLine}</div>
     <div class="panel c4 sd-noprint"><div class="panel-head"><div><h2>${t('sd.feedsTitle')}</h2><div class="sub">${t('sd.feedsSub')}</div></div></div>
       ${(feeds?.municipalities || []).includes(ags) ? `<div class="sd-feeds"><a class="chip" href="${ctx.esc(feed(null))}" type="application/atom+xml">${t('sd.feedAll')}</a>${[...FEED_KINDS, 'briefing', ...(weekDoc?.gemeinden?.[ags] || weekDoc?.archiv?.[ags] ? ['woche'] : [])].map(k => `<a class="chip" href="${ctx.esc(feed(k))}" type="application/atom+xml">${ctx.esc(t(`sd.kind_${k}`))}</a>`).join('')}${feeds?.operators?.[ags]?.length ? `<span class="muted sd-feedlbl">${t('sd.feedOps')}</span>` : ''}${(feeds?.operators?.[ags] || []).map((/** @type {string[]} */ [op, slug]) => `<a class="chip" href="${ctx.esc(feed(`op-${slug}`))}" type="application/atom+xml" title="${ctx.esc(t('sd.feedOpTip', { op }))}">${ctx.esc(op)}</a>`).join('')}</div>`
         : `<div class="empty"><b>${t('sd.noFeed')}</b>${t('sd.noFeedHint')}</div>`}
       <h3 style="margin:var(--s4) 0 var(--s2);font-size:.875rem">${t('sd.embedTitle')}</h3><textarea class="sd-code" rows="4" readonly aria-label="${t('sd.embedTitle')}">${ctx.esc(embed)}</textarea></div>
+    <div class="panel c12" id="sd-laden" hidden></div>
   </div>`;
+  // Ladepunkte (22.12.2026, nur Deutschland): Belegung jetzt und Prognose, Modul erst hier nachladen
+  const lb = /** @type {HTMLElement|null} */ (el.querySelector('#sd-laden'));
+  if (LAND === 'DE' && lb) import('./stadt-laden.js').then(m => m.ladenPanel(ctx, lb, ags)).catch(() => {});
+  // E4 (Nacht 5): gemerkte Verbindungen der Gemeinde (Reiter ÖPNV), Modul nur dann nachladen
+  let mine = false; try { mine = (localStorage.getItem('pt-meine') || '').includes(`"${ags}"`); } catch { mine = false; }
+  const mb = /** @type {HTMLElement|null} */ (el.querySelector('#sd-meine'));
+  if (mine && mb) Promise.all([import('./oepnv-meine.js'), import('./oepnv-live.js')]).then(([m, l]) => m.stadtCard(ctx, mb, ags, l.loadLive)).catch(() => {});
 }
 
 // ---------- S5.1 Datenauflagen-Check: je Anbieter Feed, Datenalter, Verfügbarkeit im Kalenderjahr (Ampel gegen 96 %), Zonen, Preise, Lizenz, GBFS ----------

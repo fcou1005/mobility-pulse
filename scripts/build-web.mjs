@@ -91,7 +91,7 @@ await cp(path.join(ROOT, 'web', 'manifest.webmanifest'), path.join(out, 'manifes
 // unter /mobility-pulse/ läsen Suchmaschinen nicht (sie gilt nur an der Wurzel der Domain); die Sitemap wird in der Search Console eingereicht.
 { const base = 'https://fcou1005.github.io/mobility-pulse/', day = new Date().toISOString().slice(0, 10);
   await writeFile(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', '?lang=en', 'datenschutz.html'].map(p => `  <url><loc>${base}${p}</loc><lastmod>${day}</lastmod></url>`).join('\n')}\n</urlset>\n`); }
-for (const f of ['datenschutz.html']) await writeFile(path.join(out, f), await readFile(path.join(ROOT, 'web', f), 'utf8')); // ohne Skript (S0.5)
+for (const f of ['datenschutz.html', '404.html']) await writeFile(path.join(out, f), await readFile(path.join(ROOT, 'web', f), 'utf8')); // ohne Skript (S0.5)
 await writeFile(path.join(out, '.nojekyll'), '');
 
 // 6. Größen je Ansicht: Start (app.js und seine statischen Teile + core) und je Modul (dazu sein Teil, dessen statische Teile, sein Bereich)
