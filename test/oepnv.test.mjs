@@ -276,6 +276,10 @@ const assert = (c, m) => { if (!c) { console.error('FEHLER:', m); fails++; } els
   assert(ix.lines.map(l => `${l.name}:${l.n}`).join() === 'U6:2,42:1' && ix.stations[0].name === 'Stadtmitte' && ix.stations[0].n === 3, `Suche: Linien und Stationen nach Häufigkeit (${ix.stations.map(s => s.name).join(', ')})`);
   assert(dep.map(d => `${new Date(d.at).toISOString().slice(11, 16)} ${d.linie} ${d.ziel}`).join(' | ') === '16:10 U6 Uni | 16:15 42 Vaihingen | 16:16 U6 Hbf' && hbf.length === 1 && hbf[0].endet,
     `Abfahrtstafel: nach Zeit, Verspätung im Weg, Ankunft am Ziel hinten (${dep.length})`);
+  // E1 (24.12.2026): nächste Haltestelle zum Standort, mit Gehzeit (Umweg 1,3, 4,8 km/h); weiter als 3 km: keine
+  const nb = TF.nearestStation(ix.stations, { lat: 48.7771, lon: 9.173 });
+  assert(nb?.station.name === 'Stadtmitte' && nb.m >= 120 && nb.m <= 125 && nb.min === 2, `nächste Haltestelle: ${nb?.station.name}, ${nb?.m} m, ${nb?.min} Min.`);
+  assert(TF.nearestStation(ix.stations, { lat: 48.9, lon: 9.4 }) === null && TF.nearestStation([], { lat: 48.78, lon: 9.17 }) === null, 'zu weit weg oder keine Haltestellen: nichts');
   const fleet = [{ lat: 48.7761, lon: 9.1731 }, { lat: 48.7762, lon: 9.1732 }, { lat: 48.7845, lon: 9.1825 }];
   const al = TF.alongLine(live, 'U6', fleet), s1 = TF.alongLine(live, 'S1', fleet);
   assert(al.map(r => `${r.name}:${r.vehicles}:${r.low ? 'wenig' : 'ok'}`).join() === 'Hbf:1:wenig,Stadtmitte:2:ok,Uni:0:wenig' && s1.length === 2 && s1[0].name === null,

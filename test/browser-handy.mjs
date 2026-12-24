@@ -174,6 +174,30 @@ export async function handyChecks2(browser, port, fx, fail) {
     if (!n || txt.length < 20 || errs.length) fail(`J4: ${n} Fragezeichen, Erklärung „${txt}“ ${errs.join('; ')}`); else console.log(`✓ J4: ${n} Fragezeichen in sortierbaren Köpfen („${txt.slice(0, 50)}…“)`);
     await close();
   }
+  { // E1 (24.12.2026): „Haltestelle in meiner Nähe“ – Standort freigeben, die Tafel der nächsten Station mit Gehzeit erscheint
+    const { page, errs, close, context } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'oepnv' });
+    await context.grantPermissions(['geolocation']); await context.setGeolocation({ latitude: 48.7835, longitude: 9.1815 });
+    await page.waitForSelector('#pt-near', { timeout: 30000 }).catch(() => {});
+    await page.locator('#pt-near').dispatchEvent('click');
+    await page.waitForSelector('#pt-find-out .pt-board', { timeout: 15000 }).catch(() => {});
+    const r = await page.evaluate(() => ({ near: document.querySelector('#pt-near-out')?.textContent || '', board: document.querySelector('#pt-find-out h3')?.textContent || '', wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    if (!/Nächste Haltestelle: .+, \d+ Min\. zu Fuß \(\d+ m\)/.test(r.near) || !/Abfahrten/.test(r.board) || r.wide > 1 || errs.length) fail(`E1: ${JSON.stringify(r)} ${errs.join('; ')}`);
+    else console.log(`✓ E1: ${r.near}`);
+    await context.setGeolocation({ latitude: 53.55, longitude: 10.0 });
+    await page.locator('#pt-near').dispatchEvent('click'); await page.waitForTimeout(600);
+    const far = await page.evaluate(() => document.querySelector('#pt-near-out')?.textContent || '');
+    if (!/Keine Haltestelle/.test(far)) fail(`E1: weit weg „${far}“`);
+    await close();
+  }
+  { // M2 (24.12.2026): Länder am Handy – Name oben in der Zeile, Zeilen nicht turmhoch
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: 'DE', viewport: { width: 390, height: 844 }, touch: true, hash: 'laender' });
+    await page.waitForSelector('#view-laender .wl-ov tbody tr', { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(1000);
+    const r = await page.evaluate(() => [...document.querySelectorAll('#view-laender .wl-ov tbody tr')].map(tr => { const a = tr.querySelector('a.wl-land'), b = tr.getBoundingClientRect(); return { top: a ? Math.round(a.getBoundingClientRect().top - b.top) : -1, h: Math.round(b.height) }; }));
+    if (!r.length || r.some(x => x.top < 0 || x.top > 24 || x.h > 200) || errs.length) fail(`M2: Länder am Handy ${JSON.stringify(r)} ${errs.join('; ')}`);
+    else console.log(`✓ M2: Länder am Handy – Name oben, höchste Zeile ${Math.max(...r.map(x => x.h))} px`);
+    await close();
+  }
   { // B12: leerer Zustand mit nächstem Schritt (Signale ohne Treffer im Filter)
     const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'signals' });
     await page.waitForSelector('#sig-filter button', { timeout: 30000 }).catch(() => {});

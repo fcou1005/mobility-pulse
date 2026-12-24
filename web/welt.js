@@ -9,6 +9,7 @@ const TYPE = tMap('type', VEHICLE_TYPE_LABEL);
 const STYLE = `
 .wl-ov tbody tr.on th,.wl-ov tbody tr.on td{background:color-mix(in srgb,var(--accent) 9%,transparent)}
 .wl-ov a.wl-land{font-weight:500;color:var(--fg)}
+.wl-ov tbody th,.wl-ov tbody td{vertical-align:top}.wl-ov tbody th{text-align:left}.wl-ov td:nth-child(3){min-width:10rem}.wl-ov td:last-child{white-space:nowrap}
 .wl-sec{margin-top:var(--s5)}
 .wl-err{color:var(--muted);font-size:.75rem}
 `;

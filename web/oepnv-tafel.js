@@ -23,6 +23,7 @@ export function findHtml(ctx, live, lineRows) {
   return `<div class="pt-find"><label for="pt-find">${t('pt.findLabel')}</label> <input type="search" id="pt-find" name="pt-find-search" list="pt-find-list" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="${ctx.esc(t('pt.findPh'))}">
     <datalist id="pt-find-list">${ix.lines.slice(0, 200).map(l => `<option value="${ctx.esc(`${LINE_PREFIX()} ${l.name}`)}"></option>`).join('')}${ix.stations.slice(0, 800).map(s => `<option value="${ctx.esc(s.name)}"></option>`).join('')}</datalist>
     <button type="button" class="chip" id="pt-find-clear" hidden>${t('pt.findClear')}</button>
+    ${navigator.geolocation ? `<button type="button" class="chip" id="pt-near">${t('pt.near')}</button><p class="small" id="pt-near-out" role="status"></p>` : ''}
     ${cl.length ? `<p class="small" id="pt-cl">${t('pt.clLead')} ${cl.map(x => `<button type="button" class="chip" data-line="${ctx.esc(x.linie)}">${ctx.esc(x.linie)} (${pct(x.share)})</button>`).join(' ')}</p>` : ''}
     <div id="pt-find-out" aria-live="polite"></div></div>`;
 }
@@ -135,6 +136,15 @@ export function bindFind(ctx, el, liveOf, fleetOf, cb, cityOf = () => null) {
   // E3 (Nacht 5): neue Meldung (die Karte lädt jede Minute nach, nur bei sichtbarer Seite) – nur die Tafel neu, Auswahl und Ampel bleiben
   el.addEventListener('pt-live', () => { const q = last?.trim(), b = out.querySelector('.pt-board'); if (!q || !b) return; const live = liveOf(), st = TF.searchIndex(live).stations.find(s => s.name === q) || TF.searchIndex(live).stations.find(s => s.name.toLowerCase().includes(q.toLowerCase())); if (st) b.innerHTML = boardHtml(ctx, live, st.name, cityOf(), ausOf(live, st, fleetOf())?.items); });
   out.addEventListener('click', (e) => { if (!(/** @type {HTMLElement} */ (e.target)).closest?.('[data-pt-planb]')) return; const h = /** @type {HTMLElement|null} */ (out.querySelector('#pt-aus')); h?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); h?.focus({ preventScroll: true }); });
+  // E1 (24.12.2026): nächste Haltestelle zum Standort (nur im Browser verwendet), Tafel dazu
+  const nearBtn = el.querySelector('#pt-near'), nearOut = el.querySelector('#pt-near-out');
+  nearBtn?.addEventListener('click', () => { if (!nearOut) return; nearOut.textContent = t('pt.nearWait');
+    navigator.geolocation.getCurrentPosition((p) => {
+      const hit = TF.nearestStation(TF.searchIndex(liveOf()).stations, { lat: p.coords.latitude, lon: p.coords.longitude });
+      if (!hit) { nearOut.textContent = t('pt.nearNone'); return; }
+      inp.value = hit.station.name; last = null; show(inp.value);
+      nearOut.textContent = t('pt.nearHit', { name: hit.station.name, min: ctx.fmt(hit.min), m: ctx.fmt(hit.m) });
+    }, () => { nearOut.textContent = t('pt.nearDenied'); }, { maximumAge: 0, timeout: 15000 }); });
   inp.addEventListener('change', () => show(inp.value));
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); show(inp.value); } });
   clr?.addEventListener('click', () => { inp.value = ''; show(''); inp.focus(); });

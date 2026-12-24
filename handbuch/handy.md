@@ -15,6 +15,7 @@ Stand 24.12.2026. Seite: <https://fcou1005.github.io/mobility-pulse/>
 - Karten: oben rechts in den Vollbild-Modus. Dort verschiebt ein Finger die Karte; zurück mit dem Knopf oder durch Wechsel der Ansicht.
 - Im Menü **⋯**: „Beim Öffnen“ (Startansicht), Hell oder Dunkel, Sprache, **Datensparen** und **Was ist neu**.
 - Fachbegriffe in Spaltenköpfen: das Fragezeichen antippen.
+- ÖPNV: „Haltestelle in meiner Nähe“ zeigt die nächste Station mit Gehzeit und ihre Abfahrten; der Standort bleibt im Browser.
 
 ## Daten sparen
 

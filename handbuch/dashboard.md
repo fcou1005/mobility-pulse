@@ -290,6 +290,8 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Menü ⋯ (24.12.2026): „Was ist neu“ (`web/news-view.js`) und „Datensparen“ (`web/app-save.js`: kein automatischer Live-Abruf,
     weniger Kartenkacheln). Am Handy zeigt ein Fragezeichen in sortierbaren Spaltenköpfen die Erklärung; leere Zustände haben einen Knopf
     für den nächsten Schritt. Anleitung: [Am Handy](handy.md).
+  - ÖPNV (24.12.2026): „Haltestelle in meiner Nähe“ – nächste Station mit Gehzeit (Luftlinie mal 1,3 bei 4,8 km/h) und Abfahrtstafel.
+  - Länder am Handy (24.12.2026): Ländername oben in der Zeile, Fahrzeugarten breiter.
   - Tests: `test/browser-handy.mjs` (`VIEWS=handy`).
 
 ## Sprache
