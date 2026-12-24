@@ -8,6 +8,7 @@ import { renderAkku } from './ops-akku.js';
 import { renderPlanCheck } from './ops-check.js';
 import { ZONE } from './pulse-zone.js';
 import { icsShift } from './pulse-ics.js';
+import { oldNoteHtml } from './ops-day.js';
 
 const SH = { plan: null, soll: null, forPlan: null, stagger: false, /** @type {any[]|null} */ fill: null, /** @type {any} */ fillFor: null, /** @type {any[]} */ offer: [], run: 0 };
 const minOf = (v, d) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '')); return m ? +m[1] * 60 + +m[2] : d; };
@@ -44,7 +45,7 @@ function ensurePanels() {
     <div class="tbl" tabindex="0" role="region" aria-label="${X.esc(t('ops.sollTitle'))}"><table id="ops-soll"><thead><tr><th>${t('ops.sollCell')}</th><th class="n">${t('ops.sollTarget')}</th><th class="n">${t('ops.sollRate')}</th><th class="n">${t('ops.sollRaw')}</th><th class="n">${t('ops.sollHours')}</th><th class="n">${t('ops.sollStarts')}</th><th class="n">${t('ops.driftNow')}</th><th class="n">${t('ops.driftExp')}</th></tr></thead><tbody></tbody></table></div><p class="small" id="ops-drift"></p></div>
   <dialog id="ops-driver-dlg" aria-labelledby="ops-driver-h"><h2 id="ops-driver-h">${t('ops.driverLinkTitle')}</h2><p class="small" id="ops-driver-what"></p>
     <div id="ops-driver-qr" class="qr"></div><p><input id="ops-driver-url" readonly aria-label="${X.esc(t('ops.driverLinkTitle'))}" style="width:100%"></p>
-    <div class="ops-actions"><button id="ops-driver-copy" type="button">${t('ops.driverCopy')}</button><a id="ops-driver-open" target="_blank" rel="noopener">${t('ops.driverOpen')}</a><button id="ops-driver-close" type="button">${t('ops.driverClose')}</button></div>
+    <div class="ops-actions">${typeof navigator.share === 'function' ? `<button id="ops-driver-share" class="primary" type="button">${t('ops.driverShare')}</button>` : ''}<button id="ops-driver-copy" type="button">${t('ops.driverCopy')}</button><a id="ops-driver-open" target="_blank" rel="noopener">${t('ops.driverOpen')}</a><button id="ops-driver-close" type="button">${t('ops.driverClose')}</button></div>
     <p class="muted small">${t('ops.driverHint')}</p></dialog>`);
   // Kostensätze (11.12.2026, Runde M): nur in diesem Browser gemerkt
   try { const c = JSON.parse(localStorage.getItem(COST_KEY) || '{}'); for (const [id, k] of [['#ops-shift-eh', 'h'], ['#ops-shift-ek', 'k']]) if (Number.isFinite(c?.[k])) /** @type {HTMLInputElement} */ ($(id)).value = String(c[k]); } catch { /* privates Fenster */ }
@@ -57,7 +58,8 @@ function ensurePanels() {
   $('#ops-soll-band').addEventListener('change', renderSoll);
   $('#ops-soll-spots').addEventListener('click', () => SH.soll && download(`soll_${slug()}_band${SH.soll.band}.csv`, O.sollSpotsCsv(SH.soll, { name: lang() === 'en' ? 'Target' : 'Soll' }), 'text/csv'));
   $('#ops-soll-csv').addEventListener('click', () => SH.soll && download(`soll_auswertung_${slug()}_band${SH.soll.band}.csv`, O.sollCsv(SH.soll, { lang: lang() }), 'text/csv'));
-  $('#ops-shift-out').addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-shift-driver]'); if (b) openDriver(shiftTour(b.getAttribute('data-shift-driver')));
+  $('#ops-shift-out').addEventListener('click', (e) => { if (/** @type {HTMLElement} */ (e.target).closest('[data-shift-ics]')) { $('#ops-shift-ics').click(); return; }
+    const b = /** @type {HTMLElement} */ (e.target).closest('[data-shift-driver]'); if (b) openDriver(shiftTour(b.getAttribute('data-shift-driver')));
     // später beginnen (10.12.2026): Beginn um die Wartezeit verschieben (Ende bleibt) und neu rechnen
     const l = /** @type {HTMLElement} */ (e.target).closest('[data-shift-later]'); if (l) { const i = /** @type {HTMLInputElement} */ ($('#ops-shift-from')); i.value = hm(minOf(i.value, 360) + +(l.getAttribute('data-shift-later') || 0)); SH.fill = null; runShift(); }
     // Leerlauf füllen (11.12.2026, idleFill): angebotene Akkutausche zusätzlich einplanen bzw. wieder ohne rechnen
@@ -66,6 +68,8 @@ function ensurePanels() {
     const fl = /** @type {HTMLElement} */ (e.target).closest('[data-shift-fill]'); if (fl) { const prev = SH.fillFor === S.plan && SH.fill ? SH.fill : []; SH.fill = fl.getAttribute('data-shift-fill') === '1' ? [...prev, ...SH.offer.map((j, i) => ({ ...j, id: `L${prev.length + i + 1}` }))] : null; SH.fillFor = S.plan; runShift(); } });
   $('#ops-runs')?.addEventListener('click', (e) => { const b = /** @type {HTMLElement} */ (e.target).closest('[data-driver]'); if (!b) return; e.stopPropagation(); const r = allRuns().find(x => x.id === b.getAttribute('data-driver')); if (r) openDriver(runTour(r)); });
   $('#ops-driver-close').addEventListener('click', () => /** @type {HTMLDialogElement} */ ($('#ops-driver-dlg')).close());
+  // Tour teilen (24.12.2026, G3): Blatt des Handys mit dem Link
+  $('#ops-driver-share')?.addEventListener('click', () => { const url = /** @type {HTMLInputElement} */ ($('#ops-driver-url')).value; navigator.share({ title: $('#ops-driver-what').dataset.title || 'Mobility Pulse', url }).catch(() => {}); });
   $('#ops-driver-copy').addEventListener('click', async () => { const i = /** @type {HTMLInputElement} */ ($('#ops-driver-url')); try { await navigator.clipboard.writeText(i.value); X.notice?.(t('ops.driverCopied')); } catch { i.select(); } });
 }
 
@@ -104,15 +108,18 @@ async function openDriver(tour) {
   if (!tour) return;
   const url = `${new URL('fahrer.html', location.href).href}#t=${encodeTour(tour)}`, n = tour.stops.filter(s => s.type !== 'depot').length;
   /** @type {HTMLInputElement} */ ($('#ops-driver-url')).value = url; /** @type {HTMLAnchorElement} */ ($('#ops-driver-open')).href = url;
+  $('#ops-driver-what').dataset.title = `${tour.id} · ${tour.title}`;
   $('#ops-driver-what').textContent = t('ops.driverWhat', { id: tour.id, n: X.fmt(n), title: tour.title, len: X.fmt(url.length) });
   const box = $('#ops-driver-qr'); box.removeAttribute('role'); box.removeAttribute('aria-label'); box.textContent = t('ops.driverQrLoading');
   const dlg = /** @type {HTMLDialogElement} */ ($('#ops-driver-dlg')); if (!dlg.open) dlg.showModal();
   try {
-    // bis etwa Version 25 (1.273 Zeichen bei Stufe L) bleibt der Code am Handy lesbar; längere Touren als Link schicken
-    if (url.length > 1270) { box.textContent = t('ops.driverQrTooLong'); return; }
+    // bis 1.273 Zeichen (etwa Version 25) die ganze Tour; darüber ohne Hinweise, bis 1.600 Zeichen (etwa Version 30, am Handy noch lesbar), sonst nur Link
+    // zu lang (24.12.2026): QR ohne die Hinweise zu den Stopps, der Link behält sie
+    const qrUrl = url.length > 1270 ? `${url.split('#')[0]}#t=${encodeTour({ ...tour, stops: tour.stops.map(s => ({ ...s, note: '' })) })}` : url;
+    if (qrUrl.length > 1600) { box.textContent = t('ops.driverQrTooLong'); return; }
     const { default: qrcode } = await import('qrcode-generator');
-    const qr = qrcode(0, url.length > 800 ? 'L' : 'M'); qr.addData(url, 'Byte'); qr.make();
-    box.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 3, scalable: true }); box.setAttribute('role', 'img'); box.setAttribute('aria-label', t('ops.driverQrAlt', { id: tour.id }));
+    const qr = qrcode(0, qrUrl.length > 800 ? 'L' : 'M'); qr.addData(qrUrl, 'Byte'); qr.make();
+    box.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 3, scalable: true }) + (qrUrl === url ? '' : `<p class="small muted">${t('ops.driverQrShort')}</p>`); box.setAttribute('role', 'img'); box.setAttribute('aria-label', t('ops.driverQrAlt', { id: tour.id }));
   } catch { box.textContent = t('ops.driverQrTooLong'); }
 }
 
@@ -154,7 +161,7 @@ function runShift() {
   const stgSave = O.staggerSaving(stg, rates.perHour), stgTxt = stg.length ? ` ${t(sp.staggered ? 'ops.shiftStaggered' : 'ops.shiftStagger', { list: stg.slice(0, 4).map(h => t('ops.shiftStaggerOne', { d: esc(h.driver), at: hm(h.startAt), end: hm(h.endAt) })).join(', ') + (stg.length > 4 ? ' …' : '') })}${stgSave ? ` ${t('ops.shiftStaggerSave', { eur: eur(stgSave) })}` : ''} <button class="chip" type="button" data-shift-stagger="${sp.staggered ? 0 : 1}">${t(sp.staggered ? 'ops.shiftStaggerOff' : 'ops.shiftStaggerOn')}</button>` : '';
   const fillTxt = (filled.length ? ` ${t('ops.shiftIdleFilled', { n: f(filled.length) })} <button class="chip" type="button" data-shift-fill="0">${t('ops.shiftIdleUnfill')}</button>` : '')
     + (offer.length ? ` ${offer.map(x => t('ops.shiftIdleFill', { d: esc(x.driver), what: [x.moves ? t('ops.shiftIdleMoves', { n: f(x.moves) }) + (x.prefill ? ` ${t('ops.shiftIdlePrefill', { n: f(x.prefill) })}` : '') : '', x.workshop ? t('ops.shiftIdleWorkshop', { n: f(x.workshop) }) : '', x.swaps ? t('ops.shiftIdleSwaps', { n: f(x.swaps) }) : ''].filter(Boolean).join(t('ops.shiftIdleAnd')), m: f(x.fillMin) })).join(' ')} <button class="chip" type="button" data-shift-fill="1" title="${esc(t('ops.shiftIdleFillTip'))}">${t('ops.shiftIdleFillBtn')}</button>` : '');
-  out.innerHTML = `<p>${head}${warn}</p>${pre}${costTxt ? `<p class="small">${costTxt}</p>` : ''}<p class="small" id="ops-shift-save" hidden></p>${wh || fillTxt || stgTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}${stgTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
+  out.innerHTML = `${oldNoteHtml(p.at).replace(/<button[^>]*data-reload[^>]*>[^<]*<\/button>/, '')}<p>${head}${warn}</p><p><button type="button" class="primary" data-shift-ics>${t('ops.shiftCal')}</button></p>${pre}${costTxt ? `<p class="small">${costTxt}</p>` : ''}<p class="small" id="ops-shift-save" hidden></p>${wh || fillTxt || stgTxt ? `<p class="small">${wh}${shift >= 5 ? ` <button class="chip" type="button" data-shift-later="${shift}" title="${esc(t('ops.shiftLaterTip'))}">${t('ops.shiftLaterBtn', { at: hm(from + shift) })}</button>` : ''}${fillTxt}${stgTxt}</p>` : ''}<div class="cards">${sp.drivers.map(d => `<div class="card"><b>${esc(d.id)}</b> · ${hm(d.startMin)}–${hm(d.endMin)} · ${f(d.km, 1)} km · ${t('ops.shiftDriverLine', { jobs: f(d.jobs), veh: f(d.vehicles), trips: f(d.trips) })}
     <details><summary>${t('ops.stopList')}</summary><ol class="small">${d.stops.map(s => `<li><span class="mono">${hm(s.eta)}</span> ${esc(LBL[s.type] || s.type)}${s.count ? ` × ${f(s.count)}` : ''}${s.type !== 'depot' ? ` <span class="muted">${esc(noteOf(s))}</span>` : ''}</li>`).join('')}</ol></details>
     <div class="foot"><button class="chip" type="button" data-shift-driver="${esc(d.id)}"${d.jobs ? '' : ' disabled'}>${t('ops.driverLink')}</button></div></div>`).join('')}</div>`;
   // Fahrer sparen (11.12.2026, fewerDrivers): nach dem Zeichnen rechnen (bis zu 3 weitere Läufe), nur ohne Leerlauf-Zusatz

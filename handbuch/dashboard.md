@@ -282,6 +282,11 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     gleichen Uhrzeit, Standzeiten, neue Alarme), aus `history/week.json` (Sammler-Phase `woche`, `lib/pulse-week.js`).
   - Karten (24.12.2026): Vollbild-Knopf oben rechts auf jeder Karte (`web/mapfull.js`); im Vollbild verschiebt ein Finger die Karte,
     zurück mit dem Knopf, Escape oder beim Wechsel der Ansicht.
+  - Prognose (24.12.2026): „Nächste 3 Stunden“ als Karten über der Grafik; an Heiligabend, Silvester und Feiertagen (heute und zwei Tage
+    voraus) ein Hinweis in Klartext, in den Schulferien eine Zeile (`lib/pulse-feiertage.js`, `web/forecast-next.js`).
+  - Disposition (24.12.2026): an Feiertagen kommt die Nachfrage aus Samstagen, Sonn- und Feiertagen der Messbasis, an Silvester gibt es
+    eine Nachtschicht per Knopf; ist der Stand älter als eine Stunde, steht eine Warnung dabei (`web/ops-day.js`). „Tour teilen“ öffnet das
+    Teilen-Blatt, der Kalender-Export erinnert 15 Minuten vorher.
   - Tests: `test/browser-handy.mjs` (`VIEWS=handy`).
 
 ## Sprache

@@ -152,5 +152,18 @@ assert(!empty.includes('<entry>') && empty.includes(`<updated>${new Date(1794500
   assert(pb.length === 2 && s.bundled === 4 && s.ags === 'DE' && s.level === 'bad' && s.title === 'Unwetter: 4 Meldungen – GLÄTTE ab So., 01:00 (3), FROST ab So., 01:00 (1)'
     && s.text === 'Gemeinden: Stuttgart, Köln, München, Berlin. Einzeln in den Feeds der Städte.' && s.id === 'push:storm:7' && pb.find(x => x.kind === 'fleet').id === 'f', `W-1: Sammel-Push (${s?.title})`);
   assert(AL.pushBundle(items.slice(0, 3)).length === 3 && AL.pushBundle([]).length === 0, 'W-1: unter 4 Einträgen einzeln'); }
+// Winterpause (24.12.2026): im Winter fast alle Fahrzeuge weg, Feed läuft – als Pause melden, nicht als Ausfall
+{ const lat = (n) => ({ sources: [src('zeus_hd', 'Zeus', 'live', null, ['08221000'])], groups: { '08221000|Zeus|scooter': { total: n } } });
+  const winter = Date.parse('2026-12-20T10:00:00Z'), summer = Date.parse('2026-07-20T10:00:00Z');
+  const a = AL.snapshot({ latest: lat(200) }), b = AL.snapshot({ latest: lat(4) });
+  const w = AL.detect(a, b, { now: winter, muniName: () => 'Heidelberg' }).find(x => x.kind === 'fleet');
+  assert(w?.title === 'Zeus: Winterpause in Heidelberg?' && w.level === 'info' && /4 statt 200.*kein Ausfall/.test(w.text), `Winterpause statt „geschrumpft“ (${w?.title}: ${w?.text})`);
+  const s = AL.detect(AL.snapshot({ latest: lat(200) }), AL.snapshot({ latest: lat(4) }), { now: summer, muniName: () => 'Heidelberg' }).find(x => x.kind === 'fleet');
+  const h = AL.detect(AL.snapshot({ latest: lat(200) }), AL.snapshot({ latest: lat(90) }), { now: winter, muniName: () => 'Heidelberg' }).find(x => x.kind === 'fleet');
+  assert(/geschrumpft/.test(s?.title || '') && s.level === 'warn' && /geschrumpft/.test(h?.title || ''), `im Sommer oder bei halber Flotte weiter „geschrumpft“ (${s?.title} / ${h?.title})`);
+  const g = (share) => AL.snapshot({ latest: lat(0), gaps: [{ day: '2026-12-20', scope: '08221000', op: 'Zeus', mask: (1 << 10) - 1, vh: 80, share }], today: '2026-12-20', hour: 9 });
+  const g0 = AL.snapshot({ latest: lat(0), gaps: [], today: '2026-12-20', hour: 8 });
+  const full = AL.detect(g0, g(0.98), { now: winter, muniName: () => 'Heidelberg' }).find(x => x.kind === 'gap');
+  assert(full?.title === 'Zeus: Winterpause in Heidelberg?' && full.level === 'info' && /kein Ausfall/.test(full.text), `auch die Lücken-Meldung nennt die Pause (${full?.title})`); }
 console.log(`${bad ? '✗' : '✓'} alarme: ${ok} ok, ${bad} fehlgeschlagen`);
 process.exit(bad ? 1 : 0);

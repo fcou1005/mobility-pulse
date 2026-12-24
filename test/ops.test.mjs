@@ -829,6 +829,8 @@ assert(O.needsSwap({ battery: null, rangeKm: 30 }, { swapRangeKm: O.presetOf('ca
   const base = Date.UTC(2026, 11, 9, 23), ics = icsShift(sp, { msOf: (m) => base + m * 60e3, title: 'Stuttgart · Voi', now: base, note: (s) => (s.info?.afterEvent ? `Überhang nach ${s.info.afterEvent}` : ''), label: () => 'Abholen' });
   assert(st?.notBefore === 1455 && st.wait > 0 && (ics.match(/BEGIN:VEVENT/g) || []).length === 2 && ics.includes('DTSTART:20261210T231500Z') && ics.includes('SUMMARY:F1: Abholen × 11 frühestens 00:15') && ics.includes('Überhang nach MHPArena') && ics.includes('DTSTART:20261210T210000Z'),
     `Kalender: Schicht F1 22:00 und eigener Eintrag „frühestens 00:15“, Stopp mit ${st?.wait} min Warten`);
+  // 24.12.2026 (G5): Erinnerung 15 Minuten vorher, an jedem Eintrag
+  assert((ics.match(/BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:[^\r]+\r\nTRIGGER:-PT15M\r\nEND:VALARM\r\nEND:VEVENT/g) || []).length === 2, 'Kalender: jeder Eintrag erinnert 15 Minuten vorher');
 }
 // Lange Wartezeit (10.12.2026, shiftWaitHints): nur der Überhang → später beginnen; mit Auftrag davor → Leerlauf mitten in der Schicht
 {

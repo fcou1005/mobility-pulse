@@ -102,6 +102,7 @@ liefert die Teile mit. `pulse-event-places.js` reicht seit 11.12.2026 die Verans
 | `pulse-core.js` | Feeds lesen, Bestand, Dubletten, Energie, sichere Texte |
 | `pulse-track.js` | Verfolgung: Fahrten, Umsetzungen, Zellen, Ströme, Veröffentlichungsregeln |
 | `pulse-econ.js` | Kennzahlen, Tagesgang, Tagtypen, Messbasis |
+| `pulse-feiertage.js` | besondere Tage mit Namen, Schulferien, Wintermonate |
 | `pulse-calib.js`, `pulse-report.js` | Kalibrierung, Kommunal-Bericht, Obergrenzen |
 | `pulse-ops.js`, `pulse-idle.js` | Disposition: Nachfragemodell, Spots, Touren; Standzeit-Klassen |
 | `pulse-forecast.js`, `pulse-context.js`, `pulse-chronos.js` | Prognose, Umgebung (Wetter, Veranstaltungen, Verkehr), Chronos-Band |

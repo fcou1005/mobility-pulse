@@ -10,6 +10,7 @@ import { renderShiftPanels } from './ops-shift.js';
 import { akkuVehicles, akkuLocks } from './ops-akku.js';
 import * as GB from './pulse-oepnv-gebiet.js';
 import { ZONE } from './pulse-zone.js';
+import { demandDays, dayNoteHtml, oldNoteHtml, bindNotes } from './ops-day.js';
 
 // ---------- Plan ----------
 export async function computePlan() {
@@ -66,11 +67,12 @@ export async function computePlan() {
     collectFor(ags, op, type, vehicles, fleet); // Einsammelliste (Abstellverbot): unabhängig von Nachfrage und Plan, im Hintergrund
     // Nachfrage
     const bandSel = $('#ops-band').value; let band = bandSel === 'auto' ? BAND_NOW() : bandSel === 'day' ? 'day' : +bandSel;
-    let model = O.buildDemandModel(cellDocs, ags, band), bandNote = '';
+    const day = demandDays(cellDocs, ags); // Feiertag (24.12.2026, M1): Nachfrage aus Samstagen, Sonn- und Feiertagen
+    let model = O.buildDemandModel(day.docs, ags, band), bandNote = '';
     // Vorauswahl „Jetzt“ mit weniger Messstunden als eine Bandlänge (z. B. 1 Std. „Morgen“ am zweiten Messtag): ganzer Tag, wie die Nutzung
     // mit dem letzten vollen Tag startet; ein ausdrücklich gewähltes Band bleibt
     const bd = band === 'day' ? null : O.BANDS.find(b => b.id === band), thin = bandSel === 'auto' && bd && model.hours >= 0.5 && model.hours < bd.to - bd.from;
-    if ((model.hours < 0.5 || thin) && band !== 'day') { const m2 = O.buildDemandModel(cellDocs, ags, 'day'); if (m2.hours > (thin ? model.hours : 0)) { bandNote = thin ? t('ops.autoBandFewHours', { label: bandLabel(band), h: X.fmt(model.hours, 1) }) : t('ops.noMeasurementForYet', { label: bandLabel(band) }); model = m2; band = 'day'; } }
+    if ((model.hours < 0.5 || thin) && band !== 'day') { const m2 = O.buildDemandModel(day.docs, ags, 'day'); if (m2.hours > (thin ? model.hours : 0)) { bandNote = thin ? t('ops.autoBandFewHours', { label: bandLabel(band), h: X.fmt(model.hours, 1) }) : t('ops.noMeasurementForYet', { label: bandLabel(band) }); model = m2; band = 'day'; } }
     if (!model.cells.size || model.hours <= 0) { status(t('ops.thereIsNoDemandMeasurement')); emptyPlan(t('ops.noDemandMeasurementForThis')); drawFleetOnly(vehicles, stations); return; }
     // Kontext
     // Begrenzungsrahmen aus ops-input (S3.8), sonst aus den Gemeindegrenzen des Landes
@@ -102,7 +104,7 @@ export async function computePlan() {
     const params = { topN, spacing, share, horizonH, van: num('#ops-van', 20), common: { depot, maxRuns: num('#ops-maxruns', 6), horizonH, maxRunMin: Math.round(num('#ops-maxh', 4) * 60), prioLambda: prioLambda() }, swapCapacity: Math.min(50, num('#ops-swapcap', 50)), swapThreshold: num('#ops-swapthr', 20), swapRangeKm: num('#ops-swaprange', 5) };
     // Prognose-Faktor des Bands (lib/pulse-ops-extern.js): skaliert die Nachfrage aller Spots und Zellen; ÖPNV-Ziele nach dem Spot-Ranking
     const fc0 = fcDoc ? O.forecastFactor(fcDoc, ags, band === 'day' ? 'day' : O.BANDS.find(x => x.id === band) || 'day') : null, fc = fc0 ? { ...fc0, days: fcDoc.baseDays?.length || 0 } : null;
-    const plan = { ags, op, type, noDemand, band, bandNote, model, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcEv: fcDoc?.events?.[ags] || [], fcVenues: fcDoc?.venues?.[ags] || [], fcAfter: fcDoc?.venuesAfter?.[ags] || [], fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
+    const plan = { ags, op, type, noDemand, band, bandNote, model, holiday: day.holiday, holidayDays: day.used, cellDocs, share, fc, shareDemand: share * (fc?.factor ?? 1), fcPt: fcDoc ? O.ptCorrectionOf(fcDoc, ags) : null, fcEv: fcDoc?.events?.[ags] || [], fcVenues: fcDoc?.venues?.[ags] || [], fcAfter: fcDoc?.venuesAfter?.[ags] || [], fcNc: !!fcDoc?.corrections?.nowcast?.on, ptDoc, ptSpots: [], depot, np, osm, official, params, groups: O.groupPlaces(groupRes.docs, { ags }), groupSrc: groupRes, flowSrc: flowRes, fleet: { vehicles, stations }, at: fleet.at, trackStart: fleet.trackStart ?? null, days: cellDocs.length };
     if (!S.gf || S.gf.forOp !== op || S.gf.forAgs !== ags) S.gf = { ...GF0(), kind: S.gf?.kind || 'deploy', sort: S.gf?.sort || 'count', dir: S.gf?.dir || 'desc', op, forOp: op, forAgs: ags };
     // Rechenschritte nacheinander mit Status, dazwischen die Seite freigeben
     const steps = [
@@ -298,6 +300,7 @@ export function renderTiles() {
     tile(t('ops.runs'), `${f(runs.length)}`, t('ops.kmHOnDuty', { km: f(km, 1), v1: f(min / 60, 1), v2: Object.keys(S.routed).length ? t('ops.byRoad', { length: f(Object.keys(S.routed).length), length2: f(runs.length) }) : $('#ops-route')?.checked && !osrmDown() ? t('ops.roadRoutingInProgress') : t('ops.straightLine135') })),
   ].join('');
   // S4.1: Antwort oben – was zu tun ist (Fehlbestand an Spots = Summe der Spalte „Fehlen“ in der Spot-Tabelle), Flotte, Touren
+  bindNotes();
   setAnswer($('#ops-answer'), { id: 'ops',
     sentence: t(need > 0 ? 'ans.ops' : 'ans.opsNone', { need: `<strong>${f(need)}</strong>`, spots: f(p.rebalance.needs.filter(n => n.need > 0).length), op: `<b>${X.esc(p.op)}</b>`, muni: X.esc(X.muniName(p.ags)), runs: f(runs.length),
       kinds: runs.length ? ` (${RUN_KINDS.map(k => [k, runs.filter(r => r.kind === k).length]).filter(([, n]) => n).map(([k, n]) => `${f(n)} ${RUN_LABEL[k]}`).join(', ')})` : '' }), // Touren nach Art: sonst klingt es, als verteilten sich die Ausbringungen auf alle Touren
@@ -306,6 +309,7 @@ export function renderTiles() {
       { label: t('ops.fleet'), value: f(k.available), n: k.available, cmp: t('ans.kFleetCmp', { total: f(k.total), disabled: f(k.disabled) }) },
       { label: t('ops.runs'), value: f(runs.length), n: runs.length, cmp: t('ans.kRunsCmp', { km: f(km, 1), h: f(min / 60, 1) }) },
     ],
+    note: oldNoteHtml(p.at) + dayNoteHtml(p),
     how: t('ans.opsHow', { h: f(p.params.horizonH), share: f(p.share * 100) }) + (S.standzeit !== undefined ? ` ${rentNote(f, p.op)}` : ''), asOf: `${p.hhmm}, ${t('ans.dataFrom', { at: new Date(p.at).toLocaleString(fmtLocale(), { dateStyle: 'short', timeStyle: 'short', timeZone: ZONE }) })}` });
   // Reifegrad an Nachfrage und Deploy-Spots: belastbar ab 2 Wochen voller Messtage gleichen Regelstands (Messbasis, web/report.js mbBadge)
   { const land = X.state.latest?.municipalities?.[X.state.scope]?.state || null, b = mbBadge(mbBase(X.state, { land }), 'weeks2');

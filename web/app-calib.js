@@ -1,4 +1,5 @@
 // Dashboard: Kalibrierung: Referenzwerte gegen die eigene Messung (S3.9: aus web/app.js geschnitten, Einstieg bleibt web/app.js).
+import { HOL_NAME } from './hol-names.js';
 import * as E from './pulse-econ.js';
 import { weatherFor } from './weather.js';
 import { t } from './i18n.js';
@@ -42,10 +43,7 @@ export function hourMask(runs, gapHours = null) {
 }
 // Feiertage: lokal gerechnet (lib/pulse-econ.js localHolidays, Ostern nach Gauß/Meeus); wo calendar.json (OpenHolidays) den Tag abdeckt,
 // gilt je Land der Kalender – Länder mit Feiertag laut Kalender ohne lokalen Namen erscheinen als „Feiertag“
-export const HOL_NAME = { newYear: () => t('app.newYearSDay'), epiphany: () => t('app.epiphany'), womensDay: () => t('app.womenSDay'), goodFriday: () => t('app.goodFriday'), easterSunday: () => t('app.easterSunday'),
-  easterMonday: () => t('app.easterMonday'), labourDay: () => t('app.labourDay'), ascension: () => t('app.ascensionDay'), whitSunday: () => t('app.whitSunday'), whitMonday: () => t('app.whitMonday'),
-  corpusChristi: () => t('app.corpusChristi'), assumption: () => t('app.assumptionDay'), childrensDay: () => t('app.worldChildrenSDay'), unity: () => t('app.germanUnityDay'), reformation: () => t('app.reformationDay'),
-  allSaints: () => t('app.allSaintsDay'), repentance: () => t('app.dayOfRepentanceAndPrayer'), christmas: () => t('app.christmasDay'), boxingDay: () => t('app.boxingDay') };
+export { HOL_NAME };
 export function holidaysOf(day) {
   const loc = E.localHolidays(day).map(h => [day, HOL_NAME[h.id]?.() || h.id, h.lands]);
   if (!E.calendarCovers(state.calendar, day)) return loc;

@@ -94,6 +94,48 @@ export async function handyChecks(browser, port, fx, fail) {
     else console.log(`✓ D1: Karte im Vollbild (${big.w}×${big.h}), dort mit einem Finger verschiebbar, mit Escape zurück`);
     await close();
   }
+  { // H2/H4 (24.12.2026): „Nächste 3 Stunden“ oben in der Prognose; an besonderen Tagen ein Hinweis in Klartext
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'prognose' });
+    await page.waitForSelector('#view-prognose .ans-k', { timeout: 30000 }).catch(() => {});
+    const read = () => page.evaluate(() => ({ next: [...document.querySelectorAll('#view-prognose .fv-next li')].map(e => e.textContent), day: [...document.querySelectorAll('#view-prognose .fv-special li')].map(e => e.textContent),
+      wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    const r = await read();
+    if (r.next.length !== 3 || !r.next.every(x => /^\d{2}–\d{2} Uhr[\d.]+/.test(x)) || r.day.length || r.wide > 1) fail(`H2: nächste Stunden ${JSON.stringify(r)}`); else console.log(`✓ H2: „Nächste 3 Stunden“ (${r.next.join(', ')})`);
+    await page.clock.setSystemTime(new Date('2026-12-24T09:00:00+01:00'));
+    await page.reload({ waitUntil: 'load' }); await page.waitForSelector('#view-prognose .ans-k', { timeout: 30000 }).catch(() => {});
+    await page.waitForSelector('#view-prognose .fv-special li', { timeout: 15000 }).catch(() => {});
+    const x = await read();
+    if (x.day.length !== 3 || !/Heute, Heiligabend/.test(x.day[0]) || !/Morgen, 1\. Weihnachtstag/.test(x.day[1]) || !/2\. Weihnachtstag/.test(x.day[2]) || x.wide > 1 || errs.length) fail(`H4: Feiertagshinweis ${JSON.stringify(x)} ${errs.join('; ')}`);
+    else console.log(`✓ H4: ${x.day.length} Feiertagshinweise („${x.day[0].slice(0, 70)}…“)`);
+    await close();
+  }
+  { // M1/G3/G5/G9 (24.12.2026): Disposition – Feiertagsmodell, Tour teilen, Kalender-Knopf, Warnung bei altem Stand
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'ops' });
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: async (d) => { /** @type {any} */ (window).__shared = d; } }); });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('#ops-shift-run', { timeout: 90000 }).catch(() => {});
+    const fresh = await page.evaluate(() => document.querySelector('#ops-answer .ops-old')?.textContent || '');
+    await page.click('#ops-shift-run'); await page.waitForSelector('#ops-shift-out [data-shift-ics]', { timeout: 20000 }).catch(() => {});
+    const cal = await page.evaluate(() => document.querySelector('#ops-shift-out [data-shift-ics]')?.textContent || '');
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }).catch(() => null), page.click('#ops-shift-out [data-shift-ics]').catch(() => {})]);
+    await page.click('#ops-shift-out [data-shift-driver]:not([disabled])'); await page.waitForSelector('#ops-driver-qr svg', { timeout: 15000 }).catch(() => {});
+    await page.click('#ops-driver-share').catch(() => {});
+    const sh = await page.evaluate(() => ({ url: /** @type {any} */ (window).__shared?.url || '', title: /** @type {any} */ (window).__shared?.title || '', qr: Math.round(document.querySelector('#ops-driver-qr svg')?.getBoundingClientRect().width || 0) }));
+    await page.click('#ops-driver-close');
+    if (!/In den Kalender/.test(cal) || !/\.ics$/.test(dl?.suggestedFilename() || '') || !/fahrer\.html#t=/.test(sh.url) || !sh.title || sh.qr < 250) fail(`G3/G5: ${JSON.stringify({ cal, file: dl?.suggestedFilename(), ...sh, url: sh.url.slice(0, 60) })}`);
+    else console.log(`✓ G3/G5: Tour teilen (QR ${sh.qr} px), „${cal}“ lädt ${dl.suggestedFilename()}`);
+    await page.clock.setSystemTime(new Date(fx.at + 3 * 3600e3)); await page.locator('#ops-run').dispatchEvent('click');
+    await page.waitForSelector('#ops-answer .ops-old', { timeout: 30000 }).catch(() => {});
+    const old = await page.evaluate(() => document.querySelector('#ops-answer .ops-old')?.textContent || '');
+    if (fresh || !/Stand .* ist 3 Stunden alt/.test(old)) fail(`G9: Warnung frisch „${fresh}“, nach 3 Stunden „${old}“`); else console.log(`✓ G9: „${old}“`);
+    await page.clock.setSystemTime(new Date('2026-12-31T16:00:00+01:00')); await page.locator('#ops-run').dispatchEvent('click');
+    await page.waitForSelector('#ops-answer .ops-day', { timeout: 30000 }).catch(() => {});
+    const ny = await page.evaluate(() => document.querySelector('#ops-answer .ops-day')?.textContent || '');
+    await page.click('#ops-answer [data-night]').catch(() => {});
+    const night = await page.evaluate(() => [/** @type {HTMLInputElement} */ (document.querySelector('#ops-shift-from'))?.value, /** @type {HTMLInputElement} */ (document.querySelector('#ops-shift-to'))?.value]);
+    if (!/Silvester/.test(ny) || night.join() !== '00:00,04:00' || errs.length) fail(`M1: Silvester „${ny}“, Nachtschicht ${night} ${errs.join('; ')}`); else console.log(`✓ M1: „${ny.slice(0, 80)}…“, Nachtschicht 00:00–04:00`);
+    await close();
+  }
   { // V-1: Nutzung und Kalibrierung werden nachgeladen und zeichnen
     const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 1440, height: 900 }, hash: 'usage' });
     await page.waitForSelector('#usage-answer .ans-s', { timeout: 30000 }).catch(() => {});

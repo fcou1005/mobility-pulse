@@ -14,6 +14,7 @@ import { chartExtra } from './charttip.js';
 import { markGaps, markPauses } from './forecast-bands.js';
 import { profileBlock, bindProfile } from './forecast-profile.js';
 import { putAnswer, viewSlot } from './answer.js';
+import { nextHoursHtml, specialHtml } from './forecast-next.js';
 import { FAM, LAST_RATED, TZ, accRows, accuracyPanel, addDays, badge, berlinNow, blendTxt, ensTxt, corrNote, corrPanel, css, dayStats, dayTxt, gateTxt, famFile, famNow, fj, head, learnPanel, memo, modelName, n0, n1, pc, pickScope, raceOf, scopePanel, seriesOf, sg, st, sum, tile, timeline } from './forecast-data.js';
 import { NOT_KEYS, NOT_STATE, bindDl, bindTop, csvBtn, curvePanel, dlRow, download, envHtml, fileTag, fillGaps, gapsShell, gradeOf, gradePanel, verdictMain, verdictMore, judge, paintSpots, paramRows, spotsPanelShell, topBar } from './forecast-parts.js';
 
@@ -117,7 +118,10 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   // AH-2: kleine Gemeinde ohne eigene Reihe – Weg heraus statt Sackgasse: nächste Gemeinden mit Prognose und Deutschland gesamt
   const near = noSeries && !learn && sel.ags && sel.ags !== 'DE' ? nearSeries(S0, ctx, sel.ags) : null;
   const nearHtml = near ? ` <span class="fv-near">${esc(t('fv.nearSeries'))} ${[...near.map(([a, km]) => `<button type="button" class="chip" data-fv-ags="${esc(a)}">${esc(t('fv.nearKm', { name: ctx.muniName?.(a) || a, km: n0(km) }))}</button>`), `<button type="button" class="chip" data-fv-ags="DE">${esc(t('fv.allDe'))}</button>`].join(' ')}</span>` : '';
-  const answer = noSeries ? putAnswer(el, { id: 'prognose', sentence: `<b>${esc(noTitle)}</b> ${esc(noHint)}${nearHtml}`, kpis: [] }) : putAnswer(el, { id: 'prognose',
+  // H2/H4 (24.12.2026): die nächsten drei Stunden nach der laufenden (nur mit dem Stand von heute) und besondere Tage
+  const next = !stale && nowH < 24 ? [1, 2, 3].map(i => { const h = nowH + i, e = h < 24 ? eT : eM, v = e.l?.[h % 24] ?? e.p?.[h % 24]; return v == null ? null : { h: h % 24, v: v * fP(h < 24 ? T : TM, h % 24) }; }).filter(x => x != null) : [];
+  const note = nextHoursHtml(/** @type {any} */ (next), n0) + specialHtml(bn.day, { land, calendar: ctx.state.calendar || null, esc });
+  const answer = noSeries ? putAnswer(el, { id: 'prognose', sentence: `<b>${esc(noTitle)}</b> ${esc(noHint)}${nearHtml}`, kpis: [], note: specialHtml(bn.day, { land, calendar: ctx.state.calendar || null, esc }) }) : putAnswer(el, { id: 'prognose', note,
     sentence: `${t('ans.fc', { n: `<strong>${n0(expectDay)}</strong>`, scope: `<b>${esc(scopeLabel(ctx, sel, true))}</b>` })} <span class="fv-verdict-in ${g.lvl}"><i aria-hidden="true">${gIco}</i> ${esc(verdictMain(g))}</span> <a href="#fv-grade" class="fv-gdet">${t('fv.gDetails')}</a>`,
     kpis: [
       { label: t('fv.kSoFar'), value: n0(doneIst), n: Math.round(doneIst), cmp: stT ? t('ans.kPlanSame', { plan: n0(stT.plan), d: sg(stT.bias, 1) }) : t('fv.kNoPlan') },
