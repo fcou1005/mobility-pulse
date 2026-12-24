@@ -1,5 +1,5 @@
 // Sammler, Phase „laden“ (22.12.2026): Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (offen, ohne Konto;
-// Echtzeit der Betreiber aus der Mobilithek). Einmal je Stunde, nur Deutschland. Rücksicht auf den öffentlichen Dienst:
+// Echtzeit der Betreiber aus der Mobilithek). Einmal je Stunde (im Aufbau alle 15 Min.), nur Deutschland. Rücksicht auf den öffentlichen Dienst:
 //   Stamm  (Ladepunkt → Gemeinde, Klasse): Standorte der Echtzeit-Quellen mit offener Lizenz; solange er aufgebaut wird, je Lauf BUILD_MS
 //          nur dafür (ohne Lage), danach einmal am Tag nur geänderte (modified_since, STAMM_BUDGET_MS). Privat: laden/stamm.json.gz.
 //   Lage   je Stunde: ein Abruf aller Status (DATEX II, rund 5 MB gepackt; 15 s); frei = Bestand − belegt − gestört − unbekannt.
@@ -13,7 +13,7 @@ import * as LD from '../../lib/pulse-laden.js';
 import * as SV from '../../lib/pulse-schema.js';
 import { LAND, ZONE } from '../../lib/pulse-zone.js';
 
-const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
+const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, EVERY_BUILD_MS = 15 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
 
 export async function run(ctx) {
   const { DATA, now, log, UA } = ctx, base = process.env.LADEN_URL ?? LD.LADEN.base;
@@ -21,8 +21,10 @@ export async function run(ctx) {
   const dir = path.join(DATA, 'laden'), stFile = path.join(dir, 'stamm.json.gz'), prFile = path.join(dir, 'profil.json.gz'), outFile = path.join(dir, 'lage.json');
   let prev = null; try { prev = existsSync(outFile) ? JSON.parse(await readFile(outFile, 'utf8')) : null; } catch { prev = null; }
   // höchstens ein Versuch je Stunde, auch wenn der letzte nichts veröffentlicht hat (laden/versuch.json)
-  const tryFile = path.join(dir, 'versuch.json'); let lastTry = 0; try { lastTry = existsSync(tryFile) ? +JSON.parse(await readFile(tryFile, 'utf8')).at || 0 : 0; } catch { lastTry = 0; }
-  if (Math.max(prev?.at || 0, lastTry) > now - EVERY_MS) return;
+  const tryFile = path.join(dir, 'versuch.json'); let lastTry = 0, wasBuilding = false;
+  try { if (existsSync(tryFile)) { const t = JSON.parse(await readFile(tryFile, 'utf8')); lastTry = +t.at || 0; wasBuilding = !!t.aufbau; } } catch { lastTry = 0; }
+  // im Aufbau (noch keine neue Lage) schon beim nächsten Lauf weitermachen (24.12.2026)
+  if (Math.max(prev?.at || 0, lastTry) > now - (wasBuilding ? EVERY_BUILD_MS : EVERY_MS)) return;
   await mkdir(dir, { recursive: true }); await writeFile(tryFile, JSON.stringify({ at: now }));
   let lastErr = '', deadline = Date.now() + BUDGET_MS;
   const get1 = async (/** @type {string} */ rel, ms = 60000) => {
@@ -72,7 +74,7 @@ export async function run(ctx) {
     }
     await writeFile(stFile, gzipSync(JSON.stringify(st)));
     const done = sources.filter(s => st.src[s.uid]?.full).length;
-    if (building && done < sources.length) { log(`Laden: Stamm im Aufbau, ${Object.keys(st.evse).length} Ladepunkte (${done}/${sources.length} Quellen fertig), ${((Date.now() - t0) / 1000).toFixed(0)} s`); return; }
+    if (building && done < sources.length) { await writeFile(tryFile, JSON.stringify({ at: now, aufbau: true })); log(`Laden: Stamm im Aufbau, ${Object.keys(st.evse).length} Ladepunkte (${done}/${sources.length} Quellen fertig), ${((Date.now() - t0) / 1000).toFixed(0)} s`); return; }
     deadline = Date.now() + BUDGET_MS;
     // Lage: alle Status in einem Abruf (Blättern durch /v1/evses scheiterte an der Drosselung)
     const json = await get(`${LD.LADEN.export}?source_uids=${encodeURIComponent(sources.map(s => s.uid).join(','))}&limit=1000000`, 120000);

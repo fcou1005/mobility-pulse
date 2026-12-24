@@ -82,19 +82,20 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
 {
   const http = await import('node:http'), { mkdtemp, readFile, writeFile, mkdir, rm } = await import('node:fs/promises'), os = await import('node:os'), path = await import('node:path');
   const { gzipSync, gunzipSync } = await import('node:zlib');
-  let n429 = 1, hits = 0, full = true; const asked = /** @type {string[]} */ ([]), limits = /** @type {number[]} */ ([]);
+  let n429 = 1, hits = 0, full = true, brokenLoc = false; const asked = /** @type {string[]} */ ([]), limits = /** @type {number[]} */ ([]);
   const L = [at('081110000000', 'S1', [1, 2, 3, 4, 5].map(i => ({ uid: i, original_uid: `o${i}`, evse_id: `DE*A*${i}`, ...ac }))), at('081110000000', 'S2', [{ uid: 6, original_uid: 'o6', evse_id: 'DE*A*6', ...hpc }])];
   const status = dx([['S1', 'o1', 'charging'], ['S1', 'o2', 'charging'], ['S1', 'o3', 'available'], ['S1', 'o4', 'available'], ['S1', 'o5', 'available'], ['S2', 'o6', 'outOfOrder']]);
   const srv = http.createServer((req, res) => {
     hits++; const u = new URL(req.url, 'http://x'), off = +(u.searchParams.get('offset') || 0); asked.push(u.pathname);
     if (u.pathname.endsWith('/sources')) { if (n429-- > 0) { res.writeHead(429); res.end('{}'); return; } res.end(JSON.stringify({ items: [{ uid: 'datex2_x', name: 'X', realtime_status: 'ACTIVE', attribution_license: 'cc-by/4.0', attribution_contributor: 'X AG' }, { uid: 'y', name: 'Y', realtime_status: 'ACTIVE', attribution_license: null }] })); return; }
+    if (u.pathname.endsWith('/locations') && brokenLoc) { res.writeHead(500); res.end('{}'); return; }
     if (u.pathname.endsWith('/locations')) { limits.push(+(u.searchParams.get('limit') || 0)); const items = L.slice(off, off + 1); res.end(JSON.stringify({ items, total_count: L.length, next_path: off + 1 < L.length ? 'x' : null })); return; }
     if (u.pathname === '/datex/v3.5/json/realtime' && u.searchParams.get('source_uids') === 'datex2_x') { res.end(JSON.stringify(full ? status : dx([['S1', 'o1', 'charging']]))); return; }
     res.writeHead(404); res.end('{}');
   });
   await new Promise(r => srv.listen(0, '127.0.0.1', () => r(null)));
   const port = /** @type {any} */ (srv.address()).port, DATA = await mkdtemp(path.join(os.tmpdir(), 'laden-'));
-  process.env.LADEN_URL = `http://127.0.0.1:${port}/v1/`; process.env.LADEN_PAUSE_MS = '0'; process.env.LADEN_RETRY_MS = '60';
+  process.env.LADEN_URL = `http://127.0.0.1:${port}/v1/`; process.env.LADEN_PAUSE_MS = '0'; process.env.LADEN_RETRY_MS = '60'; process.env.LADEN_BUILD_MS = '1500';
   const { run } = await import('../scripts/collect/32-laden.mjs'), logs = [], now = Date.UTC(2026, 11, 21, 9, 30);
   const ctx = { DATA, now, log: (/** @type {any[]} */ ...a) => logs.push(a.join(' ')), UA: 'test' };
   // alter Stamm: als fertig vermerkt, aber ohne Zuordnung
@@ -114,6 +115,18 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
   full = false; await run({ ...ctx, now: now + 61 * 60e3 });
   const out2 = JSON.parse(await readFile(path.join(DATA, 'laden/lage.json'), 'utf8'));
   assert(hits > h0 && out2.at === now && logs.some(l => l.includes('unvollständig')), `Phase: nach einer Stunde wieder; lückenhafter Export wird nicht veröffentlicht (${logs.at(-1)})`);
+  // 24.12.2026: solange der Stamm aufgebaut wird (noch keine Lage), nicht erst nach einer Stunde weitermachen
+  {
+    const D2 = await mkdtemp(path.join(os.tmpdir(), 'laden-')), c2 = { ...ctx, DATA: D2 };
+    full = true; brokenLoc = true; await run(c2); const h1 = hits;
+    await run({ ...c2, now: now + 10 * 60e3 }); const h2 = hits;
+    await run({ ...c2, now: now + 20 * 60e3 }); const h3 = hits;
+    brokenLoc = false; await run({ ...c2, now: now + 40 * 60e3 });
+    const done = JSON.parse(await readFile(path.join(D2, 'laden/lage.json'), 'utf8'));
+    await run({ ...c2, now: now + 60 * 60e3 }); const h4 = hits; await run({ ...c2, now: now + 80 * 60e3 });
+    assert(h2 === h1 && h3 > h2 && done.stamm.quellenFertig === 1 && h4 === hits, `Phase: im Aufbau nach 20 Minuten weiter, danach wieder höchstens stündlich (${h1}/${h2}/${h3})`);
+    await rm(D2, { recursive: true, force: true });
+  }
   srv.close(); await rm(DATA, { recursive: true, force: true });
 }
 
