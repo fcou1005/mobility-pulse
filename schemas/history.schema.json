@@ -2,8 +2,8 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/history.schema.json",
  "title": "history/ – Bestandsverlauf je Tag",
- "description": "index.json listet die Tage; <Tag>.json hat je Gruppe (Gemeinde|Anbieter|Art) Reihen über die Laufzeitpunkte t.",
- "x-version": "1.0",
+ "description": "index.json listet die Tage; <Tag>.json hat je Gruppe (Gemeinde|Anbieter|Art) Reihen über die Laufzeitpunkte t. week.json: Wochenblick je Gemeinde (E-Scooter und Standzeiten über 72 h je Tag, Vergleich mit gestern zur gleichen Uhrzeit).",
+ "x-version": "1.1",
  "$defs": {
   "index": {
    "type": "object",
@@ -94,6 +94,97 @@
          "number",
          "null"
         ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "week": {
+   "type": "object",
+   "required": [
+    "schemaVersion",
+    "at",
+    "days",
+    "ags"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR; MAJOR steigt bei unverträglichen Änderungen, MINOR bei neuen Feldern"
+    },
+    "at": {
+     "type": "integer",
+     "minimum": 1500000000000.0,
+     "maximum": 4100000000000.0
+    },
+    "days": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     }
+    },
+    "ags": {
+     "type": "object",
+     "propertyNames": {
+      "pattern": "^\\d{8}$"
+     },
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "n",
+       "w",
+       "a"
+      ],
+      "properties": {
+       "n": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0
+        },
+        "description": "E-Scooter je Tag (Tagesmittel, gleiche Anbieter); null = nicht vergleichbar"
+       },
+       "w": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0
+        },
+        "description": "Fahrzeuge mit Standzeit über 72 h, letzter Stand des Tages"
+       },
+       "a": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 0
+        },
+        "description": "alle Fahrzeuge mit Standzeit, letzter Stand des Tages"
+       },
+       "s": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "description": "E-Scooter [jetzt, gestern zur gleichen Uhrzeit], nur Anbieter mit Wert an beiden Zeitpunkten"
        }
       }
      }

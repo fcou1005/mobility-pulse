@@ -10,7 +10,7 @@ export function touchGate(/** @type {any} */ map) {
   let tip = /** @type {HTMLElement|null} */ (null), tm = 0, x0 = 0, y0 = 0, one = false;
   box.addEventListener('touchstart', (/** @type {TouchEvent} */ e) => { one = e.touches.length === 1; if (one) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } else tip?.classList.remove('on'); }, { passive: true });
   box.addEventListener('touchmove', (/** @type {TouchEvent} */ e) => {
-    if (!one || e.touches.length !== 1 || Math.abs(e.touches[0].clientX - x0) + Math.abs(e.touches[0].clientY - y0) < 14) return;
+    if (box.classList.contains('mp-fs') || !one || e.touches.length !== 1 || Math.abs(e.touches[0].clientX - x0) + Math.abs(e.touches[0].clientY - y0) < 14) return;
     if (!tip) { tip = document.createElement('div'); tip.className = 'mk-touch'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip); }
     tip.textContent = t('maps.twoFingers'); tip.classList.add('on');
     clearTimeout(tm); tm = window.setTimeout(() => tip?.classList.remove('on'), 1400);

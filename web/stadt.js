@@ -10,6 +10,7 @@ import { clearAnswer, putAnswer } from './answer.js';
 import { ZONE, LAND } from './pulse-zone.js';
 import { smallBars } from './bars-small.js';
 import { vehicleCoverage } from './pulse-lizenz.js';
+import { spark, availDays, sinceHtml } from './stadt-week.js';
 
 const TZ = ZONE, DAY = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
 const cache = new Map();
@@ -29,6 +30,7 @@ function css() {
   const s = document.createElement('style'); s.textContent = `
 .sd-lvl{display:inline-flex;gap:6px;align-items:center;font-weight:600}.sd-lvl i{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border-radius:50%;font-style:normal;font-size:.75rem;color:var(--panel);background:var(--muted)}
 .sd-lvl.ok i{background:var(--ok)}.sd-lvl.warn i{background:var(--warn)}.sd-lvl.bad i{background:var(--bad)}
+.sd-since{margin:var(--s3) 0 0}.sd-spark{display:block;margin-top:4px;max-width:100%}
 .sd-brief{margin:0;padding-left:1.1rem;display:grid;gap:var(--s1)}.sd-links{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0 0}.sd-alarms{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
 .sd-alarms li{display:grid;grid-template-columns:auto minmax(0,1fr);overflow-wrap:anywhere;gap:2px var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line)}.sd-alarms .k{grid-row:span 2}.sd-alarms small{color:var(--muted)}
 .sd-feeds{display:flex;flex-wrap:wrap;gap:var(--s2)}.sd-feedlbl{align-self:center}.sd-code{width:100%;font:.75rem/1.4 var(--mono);padding:var(--s2);border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--panel-2);color:var(--fg)}
@@ -49,7 +51,7 @@ export async function renderStadt(el, ctx) {
   if (!ags) { clearAnswer(el); pickCity(el, ctx, 'sd.pick'); return; }
   const name = ctx.muniName?.(ags) || ags, latest = ctx.state.latest;
   el.innerHTML = `<div class="muted small">${t('sd.loading')}</div>`;
-  const [ref, ledger, alarms, idle, pricing, feeds, weekDoc] = await Promise.all([load(ctx, `${ctx.CFG.MAIN}reference.json`), ledgerOf(ctx), load(ctx, `${ctx.CFG.DATA}auflagen/alarme.json`), load(ctx, `${ctx.CFG.DATA}idle.json`), load(ctx, `${ctx.CFG.DATA}pricing.json`), load(ctx, `${ctx.CFG.DATA}feeds/index.json`), load(ctx, `${ctx.CFG.DATA}auflagen/wochenbericht.json`)]);
+  const [ref, ledger, alarms, idle, pricing, feeds, weekDoc, wk] = await Promise.all([load(ctx, `${ctx.CFG.MAIN}reference.json`), ledgerOf(ctx), load(ctx, `${ctx.CFG.DATA}auflagen/alarme.json`), load(ctx, `${ctx.CFG.DATA}idle.json`), load(ctx, `${ctx.CFG.DATA}pricing.json`), load(ctx, `${ctx.CFG.DATA}feeds/index.json`), load(ctx, `${ctx.CFG.DATA}auflagen/wochenbericht.json`), load(ctx, `${ctx.CFG.DATA}history/week.json`)]);
   if (ctx.state.scope !== ags) return;
   // Bestand gegen amtliche Obergrenze (E-Scooter, wie der Bericht)
   const cap = ref ? (R.capsCheck(ref, latest?.groups || {}, { ags }) || []).find(c => c.ags === ags) : null;
@@ -60,14 +62,18 @@ export async function renderStadt(el, ctx) {
   let idleN = 0, idleAll = 0; for (const [k, v] of Object.entries(idle?.groups || {})) if (k.startsWith(`${ags}|`)) { idleN += v[5] || 0; idleAll += v[v.length - 1] || 0; }
   const week = Date.now() - 7 * 864e5, open = (alarms?.items || []).filter(x => x.ags === ags && x.at >= week);
   const capLvl = cap ? (cap.status === 'over' ? 'bad' : cap.status === 'near' ? 'warn' : 'ok') : '';
-  putAnswer(el, { id: 'stadt',
+  // C5: Verlauf neben jeder Kennzahl (Bestand und Standzeiten aus week.json, Verfügbarkeit aus dem Jahresbuch)
+  const we = wk?.ags?.[ags], days = wk?.days || [];
+  const curves = [we ? spark(we.n, (v) => ctx.fmt(v), ctx.esc) : '', worst ? spark(availDays(ledger, worst.sources, days), (v) => pct(ctx, v, 1), ctx.esc) : '',
+    we ? spark(days.map((_, i) => (we.a?.[i] ? we.w[i] / we.a[i] : null)), (v) => pct(ctx, v), ctx.esc) : ''];
+  putAnswer(el, { id: 'stadt', note: sinceHtml({ week: wk, alarms, ags, now: Date.now() }, (v) => ctx.fmt(v)), // C7
     // AH-1: ohne E-Scooter kein „0 E-Scooter“
     sentence: t(cap ? 'ans.stadt' : scooters ? 'ans.stadtNoCap' : 'ans.stadtNone', { name: ctx.esc(name), n: `<strong>${ctx.fmt(cap?.total ?? scooters)}</strong>`, limit: cap ? ctx.fmt(cap.limit) : '', alarms: ctx.fmt(open.length) }),
     kpis: [
       { label: t('sd.kCap'), value: cap ? pct(ctx, cap.total / cap.limit) : ctx.fmt(scooters), n: cap ? cap.total : scooters, cmp: cap ? t('sd.kCapCmp', { n: ctx.fmt(cap.total), limit: ctx.fmt(cap.limit) }) : t('sd.noCap'), tone: capLvl },
       { label: t('sd.kAvail'), value: worst ? pct(ctx, worst.avail, 1) : '–', cmp: worst ? t('sd.kAvailCmp', { op: worst.op, target: pct(ctx, AU.AVAIL_TARGET) }) : t('sd.noLedger'), tone: worst ? (worst.level === 'ok' ? 'ok' : worst.level === 'near' ? 'warn' : 'bad') : '' },
       { label: t('sd.kIdle'), value: idleAll ? pct(ctx, idleN / idleAll) : '–', cmp: t('sd.kIdleCmp', { n: ctx.fmt(idleN), all: ctx.fmt(idleAll) }), tone: idleAll && idleN / idleAll > 0.2 ? 'warn' : '' },
-    ],
+    ].map((k, i) => ({ ...k, cmpHtml: curves[i] })),
     how: t('sd.how', { target: pct(ctx, AU.AVAIL_TARGET) }), asOf: stamp(latest?.at) });
   // Für Berichte nutzbar (12.12.2026, S-4): Anteil der Fahrzeuge mit kommerziell nutzbarer Quelle, größter Rest (Lizenz-Assistent in „Quellen“)
   const lv = latest?.municipalities ? vehicleCoverage(latest.sources || [], latest.municipalities, 'kommerziell', { ags }) : null, lr = lv?.byOp.find(x => x.urteil !== 'ok');

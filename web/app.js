@@ -8,6 +8,7 @@ import { autoLive, liveFetch, setPendingLive } from './app-live.js';
 import { FILTERS, M, SRCM, VIEWS, afterPaint, applyUrlParams, bindGlossTips, bindTableCsv, copyLink, currentView, resolveView, shareLabel, dataReady, dirty, markDirty, opsFleet, placeSeg, renderAll, safe, setClient, setView, syncUrl, urlReady, ROLE_START, roleOf, startViewOf, retryView } from './app-router.js';
 import { bindLangSwitch, onLanguage, renderHeader, renderLangHint, renderLangSwitch, renderStamp } from './app-lang.js';
 import { fitMap, initMap, loadWfs, renderMap, renderZonesLayer } from './app-map.js';
+import { bindMapFullscreen } from './mapfull.js';
 import { ENERGY, energyOfOp, renderHistory } from './app-energy.js';
 import { renderSignals, resetSignalData, setSigFilter } from './app-signals.js';
 import { renderEcon, renderUsage, renderUsageChart, setCalibMode } from './app-usage.js';
@@ -376,7 +377,7 @@ export async function init() {
     /** @type {any} */ (window).L?.Map?.addInitHook(function () { const m = this; T().then(x => x.touchGate(m)).catch(() => {}); });
     T().then(x => x.bindTouchTips()).catch(() => {});
   }
-  initMap(); bind(); enhanceUi();
+  bindMapFullscreen(); initMap(); bind(); enhanceUi();
   // Disposition (web/ops.js) wird erst beim ersten Öffnen geladen und dann mit opsCtx() eingerichtet (S3.4)
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); }); // Glossar-Tooltips aus einer Quelle
   // Platzhalter-Kacheln in der späteren Anzahl: die Seite springt nicht, wenn die Zahlen kommen (CLS)

@@ -63,7 +63,7 @@ function wheelGate(map, box) {
   map.scrollWheelZoom.disable();
   let tip = null, tm = 0;
   box.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.metaKey) { map.scrollWheelZoom.enable(); return; }
+    if (e.ctrlKey || e.metaKey || box.classList.contains('mp-fs')) { map.scrollWheelZoom.enable(); return; }
     map.scrollWheelZoom.disable();
     if (!tip) { tip = document.createElement('div'); tip.className = 'mk-wheel'; tip.setAttribute('aria-hidden', 'true'); box.appendChild(tip); }
     tip.textContent = t(MAC ? 'maps.wheelMac' : 'maps.wheel'); tip.classList.add('on');

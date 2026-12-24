@@ -71,6 +71,29 @@ export async function handyChecks(browser, port, fx, fail) {
     else console.log('✓ N-12: „Push einrichten“ nur mit ?push=1, Wert enthält Thema und Strecke');
     await close();
   }
+  { // C5/C7 (24.12.2026): kleine Verlaufskurven an den Kennzahlen und die Zeile „Seit gestern“ in Meine Stadt (history/week.json)
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'stadt' });
+    await page.waitForSelector('#view-stadt .sd-since', { timeout: 30000 }).catch(() => {});
+    const r = await page.evaluate(() => ({ since: document.querySelector('#view-stadt .sd-since')?.textContent || '', sparks: [...document.querySelectorAll('#view-stadt .ans-kpi .sd-spark')].map(e => e.getAttribute('aria-label') || ''),
+      wide: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    if (!/^Seit gestern: /.test(r.since) || !/97 E-Scooter weniger als gestern um diese Zeit/.test(r.since) || r.sparks.length < 2 || !/Verlauf der letzten 3 Tage/.test(r.sparks[0]) || r.wide > 1 || errs.length) fail(`C5/C7: ${JSON.stringify(r)} ${errs.join('; ')}`);
+    else console.log(`✓ C5/C7: ${r.sparks.length} Verlaufskurven und „${r.since}“`);
+    await close();
+  }
+  { // D1 (24.12.2026): jede Karte hat einen Vollbild-Knopf; am Handy füllt die Karte den ganzen Bildschirm, Escape oder der Knopf führt zurück
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true });
+    await page.waitForSelector('#map .mp-full a', { timeout: 30000 }).catch(() => {});
+    const state = () => page.evaluate(() => { const b = document.getElementById('map'), r = b.getBoundingClientRect(), at = document.elementFromPoint(195, innerHeight - 12);
+      return { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), covers: !!at && b.contains(at), drag: b.classList.contains('leaflet-touch-drag'), pressed: b.querySelector('.mp-full a')?.getAttribute('aria-pressed'), label: b.querySelector('.mp-full a')?.getAttribute('aria-label') || '' }; });
+    const before = await state();
+    if (before.pressed === 'false') { await page.locator('#map .mp-full a').dispatchEvent('click'); await page.waitForTimeout(400); }
+    const big = await state();
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    const after = await state();
+    if (before.pressed !== 'false' || big.pressed !== 'true' || big.w !== 390 || big.h !== 844 || big.top !== 0 || !big.covers || before.drag || !big.drag || after.drag || after.h !== before.h || after.pressed !== 'false' || !/Vollbild/.test(before.label) || errs.length) fail(`D1: ${JSON.stringify({ before, big, after })} ${errs.join('; ')}`);
+    else console.log(`✓ D1: Karte im Vollbild (${big.w}×${big.h}), dort mit einem Finger verschiebbar, mit Escape zurück`);
+    await close();
+  }
   { // V-1: Nutzung und Kalibrierung werden nachgeladen und zeichnen
     const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 1440, height: 900 }, hash: 'usage' });
     await page.waitForSelector('#usage-answer .ans-s', { timeout: 30000 }).catch(() => {});

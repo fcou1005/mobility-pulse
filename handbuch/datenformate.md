@@ -10,7 +10,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [status](#status) | 2.0 | `status.json` |
 | [latest](#latest) | 1.6 | `latest.json` |
 | [sources](#sources) | 1.0 | `sources.json` |
-| [history](#history) | 1.0 | `history/index.json`, `history/<Tag>.json` |
+| [history](#history) | 1.1 | `history/index.json`, `history/<Tag>.json` |
 | [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
 | [cells](#cells) | 1.1 | `cells/<Tag>/<Land>.json` |
 | [ops](#ops) | 1.8 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
@@ -86,9 +86,9 @@ Version 1.0 · Schema: [schemas/sources.schema.json](../schemas/sources.schema.j
 
 ## history
 
-history/ – Bestandsverlauf je Tag. index.json listet die Tage; &lt;Tag&gt;.json hat je Gruppe (Gemeinde|Anbieter|Art) Reihen über die Laufzeitpunkte t.
+history/ – Bestandsverlauf je Tag. index.json listet die Tage; &lt;Tag&gt;.json hat je Gruppe (Gemeinde|Anbieter|Art) Reihen über die Laufzeitpunkte t. week.json: Wochenblick je Gemeinde (E-Scooter und Standzeiten über 72 h je Tag, Vergleich mit gestern zur gleichen Uhrzeit).
 
-Version 1.0 · Schema: [schemas/history.schema.json](../schemas/history.schema.json)
+Version 1.1 · Schema: [schemas/history.schema.json](../schemas/history.schema.json)
 
 ### history · index
 
@@ -109,6 +109,15 @@ Version 1.0 · Schema: [schemas/history.schema.json](../schemas/history.schema.j
 | `f` |  | array von `0` / `1` / `null` – je Zeitpunkt 1 = Lauf zählt, 0 = Lauf nach Lücke, null = vor Einführung des Feldes |
 | `fields` | ja | array von string |
 | `series` | ja | object |
+
+### history · week
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR; MAJOR steigt bei unverträglichen Änderungen, MINOR bei neuen Feldern |
+| `at` | ja | integer |
+| `days` | ja | array von string (Muster `^\d{4}-\d{2}-\d{2}$`) |
+| `ags` | ja | object |
 
 ## events
 

@@ -278,6 +278,10 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     Karte oben in Meine Stadt (`web/oepnv-live.js` holt die Live-Datei für beide).
   - Meine Stadt: Hinweis, welche Quellen im Ort gerade fehlen, mit Namen und Grund.
   - Meine Stadt: Kasten „Ladepunkte jetzt“ (22.12.2026, [Ladestationen](laden.md)).
+  - Meine Stadt (24.12.2026): neben jeder Kennzahl eine kleine Verlaufskurve der letzten Tage und eine Zeile „Seit gestern“ (Bestand zur
+    gleichen Uhrzeit, Standzeiten, neue Alarme), aus `history/week.json` (Sammler-Phase `woche`, `lib/pulse-week.js`).
+  - Karten (24.12.2026): Vollbild-Knopf oben rechts auf jeder Karte (`web/mapfull.js`); im Vollbild verschiebt ein Finger die Karte,
+    zurück mit dem Knopf, Escape oder beim Wechsel der Ansicht.
   - Tests: `test/browser-handy.mjs` (`VIEWS=handy`).
 
 ## Sprache

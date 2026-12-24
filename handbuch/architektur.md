@@ -48,6 +48,7 @@ Innerhalb der längsten Phasen misst das Protokoll je Teil: „ÖPNV-Zeiten der 
 | `kalender-wetter`, `verkehr`, `baustellen`, `oepnv` | Umgebung der Prognose |
 | `meine` | Push zu den gemerkten Verbindungen des Betreibers aus den Live-Dateien (nur mit Secret `NTFY_MEINE`, [ÖPNV](oepnv.md)) |
 | `verfolgung`, `abdeckung`, `ereignisse` | Fahrten, Umsetzungen, Zellen, Ströme, Bestand je Land und Gemeinde, Daten nach Gebiet, Umgebung aus OpenStreetMap (`context/`) |
+| `woche` | Wochenblick je Gemeinde für „Meine Stadt“ (E-Scooter je Tag, Standzeiten, Vergleich mit gestern) → `history/week.json` (`lib/pulse-week.js`) |
 | `sport-termine`, `streiks`, `prognose`, `training` | Termine, Streiks, Prognose, Trainingsarchiv; in `sport-termine` einmal je Tag die Wirkung je Veranstaltungsort (`venue-effect.mjs`, `lib/pulse-event-places.js`) |
 | `kalibrierung`, `grenzen` | Kalibrierung, Gemeindegrenzen |
 | `gebiet` | Dateien je Gemeinde für die Disposition (`scripts/gebiet.mjs`): `latest-core.json`, `ops-input/cells`, `ops-input/area`, `ops-input/zones` |
