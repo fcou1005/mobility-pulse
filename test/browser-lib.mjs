@@ -16,8 +16,10 @@ export async function openFixturePage(browser, { port, fx, scope, viewport, lang
   for (const file of missing) await page.route((u) => u.pathname === `/d/${file}`, (route) => route.fulfill({ status: 404, body: '' })); // Datei fehlt (älterer Datenstand)
   for (const [file, fn] of Object.entries(patch || {})) await page.route((u) => u.pathname === `/d/${file}`, async (route) => { const r = await route.fetch(); route.fulfill({ response: r, json: fn(await r.json()) }); });
   const errs = []; let cur = 'start';
-  page.on('pageerror', e => errs.push(`${cur}: ${e.message}`));
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(`${cur}: console ${m.text().slice(0, 200)}`); if (onConsole) onConsole(m.text(), cur); });
+  // WebKit meldet beim Neuladen abgebrochene Abrufe als Fehler (geprüft 24.12.2026: ohne Neuladen keine); Chromium prüft diese Fälle weiter
+  const aborted = browser.browserType().name() === 'webkit' ? /due to access control checks|TypeError: Load failed|Importing a module script failed/ : null;
+  page.on('pageerror', e => { if (!aborted?.test(e.message)) errs.push(`${cur}: ${e.message}`); });
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text()) && !aborted?.test(m.text())) errs.push(`${cur}: console ${m.text().slice(0, 200)}`); if (onConsole) onConsole(m.text(), cur); });
   await page.goto(`http://127.0.0.1:${port}/?data=/d/&scope=${scope}${lang ? `&lang=${lang}` : ''}${query}${hash ? `#${hash}` : ''}`, { waitUntil: 'load', timeout: 60000 });
   return { page, context, errs, setCur: (v) => { cur = v; }, close: () => context.close() };
 }

@@ -28,7 +28,8 @@ export async function handyChecks(browser, port, fx, fail) {
     const { chromium, devices } = require('playwright'); void chromium;
     const ctx = await browser.newContext({ ...devices['iPhone 13'], locale: 'de-DE', timezoneId: 'Europe/Berlin' });
     await ctx.addInitScript(() => { try { if (!sessionStorage.getItem('t')) { sessionStorage.setItem('t', '1'); localStorage.setItem('mp-visits', '2'); localStorage.setItem('mp-first-done', '1'); } } catch { /* */ } });
-    const page = await ctx.newPage(), errs = /** @type {string[]} */ ([]); page.on('pageerror', e => errs.push(e.message));
+    await ctx.route('**/*', (r) => (new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort())); // wie openFixturePage: kein Netz
+    const page = await ctx.newPage(), errs = /** @type {string[]} */ ([]); page.on('pageerror', e => { if (!(browser.browserType().name() === 'webkit' && /access control checks/.test(e.message))) errs.push(e.message); });
     await page.goto(`http://127.0.0.1:${port}/?data=/d/&scope=08111000&pwa=1#live`, { waitUntil: 'load' });
     await page.waitForSelector('#view-live .ans-k', { timeout: 30000 }); await page.waitForTimeout(800);
     const before = await page.evaluate(() => !!document.querySelector('#pwa-card'));
@@ -132,7 +133,8 @@ export async function handyChecks(browser, port, fx, fail) {
     await page.clock.setSystemTime(new Date('2026-12-31T16:00:00+01:00')); await page.locator('#ops-run').dispatchEvent('click');
     await page.waitForSelector('#ops-answer .ops-day', { timeout: 30000 }).catch(() => {});
     const ny = await page.evaluate(() => document.querySelector('#ops-answer .ops-day')?.textContent || '');
-    await page.click('#ops-answer [data-night]').catch(() => {});
+    // die Antwort wird nach dem Plan noch einmal gezeichnet (Kennzahlen kommen nach): trifft der Tipp den alten Knopf, ein zweites Mal
+    for (let i = 0; i < 3; i++) { await page.click('#ops-answer [data-night]', { timeout: 10000 }).catch(() => {}); if (await page.waitForFunction(() => /** @type {HTMLInputElement|null} */ (document.querySelector('#ops-shift-from'))?.value === '00:00', null, { timeout: 2000 }).then(() => true, () => false)) break; }
     const night = await page.evaluate(() => [/** @type {HTMLInputElement} */ (document.querySelector('#ops-shift-from'))?.value, /** @type {HTMLInputElement} */ (document.querySelector('#ops-shift-to'))?.value]);
     if (!/Silvester/.test(ny) || night.join() !== '00:00,04:00' || errs.length) fail(`M1: Silvester „${ny}“, Nachtschicht ${night} ${errs.join('; ')}`); else console.log(`✓ M1: „${ny.slice(0, 80)}…“, Nachtschicht 00:00–04:00`);
     await close();
