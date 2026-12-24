@@ -82,13 +82,13 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
 {
   const http = await import('node:http'), { mkdtemp, readFile, writeFile, mkdir, rm } = await import('node:fs/promises'), os = await import('node:os'), path = await import('node:path');
   const { gzipSync, gunzipSync } = await import('node:zlib');
-  let n429 = 1, hits = 0, full = true; const asked = /** @type {string[]} */ ([]);
+  let n429 = 1, hits = 0, full = true; const asked = /** @type {string[]} */ ([]), limits = /** @type {number[]} */ ([]);
   const L = [at('081110000000', 'S1', [1, 2, 3, 4, 5].map(i => ({ uid: i, original_uid: `o${i}`, evse_id: `DE*A*${i}`, ...ac }))), at('081110000000', 'S2', [{ uid: 6, original_uid: 'o6', evse_id: 'DE*A*6', ...hpc }])];
   const status = dx([['S1', 'o1', 'charging'], ['S1', 'o2', 'charging'], ['S1', 'o3', 'available'], ['S1', 'o4', 'available'], ['S1', 'o5', 'available'], ['S2', 'o6', 'outOfOrder']]);
   const srv = http.createServer((req, res) => {
     hits++; const u = new URL(req.url, 'http://x'), off = +(u.searchParams.get('offset') || 0); asked.push(u.pathname);
     if (u.pathname.endsWith('/sources')) { if (n429-- > 0) { res.writeHead(429); res.end('{}'); return; } res.end(JSON.stringify({ items: [{ uid: 'datex2_x', name: 'X', realtime_status: 'ACTIVE', attribution_license: 'cc-by/4.0', attribution_contributor: 'X AG' }, { uid: 'y', name: 'Y', realtime_status: 'ACTIVE', attribution_license: null }] })); return; }
-    if (u.pathname.endsWith('/locations')) { const items = L.slice(off, off + 1); res.end(JSON.stringify({ items, total_count: L.length, next_path: off + 1 < L.length ? 'x' : null })); return; }
+    if (u.pathname.endsWith('/locations')) { limits.push(+(u.searchParams.get('limit') || 0)); const items = L.slice(off, off + 1); res.end(JSON.stringify({ items, total_count: L.length, next_path: off + 1 < L.length ? 'x' : null })); return; }
     if (u.pathname === '/datex/v3.5/json/realtime' && u.searchParams.get('source_uids') === 'datex2_x') { res.end(JSON.stringify(full ? status : dx([['S1', 'o1', 'charging']]))); return; }
     res.writeHead(404); res.end('{}');
   });
@@ -104,6 +104,8 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
   const out = JSON.parse(await readFile(path.join(DATA, 'laden/lage.json'), 'utf8'));
   const stm = JSON.parse(gunzipSync(await readFile(path.join(DATA, 'laden/stamm.json.gz'))).toString('utf8'));
   assert(stm.v === 2 && asked.filter(p => p.endsWith('/locations')).length === 2, `Phase: alter Stamm wird vollständig neu eingelesen (${logs.join(' | ')})`);
+  // 24.12.2026: Seiten zu 1000 brauchten in Actions rund 70 s je Seite und liefen in die Drosselung; wenige große Seiten statt vieler kleiner
+  assert(limits.length === 2 && limits.every(n => n >= 5000), `Phase: Stamm in großen Seiten (${limits.join()})`);
   assert(out.schemaVersion === '1.0' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
   assert(out.g['08111000'].ac.join() === '5,2,0,0' && out.g['08111000'].hpc.join() === '1,0,1,0', `Phase: Lage je Klasse (${JSON.stringify(out.g)})`);
   assert(asked.filter(p => p.endsWith('/realtime')).length === 1 && !asked.some(p => p.endsWith('/evses')), 'Phase: ein Status-Abruf, kein Blättern');

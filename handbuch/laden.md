@@ -48,8 +48,9 @@ Wochenstunde. Strecken aus OpenStreetMap wie im Geo-Lauf.
 Gebaut am 22.12.2026:
 
 - Sammler-Phase `laden` (`scripts/collect/32-laden.mjs`, Rechenkern `lib/pulse-laden.js`, Test `test/laden.test.mjs`): einmal je
-  Stunde, nur Deutschland. Solange der Stamm aufgebaut wird, nutzt ein Lauf bis zu 4 Minuten nur dafür (rund 20 Seiten, nach etwa
-  drei Stunden vollständig); danach täglich nur Änderungen (höchstens 60 s). Die Lage braucht rund 30 s.
+  Stunde, nur Deutschland. Solange der Stamm aufgebaut wird, nutzt ein Lauf bis zu 4 Minuten nur dafür und veröffentlicht keine
+  neue Lage; danach täglich nur Änderungen (höchstens 60 s). Die Lage braucht rund 30 s. Gelesen wird in Seiten zu 5.000 Standorten
+  (seit 24.12.2026; mit Seiten zu 1.000 schaffte ein Lauf in Actions nur 4 Seiten, also 4.000 Standorte).
 - Am 24.12.2026 auf den Sammelabruf umgestellt: Das Blättern durch `/v1/evses` (23 Seiten) scheiterte regelmäßig an der Drosselung,
   die Zahlen blieben stundenlang alt. Ein eigener Workflow (früher LD-9) ist damit nicht nötig.
 - Die Seite zeigt eine Lage nur, wenn sie höchstens 6 Stunden alt ist.

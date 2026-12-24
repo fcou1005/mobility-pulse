@@ -62,7 +62,7 @@ export async function run(ctx) {
       if (q.done) { q.since = new Date(q.full).toISOString().slice(0, 19) + 'Z'; q.offset = 0; q.done = false; q.full = null; }
       if (q.offset === 0 && !q.started) q.started = now;
       while (Date.now() - t0 < stammMs) {
-        const page = await get(`locations?source_uid=${encodeURIComponent(s.uid)}&limit=${LD.LADEN.page}&offset=${q.offset}${q.since ? `&modified_since=${q.since}` : ''}`);
+        const page = await get(`locations?source_uid=${encodeURIComponent(s.uid)}&limit=${LD.LADEN.page}&offset=${q.offset}${q.since ? `&modified_since=${q.since}` : ''}`, 120000);
         if (!page) break;
         Object.assign(st, LD.addLocations(st, page.items || []));
         q.offset += (page.items || []).length;
