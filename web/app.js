@@ -1,4 +1,5 @@
 
+import { bindSave } from './app-save.js';
 import * as C from './pulse-core.js';
 import { t, lang, setLang, onLang, applyStatic, landName } from './i18n.js';
 import { $, $$, CFG, DEMO, DIRS, QS, STATUS, TYPE, esc, fmt, gl, isClient, state } from './app-core.js';
@@ -283,7 +284,7 @@ export function enhanceUi() {
   const placeTools = () => {
     const mob = mq.matches, side = $('#side-tools'), menu = $('#tools-m-body');
     if (!side || !menu) return;
-    for (const id of ['stand-pill', 'btn-share', 'btn-client', 'lang-switch', 'btn-theme', 'start-pick']) { const el = $(`#${id}`); if (el) (mob ? menu : side).appendChild(el); }
+    for (const id of ['stand-pill', 'btn-share', 'btn-client', 'lang-switch', 'btn-theme', 'start-pick', 'save-pick', 'btn-news']) { const el = $(`#${id}`); if (el) (mob ? menu : side).appendChild(el); }
     // Telefon: „Live abrufen“ und „⋯“ sitzen neben der Marke (spart die eigene Zeile unter den Segmenten), am Desktop wieder in der Kopfleiste
     const brand = $('aside .brand'), live = $('#btn-live'), tm = $('#tools-m'), stand = $('.stand');
     if (brand && live && tm && stand) { if (mob) brand.after(live, tm); else stand.append(live, tm); }
@@ -377,7 +378,7 @@ export async function init() {
     /** @type {any} */ (window).L?.Map?.addInitHook(function () { const m = this; T().then(x => x.touchGate(m)).catch(() => {}); });
     T().then(x => x.bindTouchTips()).catch(() => {});
   }
-  bindMapFullscreen(); initMap(); bind(); enhanceUi();
+  bindMapFullscreen(); bindSave(); initMap(); bind(); enhanceUi();
   // Disposition (web/ops.js) wird erst beim ersten Öffnen geladen und dann mit opsCtx() eingerichtet (S3.4)
   $$('abbr[data-gloss]').forEach(a => { a.title = gl(a.dataset.gloss); }); // Glossar-Tooltips aus einer Quelle
   // Platzhalter-Kacheln in der späteren Anzahl: die Seite springt nicht, wenn die Zahlen kommen (CLS)

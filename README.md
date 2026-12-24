@@ -20,6 +20,7 @@ Prognose, Disposition und Datenqualität für jede Gemeinde. Seit 28.11.2026 das
 | [Quellen](handbuch/quellen.md) und [Regeln](handbuch/regeln.md) | woher die Daten kommen und wie gezählt wird |
 | [Kennzahlen](handbuch/kennzahlen.md), [Disposition](handbuch/disposition.md), [Prognose](handbuch/prognose.md) | Methoden der Ansichten |
 | [Dashboard](handbuch/dashboard.md) | Bedienung, Ansichten, Sprache |
+| [Am Handy](handbuch/handy.md) | Installieren, Bedienen, offline, Push |
 | [Betrieb](handbuch/betrieb.md) | Workflows, Sammler-Kette, lokal arbeiten, Tests |
 | [Laptop-Schritte](handbuch/laptop.md) | was nur im Browser unter `fcou1005` geht, Schritt für Schritt (`node scripts/laptop-check.mjs`) |
 | [Entscheidungen](handbuch/entscheidungen.md) | warum etwas so gebaut ist |

@@ -119,7 +119,7 @@ export async function renderHistory() {
   const day = state.histDay || idx.days[idx.days.length - 1];
   setChips($('#hist-days'), 'data-day', idx.days.slice(-7).map(d => `<button class="chip ${d === day ? 'on' : ''}" aria-pressed="${d === day}" data-day="${esc(d)}">${esc(d.slice(8))}.${esc(d.slice(5, 7))}.</button>`).join(''));
   const h = await loadHistory(day);
-  if (!h) { box.innerHTML = `<div class="empty">${t('app.historyNotLoadableChoose', { failedText: esc(failedText(`history/${day}.json`)) })}</div>`; return; }
+  if (!h) { box.innerHTML = `<div class="empty">${t('app.historyNotLoadableChoose', { failedText: esc(failedText(`history/${day}.json`)) })} <button type="button" class="chip" data-empty="reload">${t('ops.oldReload')}</button></div>`; return; }
   const byOp = new Map();
   for (const [k, ser] of Object.entries(h.series)) {
     const [ags, op, ty] = k.split('|');
@@ -172,7 +172,7 @@ export const seriesSummary = (series, f = (v) => fmt(v)) => series.map(s => { co
 export function lineChart(tq, series, W = 900) {
   const H = W < 520 ? 200 : 260, P = { l: 48, r: 12, t: 12, b: 26 };
   const vals = series.flatMap(s => s.values).filter(x => x != null);
-  if (!vals.length) return `<div class="empty">${t('app.noPointsForThisFilterSet')}</div>`;
+  if (!vals.length) return `<div class="empty">${t('app.noPointsForThisFilterSet')} <button type="button" class="chip" data-empty="reset-filters">${t('app.resetFilters')}</button></div>`;
   const nt = niceTicks(Math.max(...vals) * 1.04 || 1), max = nt.top, min = 0;
   // Zeitachse statt Punktindex: Pausen über 45 Min. bleiben sichtbar (grau) und die Linie wird dort unterbrochen
   const t0 = tq[0], t1 = Math.max(tq[tq.length - 1], t0 + 3600e3), GAP = 45 * 60e3;

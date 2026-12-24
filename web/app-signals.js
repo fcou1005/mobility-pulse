@@ -164,7 +164,7 @@ export function renderSignals() {
   const counts = {}; for (const s of all) counts[s.cat] = (counts[s.cat] || 0) + 1;
   setChips($('#sig-filter'), 'data-cat', Object.entries(CATS).map(([k, l]) => `<button class="chip ${sigFilter === k ? 'on' : ''}" aria-pressed="${sigFilter === k}" data-cat="${k}">${l} <span class="mono">${k === 'all' ? all.length : counts[k] || 0}</span></button>`).join(''));
   const list = (sigFilter === 'all' ? all : all.filter(s => s.cat === sigFilter)).slice(0, 60);
-  $('#sig-cards').innerHTML = list.length ? list.map(s => sigCard(s)).join('') : `<div class="empty" style="grid-column:1/-1">${t('app.noSignalsInSelectedFilter', { v0: sigFilter !== 'all' ? t('app.chooseCategoryAll') : t('app.nothingNotableInAreaRightNow') })}</div>`;
+  $('#sig-cards').innerHTML = list.length ? list.map(s => sigCard(s)).join('') : `<div class="empty" style="grid-column:1/-1">${t('app.noSignalsInSelectedFilter', { v0: sigFilter !== 'all' ? t('app.chooseCategoryAll') : t('app.nothingNotableInAreaRightNow') })}${sigFilter !== 'all' ? ` <button type="button" class="chip" data-empty="all-signals">${t('app.showAllSignals')}</button>` : ''}</div>`;
   renderStability();
 }
 export async function renderStability() {

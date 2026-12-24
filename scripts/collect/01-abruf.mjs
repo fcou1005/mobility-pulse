@@ -6,13 +6,16 @@ import path from 'node:path';
 import * as C from '../../lib/pulse-core.js';
 import * as CBQ from '../../lib/pulse-cb-quota.js';
 import { gzipSync, gunzipSync } from 'node:zlib';
+import { liste, sichtbareQuellen } from '../../lib/pulse-anzeige.js';
 
 export async function run(ctx) {
   const { TRACK_DIR, catalog, expandSource, fetchJson, log, now, pool, prevSources, setupMobidrom } = ctx;
   // ---------- Abruf ----------
-  const active = catalog.sources.filter(s => !s.disabled);
+  // Anbieter-Schalter (24.12.2026, lib/pulse-anzeige.js): ausgeblendete Anbieter gar nicht erst abrufen
+  const hide = liste(process.env.AUSBLENDEN), active = sichtbareQuellen(catalog.sources.filter(s => !s.disabled), hide);
   await setupMobidrom(active);
-  const expanded = (await pool(active, expandSource, 6)).flat();
+  const expanded = sichtbareQuellen((await pool(active, expandSource, 6)).flat(), hide);
+  if (hide.length) log(`Ausgeblendet: ${hide.join(', ')}`);
   log(`Quellen: ${active.length} → ${expanded.length} Systeme`);
   // CityBikes-Kopien (Status duplicate im vorigen Lauf) nur alle CB_RECHECK_MS neu abrufen: api.citybik.es antwortet ab etwa 50 Abrufen je Lauf
   // mit 429 (07.11.2026: 17 von 68 Netzen), darunter Netze ohne andere Quelle; Kopien zählen ohnehin nicht. Status und Verweis bleiben aus dem vorigen Lauf,

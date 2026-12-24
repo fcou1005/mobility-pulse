@@ -1,4 +1,5 @@
 // Mobility Pulse — Disposition (Ansicht) – Zustand, Steuerung und Daten laden (aus ops.js geschnitten; ops.js bleibt die Fassade für alle Importe).
+import { tileSaving } from './app-save.js';
 import * as O from './pulse-ops.js';
 import { cellsExpand, boxInside } from './pulse-split.js';
 import { parseJsonSafe } from './pulse-core.js';
@@ -155,7 +156,7 @@ export function ensureMap() {
   if (S.map) { setTimeout(() => S.map.invalidateSize(), 50); return; }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   S.map = L.map('ops-map', { preferCanvas: true, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still }).setView([51.1, 10.4], 6);
-  S.tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: t('ops.openstreetmapContributors') }).addTo(S.map);
+  S.tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, ...tileSaving(), attribution: t('ops.openstreetmapContributors') }).addTo(S.map);
   // Eigener Canvas je Ebene: Routen neu zeichnen zeichnet nicht die (bis > 5.000) Fahrzeugpunkte und Zellen mit
   for (const k of ['demand', 'fleet', 'runs']) S.canvas[k] = L.canvas({ padding: 0.5 });
   for (const k of ['demand', 'official', 'fleet', 'spots', 'groups', 'collect', ...RUN_KINDS, 'depot']) S.layers[k] = L.featureGroup().addTo(S.map);

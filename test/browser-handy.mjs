@@ -145,3 +145,44 @@ export async function handyChecks(browser, port, fx, fail) {
     await close();
   }
 }
+
+/** Runde 8 (24.12.2026): „Was ist neu“ (I4), Datensparen (K2), Begriffe antippen (J4), leere Zustände mit nächstem Schritt (B12) */
+export async function handyChecks2(browser, port, fx, fail) {
+  {
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true });
+    await page.waitForSelector('#view-live .ans-k', { timeout: 30000 });
+    await page.locator('#btn-news').dispatchEvent('click');
+    await page.waitForSelector('#news-dlg[open] li', { timeout: 15000 }).catch(() => {});
+    const r = await page.evaluate(() => ({ n: document.querySelectorAll('#news-dlg li').length, t: document.querySelector('#news-dlg h2')?.textContent || '', w: document.querySelector('#news-dlg')?.getBoundingClientRect().width || 0 }));
+    await page.keyboard.press('Escape');
+    if (r.n < 5 || !/Was ist neu/.test(r.t) || r.w > 390) fail(`I4: Was ist neu ${JSON.stringify(r)}`); else console.log(`✓ I4: „Was ist neu“ mit ${r.n} Punkten`);
+    // K2: Datensparen merkt sich die Wahl und unterbindet den automatischen Live-Abruf
+    await page.locator('#chk-save').dispatchEvent('click');
+    const k = await page.evaluate(() => ({ on: localStorage.getItem('mp-save'), checked: /** @type {HTMLInputElement} */ (document.querySelector('#chk-save')).checked }));
+    await page.goto(`http://127.0.0.1:${port}/?data=/d/&scope=08111000#live`, { waitUntil: 'load' }); await page.waitForSelector('#view-live .ans-k', { timeout: 30000 }); await page.waitForTimeout(1500);
+    const live = await page.evaluate(() => ({ prog: !!document.querySelector('#live-prog'), note: document.querySelector('#mp-toast')?.textContent || '', checked: /** @type {HTMLInputElement} */ (document.querySelector('#chk-save')).checked }));
+    if (k.on !== '1' || !k.checked || live.prog || !live.checked || !/Datensparen/.test(live.note) || errs.length) fail(`K2: ${JSON.stringify({ k, live })} ${errs.join('; ')}`); else console.log(`✓ K2: Datensparen – ${live.note}`);
+    await close();
+  }
+  { // J4: Begriff in einem sortierbaren Spaltenkopf antippen
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'vergleich' });
+    await page.waitForSelector('th abbr.gl-q', { timeout: 30000 }).catch(() => {});
+    const n = await page.locator('th abbr.gl-q').count();
+    if (n) await page.locator('th abbr.gl-q').first().dispatchEvent('click');
+    const txt = await page.evaluate(() => document.querySelector('#gloss-pop')?.textContent || '');
+    if (!n || txt.length < 20 || errs.length) fail(`J4: ${n} Fragezeichen, Erklärung „${txt}“ ${errs.join('; ')}`); else console.log(`✓ J4: ${n} Fragezeichen in sortierbaren Köpfen („${txt.slice(0, 50)}…“)`);
+    await close();
+  }
+  { // B12: leerer Zustand mit nächstem Schritt (Signale ohne Treffer im Filter)
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'signals' });
+    await page.waitForSelector('#sig-filter button', { timeout: 30000 }).catch(() => {});
+    const zero = await page.evaluate(() => { const b = [...document.querySelectorAll('#sig-filter button')].find(x => x.querySelector('.mono')?.textContent === '0'); if (b) /** @type {HTMLElement} */ (b).click(); return !!b; });
+    await page.waitForTimeout(400);
+    const has = await page.evaluate(() => !!document.querySelector('#sig-cards [data-empty]'));
+    if (has) await page.locator('#sig-cards [data-empty]').dispatchEvent('click');
+    await page.waitForTimeout(400);
+    const after = await page.evaluate(() => ({ on: document.querySelector('#sig-filter button.on')?.getAttribute('data-cat'), cards: document.querySelectorAll('#sig-cards .card').length }));
+    if (zero && (!has || after.on !== 'all' || !after.cards) || errs.length) fail(`B12: ${JSON.stringify({ zero, has, after })} ${errs.join('; ')}`); else console.log(zero ? `✓ B12: leerer Filter führt mit einem Tipp zurück (${after.cards} Signale)` : '✓ B12: kein leerer Filter im Fixture (nicht geprüft)');
+    await close();
+  }
+}

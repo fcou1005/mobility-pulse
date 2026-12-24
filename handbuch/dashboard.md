@@ -287,6 +287,9 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Disposition (24.12.2026): an Feiertagen kommt die Nachfrage aus Samstagen, Sonn- und Feiertagen der Messbasis, an Silvester gibt es
     eine Nachtschicht per Knopf; ist der Stand älter als eine Stunde, steht eine Warnung dabei (`web/ops-day.js`). „Tour teilen“ öffnet das
     Teilen-Blatt, der Kalender-Export erinnert 15 Minuten vorher.
+  - Menü ⋯ (24.12.2026): „Was ist neu“ (`web/news-view.js`) und „Datensparen“ (`web/app-save.js`: kein automatischer Live-Abruf,
+    weniger Kartenkacheln). Am Handy zeigt ein Fragezeichen in sortierbaren Spaltenköpfen die Erklärung; leere Zustände haben einen Knopf
+    für den nächsten Schritt. Anleitung: [Am Handy](handy.md).
   - Tests: `test/browser-handy.mjs` (`VIEWS=handy`).
 
 ## Sprache

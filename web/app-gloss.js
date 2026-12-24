@@ -43,7 +43,14 @@ export function glossHeads(/** @type {HTMLElement|null} */ view) {
   for (const th of heads) th.dataset.gl = '';
   ensureI18n(['gl']).then(() => { const m = index(view.id.replace(/^view-/, '')); for (const th of heads) if (th.isConnected) mark(th, m); }).catch(() => {});
 }
+// J4 (24.12.2026): am Handy gibt es kein Darüberfahren – ein Fragezeichen neben dem Sortierknopf zeigt die Erklärung (nur bei Finger-Bedienung)
+function helpMark(/** @type {HTMLElement} */ th, /** @type {string} */ def) {
+  if (th.querySelector('abbr.gl-q')) return;
+  const ab = document.createElement('abbr'); ab.className = 'gl-q'; ab.title = def; ab.textContent = '?'; ab.setAttribute('aria-label', def);
+  th.append(ab);
+}
 function mark(/** @type {HTMLElement} */ th, /** @type {Map<string, { id: string, def: string }>} */ m) {
+  const b = th.querySelector('button.rp-sort[title]'); if (b) { helpMark(th, b.getAttribute('title') || ''); return; } // Spalte bringt die Erklärung selbst mit
   if (th.title || th.querySelector('abbr,[title]')) return; // schon erklärt
   const w = document.createTreeWalker(th, NodeFilter.SHOW_TEXT);
   for (let n = /** @type {Text|null} */ (w.nextNode()); n; n = /** @type {Text|null} */ (w.nextNode())) {
@@ -52,7 +59,7 @@ function mark(/** @type {HTMLElement} */ th, /** @type {Map<string, { id: string
     if (!hit) continue;
     const e = /** @type {{ id: string, def: string }} */ (m.get(hit));
     const ia = n.parentElement?.closest(SKIP);
-    if (ia && ia !== th && th.contains(ia)) { th.title = e.def; return; } // sortierbarer Kopf: Erklärung am Kopf, der Knopf bleibt Knopf
+    if (ia && ia !== th && th.contains(ia)) { th.title = e.def; helpMark(th, e.def); return; } // sortierbarer Kopf: Erklärung am Kopf, der Knopf bleibt Knopf
     const at = v.indexOf(hit), ab = document.createElement('abbr');
     ab.title = e.def; ab.dataset.gl = e.id; ab.textContent = hit;
     n.replaceWith(...[v.slice(0, at), ab, v.slice(at + hit.length)].filter(x => x !== ''));

@@ -1,4 +1,6 @@
 // Dashboard: Live-Abruf der Feeds im Browser (S3.9: aus web/app.js geschnitten, Einstieg bleibt web/app.js).
+import { saveData, tellSaving } from './app-save.js';
+import { sichtbareQuellen } from './pulse-anzeige.js';
 import * as C from './pulse-core.js';
 import { t } from './i18n.js';
 import { $, CFG, DEMO, STATUS, cl, esc, fmt, state } from './app-core.js';
@@ -19,14 +21,15 @@ export const snapshotOf = (r, auth = false) => (r && (auth || r.auth || r.cors !
   ? getJson(CFG.DATA + `snapshot/${r.id.replace(/[^\w.-]+/g, '_')}.json`) : Promise.resolve({ ok: false, status: 0, json: null }));
 export function autoLive() {
   if (DEMO || !state.latest || state.scope === 'DE') return;
+  if (saveData()) { pendingLive = false; tellSaving(); return; } // K2: nur noch per Knopf
   if (currentView === 'live') { pendingLive = false; liveFetch(); } else pendingLive = true;
 }
 export async function liveFetch() {
   if (DEMO) return; // Demo-Stand bleibt eingefroren
   if (navigator.onLine === false) return; // AG-1: ohne Netz kein Live-Abruf (auch nicht automatisch beim Öffnen eines Links mit Gebiet)
   if (state.latest?.lite && !(await ensureFullLatest())) return; // Live-Abgleich braucht die vollen Quellen (S3.8 Rest)
-  const cat = state.catalog?.sources || [];
-  const recs = sourcesForScope();
+  const cat = sichtbareQuellen(state.catalog?.sources || []);
+  const recs = sichtbareQuellen(sourcesForScope());
   const idSet = new Set(recs.map(r => r.id));
   // Katalogquellen für den Scope; ohne Sammler-Stand: alles (mit Fortschritt)
   let targets = cat.filter(s => !s.disabled && (state.scope === 'DE' && !state.latest ? true : idSet.has(s.id) || idSet.has(`${s.id}`) || recs.some(r => r.parent === s.id)));
