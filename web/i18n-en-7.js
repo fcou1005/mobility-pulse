@@ -390,6 +390,7 @@ export default {
   "ld.broken": "{n} out of order",
   "ld.unknown": "{n} without status",
   "ld.progNote": "Below: expected occupancy for the next hours (typical week plus the current deviation).",
+  "ld.hit": "So far the 1-hour forecast was off by {a} percentage points on average (“same as now”: {b}).",
   "ld.progLater": "A forecast follows after about two weeks of history (so far {n} measurements per hour of the week).",
   "ld.how": "Occupancy = in use ÷ charge points in service, from {min} charge points per class.",
   "ld.growing": "The inventory is still being built ({a} of {b} sources complete).",

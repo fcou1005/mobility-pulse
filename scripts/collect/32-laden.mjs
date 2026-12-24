@@ -87,17 +87,21 @@ export async function run(ctx) {
     const size = Object.entries(T).map(([a, g]) => /** @type {[string, number]} */ ([a, Object.values(g).reduce((x, r) => x + r[0], 0)]));
     const big = new Set(size.sort((a, b) => b[1] - a[1]).slice(0, PROG_TOP).map(([a]) => a));
     for (const a of Object.keys(pr?.g || {})) big.add(a);
-    pr = LD.updateProfile(pr, Object.fromEntries(Object.entries(T).filter(([a]) => big.has(a))), now, ZONE);
-    await writeFile(prFile, gzipSync(JSON.stringify(pr)));
+    const held = pr?.check; pr = { ...LD.updateProfile(pr, Object.fromEntries(Object.entries(T).filter(([a]) => big.has(a))), now, ZONE), check: held };
     /** @type {Record<string, Record<string, Array<number|null>>>} */
     const prog = {};
     for (const a of big) for (const cls of LD.LADEN.classes) {
       const F = LD.forecast(pr, a, cls, now, ZONE, LD.rate(T[a]?.[cls]), PROG_H); if (!F.some(f => f.rate != null)) continue;
       (prog[a] ||= {})[cls] = F.map(f => f.rate);
     }
+    // LD-3 (24.12.2026): Vorhersagen für +1 und +6 Std. merken und erreichte Stunden vergleichen (nur die größten Gemeinden)
+    const top = new Set(size.slice(0, LD.CHECK.top).map(([a]) => a));
+    const check = LD.checkForecast(pr.check, T, Object.fromEntries(Object.entries(prog).filter(([a]) => top.has(a))), now);
+    pr.check = check; await writeFile(prFile, gzipSync(JSON.stringify(pr)));
+    const treffer = LD.checkScore(check);
     let weeks = 0; for (const g of Object.values(pr.g || {})) for (const arr of Object.values(/** @type {any} */ (g))) for (const c of arr) if (c && c[1] > weeks) weeks = c[1];
     const out = SV.withSchema('laden', { at: now, tz: ZONE, quellen: sources.map(s => ({ uid: s.uid, name: s.name, lizenz: s.license, von: s.by })),
-      stamm: { ladepunkte: Object.keys(st.evse).length, quellenFertig: done, quellen: sources.length }, sum: LD.summary(T), g: T, prog, profilWochen: weeks });
+      stamm: { ladepunkte: Object.keys(st.evse).length, quellenFertig: done, quellen: sources.length }, sum: LD.summary(T), g: T, prog, profilWochen: weeks, ...(Object.keys(treffer).length ? { treffer } : {}) });
     await writeFile(outFile, JSON.stringify(out));
     log(`Laden: ${out.stamm.ladepunkte} Ladepunkte im Stamm (${done}/${sources.length} Quellen fertig), ${matched} zugeordnet (${total} Einträge), ${Object.keys(prog).length} Gemeinden mit Prognose, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   } catch (e) { log('Laden: Fehler', /** @type {Error} */ (e).message); }

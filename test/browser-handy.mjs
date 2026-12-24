@@ -42,11 +42,12 @@ export async function handyChecks(browser, port, fx, fail) {
     await ctx.close();
   }
   { // Ladepunkte in Meine Stadt (22.12.2026): Kasten mit drei Klassen, Prognose-Zeile für Stuttgart (laden/lage.json im Fixture)
-    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'stadt' });
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'stadt',
+      patch: { 'laden/lage.json': (j) => ({ ...j, schemaVersion: '1.1', treffer: { 1: { n: 240, mae: 0.04, naiv: 0.062 } } }) } });
     await page.waitForSelector('#sd-laden:not([hidden]) .ld-list li', { timeout: 30000 }).catch(() => {});
     const r = await page.evaluate(() => ({ rows: [...document.querySelectorAll('#sd-laden .ld-list li .ld-k')].map(e => e.textContent), prog: document.querySelectorAll('#sd-laden .ld-prog span').length,
-      txt: document.querySelector('#sd-laden .ld-list li')?.textContent || '', src: document.querySelector('#sd-laden p:last-child')?.textContent || '' }));
-    if (r.rows.length !== 3 || !/Schnellladen/.test(r.rows[0]) || r.prog < 6 || !/7 von 118 belegt/.test(r.txt) || !/EnBW AG/.test(r.src) || errs.length) fail(`Laden: Kasten in Meine Stadt ${JSON.stringify(r)} ${errs.join('; ')}`);
+      txt: document.querySelector('#sd-laden .ld-list li')?.textContent || '', src: document.querySelector('#sd-laden p:last-child')?.textContent || '', note: document.querySelector('#sd-laden')?.textContent || '' }));
+    if (r.rows.length !== 3 || !/Schnellladen/.test(r.rows[0]) || r.prog < 6 || !/7 von 118 belegt/.test(r.txt) || !/EnBW AG/.test(r.src) || !/im Mittel 4 Prozentpunkte daneben \(„wie jetzt“: 6\)/.test(r.note) || errs.length) fail(`Laden: Kasten in Meine Stadt ${JSON.stringify(r)} ${errs.join('; ')}`);
     else console.log(`✓ Laden: Ladepunkte jetzt in Meine Stadt (${r.rows.length} Klassen, Prognose ${r.prog} Stunden)`);
     await close();
   }

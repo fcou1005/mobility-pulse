@@ -25,7 +25,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
-| [laden](#laden) | 1.0 | `laden/lage.json` |
+| [laden](#laden) | 1.1 | `laden/lage.json` |
 
 ## status
 
@@ -1033,7 +1033,7 @@ Version 1.4 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 
 Ladepunkte – Belegung je Gemeinde (22.12.2026). laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).
 
-Version 1.0 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
+Version 1.1 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 
 ### laden · lage
 
@@ -1047,4 +1047,5 @@ Version 1.0 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 | `sum` | ja |  – Summen über alle Gemeinden |
 | `g` | ja | object – je Gemeinde (AGS) und Klasse |
 | `prog` | ja | object – Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn) |
+| `treffer` |  | object – LD-3 (ab 1.1): Treffer der Prognose je Horizont in Stunden ("1", "6"), erst ab 100 Vergleichen: n Vergleiche, mae mittlerer Abstand der Quote, naiv derselbe Abstand bei „wie jetzt“ |
 | `profilWochen` | ja | integer – höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf) |

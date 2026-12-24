@@ -28,9 +28,11 @@ export async function ladenPanel(ctx, box, ags) {
   const hasProg = Object.values(L.prog?.[ags] || {}).some((/** @type {any} */ P) => P?.some((/** @type {number|null} */ x) => x != null));
   const by = [...new Set((L.quellen || []).filter((/** @type {any} */ q) => q.lizenz === 'cc-by/4.0').map((/** @type {any} */ q) => q.von || q.name).filter(Boolean))].map(x => ctx.esc(x)).join(', ');
   const growing = L.stamm && L.stamm.quellenFertig < L.stamm.quellen ? ` ${t('ld.growing', { a: f(L.stamm.quellenFertig), b: f(L.stamm.quellen) })}` : '';
+  // LD-3: wie weit die Prognose bisher daneben lag (deutschlandweit, ab 100 Vergleichen), daneben „wie jetzt“
+  const hit = L.treffer?.['1'], hitTxt = hasProg && hit ? ` ${t('ld.hit', { a: f(Math.round(hit.mae * 100)), b: f(Math.round(hit.naiv * 100)) })}` : '';
   box.innerHTML = `<div class="panel-head"><div><h2>${t('ld.title')}</h2><div class="sub">${t('ld.sub', { time: hh(L.at) })}</div></div></div>
     <ul class="ld-list">${rows}</ul>
-    <p class="muted small">${hasProg ? t('ld.progNote') : t('ld.progLater', { n: f(L.profilWochen || 0) })} ${t('ld.how', { min: LADEN.minPoints })}${growing}</p>
+    <p class="muted small">${hasProg ? t('ld.progNote') : t('ld.progLater', { n: f(L.profilWochen || 0) })}${hitTxt} ${t('ld.how', { min: LADEN.minPoints })}${growing}</p>
     <p class="muted small">${t('ld.source')}${by ? ` ${t('ld.by', { by })}` : ''}</p>`;
   box.hidden = false;
 }

@@ -54,10 +54,13 @@ Gebaut am 22.12.2026:
 - Am 24.12.2026 auf den Sammelabruf umgestellt: Das Blättern durch `/v1/evses` (23 Seiten) scheiterte regelmäßig an der Drosselung,
   die Zahlen blieben stundenlang alt. Ein eigener Workflow (früher LD-9) ist damit nicht nötig.
 - Die Seite zeigt eine Lage nur, wenn sie höchstens 6 Stunden alt ist.
-- Dateien im Branch `data`: `laden/lage.json` (Datenvertrag `laden` 1.0, siehe [Datenformate](datenformate.md#laden)),
+- Dateien im Branch `data`: `laden/lage.json` (Datenvertrag `laden` 1.1, siehe [Datenformate](datenformate.md#laden)),
   `laden/stamm.json.gz` und `laden/profil.json.gz` (Zwischenstände).
 - Profil je Wochenstunde für die 400 Gemeinden mit den meisten Ladepunkten, Prognose der nächsten 12 Stunden, sobald eine
   Wochenstunde mindestens zwei Messungen hat (nach einer Woche, belastbar nach etwa zwei).
+- Treffer der Prognose (24.12.2026): für die 100 Gemeinden mit den meisten Ladepunkten werden die Vorhersagen für +1 und +6 Stunden
+  gemerkt und beim Erreichen der Stunde mit der Messung verglichen (`checkForecast`). Ab 100 Vergleichen steht in `laden/lage.json`
+  (`treffer`, Datenvertrag 1.1) der mittlere Abstand, daneben derselbe Abstand bei „wie jetzt“; Meine Stadt nennt den 1-Stunden-Wert.
 - Meine Stadt: Kasten „Ladepunkte jetzt“ mit Belegung je Klasse, gestörten Ladepunkten, Prognose der nächsten 6 Stunden und
   Namensnennung (`web/stadt-laden.js`). Läuft ohne neuen Workflow im bestehenden Sammler.
 
@@ -66,8 +69,7 @@ Offen (Backlog):
 - LD-1 Eigene Ansicht „Laden“: Karte der Standorte mit Status, Liste der Schnellladeparks, Filter nach Klasse und Betreiber.
 - LD-2 Laderouten: Schnellladen entlang der Autobahnen (Strecken aus dem Geo-Lauf), Lücken über 50 km, Belegung je Abschnitt
   und Wochenstunde, typische Wartezeit.
-- LD-3 Prognose prüfen wie bei ÖPNV und Sharing (Treffer der 1- und 6-Stunden-Prognose), Feiertage und Ferien als Tagtyp,
-  Kälte als Einfluss.
+- LD-3 (Treffer seit 24.12.2026 gebaut, siehe oben) Feiertage und Ferien als Tagtyp, Kälte als Einfluss.
 - LD-4 Belegung je Betreiber und je Ladepark, Wochenbericht und Alarm „Ladepark voll“ oder „viele gestört“.
 - LD-5 Frankreich über IRVE dynamique (transport.data.gouv.fr), weitere Länder über ihren nationalen Zugangspunkt.
 - LD-6 Quellen ohne Lizenzangabe (Eulektro, Midorion, PBW, Heilbronn Neckarbogen, Albwerk, OpenData Swiss) klären; die Anfrage

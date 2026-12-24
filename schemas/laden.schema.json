@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/laden.schema.json",
  "title": "Ladepunkte – Belegung je Gemeinde (22.12.2026)",
  "description": "laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).",
- "x-version": "1.0",
+ "x-version": "1.1",
  "$defs": {
   "lage": {
    "type": "object",
@@ -154,6 +154,29 @@
       }
      },
      "description": "Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn)"
+    },
+    "treffer": {
+     "type": "object",
+     "description": "LD-3 (ab 1.1): Treffer der Prognose je Horizont in Stunden (\"1\", \"6\"), erst ab 100 Vergleichen: n Vergleiche, mae mittlerer Abstand der Quote, naiv derselbe Abstand bei „wie jetzt“",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "n",
+       "mae",
+       "naiv"
+      ],
+      "properties": {
+       "n": {
+        "type": "number"
+       },
+       "mae": {
+        "type": "number"
+       },
+       "naiv": {
+        "type": "number"
+       }
+      }
+     }
     },
     "profilWochen": {
      "type": "integer",

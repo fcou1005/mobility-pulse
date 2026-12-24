@@ -393,6 +393,7 @@ export default {
   "ld.broken": "{n} gestört",
   "ld.unknown": "{n} ohne Meldung",
   "ld.progNote": "Darunter die erwartete Belegung der nächsten Stunden (typische Woche plus Abweichung von jetzt).",
+  "ld.hit": "Die 1-Stunden-Prognose lag bisher im Mittel {a} Prozentpunkte daneben („wie jetzt“: {b}).",
   "ld.progLater": "Eine Prognose kommt nach etwa zwei Wochen Verlauf (bisher {n} Messungen je Wochenstunde).",
   "ld.how": "Belegung = belegt ÷ betriebsbereite Ladepunkte, ab {min} Ladepunkten je Klasse.",
   "ld.growing": "Der Bestand wird noch aufgebaut ({a} von {b} Quellen vollständig).",

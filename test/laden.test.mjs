@@ -70,6 +70,19 @@ assert(near(F[0].rate, 0.4) && near(F[1].rate, 0.45) && F[0].at === Date.UTC(202
 assert(F[2].rate === null && F[2].n === 1, 'zu wenige Messungen → keine Prognose');
 assert(LD.forecast(null, 'x', 'ac', mon10, TZ, 0.5, 2).every(f => f.rate === null), 'ohne Profil keine Prognose');
 
+// LD-3 (24.12.2026): Treffer der Prognose – Vorhersage für +1 und +6 Std. merken, beim Erreichen der Stunde mit der Messung vergleichen
+{
+  const g = (busy) => ({ x: { ac: [20, busy, 0, 0] } }), h0 = Date.UTC(2026, 11, 21, 8, 5);
+  const P1 = { x: { ac: [0.5, 0.6, 0.6, 0.6, 0.6, 0.7] } };
+  let C = LD.checkForecast(null, g(8), P1, h0);
+  assert(C.pend.length === 2 && C.sum['1'].join() === '0,0,0', `zwei Vorhersagen vorgemerkt (+1 und +6 Std.), noch nichts verglichen (${C.pend.length})`);
+  C = LD.checkForecast(C, g(12), {}, h0 + 3600e3);
+  assert(C.sum['1'][0] === 1 && Math.abs(C.sum['1'][1] - 0.1) < 1e-9 && Math.abs(C.sum['1'][2] - 0.2) < 1e-9, `nach 1 Std.: Prognose 0,5 gegen 0,6 gemessen, „wie jetzt“ 0,4 (${C.sum['1']})`);
+  C = LD.checkForecast(C, g(14), {}, h0 + 8 * 3600e3);
+  assert(C.pend.length === 0 && C.sum['6'][0] === 0, 'verpasste Stunde: Vormerkung verfällt ohne Wertung');
+  assert(LD.checkScore({ sum: { 1: [200, 20, 30], 6: [5, 1, 1] } })['1'].mae === 0.1 && LD.checkScore({ sum: { 1: [200, 20, 30], 6: [5, 1, 1] } })['1'].naiv === 0.15 && !LD.checkScore({ sum: { 6: [5, 1, 1] } })['6'], 'veröffentlicht ab 100 Vergleichen: mittlerer Abstand, daneben „wie jetzt“');
+}
+
 // Anzeige: veraltete Lage nicht zeigen, vergangene Prognose-Stunden weglassen
 const t0 = Date.UTC(2026, 11, 21, 9, 30), H = 3600e3;
 assert(LD.fresh(t0, t0 + 5 * H) && !LD.fresh(t0, t0 + 7 * H) && !LD.fresh(undefined, t0), 'Lage älter als 6 Stunden gilt als veraltet');
@@ -107,7 +120,7 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
   assert(stm.v === 2 && asked.filter(p => p.endsWith('/locations')).length === 2, `Phase: alter Stamm wird vollständig neu eingelesen (${logs.join(' | ')})`);
   // 24.12.2026: Seiten zu 1000 brauchten in Actions rund 70 s je Seite und liefen in die Drosselung; wenige große Seiten statt vieler kleiner
   assert(limits.length === 2 && limits.every(n => n >= 5000), `Phase: Stamm in großen Seiten (${limits.join()})`);
-  assert(out.schemaVersion === '1.0' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
+  assert(out.schemaVersion === '1.1' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
   assert(out.g['08111000'].ac.join() === '5,2,0,0' && out.g['08111000'].hpc.join() === '1,0,1,0', `Phase: Lage je Klasse (${JSON.stringify(out.g)})`);
   assert(asked.filter(p => p.endsWith('/realtime')).length === 1 && !asked.some(p => p.endsWith('/evses')), 'Phase: ein Status-Abruf, kein Blättern');
   const h0 = hits; await run({ ...ctx, now: now + 30 * 60e3 });
