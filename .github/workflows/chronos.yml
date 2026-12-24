@@ -1,3 +1,5 @@
+# Vorlage für .github/workflows/chronos.yml – über die GitHub-Weboberfläche unter fcou1005 anlegen (geplante Läufe laufen unter dem Konto,
+# das die Datei zuletzt geändert hat; nicht aus einer Sitzung pushen).
 # Schattenkandidat der Prognose (lib/pulse-chronos.js): viermal täglich Chronos-2 (amazon/chronos-2, Apache 2.0) auf CPU,
 # Ergebnis chronos.json im Branch tsfm. Der Sammler liest es und vergleicht es live; veröffentlicht wird weiter das eigene Modell.
 # Token-Härtung (Sprint 0, S0.8, 13.11.2026): Der Rechen-Job installiert fremde Pakete (torch, Chronos) und hat nur Leserechte, kein Token
@@ -137,3 +139,23 @@ jobs:
           cd pub && git init -q && git checkout -q --orphan tsfm && git add -A
           git -c user.name='mobility-pulse-bot' -c user.email='bot@users.noreply.github.com' commit -qm "Chronos-2 $(date -u +%FT%TZ)"
           git push -f -q "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" tsfm:tsfm
+  # Dritte Prüfung der Lauf-Ketten (8.12.2026, scripts/kette.mjs pruefen): hängt oder fehlt Sammler oder Wächter, neu anstoßen – unabhängig von
+  # beiden Ketten, weil Chronos über den Zeitplan startet
+  kette:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/kette.mjs
+            lib/pulse-kette.js
+          sparse-checkout-cone-mode: false
+      - name: Sammler und Wächter prüfen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/kette.mjs pruefen
