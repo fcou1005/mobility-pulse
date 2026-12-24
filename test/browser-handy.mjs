@@ -50,6 +50,27 @@ export async function handyChecks(browser, port, fx, fail) {
     else console.log(`✓ Laden: Ladepunkte jetzt in Meine Stadt (${r.rows.length} Klassen, Prognose ${r.prog} Stunden)`);
     await close();
   }
+  { // N-12 (24.12.2026): „Push einrichten“ nur mit ?push=1; der Wert für das Secret enthält Thema und gemerkte Strecke
+    const saved = JSON.stringify([{ ags: '08111000', station: 'Hauptbahnhof', linie: 'S1', art: 'sbahn', hhmm: '18:00' }]);
+    const show = async (query) => {
+      const o = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'oepnv', query });
+      await o.page.evaluate((v) => localStorage.setItem('pt-meine', v), saved);
+      await o.page.reload({ waitUntil: 'load' });
+      await o.page.waitForSelector('#pt-meine .pt-mine li', { timeout: 30000 }).catch(() => {});
+      return o;
+    };
+    const a = await show(''), plain = await a.page.locator('#pt-meine details.pt-push').count(); await a.close();
+    const { page, errs, close } = await show('&push=1');
+    await page.click('#pt-meine details.pt-push summary', { timeout: 15000 }).catch(() => {});
+    await page.click('#pt-meine .pt-push li:first-child [data-pt-copy]', { timeout: 5000 }).catch(() => {});
+    await page.waitForFunction(() => document.querySelector('.pt-push-said')?.textContent, null, { timeout: 5000 }).catch(() => {});
+    const r = await page.evaluate(() => { const d = /** @type {any} */ (document.querySelector('#pt-meine details.pt-push'));
+      return { open: !!d?.open, text: d?.innerText || '', value: d?.querySelector('[data-pt-copy]')?.dataset.ptCopy || '', said: d?.querySelector('.pt-push-said')?.textContent || '', topic: localStorage.getItem('pt-push-thema') }; });
+    let j = null; try { j = JSON.parse(r.value); } catch { j = null; }
+    if (plain !== 0 || !r.open || !/NTFY_MEINE/.test(r.text) || !r.topic || j?.thema !== r.topic || j?.v?.[0]?.[1] !== 'Hauptbahnhof' || !/Kopiert|selbst kopieren/.test(r.said) || errs.length) fail(`N-12: Push einrichten ${JSON.stringify({ plain, open: r.open, said: r.said, j, errs })}`);
+    else console.log('✓ N-12: „Push einrichten“ nur mit ?push=1, Wert enthält Thema und Strecke');
+    await close();
+  }
   { // V-1: Nutzung und Kalibrierung werden nachgeladen und zeichnen
     const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 1440, height: 900 }, hash: 'usage' });
     await page.waitForSelector('#usage-answer .ans-s', { timeout: 30000 }).catch(() => {});

@@ -49,7 +49,18 @@ function listHtml(ctx, ags, live, city, compact = narrow()) {
  */
 export function bindMeine(ctx, el, liveOf, cityOf) {
   const box = /** @type {HTMLElement|null} */ (el.querySelector('#pt-meine')); if (!box) return () => {};
-  css(); const draw = () => { box.innerHTML = listHtml(ctx, ctx.state.scope, liveOf(), cityOf()); };
+  // N-12: Push-Einrichtung nur mit ?push=1 (Betreiber); offen bleibt offen, auch wenn der Live-Stand neu zeichnet
+  let push = /** @type {typeof import('./oepnv-push.js')|null} */ (null), open = false;
+  css(); const draw = () => {
+    const was = box.querySelector('details.pt-push'); if (was) open = /** @type {HTMLDetailsElement} */ (was).open;
+    const all = push ? read() : [];
+    box.innerHTML = listHtml(ctx, ctx.state.scope, liveOf(), cityOf()) + (push && all.length ? push.pushHtml(ctx, all) : '');
+    const now = box.querySelector('details.pt-push'); if (now) /** @type {HTMLDetailsElement} */ (now).open = open;
+  };
+  if (new URLSearchParams(location.search).get('push') === '1') import('./oepnv-push.js').then((m) => { push = m; draw(); }).catch(() => {});
+  box.addEventListener('click', (ev) => {
+    const b = /** @type {HTMLElement|null} */ (/** @type {HTMLElement} */ (ev.target).closest('[data-pt-copy]')); if (b) push?.copy(b);
+  });
   box.addEventListener('click', (ev) => {
     const b = /** @type {HTMLElement|null} */ (/** @type {HTMLElement} */ (ev.target).closest('[data-pt-del]')); if (!b) return;
     write(MY.removeEntry(read(), Number(b.dataset.ptDel))); draw();

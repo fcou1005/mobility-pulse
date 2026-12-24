@@ -49,11 +49,13 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DATA_DIR: in
           TRACK_DIR: track-state
+          NTFY_MEINE: ${{ secrets.NTFY_MEINE }}
         run: |
           start=$(date +%s); n=0; ok=0
           while [ $(( $(date +%s) - start )) -lt 1740 ]; do
             t0=$(date +%s); n=$((n + 1)); rm -rf out
             if OUT_DIR=out node scripts/oepnv-live.mjs; then
+              node scripts/oepnv-meine-push.mjs out/oepnv/live "$RUNNER_TEMP/meine.json" || true # Push zu „Meine Verbindungen“ (ohne Secret nichts)
               ( cd out && git init -q && git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" \
                 && { git fetch -q --depth 1 origin oepnv-live || true; } \
                 && git checkout -q --orphan oepnv-live && git add -A \

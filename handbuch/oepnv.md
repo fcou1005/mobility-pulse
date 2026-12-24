@@ -290,7 +290,11 @@ Ansicht Heute › ÖPNV (`#oepnv`, `web/oepnv.js`; Kurzlinks `#nahverkehr`, `#ve
   gemeldeter Verspätung unter 2 Min. „klappt“, unter 5 Min. „knapp“, sonst „wackelt“ (dazu die Chance aus der Ankunfts-Prognose), ohne Echtzeit
   nach der Prognose je Fahrt. Morgen: Prognose je Fahrt zur gemerkten Uhrzeit, Chance auf ≥ 5 Min. Verspätung unter 15 % „klappt“, unter 30 %
   „knapp“, sonst „wackelt“.
-- Benachrichtigung (Push) folgt später; dafür bräuchte es einen Dienst, der die gemerkten Strecken kennt.
+- Push (seit 24.12.2026, N-12, nur für den Betreiber): `?push=1#oepnv` zeigt „Push einrichten“. Die Seite erzeugt ein zufälliges
+  ntfy-Thema und den Wert für das Secret `NTFY_MEINE` (Thema und gemerkte Strecken). Sammler (Phase `meine`) und ÖPNV-live-Lauf
+  (`scripts/oepnv-meine-push.mjs`) prüfen ab 45 Min. vor der gemerkten Uhrzeit die Live-Datei: Meldung ab 5 Min. Verspätung, erneut je
+  10 Min. mehr, dazu „möglicher Ausfall“, wenn die Abfahrt fehlt und auf der Linie Ausfälle gemeldet sind. Im Protokoll stehen nur
+  Zahlen. Einrichtung: [Laptop-Schritte](laptop.md), L6. Ohne Secret passiert nichts.
 
 ## Wirkung auf Sharing (`ptEffect`)
 

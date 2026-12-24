@@ -108,6 +108,7 @@ jobs:
           DB_CLIENT_ID: ${{ secrets.DB_CLIENT_ID }}
           DB_API_KEY: ${{ secrets.DB_API_KEY }}
           NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
+          NTFY_MEINE: ${{ secrets.NTFY_MEINE }}
         run: |
           cp data/sources.json out/sources.json
           node scripts/collect.mjs

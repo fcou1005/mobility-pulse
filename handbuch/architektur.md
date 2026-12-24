@@ -46,6 +46,7 @@ Innerhalb der längsten Phasen misst das Protokoll je Teil: „ÖPNV-Zeiten der 
 | `preise-zonen`, `konsistenz`, `dubletten` | Tarife und Zonen, Abgleich zwischen Quellen, Dubletten und Spiegel |
 | `betriebsgebiete`, `messbasis`, `obergrenzen`, `zonen-beobachtung` | Präsenz, `latest.json`, Messbasis, Obergrenzen, Zonen |
 | `kalender-wetter`, `verkehr`, `baustellen`, `oepnv` | Umgebung der Prognose |
+| `meine` | Push zu den gemerkten Verbindungen des Betreibers aus den Live-Dateien (nur mit Secret `NTFY_MEINE`, [ÖPNV](oepnv.md)) |
 | `verfolgung`, `abdeckung`, `ereignisse` | Fahrten, Umsetzungen, Zellen, Ströme, Bestand je Land und Gemeinde, Daten nach Gebiet, Umgebung aus OpenStreetMap (`context/`) |
 | `sport-termine`, `streiks`, `prognose`, `training` | Termine, Streiks, Prognose, Trainingsarchiv; in `sport-termine` einmal je Tag die Wirkung je Veranstaltungsort (`venue-effect.mjs`, `lib/pulse-event-places.js`) |
 | `kalibrierung`, `grenzen` | Kalibrierung, Gemeindegrenzen |

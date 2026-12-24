@@ -89,6 +89,19 @@ Auf <https://github.com/fcou1005/mobility-pulse> rechts neben „About“ auf da
 - Topics: `gbfs`, `shared-mobility`, `micromobility`, `open-data`, `germany`, `dashboard`
 - „Save changes“.
 
+## L6 Push zu „Meine Verbindungen“ (nur Felix, 3 Min., am Handy oder Laptop)
+
+Die Vorlagen aus L1 und L3 reichen das Secret schon durch. Das Secret selbst legt Felix an (ein Modell tippt keine Secrets).
+
+1. <https://fcou1005.github.io/mobility-pulse/?push=1#oepnv> auf dem Gerät öffnen, auf dem die Verbindungen gemerkt sind (☆ in der
+   Abfahrtstafel).
+2. Unter „Meine Verbindungen“ → „Push einrichten“ → „Wert kopieren“.
+3. <https://github.com/fcou1005/mobility-pulse/settings/secrets/actions/new> → Name `NTFY_MEINE`, Wert einfügen → „Add secret“.
+4. In der ntfy-App das angezeigte Thema abonnieren.
+
+Prüfung: bei der nächsten Verspätung ab 5 Min. kommt die Meldung bis 45 Min. vor der Abfahrt. Nach Änderungen an den gemerkten
+Verbindungen den Wert neu kopieren und das Secret ersetzen. Rückweg: Secret löschen.
+
 ## Schluss
 
 `node scripts/laptop-check.mjs` meldet „nichts offen“. Felix sagen, was erledigt ist und was nicht.
@@ -102,7 +115,6 @@ Diese Punkte brauchen eine Entscheidung oder Felix' Namen. Ein Modell bereitet h
 | Lizenz Lime und Dott | Entscheiden, ob Lime- und Dott-Direktfeeds öffentlich gezeigt werden, und die Anfragen verschicken (Texte: Seite → Prüfen → Quellen → Lizenz-Assistent → „Anfrage kopieren“, danach „Als angefragt merken“) | Limes Bedingungen erlauben nur interne Nutzung; die Mail geht unter seinem Namen |
 | Lizenz Münster | Bei der Open-Data-Koordination Münster eine offene Lizenz für das Busradar erfragen (ÖPNV-10) | Mail unter seinem Namen |
 | Impressum | Entscheiden, ob die Seite ein Impressum bekommt (Name und Anschrift) | persönliche Angaben |
-| N-12 | Push für „Meine Verbindungen“ über ein geheimes ntfy-Thema: ja oder nein. Bei Ja baut eine Sitzung den Code; danach am Laptop unter Settings → Secrets and variables → Actions → „New repository secret“ den Namen `NTFY_MEINE` anlegen (Wert: ein zufälliger Themenname, z. B. von <https://www.random.org/strings/>) | Entscheidung über seine Strecken |
 | Search Console | Optional: <https://search.google.com/search-console> → Property mit URL-Präfix `https://fcou1005.github.io/mobility-pulse/` → Bestätigung „HTML-Tag“ wählen, den Wert aus `content="…"` einer Sitzung geben (sie trägt ihn in die Seite ein), danach „Bestätigen“ und unter „Sitemaps“ `sitemap.xml` einreichen | sein Google-Konto |
 | LinkedIn-Vorschau | Vor dem ersten Post: <https://www.linkedin.com/post-inspector/> mit der Adresse der Seite, damit das Vorschaubild geladen wird | sein LinkedIn-Konto |
 | Alte Branches | `sprint-0` (zuletzt 13.11.) und `wip-phase1` (zuletzt 2.11.) sind alte Entwicklungszweige; wenn nichts daraus fehlt, löschen unter <https://github.com/fcou1005/mobility-pulse/branches>. `demo` bleibt (die Seite nutzt ihn mit `?demo=1`) | Löschen ist endgültig |
