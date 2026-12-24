@@ -17,14 +17,20 @@ keinen Status. Quellen ohne Lizenzangabe (z. B. Eulektro, Midorion, PBW) bleiben
 
 ## Abruf
 
-Rücksicht auf den öffentlichen Dienst: nicht jeder Ladepunkt bei jedem Lauf, und eine Anfrage höchstens alle 5 s (schon bei einer
-Anfrage alle 3 s antwortet er teils mit HTTP 429; der Sammler holt dort auch Sharing-Feeds). Bei 429 wartet die Phase 20 bis 60 s.
+Rücksicht auf den öffentlichen Dienst: Anfragen mit `offset` oder `limit` ab 500 drosselt er je Gerät (HTTP 429). Zwischen zwei
+Anfragen liegen 5 s, bei 429 wartet die Phase 20 bis 60 s.
 
-- **Stamm** (Ladepunkt → Gemeinde, Leistungsklasse): Standorte der Echtzeit-Quellen aus `/v1/locations`, einmal voll, danach nur
-  geänderte (`modified_since`). Gemeinde aus dem Regionalschlüssel (`official_region_code`, 12 Stellen → AGS 8 Stellen).
-- **Lage** (stündlich): nur Ladepunkte, die nicht frei sind (`/v1/evses?statuses=…`), rund ein Zehntel. Frei = Bestand im Stamm
-  minus belegt minus gestört.
+- **Stamm** (Ladepunkt → Gemeinde, Leistungsklasse, Kennung): Standorte der Echtzeit-Quellen aus `/v1/locations`, einmal voll, danach
+  nur geänderte (`modified_since`). Gemeinde aus dem Regionalschlüssel (`official_region_code`, 12 Stellen → AGS 8 Stellen).
+  Die Kennung ist ein kurzer Hash aus `original_id` des Standorts und `original_uid` des Ladepunkts.
+- **Lage** (stündlich): ein einziger Abruf aller Status als DATEX II (`/datex/v3.5/json/realtime?source_uids=…&limit=1000000`,
+  rund 5 MB gepackt, 15 s, rund 150 000 Einträge). Zuordnung zum Stamm über die Kennung, sonst über die EVSE-ID. Frei = Bestand
+  minus belegt minus gestört minus unbekannt; entfernte und geplante zählen nicht zum Bestand.
+- **Schutz:** Deckt der Abruf weniger als die Hälfte des Bestands ab, wird nichts veröffentlicht.
 - **Leistungsklassen:** AC (Normalladen), DC unter 150 kW, HPC ab 150 kW.
+
+Den ganzen Bestand auf einmal liefert der DATEX-Export nicht (`/json/static` bricht nach 300 s ab), deshalb bleibt der Stamm bei
+`/v1/locations`.
 
 ## Auswertung und Prognose
 
@@ -42,12 +48,11 @@ Wochenstunde. Strecken aus OpenStreetMap wie im Geo-Lauf.
 Gebaut am 22.12.2026:
 
 - Sammler-Phase `laden` (`scripts/collect/32-laden.mjs`, Rechenkern `lib/pulse-laden.js`, Test `test/laden.test.mjs`): einmal je
-  Stunde, nur Deutschland. Solange der Stamm aufgebaut wird, nutzt ein Lauf bis zu 4 Minuten nur dafür (rund 20 Seiten mit 5 s
-  Abstand, nach etwa drei Stunden vollständig); danach täglich nur Änderungen (höchstens 60 s). Lage: rund 22 Seiten mit 24 000
-  nicht freien Ladepunkten, mit Abstand etwa 3 Minuten, Budget 4 Minuten. Die ersten Läufe auf GitHub (22.12.) bekamen HTTP 429
-  bzw. liefen ins Budget; seitdem mit Abstand, zweitem Versuch und getrennten Schritten. Die Quellenliste des letzten Laufs dient als
-  Rückfall.
-- Eigener Workflow statt Phase im Sammler wäre besser (keine 3 Minuten Verzögerung je Stunde): Vorlage und Laptop-Schritt folgen (LD-9).
+  Stunde, nur Deutschland. Solange der Stamm aufgebaut wird, nutzt ein Lauf bis zu 4 Minuten nur dafür (rund 20 Seiten, nach etwa
+  drei Stunden vollständig); danach täglich nur Änderungen (höchstens 60 s). Die Lage braucht rund 30 s.
+- Am 24.12.2026 auf den Sammelabruf umgestellt: Das Blättern durch `/v1/evses` (23 Seiten) scheiterte regelmäßig an der Drosselung,
+  die Zahlen blieben stundenlang alt. Ein eigener Workflow (früher LD-9) ist damit nicht nötig.
+- Die Seite zeigt eine Lage nur, wenn sie höchstens 6 Stunden alt ist.
 - Dateien im Branch `data`: `laden/lage.json` (Datenvertrag `laden` 1.0, siehe [Datenformate](datenformate.md#laden)),
   `laden/stamm.json.gz` und `laden/profil.json.gz` (Zwischenstände).
 - Profil je Wochenstunde für die 400 Gemeinden mit den meisten Ladepunkten, Prognose der nächsten 12 Stunden, sobald eine
@@ -68,6 +73,4 @@ Offen (Backlog):
   schickt Felix.
 - LD-7 `laden/lage.json` je Bundesland teilen, wenn die Datei über 300 KB wächst (Probelauf: 190 KB für 4 758 Gemeinden).
 - LD-8 Ladepunkte in der Disposition (E-Mopeds und Carsharing laden) und auf der Live-Karte als Ebene.
-- LD-9 Eigener Workflow `laden.yml` (stündlich, eigener Branch wie `oepnv-live`); offen: Vorlage `scripts/laden-workflow.yml` und
-  Laptop-Schritt in [laptop.md](laptop.md).
 - LD-10 Vektorkacheln der OCPDB (`/tiles/{z}/{x}/{y}.mvt`, Zählung je Standort: frei, belegt, unbekannt) als leichterer Abruf prüfen.

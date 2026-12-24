@@ -30,12 +30,24 @@ assert(Object.keys(dup.evse).join() === 'DEEBWE11', 'dieselbe EVSE-ID aus zwei Q
 const S = LD.stock(stamm);
 assert(S['08111000'].ac === 4 && S['08111000'].hpc === 1 && S['08115003'].dc === 1, 'Bestand je Gemeinde und Klasse');
 
-const T = LD.tally(stamm, [{ uid: 1, status: 'CHARGING' }, { uid: 2, status: 'OUTOFORDER' }, { uid: 1, status: 'CHARGING' }, { uid: 99, status: 'CHARGING' }, { uid: 6, status: 'BLOCKED' }, { uid: 3, status: 'UNKNOWN' }]);
-assert(T['08111000'].ac.join() === '4,1,1,1' && T['08111000'].hpc.join() === '1,1,0,0', 'Lage: belegt, gestört, unbekannt; doppelte und fremde zählen nicht');
-assert(LD.rate(T['08111000'].ac) === null, 'Quote erst ab 4 betriebsbereiten Ladepunkten');
+// Status aus dem DATEX-Sammelabruf (24.12.2026): je Ladepunkt Standort-Kennung, Ladepunkt-Kennung, Status
+const dx = (/** @type {Array<[string, string, string]>} */ rows) => ({ payload: { aegiEnergyInfrastructureStatusPublication: { energyInfrastructureSiteStatus: rows.map(([site, ref, value]) => (
+  { reference: { idG: site }, energyInfrastructureStationStatus: [{ refillPointStatus: [{ aegiRefillPointStatus: { reference: { idG: ref }, status: { value } } }] }] })) } } });
+const E = LD.statusEntries(dx([['s', 'a', 'outOfOrder'], ['s', 'b', 'charging']]));
+assert(E.length === 2 && E[0].site === 's' && E[0].ref === 'a' && E[0].status === 'OUTOFORDER' && E[1].status === 'CHARGING', 'DATEX: Einträge mit Kennungen, Status großgeschrieben');
+assert(LD.statusEntries({}) === null && LD.statusEntries(null) === null, 'fremde Antwort → null');
+
+const at = (/** @type {string} */ ars, /** @type {string} */ site, /** @type {any[]} */ evses) => ({ official_region_code: ars, original_id: site, evses });
+const m = LD.addLocations(null, [at('081110000000', 'siteA', [{ uid: 1, original_uid: 'x1', evse_id: 'DE*A*1', ...ac }, { uid: 2, original_uid: 'x2', ...ac }, { uid: 3, original_uid: 'DE*A*3', evse_id: 'DE*A*3', ...ac },
+  { uid: 4, original_uid: 'x4', ...ac }, { uid: 5, original_uid: 'x5', ...ac }, { uid: 6, original_uid: 'x6', ...hpc }, { uid: 7, original_uid: 'x7', ...ac }, { uid: 8, original_uid: 'x8', ...ac }])]);
+const st1 = (/** @type {string} */ site, /** @type {string} */ ref, /** @type {string} */ status) => ({ site, ref, status });
+const T = LD.tally(m, [st1('siteA', 'x1', 'CHARGING'), st1('siteA', 'x2', 'OUTOFORDER'), st1('siteA', 'x1', 'CHARGING'), st1('siteB', 'x4', 'CHARGING'), st1('siteA', 'fremd', 'CHARGING'),
+  st1('siteA', 'x6', 'BLOCKED'), st1('siteA', 'DE*A*3', 'UNKNOWN'), st1('siteA', 'x4', 'AVAILABLE'), st1('siteA', 'x7', 'REMOVED'), st1('siteA', 'x8', 'PLANNED')]);
+assert(T.g['08111000'].ac.join() === '5,1,1,1' && T.g['08111000'].hpc.join() === '1,1,0,0', `Lage: über Standort und Ladepunkt zugeordnet, doppelte und fremde nicht, entfernte und geplante nicht im Bestand (${JSON.stringify(T.g)})`);
+assert(T.matched === 7 && T.total === 10, `verschiedene zugeordnete Ladepunkte und Einträge gesamt (${T.matched}/${T.total})`);
+assert(LD.rate(T.g['08111000'].hpc) === null, 'Quote erst ab 4 betriebsbereiten Ladepunkten');
 assert(Math.abs(LD.rate([12, 3, 2, 2]) - 3 / 8) < 1e-9, 'Quote = belegt ÷ (Bestand − gestört − unbekannt)');
-assert(LD.summary(T).ac.join() === '4,1,1,1' && LD.summary(T).hpc.join() === '1,1,0,0', 'Summen über alle Gemeinden');
-assert(LD.LADEN.statuses.join() === 'CHARGING,BLOCKED,RESERVED,OUTOFORDER,INOPERATIVE,UNKNOWN', 'abgefragt wird alles außer frei');
+assert(LD.summary(T.g).ac.join() === '5,1,1,1' && LD.summary(T.g).hpc.join() === '1,1,0,0', 'Summen über alle Gemeinden');
 
 // Wochenstunde in Ortszeit: Montag 21.12.2026 10:30 Berlin = 09:30 UTC → Stunde 10
 const mon10 = Date.UTC(2026, 11, 21, 9, 30);
@@ -58,17 +70,26 @@ assert(near(F[0].rate, 0.4) && near(F[1].rate, 0.45) && F[0].at === Date.UTC(202
 assert(F[2].rate === null && F[2].n === 1, 'zu wenige Messungen → keine Prognose');
 assert(LD.forecast(null, 'x', 'ac', mon10, TZ, 0.5, 2).every(f => f.rate === null), 'ohne Profil keine Prognose');
 
-// Phase „laden“ gegen einen nachgestellten Dienst: Stamm seitenweise, Lage, Datei, höchstens ein Versuch je Stunde, 429 mit zweitem Versuch
+// Anzeige: veraltete Lage nicht zeigen, vergangene Prognose-Stunden weglassen
+const t0 = Date.UTC(2026, 11, 21, 9, 30), H = 3600e3;
+assert(LD.fresh(t0, t0 + 5 * H) && !LD.fresh(t0, t0 + 7 * H) && !LD.fresh(undefined, t0), 'Lage älter als 6 Stunden gilt als veraltet');
+const up = LD.upcoming([0.1, 0.2, 0.3, 0.4], t0, t0 + 2 * H, 2);
+assert(up.map(u => u.rate).join() === '0.3,0.4' && up[0].at === Date.UTC(2026, 11, 21, 12), 'Prognose ab der nächsten vollen Stunde nach jetzt');
+assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(2026, 11, 21, 10), Date.UTC(2026, 11, 21, 11)].join() && LD.upcoming(undefined, t0, t0, 6).length === 0, 'frische Lage: ab der Stunde danach; ohne Prognose leer');
+
+// Phase „laden“ gegen einen nachgestellten Dienst: Stamm seitenweise, Lage mit einem Abruf, höchstens ein Versuch je Stunde, 429 mit
+// zweitem Versuch, alter Stamm (v1, ohne Zuordnung) wird neu eingelesen
 {
-  const http = await import('node:http'), { mkdtemp, readFile, rm } = await import('node:fs/promises'), os = await import('node:os'), path = await import('node:path');
-  let n429 = 1, hits = 0;
-  const L = [loc('081110000000', [{ uid: 1, evse_id: 'DE*A*1', ...ac }, { uid: 2, evse_id: 'DE*A*2', ...ac }, { uid: 3, evse_id: 'DE*A*3', ...ac }, { uid: 4, evse_id: 'DE*A*4', ...ac }, { uid: 5, evse_id: 'DE*A*5', ...ac }]),
-    loc('081110000000', [{ uid: 6, evse_id: 'DE*A*6', ...hpc }])];
+  const http = await import('node:http'), { mkdtemp, readFile, writeFile, mkdir, rm } = await import('node:fs/promises'), os = await import('node:os'), path = await import('node:path');
+  const { gzipSync, gunzipSync } = await import('node:zlib');
+  let n429 = 1, hits = 0, full = true; const asked = /** @type {string[]} */ ([]);
+  const L = [at('081110000000', 'S1', [1, 2, 3, 4, 5].map(i => ({ uid: i, original_uid: `o${i}`, evse_id: `DE*A*${i}`, ...ac }))), at('081110000000', 'S2', [{ uid: 6, original_uid: 'o6', evse_id: 'DE*A*6', ...hpc }])];
+  const status = dx([['S1', 'o1', 'charging'], ['S1', 'o2', 'charging'], ['S1', 'o3', 'available'], ['S1', 'o4', 'available'], ['S1', 'o5', 'available'], ['S2', 'o6', 'outOfOrder']]);
   const srv = http.createServer((req, res) => {
-    hits++; const u = new URL(req.url, 'http://x'), off = +(u.searchParams.get('offset') || 0), lim = +(u.searchParams.get('limit') || 1000);
+    hits++; const u = new URL(req.url, 'http://x'), off = +(u.searchParams.get('offset') || 0); asked.push(u.pathname);
     if (u.pathname.endsWith('/sources')) { if (n429-- > 0) { res.writeHead(429); res.end('{}'); return; } res.end(JSON.stringify({ items: [{ uid: 'datex2_x', name: 'X', realtime_status: 'ACTIVE', attribution_license: 'cc-by/4.0', attribution_contributor: 'X AG' }, { uid: 'y', name: 'Y', realtime_status: 'ACTIVE', attribution_license: null }] })); return; }
     if (u.pathname.endsWith('/locations')) { const items = L.slice(off, off + 1); res.end(JSON.stringify({ items, total_count: L.length, next_path: off + 1 < L.length ? 'x' : null })); return; }
-    if (u.pathname.endsWith('/evses')) { const all = [{ uid: 1, evse_id: 'DE*A*1', status: 'CHARGING' }, { uid: 2, evse_id: 'DE*A*2', status: 'CHARGING' }, { uid: 6, evse_id: 'DE*A*6', status: 'OUTOFORDER' }]; res.end(JSON.stringify({ items: all.slice(off, off + lim), total_count: all.length, next_path: null })); return; }
+    if (u.pathname === '/datex/v3.5/json/realtime' && u.searchParams.get('source_uids') === 'datex2_x') { res.end(JSON.stringify(full ? status : dx([['S1', 'o1', 'charging']]))); return; }
     res.writeHead(404); res.end('{}');
   });
   await new Promise(r => srv.listen(0, '127.0.0.1', () => r(null)));
@@ -76,13 +97,21 @@ assert(LD.forecast(null, 'x', 'ac', mon10, TZ, 0.5, 2).every(f => f.rate === nul
   process.env.LADEN_URL = `http://127.0.0.1:${port}/v1/`; process.env.LADEN_PAUSE_MS = '0'; process.env.LADEN_RETRY_MS = '60';
   const { run } = await import('../scripts/collect/32-laden.mjs'), logs = [], now = Date.UTC(2026, 11, 21, 9, 30);
   const ctx = { DATA, now, log: (/** @type {any[]} */ ...a) => logs.push(a.join(' ')), UA: 'test' };
+  // alter Stamm: als fertig vermerkt, aber ohne Zuordnung
+  await mkdir(path.join(DATA, 'laden'), { recursive: true });
+  await writeFile(path.join(DATA, 'laden/stamm.json.gz'), gzipSync(JSON.stringify({ v: 1, evse: { DEA1: ['08111000', 'ac'] }, src: { datex2_x: { offset: 2, done: true, since: null, full: now - 3600e3 } } })));
   await run(ctx);
   const out = JSON.parse(await readFile(path.join(DATA, 'laden/lage.json'), 'utf8'));
-  assert(out.schemaVersion === '1.0' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', `Phase: Stamm aus zwei Seiten, nur offene Quelle (${logs.join(' | ')})`);
-  assert(out.g['08111000'].ac.join() === '5,2,0,0' && out.g['08111000'].hpc.join() === '1,0,1,0', 'Phase: Lage je Klasse');
+  const stm = JSON.parse(gunzipSync(await readFile(path.join(DATA, 'laden/stamm.json.gz'))).toString('utf8'));
+  assert(stm.v === 2 && asked.filter(p => p.endsWith('/locations')).length === 2, `Phase: alter Stamm wird vollständig neu eingelesen (${logs.join(' | ')})`);
+  assert(out.schemaVersion === '1.0' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
+  assert(out.g['08111000'].ac.join() === '5,2,0,0' && out.g['08111000'].hpc.join() === '1,0,1,0', `Phase: Lage je Klasse (${JSON.stringify(out.g)})`);
+  assert(asked.filter(p => p.endsWith('/realtime')).length === 1 && !asked.some(p => p.endsWith('/evses')), 'Phase: ein Status-Abruf, kein Blättern');
   const h0 = hits; await run({ ...ctx, now: now + 30 * 60e3 });
   assert(hits === h0, 'Phase: höchstens ein Versuch je Stunde');
-  await run({ ...ctx, now: now + 61 * 60e3 }); assert(hits > h0, 'Phase: nach einer Stunde wieder');
+  full = false; await run({ ...ctx, now: now + 61 * 60e3 });
+  const out2 = JSON.parse(await readFile(path.join(DATA, 'laden/lage.json'), 'utf8'));
+  assert(hits > h0 && out2.at === now && logs.some(l => l.includes('unvollständig')), `Phase: nach einer Stunde wieder; lückenhafter Export wird nicht veröffentlicht (${logs.at(-1)})`);
   srv.close(); await rm(DATA, { recursive: true, force: true });
 }
 

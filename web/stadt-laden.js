@@ -4,7 +4,7 @@
 // Nur Deutschland; ohne Ladepunkte mit Echtzeit im Ort bleibt der Kasten verborgen. Handbuch: handbuch/laden.md.
 import { t, dateFmt } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
-import { rate, LADEN } from './pulse-laden.js';
+import { rate, fresh, upcoming, LADEN } from './pulse-laden.js';
 
 const ORDER = ['hpc', 'dc', 'ac'];
 const hh = (/** @type {number} */ ms) => dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms));
@@ -15,14 +15,14 @@ let doc = /** @type {Promise<any>|null} */ (null);
  */
 export async function ladenPanel(ctx, box, ags) {
   doc ||= ctx.getJson(`${ctx.CFG.DATA}laden/lage.json`, { timeout: 30000 }).then((/** @type {any} */ r) => (r?.ok ? r.json : null)).catch(() => null);
-  const L = await doc; if (!L || ctx.state.scope !== ags || !box.isConnected) return;
+  const L = await doc; if (!L || !fresh(L.at, Date.now()) || ctx.state.scope !== ags || !box.isConnected) return;
   if (!document.getElementById('ld-css')) { const st = document.createElement('style'); st.id = 'ld-css'; st.textContent = LADEN_CSS; document.head.appendChild(st); }
   const g = L.g?.[ags]; if (!g || !ORDER.some(c => g[c]?.[0])) return;
   const f = ctx.fmt, pct = (/** @type {number|null} */ x) => (x == null ? '–' : `${f(Math.round(x * 100))} %`);
   const rows = ORDER.filter(c => g[c]?.[0]).map(c => {
     const [n, busy, broken, unk] = g[c], r = rate(g[c]), extra = [broken ? t('ld.broken', { n: f(broken) }) : '', unk ? t('ld.unknown', { n: f(unk) }) : ''].filter(Boolean).join(', ');
-    const P = L.prog?.[ags]?.[c], base = Math.floor(L.at / 3600e3);
-    const prog = P?.some((/** @type {number|null} */ x) => x != null) ? `<span class="ld-prog">${P.slice(0, 6).map((/** @type {number|null} */ x, /** @type {number} */ i) => `<span>${hh((base + i + 1) * 3600e3)} <b>${pct(x)}</b></span>`).join('')}</span>` : '';
+    const P = upcoming(L.prog?.[ags]?.[c], L.at, Date.now(), 6);
+    const prog = P.some(x => x.rate != null) ? `<span class="ld-prog">${P.map(x => `<span>${hh(x.at)} <b>${pct(x.rate)}</b></span>`).join('')}</span>` : '';
     return `<li><span class="ld-k">${t(`ld.cls_${c}`)}</span><span>${t('ld.busy', { b: `<b>${f(busy)}</b>`, n: f(n) })}${r != null ? ` (${pct(r)})` : ''}${extra ? `, ${extra}` : ''}</span>${prog}</li>`;
   }).join('');
   const hasProg = Object.values(L.prog?.[ags] || {}).some((/** @type {any} */ P) => P?.some((/** @type {number|null} */ x) => x != null));

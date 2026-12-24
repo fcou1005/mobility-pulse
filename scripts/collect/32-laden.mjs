@@ -2,7 +2,7 @@
 // Echtzeit der Betreiber aus der Mobilithek). Einmal je Stunde, nur Deutschland. Rücksicht auf den öffentlichen Dienst:
 //   Stamm  (Ladepunkt → Gemeinde, Klasse): Standorte der Echtzeit-Quellen mit offener Lizenz; solange er aufgebaut wird, je Lauf BUILD_MS
 //          nur dafür (ohne Lage), danach einmal am Tag nur geänderte (modified_since, STAMM_BUDGET_MS). Privat: laden/stamm.json.gz.
-//   Lage   je Stunde: nur Ladepunkte, die nicht frei sind (rund ein Siebtel); frei = Bestand − belegt − gestört − unbekannt.
+//   Lage   je Stunde: ein Abruf aller Status (DATEX II, rund 5 MB gepackt; 15 s); frei = Bestand − belegt − gestört − unbekannt.
 //   Profil je Gemeinde, Klasse, Wochenstunde (laden/profil.json.gz) und Prognose der nächsten 12 Stunden.
 // Veröffentlicht: laden/lage.json (Datenvertrag „laden“, schemas/laden.schema.json). LADEN_URL='' schaltet die Phase ab (Tests).
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -25,8 +25,8 @@ export async function run(ctx) {
   if (Math.max(prev?.at || 0, lastTry) > now - EVERY_MS) return;
   await mkdir(dir, { recursive: true }); await writeFile(tryFile, JSON.stringify({ at: now }));
   let lastErr = '', deadline = Date.now() + BUDGET_MS;
-  const get1 = async (/** @type {string} */ rel) => {
-    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 60000);
+  const get1 = async (/** @type {string} */ rel, ms = 60000) => {
+    const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), ms);
     try { const r = await fetch(new URL(rel, base), { signal: ctrl.signal, headers: { 'user-agent': UA, accept: 'application/json' } }); if (r.ok) return await r.json(); lastErr = `HTTP ${r.status}`; await r.body?.cancel().catch(() => {}); return null; }
     catch (e) { lastErr = /** @type {Error} */ (e).name === 'AbortError' ? 'Zeitüberschreitung' : String(/** @type {any} */ (e)?.cause?.code || /** @type {Error} */ (e).message); return null; } finally { clearTimeout(tm); }
   };
@@ -34,11 +34,11 @@ export async function run(ctx) {
   // nacheinander mit PAUSE_MS Abstand, bei 429 bis zu dreimal länger warten
   const sleep = (/** @type {number} */ ms) => new Promise(r => setTimeout(r, ms));
   let lastAt = 0;
-  const get = async (/** @type {string} */ rel) => {
+  const get = async (/** @type {string} */ rel, /** @type {number|undefined} */ ms = undefined) => {
     for (let i = 0; i < 4; i++) {
       if (Date.now() > deadline) { lastErr = 'Zeitbudget erreicht'; return null; } // den Sammler je Schritt höchstens das Budget aufhalten
       const wait = lastAt + PAUSE_MS - Date.now(); if (wait > 0) await sleep(wait);
-      const j = await get1(rel); lastAt = Date.now(); if (j) return j;
+      const j = await get1(rel, ms); lastAt = Date.now(); if (j) return j;
       await sleep(lastErr === 'HTTP 429' ? RETRY_MS * (i + 1) : RETRY_MS / 6);
     }
     return null;
@@ -50,7 +50,9 @@ export async function run(ctx) {
     if (!sources.length) { log(`Laden: keine Echtzeit-Quellen erreichbar (${lastErr || 'leere Liste'})`); return; }
     await mkdir(dir, { recursive: true });
     let st = null; try { st = existsSync(stFile) ? JSON.parse(gunzipSync(await readFile(stFile)).toString('utf8')) : null; } catch (e) { log('Laden: Stamm unlesbar, neu:', /** @type {Error} */ (e).message); }
-    if (st?.v !== 1) st = { v: 1, evse: {}, src: {} };
+    // v2 (24.12.2026): Stamm mit Kennungen für den Status-Export. Ein v1-Stamm bleibt als Bestand erhalten und wird neu eingelesen.
+    if (st?.v === 1) st = { v: 2, evse: st.evse, src: {} };
+    if (st?.v !== 2) st = { v: 2, evse: {}, src: {} };
     // Stamm: je Quelle Seiten bis zum Ende (offset), dann täglich nur Änderungen; Quellen, die weggefallen sind, bleiben bis zur nächsten vollen Runde.
     // Solange der Stamm noch aufgebaut wird, nutzt ein Lauf sein Budget nur dafür (BUILD_MS) und veröffentlicht keine Lage.
     const building = sources.some(s => !st.src[s.uid]?.full), stammMs = building ? BUILD_MS : STAMM_BUDGET_MS; deadline = t0 + stammMs + 30000;
@@ -72,14 +74,12 @@ export async function run(ctx) {
     const done = sources.filter(s => st.src[s.uid]?.full).length;
     if (building && done < sources.length) { log(`Laden: Stamm im Aufbau, ${Object.keys(st.evse).length} Ladepunkte (${done}/${sources.length} Quellen fertig), ${((Date.now() - t0) / 1000).toFixed(0)} s`); return; }
     deadline = Date.now() + BUDGET_MS;
-    // Lage: alle Ladepunkte mit Status ≠ frei, Seite für Seite (erste Seite nennt die Gesamtzahl)
-    const nonFree = [], q = (/** @type {number} */ off) => `evses?source_uids=${encodeURIComponent(sources.map(s => s.uid).join(','))}&statuses=${LD.LADEN.statuses.join(',')}&limit=${LD.LADEN.page}&offset=${off}`;
-    const first = await get(q(0)); if (!first) { log(`Laden: Lage nicht erreichbar (${lastErr})`); return; }
-    const offs = []; for (let o = LD.LADEN.page; o < Math.min(+first.total_count || 0, 200 * LD.LADEN.page); o += LD.LADEN.page) offs.push(o);
-    const pages = [first]; for (const o of offs) { const pg = await get(q(o)); pages.push(pg); if (!pg) break; }
-    if (pages.some(pg => !pg)) { log(`Laden: Lage unvollständig, nicht veröffentlicht (${lastErr})`); return; }
-    for (const pg of pages) for (const e of pg.items || []) nonFree.push({ evse_id: e.evse_id, uid: e.uid, status: e.status });
-    const T = LD.tally(st, nonFree);
+    // Lage: alle Status in einem Abruf (Blättern durch /v1/evses scheiterte an der Drosselung)
+    const json = await get(`${LD.LADEN.export}?source_uids=${encodeURIComponent(sources.map(s => s.uid).join(','))}&limit=1000000`, 120000);
+    const entries = json ? LD.statusEntries(json) : null;
+    if (!entries) { log(`Laden: Lage nicht erreichbar (${lastErr || 'unerwartete Antwort'})`); return; }
+    const { g: T, matched, total } = LD.tally(st, entries), known = Object.keys(st.evse).length;
+    if (matched < LD.LADEN.minMatch * known) { log(`Laden: Lage unvollständig, nicht veröffentlicht (${matched} von ${known} Ladepunkten im Export zugeordnet)`); return; }
     let pr = null; try { pr = existsSync(prFile) ? JSON.parse(gunzipSync(await readFile(prFile)).toString('utf8')) : null; } catch { pr = null; }
     // Profil nur für die Gemeinden mit den meisten Ladepunkten (Dateigröße), dazu alle, die schon eins haben
     const size = Object.entries(T).map(([a, g]) => /** @type {[string, number]} */ ([a, Object.values(g).reduce((x, r) => x + r[0], 0)]));
@@ -97,6 +97,6 @@ export async function run(ctx) {
     const out = SV.withSchema('laden', { at: now, tz: ZONE, quellen: sources.map(s => ({ uid: s.uid, name: s.name, lizenz: s.license, von: s.by })),
       stamm: { ladepunkte: Object.keys(st.evse).length, quellenFertig: done, quellen: sources.length }, sum: LD.summary(T), g: T, prog, profilWochen: weeks });
     await writeFile(outFile, JSON.stringify(out));
-    log(`Laden: ${out.stamm.ladepunkte} Ladepunkte im Stamm (${done}/${sources.length} Quellen fertig), ${nonFree.length} nicht frei, ${Object.keys(prog).length} Gemeinden mit Prognose, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    log(`Laden: ${out.stamm.ladepunkte} Ladepunkte im Stamm (${done}/${sources.length} Quellen fertig), ${matched} zugeordnet (${total} Einträge), ${Object.keys(prog).length} Gemeinden mit Prognose, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   } catch (e) { log('Laden: Fehler', /** @type {Error} */ (e).message); }
 }
