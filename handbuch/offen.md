@@ -7,10 +7,11 @@ Erledigtes steht in [dashboard.md](dashboard.md) (Abschnitt Nachtrunden) und im 
 ## Nachtplan vom 21.12.2026
 
 Die Runden 1–8, N-12, der Anbieter-Schalter und die Punkte „wenn Zeit bleibt“ (E1, N2, M2) sind seit dem 24.12.2026 live.
+L1–L5 sind am 24.12. um 19:50 Uhr in Felix’ Chrome eingespielt (`scripts/laptop-check.mjs`: nichts offen).
 
 | Rest | Stand |
 | --- | --- |
-| L1–L5 (N1) | offen: `gh` und die Sitzung dürfen Workflow-Dateien nicht schreiben, und am 24.12. war weder das Windows- noch das Mac-Chrome bei GitHub angemeldet |
+| Job „kette“ in Chronos (neu durch L1) | nach dem ersten Zeitplan-Lauf von `chronos.yml` prüfen, ob er grün ist |
 | A4 Zahl am App-Symbol | zurückgestellt (braucht Push) |
 | A5 Bildschirmfotos im Manifest | offen |
 | C3 Push mit einem Tipp je Stadt | zurückgestellt (öffentliche ntfy-Themen je Stadt: Grenzen je IP, Actions teilt IPs) |
@@ -34,7 +35,6 @@ Gebaut: Sammler-Phase `laden`, Kasten in Meine Stadt, Messung der Prognose-Treff
 
 ## Braucht Felix
 
-- L1–L5 aus [laptop.md](laptop.md): in seinem Chrome unter `fcou1005` bei GitHub anmelden, dann kann eine Sitzung sie erledigen.
 - L6: Secret `NTFY_MEINE` selbst anlegen ([laptop.md](laptop.md)), damit der Push für „Meine Verbindungen“ läuft.
 - Entscheidungen E-1 bis E-4 (Projekt-Dokument `claude/durchsicht-2026-12-17.md`): E-1 Lime – der Schalter ist gebaut
   (`lib/pulse-anzeige.js`), Lime ist sichtbar.
