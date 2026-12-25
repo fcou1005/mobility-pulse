@@ -7,11 +7,10 @@ Erledigtes steht in [dashboard.md](dashboard.md) (Abschnitt Nachtrunden) und im 
 ## Nachtplan vom 21.12.2026
 
 Die Runden 1–8, N-12, der Anbieter-Schalter und die Punkte „wenn Zeit bleibt“ (E1, N2, M2) sind seit dem 24.12.2026 live.
-L1–L5 sind am 24.12. um 19:50 Uhr in Felix’ Chrome eingespielt (`scripts/laptop-check.mjs`: nichts offen).
+L1–L5 sind am 24.12. um 19:50 Uhr in Felix’ Chrome eingespielt (`scripts/laptop-check.mjs`: nichts offen). Der neue Job „kette“ in Chronos lief am 24.12. um 21:14 Uhr grün.
 
 | Rest | Stand |
 | --- | --- |
-| Job „kette“ in Chronos (neu durch L1) | nach dem ersten Zeitplan-Lauf von `chronos.yml` prüfen, ob er grün ist |
 | A4 Zahl am App-Symbol | zurückgestellt (braucht Push) |
 | A5 Bildschirmfotos im Manifest | offen |
 | C3 Push mit einem Tipp je Stadt | zurückgestellt (öffentliche ntfy-Themen je Stadt: Grenzen je IP, Actions teilt IPs) |
