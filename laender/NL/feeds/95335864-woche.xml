@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95335864-woche.xml</id>
+  <title>Mobility Pulse – Sliedrecht: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95335864-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95335864#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95335864:2026-W51</id>
+    <title>Wochenbericht Sliedrecht, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95335864#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 247; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,1).
+Anbieter: Donkey Republic 236, NS OV Fiets 11.
+Fahrten je Fahrzeug und Tag: Donkey Republic 0,4 (Vorwoche 0,2), NS OV Fiets 0,9 (Vorwoche 0,0).
+Alarme: 1 (ÖPNV eingeschränkt 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 96,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,3 % ausgefallen; am unpünktlichsten 388 (10,5 %), 491 (2,8 %), 416 (1,5 %); Verspätung entsteht vor allem zwischen Sliedrecht, Talmastraat und Sliedrecht, Willem Dreespark (491, +0,8 min je Fahrt) und zwischen Sliedrecht, Nachtegaallaan und Sliedrecht, Burg. Feitsmapark (491, +0,5 min je Fahrt). Echtzeit gab es nur für 22,4 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: Do 24.12. rund 9 % weniger Fahrten, So 27.12. rund 19 % weniger Fahrten.
+Anschlüsse: 12,5 % von 2.500 gezählten Umstiegen geplatzt; am häufigsten an Sliedrecht, Station Baanhoek (12,6 %), Sliedrecht, Station (6,2 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95335864:2026-W50</id>
+    <title>Wochenbericht Sliedrecht, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95335864#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 235; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,1).
+Anbieter: Donkey Republic 218, NS OV Fiets 17.
+Fahrten je Fahrzeug und Tag: Donkey Republic 0,4 (Vorwoche 0,1), NS OV Fiets 0,9 (Vorwoche 1,7).
+Alarme: 1 (fahrplan 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 94,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,5 % ausgefallen; am unpünktlichsten 388 (14,5 %), 491 (3,9 %); Verspätung entsteht vor allem zwischen Sliedrecht, Talmastraat und Sliedrecht, Willem Dreespark (491, +0,4 min je Fahrt) und zwischen Sliedrecht, Nachtegaallaan und Sliedrecht, Burg. Feitsmapark (491, +0,4 min je Fahrt). Echtzeit gab es nur für 24,3 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 680 statt 679 Fahrten; neu: RS41; entfallen: Stoptrein.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95335864:2026-W49</id>
+    <title>Wochenbericht Sliedrecht, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95335864#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 224; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,1).
+Anbieter: Donkey Republic 184, NS OV Fiets 40.
+Alarme: 2 (Flotte 2).</summary>
+  </entry>
+</feed>

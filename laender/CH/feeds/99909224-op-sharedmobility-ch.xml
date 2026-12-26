@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99909224-op-sharedmobility-ch.xml</id>
+  <title>Mobility Pulse – Chur: sharedmobility.ch</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-22T01:59:19Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99909224-op-sharedmobility-ch.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99909224:sharedmobility.ch:1797904759343</id>
+    <title>sharedmobility.ch: Flotte gewachsen in Chur</title>
+    <updated>2026-12-22T01:59:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">199 statt 128 Fahrzeuge im Feed seit dem vorigen Lauf (+71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99909224:sharedmobility.ch:1797879641498</id>
+    <title>sharedmobility.ch: Flotte gewachsen in Chur</title>
+    <updated>2026-12-21T19:00:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">128 statt 69 Fahrzeuge im Feed seit dem vorigen Lauf (+59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99909224:sharedmobility.ch:1797866507954</id>
+    <title>sharedmobility.ch: Flotte geschrumpft in Chur</title>
+    <updated>2026-12-21T15:21:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">81 statt 138 Fahrzeuge im Feed seit dem vorigen Lauf (−57).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99909224:sharedmobility.ch:2026-W51</id>
+    <title>sharedmobility.ch in Chur, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.480, Anteil 36 % aller Fahrten in Chur (Rang 2 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 0,8), Rang 2 von 2; Flotte im Mittel ≈ 211 Fahrzeuge (Vorwoche 199).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99909224:sharedmobility.ch:2026-W50</id>
+    <title>sharedmobility.ch in Chur, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.634, Anteil 43 % aller Fahrten in Chur (Rang 2 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 1,1), Rang 2 von 2; Flotte im Mittel ≈ 206 Fahrzeuge (Vorwoche 207).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99909224:sharedmobility.ch:2026-W49</id>
+    <title>sharedmobility.ch in Chur, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.782, Anteil 40 % aller Fahrten in Chur (Rang 2 von 2).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99909224:sharedmobility.ch:1795974785827</id>
+    <title>sharedmobility.ch: Preise geändert</title>
+    <updated>2026-11-29T17:53:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224&amp;op=sharedmobility.ch#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle sharedmobility.ch); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

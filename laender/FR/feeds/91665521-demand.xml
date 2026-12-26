@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91665521-demand.xml</id>
+  <title>Mobility Pulse – Lille: Nachfrage weicht ab</title>
+  <subtitle>Alarme zum Thema Nachfrage weicht ab aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-25T05:57:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91665521-demand.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91665521#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91665521:-:1798178274929</id>
+    <title>Nachfrage in Lille deutlich unter Plan (−56 %)</title>
+    <updated>2026-12-25T05:57:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91665521#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 241 Fahrtbeginne statt geplant 550 (−56 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91665521:-:1797923084521</id>
+    <title>Nachfrage in Lille deutlich über Plan (+81 %)</title>
+    <updated>2026-12-22T07:04:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91665521#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 730 Fahrtbeginne statt geplant 403 (+81 %, 7 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91665521:-:1797571084817</id>
+    <title>Nachfrage in Lille deutlich über Plan (+64 %)</title>
+    <updated>2026-12-18T05:18:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91665521#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.364 Fahrtbeginne statt geplant 831 (+64 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91665521:-:1797400725823</id>
+    <title>Nachfrage in Lille deutlich über Plan (+58 %)</title>
+    <updated>2026-12-16T05:58:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91665521#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 856 Fahrtbeginne statt geplant 542 (+58 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98469298-op-ns-ov-fiets.xml</id>
+  <title>Mobility Pulse – Deventer: NS OV Fiets</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-23T08:24:14Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98469298-op-ns-ov-fiets.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1798014254073</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Deventer</title>
+    <updated>2026-12-23T08:24:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">83 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (−40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797928375873</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Deventer</title>
+    <updated>2026-12-22T08:32:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">66 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (−57).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797927091994</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-12-22T08:11:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 79 Fahrzeuge im Feed seit dem vorigen Lauf (+44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797866458835</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Deventer</title>
+    <updated>2026-12-21T15:20:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">83 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (−40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797865125346</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-12-21T14:58:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 73 Fahrzeuge im Feed seit dem vorigen Lauf (+50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797854630068</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Deventer</title>
+    <updated>2026-12-21T12:03:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">64 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (−59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797853356186</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-12-21T11:42:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 63 Fahrzeuge im Feed seit dem vorigen Lauf (+60).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797852002141</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Deventer</title>
+    <updated>2026-12-21T11:20:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">63 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (−60).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797850689750</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-12-21T10:58:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 62 Fahrzeuge im Feed seit dem vorigen Lauf (+61).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:98469298:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">NS OV Fiets lieferte in Deventer in KW 50 66 % und in KW 51 56 % der Läufe (KW 50: rund 56 Stunden aus, nicht erreichbar; KW 51: rund 73 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98469298:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets in Deventer, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 482, Anteil 100 % aller Fahrten in Deventer (Rang 1 von 1).
+Feed: lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,5), Rang 1 von 1; Flotte im Mittel ≈ 62 Fahrzeuge (Vorwoche 116).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1797516304203</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Deventer</title>
+    <updated>2026-12-17T14:05:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">39 statt 123 Fahrzeuge im Feed seit dem vorigen Lauf (−84).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:98469298:NS%20OV%20Fiets:1797393106639</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T03:51:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 24 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:98469298:NS%20OV%20Fiets:1797260213142</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T14:56:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 12 Uhr weniger als die Hälfte der üblichen Fahrzeuge (83 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 10 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98469298:NS%20OV%20Fiets:2026-W50</id>
+    <title>NS OV Fiets in Deventer, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 381, Anteil 100 % aller Fahrten in Deventer (Rang 1 von 1).
+Feed: lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 1,6), Rang 1 von 1; Flotte im Mittel ≈ 75 Fahrzeuge (Vorwoche 18).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 84 Fahrzeuge im Feed seit dem vorigen Lauf (+39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 65 Fahrzeuge im Feed seit dem vorigen Lauf (+58).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">107 statt 69 Fahrzeuge im Feed seit dem vorigen Lauf (+38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1796111022822</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Deventer</title>
+    <updated>2026-12-01T07:43:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">68 statt 103 Fahrzeuge im Feed seit dem vorigen Lauf (−35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:98469298:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Deventer</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 77 Fahrzeuge im Feed seit dem vorigen Lauf (+46).</summary>
+  </entry>
+</feed>

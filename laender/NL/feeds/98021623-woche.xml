@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98021623-woche.xml</id>
+  <title>Mobility Pulse – Harderwijk: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98021623-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98021623#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98021623:2026-W51</id>
+    <title>Wochenbericht Harderwijk, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98021623#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 213; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 0,6).
+Alarme: 2 (ÖPNV eingeschränkt 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 90,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 104 (16,3 %), 101 (13,6 %), 216 (10,6 %); Verspätung entsteht vor allem zwischen Harderwijk, Zuidwalstraat und Harderwijk, Burg. de Meesterstraat (216, +0,9 min je Fahrt) und zwischen Harderwijk, Burg. de Meesterstraat und Lelystad, Vogelweg (207, +0,9 min je Fahrt). Echtzeit gab es nur für 30,5 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 9 % weniger Fahrten.
+Anschlüsse: 14,4 % von 5.558 gezählten Umstiegen geplatzt; am häufigsten an Harderwijk, Station (17,5 %), Harderwijk, Centrum (16,4 %), Harderwijk, Ziekenhuis Sint Jansdal (16,3 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98021623:2026-W50</id>
+    <title>Wochenbericht Harderwijk, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98021623#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 200; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,4).
+Alarme: 7 (Flotte 5, fahrplan 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 87,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 1 (18,4 %), 216 (17,6 %), 104 (16,5 %); Verspätung entsteht vor allem zwischen Harderwijk, Station und Harderwijk, Westermeenweg (114, +0,8 min je Fahrt) und zwischen Harderwijk, Zuidwalstraat und Harderwijk, Burg. de Meesterstraat (147, +0,8 min je Fahrt). Echtzeit gab es nur für 15,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,0 % von 349 gezählten Umstiegen geplatzt; am häufigsten an Harderwijk, Station (12,3 %), Harderwijk, Dolfinarium (10,9 %), Harderwijk, Burg. de Meesterstraat (10,2 %).
+Fahrplanwechsel am 13.12.: werktags 502 statt 572 Fahrten; neu: S56; entfallen: Sprinter, 1.</summary>
+  </entry>
+</feed>

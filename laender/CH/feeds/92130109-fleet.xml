@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92130109-fleet.xml</id>
+  <title>Mobility Pulse – St. Gallen: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T20:52:27Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92130109-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92130109#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92130109:sharedmobility.ch:1797886347493</id>
+    <title>sharedmobility.ch: Flotte gewachsen in St. Gallen</title>
+    <updated>2026-12-21T20:52:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92130109#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">267 statt 199 Fahrzeuge im Feed seit dem vorigen Lauf (+68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92130109:sharedmobility.ch:1797859959994</id>
+    <title>sharedmobility.ch: Flotte geschrumpft in St. Gallen</title>
+    <updated>2026-12-21T13:32:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92130109#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">200 statt 286 Fahrzeuge im Feed seit dem vorigen Lauf (−86).</summary>
+  </entry>
+</feed>

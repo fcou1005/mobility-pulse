@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90190124-demand.xml</id>
+  <title>Mobility Pulse – Osaka: Nachfrage weicht ab</title>
+  <subtitle>Alarme zum Thema Nachfrage weicht ab aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-25T04:11:19Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90190124-demand.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1798171879261</id>
+    <title>Nachfrage in Osaka deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-25T04:11:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.783 Fahrtbeginne statt geplant 3.042 (−41 %, 12 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1798068205502</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+92 %)</title>
+    <updated>2026-12-23T23:23:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.585 Fahrtbeginne statt geplant 827 (+92 %, 8 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1797977357047</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+80 %)</title>
+    <updated>2026-12-22T22:09:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 889 Fahrtbeginne statt geplant 494 (+80 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1797887589013</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+51 %)</title>
+    <updated>2026-12-21T21:13:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 747 Fahrtbeginne statt geplant 494 (+51 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1797717937661</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+48 %)</title>
+    <updated>2026-12-19T22:05:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.047 Fahrtbeginne statt geplant 708 (+48 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1797127566584</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+49 %)</title>
+    <updated>2026-12-13T02:06:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.891 Fahrtbeginne statt geplant 1.273 (+49 %, 10 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1796939657031</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+43 %)</title>
+    <updated>2026-12-10T21:54:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 826 Fahrtbeginne statt geplant 576 (+43 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1796529378498</id>
+    <title>Nachfrage in Osaka deutlich unter Plan (−43 %)</title>
+    <updated>2026-12-06T03:56:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.507 Fahrtbeginne statt geplant 2.622 (−43 %, 12 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:90190124:-:1796423260285</id>
+    <title>Nachfrage in Osaka deutlich über Plan (+52 %)</title>
+    <updated>2026-12-04T22:27:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.168 Fahrtbeginne statt geplant 770 (+52 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+</feed>

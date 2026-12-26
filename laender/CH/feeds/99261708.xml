@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99261708.xml</id>
+  <title>Mobility Pulse – Crans (VD)</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T02:27:27Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99261708.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99261708#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:99261708:Voi:1798252047464</id>
+    <title>Voi: Feed läuft wieder</title>
+    <updated>2026-12-26T02:27:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99261708#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle voi_ch liefert wieder wechselnde Fahrzeuge (eingefroren seit gut 31 Stunden). Die Fahrzeuge zählen ab diesem Lauf wieder. Gleichzeitig 39 weitere Gemeinden (1 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:99261708:Voi:1798227534332</id>
+    <title>Voi: Feed eingefroren</title>
+    <updated>2026-12-25T19:38:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99261708#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle voi_ch liefert seit 24 Stunden dieselben 3.827 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 39 weitere Gemeinden (1 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99261708:Voi:1798205762210</id>
+    <title>Voi: Winterpause in Crans (VD)?</title>
+    <updated>2026-12-25T13:36:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99261708#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 10 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall. Gleichzeitig 2 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99261708:Voi:1798036285008</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-23T14:31:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99261708#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 10 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99261708:Voi:1797794063362</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-20T19:14:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99261708#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (97 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 8 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+</feed>

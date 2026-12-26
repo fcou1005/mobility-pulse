@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/06412000-woche.xml</id>
+  <title>Mobility Pulse – Frankfurt am Main: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/06412000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06412000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:06412000:2026-W51</id>
+    <title>Wochenbericht Frankfurt am Main, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06412000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 58.927 (+10 %); je verfügbares Fahrzeug und Tag 1,9 (Vorwoche 1,7).
+Anbieter: Lime 50.757 (+9 %), DB Connect 8.146 (+12 %), deer 13.
+Fahrten je Fahrzeug und Tag: Lime 2,2 (Vorwoche 1,9), DB Connect 1,0 (Vorwoche 0,9), deer 0,1 (Vorwoche 0,0).
+Alarme: 1 (Fahrplan 1).
+Feeds: Lime lieferte in 94 % der Läufe (rund 9 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+ÖPNV: 91,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten S2 (25,7 %), X17 (23,8 %), S9 (22,8 %); Verspätung entsteht vor allem zwischen F Seckbacher Landstraße und F Bornheim Mitte (U4, +1,3 min je Fahrt) und zwischen F Goetheturm und F Schnappbornweg (48, +1,8 min je Fahrt).
+Anschlüsse: 11,7 % von 383.212 gezählten Umstiegen geplatzt; am häufigsten an Frankfurt(M) Flughafen Fernbahnhof (32,9 %), Frankfurt(M) Flughafen Regionalbf (26,8 %), F Berkersheim Bahnhof (26,5 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +8,8 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Lime 311 (Vorwoche 293), DB Connect 71 (Vorwoche 72); Führung gewechselt in 17 von 351 Zellen, vor allem von DB Connect zu Lime (12), von Lime zu DB Connect (5).
+Diese Woche: 3 Termine, die größten: Ehrlich Brothers – Wonderworld (Shows 15:00 und 19:00) (Festhalle Frankfurt, So., 15:00) – dort zuletzt −14 % Fahrtbeginne im Umkreis; Ehrlich Brothers (Festhalle Frankfurt, Mo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:06412000:2026-W50</id>
+    <title>Wochenbericht Frankfurt am Main, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06412000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 53.699 (−8 %); je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 1,8).
+Anbieter: Lime 46.370 (−7 %), DB Connect 7.303 (−16 %), Flinkster 26 (+13 %).
+Fahrten je Fahrzeug und Tag: Lime 1,9 (Vorwoche 2,0), DB Connect 0,9 (Vorwoche 1,0), Flinkster 0,8 (Vorwoche 0,5).
+Alarme: 2 (Nachfrage 1, fahrplan 1).
+Feeds: alle 5 Anbieter durchgehend.
+Veranstaltungsziele: 1 Termin gemessen – 1 weniger als geschätzt.
+ÖPNV: 87,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,8 % ausgefallen; am unpünktlichsten S2 (30,6 %), S1 (28,0 %), X17 (26,6 %); Verspätung entsteht vor allem zwischen F Heerstraße und F Friedhof Westhausen (U7, +4,9 min je Fahrt) und zwischen F Konstablerwache und F Musterschule (U5, +3,1 min je Fahrt).
+Anschlüsse: 10,6 % von 73.155 gezählten Umstiegen geplatzt; am häufigsten an Frankfurt(M) Flughafen Fernbahnhof, Frankfurt a.M. (32,2 %), F Karmeliterkloster (28,3 %), F Römer/Paulskirche (21,6 %).
+Fahrplanwechsel am 13.12.: werktags 16.430 statt 16.574 Fahrten; entfallen: 23, X53, AIR, RB40.
+Diese Woche: 10 Termine, die größten: Wed 16.–Sun (Festhalle Frankfurt, So) – dort zuletzt +9 % Fahrtbeginne im Umkreis.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:06412000:2026-W49</id>
+    <title>Wochenbericht Frankfurt am Main, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06412000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 58.428 (+5 %); je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 1,7).
+Anbieter: Lime 49.739 (+5 %), DB Connect 8.661 (+8 %), Flinkster 23 (−4 %).
+Keine Alarme.
+Diese Woche: 4 Termine, die größten: Bonez MC &amp; RAF Camora – 10 Jahre Palmen aus Plastik (Festhalle Frankfurt, Di., 19:00) – dort zuletzt +20 % Fahrtbeginne im Umkreis.</summary>
+  </entry>
+</feed>

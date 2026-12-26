@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95386034-op-ns-ov-fiets.xml</id>
+  <title>Mobility Pulse – Meppel: NS OV Fiets</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T18:04:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95386034-op-ns-ov-fiets.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95386034&amp;op=NS%20OV%20Fiets#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:95386034:NS%20OV%20Fiets:1798308263066</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-26T18:04:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95386034&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (59 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95386034:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets in Meppel, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95386034&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 132, Anteil 100 % aller Fahrten in Meppel (Rang 1 von 1).
+Feed: lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 0,3), Rang 1 von 1; Flotte im Mittel ≈ 14 Fahrzeuge (Vorwoche 28).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:95386034:NS%20OV%20Fiets:1797264231358</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T16:03:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95386034&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 13 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 23 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+</feed>

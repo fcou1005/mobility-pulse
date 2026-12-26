@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05974028-woche.xml</id>
+  <title>Mobility Pulse – Lippstadt: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05974028-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05974028#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05974028:2026-W51</id>
+    <title>Wochenbericht Lippstadt, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05974028#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 409 (+30 %); je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,3).
+Alarme: 9 (Quelle 9).
+Feeds: nextbike lieferte in 77 % der Läufe (rund 37 Stunden aus, nicht erreichbar).
+ÖPNV: 82,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten RB89 (33,9 %), 80 (29,4 %), 70 (16,5 %). Echtzeit gab es nur für 32,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 15,8 % von 1.646 gezählten Umstiegen geplatzt; am häufigsten an Lippstadt (16,4 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +14,4 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05974028:2026-W50</id>
+    <title>Wochenbericht Lippstadt, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05974028#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 314 (−7 %); je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,4).
+Keine Alarme.
+Feed nextbike: durchgehend.
+ÖPNV: 85,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten RB89 (38,4 %), 80 (28,3 %), 70 (14,5 %). Echtzeit gab es nur für 28,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 1.005 statt 1.003 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05974028:2026-W49</id>
+    <title>Wochenbericht Lippstadt, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05974028#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 337 (−11 %); je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,4).
+Keine Alarme.</summary>
+  </entry>
+</feed>

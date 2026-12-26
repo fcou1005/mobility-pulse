@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94221502-op-sharedmobility-ch.xml</id>
+  <title>Mobility Pulse – Biel/Bienne: sharedmobility.ch</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:12:12Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94221502-op-sharedmobility-ch.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221502&amp;op=sharedmobility.ch#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94221502:sharedmobility.ch:2026-W51</id>
+    <title>sharedmobility.ch in Biel/Bienne, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221502&amp;op=sharedmobility.ch#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.738, Anteil 70 % aller Fahrten in Biel/Bienne (Rang 1 von 3).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5), Rang 2 von 3; Flotte im Mittel ≈ 538 Fahrzeuge (Vorwoche 524).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94221502:sharedmobility.ch:2026-W50</id>
+    <title>sharedmobility.ch in Biel/Bienne, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221502&amp;op=sharedmobility.ch#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.787, Anteil 67 % aller Fahrten in Biel/Bienne (Rang 1 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,6), Rang 2 von 4; Flotte im Mittel ≈ 518 Fahrzeuge (Vorwoche 535).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94221502:sharedmobility.ch:2026-W49</id>
+    <title>sharedmobility.ch in Biel/Bienne, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221502&amp;op=sharedmobility.ch#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.849, Anteil 71 % aller Fahrten in Biel/Bienne (Rang 1 von 4).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:94221502:sharedmobility.ch:1795974785827</id>
+    <title>sharedmobility.ch: Preise geändert</title>
+    <updated>2026-11-29T17:53:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221502&amp;op=sharedmobility.ch#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle sharedmobility.ch); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

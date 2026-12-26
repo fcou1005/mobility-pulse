@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99592011-woche.xml</id>
+  <title>Mobility Pulse – Bègles: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99592011-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99592011#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99592011:2026-W51</id>
+    <title>Wochenbericht Bègles, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99592011#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.088; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,1).
+Anbieter: Le Vélo par TBM 831, Pony 564, Dott 559.
+Fahrten je Fahrzeug und Tag: Le Vélo par TBM 1,1 (Vorwoche 0,9), Pony 1,2 (Vorwoche 1,1), Dott 1,1 (Vorwoche 1,5).
+Alarme: 1 (ÖPNV 1).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 81,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,7 % ausgefallen; am unpünktlichsten 15 (19,1 %), F (18,9 %), 89 (18,4 %); Verspätung entsteht vor allem zwischen Calais - Centujean und Gare de bègles (F, +0,7 min je Fahrt) und zwischen Domaine de la Plantation und Arches de l&apos;Estey (15, +0,7 min je Fahrt).
+Anschlüsse: 17,4 % von 30.582 gezählten Umstiegen geplatzt; am häufigsten an Salengro (19,2 %), Lénine (18,4 %), Villenave Centre (Pont de la Maye) (18,3 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99592011:2026-W50</id>
+    <title>Wochenbericht Bègles, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99592011#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.927; je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 1,1).
+Anbieter: Le Vélo par TBM 854, Pony 491, Dott 481.
+Fahrten je Fahrzeug und Tag: Le Vélo par TBM 1,2 (Vorwoche 0,9), Pony 1,2 (Vorwoche 1,0), Dott 1,5 (Vorwoche 1,6).
+Alarme: 4 (ÖPNV 3, fahrplan 1).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 81,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,4 % ausgefallen; am unpünktlichsten C (19,7 %), F (19,4 %), 5 (17,5 %); Verspätung entsteht vor allem zwischen Calais - Centujean und Gare de bègles (F, +0,9 min je Fahrt) und zwischen Domaine de la Plantation und Arches de l&apos;Estey (15, +0,7 min je Fahrt).
+Anschlüsse: 16,5 % von 5.086 gezählten Umstiegen geplatzt; am häufigsten an Terres Neuves (18,6 %), Le Dorat 2 (18,5 %), Parc de Mussonville (17,4 %).
+Fahrplanwechsel am 13.12.: werktags 1.426 statt 2 Fahrten; neu: C, F, 5, 15.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99592011:2026-W49</id>
+    <title>Wochenbericht Bègles, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99592011#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.243; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 0,7).
+Anbieter: Le Vélo par TBM 952, Pony 597, Dott 572.
+Alarme: 1 (Preise 1).</summary>
+  </entry>
+</feed>

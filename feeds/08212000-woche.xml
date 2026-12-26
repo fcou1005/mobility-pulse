@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08212000-woche.xml</id>
+  <title>Mobility Pulse – Karlsruhe: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08212000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08212000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08212000:2026-W51</id>
+    <title>Wochenbericht Karlsruhe, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08212000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 38.852 (+9 %); je verfügbares Fahrzeug und Tag 2,5 (Vorwoche 2,3).
+Anbieter: nextbike 16.626 (+6 %), Voi 12.791 (+12 %), Bolt 5.107 (+14 %).
+Fahrten je Fahrzeug und Tag: nextbike 5,2 (Vorwoche 4,9), Voi 3,1 (Vorwoche 2,7), Bolt 1,2 (Vorwoche 1,1).
+Alarme: 1 (Fahrplan 1).
+Feeds: Voi lieferte in 96 % der Läufe (rund 6 Stunden aus, nicht erreichbar), stadtmobil lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); die übrigen 5 durchgehend.
+Veranstaltungsziele: 1 Termin gemessen – 1 vom Angebot begrenzt.
+ÖPNV: 85,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,1 % ausgefallen; am unpünktlichsten S2 (37,5 %), RE1 (34,0 %), 158 (32,2 %).
+Anschlüsse: 14,8 % von 71.105 gezählten Umstiegen geplatzt; am häufigsten an KA Hirtenweg/Technologiepark (26,8 %), Europaplatz (U), Karlsruhe (24,9 %), Hagsfeld Bahnhof (24,4 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +4,7 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Bolt 92 (Vorwoche 98), Voi 75 (Vorwoche 68), Dott 65 (Vorwoche 62); Führung gewechselt in 54 von 221 Zellen, vor allem von Bolt zu Dott (10), von Dott zu Bolt (7).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08212000:2026-W50</id>
+    <title>Wochenbericht Karlsruhe, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08212000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 35.615 (−11 %); je verfügbares Fahrzeug und Tag 2,3 (Vorwoche 2,6).
+Anbieter: nextbike 15.723 (−9 %), Voi 11.463 (−10 %), Bolt 4.468 (−16 %).
+Fahrten je Fahrzeug und Tag: nextbike 4,9 (Vorwoche 5,7), Voi 2,7 (Vorwoche 3,1), Bolt 1,1 (Vorwoche 1,2).
+Alarme: 5 (ÖPNV 3, fahrplan 2).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 83,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,3 % ausgefallen; am unpünktlichsten RE1 (38,1 %), S2 (36,4 %), S8 (32,0 %).
+Anschlüsse: 12,0 % von 10.445 gezählten Umstiegen geplatzt; am häufigsten an Karlsruhe-Durlach (21,1 %), Europaplatz (U), Karlsruhe (15,8 %), KA Tullastraße/Alter Schlachthof (15,4 %).
+Fahrplanwechsel am 13.12.: werktags 5.393 statt 5.419 Fahrten; entfallen: RB44, S71.
+Diese Woche: 1 Termine, die größten: Karlsruher SC – Dynamo Dresden (Wildparkstadion, Sa., 13:00) – dort zuletzt ×16 Fahrtbeginne im Umkreis.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08212000:2026-W49</id>
+    <title>Wochenbericht Karlsruhe, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08212000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 39.901 (+1 %); je verfügbares Fahrzeug und Tag 2,6 (Vorwoche 2,5).
+Anbieter: nextbike 17.364 (−4 %), Voi 12.732 (+7 %), Bolt 5.329 (+2 %).
+Keine Alarme.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98372354-op-velib.xml</id>
+  <title>Mobility Pulse – Levallois-Perret: Vélib&apos;</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T03:56:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98372354-op-velib.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98372354&amp;op=V%C3%A9lib&apos;#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:98372354:V%C3%A9lib&apos;:1798257415034</id>
+    <title>Vélib&apos;: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-26T03:56:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98372354&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (53 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Vélib&apos;, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:98372354:V%C3%A9lib&apos;:2026-W51</id>
+    <title>Vélib&apos;: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:31:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98372354&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Vélib&apos; lieferte in Levallois-Perret in KW 50 51 % und in KW 51 49 % der Läufe (KW 50: rund 82 Stunden aus, veraltet oder eingefroren; KW 51: rund 84 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98372354:V%C3%A9lib&apos;:2026-W51</id>
+    <title>Vélib&apos; in Levallois-Perret, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98372354&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 555, Anteil 43 % aller Fahrten in Levallois-Perret (Rang 1 von 4).
+Feed: lieferte in 49 % der Läufe (rund 84 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7), Rang 4 von 4; Flotte im Mittel ≈ 104 Fahrzeuge (Vorwoche 106).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98372354:V%C3%A9lib&apos;:2026-W50</id>
+    <title>Vélib&apos; in Levallois-Perret, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98372354&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 549, Anteil 49 % aller Fahrten in Levallois-Perret (Rang 1 von 4).
+Feed: lieferte in 51 % der Läufe (rund 82 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,9), Rang 4 von 4; Flotte im Mittel ≈ 101 Fahrzeuge (Vorwoche 64).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98372354:V%C3%A9lib&apos;:2026-W49</id>
+    <title>Vélib&apos; in Levallois-Perret, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98372354&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 609, Anteil 50 % aller Fahrten in Levallois-Perret (Rang 1 von 4).</summary>
+  </entry>
+</feed>

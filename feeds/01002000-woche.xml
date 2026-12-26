@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/01002000-woche.xml</id>
+  <title>Mobility Pulse – Kiel: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/01002000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01002000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:01002000:2026-W51</id>
+    <title>Wochenbericht Kiel, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01002000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.971 (−4 %); je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,8).
+Alarme: 1 (Fahrplan 1).
+Feeds: alle 2 Anbieter durchgehend.
+Veranstaltungsziele: 2 Termine gemessen – 2 weniger als geschätzt.
+ÖPNV: 87,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,0 % ausgefallen; am unpünktlichsten 310 (28,1 %), 50 (25,2 %), 765 (23,0 %).
+Anschlüsse: 12,1 % von 116.457 gezählten Umstiegen geplatzt; am häufigsten an Eiderbrücke C (28,2 %), Am Reben A (26,7 %), Hansastraße A (25,1 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach −10,7 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Diese Woche: 1 Termin, die größten: THW Kiel – Frisch Auf Göppingen (HBL, Ostseehalle) (Ostseehalle, Di., 20:00) – dort zuletzt −48 % Fahrtbeginne im Umkreis.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:01002000:2026-W50</id>
+    <title>Wochenbericht Kiel, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01002000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.054 (+4 %); je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7).
+Alarme: 5 (storm 4, fahrplan 1).
+Feeds: alle 2 Anbieter durchgehend.
+Veranstaltungsziele: 2 Termine gemessen – 2 weniger als geschätzt.
+ÖPNV: 86,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,0 % ausgefallen; am unpünktlichsten 50 (31,1 %), 310 (26,1 %), 765 (22,6 %). Echtzeit gab es nur für 49,0 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 13,5 % von 12.977 gezählten Umstiegen geplatzt; am häufigsten an Andreas-Gayk-Straße A1 (25,6 %), Kiel ZOB (18,9 %), Dreiecksplatz A (16,5 %).
+Fahrplanwechsel am 13.12.: werktags 3.656 statt 3.708 Fahrten; entfallen: 410.
+Diese Woche: 2 Termine, die größten: Last Christmas Miracle (Ostseehalle, Mo., 20:00) – dort zuletzt −8 % Fahrtbeginne im Umkreis; THW Kiel – MT Melsungen (HBL, Ostseehalle) (Ostseehalle, Sa., 19:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:01002000:2026-W49</id>
+    <title>Wochenbericht Kiel, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01002000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.982 (−12 %); je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,8).
+Keine Alarme.
+Diese Woche: 4 Termine, die größten: Holstein Kiel – Hannover 96 (Holstein-Stadion, Sa., 13:00); Das Kieler Weihnachtssingen | Weihnachtsbuffet (Ostseehalle, Fr., 18:00) – dort zuletzt +9 % Fahrtbeginne im Umkreis; Das Kieler Weihnachtssingen (Ostseehalle, Fr., 20:00).</summary>
+  </entry>
+</feed>

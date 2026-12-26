@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95907035-op-voi.xml</id>
+  <title>Mobility Pulse – Boulogne-Billancourt: Voi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95907035-op-voi.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95907035&amp;op=Voi#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95907035:Voi:2026-W51</id>
+    <title>Voi in Boulogne-Billancourt, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95907035&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 34, Anteil 1 % aller Fahrten in Boulogne-Billancourt (Rang 5 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 2,7 (Vorwoche 3,3), Rang 3 von 5; Flotte im Mittel ≈ 2 Fahrzeuge (Vorwoche 2).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:95907035:Voi:1797311163280</id>
+    <title>Voi: Preise geändert</title>
+    <updated>2026-12-15T05:06:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95907035&amp;op=Voi#live"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle voi_Paris); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95907035:Voi:2026-W50</id>
+    <title>Voi in Boulogne-Billancourt, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95907035&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 34, Anteil 1 % aller Fahrten in Boulogne-Billancourt (Rang 5 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 0,6), Rang 4 von 5; Flotte im Mittel ≈ 3 Fahrzeuge (Vorwoche 4).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95907035:Voi:2026-W49</id>
+    <title>Voi in Boulogne-Billancourt, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95907035&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 39, Anteil 2 % aller Fahrten in Boulogne-Billancourt (Rang 5 von 5).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/09162000-woche.xml</id>
+  <title>Mobility Pulse – München: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/09162000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09162000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09162000:2026-W51</id>
+    <title>Wochenbericht München, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09162000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 40.071 (+23 %); je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,6).
+Anbieter: Dott 21.104 (+17 %), nextbike 17.124 (+30 %), DB Connect 1.815 (+28 %).
+Fahrten je Fahrzeug und Tag: Dott 0,9 (Vorwoche 0,7), nextbike 0,7 (Vorwoche 0,6), DB Connect 0,3 (Vorwoche 0,2).
+Alarme: 3 (Flotte 2, Fahrplan 1).
+Feeds: Bird lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), nextbike lieferte in 98 % der Läufe (rund 3 Stunden aus, nicht erreichbar), Donkey lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); die übrigen 4 durchgehend.
+2 Wochen in Folge unter 95 %: Bird (KW 50: 0 %, KW 51: 0 %).
+ÖPNV: 91,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,6 % ausgefallen; am unpünktlichsten S1 (53,3 %), 151 (52,7 %), S2 (36,8 %); Verspätung entsteht vor allem zwischen FN Manzell, Brücke und Erftstadt Friesheim Niederweg (168, +3,2 min je Fahrt) und zwischen Ulm Harthauser Straße und Kriftel Weingartenschule Nxxx (63, +1,5 min je Fahrt).
+Anschlüsse: 10,0 % von 1.339.583 gezählten Umstiegen geplatzt; am häufigsten an Waldfriedhof (27,5 %), München Hbf (24,5 %), Drygalski-Allee (24,5 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +14,1 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): nextbike 269 (Vorwoche 244), DB Connect 45 (Vorwoche 53), Dott 33 (Vorwoche 56); Führung gewechselt in 23 von 312 Zellen, vor allem von Dott zu nextbike (14), von DB Connect zu nextbike (5).
+Diese Woche: 4 Termine, die größten: Bonez MC &amp; RAF Camora  (Olympiahalle München, Mo., 19:30); Manifest Girls (Zenith, Do).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09162000:2026-W50</id>
+    <title>Wochenbericht München, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09162000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 32.571 (−16 %); je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,7).
+Anbieter: Dott 17.978 (−13 %), nextbike 13.137 (−20 %), DB Connect 1.421 (−14 %).
+Fahrten je Fahrzeug und Tag: Dott 0,7 (Vorwoche 0,8), nextbike 0,6 (Vorwoche 0,7), DB Connect 0,2 (Vorwoche 0,2).
+Alarme: 9 (storm 6, fahrplan 2, Nachfrage 1).
+Feeds: Bird lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); die übrigen 7 durchgehend.
+ÖPNV: 88,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,8 % ausgefallen; am unpünktlichsten 151 (61,2 %), S1 (53,7 %), S2 (40,0 %); Verspätung entsteht vor allem zwischen Bajuwarenstraße und München-Trudering (194, +7,2 min je Fahrt) und zwischen Arabellapark/Klinikum Bogenh. und Arabellapark (183, +5,2 min je Fahrt).
+Anschlüsse: 7,5 % von 226.546 gezählten Umstiegen geplatzt; am häufigsten an München Hbf (27,7 %), Englschalkinger Straße (20,1 %), München Leuchtenbergring (19,1 %).
+Fahrplanwechsel am 13.12.: werktags 24.434 statt 25.377 Fahrten; entfallen: X30, X35, 58, 68.
+Diese Woche: 11 Termine, die größten: FC Bayern München – SV Werder Bremen (Allianz-Arena, Fr., 20:30); Michael Tsokos (Olympiahalle München, Di., 20:00); PUR (Olympiahalle München, Mi., 20:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09162000:2026-W49</id>
+    <title>Wochenbericht München, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09162000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 38.747 (+8 %); je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,6).
+Anbieter: Dott 20.750 (+17 %), nextbike 16.336 (±0 %), DB Connect 1.654 (+3 %).
+Keine Alarme.
+Diese Woche: 6 Termine, die größten: FC Bayern München – Slavia Prag (Allianz-Arena, Di., 21:00); Blok3 (Olympiahalle München, Fr., 20:30); Rea Garvey’s (Olympiahalle München, Sa., 20:00).</summary>
+  </entry>
+</feed>

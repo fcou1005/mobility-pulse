@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92461272-woche.xml</id>
+  <title>Mobility Pulse – Saint-Herblain: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92461272-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92461272#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92461272:2026-W51</id>
+    <title>Wochenbericht Saint-Herblain, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92461272#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 639; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,3).
+Anbieter: Voi 597, Naolib Micromob&apos; 42.
+Fahrten je Fahrzeug und Tag: Voi 0,6 (Vorwoche 0,3), Naolib Micromob&apos; 0,2 (Vorwoche 0,0).
+Keine Alarme.
+Feeds: Marguerite - Véhicule en libre-service à lieferte in 50 % der Läufe (rund 83 Stunden aus: 1 nicht erreichbar, 82 veraltet oder eingefroren); die übrigen 5 durchgehend.
+2 Wochen in Folge unter 95 %: Marguerite - Véhicule en libre-service à (KW 50: 51 %, KW 51: 50 %).
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Voi 28 (Vorwoche 28), Naolib Micromob&apos; 9 (Vorwoche 8); Führung gewechselt in 0 von 36 Zellen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92461272:2026-W50</id>
+    <title>Wochenbericht Saint-Herblain, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92461272#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 524; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,4).
+Anbieter: Voi 499, Naolib Micromob&apos; 25.
+Fahrten je Fahrzeug und Tag: Voi 0,5 (Vorwoche 0,5), Naolib Micromob&apos; 0,1 (Vorwoche 0,2).
+Keine Alarme.
+Feeds: Marguerite - Véhicule en libre-service à lieferte in 51 % der Läufe (rund 82 Stunden aus, veraltet oder eingefroren); die übrigen 4 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92461272:2026-W49</id>
+    <title>Wochenbericht Saint-Herblain, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92461272#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 548; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,4).
+Anbieter: Voi 497, Naolib Micromob&apos; 51.
+Alarme: 2 (zone 1, Preise 1).</summary>
+  </entry>
+</feed>

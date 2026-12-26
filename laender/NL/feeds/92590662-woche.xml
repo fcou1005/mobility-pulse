@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92590662-woche.xml</id>
+  <title>Mobility Pulse – Tilburg: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92590662-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92590662:2026-W51</id>
+    <title>Wochenbericht Tilburg, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.640; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7).
+Anbieter: Check Technologies 2.091, NS OV Fiets 549.
+Fahrten je Fahrzeug und Tag: Check Technologies 0,9 (Vorwoche 0,9), NS OV Fiets 0,5 (Vorwoche 0,4).
+Alarme: 2 (Lieferlücke 2).
+Feeds: Felyx lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 83,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,8 % ausgefallen; am unpünktlichsten 343 (27,2 %), 330 (25,3 %), 531 (24,3 %); Verspätung entsteht vor allem zwischen Tilburg, Strausslaan und Tilburg, Busstation Noord (1, +1,2 min je Fahrt) und zwischen Tilburg, Noordhoekring und Tilburg, Centraal Station (6, +1,6 min je Fahrt). Echtzeit gab es nur für 45,3 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: Do 24.12. rund 10 % weniger Fahrten, So 27.12. rund 13 % weniger Fahrten.
+Anschlüsse: 17,7 % von 85.361 gezählten Umstiegen geplatzt; am häufigsten an Tilburg, Fatimastraat (27,1 %), Tilburg, Prof. v. Buchemlaan (27,0 %), Tilburg, Ringbaan West Rotonde (23,2 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92590662:2026-W50</id>
+    <title>Wochenbericht Tilburg, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.861; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,9).
+Anbieter: Check Technologies 2.053, NS OV Fiets 808.
+Fahrten je Fahrzeug und Tag: Check Technologies 1,0 (Vorwoche 0,9), NS OV Fiets 0,6 (Vorwoche 0,4).
+Alarme: 4 (fahrplan 2, Nachfrage 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 87,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 3,3 % ausgefallen; am unpünktlichsten 601 (16,5 %), 143 (16,4 %), 300 (15,3 %); Verspätung entsteht vor allem zwischen Tilburg, Mahlerstraat und Tilburg, Busstation Noord (1, +1,2 min je Fahrt) und zwischen Tilburg, Strausslaan und Tilburg, Busstation Noord (1, +1,0 min je Fahrt). Echtzeit gab es nur für 45,3 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 15,1 % von 14.162 gezählten Umstiegen geplatzt; am häufigsten an Tilburg, Oeralweg (26,0 %), Tilburg, Eifelweg (22,4 %), Tilburg, Prof. Cobbenhagenlaan (22,2 %).
+Fahrplanwechsel am 13.12.: werktags 1.989 statt 1.878 Fahrten; neu: 330, S66, 532, S64; entfallen: Intercity, Sprinter, 8, 300.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92590662:2026-W49</id>
+    <title>Wochenbericht Tilburg, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92590662#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.020; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,8).
+Anbieter: Check Technologies 2.180, NS OV Fiets 840.
+Alarme: 5 (Flotte 4, Nachfrage 1).
+Diese Woche: 1 Termine, die größten: Willem II Tilburg – ADO Den Haag (Koning Willem II Stadion, So., 14:30).</summary>
+  </entry>
+</feed>

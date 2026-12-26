@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94887964-woche.xml</id>
+  <title>Mobility Pulse – Kortrijk: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:12:11Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94887964-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94887964#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94887964:2026-W51</id>
+    <title>Wochenbericht Kortrijk, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94887964#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.967; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 0,8).
+Anbieter: Lime 1.725, Blue-bike 242.
+Fahrten je Fahrzeug und Tag: Lime 1,2 (Vorwoche 1,0), Blue-bike 0,5 (Vorwoche 0,2).
+Keine Alarme.
+Feeds: Donkey Republic lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+2 Wochen in Folge unter 95 %: Donkey Republic (KW 50: 0 %, KW 51: 0 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94887964:2026-W50</id>
+    <title>Wochenbericht Kortrijk, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94887964#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.833; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,7).
+Anbieter: Lime 1.599, Blue-bike 234.
+Fahrten je Fahrzeug und Tag: Lime 1,1 (Vorwoche 0,9), Blue-bike 0,5 (Vorwoche 0,2).
+Keine Alarme.
+Feeds: Donkey Republic lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94887964:2026-W49</id>
+    <title>Wochenbericht Kortrijk, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:55:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94887964#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.863; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,5).
+Anbieter: Lime 1.622, Blue-bike 241.
+Keine Alarme.</summary>
+  </entry>
+</feed>

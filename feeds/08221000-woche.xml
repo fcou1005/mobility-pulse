@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08221000-woche.xml</id>
+  <title>Mobility Pulse – Heidelberg: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08221000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08221000:2026-W51</id>
+    <title>Wochenbericht Heidelberg, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 12.412 (+6 %); je verfügbares Fahrzeug und Tag 2,7 (Vorwoche 2,3).
+Anbieter: nextbike 9.113 (+4 %), Dott 3.299 (+11 %).
+Fahrten je Fahrzeug und Tag: nextbike 4,1 (Vorwoche 3,2), Dott 1,4 (Vorwoche 1,3).
+Alarme: 2 (ÖPNV 2).
+Feeds: stadtmobil lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+ÖPNV: 82,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 7,2 % ausgefallen; am unpünktlichsten S1 (45,0 %), S8 (39,2 %), S2 (34,7 %); Verspätung entsteht vor allem zwischen Eschenlach Eschenlach und Stein Lilienstraße (RNV 31, +0,6 min je Fahrt).
+Anschlüsse: 12,2 % von 85.956 gezählten Umstiegen geplatzt; am häufigsten an Heidelberg Orthopädie (22,2 %), Handschuhsheim, Kapellenweg (20,8 %), Heidelberg, Jubiläumsplatz (19,0 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +1,9 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Dott 91 (Vorwoche 59), nextbike 45 (Vorwoche 47); Führung gewechselt in 7 von 101 Zellen, vor allem von Dott zu nextbike (4), von nextbike zu Dott (3).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08221000:2026-W50</id>
+    <title>Wochenbericht Heidelberg, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 11.708 (−17 %); je verfügbares Fahrzeug und Tag 2,3 (Vorwoche 2,7).
+Anbieter: nextbike 8.721 (−19 %), Dott 2.984 (−10 %), Zeus 3 (−57 %).
+Fahrten je Fahrzeug und Tag: nextbike 3,2 (Vorwoche 3,7), Dott 1,3 (Vorwoche 1,4), Zeus 0,1 (Vorwoche 0,2).
+Alarme: 8 (ÖPNV 7, fahrplan 1).
+Feeds: Zeus lieferte in 98 % der Läufe (rund 3 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+ÖPNV: 79,2 % der Halte pünktlich (unter 5 Minuten Verspätung), 7,7 % ausgefallen; am unpünktlichsten S1 (47,2 %), S8 (40,5 %), S2 (38,1 %).
+Anschlüsse: 8,5 % von 3.219 gezählten Umstiegen geplatzt; am häufigsten an Heidelberg Central Station (FlixTrain) (11,2 %), Handschuhsheim, H.-Thoma-Pl. (10,5 %), Heidelberg, Peterskirche (9,7 %).
+Fahrplanwechsel am 13.12.: werktags 3.893 statt 3.946 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08221000:2026-W49</id>
+    <title>Wochenbericht Heidelberg, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08221000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 14.088 (+4 %); je verfügbares Fahrzeug und Tag 2,7 (Vorwoche 2,5).
+Anbieter: nextbike 10.767 (+2 %), Dott 3.314 (+7 %), Zeus 7.
+Alarme: 6 (ÖPNV 6).</summary>
+  </entry>
+</feed>

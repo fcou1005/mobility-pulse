@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95451870.xml</id>
+  <title>Mobility Pulse – Zoetermeer</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-22T23:20:42Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95451870.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:95451870:-:1797981642923</id>
+    <title>ÖPNV eingeschränkt in Zoetermeer: Donnerstag, 24.12. rund 5 % weniger Fahrten</title>
+    <updated>2026-12-22T23:20:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Donnerstag, 24.12. rund 5 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: S77). Im Stadtgebiet stehen 63 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:95451870:OV-fiets:2026-W51</id>
+    <title>OV-fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">OV-fiets lieferte in Zoetermeer in KW 50 0 % und in KW 51 0 % der Läufe (KW 50: rund 168 Stunden aus, veraltet oder eingefroren; KW 51: rund 168 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:95451870:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">NS OV Fiets lieferte in Zoetermeer in KW 50 66 % und in KW 51 56 % der Läufe (KW 50: rund 56 Stunden aus, nicht erreichbar; KW 51: rund 73 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:95451870:NS%20OV%20Fiets:1797264231358</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T16:03:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 13 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 23 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw-korr:95451870:2026-12-13</id>
+    <title>Fahrplanwechsel in Zoetermeer: 1 Linie fährt doch</title>
+    <updated>2026-12-13T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Anders als zuerst gemeldet fährt N40 auch nach dem Wechsel (N40 laut Echtzeit). Werktags fahren jetzt laut Fahrplan 1.633 statt 1.624 Fahrten; die Disposition nimmt nur noch die Halte tatsächlich gekürzter Linien als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:95451870:2026-12-13</id>
+    <title>Fahrplanwechsel in Zoetermeer: Linien 3 neu, 2 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 1.625 statt 1.624 Fahrten (+0 %). Neu: S78, S77, S68. Entfallen: Sprinter, N40. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:95451870:NS%20OV%20Fiets:1796757279756</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T19:14:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95451870#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+</feed>

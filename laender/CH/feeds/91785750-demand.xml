@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91785750-demand.xml</id>
+  <title>Mobility Pulse – Zürich: Nachfrage weicht ab</title>
+  <subtitle>Alarme zum Thema Nachfrage weicht ab aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-25T05:57:26Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91785750-demand.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1798178246005</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−47 %)</title>
+    <updated>2026-12-25T05:57:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 994 Fahrtbeginne statt geplant 1.865 (−47 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1798005623272</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−69 %)</title>
+    <updated>2026-12-23T06:00:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 493 Fahrtbeginne statt geplant 1.580 (−69 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797695796358</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−40 %)</title>
+    <updated>2026-12-19T15:56:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 4.351 Fahrtbeginne statt geplant 7.307 (−40 %, 16 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797575110478</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+48 %)</title>
+    <updated>2026-12-18T06:25:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.348 Fahrtbeginne statt geplant 1.582 (+48 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797490650684</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+79 %)</title>
+    <updated>2026-12-17T06:57:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.459 Fahrtbeginne statt geplant 1.374 (+79 %, 7 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797424056633</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-16T12:27:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 3.860 Fahrtbeginne statt geplant 6.525 (−41 %, 12 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797317465688</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−49 %)</title>
+    <updated>2026-12-15T06:51:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 543 Fahrtbeginne statt geplant 1.063 (−49 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797229786017</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−71 %)</title>
+    <updated>2026-12-14T06:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 426 Fahrtbeginne statt geplant 1.473 (−71 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1797055395364</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−60 %)</title>
+    <updated>2026-12-12T06:03:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.996 Fahrtbeginne statt geplant 5.037 (−60 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796966285163</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+60 %)</title>
+    <updated>2026-12-11T05:18:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.155 Fahrtbeginne statt geplant 722 (+60 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796799136904</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−53 %)</title>
+    <updated>2026-12-09T06:52:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 816 Fahrtbeginne statt geplant 1.735 (−53 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796621700334</id>
+    <title>Nachfrage in Zürich deutlich unter Plan (−80 %)</title>
+    <updated>2026-12-07T05:35:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 886 Fahrtbeginne statt geplant 4.426 (−80 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796451045958</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+652 %)</title>
+    <updated>2026-12-05T06:10:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 5.271 Fahrtbeginne statt geplant 701 (+652 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:91785750:-:1796364097981</id>
+    <title>Nachfrage in Zürich deutlich über Plan (+583 %)</title>
+    <updated>2026-12-04T06:01:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91785750#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.942 Fahrtbeginne statt geplant 431 (+583 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+</feed>

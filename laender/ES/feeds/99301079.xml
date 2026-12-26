@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99301079.xml</id>
+  <title>Mobility Pulse – Barcelona</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T10:22:53Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99301079.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99301079:Cooltra:1798280573643</id>
+    <title>Cooltra: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-26T10:22:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (54 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1797977382068</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-22T22:09:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_badalona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1797977382068</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-22T22:09:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_barcelona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99301079:-:1797919072035</id>
+    <title>Nachfrage in Barcelona deutlich über Plan (+42 %)</title>
+    <updated>2026-12-22T05:57:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 3.132 Fahrtbeginne statt geplant 2.205 (+42 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1797727283296</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-20T00:41:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_barcelona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99301079:-:1797571127190</id>
+    <title>Nachfrage in Barcelona deutlich über Plan (+78 %)</title>
+    <updated>2026-12-18T05:18:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 3.512 Fahrtbeginne statt geplant 1.976 (+78 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99301079:Cooltra:1797506032684</id>
+    <title>Cooltra: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T11:13:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 07 Uhr weniger als die Hälfte der üblichen Fahrzeuge (57 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:99301079:-:1797506032684</id>
+    <title>ÖPNV eingeschränkt in Barcelona: heute rund 8 % weniger Fahrten</title>
+    <updated>2026-12-17T11:13:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren heute rund 8 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: R15, R16, R13). Im Stadtgebiet stehen 5.500 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:99301079:-:1797506032684</id>
+    <title>ÖPNV eingeschränkt in Barcelona: Freitag, 18.12. rund 8 % weniger Fahrten</title>
+    <updated>2026-12-17T11:13:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Freitag, 18.12. rund 8 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: R15, R16, R13). Im Stadtgebiet stehen 5.500 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99301079:nextbike:1797341197476</id>
+    <title>nextbike: Flotte geschrumpft in Barcelona</title>
+    <updated>2026-12-15T13:26:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">100 statt 143 Fahrzeuge im Feed seit dem vorigen Lauf (−43).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:99301079:-:1797126383116</id>
+    <title>ÖPNV eingeschränkt in Barcelona: heute rund 7 % weniger Fahrten</title>
+    <updated>2026-12-13T01:46:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren heute rund 7 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: R11). Im Stadtgebiet stehen 5.845 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:99301079:-:1797126383116</id>
+    <title>ÖPNV eingeschränkt in Barcelona: Montag, 14.12. rund 7 % weniger Fahrten</title>
+    <updated>2026-12-13T01:46:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Montag, 14.12. rund 7 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: R11). Im Stadtgebiet stehen 5.845 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1797060326158</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-12T07:25:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_badalona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1797060326158</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-12T07:25:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_barcelona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796809214335</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-09T09:40:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_badalona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796809214335</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-09T09:40:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_barcelona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99301079:-:1796799111300</id>
+    <title>Nachfrage in Barcelona deutlich unter Plan (−48 %)</title>
+    <updated>2026-12-09T06:51:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.861 Fahrtbeginne statt geplant 3.594 (−48 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99301079:nextbike:1796729437949</id>
+    <title>nextbike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T11:30:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 08 Uhr weniger als die Hälfte der üblichen Fahrzeuge (67 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99301079:Bird:1796702655366</id>
+    <title>Bird: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T04:04:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Bird, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99301079:-:1796621676608</id>
+    <title>Nachfrage in Barcelona deutlich über Plan (+75 %)</title>
+    <updated>2026-12-07T05:34:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 3.690 Fahrtbeginne statt geplant 2.103 (+75 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796308781428</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:39:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_badalona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796308781428</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-03T14:39:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_barcelona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796225625005</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-02T15:33:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_barcelona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796225625005</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-02T15:33:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_badalona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796141836703</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-01T16:17:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_badalona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1796141836703</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-01T16:17:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_barcelona); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99301079:Getaround:1795974774606</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-11-29T17:52:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99301079#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_viladecans); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

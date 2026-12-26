@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98469298-woche.xml</id>
+  <title>Mobility Pulse – Deventer: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98469298-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98469298:2026-W51</id>
+    <title>Wochenbericht Deventer, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 482; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,5).
+Alarme: 4 (Lieferlücke 2, ÖPNV eingeschränkt 1, Flotte 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 93,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 161 (19,7 %), 517 (19,0 %), 7 (14,4 %); Verspätung entsteht vor allem zwischen Deventer, Station und Deventer, Saxion Hogeschool (81, +2,2 min je Fahrt) und zwischen Deventer, Station und Deventer, Saxion Hogeschool (57, +2,1 min je Fahrt). Echtzeit gab es nur für 20,3 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 11 % weniger Fahrten.
+Anschlüsse: 13,4 % von 25.328 gezählten Umstiegen geplatzt; am häufigsten an Deventer, Teugseplein (26,5 %), Deventer, Industrieweg (23,8 %), Deventer, Schouwburg/Centrum (16,9 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98469298:2026-W50</id>
+    <title>Wochenbericht Deventer, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98469298#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 381; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 1,6).
+Alarme: 2 (fahrplan 1, Flotte 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 89,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,1 % ausgefallen; am unpünktlichsten 161 (24,5 %), 7 (17,5 %), 517 (16,6 %); Verspätung entsteht vor allem zwischen Deventer, Station und Deventer, Schouwburg/Centrum (5, +1,2 min je Fahrt) und zwischen Deventer, Station und Deventer, Schouwburg/Centrum (1, +1,3 min je Fahrt). Echtzeit gab es nur für 17,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 11,8 % von 3.143 gezählten Umstiegen geplatzt; am häufigsten an Deventer, Schouwburg/Centrum (14,0 %), Deventer, Station (13,3 %), Deventer, De Knoop (13,2 %).
+Fahrplanwechsel am 13.12.: werktags 971 statt 1.169 Fahrten; neu: S70; entfallen: Intercity, Sprinter.
+Diese Woche: 1 Termine, die größten: Go Ahead Eagles – AFC Ajax (De Adelaarshorst, So., 16:45).</summary>
+  </entry>
+</feed>

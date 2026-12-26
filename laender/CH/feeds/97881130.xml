@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97881130.xml</id>
+  <title>Mobility Pulse – Köniz</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-23T20:39:43Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97881130.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97881130:Velospot:1798058383601</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-23T20:39:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (96 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 17 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97881130:Velospot:1797837728832</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-21T07:22:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 05 Uhr weniger als die Hälfte der üblichen Fahrzeuge (82 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 9 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:97881130:MyBuxi:2026-W51</id>
+    <title>MyBuxi: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">MyBuxi lieferte in Köniz in KW 50 0 % und in KW 51 0 % der Läufe (KW 50: rund 168 Stunden aus, veraltet oder eingefroren; KW 51: rund 168 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:97881130:Velospot:2026-W51</id>
+    <title>Velospot: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Velospot lieferte in Köniz in KW 50 52 % und in KW 51 38 % der Läufe (KW 50: rund 79 Stunden aus, veraltet oder eingefroren; KW 51: rund 103 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:97881130:Voi:2026-W51</id>
+    <title>Voi: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Voi lieferte in Köniz in KW 50 46 % und in KW 51 47 % der Läufe (KW 50: rund 89 Stunden aus, veraltet oder eingefroren; KW 51: rund 88 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97881130:Velospot:1797575110478</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-18T06:25:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 14 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97881130:sharedmobility.ch:1797470078241</id>
+    <title>sharedmobility.ch: Flotte gewachsen in Köniz</title>
+    <updated>2026-12-17T01:14:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">207 statt 156 Fahrzeuge im Feed seit dem vorigen Lauf (+51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:97881130:-:1797451829052</id>
+    <title>Nachfrage in Köniz deutlich unter Plan (−60 %)</title>
+    <updated>2026-12-16T20:10:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 125 Fahrtbeginne statt geplant 309 (−60 %, 20 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97881130:Velospot:1797424056633</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T12:27:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (95 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 17 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97881130:Velospot:1797321154008</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T07:52:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 05 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 17 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97881130:Velospot:1796966285163</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T05:18:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:97881130:-:1796837466359</id>
+    <title>Nachfrage in Köniz deutlich unter Plan (−47 %)</title>
+    <updated>2026-12-09T17:31:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 167 Fahrtbeginne statt geplant 317 (−47 %, 17 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:97881130:Velospot:1796783922397</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T02:38:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 6 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:97881130:-:1796482557509</id>
+    <title>Nachfrage in Köniz deutlich unter Plan (−52 %)</title>
+    <updated>2026-12-05T14:55:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 145 Fahrtbeginne statt geplant 303 (−52 %, 15 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97881130:sharedmobility.ch:1796266969715</id>
+    <title>sharedmobility.ch: Flotte gewachsen in Köniz</title>
+    <updated>2026-12-03T03:02:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97881130#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">221 statt 163 Fahrzeuge im Feed seit dem vorigen Lauf (+58).</summary>
+  </entry>
+</feed>

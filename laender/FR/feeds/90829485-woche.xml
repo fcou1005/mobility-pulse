@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90829485-woche.xml</id>
+  <title>Mobility Pulse – Mérignac: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90829485-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90829485#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90829485:2026-W51</id>
+    <title>Wochenbericht Mérignac, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90829485#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.899; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,2).
+Anbieter: Dott 1.355, Pony 724, Le Vélo par TBM 640.
+Fahrten je Fahrzeug und Tag: Dott 1,2 (Vorwoche 1,4), Pony 1,0 (Vorwoche 1,2), Le Vélo par TBM 0,9 (Vorwoche 0,8).
+Alarme: 2 (ÖPNV 2).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 84,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,5 % ausgefallen; am unpünktlichsten 33 (27,0 %), 1 (19,3 %), 51 (19,0 %); Verspätung entsteht vor allem zwischen Frères Robinson und Les Pins (A, +0,9 min je Fahrt) und zwischen Quatre Chemins und Mérignac Soleil (F, +0,8 min je Fahrt).
+Anschlüsse: 15,7 % von 57.389 gezählten Umstiegen geplatzt; am häufigsten an Dupuy-Verdun (26,1 %), Jard-Verdun (25,9 %), Vercors (25,4 %).
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Dott 28 (Vorwoche 21), Pony 11 (Vorwoche 9), Yego 1 (Vorwoche 2); Führung gewechselt in 6 von 28 Zellen, vor allem von Pony zu Dott (3), von Dott zu Pony (2).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90829485:2026-W50</id>
+    <title>Wochenbericht Mérignac, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90829485#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.732; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,2).
+Anbieter: Dott 1.274, Pony 620, Le Vélo par TBM 616.
+Fahrten je Fahrzeug und Tag: Dott 1,4 (Vorwoche 1,2), Pony 1,3 (Vorwoche 1,3), Le Vélo par TBM 0,8 (Vorwoche 0,9).
+Alarme: 1 (fahrplan 1).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 84,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,1 % ausgefallen; am unpünktlichsten 33 (25,8 %), 51 (21,6 %), 1 (19,0 %); Verspätung entsteht vor allem zwischen Quatre Chemins und Mérignac Soleil (F, +0,7 min je Fahrt) und zwischen Frères Robinson und Les Pins (A, +0,7 min je Fahrt).
+Anschlüsse: 14,4 % von 9.737 gezählten Umstiegen geplatzt; am häufigsten an Bourranville (27,1 %), Résidence Beausite (22,1 %), Place du 11 Novembre (21,5 %).
+Fahrplanwechsel am 13.12.: werktags 1.922 statt 26 Fahrten; neu: A, F, 16, 1.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90829485:2026-W49</id>
+    <title>Wochenbericht Mérignac, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90829485#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.047; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 0,8).
+Anbieter: Dott 1.476, Pony 770, Le Vélo par TBM 577.
+Alarme: 1 (Preise 1).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96880648-woche.xml</id>
+  <title>Mobility Pulse – Marseille: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96880648-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96880648:2026-W51</id>
+    <title>Wochenbericht Marseille, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 146.836; je verfügbares Fahrzeug und Tag 3,5 (Vorwoche 3,5).
+Anbieter: Lime 59.716, Voi 53.918, levélo 22.220.
+Fahrten je Fahrzeug und Tag: Lime 6,5 (Vorwoche 6,1), Voi 4,1 (Vorwoche 3,3), levélo 1,6 (Vorwoche 2,4).
+Alarme: 4 (Nachfrage 2, Zonen 1, Preise 1).
+Feeds: Bird lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); die übrigen 6 durchgehend.
+2 Wochen in Folge unter 95 %: Bird (KW 50: 0 %, KW 51: 0 %).
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Voi 137 (Vorwoche 129), levélo 125 (Vorwoche 132), Lime 46 (Vorwoche 47); Führung gewechselt in 44 von 267 Zellen, vor allem von Lime zu Voi (9), von levélo zu Voi (8).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96880648:2026-W50</id>
+    <title>Wochenbericht Marseille, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 149.955; je verfügbares Fahrzeug und Tag 4,2 (Vorwoche 4,9).
+Anbieter: Lime 60.213, Voi 58.077, levélo 19.431.
+Fahrten je Fahrzeug und Tag: Lime 6,8 (Vorwoche 7,1), Voi 4,6 (Vorwoche 4,2), levélo 2,4 (Vorwoche 0,0).
+Alarme: 5 (zone 2, Flotte 2, Nachfrage 1).
+Feeds: Bird lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); die übrigen 6 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96880648:2026-W49</id>
+    <title>Wochenbericht Marseille, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 137.181; je verfügbares Fahrzeug und Tag 5,0 (Vorwoche 4,2).
+Anbieter: Lime 62.058, Voi 60.085, Pony 14.143.
+Alarme: 7 (zone 4, Preise 2, Flotte 1).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92512840-op-donkey-republic.xml</id>
+  <title>Mobility Pulse – Mortsel: Donkey Republic</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:12:11Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92512840-op-donkey-republic.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92512840&amp;op=Donkey%20Republic#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92512840:Donkey%20Republic:2026-W51</id>
+    <title>Donkey Republic in Mortsel, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92512840&amp;op=Donkey%20Republic#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 356, Anteil 98 % aller Fahrten in Mortsel (Rang 1 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,6 (Vorwoche 1,5), Rang 1 von 2; Flotte im Mittel ≈ 31 Fahrzeuge (Vorwoche 29).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:92512840:Donkey%20Republic:1797757519159</id>
+    <title>Donkey Republic: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-20T09:05:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92512840&amp;op=Donkey%20Republic#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 06 Uhr weniger als die Hälfte der üblichen Fahrzeuge (54 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+</feed>

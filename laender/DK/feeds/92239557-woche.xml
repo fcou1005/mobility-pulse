@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92239557-woche.xml</id>
+  <title>Mobility Pulse – Gentofte: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:12:06Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92239557-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92239557#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92239557:2026-W51</id>
+    <title>Wochenbericht Gentofte, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92239557#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 829; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,2).
+Anbieter: Donkey Republic 604, Dott 225.
+Fahrten je Fahrzeug und Tag: Donkey Republic 0,6 (Vorwoche 0,1), Dott 0,2 (Vorwoche 0,2).
+Keine Alarme.
+Feeds: alle 2 Anbieter durchgehend.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Dott 31 (Vorwoche 27), Donkey Republic 20 (Vorwoche 18); Führung gewechselt in 0 von 43 Zellen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92239557:2026-W50</id>
+    <title>Wochenbericht Gentofte, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92239557#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 700; je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,3).
+Anbieter: Donkey Republic 467, Dott 233.
+Fahrten je Fahrzeug und Tag: Donkey Republic 0,5 (Vorwoche 0,3), Dott 0,2 (Vorwoche 0,3).
+Keine Alarme.
+Feeds: alle 2 Anbieter durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92239557:2026-W49</id>
+    <title>Wochenbericht Gentofte, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:55:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92239557#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 867; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,1).
+Anbieter: Donkey Republic 583, Dott 284.
+Alarme: 1 (zone 1).</summary>
+  </entry>
+</feed>

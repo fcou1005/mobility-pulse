@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97419015-woche.xml</id>
+  <title>Mobility Pulse – Nice: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97419015-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97419015#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97419015:2026-W51</id>
+    <title>Wochenbericht Nice, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97419015#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 40.135; je verfügbares Fahrzeug und Tag 3,1 (Vorwoche 4,0).
+Anbieter: Pony 19.384, Lime 17.571, Yego 3.180.
+Fahrten je Fahrzeug und Tag: Pony 3,3 (Vorwoche 4,4), Lime 3,1 (Vorwoche 3,9), Yego 2,5 (Vorwoche 2,9).
+Alarme: 1 (Nachfrage 1).
+Feeds: Pony lieferte in 49 % der Läufe (rund 84 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+2 Wochen in Folge unter 95 %: Pony (KW 50: 50 %, KW 51: 49 %).
+Veranstaltungsziele: 2 Termine gemessen – 1 weniger als geschätzt, 1 mehr als geschätzt.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Pony 63 (Vorwoche 57), Lime 60 (Vorwoche 63), Yego 29 (Vorwoche 26); Führung gewechselt in 23 von 115 Zellen, vor allem von Lime zu Pony (11), von Pony zu Lime (9).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97419015:2026-W50</id>
+    <title>Wochenbericht Nice, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97419015#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 46.569; je verfügbares Fahrzeug und Tag 3,8 (Vorwoche 4,1).
+Anbieter: Pony 22.412, Lime 20.225, Yego 3.932.
+Fahrten je Fahrzeug und Tag: Pony 4,1 (Vorwoche 4,7), Lime 3,7 (Vorwoche 3,7), Yego 3,2 (Vorwoche 3,3).
+Alarme: 1 (Veranstaltung 1).
+Feeds: Pony lieferte in 50 % der Läufe (rund 84 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+Veranstaltungsziele: 2 Termine gemessen – 2 weniger als geschätzt.
+Diese Woche: 2 Termine, die größten: REDOUANE BOUGHERABA (palais Nikaïa, Mi., 20:00) – dort zuletzt −30 % Fahrtbeginne im Umkreis; CASSE-NOISETTE (palais Nikaïa, Do., 20:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97419015:2026-W49</id>
+    <title>Wochenbericht Nice, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97419015#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 47.227; je verfügbares Fahrzeug und Tag 3,8 (Vorwoche 3,9).
+Anbieter: Pony 22.681, Lime 20.368, Yego 4.178.
+Alarme: 1 (Nachfrage 1).
+Diese Woche: 2 Termine, die größten: CASSE-NOISETTE (palais Nikaïa, Di., 19:00) – dort zuletzt ×5 Fahrtbeginne im Umkreis; JEFF PANACLOC (palais Nikaïa, Do., 20:00).</summary>
+  </entry>
+</feed>

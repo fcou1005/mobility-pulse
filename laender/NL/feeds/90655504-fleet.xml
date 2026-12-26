@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90655504-fleet.xml</id>
+  <title>Mobility Pulse – Gorinchem: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-01T21:39:31Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90655504-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90655504:Donkey%20Republic:1796161171604</id>
+    <title>Donkey Republic: Flotte gewachsen in Gorinchem</title>
+    <updated>2026-12-01T21:39:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">121 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+121).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90655504:Donkey%20Republic:1796159801596</id>
+    <title>Donkey Republic: Flotte geschrumpft in Gorinchem</title>
+    <updated>2026-12-01T21:16:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90655504#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 121 Fahrzeuge im Feed seit dem vorigen Lauf (−121).</summary>
+  </entry>
+</feed>

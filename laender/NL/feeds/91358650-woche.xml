@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91358650-woche.xml</id>
+  <title>Mobility Pulse – Hilversum: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91358650-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91358650#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91358650:2026-W51</id>
+    <title>Wochenbericht Hilversum, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91358650#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.046; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,6).
+Anbieter: Check Technologies 611, NS OV Fiets 435.
+Fahrten je Fahrzeug und Tag: Check Technologies 1,7 (Vorwoche 1,4), NS OV Fiets 0,6 (Vorwoche 0,4).
+Alarme: 16 (Flotte 13, Lieferlücke 2, ÖPNV eingeschränkt 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 91,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 6 (15,7 %), 106 (15,2 %), 2 (14,8 %); Verspätung entsteht vor allem zwischen Hilversum, De Kei und Hilversum, Oude Torenstraat (1, +1,0 min je Fahrt) und zwischen Hilversum, Hilversum Station und Hilversum, Stationsstraat (1, +0,8 min je Fahrt). Echtzeit gab es nur für 22,6 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 9 % weniger Fahrten.
+Anschlüsse: 13,3 % von 12.292 gezählten Umstiegen geplatzt; am häufigsten an Hilversum, Surinamelaan (26,9 %), Hilversum, Station (17,5 %), Hilversum, Kapelstraat (16,9 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91358650:2026-W50</id>
+    <title>Wochenbericht Hilversum, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91358650#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.185; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 1,0).
+Anbieter: Check Technologies 593, NS OV Fiets 592.
+Fahrten je Fahrzeug und Tag: Check Technologies 1,6 (Vorwoche 1,3), NS OV Fiets 0,8 (Vorwoche 0,5).
+Alarme: 8 (Flotte 6, fahrplan 1, ÖPNV 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 88,2 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 2 (16,6 %), 121 (14,1 %), 5 (13,7 %); Verspätung entsteht vor allem zwischen Hilversum, De Kei und Hilversum, Oude Torenstraat (1, +0,9 min je Fahrt) und zwischen Hilversum, Hilversum Station und Hilversum, Stationsstraat (1, +1,0 min je Fahrt). Echtzeit gab es nur für 19,3 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 11,4 % von 2.445 gezählten Umstiegen geplatzt; am häufigsten an Hilversum, Kapelstraat (18,3 %), Hilversum, Station (17,9 %), Hilversum, Groest (15,6 %).
+Fahrplanwechsel am 13.12.: werktags 1.028 statt 1.099 Fahrten; neu: S45, S54, ICD18, S44; entfallen: Sprinter, Intercity direct, Intercity.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91358650:2026-W49</id>
+    <title>Wochenbericht Hilversum, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91358650#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.369; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,1).
+Anbieter: NS OV Fiets 781, Check Technologies 588.
+Alarme: 21 (Flotte 21).</summary>
+  </entry>
+</feed>

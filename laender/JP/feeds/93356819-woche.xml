@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93356819-woche.xml</id>
+  <title>Mobility Pulse – Okazaki: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-20T21:21:37Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93356819-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93356819#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93356819:2026-W51</id>
+    <title>Wochenbericht Okazaki, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-20T21:21:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93356819#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.018; je verfügbares Fahrzeug und Tag 2,1 (Vorwoche 2,8).
+Keine Alarme.
+Feed HELLO CYCLING: durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93356819:2026-W50</id>
+    <title>Wochenbericht Okazaki, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-13T21:18:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93356819#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.164; je verfügbares Fahrzeug und Tag 2,4 (Vorwoche 2,0).
+Alarme: 2 (Flotte 2).
+Feed HELLO CYCLING: durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93356819:2026-W49</id>
+    <title>Wochenbericht Okazaki, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93356819#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.243; je verfügbares Fahrzeug und Tag 2,4 (Vorwoche 2,7).
+Keine Alarme.</summary>
+  </entry>
+</feed>

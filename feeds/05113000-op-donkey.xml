@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05113000-op-donkey.xml</id>
+  <title>Mobility Pulse – Essen: Donkey</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T20:55:56Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05113000-op-donkey.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798318556679</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T20:55:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798310761710</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T18:46:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798293686446</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T14:01:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798282967613</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T11:02:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798271468833</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T07:51:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798257355335</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T03:55:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798250804292</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T02:06:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798245666550</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T00:41:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798230132526</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-25T20:22:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798225022905</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-25T18:57:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798208395754</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-25T14:19:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798199346630</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-25T11:49:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798189778847</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-25T09:09:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05113000:Donkey:1798182216267</id>
+    <title>Donkey: offener Feed nicht erreichbar</title>
+    <updated>2026-12-25T07:03:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-metropolrad-ruhr-donkey meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 31 weitere Gemeinden (2 Feeds) – Störung bei Donkey, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05113000:Donkey:2026-W51</id>
+    <title>Donkey in Essen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.262 (+44 %), Anteil 4 % aller Fahrten in Essen (Rang 5 unter den 6 größten).
+Feed: lieferte in 85 % der Läufe (rund 24 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,2), Rang 5 von 6; Flotte im Mittel ≈ 731 Fahrzeuge (Vorwoche 738).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05113000:Donkey:2026-W50</id>
+    <title>Donkey in Essen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 877 (−30 %), Anteil 3 % aller Fahrten in Essen (Rang 5 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,2 (Vorwoche 0,2), Rang 5 von 5; Flotte im Mittel ≈ 738 Fahrzeuge (Vorwoche 763).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05113000:Donkey:2026-W49</id>
+    <title>Donkey in Essen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05113000&amp;op=Donkey#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.260, Anteil 4 % aller Fahrten in Essen (Rang 5 unter den 6 größten).</summary>
+  </entry>
+</feed>

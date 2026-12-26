@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99909224.xml</id>
+  <title>Mobility Pulse – Chur</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-25T18:57:30Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99909224.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1798225050481</id>
+    <title>Nachfrage in Chur deutlich unter Plan (−59 %)</title>
+    <updated>2026-12-25T18:57:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 131 Fahrtbeginne statt geplant 318 (−59 %, 17 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99909224:sharedmobility.ch:1797904759343</id>
+    <title>sharedmobility.ch: Flotte gewachsen in Chur</title>
+    <updated>2026-12-22T01:59:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">199 statt 128 Fahrzeuge im Feed seit dem vorigen Lauf (+71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99909224:sharedmobility.ch:1797879641498</id>
+    <title>sharedmobility.ch: Flotte gewachsen in Chur</title>
+    <updated>2026-12-21T19:00:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">128 statt 69 Fahrzeuge im Feed seit dem vorigen Lauf (+59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99909224:nextbike:1797876986707</id>
+    <title>nextbike: Flotte gewachsen in Chur</title>
+    <updated>2026-12-21T18:16:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">125 statt 62 Fahrzeuge im Feed seit dem vorigen Lauf (+63).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99909224:sharedmobility.ch:1797866507954</id>
+    <title>sharedmobility.ch: Flotte geschrumpft in Chur</title>
+    <updated>2026-12-21T15:21:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">81 statt 138 Fahrzeuge im Feed seit dem vorigen Lauf (−57).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1797865141961</id>
+    <title>Nachfrage in Chur deutlich über Plan (+61 %)</title>
+    <updated>2026-12-21T14:59:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 630 Fahrtbeginne statt geplant 391 (+61 %, 15 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1797341341002</id>
+    <title>Nachfrage in Chur deutlich über Plan (+48 %)</title>
+    <updated>2026-12-15T13:29:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 524 Fahrtbeginne statt geplant 354 (+48 %, 14 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1797184183143</id>
+    <title>Nachfrage in Chur deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-13T17:49:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 234 Fahrtbeginne statt geplant 398 (−41 %, 17 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1796894164140</id>
+    <title>Nachfrage in Chur deutlich unter Plan (−47 %)</title>
+    <updated>2026-12-10T09:16:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 173 Fahrtbeginne statt geplant 325 (−47 %, 10 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1796663536805</id>
+    <title>Nachfrage in Chur deutlich über Plan (+210 %)</title>
+    <updated>2026-12-07T17:12:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.007 Fahrtbeginne statt geplant 325 (+210 %, 18 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1796576730653</id>
+    <title>Nachfrage in Chur deutlich unter Plan (−42 %)</title>
+    <updated>2026-12-06T17:05:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 310 Fahrtbeginne statt geplant 539 (−42 %, 17 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99909224:-:1796478585896</id>
+    <title>Nachfrage in Chur deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-05T13:49:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 257 Fahrtbeginne statt geplant 434 (−41 %, 13 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99909224:sharedmobility.ch:1795974785827</id>
+    <title>sharedmobility.ch: Preise geändert</title>
+    <updated>2026-11-29T17:53:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99909224#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle sharedmobility.ch); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94628271-woche.xml</id>
+  <title>Mobility Pulse – Floirac: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94628271-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:2026-W51</id>
+    <title>Wochenbericht Floirac, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 965; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 1,1).
+Anbieter: Dott 334, Le Vélo par TBM 298, Pony 279.
+Fahrten je Fahrzeug und Tag: Dott 0,8 (Vorwoche 1,0), Le Vélo par TBM 1,2 (Vorwoche 0,6), Pony 1,2 (Vorwoche 2,0).
+Alarme: 4 (ÖPNV 2, Lieferlücke 1, Flotte 1).
+Feeds: alle 6 Anbieter durchgehend.
+ÖPNV: 86,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,3 % ausgefallen; am unpünktlichsten 1 (18,7 %), H2 (17,2 %), 54 (14,8 %); Verspätung entsteht vor allem zwischen Rosa Parks und Entre-Deux-Mers (H2, +0,6 min je Fahrt) und zwischen Auditorium de Floirac und Floirac Dravemont (av Allende) (1, +0,6 min je Fahrt).
+Anschlüsse: 16,5 % von 25.985 gezählten Umstiegen geplatzt; am häufigsten an Cité du Midi (17,6 %), Arena (17,5 %), Curie (17,3 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:2026-W50</id>
+    <title>Wochenbericht Floirac, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.040; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,0).
+Anbieter: Le Vélo par TBM 372, Dott 311, Pony 296.
+Fahrten je Fahrzeug und Tag: Le Vélo par TBM 1,2 (Vorwoche 1,2), Dott 1,1 (Vorwoche 1,0), Pony 1,3 (Vorwoche 0,9).
+Alarme: 2 (Lieferlücke 1, fahrplan 1).
+Feeds: alle 6 Anbieter durchgehend.
+ÖPNV: 87,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,7 % ausgefallen; am unpünktlichsten 1 (19,7 %), H2 (17,4 %), 54 (15,0 %); Verspätung entsteht vor allem zwischen Nougueys und Parc Municipal (1, +0,5 min je Fahrt) und zwischen Rosa Parks und Entre-Deux-Mers (H2, +0,5 min je Fahrt).
+Anschlüsse: 17,6 % von 4.370 gezählten Umstiegen geplatzt; am häufigsten an Mairie de Floirac (21,0 %), Curie (20,0 %), Nougueys (19,4 %).
+Fahrplanwechsel am 13.12.: werktags 1.062 statt 8 Fahrten; neu: E, 1, 25, 24.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:2026-W49</id>
+    <title>Wochenbericht Floirac, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.077; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 0,9).
+Anbieter: Le Vélo par TBM 377, Dott 354, Pony 303.
+Alarme: 1 (ÖPNV 1).</summary>
+  </entry>
+</feed>

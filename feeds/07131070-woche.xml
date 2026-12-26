@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/07131070-woche.xml</id>
+  <title>Mobility Pulse – Remagen: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/07131070-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131070#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:07131070:2026-W51</id>
+    <title>Wochenbericht Remagen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131070#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 176 (+15 %); je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 1,2).
+Alarme: 20 (Quelle 20).
+Feeds: nextbike lieferte in 77 % der Läufe (rund 37 Stunden aus, nicht erreichbar).
+ÖPNV: 88,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten RE5 (41,9 %), 827 (14,4 %), 856 (14,3 %). Echtzeit gab es nur für 41,5 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 17,1 % von 756 gezählten Umstiegen geplatzt; am häufigsten an Bahnhof, Remagen (23,1 %), Remagen IGS (12,9 %), Remagen Hagenpfad (11,3 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +19,2 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:07131070:2026-W50</id>
+    <title>Wochenbericht Remagen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131070#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 153 (−3 %); je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,2).
+Keine Alarme.
+Feed nextbike: durchgehend.
+ÖPNV: 87,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 842 (15,6 %), 827 (14,5 %), 856 (13,9 %). Echtzeit gab es nur für 41,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 237 statt 458 Fahrten; entfallen: 841, 846, 842, 853.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:07131070:2026-W49</id>
+    <title>Wochenbericht Remagen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131070#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 158 (+16 %); je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,2).
+Keine Alarme.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90361729-op-yego.xml</id>
+  <title>Mobility Pulse – Issy-les-Moulineaux: Yego</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90361729-op-yego.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90361729&amp;op=Yego#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90361729:Yego:2026-W51</id>
+    <title>Yego in Issy-les-Moulineaux, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90361729&amp;op=Yego#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 753, Anteil 42 % aller Fahrten in Issy-les-Moulineaux (Rang 1 unter den 6 größten).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,9 (Vorwoche 2,5), Rang 2 von 6; Flotte im Mittel ≈ 57 Fahrzeuge (Vorwoche 44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90361729:Yego:2026-W50</id>
+    <title>Yego in Issy-les-Moulineaux, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90361729&amp;op=Yego#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 721, Anteil 43 % aller Fahrten in Issy-les-Moulineaux (Rang 1 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 2,2 (Vorwoche 2,2), Rang 2 von 5; Flotte im Mittel ≈ 46 Fahrzeuge (Vorwoche 44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90361729:Yego:2026-W49</id>
+    <title>Yego in Issy-les-Moulineaux, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90361729&amp;op=Yego#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 764, Anteil 42 % aller Fahrten in Issy-les-Moulineaux (Rang 1 von 5).</summary>
+  </entry>
+</feed>

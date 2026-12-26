@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99078224-woche.xml</id>
+  <title>Mobility Pulse – Leeuwarden: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99078224-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99078224#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99078224:2026-W51</id>
+    <title>Wochenbericht Leeuwarden, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99078224#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.627; je verfügbares Fahrzeug und Tag 1,4 (Vorwoche 0,8).
+Anbieter: Check Technologies 1.286, NS OV Fiets 341.
+Fahrten je Fahrzeug und Tag: Check Technologies 2,3 (Vorwoche 2,1), NS OV Fiets 0,6 (Vorwoche 0,2).
+Alarme: 3 (Lieferlücke 2, Flotte 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 94,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,3 % ausgefallen; am unpünktlichsten 13 (11,9 %), 1 (10,7 %), 151 (8,9 %); Verspätung entsteht vor allem zwischen Leeuwarden, Busstation (Perron U) und Leeuwarden, Snekertrekweg (355, +4,4 min je Fahrt) und zwischen Leeuwarden, Busstation und Leeuwarden, Beursplein (3, +0,5 min je Fahrt). Echtzeit gab es nur für 20,5 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: Do 24.12. rund 7 % weniger Fahrten.
+Anschlüsse: 13,9 % von 77.549 gezählten Umstiegen geplatzt; am häufigsten an Leeuwarden, Scholengemeenschap Comenius (23,1 %), Leeuwarden, Firda/Wilaarderburen (20,0 %), Leeuwarden, Dennenstraat (19,4 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99078224:2026-W50</id>
+    <title>Wochenbericht Leeuwarden, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99078224#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.409; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,7).
+Anbieter: Check Technologies 1.091, NS OV Fiets 318.
+Fahrten je Fahrzeug und Tag: Check Technologies 2,4 (Vorwoche 2,1), NS OV Fiets 0,5 (Vorwoche 0,7).
+Alarme: 2 (fahrplan 1, Flotte 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 93,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,6 % ausgefallen; am unpünktlichsten 13 (12,9 %), 151 (9,9 %), 9 (8,4 %); Verspätung entsteht vor allem zwischen Leeuwarden, Bote van Bolswertstraat und Leeuwarden, Vliet (3, +0,6 min je Fahrt) und zwischen Leeuwarden, Busstation und Leeuwarden, Beursplein (3, +0,4 min je Fahrt). Echtzeit gab es nur für 14,8 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 13,3 % von 8.282 gezählten Umstiegen geplatzt; am häufigsten an Leeuwarden, Oosterkade (17,5 %), Leeuwarden, Busstation (15,2 %), Leeuwarden, Busstation (Perron U) (12,2 %).
+Fahrplanwechsel am 13.12.: werktags 2.948 statt 3.118 Fahrten; neu: RS3, S60, RE3; entfallen: Stopbus ipv trein, Sprinter, Snelbus ipv trein, 94.
+Diese Woche: 1 Termine, die größten: SC Cambuur-Leeuwarden – FC Groningen (Cambuurstadion, So., 14:30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99078224:2026-W49</id>
+    <title>Wochenbericht Leeuwarden, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99078224#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.751; je verfügbares Fahrzeug und Tag 1,5 (Vorwoche 0,8).
+Anbieter: Check Technologies 1.236, NS OV Fiets 515.
+Alarme: 4 (Flotte 4).</summary>
+  </entry>
+</feed>

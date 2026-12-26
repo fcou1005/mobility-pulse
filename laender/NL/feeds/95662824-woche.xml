@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95662824-woche.xml</id>
+  <title>Mobility Pulse – Leiden: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95662824-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95662824:2026-W51</id>
+    <title>Wochenbericht Leiden, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.296; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,4).
+Anbieter: NS OV Fiets 1.029, Donkey Republic 260, Felyx 7.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 0,8 (Vorwoche 0,4), Donkey Republic 0,2 (Vorwoche 0,2), Felyx 33,6.
+Alarme: 3 (ÖPNV eingeschränkt 1, Flotte 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 89,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,7 % ausgefallen; am unpünktlichsten 56 (26,7 %), 9 (16,4 %), 21 (16,1 %); Verspätung entsteht vor allem zwischen Leiden, Nieuwe Beestenmarkt und Leiden, Station Leiden Centraal (Perron H) (2, +1,9 min je Fahrt) und zwischen Leiden, Station Leiden Centraal (Perron H) und Leiden, Leiden CS Westzijde (400, +1,0 min je Fahrt). Echtzeit gab es nur für 36,4 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 8 % weniger Fahrten.
+Anschlüsse: 14,3 % von 180.428 gezählten Umstiegen geplatzt; am häufigsten an Leiden, Schipholweg (41,5 %), Leiden, Broekweg (27,6 %), Leiden, Gandhistraat (26,4 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95662824:2026-W50</id>
+    <title>Wochenbericht Leiden, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.421; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,3).
+Anbieter: NS OV Fiets 1.150, Donkey Republic 271.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 0,8 (Vorwoche 0,4), Donkey Republic 0,2 (Vorwoche 0,3).
+Alarme: 10 (Flotte 4, Nachfrage 3, fahrplan 2, ÖPNV 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 85,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,9 % ausgefallen; am unpünktlichsten 56 (29,5 %), 187 (19,5 %), 400 (17,3 %); Verspätung entsteht vor allem zwischen Leiden, Nieuwe Beestenmarkt und Leiden, Station Leiden Centraal (Perron H) (2, +1,7 min je Fahrt) und zwischen Leiden, Station Leiden Centraal (Perron H) und Leiden, Leiden CS Westzijde (401, +0,9 min je Fahrt). Echtzeit gab es nur für 34,1 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 13,1 % von 29.038 gezählten Umstiegen geplatzt; am häufigsten an Leiden, Noordeinde (16,0 %), Leiden, Prinsessekade (14,9 %), Leiden, Nieuwe Beestenmarkt (14,7 %).
+Fahrplanwechsel am 13.12.: werktags 2.528 statt 2.787 Fahrten; neu: S47, S43, S42, S44; entfallen: Sprinter, Intercity.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95662824:2026-W49</id>
+    <title>Wochenbericht Leiden, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95662824#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.704; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,6).
+Anbieter: NS OV Fiets 1.349, Donkey Republic 355.
+Alarme: 7 (Flotte 6, ÖPNV 1).</summary>
+  </entry>
+</feed>

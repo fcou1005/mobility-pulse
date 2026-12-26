@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96880648-op-voi.xml</id>
+  <title>Mobility Pulse – Marseille: Voi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96880648-op-voi.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96880648:Voi:2026-W51</id>
+    <title>Voi in Marseille, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 53.918, Anteil 37 % aller Fahrten in Marseille (Rang 2 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 4,1 (Vorwoche 3,3), Rang 2 von 5; Flotte im Mittel ≈ 1.864 Fahrzeuge (Vorwoche 1.876).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797810740548</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-20T23:52:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 1.391 statt 993 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797644161936</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-19T01:36:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 992 statt 1.374 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96880648:Voi:2026-W50</id>
+    <title>Voi in Marseille, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 58.077, Anteil 39 % aller Fahrten in Marseille (Rang 2 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 4,6 (Vorwoche 4,2), Rang 2 von 5; Flotte im Mittel ≈ 1.812 Fahrzeuge (Vorwoche 1.824).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797143773488</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-13T06:36:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 1.398 statt 1.078 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797060269898</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-12T07:24:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 1.078 statt 1.377 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96880648:Voi:2026-W49</id>
+    <title>Voi in Marseille, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 60.085, Anteil 44 % aller Fahrten in Marseille (Rang 2 von 5).</summary>
+  </entry>
+</feed>

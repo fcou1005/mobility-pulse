@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90172650-op-bolt.xml</id>
+  <title>Mobility Pulse – Oslo: Bolt</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T19:11:07Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90172650-op-bolt.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1798312267618</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-12-26T19:11:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 804 statt 878 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90172650:Bolt:2026-W51</id>
+    <title>Bolt in Oslo, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:10:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 38.098, Anteil 27 % aller Fahrten in Oslo (Rang 3 unter den 6 größten).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 1,0), Rang 3 von 6; Flotte im Mittel ≈ 3.262 Fahrzeuge (Vorwoche 4.054).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1797810777761</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-12-20T23:52:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 881 statt 807 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1797644205655</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-12-19T01:36:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 807 statt 881 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1797227245819</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-12-14T05:47:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 877 statt 804 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90172650:Bolt:2026-W50</id>
+    <title>Bolt in Oslo, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 45.801, Anteil 30 % aller Fahrten in Oslo (Rang 3 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,5 (Vorwoche 1,3), Rang 3 von 5; Flotte im Mittel ≈ 4.441 Fahrzeuge (Vorwoche 5.012).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1797060304069</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-12-12T07:25:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 806 statt 881 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90172650:Bolt:2026-W49</id>
+    <title>Bolt in Oslo, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 68.266, Anteil 30 % aller Fahrten in Oslo (Rang 3 von 5).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1796641899978</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-12-07T11:11:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 879 statt 804 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1796474597427</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-12-05T12:43:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 804 statt 879 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:90172650:Bolt:1796057952199</id>
+    <title>Bolt: Zonen geändert</title>
+    <updated>2026-11-30T16:59:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90172650&amp;op=Bolt#live"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 879 statt 803 Zonenflächen (Quelle boltoslo).</summary>
+  </entry>
+</feed>

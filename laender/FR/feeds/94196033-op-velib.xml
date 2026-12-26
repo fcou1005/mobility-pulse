@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94196033-op-velib.xml</id>
+  <title>Mobility Pulse – Villejuif: Vélib&apos;</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:31:28Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94196033-op-velib.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94196033&amp;op=V%C3%A9lib&apos;#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:94196033:V%C3%A9lib&apos;:2026-W51</id>
+    <title>Vélib&apos;: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:31:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94196033&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Vélib&apos; lieferte in Villejuif in KW 50 51 % und in KW 51 49 % der Läufe (KW 50: rund 82 Stunden aus, veraltet oder eingefroren; KW 51: rund 84 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94196033:V%C3%A9lib&apos;:2026-W51</id>
+    <title>Vélib&apos; in Villejuif, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94196033&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 186, Anteil 100 % aller Fahrten in Villejuif (Rang 1 von 1).
+Feed: lieferte in 49 % der Läufe (rund 84 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 0,8), Rang 1 von 1; Flotte im Mittel ≈ 26 Fahrzeuge (Vorwoche 27).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94196033:V%C3%A9lib&apos;:1797260150889</id>
+    <title>Vélib&apos;: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T14:55:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94196033&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 11 Uhr weniger als die Hälfte der üblichen Fahrzeuge (69 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94196033:V%C3%A9lib&apos;:2026-W50</id>
+    <title>Vélib&apos; in Villejuif, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94196033&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 136, Anteil 100 % aller Fahrten in Villejuif (Rang 1 von 1).
+Feed: lieferte in 51 % der Läufe (rund 82 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,4), Rang 1 von 1; Flotte im Mittel ≈ 30 Fahrzeuge (Vorwoche 40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94196033:V%C3%A9lib&apos;:1797157616981</id>
+    <title>Vélib&apos;: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-13T10:26:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94196033&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 07 Uhr weniger als die Hälfte der üblichen Fahrzeuge (64 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 2 weitere Gemeinden – Ausfall bei Vélib&apos;, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94196033:V%C3%A9lib&apos;:2026-W49</id>
+    <title>Vélib&apos; in Villejuif, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94196033&amp;op=V%C3%A9lib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 145, Anteil 100 % aller Fahrten in Villejuif (Rang 1 von 1).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95320451-op-nextbike.xml</id>
+  <title>Mobility Pulse – Leioa: nextbike</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:10:42Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95320451-op-nextbike.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95320451&amp;op=nextbike#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95320451:nextbike:2026-W51</id>
+    <title>nextbike in Leioa, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:10:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95320451&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.653, Anteil 100 % aller Fahrten in Leioa (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 9,1 (Vorwoche 8,9), Rang 1 von 1; Flotte im Mittel ≈ 42 Fahrzeuge (Vorwoche 45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95320451:nextbike:2026-W50</id>
+    <title>nextbike in Leioa, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95320451&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.703, Anteil 100 % aller Fahrten in Leioa (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 8,7 (Vorwoche 9,0), Rang 1 von 1; Flotte im Mittel ≈ 45 Fahrzeuge (Vorwoche 43).</summary>
+  </entry>
+</feed>

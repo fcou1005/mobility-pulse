@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95561866-op-slovnaft-bajk.xml</id>
+  <title>Mobility Pulse – Bratislava: Slovnaft BAjk</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-23T04:01:31Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95561866-op-slovnaft-bajk.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95561866&amp;op=Slovnaft%20BAjk#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:95561866:Slovnaft%20BAjk:1797998491500</id>
+    <title>Slovnaft BAjk: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-23T04:01:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95561866&amp;op=Slovnaft%20BAjk#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:95561866:Slovnaft%20BAjk:1797859845027</id>
+    <title>Slovnaft BAjk: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-21T13:30:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95561866&amp;op=Slovnaft%20BAjk#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 10 Uhr weniger als die Hälfte der üblichen Fahrzeuge (60 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95561866:Slovnaft%20BAjk:2026-W51</id>
+    <title>Slovnaft BAjk in Bratislava, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95561866&amp;op=Slovnaft%20BAjk#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 464, Anteil 50 % aller Fahrten in Bratislava (Rang 2 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7), Rang 1 von 2; Flotte im Mittel ≈ 86 Fahrzeuge (Vorwoche 107).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95561866:Slovnaft%20BAjk:2026-W50</id>
+    <title>Slovnaft BAjk in Bratislava, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95561866&amp;op=Slovnaft%20BAjk#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 570, Anteil 63 % aller Fahrten in Bratislava (Rang 1 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7), Rang 1 von 2; Flotte im Mittel ≈ 106 Fahrzeuge (Vorwoche 123).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:95561866:Slovnaft%20BAjk:2026-W49</id>
+    <title>Slovnaft BAjk in Bratislava, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95561866&amp;op=Slovnaft%20BAjk#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 723, Anteil 66 % aller Fahrten in Bratislava (Rang 1 von 2).</summary>
+  </entry>
+</feed>

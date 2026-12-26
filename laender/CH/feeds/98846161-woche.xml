@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98846161-woche.xml</id>
+  <title>Mobility Pulse – Coppet: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:12:12Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98846161-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98846161#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98846161:2026-W51</id>
+    <title>Wochenbericht Coppet, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98846161#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 312; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 0,1).
+Anbieter: sharedmobility.ch 189, Voi 123.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 1,1 (Vorwoche 0,2), Voi 1,4 (Vorwoche 0,0).
+Keine Alarme.
+Feeds: Voi lieferte in 47 % der Läufe (rund 88 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: Voi (KW 50: 46 %, KW 51: 47 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98846161:2026-W50</id>
+    <title>Wochenbericht Coppet, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98846161#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 198; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,7).
+Anbieter: sharedmobility.ch 141, Voi 57.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,7 (Vorwoche 0,9), Voi 0,6 (Vorwoche 0,4).
+Alarme: 1 (Lieferlücke 1).
+Feeds: Voi lieferte in 46 % der Läufe (rund 89 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.</summary>
+  </entry>
+</feed>

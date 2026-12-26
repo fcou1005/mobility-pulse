@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94116631-woche.xml</id>
+  <title>Mobility Pulse – Ivry-sur-Seine: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94116631-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94116631#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94116631:2026-W51</id>
+    <title>Wochenbericht Ivry-sur-Seine, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94116631#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.124; je verfügbares Fahrzeug und Tag 1,6 (Vorwoche 1,4).
+Anbieter: Vélib&apos; 649, Lime 609, Dott 564.
+Fahrten je Fahrzeug und Tag: Vélib&apos; 0,7 (Vorwoche 0,7), Lime 4,5 (Vorwoche 3,1), Dott 4,0 (Vorwoche 3,0).
+Alarme: 14 (Preise 13, Zonen 1).
+Feeds: Vélib&apos; lieferte in 49 % der Läufe (rund 84 Stunden aus, veraltet oder eingefroren); die übrigen 4 durchgehend.
+2 Wochen in Folge unter 95 %: Vélib&apos; (KW 50: 51 %, KW 51: 49 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94116631:2026-W50</id>
+    <title>Wochenbericht Ivry-sur-Seine, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94116631#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.916; je verfügbares Fahrzeug und Tag 1,5 (Vorwoche 1,2).
+Anbieter: Vélib&apos; 626, Lime 547, Dott 479.
+Fahrten je Fahrzeug und Tag: Vélib&apos; 0,7 (Vorwoche 0,5), Lime 3,9 (Vorwoche 2,7), Dott 4,2 (Vorwoche 3,9).
+Alarme: 11 (Preise 11).
+Feeds: Vélib&apos; lieferte in 51 % der Läufe (rund 82 Stunden aus, veraltet oder eingefroren); die übrigen 4 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94116631:2026-W49</id>
+    <title>Wochenbericht Ivry-sur-Seine, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94116631#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.999; je verfügbares Fahrzeug und Tag 1,4 (Vorwoche 1,0).
+Anbieter: Vélib&apos; 637, Dott 569, Lime 524.
+Alarme: 37 (Preise 37).</summary>
+  </entry>
+</feed>

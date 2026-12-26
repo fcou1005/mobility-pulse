@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91742303-woche.xml</id>
+  <title>Mobility Pulse – Amsterdam: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91742303-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91742303:2026-W51</id>
+    <title>Wochenbericht Amsterdam, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 43.918; je verfügbares Fahrzeug und Tag 3,0 (Vorwoche 2,7).
+Anbieter: Check Technologies 23.317, Felyx 15.073, NS OV Fiets 4.585.
+Fahrten je Fahrzeug und Tag: Check Technologies 5,1 (Vorwoche 4,9), Felyx 3,4 (Vorwoche 3,7), NS OV Fiets 1,2 (Vorwoche 0,9).
+Alarme: 14 (Flotte 11, Nachfrage 2, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); die übrigen 3 durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 96,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,3 % ausgefallen; am unpünktlichsten 346 (20,2 %), 120 (13,7 %), 397 (13,7 %); Verspätung entsteht vor allem zwischen Amsterdam, Busstation Elandsgracht und Amsterdam, Leidseplein (397, +1,6 min je Fahrt) und zwischen Amsterdam, Museumplein und Amsterdam, Concertgebouw (357, +1,5 min je Fahrt). Echtzeit gab es nur für 30,0 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 8,4 % von 1.923.889 gezählten Umstiegen geplatzt; am häufigsten an Amsterdam, VUmc Hoofdingang (15,4 %), Amsterdam, Amsterdamse Bos (14,9 %), Amsterdam, De Boelelaan/VU (14,8 %).
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Felyx 159 (Vorwoche 116), Check Technologies 99 (Vorwoche 84), Donkey Republic 20 (Vorwoche 20); Führung gewechselt in 23 von 171 Zellen, vor allem von Felyx zu Check Technologies (14), von Check Technologies zu Felyx (9).
+Diese Woche: 1 Termin, die größten: Guido Weijers woensdag (AFAS Live, Mi).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91742303:2026-W50</id>
+    <title>Wochenbericht Amsterdam, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 41.602; je verfügbares Fahrzeug und Tag 2,7 (Vorwoche 3,5).
+Anbieter: Check Technologies 21.492, Felyx 13.902, NS OV Fiets 5.394.
+Fahrten je Fahrzeug und Tag: Check Technologies 4,5 (Vorwoche 5,0), Felyx 3,1 (Vorwoche 3,4), NS OV Fiets 1,2 (Vorwoche 0,9).
+Alarme: 16 (Flotte 9, Nachfrage 4, fahrplan 2, Veranstaltung 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+Veranstaltungsziele: 1 Termin gemessen – 1 getroffen.
+ÖPNV: 94,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,1 % ausgefallen; am unpünktlichsten 346 (17,5 %), 80 (14,7 %), 397 (14,2 %); Verspätung entsteht vor allem zwischen Amsterdam, Henk Sneevlietweg und Amsterdam, Louweshoek (71, +1,3 min je Fahrt) und zwischen Amsterdam, Busstation Elandsgracht und Amsterdam, Leidseplein (397, +1,7 min je Fahrt). Echtzeit gab es nur für 30,1 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 8,4 % von 480.311 gezählten Umstiegen geplatzt; am häufigsten an Amsterdam, Henk Sneevlietweg (20,9 %), Amsterdam, Ottho Heldringstraat (16,0 %), Amsterdam, Busstation Elandsgracht (15,2 %).
+Fahrplanwechsel am 13.12.: werktags 17.844 statt 18.794 Fahrten; neu: S81, 53, S75, S43; entfallen: Sprinter, Intercity, N11, N07.
+Diese Woche: 2 Termine, die größten: Jagged Edge Live + Band di.  Bezoekersinfo (AFAS Live, Di); Freek Vonk Live zaterdag (AFAS Live, Sa).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91742303:2026-W49</id>
+    <title>Wochenbericht Amsterdam, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91742303#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 43.098; je verfügbares Fahrzeug und Tag 2,6 (Vorwoche 2,4).
+Anbieter: Check Technologies 22.444, Felyx 13.565, NS OV Fiets 6.056.
+Alarme: 9 (Flotte 9).
+Diese Woche: 5 Termine, die größten: AFC Ajax – SC Cambuur-Leeuwarden (Johan Cruijff Arena, So., 20:00); Bidfood Horecafeest van het Jaar Het grootste personeelsfeest in de horeca 2026 (Ziggo Dome, Mo); Sef do.  Bezoekersinfo (AFAS Live, Do).</summary>
+  </entry>
+</feed>

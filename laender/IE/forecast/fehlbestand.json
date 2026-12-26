@@ -1,0 +1,1 @@
+{"schemaVersion":"1.29","generatedAt":"2026-12-26T21:18:51.731Z","forecastAt":"2026-12-26T21:18:51.731Z","rows":[{"ags":"94698375","op":"Moby","missing":2,"missingAB":2,"spotsMissing":1,"spots":1,"have":0,"expected":38,"horizonH":3,"prelim":false,"top":[{"label":"","lat":53.34936,"lon":-6.22959,"missing":2,"cls":"A"}]}]}

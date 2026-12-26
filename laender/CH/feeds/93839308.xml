@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93839308.xml</id>
+  <title>Mobility Pulse – Basel</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T21:18:30Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93839308.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1798319910978</id>
+    <title>PickeBike: Winterpause in Basel?</title>
+    <updated>2026-12-26T21:18:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 19 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1798304462875</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-26T17:01:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 13 Uhr weniger als die Hälfte der üblichen Fahrzeuge (96 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 18 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1798288201069</id>
+    <title>PickeBike: Winterpause in Basel?</title>
+    <updated>2026-12-26T12:30:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1798269013037</id>
+    <title>Bolt: Winterpause in Basel?</title>
+    <updated>2026-12-26T07:10:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 04 Uhr fast keine Fahrzeuge (98 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1798265065947</id>
+    <title>Nachfrage in Basel deutlich über Plan (+52 %)</title>
+    <updated>2026-12-26T06:04:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 478 Fahrtbeginne statt geplant 314 (+52 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:93839308:Voi:1798252047464</id>
+    <title>Voi: Feed läuft wieder</title>
+    <updated>2026-12-26T02:27:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle voi_ch liefert wieder wechselnde Fahrzeuge (eingefroren seit gut 31 Stunden). Die Fahrzeuge zählen ab diesem Lauf wieder. Gleichzeitig 39 weitere Gemeinden (1 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:93839308:Voi:1798227534332</id>
+    <title>Voi: Feed eingefroren</title>
+    <updated>2026-12-25T19:38:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle voi_ch liefert seit 24 Stunden dieselben 3.827 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 39 weitere Gemeinden (1 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1798189800159</id>
+    <title>Bolt: Winterpause in Basel?</title>
+    <updated>2026-12-25T09:10:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 06 Uhr fast keine Fahrzeuge (92 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1798178246005</id>
+    <title>Voi: Winterpause in Basel?</title>
+    <updated>2026-12-25T05:57:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1798178246005</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−61 %)</title>
+    <updated>2026-12-25T05:57:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 153 Fahrtbeginne statt geplant 396 (−61 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1798174425456</id>
+    <title>Lime: Winterpause in Basel?</title>
+    <updated>2026-12-25T04:53:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1798150356334</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-24T22:12:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 20 Uhr weniger als die Hälfte der üblichen Fahrzeuge (78 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 10 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1798118539291</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-24T13:22:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 11 Uhr weniger als die Hälfte der üblichen Fahrzeuge (95 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1798058383601</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-23T20:39:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (97 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 17 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1798010080483</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-23T07:14:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 04 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1798005623272</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−47 %)</title>
+    <updated>2026-12-23T06:00:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 226 Fahrtbeginne statt geplant 425 (−47 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1797970371540</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-22T20:12:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (91 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1797944770250</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-22T13:06:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 06 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1797873006018</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-21T17:10:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 14 Uhr weniger als die Hälfte der üblichen Fahrzeuge (90 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93839308:Dott:1797858710668</id>
+    <title>Dott: Flotte geschrumpft in Basel</title>
+    <updated>2026-12-21T13:11:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 142 Fahrzeuge im Feed seit dem vorigen Lauf (−52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1797837728832</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-21T07:22:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 05 Uhr weniger als die Hälfte der üblichen Fahrzeuge (82 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 9 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1797837728832</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−43 %)</title>
+    <updated>2026-12-21T07:22:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 389 Fahrtbeginne statt geplant 688 (−43 %, 8 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:93839308:PickeBike:2026-W51</id>
+    <title>PickeBike: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">PickeBike lieferte in Basel in KW 50 15 % und in KW 51 15 % der Läufe (KW 50: rund 143 Stunden aus, veraltet oder eingefroren; KW 51: rund 142 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:93839308:Bolt:2026-W51</id>
+    <title>Bolt: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Bolt lieferte in Basel in KW 50 30 % und in KW 51 27 % der Läufe (KW 50: rund 117 Stunden aus, veraltet oder eingefroren; KW 51: rund 121 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:93839308:Lime:2026-W51</id>
+    <title>Lime: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Lime lieferte in Basel in KW 50 44 % und in KW 51 38 % der Läufe (KW 50: rund 93 Stunden aus, veraltet oder eingefroren; KW 51: rund 104 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:93839308:Velospot:2026-W51</id>
+    <title>Velospot: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Velospot lieferte in Basel in KW 50 52 % und in KW 51 38 % der Läufe (KW 50: rund 79 Stunden aus, veraltet oder eingefroren; KW 51: rund 103 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:93839308:Voi:2026-W51</id>
+    <title>Voi: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Voi lieferte in Basel in KW 50 46 % und in KW 51 47 % der Läufe (KW 50: rund 89 Stunden aus, veraltet oder eingefroren; KW 51: rund 88 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1797794063362</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-20T19:14:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (98 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 8 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1797786300618</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-20T17:05:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 14 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1797743164565</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-20T05:06:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 6 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1797680214471</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T11:36:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (88 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1797676256314</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T10:30:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 06 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1797649373595</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T03:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1797575110478</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-18T06:25:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 14 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1797548294705</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T22:58:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 19 Uhr weniger als die Hälfte der üblichen Fahrzeuge (91 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 7 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1797548294705</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T22:58:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 19 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1797486760592</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T05:52:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1797482880483</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T04:48:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1797443842829</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T17:57:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (89 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1797424056633</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T12:27:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (94 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 17 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1797404689004</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T07:04:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 04 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 6 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1797396968162</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T04:56:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1797393137380</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T03:52:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (76 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1797341341002</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T13:29:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bird:1797332832426</id>
+    <title>Bird: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T11:07:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (92 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1797321154008</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T07:52:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 05 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 17 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1797310053565</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T04:47:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1797275839700</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T19:17:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (79 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 10 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1797233650836</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T07:34:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 04 Uhr weniger als die Hälfte der üblichen Fahrzeuge (83 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1797233650836</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−53 %)</title>
+    <updated>2026-12-14T07:34:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 299 Fahrtbeginne statt geplant 630 (−53 %, 8 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1797229786017</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T06:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1797229786017</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T06:29:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (91 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bird:1797226096600</id>
+    <title>Bird: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T05:28:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (98 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1797157790087</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-13T10:29:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 07 Uhr weniger als die Hälfte der üblichen Fahrzeuge (95 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1797142649404</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-13T06:17:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (90 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1797138951953</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−42 %)</title>
+    <updated>2026-12-13T05:15:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 568 Fahrtbeginne statt geplant 975 (−42 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1797055395364</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-12T06:03:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1797055395364</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−56 %)</title>
+    <updated>2026-12-12T06:03:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 490 Fahrtbeginne statt geplant 1.110 (−56 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1797047823978</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-12T03:57:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1797020478315</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T20:21:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (91 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1796999692853</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T14:34:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 12 Uhr weniger als die Hälfte der üblichen Fahrzeuge (91 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1796979412306</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T08:56:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1796975545447</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T07:52:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 04 Uhr weniger als die Hälfte der üblichen Fahrzeuge (93 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1796966285163</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T05:18:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1796935947470</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T20:52:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (89 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei Lime, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1796935947470</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T20:52:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (91 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1796924549230</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T17:42:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (78 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 14 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1796879282378</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T05:08:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (89 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Lime:1796871808480</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T03:03:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Voi:1796841281697</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T18:34:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 15 Uhr weniger als die Hälfte der üblichen Fahrzeuge (89 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 10 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bolt:1796799136904</id>
+    <title>Bolt: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T06:52:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (80 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1796799136904</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−77 %)</title>
+    <updated>2026-12-09T06:52:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 145 Fahrtbeginne statt geplant 624 (−77 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:PickeBike:1796795301281</id>
+    <title>PickeBike: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T05:48:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Velospot:1796783922397</id>
+    <title>Velospot: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-09T02:38:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 6 weitere Gemeinden – Ausfall bei Velospot, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1796713869666</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−68 %)</title>
+    <updated>2026-12-08T07:11:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 392 Fahrtbeginne statt geplant 1.222 (−68 %, 7 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93839308:Bird:1796702687617</id>
+    <title>Bird: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T04:04:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 01 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1796621700334</id>
+    <title>Nachfrage in Basel deutlich unter Plan (−58 %)</title>
+    <updated>2026-12-07T05:35:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 449 Fahrtbeginne statt geplant 1.074 (−58 %, 6 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1796541180391</id>
+    <title>Nachfrage in Basel deutlich über Plan (+217 %)</title>
+    <updated>2026-12-06T07:13:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.271 Fahrtbeginne statt geplant 401 (+217 %, 8 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1796454904565</id>
+    <title>Nachfrage in Basel deutlich über Plan (+128 %)</title>
+    <updated>2026-12-05T07:15:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.012 Fahrtbeginne statt geplant 444 (+128 %, 8 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93839308:-:1796371880589</id>
+    <title>Nachfrage in Basel deutlich über Plan (+297 %)</title>
+    <updated>2026-12-04T08:11:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.458 Fahrtbeginne statt geplant 367 (+297 %, 8 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:93839308:sharedmobility.ch:1795974785827</id>
+    <title>sharedmobility.ch: Preise geändert</title>
+    <updated>2026-11-29T17:53:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93839308#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle sharedmobility.ch); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

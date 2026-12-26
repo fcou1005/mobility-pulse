@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97344364-woche.xml</id>
+  <title>Mobility Pulse – Eindhoven: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97344364-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97344364:2026-W51</id>
+    <title>Wochenbericht Eindhoven, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.875; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,8).
+Anbieter: Felyx 1.324, NS OV Fiets 551.
+Fahrten je Fahrzeug und Tag: Felyx 0,7 (Vorwoche 0,8), NS OV Fiets 1,4 (Vorwoche 1,0).
+Alarme: 8 (Lieferlücke 4, Flotte 3, ÖPNV eingeschränkt 1).
+Feeds: Check Technologies lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: Check Technologies (KW 50: 0 %, KW 51: 0 %), OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+Veranstaltungsziele: 1 Termin gemessen – 1 getroffen.
+ÖPNV: 90,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 350 (19,9 %), 24 (19,0 %), 321 (18,0 %); Verspätung entsteht vor allem zwischen Eindhoven, Station und Eindhoven, Piazza (401, +1,0 min je Fahrt) und zwischen Eindhoven, BIC und Eindhoven, WoensXL/ZH Catharina (400, +0,9 min je Fahrt). Echtzeit gab es nur für 26,3 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: Do 24.12. rund 18 % weniger Fahrten, So 27.12. rund 18 % weniger Fahrten.
+Anschlüsse: 14,5 % von 272.030 gezählten Umstiegen geplatzt; am häufigsten an Eindhoven, Zernikestraat (25,6 %), Eindhoven, Palestrinastraat (25,0 %), Eindhoven, Korianderstraat (24,2 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97344364:2026-W50</id>
+    <title>Wochenbericht Eindhoven, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.822; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,8).
+Anbieter: Felyx 1.247, NS OV Fiets 575.
+Fahrten je Fahrzeug und Tag: Felyx 0,7 (Vorwoche 0,8), NS OV Fiets 1,7 (Vorwoche 1,0).
+Alarme: 11 (Flotte 8, fahrplan 2, Lieferlücke 1).
+Feeds: Check Technologies lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 89,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,3 % ausgefallen; am unpünktlichsten 18 (16,6 %), 24 (14,8 %), 319 (14,5 %); Verspätung entsteht vor allem zwischen Eindhoven, BIC und Eindhoven, WoensXL/ZH Catharina (400, +1,2 min je Fahrt) und zwischen Eindhoven, Station und Eindhoven, Gildelaan (2, +1,2 min je Fahrt). Echtzeit gab es nur für 23,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 14,8 % von 41.586 gezählten Umstiegen geplatzt; am häufigsten an Eindhoven, Mecklenburgstraat (31,4 %), Eindhoven, Solmsweg (28,4 %), Eindhoven, DAF 2 (28,1 %).
+Fahrplanwechsel am 13.12.: werktags 3.415 statt 3.633 Fahrten; neu: 350, 340, S65, S64; entfallen: Intercity, Sprinter, 305, 157.
+Diese Woche: 1 Termine, die größten: PSV – PEC Zwolle (Philips Stadion, So., 20:00) – dort zuletzt +0 % Fahrtbeginne im Umkreis.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97344364:2026-W49</id>
+    <title>Wochenbericht Eindhoven, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97344364#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.983; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,4).
+Anbieter: Felyx 1.256, NS OV Fiets 727.
+Alarme: 14 (Flotte 14).
+Diese Woche: 1 Termine, die größten: PSV – Telstar 1963 (Philips Stadion, So., 12:15) – dort zuletzt −100 % Fahrtbeginne im Umkreis.</summary>
+  </entry>
+</feed>

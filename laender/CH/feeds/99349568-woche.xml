@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99349568-woche.xml</id>
+  <title>Mobility Pulse – Wallisellen: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:12:12Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99349568-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99349568#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99349568:2026-W51</id>
+    <title>Wochenbericht Wallisellen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99349568#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 101; je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,2).
+Anbieter: sharedmobility.ch 86, Velospot 12, Dott 3.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,4 (Vorwoche 0,4), Velospot 0,2 (Vorwoche 0,0), Dott 0,2 (Vorwoche 0,0).
+Keine Alarme.
+Feeds: Bolt lieferte in 34 % der Läufe (rund 110 Stunden aus, veraltet oder eingefroren), Velospot lieferte in 38 % der Läufe (rund 103 Stunden aus, veraltet oder eingefroren), Voi lieferte in 47 % der Läufe (rund 88 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.
+2 Wochen in Folge unter 95 %: Velospot (KW 50: 52 %, KW 51: 38 %), Voi (KW 50: 46 %, KW 51: 47 %), Lime (KW 50: 62 %, KW 51: 78 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99349568:2026-W50</id>
+    <title>Wochenbericht Wallisellen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99349568#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 108; je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,2).
+Anbieter: sharedmobility.ch 91, Velospot 17.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,4 (Vorwoche 0,2), Velospot 0,2 (Vorwoche 0,2).
+Keine Alarme.
+Feeds: Voi lieferte in 46 % der Läufe (rund 89 Stunden aus, veraltet oder eingefroren), Velospot lieferte in 52 % der Läufe (rund 79 Stunden aus, veraltet oder eingefroren), Lime lieferte in 62 % der Läufe (rund 63 Stunden aus, veraltet oder eingefroren); die übrigen 3 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99349568:2026-W49</id>
+    <title>Wochenbericht Wallisellen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99349568#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 109; je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,2).
+Anbieter: sharedmobility.ch 89, Velospot 20.
+Keine Alarme.</summary>
+  </entry>
+</feed>

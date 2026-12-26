@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96880648.xml</id>
+  <title>Mobility Pulse – Marseille</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T13:39:51Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96880648.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:96880648:-:1798292391418</id>
+    <title>Nachfrage in Marseille deutlich über Plan (+41 %)</title>
+    <updated>2026-12-26T13:39:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 6.361 Fahrtbeginne statt geplant 4.520 (+41 %, 14 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:96880648:-:1797919016741</id>
+    <title>Nachfrage in Marseille deutlich über Plan (+60 %)</title>
+    <updated>2026-12-22T05:56:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.253 Fahrtbeginne statt geplant 1.410 (+60 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:96880648:Bird:2026-W51</id>
+    <title>Bird: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:31:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Bird lieferte in Marseille in KW 50 0 % und in KW 51 0 % der Läufe (KW 50: rund 168 Stunden aus, nicht erreichbar; KW 51: rund 168 Stunden aus, nicht erreichbar). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Lime:1797810740548</id>
+    <title>Lime: Zonen geändert</title>
+    <updated>2026-12-20T23:52:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 86 statt 91 Zonenflächen (Quelle lime_marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797810740548</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-20T23:52:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 1.391 statt 993 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:96880648:-:1797663196260</id>
+    <title>Nachfrage in Marseille deutlich über Plan (+41 %)</title>
+    <updated>2026-12-19T06:53:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 2.945 Fahrtbeginne statt geplant 2.083 (+41 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797644161936</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-19T01:36:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 992 statt 1.374 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:96880648:-:1797571084817</id>
+    <title>Nachfrage in Marseille deutlich über Plan (+52 %)</title>
+    <updated>2026-12-18T05:18:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 1.804 Fahrtbeginne statt geplant 1.190 (+52 %, 6 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:96880648:Getaround:1797227221950</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-14T05:47:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_marseille); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797143773488</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-13T06:36:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 1.398 statt 1.078 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:zone:96880648:Voi:1797060269898</id>
+    <title>Voi: Zonen geändert</title>
+    <updated>2026-12-12T07:24:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96880648#stadt"/>
+    <category term="zone" label="Zonen geändert"/>
+    <summary type="text">Der Feed meldet 1.078 statt 1.377 Zonenflächen (Quelle voi_Marseille).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93381476-woche.xml</id>
+  <title>Mobility Pulse – Kloten: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:12:12Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93381476-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93381476#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93381476:2026-W51</id>
+    <title>Wochenbericht Kloten, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93381476#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 710; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,4).
+Anbieter: sharedmobility.ch 505, Bolt 98, Dott 92.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,6 (Vorwoche 0,5), Bolt 0,7 (Vorwoche 1,1), Dott 0,6 (Vorwoche 0,3).
+Alarme: 7 (Lieferlücke 7).
+Feeds: Bird lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), Bolt lieferte in 34 % der Läufe (rund 110 Stunden aus, veraltet oder eingefroren), Velospot lieferte in 38 % der Läufe (rund 103 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.
+2 Wochen in Folge unter 95 %: Bird (KW 50: 8 %, KW 51: 0 %), Bolt (KW 50: 30 %, KW 51: 34 %), Velospot (KW 50: 52 %, KW 51: 38 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93381476:2026-W50</id>
+    <title>Wochenbericht Kloten, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93381476#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 629; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,5).
+Anbieter: sharedmobility.ch 444, Dott 88, Bolt 86.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,5 (Vorwoche 0,6), Dott 0,6 (Vorwoche 0,5), Bolt 0,8 (Vorwoche 0,5).
+Alarme: 2 (Lieferlücke 2).
+Feeds: Bird lieferte in 8 % der Läufe (rund 153 Stunden aus: 149 nicht erreichbar, 4 veraltet oder eingefroren), Bolt lieferte in 30 % der Läufe (rund 116 Stunden aus, veraltet oder eingefroren), Voi lieferte in 46 % der Läufe (rund 89 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93381476:2026-W49</id>
+    <title>Wochenbericht Kloten, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93381476#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.406; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 3,4).
+Anbieter: sharedmobility.ch 1.168, Dott 133, Bolt 89.
+Keine Alarme.</summary>
+  </entry>
+</feed>

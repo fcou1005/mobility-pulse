@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92104961-woche.xml</id>
+  <title>Mobility Pulse – Münchenstein: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:12:12Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92104961-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92104961#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92104961:2026-W51</id>
+    <title>Wochenbericht Münchenstein, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92104961#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 704; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,6).
+Anbieter: sharedmobility.ch 451, Lime 91, Dott 77.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,6 (Vorwoche 0,6), Lime 0,9 (Vorwoche 0,9), Dott 0,5 (Vorwoche 0,6).
+Alarme: 1 (Lieferlücke 1).
+Feeds: PickeBike lieferte in 15 % der Läufe (rund 142 Stunden aus, veraltet oder eingefroren), Bolt lieferte in 27 % der Läufe (rund 121 Stunden aus, veraltet oder eingefroren), Lime lieferte in 38 % der Läufe (rund 104 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.
+2 Wochen in Folge unter 95 %: PickeBike (KW 50: 15 %, KW 51: 15 %), Bolt (KW 50: 30 %, KW 51: 27 %), Lime (KW 50: 44 %, KW 51: 38 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92104961:2026-W50</id>
+    <title>Wochenbericht Münchenstein, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92104961#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 731; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,4).
+Anbieter: sharedmobility.ch 466, Lime 116, Dott 71.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,6 (Vorwoche 0,5), Lime 1,0 (Vorwoche 0,3), Dott 0,7 (Vorwoche 0,4).
+Alarme: 1 (Lieferlücke 1).
+Feeds: PickeBike lieferte in 15 % der Läufe (rund 143 Stunden aus, veraltet oder eingefroren), Bolt lieferte in 30 % der Läufe (rund 117 Stunden aus, veraltet oder eingefroren), Lime lieferte in 44 % der Läufe (rund 93 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92104961:2026-W49</id>
+    <title>Wochenbericht Münchenstein, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92104961#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 818; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5).
+Anbieter: sharedmobility.ch 471, Lime 240, Voi 47.
+Keine Alarme.</summary>
+  </entry>
+</feed>

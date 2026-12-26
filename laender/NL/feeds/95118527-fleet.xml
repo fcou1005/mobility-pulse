@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/95118527-fleet.xml</id>
+  <title>Mobility Pulse – Alkmaar: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-23T08:24:14Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/95118527-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1798014254073</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-23T08:24:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">100 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1798012664025</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-23T07:57:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 108 Fahrzeuge im Feed seit dem vorigen Lauf (+46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797960535956</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-22T17:28:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 117 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797928375873</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-22T08:32:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">82 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797927091994</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-22T08:11:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 98 Fahrzeuge im Feed seit dem vorigen Lauf (+56).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797866458835</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-21T15:20:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">73 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−81).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797865125346</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-21T14:58:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 68 Fahrzeuge im Feed seit dem vorigen Lauf (+86).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797854630068</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-21T12:03:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−93).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797853356186</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-21T11:42:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 67 Fahrzeuge im Feed seit dem vorigen Lauf (+87).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797852002141</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-21T11:20:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">67 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−87).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797850689750</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-21T10:58:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 66 Fahrzeuge im Feed seit dem vorigen Lauf (+88).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797837677911</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-21T07:21:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">106 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797794019675</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-20T19:13:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 117 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797758837362</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-20T09:27:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 118 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1797516304203</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-17T14:05:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">42 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−112).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">42 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−112).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 42 Fahrzeuge im Feed seit dem vorigen Lauf (+112).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796923206224</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-10T17:20:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">44 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−110).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 86 Fahrzeuge im Feed seit dem vorigen Lauf (+68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">96 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−58).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 79 Fahrzeuge im Feed seit dem vorigen Lauf (+75).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Alkmaar</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 154 Fahrzeuge im Feed seit dem vorigen Lauf (−64).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 88 Fahrzeuge im Feed seit dem vorigen Lauf (+66).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 81 Fahrzeuge im Feed seit dem vorigen Lauf (+73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796141835502</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-12-01T16:17:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">119 statt 84 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 99 Fahrzeuge im Feed seit dem vorigen Lauf (+55).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:95118527:NS%20OV%20Fiets:1795904960834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Alkmaar</title>
+    <updated>2026-11-28T22:29:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=95118527#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">154 statt 118 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+</feed>

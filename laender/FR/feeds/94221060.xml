@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94221060.xml</id>
+  <title>Mobility Pulse – Rillieux-la-Pape</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T13:09:28Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94221060.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221060#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94221060:Dott:1797858568427</id>
+    <title>Dott: Flotte geschrumpft in Rillieux-la-Pape</title>
+    <updated>2026-12-21T13:09:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221060#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">99 statt 144 Fahrzeuge im Feed seit dem vorigen Lauf (−45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:94221060:Voi:2026-W51</id>
+    <title>Voi: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:31:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221060#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Voi lieferte in Rillieux-la-Pape in KW 50 0 % und in KW 51 0 % der Läufe (KW 50: rund 168 Stunden aus, nicht erreichbar; KW 51: rund 168 Stunden aus, nicht erreichbar). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:94221060:Citiz:1797227221950</id>
+    <title>Citiz: Preise geändert</title>
+    <updated>2026-12-14T05:47:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94221060#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle citiz_metropole_lyon); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+</feed>

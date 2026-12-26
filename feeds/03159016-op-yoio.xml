@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/03159016-op-yoio.xml</id>
+  <title>Mobility Pulse – Göttingen: Yoio</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T21:39:30Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/03159016-op-yoio.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:03159016:Yoio:1798321170484</id>
+    <title>Yoio: Winterpause in Göttingen?</title>
+    <updated>2026-12-26T21:39:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 238 Fahrzeuge im Feed seit dem vorigen Lauf, der Feed läuft weiter. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:03159016:Yoio:1798244248589</id>
+    <title>Yoio: Flotte gewachsen in Göttingen</title>
+    <updated>2026-12-26T00:17:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">240 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+240).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:03159016:Yoio:1798241720292</id>
+    <title>Yoio: Winterpause in Göttingen?</title>
+    <updated>2026-12-25T23:35:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 240 Fahrzeuge im Feed seit dem vorigen Lauf, der Feed läuft weiter. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:03159016:Yoio:1798236483510</id>
+    <title>Yoio: Flotte gewachsen in Göttingen</title>
+    <updated>2026-12-25T22:08:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">240 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+240).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:03159016:Yoio:1798235288997</id>
+    <title>Yoio: Winterpause in Göttingen?</title>
+    <updated>2026-12-25T21:48:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 239 Fahrzeuge im Feed seit dem vorigen Lauf, der Feed läuft weiter. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:03159016:Yoio:1798182216267</id>
+    <title>Yoio: Winterpause in Göttingen?</title>
+    <updated>2026-12-25T07:03:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 242 Fahrzeuge im Feed seit dem vorigen Lauf, der Feed läuft weiter. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03159016:Yoio:2026-W51</id>
+    <title>Yoio in Göttingen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 728 (−16 %), Anteil 100 % aller Fahrten in Göttingen (Rang 1 von 1).
+Feed: lieferte in 80 % der Läufe (rund 33 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,5), Rang 1 von 1; Flotte im Mittel ≈ 190 Fahrzeuge (Vorwoche 248).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03159016:Yoio:2026-W50</id>
+    <title>Yoio in Göttingen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 866 (−16 %), Anteil 100 % aller Fahrten in Göttingen (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,6), Rang 1 von 1; Flotte im Mittel ≈ 248 Fahrzeuge (Vorwoche 266).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03159016:Yoio:2026-W49</id>
+    <title>Yoio in Göttingen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03159016&amp;op=Yoio#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.026, Anteil 100 % aller Fahrten in Göttingen (Rang 1 von 1).</summary>
+  </entry>
+</feed>

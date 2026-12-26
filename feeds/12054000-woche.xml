@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/12054000-woche.xml</id>
+  <title>Mobility Pulse – Potsdam: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/12054000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=12054000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:12054000:2026-W51</id>
+    <title>Wochenbericht Potsdam, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=12054000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 5.344 (+19 %); je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,9).
+Anbieter: nextbike 4.138 (+19 %), Dott 1.206 (+20 %).
+Fahrten je Fahrzeug und Tag: nextbike 1,4 (Vorwoche 1,1), Dott 0,7 (Vorwoche 0,6).
+Alarme: 3 (Flotte 2, Fahrplan 1).
+Feeds: nextbike lieferte in 98 % der Läufe (rund 3 Stunden aus, nicht erreichbar), Dott lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar).
+ÖPNV: 92,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten RE1 (41,2 %), 580 (24,8 %), 604 (17,4 %); Verspätung entsteht vor allem zwischen Marl Pieperhoff und Bad Mergentheim, Altstadt Schloss (92, +0,4 min je Fahrt).
+Anschlüsse: 10,1 % von 98.218 gezählten Umstiegen geplatzt; am häufigsten an Bhf Marquardt (19,3 %), Bhf Pirschheide (15,9 %), Potsdam, Zum Bahnhof Pirschheide -&gt;Hbf (15,3 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +6,1 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): nextbike 95 (Vorwoche 79), Dott 56 (Vorwoche 45); Führung gewechselt in 9 von 111 Zellen, vor allem von Dott zu nextbike (7), von nextbike zu Dott (2).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:12054000:2026-W50</id>
+    <title>Wochenbericht Potsdam, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=12054000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 4.489 (−11 %); je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 1,1).
+Anbieter: nextbike 3.483 (−17 %), Dott 1.006 (+19 %).
+Fahrten je Fahrzeug und Tag: nextbike 1,1 (Vorwoche 1,3), Dott 0,6 (Vorwoche 0,6).
+Alarme: 3 (storm 2, fahrplan 1).
+Feeds: alle 2 Anbieter durchgehend.
+ÖPNV: 91,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten RE1 (29,9 %), 580 (27,8 %), 604 (19,2 %); Verspätung entsteht vor allem zwischen Hauptbahnhof Nord (S), Potsdam und S Babelsberg (S7, +0,6 min je Fahrt).
+Anschlüsse: 7,1 % von 13.737 gezählten Umstiegen geplatzt; am häufigsten an Bhf Pirschheide (17,8 %), Potsdam, Schloss Charlottenhof (Tram)-&gt;W (15,0 %), Marie-Juchacz-Str. (11,7 %).
+Fahrplanwechsel am 13.12.: werktags 4.384 statt 4.210 Fahrten; entfallen: N15.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:12054000:2026-W49</id>
+    <title>Wochenbericht Potsdam, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=12054000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 5.030 (−5 %); je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,1).
+Anbieter: nextbike 4.187 (−4 %), Dott 843 (−9 %).
+Keine Alarme.</summary>
+  </entry>
+</feed>

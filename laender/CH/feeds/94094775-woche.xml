@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94094775-woche.xml</id>
+  <title>Mobility Pulse – Birsfelden: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:12:12Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94094775-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94094775:2026-W51</id>
+    <title>Wochenbericht Birsfelden, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 456; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7).
+Anbieter: sharedmobility.ch 310, Lime 84, Dott 40.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,9 (Vorwoche 0,7), Lime 1,7 (Vorwoche 1,5), Dott 0,7 (Vorwoche 0,4).
+Keine Alarme.
+Feeds: Bolt lieferte in 27 % der Läufe (rund 121 Stunden aus, veraltet oder eingefroren), PickeBike lieferte in 31 % der Läufe (rund 115 Stunden aus, veraltet oder eingefroren), Lime lieferte in 38 % der Läufe (rund 104 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.
+2 Wochen in Folge unter 95 %: Bolt (KW 50: 30 %, KW 51: 27 %), PickeBike (KW 50: 30 %, KW 51: 31 %), Lime (KW 50: 44 %, KW 51: 38 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94094775:2026-W50</id>
+    <title>Wochenbericht Birsfelden, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 417; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,5).
+Anbieter: sharedmobility.ch 290, Lime 66, Dott 29.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,8 (Vorwoche 0,6), Lime 1,7 (Vorwoche 0,8), Dott 0,7 (Vorwoche 0,3).
+Keine Alarme.
+Feeds: PickeBike lieferte in 30 % der Läufe (rund 117 Stunden aus, veraltet oder eingefroren), Bolt lieferte in 30 % der Läufe (rund 117 Stunden aus, veraltet oder eingefroren), Lime lieferte in 44 % der Läufe (rund 93 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94094775:2026-W49</id>
+    <title>Wochenbericht Birsfelden, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 502; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 0,9).
+Anbieter: sharedmobility.ch 299, Lime 161, Voi 21.
+Keine Alarme.</summary>
+  </entry>
+</feed>

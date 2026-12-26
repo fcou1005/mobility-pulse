@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99025148.xml</id>
+  <title>Mobility Pulse – Sandnes</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T04:18:18Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99025148.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1798258698069</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-26T04:18:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">356 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+356).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99025148:Voi:1798257462005</id>
+    <title>Voi: Winterpause in Sandnes?</title>
+    <updated>2026-12-26T03:57:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1798240490261</id>
+    <title>Voi: Winterpause in Sandnes?</title>
+    <updated>2026-12-25T23:14:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 351 Fahrzeuge im Feed seit dem vorigen Lauf, der Feed läuft weiter. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1798171898976</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-25T04:11:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">361 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+361).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99025148:Voi:1798167945301</id>
+    <title>Voi: Winterpause in Sandnes?</title>
+    <updated>2026-12-25T03:05:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1798153303775</id>
+    <title>Voi: Winterpause in Sandnes?</title>
+    <updated>2026-12-24T23:01:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 361 Fahrzeuge im Feed seit dem vorigen Lauf, der Feed läuft weiter. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1798147821240</id>
+    <title>Nachfrage in Sandnes deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-24T21:30:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 216 Fahrtbeginne statt geplant 364 (−41 %, 21 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1797943454062</id>
+    <title>Nachfrage in Sandnes deutlich unter Plan (−41 %)</title>
+    <updated>2026-12-22T12:44:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 201 Fahrtbeginne statt geplant 339 (−41 %, 13 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1797869051802</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-21T16:04:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 380 Halte mit Echtzeit aus, 51 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 371 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797739285162</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-20T04:01:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">368 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+368).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99025148:Voi:1797734103447</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-20T02:35:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797721848095</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-12-19T23:10:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 365 Fahrzeuge im Feed seit dem vorigen Lauf (−365).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1797714084375</id>
+    <title>Nachfrage in Sandnes deutlich über Plan (+42 %)</title>
+    <updated>2026-12-19T21:01:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 504 Fahrtbeginne statt geplant 356 (+42 %, 21 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1797689299797</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-19T14:08:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 14 und 15 Uhr fielen 0 % der 264 Halte mit Echtzeit aus, 52 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 430 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797653089336</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-19T04:04:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">374 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+374).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99025148:Voi:1797647980185</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T02:39:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797635110649</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-12-18T23:05:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 371 Fahrzeuge im Feed seit dem vorigen Lauf (−371).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1797523785610</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-17T16:09:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 587 Halte mit Echtzeit aus, 53 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 403 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99025148:Ryde:1797447760820</id>
+    <title>Ryde: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T19:02:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (58 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1797433210348</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-16T15:00:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 15 und 16 Uhr fielen 0 % der 552 Halte mit Echtzeit aus, 51 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 399 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1797349456453</id>
+    <title>Nachfrage in Sandnes deutlich über Plan (+60 %)</title>
+    <updated>2026-12-15T15:44:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 499 Fahrtbeginne statt geplant 312 (+60 %, 16 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1797348099334</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-15T15:21:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 15 und 16 Uhr fielen 0 % der 557 Halte mit Echtzeit aus, 55 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 422 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1797261612454</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-14T15:20:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 15 und 16 Uhr fielen 0 % der 605 Halte mit Echtzeit aus, 52 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 452 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1797191638355</id>
+    <title>Nachfrage in Sandnes deutlich unter Plan (−53 %)</title>
+    <updated>2026-12-13T19:53:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 150 Fahrtbeginne statt geplant 318 (−53 %, 20 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99025148:Getaround:1797143819070</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-13T06:36:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_stavanger); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797135182023</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-13T04:13:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">416 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+416).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99025148:Voi:1797131372695</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-13T03:09:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797117380661</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-12-12T23:16:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 418 Fahrzeuge im Feed seit dem vorigen Lauf (−418).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1797093057155</id>
+    <title>Nachfrage in Sandnes deutlich unter Plan (−56 %)</title>
+    <updated>2026-12-12T16:30:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 135 Fahrtbeginne statt geplant 307 (−56 %, 16 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1797087971912</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-12T15:06:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 15 und 16 Uhr fielen 0 % der 314 Halte mit Echtzeit aus, 51 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 460 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797048986294</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-12T04:16:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">428 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+428).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99025148:Voi:1797043890001</id>
+    <title>Voi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-12T02:51:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 5 weitere Gemeinden – Ausfall bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:99025148:2026-12-13</id>
+    <title>Fahrplanwechsel in Sandnes: Linien 1 entfallen</title>
+    <updated>2026-12-12T00:24:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 2.077 statt 2.099 Fahrten (−1 %). Entfallen: N84. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1797031061135</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-12-11T23:17:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 431 Fahrzeuge im Feed seit dem vorigen Lauf (−431).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1796998243656</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-11T14:10:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 14 und 15 Uhr fielen 0 % der 572 Halte mit Echtzeit aus, 56 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 486 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1796915578557</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-10T15:12:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 15 und 16 Uhr fielen 0 % der 589 Halte mit Echtzeit aus, 56 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 481 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1796743201332</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-08T15:20:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 15 und 16 Uhr fielen 0 % der 606 Halte mit Echtzeit aus, 52 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 490 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99025148:Hyre:1796641899978</id>
+    <title>Hyre: Preise geändert</title>
+    <updated>2026-12-07T11:11:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle hyrenorge); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1796530741729</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-06T04:19:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">450 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+450).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1796512749697</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-12-05T23:19:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 449 Fahrzeuge im Feed seit dem vorigen Lauf (−449).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:99025148:-:1796470667863</id>
+    <title>Nachfrage in Sandnes deutlich unter Plan (−63 %)</title>
+    <updated>2026-12-05T11:37:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 120 Fahrtbeginne statt geplant 320 (−63 %, 12 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1796443306540</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-12-05T04:01:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">464 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+464).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1796426123044</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-12-04T23:15:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 453 Fahrzeuge im Feed seit dem vorigen Lauf (−453).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:oepnv:99025148:-:1796314162182</id>
+    <title>ÖPNV in Sandnes gestört</title>
+    <updated>2026-12-03T16:09:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="oepnv" label="ÖPNV gestört"/>
+    <summary type="text">Zwischen 16 und 17 Uhr fielen 0 % der 600 Halte mit Echtzeit aus, 59 % waren mindestens 5 Minuten verspätet (gtfs.de). Im Stadtgebiet stehen 495 Sharing-Fahrzeuge bereit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:99025148:Hyre:1796141834857</id>
+    <title>Hyre: Preise geändert</title>
+    <updated>2026-12-01T16:17:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle hyrenorge); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1795925921162</id>
+    <title>Voi: Flotte gewachsen in Sandnes</title>
+    <updated>2026-11-29T04:18:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">476 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+476).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:99025148:Voi:1795907568962</id>
+    <title>Voi: Flotte geschrumpft in Sandnes</title>
+    <updated>2026-11-28T23:12:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 476 Fahrzeuge im Feed seit dem vorigen Lauf (−476).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97278591-fleet.xml</id>
+  <title>Mobility Pulse – Gouda: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-26T13:13:26Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97278591-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798290806601</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-26T13:13:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 91 Fahrzeuge im Feed seit dem vorigen Lauf (+46).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798282970388</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-26T11:02:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−47).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798281726000</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-26T10:42:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 89 Fahrzeuge im Feed seit dem vorigen Lauf (+48).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798274155417</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-26T08:35:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">78 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−59).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798272809683</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-26T08:13:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 77 Fahrzeuge im Feed seit dem vorigen Lauf (+60).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798253447355</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-26T02:50:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">77 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−60).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798252027153</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-26T02:27:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 82 Fahrzeuge im Feed seit dem vorigen Lauf (+55).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798161132389</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-25T01:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 105 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1798147742267</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-24T21:29:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 103 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797927091994</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-22T08:11:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 101 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797866458835</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-21T15:20:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">80 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−57).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797865125346</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-21T14:58:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 74 Fahrzeuge im Feed seit dem vorigen Lauf (+63).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797854630068</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-21T12:03:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">82 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−55).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797853356186</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-21T11:42:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 87 Fahrzeuge im Feed seit dem vorigen Lauf (+50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797852002141</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-21T11:20:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">87 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−50).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797850689750</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-21T10:58:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 86 Fahrzeuge im Feed seit dem vorigen Lauf (+51).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1797516304203</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-17T14:05:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">22 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−115).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 100 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796928274928</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-10T18:44:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 97 Fahrzeuge im Feed seit dem vorigen Lauf (+40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 82 Fahrzeuge im Feed seit dem vorigen Lauf (+55).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796832340763</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-09T16:05:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−47).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796831102198</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-09T15:45:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 66 Fahrzeuge im Feed seit dem vorigen Lauf (+71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796385110781</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Gouda</title>
+    <updated>2026-12-04T11:51:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">66 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796383753695</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-04T11:29:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 67 Fahrzeuge im Feed seit dem vorigen Lauf (+70).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 47 Fahrzeuge im Feed seit dem vorigen Lauf (+90).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:97278591:NS%20OV%20Fiets:1796055238191</id>
+    <title>NS OV Fiets: Flotte gewachsen in Gouda</title>
+    <updated>2026-11-30T16:13:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97278591#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">137 statt 80 Fahrzeuge im Feed seit dem vorigen Lauf (+57).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91879701-woche.xml</id>
+  <title>Mobility Pulse – Kraainem: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:04:14Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91879701-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91879701#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91879701:2026-W50</id>
+    <title>Wochenbericht Kraainem, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91879701#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 105; je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,1).
+Anbieter: Bolt 56, Dott 40, Voi 5.
+Fahrten je Fahrzeug und Tag: Bolt 0,5 (Vorwoche 0,2), Dott 0,3 (Vorwoche 0,1), Voi 2,3 (Vorwoche 0,0).
+Keine Alarme.
+Feeds: alle 6 Anbieter durchgehend.</summary>
+  </entry>
+</feed>

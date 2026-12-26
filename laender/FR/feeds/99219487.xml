@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99219487.xml</id>
+  <title>Mobility Pulse – Troyes</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-19T00:11:26Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99219487.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99219487#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-after:99219487:Q61854589:1797620400000</id>
+    <title>Le Cube: Überhang nach Superbus vendredi - Je réserve nachgemessen</title>
+    <updated>2026-12-19T00:11:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99219487#stadt"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Vorgemerkt waren rund 10 Fahrzeuge zum Einsammeln. 2,2 h nach dem Ende standen im Umkreis von 500 m 1 verfügbare Fahrzeuge, vor Beginn 2 (−1). Kaum Überhang – die vorgemerkte Abholung war hier wohl unnötig. Schon eingesammelte Fahrzeuge zählen nicht mit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:99219487:Q61854589:1797620400000</id>
+    <title>Le Cube: Überhang nach Superbus vendredi - Je réserve erwartet</title>
+    <updated>2026-12-18T16:40:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99219487#stadt"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 23:00) bleiben dort meist rund 10 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: Getaround rund 5, Le Marcel rund 5 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 01:00 vor.</summary>
+  </entry>
+</feed>

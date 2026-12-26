@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08326012-op-zeus.xml</id>
+  <title>Mobility Pulse – Donaueschingen: Zeus</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08326012-op-zeus.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326012&amp;op=Zeus#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08326012:Zeus:2026-W51</id>
+    <title>Zeus in Donaueschingen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326012&amp;op=Zeus#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 298 (−3 %), Anteil 100 % aller Fahrten in Donaueschingen (Rang 1 von 1).
+Feed: lieferte in 95 % der Läufe (rund 7 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,6), Rang 1 von 1; Flotte im Mittel ≈ 67 Fahrzeuge (Vorwoche 69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08326012:Zeus:2026-W50</id>
+    <title>Zeus in Donaueschingen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326012&amp;op=Zeus#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 307 (−21 %), Anteil 100 % aller Fahrten in Donaueschingen (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,6), Rang 1 von 1; Flotte im Mittel ≈ 69 Fahrzeuge (Vorwoche 92).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08326012:Zeus:2026-W49</id>
+    <title>Zeus in Donaueschingen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08326012&amp;op=Zeus#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 387, Anteil 100 % aller Fahrten in Donaueschingen (Rang 1 von 1).</summary>
+  </entry>
+</feed>

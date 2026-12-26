@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97977287-woche.xml</id>
+  <title>Mobility Pulse – Haarlemmermeer: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97977287-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97977287:2026-W51</id>
+    <title>Wochenbericht Haarlemmermeer, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 230; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,3).
+Anbieter: NS OV Fiets 223, Felyx 4, Donkey Republic 3.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 1,1 (Vorwoche 0,4), Felyx 1,4 (Vorwoche 0,0), Donkey Republic 0,0 (Vorwoche 0,0).
+Alarme: 1 (Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 93,2 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,3 % ausgefallen; am unpünktlichsten 22 (19,8 %), 80 (13,7 %), 397 (13,7 %); Verspätung entsteht vor allem zwischen Schiphol, Cateringweg und Schiphol, Knooppunt Noord (397, +1,0 min je Fahrt) und zwischen Halfweg, Station Halfweg-Zwanenbrg und Haarlem, Station Spaarnwoude (80, +1,8 min je Fahrt). Echtzeit gab es nur für 24,9 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 9,2 % von 327.659 gezählten Umstiegen geplatzt; am häufigsten an Weteringbrug, Immink (17,7 %), Schiphol-Rijk, Tupolevlaan/Boeingavenue (14,9 %), Badhoevedorp, Schuilhoeve (14,8 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97977287:2026-W50</id>
+    <title>Wochenbericht Haarlemmermeer, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 228; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,5).
+Anbieter: NS OV Fiets 209, Felyx 19.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 0,9 (Vorwoche 1,2), Felyx 2,6 (Vorwoche 0,0).
+Alarme: 3 (fahrplan 2, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+ÖPNV: 90,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,8 % ausgefallen; am unpünktlichsten 22 (19,8 %), 401 (18,3 %), 723 (16,9 %); Verspätung entsteht vor allem zwischen Halfweg, Station Halfweg-Zwanenbrg und Haarlem, Station Spaarnwoude (80, +2,1 min je Fahrt) und zwischen Nieuw-Vennep, Getsewoud Noord und Nieuw-Vennep, Getsewoud Centrum (397, +1,2 min je Fahrt). Echtzeit gab es nur für 22,9 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 9,4 % von 60.100 gezählten Umstiegen geplatzt; am häufigsten an Schiphol, Airport/Plaza (Perron D16) (18,3 %), Nieuw-Vennep, Getsewoud Centrum (15,2 %), Hoofddorp, Spaarne Gasthuis (14,5 %).
+Fahrplanwechsel am 13.12.: werktags 5.166 statt 5.365 Fahrten; neu: S81, S43, S48, S41; entfallen: Sprinter, Intercity, 22.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97977287:2026-W49</id>
+    <title>Wochenbericht Haarlemmermeer, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97977287#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 345; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,9).
+Anbieter: NS OV Fiets 335, Felyx 7, Donkey Republic 3.
+Alarme: 1 (Flotte 1).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91204422-einschr.xml</id>
+  <title>Mobility Pulse – Villenave-d&apos;Ornon: ÖPNV eingeschränkt</title>
+  <subtitle>Alarme zum Thema ÖPNV eingeschränkt aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-24T23:00:48Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91204422-einschr.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91204422#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:91204422:-:1798153248404</id>
+    <title>ÖPNV eingeschränkt in Villenave-d&apos;Ornon: Samstag, 26.12. rund 6 % weniger Fahrten</title>
+    <updated>2026-12-24T23:00:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91204422#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Samstag, 26.12. rund 6 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: 85, 87). Im Stadtgebiet stehen 79 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+</feed>

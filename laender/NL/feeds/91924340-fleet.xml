@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91924340-fleet.xml</id>
+  <title>Mobility Pulse – Woerden: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-24T04:49:05Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91924340-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798087745667</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-24T04:49:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798086461850</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-24T04:27:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 61 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798062459783</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-23T21:47:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798061202843</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-23T21:26:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 62 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797908769049</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-22T03:06:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">64 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797907446725</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-22T02:44:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 64 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797894247558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-21T23:04:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">64 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797893011868</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-21T22:43:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 65 Fahrzeuge im Feed seit dem vorigen Lauf (−34).</summary>
+  </entry>
+</feed>

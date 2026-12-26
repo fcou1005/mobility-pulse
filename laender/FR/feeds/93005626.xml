@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93005626.xml</id>
+  <title>Mobility Pulse – Antibes</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T13:30:45Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93005626.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93005626#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93005626:Lime:1797859845020</id>
+    <title>Lime: Flotte gewachsen in Antibes</title>
+    <updated>2026-12-21T13:30:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93005626#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">225 statt 157 Fahrzeuge im Feed seit dem vorigen Lauf (+68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93005626:Lime:1797858568427</id>
+    <title>Lime: Flotte geschrumpft in Antibes</title>
+    <updated>2026-12-21T13:09:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93005626#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">157 statt 244 Fahrzeuge im Feed seit dem vorigen Lauf (−87).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:93005626:Getaround:1797810740548</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-20T23:52:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93005626#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_antibes); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:price:93005626:Getaround:1797810740548</id>
+    <title>Getaround: Preise geändert</title>
+    <updated>2026-12-20T23:52:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93005626#stadt"/>
+    <category term="price" label="Preise geändert"/>
+    <summary type="text">Die Tarife im Feed (system_pricing_plans) haben sich geändert (Quelle getaround_cannes); Einzelheiten unter Auswerten › Leistung › Preise.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:93005626:-:1797694423211</id>
+    <title>Nachfrage in Antibes deutlich unter Plan (−48 %)</title>
+    <updated>2026-12-19T15:33:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93005626#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 180 Fahrtbeginne statt geplant 343 (−48 %, 16 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+</feed>

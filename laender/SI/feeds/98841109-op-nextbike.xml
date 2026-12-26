@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98841109-op-nextbike.xml</id>
+  <title>Mobility Pulse – Nova Gorica: nextbike</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:32:32Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98841109-op-nextbike.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98841109&amp;op=nextbike#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:98841109:nextbike:2026-W51</id>
+    <title>nextbike: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98841109&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">nextbike lieferte in Nova Gorica in KW 50 56 % und in KW 51 50 % der Läufe (KW 50: rund 73 Stunden aus, nicht erreichbar; KW 51: rund 84 Stunden aus, nicht erreichbar). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98841109:nextbike:2026-W51</id>
+    <title>nextbike in Nova Gorica, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98841109&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 387, Anteil 100 % aller Fahrten in Nova Gorica (Rang 1 von 1).
+Feed: lieferte in 50 % der Läufe (rund 84 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,8), Rang 1 von 1; Flotte im Mittel ≈ 73 Fahrzeuge (Vorwoche 65).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98841109:nextbike:2026-W50</id>
+    <title>nextbike in Nova Gorica, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98841109&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 483, Anteil 100 % aller Fahrten in Nova Gorica (Rang 1 von 1).
+Feed: lieferte in 56 % der Läufe (rund 73 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 0,8), Rang 1 von 1; Flotte im Mittel ≈ 63 Fahrzeuge (Vorwoche 60).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98841109:nextbike:2026-W49</id>
+    <title>nextbike in Nova Gorica, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:56:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98841109&amp;op=nextbike#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 450, Anteil 100 % aller Fahrten in Nova Gorica (Rang 1 von 1).</summary>
+  </entry>
+</feed>

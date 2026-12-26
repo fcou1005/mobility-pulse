@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99025148-woche.xml</id>
+  <title>Mobility Pulse – Sandnes: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:10:30Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99025148-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99025148:2026-W51</id>
+    <title>Wochenbericht Sandnes, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:10:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 4.893; je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 0,7).
+Anbieter: Voi 4.185, Kolumbus Bysykkel 339, Ryde 261.
+Fahrten je Fahrzeug und Tag: Voi 1,7 (Vorwoche 0,7), Kolumbus Bysykkel 7,8 (Vorwoche 3,2), Ryde 2,0 (Vorwoche 0,6).
+Alarme: 14 (ÖPNV 5, Flotte 4, Lieferlücke 3, Nachfrage 2).
+Feeds: alle 5 Anbieter durchgehend.
+ÖPNV: 71,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten X39 (81,9 %), X40 (44,6 %), 42 (42,6 %); Verspätung entsteht vor allem zwischen Sandnes bussterminal Ruten und Storgata (5, +2,2 min je Fahrt) und zwischen Sandnes bussterminal Ruten und Storgata (42, +2,1 min je Fahrt).
+Anschlüsse: 20,6 % von 46.303 gezählten Umstiegen geplatzt; am häufigsten an Varatun DPS (26,9 %), Varatun (26,8 %), Koppholen (26,6 %).
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Voi 119 (Vorwoche 85), Ryde 4 (Vorwoche 2), Hyre 1 (Vorwoche 1); Führung gewechselt in 0 von 85 Zellen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99025148:2026-W50</id>
+    <title>Wochenbericht Sandnes, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.606; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,2).
+Anbieter: Voi 3.078, Ryde 278, Kolumbus Bysykkel 151.
+Fahrten je Fahrzeug und Tag: Voi 1,2 (Vorwoche 1,3), Ryde 1,7 (Vorwoche 0,4), Kolumbus Bysykkel 2,9 (Vorwoche 2,9).
+Alarme: 15 (Flotte 4, ÖPNV 4, Nachfrage 2, Preise 2, Lieferlücke 2, fahrplan 1).
+Feeds: alle 6 Anbieter durchgehend.
+ÖPNV: 70,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten X39 (82,1 %), X40 (45,4 %), 42 (40,7 %); Verspätung entsteht vor allem zwischen Sandnes bussterminal Ruten und Storgata (5, +2,1 min je Fahrt) und zwischen Sandnes bussterminal Ruten und Storgata (42, +2,0 min je Fahrt).
+Anschlüsse: 13,5 % von 3.626 gezählten Umstiegen geplatzt; am häufigsten an Koppholen (18,4 %), Vassbotnen (16,4 %), Gamle Somavei (16,2 %).
+Fahrplanwechsel am 13.12.: werktags 2.077 statt 2.099 Fahrten; entfallen: N84.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99025148:2026-W49</id>
+    <title>Wochenbericht Sandnes, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99025148#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 5.032; je verfügbares Fahrzeug und Tag 1,5 (Vorwoche 0,7).
+Anbieter: Voi 4.404, Ryde 314, Kolumbus Bysykkel 186.
+Alarme: 7 (Flotte 4, Nachfrage 1, ÖPNV 1, Preise 1).</summary>
+  </entry>
+</feed>

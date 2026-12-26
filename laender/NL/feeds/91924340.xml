@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91924340.xml</id>
+  <title>Mobility Pulse – Woerden</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-25T23:13:13Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91924340.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:91924340:-:1798240393596</id>
+    <title>ÖPNV eingeschränkt in Woerden: Sonntag, 27.12. rund 18 % weniger Fahrten</title>
+    <updated>2026-12-25T23:13:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Sonntag, 27.12. rund 18 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: S69, S78, 5). Im Stadtgebiet stehen 51 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798087745667</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-24T04:49:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798086461850</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-24T04:27:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 61 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798062459783</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-23T21:47:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">61 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1798061202843</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-23T21:26:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 62 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:91924340:-:1797981642923</id>
+    <title>ÖPNV eingeschränkt in Woerden: Donnerstag, 24.12. rund 11 % weniger Fahrten</title>
+    <updated>2026-12-22T23:20:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Donnerstag, 24.12. rund 11 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: S77). Im Stadtgebiet stehen 66 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797908769049</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-22T03:06:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">64 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797907446725</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-22T02:44:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 64 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797894247558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Woerden</title>
+    <updated>2026-12-21T23:04:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">64 statt 31 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:91924340:NS%20OV%20Fiets:1797893011868</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Woerden</title>
+    <updated>2026-12-21T22:43:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 65 Fahrzeuge im Feed seit dem vorigen Lauf (−34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:91924340:OV-fiets:2026-W51</id>
+    <title>OV-fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">OV-fiets lieferte in Woerden in KW 50 0 % und in KW 51 0 % der Läufe (KW 50: rund 168 Stunden aus, veraltet oder eingefroren; KW 51: rund 168 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:91924340:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">NS OV Fiets lieferte in Woerden in KW 50 66 % und in KW 51 56 % der Läufe (KW 50: rund 56 Stunden aus, nicht erreichbar; KW 51: rund 73 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw-korr:91924340:2026-12-13</id>
+    <title>Fahrplanwechsel in Woerden: 1 Linie fährt doch</title>
+    <updated>2026-12-19T01:38:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Anders als zuerst gemeldet fährt N2 auch nach dem Wechsel (N2 laut Echtzeit). Werktags fahren jetzt laut Fahrplan 683 statt 710 Fahrten; die Disposition nimmt nur noch die Halte tatsächlich gekürzter Linien als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:einschr:91924340:-:1797635160175</id>
+    <title>ÖPNV eingeschränkt in Woerden: Sonntag, 20.12. rund 13 % weniger Fahrten</title>
+    <updated>2026-12-18T23:06:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="einschr" label="ÖPNV eingeschränkt"/>
+    <summary type="text">Laut Fahrplan fahren Sonntag, 20.12. rund 13 % weniger Fahrten als an üblichen Tagen derselben Art (am stärksten: S78, 5, 524). Im Stadtgebiet stehen 50 verfügbare Sharing-Fahrzeuge – mit mehr Nachfrage rechnen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91924340:NS%20OV%20Fiets:1797447799690</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T19:03:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91924340:NS%20OV%20Fiets:1797361581145</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T19:06:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 3 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91924340:NS%20OV%20Fiets:1797271939976</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T18:12:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 9 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:91924340:2026-12-13</id>
+    <title>Fahrplanwechsel in Woerden: Linien 5 neu, 2 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 702 statt 710 Fahrten (−1 %). Neu: S75, S79, S69, S78 und 1 weitere. Entfallen: Sprinter, N2. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:91924340:NS%20OV%20Fiets:1796757279756</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-08T19:14:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 16 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+</feed>

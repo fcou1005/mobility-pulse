@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98975163-woche.xml</id>
+  <title>Mobility Pulse – Roermond: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98975163-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98975163#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98975163:2026-W51</id>
+    <title>Wochenbericht Roermond, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98975163#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 117; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,4).
+Alarme: 3 (ÖPNV eingeschränkt 1, Flotte 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 90,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,8 % ausgefallen; am unpünktlichsten 72 (13,1 %), 77 (11,9 %), 75 (9,5 %); Verspätung entsteht vor allem zwischen Roermond, Station Roermond und Roermond, Wilhelminaplein (72, +1,5 min je Fahrt) und zwischen Roermond, Station Roermond und Roermond, Wilhelminaplein (73, +1,3 min je Fahrt). Echtzeit gab es nur für 37,1 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 8 % weniger Fahrten.
+Anschlüsse: 12,3 % von 14.762 gezählten Umstiegen geplatzt; am häufigsten an Roermond, Ambachtsingel (24,2 %), Roermond, Hatenboer/De Weerd (20,2 %), Roermond, Mussenberg (18,3 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98975163:2026-W50</id>
+    <title>Wochenbericht Roermond, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98975163#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 102; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 1,9).
+Alarme: 1 (Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 90,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,0 % ausgefallen; am unpünktlichsten 75 (14,1 %), 77 (12,5 %), 72 (12,4 %); Verspätung entsteht vor allem zwischen Roermond, Station Roermond und Roermond, Wilhelminaplein (72, +1,4 min je Fahrt) und zwischen Roermond, Station Roermond und Roermond, Wilhelminaplein (73, +1,4 min je Fahrt). Echtzeit gab es nur für 33,1 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,1 % von 1.081 gezählten Umstiegen geplatzt; am häufigsten an Roermond, Station Roermond (11,6 %), Roermond, Laurentius Ziekenhuis (7,1 %).
+Fahrplanwechsel am 13.12.: werktags 817 statt 860 Fahrten; neu: 662; entfallen: Intercity.</summary>
+  </entry>
+</feed>

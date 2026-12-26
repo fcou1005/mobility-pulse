@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94908848-op-lime.xml</id>
+  <title>Mobility Pulse – Binningen: Lime</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-25T13:36:02Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94908848-op-lime.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1798205762210</id>
+    <title>Lime: Winterpause in Binningen?</title>
+    <updated>2026-12-25T13:36:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 11 Uhr fast keine Fahrzeuge (100 % fehlen), die Quelle meldet keinen Fehler. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:94908848:Lime:2026-W51</id>
+    <title>Lime: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Lime lieferte in Binningen in KW 50 44 % und in KW 51 38 % der Läufe (KW 50: rund 93 Stunden aus, veraltet oder eingefroren; KW 51: rund 104 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94908848:Lime:2026-W51</id>
+    <title>Lime in Binningen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 118, Anteil 18 % aller Fahrten in Binningen (Rang 2 von 5).
+Feed: lieferte in 38 % der Läufe (rund 104 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 1,1), Rang 2 von 5; Flotte im Mittel ≈ 17 Fahrzeuge (Vorwoche 35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1797684156464</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T12:42:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (90 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1797506124618</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T11:15:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1797400818664</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T06:00:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (81 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1797279746518</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T20:22:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 18 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1797241257945</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T09:40:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 06 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94908848:Lime:2026-W50</id>
+    <title>Lime in Binningen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 153, Anteil 23 % aller Fahrten in Binningen (Rang 2 unter den 6 größten).
+Feed: lieferte in 44 % der Läufe (rund 93 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,5), Rang 2 von 6; Flotte im Mittel ≈ 24 Fahrzeuge (Vorwoche 13).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1796935947470</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T20:52:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (89 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 4 weitere Gemeinden – Ausfall bei Lime, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94908848:Lime:1796879282378</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-10T05:08:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94908848:Lime:2026-W49</id>
+    <title>Lime in Binningen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94908848&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 229, Anteil 25 % aller Fahrten in Binningen (Rang 2 von 4).</summary>
+  </entry>
+</feed>

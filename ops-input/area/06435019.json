@@ -1,0 +1,1 @@
+{"schemaVersion":"1.8","version":1,"ags":"06435019","at":1798321170484,"zonesAt":1798315964732,"econ":null,"groups":{"months":["2026-11","2026-12"],"fields":["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"],"events":[]},"zones":{"Lime":{"path":"ops-input/zones/06435019/0.json","files":[{"file":"lime_frankfurt.json","at":1798315964732}]}},"parking":{}}

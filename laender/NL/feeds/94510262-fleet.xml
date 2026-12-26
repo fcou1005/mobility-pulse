@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94510262-fleet.xml</id>
+  <title>Mobility Pulse – Den Helder: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-26T13:38:49Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94510262-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798292329697</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-26T13:38:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">46 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798290806601</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-26T13:13:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 46 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798282970388</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-26T11:02:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">48 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798281726000</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-26T10:42:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 48 Fahrzeuge im Feed seit dem vorigen Lauf (−35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798274155417</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-26T08:35:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">48 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798272809683</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-26T08:13:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 48 Fahrzeuge im Feed seit dem vorigen Lauf (−35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798253447355</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-26T02:50:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">48 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798252027153</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-26T02:27:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 48 Fahrzeuge im Feed seit dem vorigen Lauf (−35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798196745772</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-25T11:05:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798195439103</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-25T10:43:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 47 Fahrzeuge im Feed seit dem vorigen Lauf (−34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798188554135</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-25T08:49:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">51 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798187296185</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-25T08:28:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 51 Fahrzeuge im Feed seit dem vorigen Lauf (−38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798162410305</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-25T01:33:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">51 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798161132389</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-25T01:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 51 Fahrzeuge im Feed seit dem vorigen Lauf (−38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798149059562</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-24T21:50:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">50 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798147742267</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-24T21:29:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 50 Fahrzeuge im Feed seit dem vorigen Lauf (−37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798087745667</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-24T04:49:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">49 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798086461850</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-24T04:27:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 49 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798062459783</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-23T21:47:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">49 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1798061202843</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-23T21:26:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 49 Fahrzeuge im Feed seit dem vorigen Lauf (−36).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797908769049</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-22T03:06:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">45 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797907446725</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-22T02:44:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 45 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797894247558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-21T23:04:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">46 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797893011868</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-21T22:43:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 46 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797837677911</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-21T07:21:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797836324368</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-21T06:58:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 45 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797795301436</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-20T19:35:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">46 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797794019675</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-20T19:13:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 46 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797760128481</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-20T09:48:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">44 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797758837362</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-20T09:27:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 44 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797673652784</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-19T09:47:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">45 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797672380112</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-19T09:26:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 45 Fahrzeuge im Feed seit dem vorigen Lauf (−32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797655638400</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-19T04:47:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">46 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797654447475</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-19T04:27:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 46 Fahrzeuge im Feed seit dem vorigen Lauf (−33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797549655124</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-17T23:20:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1797548245454</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-17T22:57:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 43 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">47 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 47 Fahrzeuge im Feed seit dem vorigen Lauf (−34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1796354983465</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-04T03:29:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 43 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in Den Helder</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">43 statt 13 Fahrzeuge im Feed seit dem vorigen Lauf (+30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94510262:NS%20OV%20Fiets:1796345974444</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Den Helder</title>
+    <updated>2026-12-04T00:59:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94510262#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">13 statt 43 Fahrzeuge im Feed seit dem vorigen Lauf (−30).</summary>
+  </entry>
+</feed>

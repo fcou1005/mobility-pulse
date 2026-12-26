@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/03101000-woche.xml</id>
+  <title>Mobility Pulse – Braunschweig: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/03101000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03101000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03101000:2026-W51</id>
+    <title>Wochenbericht Braunschweig, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03101000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 7.615 (+21 %); je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 1,1).
+Alarme: 2 (Unwetter 1, Veranstaltung 1).
+Feeds: nextbike lieferte in 98 % der Läufe (rund 3 Stunden aus, nicht erreichbar), Donkey lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); der übrige durchgehend.
+Überhang nach Terminen: 1 Termin nachgemessen – 1 kaum Überhang.
+ÖPNV: 89,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 620 (21,0 %), 560 (20,4 %), 230 (19,2 %); Verspätung entsteht vor allem zwischen Veltrup, Rehorst und Dortmund Limbeckstraße (3, +0,3 min je Fahrt) und zwischen Dortmund Limbeckstraße und Veltrup, Rehorst (3, +0,3 min je Fahrt).
+Anschlüsse: 10,2 % von 146.368 gezählten Umstiegen geplatzt; am häufigsten an Braunschweig, Kasernenstraße (21,5 %), Braunschweig, Essener Straße (18,4 %), Braunschweig, Ottweilerstraße (17,2 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +12,4 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): nextbike 154 (Vorwoche 141), Donkey 1 (Vorwoche 1); Führung gewechselt in 0 von 142 Zellen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03101000:2026-W50</id>
+    <title>Wochenbericht Braunschweig, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03101000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 6.304 (−17 %); je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,3).
+Alarme: 2 (fahrplan 1, storm 1).
+Feeds: alle 3 Anbieter durchgehend.
+Veranstaltungsziele: 1 Termin gemessen – 1 getroffen.
+ÖPNV: 90,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 620 (23,2 %), 230 (21,9 %), 560 (18,7 %); Verspätung entsteht vor allem zwischen Braunschweig Hbf und Braunschweig, Bebelhof (411, +0,9 min je Fahrt) und zwischen Braunschweig, Rathaus und Braunschweig, Schloss (3, +1,1 min je Fahrt).
+Anschlüsse: 9,2 % von 17.248 gezählten Umstiegen geplatzt; am häufigsten an Braunschweig, Hildesheimer Str. (15,0 %), Braunschweig, Welfenplatz (14,3 %), Braunschweig, Sachsendamm (13,2 %).
+Fahrplanwechsel am 13.12.: werktags 3.908 statt 3.987 Fahrten.
+Diese Woche: 4 Termine, die größten: Löwen vs. ALBA BERLIN (Volkswagen Halle Braunschweig, Mi., 20:00) – dort zuletzt +29 % Fahrtbeginne im Umkreis; Löwen vs. ratiopharm ulm (Volkswagen Halle Braunschweig, So., 18:00); Basketball Löwen Braunschweig – ALBA Berlin (BBL, Volkswagen Halle) (Volkswagen Halle Braunschweig, Mi., 20:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:03101000:2026-W49</id>
+    <title>Wochenbericht Braunschweig, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=03101000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 7.641 (+6 %); je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 1,2).
+Alarme: 1 (Nachfrage 1).
+Diese Woche: 3 Termine, die größten: Eintracht Braunschweig – Karlsruher SC (Eintracht-Stadion, Sa., 13:00); German dance Art: Christmas Showing 2026 (Volkswagen Halle Braunschweig, Sa., 18:00) – dort zuletzt +14 % Fahrtbeginne im Umkreis; Tarzan - das Musical (Volkswagen Halle Braunschweig, So., 15:00).</summary>
+  </entry>
+</feed>

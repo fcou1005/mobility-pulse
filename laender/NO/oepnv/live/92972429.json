@@ -1,0 +1,1 @@
+{"schemaVersion":"1.25","ags":"92972429","at":1798321221743,"feedAt":1798321229000,"aheadMin":70,"license":"NLOD 2.0","attribution":"Echtzeit, Fahrplan und Haltestellen: Entur (NLOD 2.0, https://developer.entur.org)","fields":["linie","art","verspaetung_s","weg","ausgefallene_halte","ziel","halte","quelle"],"trips":[],"names":[],"ausfall":null}

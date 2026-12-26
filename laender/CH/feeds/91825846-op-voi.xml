@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91825846-op-voi.xml</id>
+  <title>Mobility Pulse – Gilly: Voi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T02:27:27Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91825846-op-voi.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91825846&amp;op=Voi#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:91825846:Voi:1798252047464</id>
+    <title>Voi: Feed läuft wieder</title>
+    <updated>2026-12-26T02:27:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91825846&amp;op=Voi#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle voi_ch liefert wieder wechselnde Fahrzeuge (eingefroren seit gut 31 Stunden). Die Fahrzeuge zählen ab diesem Lauf wieder. Gleichzeitig 39 weitere Gemeinden (1 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:91825846:Voi:1798227534332</id>
+    <title>Voi: Feed eingefroren</title>
+    <updated>2026-12-25T19:38:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91825846&amp;op=Voi#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle voi_ch liefert seit 24 Stunden dieselben 3.827 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 39 weitere Gemeinden (1 Feeds) – Störung bei Voi, nicht nur hier.</summary>
+  </entry>
+</feed>

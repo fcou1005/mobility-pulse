@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92164105-woche.xml</id>
+  <title>Mobility Pulse – Zaanstad: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92164105-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92164105#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92164105:2026-W51</id>
+    <title>Wochenbericht Zaanstad, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92164105#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 208; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5).
+Anbieter: NS OV Fiets 172, Check Technologies 33, Donkey Republic 3.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 0,8 (Vorwoche 0,5), Check Technologies 1,0 (Vorwoche 0,0), Donkey Republic 0,1 (Vorwoche 0,0).
+Alarme: 2 (Fahrplan 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren); die übrigen 3 durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 88,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,2 % ausgefallen; am unpünktlichsten 69 (16,2 %), 64 (10,3 %), 67 (10,1 %); Verspätung entsteht vor allem zwischen Zaandam, Vijfhoek und Zaandam, Morgensterstraat (391, +1,0 min je Fahrt) und zwischen Zaandam, Vincent van Goghweg und Zaandam, Zaans Medisch Centrum (394, +1,1 min je Fahrt). Echtzeit gab es nur für 25,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,2 % von 57.635 gezählten Umstiegen geplatzt; am häufigsten an Zaandam, Durgerdamstraat (26,6 %), Zaandam, Spoorstrip (22,1 %), Wormerveer, Zaanweg (21,7 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92164105:2026-W50</id>
+    <title>Wochenbericht Zaanstad, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92164105#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 208; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 1,2).
+Anbieter: NS OV Fiets 194, Felyx 10, Check Technologies 4.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 0,7 (Vorwoche 0,9), Felyx 11,5, Check Technologies 0,5 (Vorwoche 1,5).
+Alarme: 2 (fahrplan 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+ÖPNV: 87,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,0 % ausgefallen; am unpünktlichsten 69 (18,7 %), 67 (11,8 %), 63 (10,8 %); Verspätung entsteht vor allem zwischen Zaandam, Vijfhoek und Zaandam, Morgensterstraat (391, +1,0 min je Fahrt) und zwischen Zaandam, Weerpad/Wachterstraat und Zaandam, De Vlinder (394, +0,8 min je Fahrt). Echtzeit gab es nur für 27,1 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 14,1 % von 13.180 gezählten Umstiegen geplatzt; am häufigsten an Zaandam, Durgerdamstraat (31,1 %), Zaandam, Spoorstrip (27,8 %), Zaandam, Houtveldweg/Station (23,5 %).
+Fahrplanwechsel am 13.12.: werktags 1.650 statt 1.753 Fahrten; neu: S41, S75, S74; entfallen: Sprinter, Intercity, N19.</summary>
+  </entry>
+</feed>

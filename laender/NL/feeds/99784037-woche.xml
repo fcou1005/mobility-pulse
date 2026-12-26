@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99784037-woche.xml</id>
+  <title>Mobility Pulse – Zwolle: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:11:23Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99784037-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99784037#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99784037:2026-W51</id>
+    <title>Wochenbericht Zwolle, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99784037#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 617; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,3).
+Alarme: 7 (Flotte 4, Lieferlücke 2, ÖPNV eingeschränkt 1).
+Feeds: Bird lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), Check Technologies lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), Felyx lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: Bird (KW 50: 0 %, KW 51: 0 %), Check Technologies (KW 50: 0 %, KW 51: 0 %), OV-fiets (KW 50: 0 %, KW 51: 0 %).
+ÖPNV: 91,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,3 % ausgefallen; am unpünktlichsten 167 (20,4 %), 161 (18,7 %), 166 (17,1 %); Verspätung entsteht vor allem zwischen Zwolle, Belvederelaan und Zwolle, Station Stadshagen (1, +1,9 min je Fahrt) und zwischen Zwolle, Havezathentunnel und Zwolle, Station Stadshagen (1, +1,3 min je Fahrt). Echtzeit gab es nur für 22,9 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 8 % weniger Fahrten.
+Anschlüsse: 14,7 % von 83.162 gezählten Umstiegen geplatzt; am häufigsten an Zwolle, Rodetorenplein (23,7 %), Zwolle, Siegenstraat (22,5 %), Zwolle, Sassenpoort (22,1 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99784037:2026-W50</id>
+    <title>Wochenbericht Zwolle, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99784037#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 872; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,2).
+Alarme: 6 (Flotte 5, fahrplan 1).
+Feeds: Bird lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), Check Technologies lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+ÖPNV: 88,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,5 % ausgefallen; am unpünktlichsten 167 (22,3 %), 161 (21,4 %), 166 (19,7 %); Verspätung entsteht vor allem zwischen Zwolle, Station und Zwolle, Katwolderplein/Centrum (1, +1,4 min je Fahrt) und zwischen Zwolle, Station und Zwolle, Katwolderplein/Centrum (201, +1,7 min je Fahrt). Echtzeit gab es nur für 16,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 15,3 % von 7.067 gezählten Umstiegen geplatzt; am häufigsten an Zwolle, Katwolderplein/Centrum (19,9 %), Zwolle, Katerdijk (17,3 %), Zwolle, Het Engelse Werk (17,0 %).
+Fahrplanwechsel am 13.12.: werktags 2.496 statt 2.686 Fahrten; neu: S56, S61, S60, 198; entfallen: Sprinter.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99784037:2026-W49</id>
+    <title>Wochenbericht Zwolle, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99784037#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.005; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5).
+Alarme: 12 (Flotte 12).
+Diese Woche: 1 Termine, die größten: PEC Zwolle – SBV Excelsior (MAC³PARK stadion, Sa., 21:00).</summary>
+  </entry>
+</feed>

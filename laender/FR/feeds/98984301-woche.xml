@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/98984301-woche.xml</id>
+  <title>Mobility Pulse – Bordeaux: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/98984301-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98984301#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98984301:2026-W51</id>
+    <title>Wochenbericht Bordeaux, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98984301#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 69.847; je verfügbares Fahrzeug und Tag 3,2 (Vorwoche 3,7).
+Anbieter: Dott 22.805, Le Vélo par TBM 22.356, Pony 19.489.
+Fahrten je Fahrzeug und Tag: Dott 3,6 (Vorwoche 4,0), Le Vélo par TBM 3,2 (Vorwoche 3,4), Pony 3,2 (Vorwoche 3,9).
+Alarme: 5 (Nachfrage 3, ÖPNV 2).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 80,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 3,3 % ausgefallen; am unpünktlichsten 33 (31,2 %), 15 (20,9 %), 1 (20,7 %); Verspätung entsteht vor allem zwischen Salinières und Porte de Bourgogne (16, +2,8 min je Fahrt) und zwischen Lycée Gustave Eiffel und Gare Saint-Jean (G, +1,2 min je Fahrt).
+Anschlüsse: 16,9 % von 666.709 gezählten Umstiegen geplatzt; am häufigsten an Bassins à Flot (30,7 %), Jardin de l&apos;Ars (27,3 %), Hôpital Pellegrin (entrée Est) (25,3 %).
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Dott 120 (Vorwoche 131), Pony 98 (Vorwoche 87), Yego 11 (Vorwoche 7); Führung gewechselt in 42 von 169 Zellen, vor allem von Pony zu Dott (20), von Dott zu Pony (16).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98984301:2026-W50</id>
+    <title>Wochenbericht Bordeaux, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98984301#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 70.649; je verfügbares Fahrzeug und Tag 3,2 (Vorwoche 3,7).
+Anbieter: Dott 23.176, Le Vélo par TBM 22.093, Pony 20.298.
+Fahrten je Fahrzeug und Tag: Dott 3,4 (Vorwoche 4,1), Le Vélo par TBM 3,1 (Vorwoche 3,1), Pony 3,2 (Vorwoche 3,9).
+Alarme: 2 (fahrplan 2).
+Feeds: alle 7 Anbieter durchgehend.
+ÖPNV: 83,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,4 % ausgefallen; am unpünktlichsten 33 (27,3 %), 952 (21,6 %), 1 (21,5 %); Verspätung entsteht vor allem zwischen Salinières und Porte de Bourgogne (16, +2,9 min je Fahrt) und zwischen Tourny und Gambetta (15, +1,7 min je Fahrt).
+Anschlüsse: 16,4 % von 119.702 gezählten Umstiegen geplatzt; am häufigsten an Monrabeau (32,9 %), Place Maran (30,0 %), Place Mondésir (29,4 %).
+Fahrplanwechsel am 13.12.: werktags 5.326 statt 0 Fahrten; neu: B, D, G, A.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:98984301:2026-W49</id>
+    <title>Wochenbericht Bordeaux, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=98984301#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 72.948; je verfügbares Fahrzeug und Tag 3,7 (Vorwoche 2,8).
+Anbieter: Dott 24.186, Le Vélo par TBM 22.695, Pony 21.071.
+Alarme: 5 (Nachfrage 2, ÖPNV 2, Preise 1).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94698375-woche.xml</id>
+  <title>Mobility Pulse – Dublin: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T06:15:07Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94698375-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94698375#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94698375:2026-W51</id>
+    <title>Wochenbericht Dublin, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T06:15:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94698375#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 19.931; je verfügbares Fahrzeug und Tag 1,9 (Vorwoche 1,4).
+Anbieter: bikes 16.298, Moby 3.633.
+Fahrten je Fahrzeug und Tag: bikes 2,2 (Vorwoche 1,4), Moby 1,3 (Vorwoche 1,4).
+Keine Alarme.
+Feeds: bikes lieferte in 97 % der Läufe (rund 4 Stunden aus: 1 nicht erreichbar, 3 veraltet oder eingefroren); der übrige durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94698375:2026-W50</id>
+    <title>Wochenbericht Dublin, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T06:07:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94698375#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 21.923; je verfügbares Fahrzeug und Tag 2,2 (Vorwoche 1,4).
+Anbieter: bikes 17.738, Moby 4.185.
+Fahrten je Fahrzeug und Tag: bikes 2,4 (Vorwoche 1,4), Moby 1,7 (Vorwoche 1,5).
+Alarme: 1 (Nachfrage 1).
+Feeds: alle 2 Anbieter durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94698375:2026-W49</id>
+    <title>Wochenbericht Dublin, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94698375#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 21.780; je verfügbares Fahrzeug und Tag 2,2 (Vorwoche 0,8).
+Anbieter: bikes 17.562, Moby 4.218.
+Alarme: 3 (Nachfrage 3).</summary>
+  </entry>
+</feed>

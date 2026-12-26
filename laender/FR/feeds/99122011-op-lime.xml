@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99122011-op-lime.xml</id>
+  <title>Mobility Pulse – Palaiseau: Lime</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-22T12:43:46Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99122011-op-lime.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99122011&amp;op=Lime#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99122011:Lime:1797943426780</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-22T12:43:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99122011&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 09 Uhr weniger als die Hälfte der üblichen Fahrzeuge (58 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99122011:Lime:2026-W51</id>
+    <title>Lime in Palaiseau, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99122011&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 399, Anteil 99 % aller Fahrten in Palaiseau (Rang 1 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 2,5 (Vorwoche 1,2), Rang 1 von 2; Flotte im Mittel ≈ 23 Fahrzeuge (Vorwoche 42).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:99122011:Lime:1797393056254</id>
+    <title>Lime: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T03:50:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99122011&amp;op=Lime#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (53 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99122011:Lime:2026-W50</id>
+    <title>Lime in Palaiseau, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99122011&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 374, Anteil 99 % aller Fahrten in Palaiseau (Rang 1 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,7), Rang 1 von 2; Flotte im Mittel ≈ 44 Fahrzeuge (Vorwoche 37).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99122011:Lime:2026-W49</id>
+    <title>Lime in Palaiseau, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99122011&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 512, Anteil 100 % aller Fahrten in Palaiseau (Rang 1 von 1).</summary>
+  </entry>
+</feed>

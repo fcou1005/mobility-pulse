@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05513000-woche.xml</id>
+  <title>Mobility Pulse – Gelsenkirchen: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05513000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05513000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05513000:2026-W51</id>
+    <title>Wochenbericht Gelsenkirchen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05513000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 364 (+38 %); je verfügbares Fahrzeug und Tag 0,2 (Vorwoche 0,1).
+Anbieter: Donkey 343 (+83 %), Lime 21 (−71 %).
+Fahrten je Fahrzeug und Tag: Donkey 0,2 (Vorwoche 0,1), Lime 0,6 (Vorwoche 1,4).
+Alarme: 19 (Quelle 18, Fahrplan 1).
+Feeds: Bolt lieferte in 58 % der Läufe (rund 70 Stunden aus: 40 nicht erreichbar, 30 veraltet oder eingefroren), Lime lieferte in 77 % der Läufe (rund 38 Stunden aus, nicht erreichbar), Donkey lieferte in 85 % der Läufe (rund 24 Stunden aus, nicht erreichbar).
+ÖPNV: 87,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 384 (33,0 %), 194 (24,0 %), 389 (23,1 %); Verspätung entsteht vor allem zwischen Gelsenkirchen Schloß Horst und Gelsenkirchen Fischerstr. (U11, +0,4 min je Fahrt). Echtzeit gab es nur für 33,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 11,7 % von 42.981 gezählten Umstiegen geplatzt; am häufigsten an Gelsenkirchen Buer Süd Bf (20,2 %), Gelsenkirchen Friesenstr. (18,8 %), Gelsenkirchen E.-Kuzorra-Platz (17,2 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +3,3 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Donkey 64 (Vorwoche 62), Lime 1 (Vorwoche 1), Dott 1 (Vorwoche 0); Führung gewechselt in 0 von 63 Zellen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05513000:2026-W50</id>
+    <title>Wochenbericht Gelsenkirchen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05513000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 264 (−24 %); je verfügbares Fahrzeug und Tag 0,1 (Vorwoche 0,1).
+Anbieter: Donkey 187 (−41 %), Lime 73 (+143 %), Bolt 4.
+Fahrten je Fahrzeug und Tag: Donkey 0,1 (Vorwoche 0,1), Lime 1,4 (Vorwoche 0,8), Bolt 0,2 (Vorwoche 0,0).
+Auffällig: Donkey 0,1 statt 0,1 Fahrten je Fahrzeug und Tag (−43 %) bei gleicher Flotte (≈ 330 Fahrzeuge) – mehr Fahrzeuge als Nachfrage oder ungünstig verteilt.
+Alarme: 5 (Quelle 4, fahrplan 1).
+Feeds: Bolt lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar), Lime lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar), Voi lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+ÖPNV: 86,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 384 (38,6 %), 388 (28,0 %), 194 (27,4 %); Verspätung entsteht vor allem zwischen Bonn Kessenich Pützstr. und Neuenheim, Olympiastützpunkt (383, +1,1 min je Fahrt) und zwischen Bonn Kessenich Pützstr. und Neuenheim, Olympiastützpunkt (340, +0,5 min je Fahrt). Echtzeit gab es nur für 22,8 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 8,4 % von 5.284 gezählten Umstiegen geplatzt; am häufigsten an Gelsenkirchen Musiktheater (10,3 %), Gelsenkirchen Central Station (FlixTrain) (9,7 %), Gelsenkirchen Buerer Str. (8,2 %).
+Fahrplanwechsel am 13.12.: werktags 4.642 statt 4.675 Fahrten; entfallen: NE11, NE12, NE14, NE10.
+Diese Woche: 1 Termine, die größten: FC Schalke 04 – Borussia Mönchengladbach (Veltins-Arena, So., 19:30).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05513000:2026-W49</id>
+    <title>Wochenbericht Gelsenkirchen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05513000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 347 (+94 %); je verfügbares Fahrzeug und Tag 0,1 (Vorwoche 0,1).
+Anbieter: Donkey 317 (+86 %), Lime 30.
+Alarme: 55 (Quelle 50, Preise 3, ÖPNV 2).</summary>
+  </entry>
+</feed>

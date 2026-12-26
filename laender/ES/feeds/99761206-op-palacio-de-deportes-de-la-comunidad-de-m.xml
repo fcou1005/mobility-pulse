@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99761206-op-palacio-de-deportes-de-la-comunidad-de-m.xml</id>
+  <title>Mobility Pulse – Madrid: Palacio de Deportes de la Comunidad de Madrid</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T17:42:38Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99761206-op-palacio-de-deportes-de-la-comunidad-de-m.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=Palacio%20de%20Deportes%20de%20la%20Comunidad%20de%20Madrid#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:99761206:Q539019:1798315200000</id>
+    <title>Palacio de Deportes de la Comunidad de Madrid: Überhang nach Taburete erwartet</title>
+    <updated>2026-12-26T17:42:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=Palacio%20de%20Deportes%20de%20la%20Comunidad%20de%20Madrid#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 00:00) bleiben dort meist rund 17 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: bicimad rund 17 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 02:00 vor.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:99761206:Q539019:1798306200000</id>
+    <title>Palacio de Deportes de la Comunidad de Madrid: Überhang nach Dabuti 2026 erwartet</title>
+    <updated>2026-12-26T15:08:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=Palacio%20de%20Deportes%20de%20la%20Comunidad%20de%20Madrid#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 21:30) bleiben dort meist rund 17 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: bicimad rund 17 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 23:30 vor.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-after:99761206:Q539019:1798054200000</id>
+    <title>Palacio de Deportes de la Comunidad de Madrid: Überhang nach Melendi nachgemessen</title>
+    <updated>2026-12-24T00:39:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=Palacio%20de%20Deportes%20de%20la%20Comunidad%20de%20Madrid#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Vorgemerkt waren rund 30 Fahrzeuge zum Einsammeln. 2,2 h nach dem Ende standen im Umkreis von 500 m 13 verfügbare Fahrzeuge, vor Beginn 65 (−52). Kaum Überhang – die vorgemerkte Abholung war hier wohl unnötig. Schon eingesammelte Fahrzeuge zählen nicht mit.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:99761206:Q539019:1798054200000</id>
+    <title>Palacio de Deportes de la Comunidad de Madrid: Überhang nach Melendi erwartet</title>
+    <updated>2026-12-23T17:17:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=Palacio%20de%20Deportes%20de%20la%20Comunidad%20de%20Madrid#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 23:30) bleiben dort meist rund 30 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: bicimad rund 30 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 01:30 vor.</summary>
+  </entry>
+</feed>

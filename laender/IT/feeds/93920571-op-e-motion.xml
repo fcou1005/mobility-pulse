@@ -1,0 +1,613 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93920571-op-e-motion.xml</id>
+  <title>Mobility Pulse – Rovereto: e.motion</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T20:56:17Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93920571-op-e-motion.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798318577795</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-26T20:56:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798304468891</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-26T17:01:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798293710165</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-26T14:01:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798290818913</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-26T13:13:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798282987431</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-26T11:03:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798230165992</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-25T20:22:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798221192298</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-25T17:53:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798132170060</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-24T17:09:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798118555048</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-24T13:22:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798097871351</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-24T07:37:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798085155846</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-24T04:05:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798076902526</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-24T01:48:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798047989522</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-23T17:46:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798039165888</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-23T15:19:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798030828437</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-23T13:00:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">121 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798018736080</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-23T09:38:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1798014302073</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-23T08:25:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797988613025</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-23T01:16:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">124 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+34).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797987154525</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-23T00:52:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 129 Fahrzeuge im Feed seit dem vorigen Lauf (−39).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797980182809</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-22T22:56:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797967720112</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-22T19:28:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">123 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+33).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797954846797</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-22T15:54:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797950641289</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-22T14:44:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797946448613</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-22T13:34:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">122 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+32).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797886271492</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-21T20:51:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">143 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797884917063</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-21T20:28:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 143 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797859850167</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-21T13:30:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">144 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797858574476</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-21T13:09:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 143 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797846718176</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-21T09:51:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">142 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+52).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797845493518</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-21T09:31:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 143 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797844148932</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-21T09:09:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">143 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797842907006</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-21T08:48:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 143 Fahrzeuge im Feed seit dem vorigen Lauf (−53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93920571:e.motion:2026-W51</id>
+    <title>e.motion in Rovereto, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:10:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 110, Anteil 100 % aller Fahrten in Rovereto (Rang 1 von 1).
+Feed: lieferte in 77 % der Läufe (rund 38 Stunden aus: 1 nicht erreichbar, 37 veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 0,1, Rang 1 von 1; Flotte im Mittel ≈ 113 Fahrzeuge.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797665760443</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-19T07:36:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">144 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797664468971</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-19T07:14:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 144 Fahrzeuge im Feed seit dem vorigen Lauf (−54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797612023491</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-18T16:40:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">143 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+53).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797610768430</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-18T16:19:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 144 Fahrzeuge im Feed seit dem vorigen Lauf (−54).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797405857285</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-16T07:24:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">148 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+58).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797404543982</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-16T07:02:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 148 Fahrzeuge im Feed seit dem vorigen Lauf (−58).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797364268221</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-15T19:51:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">147 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+57).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797362907416</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-15T19:28:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 148 Fahrzeuge im Feed seit dem vorigen Lauf (−58).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797350811068</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-15T16:06:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">146 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+56).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1797349409079</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-15T15:43:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 145 Fahrzeuge im Feed seit dem vorigen Lauf (−55).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93920571:e.motion:1796962405119</id>
+    <title>e.motion: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-11T04:13:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 02 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796843748898</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-09T19:15:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">159 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796842478829</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-09T18:54:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 160 Fahrzeuge im Feed seit dem vorigen Lauf (−70).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796816916428</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-09T11:48:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">159 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796815660253</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-09T11:27:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 159 Fahrzeuge im Feed seit dem vorigen Lauf (−69).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796786353759</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-09T03:19:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">163 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796785118659</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-09T02:58:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 163 Fahrzeuge im Feed seit dem vorigen Lauf (−73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796753288848</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-08T18:08:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">163 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796752056202</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-08T17:47:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 163 Fahrzeuge im Feed seit dem vorigen Lauf (−73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796740455620</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-08T14:34:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">161 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796739097675</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-08T14:11:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 161 Fahrzeuge im Feed seit dem vorigen Lauf (−71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796737614308</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-08T13:46:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">161 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796736265737</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-08T13:24:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 162 Fahrzeuge im Feed seit dem vorigen Lauf (−72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93920571:e.motion:2026-W49</id>
+    <title>e.motion in Rovereto, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 448, Anteil 100 % aller Fahrten in Rovereto (Rang 1 von 1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796648150712</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-07T12:55:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">162 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796646820669</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-07T12:33:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 158 Fahrzeuge im Feed seit dem vorigen Lauf (−68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796640570250</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-07T10:49:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">163 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796639316347</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-07T10:28:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 163 Fahrzeuge im Feed seit dem vorigen Lauf (−73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796622866984</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-07T05:54:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">162 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+72).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796621613611</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-07T05:33:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 161 Fahrzeuge im Feed seit dem vorigen Lauf (−71).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796600722912</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-06T23:45:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">163 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796599421997</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-06T23:23:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 163 Fahrzeuge im Feed seit dem vorigen Lauf (−73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796588062037</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-06T20:14:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">163 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796586801184</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-06T19:53:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 163 Fahrzeuge im Feed seit dem vorigen Lauf (−73).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796186673698</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-02T04:44:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">165 statt 75 Fahrzeuge im Feed seit dem vorigen Lauf (+90).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796185361782</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-02T04:22:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">75 statt 168 Fahrzeuge im Feed seit dem vorigen Lauf (−93).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796170906368</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-12-02T00:21:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">162 statt 68 Fahrzeuge im Feed seit dem vorigen Lauf (+94).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1796168165627</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-12-01T23:36:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 164 Fahrzeuge im Feed seit dem vorigen Lauf (−74).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1795957195424</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-11-29T12:59:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">165 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+75).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1795955841761</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-11-29T12:37:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 167 Fahrzeuge im Feed seit dem vorigen Lauf (−77).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1795950106019</id>
+    <title>e.motion: Flotte gewachsen in Rovereto</title>
+    <updated>2026-11-29T11:01:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">157 statt 90 Fahrzeuge im Feed seit dem vorigen Lauf (+67).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93920571:e.motion:1795948779245</id>
+    <title>e.motion: Flotte geschrumpft in Rovereto</title>
+    <updated>2026-11-29T10:39:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93920571&amp;op=e.motion#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">90 statt 157 Fahrzeuge im Feed seit dem vorigen Lauf (−67).</summary>
+  </entry>
+</feed>

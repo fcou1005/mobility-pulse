@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94094775-op-lime.xml</id>
+  <title>Mobility Pulse – Birsfelden: Lime</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:32:58Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94094775-op-lime.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775&amp;op=Lime#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:94094775:Lime:2026-W51</id>
+    <title>Lime: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775&amp;op=Lime#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Lime lieferte in Birsfelden in KW 50 44 % und in KW 51 38 % der Läufe (KW 50: rund 93 Stunden aus, veraltet oder eingefroren; KW 51: rund 104 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94094775:Lime:2026-W51</id>
+    <title>Lime in Birsfelden, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 84, Anteil 18 % aller Fahrten in Birsfelden (Rang 2 von 5).
+Feed: lieferte in 38 % der Läufe (rund 104 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 1,5), Rang 1 von 5; Flotte im Mittel ≈ 7 Fahrzeuge (Vorwoche 11).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94094775:Lime:2026-W50</id>
+    <title>Lime in Birsfelden, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 66, Anteil 16 % aller Fahrten in Birsfelden (Rang 2 von 5).
+Feed: lieferte in 44 % der Läufe (rund 93 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 0,8), Rang 1 von 5; Flotte im Mittel ≈ 6 Fahrzeuge (Vorwoche 3).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94094775:Lime:2026-W49</id>
+    <title>Lime in Birsfelden, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94094775&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 161, Anteil 32 % aller Fahrten in Birsfelden (Rang 2 von 5).</summary>
+  </entry>
+</feed>

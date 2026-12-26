@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/01060063-op-stadtrad.xml</id>
+  <title>Mobility Pulse – Norderstedt: StadtRAD</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T04:17:18Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/01060063-op-stadtrad.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01060063&amp;op=StadtRAD#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:01060063:StadtRAD:2026-W51</id>
+    <title>StadtRAD: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-26T04:17:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01060063&amp;op=StadtRAD#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">StadtRAD lieferte in Norderstedt in KW 50 32 % und in KW 51 37 % der Läufe (KW 50: rund 113 Stunden aus, veraltet oder eingefroren; KW 51: rund 105 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92245167.xml</id>
+  <title>Mobility Pulse – &apos;s-Gravenhage</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T11:02:50Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92245167.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1798282970388</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-26T11:02:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">758 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+186).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1798274155417</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-26T08:35:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">773 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+201).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1798253447355</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-26T02:50:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">771 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+199).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1798196745772</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-25T11:05:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">751 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+179).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1798188554135</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-25T08:49:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">754 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+182).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1798162410305</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-25T01:33:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">756 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+184).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1798087745667</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-24T04:49:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">749 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+177).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1797908769049</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-22T03:06:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">751 statt 570 Fahrzeuge im Feed seit dem vorigen Lauf (+181).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1797894247558</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-21T23:04:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">746 statt 570 Fahrzeuge im Feed seit dem vorigen Lauf (+176).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:92245167:OV-fiets:2026-W51</id>
+    <title>OV-fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">OV-fiets lieferte in &apos;s-Gravenhage in KW 50 0 % und in KW 51 0 % der Läufe (KW 50: rund 168 Stunden aus, veraltet oder eingefroren; KW 51: rund 168 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:92245167:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">NS OV Fiets lieferte in &apos;s-Gravenhage in KW 50 66 % und in KW 51 56 % der Läufe (KW 50: rund 56 Stunden aus, nicht erreichbar; KW 51: rund 73 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1797516304203</id>
+    <title>NS OV Fiets: Flotte geschrumpft in &apos;s-Gravenhage</title>
+    <updated>2026-12-17T14:05:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">84 statt 560 Fahrzeuge im Feed seit dem vorigen Lauf (−476).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92245167:-:1797416276865</id>
+    <title>Nachfrage in &apos;s-Gravenhage deutlich unter Plan (−49 %)</title>
+    <updated>2026-12-16T10:17:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 180 Fahrtbeginne statt geplant 350 (−49 %, 11 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:92245167:NS%20OV%20Fiets:1797393106639</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T03:51:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 24 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92245167:-:1797256318258</id>
+    <title>Nachfrage in &apos;s-Gravenhage deutlich über Plan (+106 %)</title>
+    <updated>2026-12-14T13:51:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 693 Fahrtbeginne statt geplant 337 (+106 %, 13 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fpw:92245167:2026-12-13</id>
+    <title>Fahrplanwechsel in &apos;s-Gravenhage: Linien 6 neu, 2 entfallen</title>
+    <updated>2026-12-12T00:25:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fahrplan" label="Fahrplanwechsel"/>
+    <summary type="text">Ab Sonntag, 13.12. gilt der neue Fahrplan. Werktags (Mo–Fr) fahren laut Fahrplan 5.525 statt 5.985 Fahrten (−8 %). Neu: S51, S43, S42, S78 und 2 weitere. Entfallen: Intercity, Sprinter. Wo Linien seltener fahren oder entfallen, ist mit mehr Nachfrage nach Sharing zu rechnen; die Disposition nennt die meistbedienten Halte dieser Linien zwei Wochen lang als Ziele.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92245167:-:1797003866376</id>
+    <title>Nachfrage in &apos;s-Gravenhage deutlich über Plan (+110 %)</title>
+    <updated>2026-12-11T15:44:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 658 Fahrtbeginne statt geplant 314 (+110 %, 16 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1796921944585</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-10T16:59:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">569 statt 411 Fahrzeuge im Feed seit dem vorigen Lauf (+158).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92245167:-:1796916868912</id>
+    <title>Nachfrage in &apos;s-Gravenhage deutlich über Plan (+194 %)</title>
+    <updated>2026-12-10T15:34:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 926 Fahrtbeginne statt geplant 315 (+194 %, 16 volle Stunden). Mögliche Gründe: Veranstaltung, Ausfall im ÖPNV, gutes Wetter – Fahrzeuge werden knapp.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92245167:-:1796721686618</id>
+    <title>Nachfrage in &apos;s-Gravenhage deutlich unter Plan (−50 %)</title>
+    <updated>2026-12-08T09:21:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 155 Fahrtbeginne statt geplant 307 (−50 %, 9 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:demand:92245167:-:1796636821081</id>
+    <title>Nachfrage in &apos;s-Gravenhage deutlich unter Plan (−70 %)</title>
+    <updated>2026-12-07T09:47:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="demand" label="Nachfrage weicht ab"/>
+    <summary type="text">Heute bisher 101 Fahrtbeginne statt geplant 336 (−70 %, 9 volle Stunden). Mögliche Gründe: Quelle liefert nur teilweise, Unwetter, Sperrung – Feed und Ausfälle prüfen.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1796356273836</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-04T03:51:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">743 statt 570 Fahrzeuge im Feed seit dem vorigen Lauf (+173).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1796347263931</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-04T01:21:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">743 statt 570 Fahrzeuge im Feed seit dem vorigen Lauf (+173).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1796259075681</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-03T00:51:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">785 statt 572 Fahrzeuge im Feed seit dem vorigen Lauf (+213).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1796202802531</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-02T09:13:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">569 statt 435 Fahrzeuge im Feed seit dem vorigen Lauf (+134).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1796173480478</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-02T01:04:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">773 statt 570 Fahrzeuge im Feed seit dem vorigen Lauf (+203).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1796140453601</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-12-01T15:54:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">385 statt 283 Fahrzeuge im Feed seit dem vorigen Lauf (+102).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:92245167:NS%20OV%20Fiets:1795988438231</id>
+    <title>NS OV Fiets: Flotte gewachsen in &apos;s-Gravenhage</title>
+    <updated>2026-11-29T21:40:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92245167#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">760 statt 569 Fahrzeuge im Feed seit dem vorigen Lauf (+191).</summary>
+  </entry>
+</feed>

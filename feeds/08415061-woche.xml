@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/08415061-woche.xml</id>
+  <title>Mobility Pulse – Reutlingen: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/08415061-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08415061#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08415061:2026-W51</id>
+    <title>Wochenbericht Reutlingen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08415061#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 4.136 (+17 %); je verfügbares Fahrzeug und Tag 2,4 (Vorwoche 1,9).
+Anbieter: Voi 2.335 (+9 %), Bolt 1.801 (+29 %).
+Fahrten je Fahrzeug und Tag: Voi 2,8 (Vorwoche 2,4), Bolt 2,0 (Vorwoche 1,5).
+Alarme: 2 (Unwetter 2).
+Feeds: Voi lieferte in 96 % der Läufe (rund 6 Stunden aus, nicht erreichbar); die übrigen 3 durchgehend.
+ÖPNV: 79,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 23 (29,2 %), 6 (28,8 %), 11 (27,1 %).
+Anschlüsse: 17,2 % von 13.534 gezählten Umstiegen geplatzt; am häufigsten an Reutlingen Lederstr. (26,5 %), Reutlingen Schieferstr. (26,3 %), Altenburg Nord (25,4 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +9,9 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): Bolt 28 (Vorwoche 24), Voi 25 (Vorwoche 21); Führung gewechselt in 3 von 29 Zellen, vor allem von Bolt zu Voi (3).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08415061:2026-W50</id>
+    <title>Wochenbericht Reutlingen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08415061#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.535 (−17 %); je verfügbares Fahrzeug und Tag 1,9 (Vorwoche 2,4).
+Anbieter: Voi 2.142 (−14 %), Bolt 1.393 (−21 %).
+Fahrten je Fahrzeug und Tag: Voi 2,4 (Vorwoche 2,9), Bolt 1,5 (Vorwoche 1,9).
+Alarme: 6 (storm 4, fahrplan 1, ÖPNV 1).
+Feeds: alle 4 Anbieter durchgehend.
+ÖPNV: 82,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 1 (23,2 %), 400 (23,2 %), 111 (21,2 %).
+Anschlüsse: 11,1 % von 1.542 gezählten Umstiegen geplatzt; am häufigsten an Reutlingen Hauptbahnhof (23,4 %), Reutlingen Stadtmitte (12,2 %), Reutlingen Gartentor (9,1 %).
+Fahrplanwechsel am 13.12.: werktags 1.810 statt 1.847 Fahrten; entfallen: RE6b, 100.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:08415061:2026-W49</id>
+    <title>Wochenbericht Reutlingen, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=08415061#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 4.265 (+5 %); je verfügbares Fahrzeug und Tag 2,4 (Vorwoche 2,2).
+Anbieter: Voi 2.493 (+6 %), Bolt 1.772 (+3 %).
+Alarme: 1 (ÖPNV 1).</summary>
+  </entry>
+</feed>

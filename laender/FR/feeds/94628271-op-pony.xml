@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94628271-op-pony.xml</id>
+  <title>Mobility Pulse – Floirac: Pony</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94628271-op-pony.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Pony#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:Pony:2026-W51</id>
+    <title>Pony in Floirac, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Pony#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 279, Anteil 29 % aller Fahrten in Floirac (Rang 3 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 2,0), Rang 2 von 4; Flotte im Mittel ≈ 34 Fahrzeuge (Vorwoche 24).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94628271:Pony:1797459512628</id>
+    <title>Pony: Flotte geschrumpft in Floirac</title>
+    <updated>2026-12-16T22:18:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Pony#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">31 statt 62 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:Pony:2026-W50</id>
+    <title>Pony in Floirac, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Pony#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 296, Anteil 28 % aller Fahrten in Floirac (Rang 3 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 0,9), Rang 2 von 4; Flotte im Mittel ≈ 33 Fahrzeuge (Vorwoche 40).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94628271:Pony:1797112119842</id>
+    <title>Pony: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-12T21:48:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Pony#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (51 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:Pony:2026-W49</id>
+    <title>Pony in Floirac, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Pony#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 303, Anteil 28 % aller Fahrten in Floirac (Rang 3 von 4).</summary>
+  </entry>
+</feed>

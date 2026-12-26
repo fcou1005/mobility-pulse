@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97290948-woche.xml</id>
+  <title>Mobility Pulse – Bærum: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:10:30Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97290948-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97290948#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97290948:2026-W51</id>
+    <title>Wochenbericht Bærum, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:10:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97290948#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 286; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 0,9).
+Anbieter: Ryde 154, Hyre 99, Voi 33.
+Fahrten je Fahrzeug und Tag: Ryde 1,4 (Vorwoche 0,8), Hyre 1,1 (Vorwoche 1,0), Voi 0,4 (Vorwoche 1,1).
+Alarme: 8 (Preise 4, Zonen 3, Lieferlücke 1).
+Feeds: alle 5 Anbieter durchgehend.
+ÖPNV: 85,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 200 (37,4 %), 140E (34,3 %), 145 (30,3 %); Verspätung entsteht vor allem zwischen Sandvika bussterminal und Lakseberget (160, +1,5 min je Fahrt) und zwischen Bekkestua bussterminal und Nadderud stadion (150, +1,6 min je Fahrt).
+Anschlüsse: 11,2 % von 102.607 gezählten Umstiegen geplatzt; am häufigsten an Kjørbo (28,5 %), Åsterud (23,5 %), Jar bru (22,5 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97290948:2026-W50</id>
+    <title>Wochenbericht Bærum, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97290948#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.520; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,3).
+Anbieter: Ryde 2.597, Voi 848, Hyre 75.
+Fahrten je Fahrzeug und Tag: Ryde 0,7 (Vorwoche 0,3), Voi 0,6 (Vorwoche 0,3), Hyre 0,8 (Vorwoche 0,6).
+Alarme: 9 (Lieferlücke 3, Flotte 2, zone 2, Preise 1, Nachfrage 1).
+Feeds: alle 5 Anbieter durchgehend.
+ÖPNV: 88,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 200 (36,8 %), 145 (28,9 %), 250 (26,7 %); Verspätung entsteht vor allem zwischen Sandvika bussterminal und Lakseberget (160, +1,5 min je Fahrt) und zwischen Bekkestua bussterminal und Nadderud stadion (150, +1,4 min je Fahrt). Der veröffentlichte Fahrplan kannte nur 30,3 % der Echtzeit-Fahrten (ein Verbund fehlt im Fahrplan); Linienwerte sind unvollständig.
+Anschlüsse: 5,4 % von 12.821 gezählten Umstiegen geplatzt; am häufigsten an Elias Smiths vei (13,5 %), Stabekk kino (12,5 %), Lysaker brygge (12,2 %).
+Fahrplanwechsel am 13.12.: werktags 4.286 statt 4.297 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97290948:2026-W49</id>
+    <title>Wochenbericht Bærum, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97290948#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 8.727; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,4).
+Anbieter: Ryde 6.928, Voi 1.704, Hyre 95.
+Alarme: 13 (Preise 7, Nachfrage 2, Flotte 2, zone 2).</summary>
+  </entry>
+</feed>

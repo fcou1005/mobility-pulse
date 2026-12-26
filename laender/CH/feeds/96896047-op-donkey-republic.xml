@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96896047-op-donkey-republic.xml</id>
+  <title>Mobility Pulse – Sion: Donkey Republic</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:32:58Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96896047-op-donkey-republic.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96896047&amp;op=Donkey%20Republic#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:96896047:Donkey%20Republic:2026-W51</id>
+    <title>Donkey Republic: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96896047&amp;op=Donkey%20Republic#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Donkey Republic lieferte in Sion in KW 50 0 % und in KW 51 0 % der Läufe (KW 50: rund 168 Stunden aus, nicht erreichbar; KW 51: rund 168 Stunden aus, nicht erreichbar). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+</feed>

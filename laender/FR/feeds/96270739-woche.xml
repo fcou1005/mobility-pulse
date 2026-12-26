@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96270739-woche.xml</id>
+  <title>Mobility Pulse – Sèvres: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96270739-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96270739#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96270739:2026-W51</id>
+    <title>Wochenbericht Sèvres, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96270739#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 192; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,4).
+Anbieter: Yego 133, Vélib&apos; 59.
+Fahrten je Fahrzeug und Tag: Yego 2,0 (Vorwoche 1,3), Vélib&apos; 0,4 (Vorwoche 0,0).
+Alarme: 14 (Preise 13, Lieferlücke 1).
+Feeds: Vélib&apos; lieferte in 49 % der Läufe (rund 84 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.
+2 Wochen in Folge unter 95 %: Vélib&apos; (KW 50: 51 %, KW 51: 49 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96270739:2026-W50</id>
+    <title>Wochenbericht Sèvres, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96270739#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 115; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,4).
+Anbieter: Yego 106, Vélib&apos; 9.
+Fahrten je Fahrzeug und Tag: Yego 1,3 (Vorwoche 1,6), Vélib&apos; 0,1 (Vorwoche 0,0).
+Alarme: 8 (Preise 8).
+Feeds: Vélib&apos; lieferte in 51 % der Läufe (rund 82 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96270739:2026-W49</id>
+    <title>Wochenbericht Sèvres, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96270739#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 161; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,4).
+Anbieter: Yego 120, Vélib&apos; 41.
+Alarme: 22 (Preise 22).</summary>
+  </entry>
+</feed>

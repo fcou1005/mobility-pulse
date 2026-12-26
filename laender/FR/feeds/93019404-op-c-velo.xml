@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93019404-op-c-velo.xml</id>
+  <title>Mobility Pulse – Chamalières: C-Vélo</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93019404-op-c-velo.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93019404&amp;op=C-V%C3%A9lo#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93019404:C-V%C3%A9lo:2026-W51</id>
+    <title>C-Vélo in Chamalières, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93019404&amp;op=C-V%C3%A9lo#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 317, Anteil 100 % aller Fahrten in Chamalières (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 4,0 (Vorwoche 2,3), Rang 1 von 1; Flotte im Mittel ≈ 11 Fahrzeuge (Vorwoche 13).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93019404:C-V%C3%A9lo:1797624866096</id>
+    <title>C-Vélo: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-18T20:14:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93019404&amp;op=C-V%C3%A9lo#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 18 Uhr weniger als die Hälfte der üblichen Fahrzeuge (71 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93019404:C-V%C3%A9lo:1797571084817</id>
+    <title>C-Vélo: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-18T05:18:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93019404&amp;op=C-V%C3%A9lo#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 03 Uhr weniger als die Hälfte der üblichen Fahrzeuge (81 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:93019404:C-V%C3%A9lo:1797548170356</id>
+    <title>C-Vélo: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-17T22:56:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93019404&amp;op=C-V%C3%A9lo#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 20 Uhr weniger als die Hälfte der üblichen Fahrzeuge (69 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+</feed>

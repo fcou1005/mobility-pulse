@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05911000-op-lime.xml</id>
+  <title>Mobility Pulse – Bochum: Lime</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T18:46:01Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05911000-op-lime.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05911000&amp;op=Lime#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05911000:Lime:1798310761710</id>
+    <title>Lime: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T18:46:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05911000&amp;op=Lime#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-lime-essen meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 5 weitere Gemeinden (2 Feeds) – Störung bei Lime, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05911000:Lime:1798310761710</id>
+    <title>Lime: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T18:46:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05911000&amp;op=Lime#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-lime-dortmund meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 5 weitere Gemeinden (2 Feeds) – Störung bei Lime, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05911000:Lime:2026-W51</id>
+    <title>Lime in Bochum, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05911000&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 21 (+75 %), Anteil 0 % aller Fahrten in Bochum (Rang 5 unter den 6 größten).
+Feed: lieferte in 77 % der Läufe (rund 38 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,2), Rang 4 von 6; Flotte im Mittel ≈ 7 Fahrzeuge (Vorwoche 8).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05911000:Lime:2026-W50</id>
+    <title>Lime in Bochum, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05911000&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 12 (−52 %), Anteil 0 % aller Fahrten in Bochum (Rang 5 von 5).
+Feed: lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,2 (Vorwoche 1,0), Rang 4 von 5; Flotte im Mittel ≈ 8 Fahrzeuge (Vorwoche 4).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05911000:Lime:2026-W49</id>
+    <title>Lime in Bochum, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05911000&amp;op=Lime#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 25, Anteil 0 % aller Fahrten in Bochum (Rang 5 unter den 6 größten).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90190124-woche.xml</id>
+  <title>Mobility Pulse – Osaka: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-20T21:21:37Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90190124-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90190124:2026-W51</id>
+    <title>Wochenbericht Osaka, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-20T21:21:37Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 41.923; je verfügbares Fahrzeug und Tag 1,7 (Vorwoche 1,7).
+Anbieter: docomo bike share 31.641, HELLO CYCLING 10.282.
+Fahrten je Fahrzeug und Tag: docomo bike share 1,7 (Vorwoche 1,8), HELLO CYCLING 1,5 (Vorwoche 1,7).
+Alarme: 1 (Nachfrage 1).
+Feeds: alle 2 Anbieter durchgehend.
+Veranstaltungsziele: 2 Termine gemessen – 1 getroffen, 1 mehr als geschätzt.
+Diese Woche: 6 Termine, die größten: 桑田佳祐 (大阪城ホール, Di., 17:30) – dort zuletzt +6 % Fahrtbeginne im Umkreis; 桑田佳祐 (大阪城ホール, Mi., 17:30); M!LK (大阪城ホール, Fr., 16:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90190124:2026-W50</id>
+    <title>Wochenbericht Osaka, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-13T21:18:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 42.806; je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 1,5).
+Anbieter: docomo bike share 32.489, HELLO CYCLING 10.317.
+Fahrten je Fahrzeug und Tag: docomo bike share 1,8 (Vorwoche 1,6), HELLO CYCLING 1,6 (Vorwoche 1,4).
+Alarme: 4 (Nachfrage 2, Flotte 2).
+Feeds: alle 2 Anbieter durchgehend.
+Veranstaltungsziele: 3 Termine gemessen – 3 weniger als geschätzt.
+Diese Woche: 3 Termine, die größten: L&apos;Arc-en-Ciel (大阪城ホール, Mi., 17:30) – dort zuletzt +28 % Fahrtbeginne im Umkreis; L&apos;Arc-en-Ciel (大阪城ホール, Do., 17:30); コブクロ (大阪城ホール, Sa., 15:00).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90190124:2026-W49</id>
+    <title>Wochenbericht Osaka, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:59Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90190124#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 44.563; je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 1,9).
+Anbieter: docomo bike share 33.933, HELLO CYCLING 10.630.
+Alarme: 2 (Nachfrage 2).
+Diese Woche: 3 Termine, die größten: ミュージカル『刀剣乱舞』 ～真剣乱舞祭2026～ (大阪城ホール, Do., 17:00) – dort zuletzt +23 % Fahrtbeginne im Umkreis; ミュージカル『刀剣乱舞』 ～真剣乱舞祭2026～ (大阪城ホール, Fr., 12:00); 真天地開闢集団-ジグザグ (大阪城ホール, So., 17:30).</summary>
+  </entry>
+</feed>

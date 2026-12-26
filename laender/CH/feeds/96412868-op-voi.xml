@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96412868-op-voi.xml</id>
+  <title>Mobility Pulse – Muri bei Bern: Voi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:32:58Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96412868-op-voi.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96412868&amp;op=Voi#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:96412868:Voi:2026-W51</id>
+    <title>Voi: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96412868&amp;op=Voi#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Voi lieferte in Muri bei Bern in KW 50 46 % und in KW 51 47 % der Läufe (KW 50: rund 89 Stunden aus, veraltet oder eingefroren; KW 51: rund 88 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96412868:Voi:2026-W51</id>
+    <title>Voi in Muri bei Bern, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96412868&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 97, Anteil 15 % aller Fahrten in Muri bei Bern (Rang 2 von 3).
+Feed: lieferte in 47 % der Läufe (rund 88 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,9 (Vorwoche 1,5), Rang 1 von 3; Flotte im Mittel ≈ 7 Fahrzeuge (Vorwoche 6).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96412868:Voi:2026-W50</id>
+    <title>Voi in Muri bei Bern, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:04:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96412868&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 92, Anteil 15 % aller Fahrten in Muri bei Bern (Rang 3 von 3).
+Feed: lieferte in 46 % der Läufe (rund 89 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 1,9 (Vorwoche 1,4), Rang 1 von 3; Flotte im Mittel ≈ 7 Fahrzeuge (Vorwoche 12).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96412868:Voi:2026-W49</id>
+    <title>Voi in Muri bei Bern, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96412868&amp;op=Voi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 120, Anteil 16 % aller Fahrten in Muri bei Bern (Rang 2 von 3).</summary>
+  </entry>
+</feed>

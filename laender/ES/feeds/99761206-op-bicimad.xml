@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/99761206-op-bicimad.xml</id>
+  <title>Mobility Pulse – Madrid: bicimad</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T17:42:38Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/99761206-op-bicimad.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=bicimad#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:99761206:Q539019:1798315200000</id>
+    <title>Palacio de Deportes de la Comunidad de Madrid: Überhang nach Taburete erwartet</title>
+    <updated>2026-12-26T17:42:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=bicimad#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 00:00) bleiben dort meist rund 17 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: bicimad rund 17 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 02:00 vor.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:99761206:Q539019:1798306200000</id>
+    <title>Palacio de Deportes de la Comunidad de Madrid: Überhang nach Dabuti 2026 erwartet</title>
+    <updated>2026-12-26T15:08:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=bicimad#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 21:30) bleiben dort meist rund 17 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: bicimad rund 17 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 23:30 vor.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:event-ov:99761206:Q539019:1798054200000</id>
+    <title>Palacio de Deportes de la Comunidad de Madrid: Überhang nach Melendi erwartet</title>
+    <updated>2026-12-23T17:17:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=bicimad#live"/>
+    <category term="event" label="Veranstaltung ohne Fahrzeuge"/>
+    <summary type="text">Nach dem Ende (gegen 23:30) bleiben dort meist rund 30 Fahrzeuge mehr stehen als abfahren. Erwartet je Anbieter: bicimad rund 30 (nach den Fahrzeugen am Ort vor Beginn). Die Disposition merkt die Abholung ab 01:30 vor.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99761206:bicimad:2026-W51</id>
+    <title>bicimad in Madrid, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:10:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=bicimad#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 130.593, Anteil 100 % aller Fahrten in Madrid (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 3,6 (Vorwoche 4,1), Rang 1 von 1; Flotte im Mittel ≈ 5.148 Fahrzeuge (Vorwoche 4.736).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99761206:bicimad:2026-W50</id>
+    <title>bicimad in Madrid, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=bicimad#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 107.236, Anteil 100 % aller Fahrten in Madrid (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 3,2 (Vorwoche 3,8), Rang 1 von 1; Flotte im Mittel ≈ 4.756 Fahrzeuge (Vorwoche 4.443).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:99761206:bicimad:2026-W49</id>
+    <title>bicimad in Madrid, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=99761206&amp;op=bicimad#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 125.785, Anteil 100 % aller Fahrten in Madrid (Rang 1 von 1).</summary>
+  </entry>
+</feed>

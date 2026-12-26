@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/06413000-woche.xml</id>
+  <title>Mobility Pulse – Offenbach am Main: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/06413000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:06413000:2026-W51</id>
+    <title>Wochenbericht Offenbach am Main, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 356 (+18 %); je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,3).
+Anbieter: DB Connect 234 (+26 %), Lime 122 (+4 %).
+Fahrten je Fahrzeug und Tag: DB Connect 0,3 (Vorwoche 0,2), Lime 0,7 (Vorwoche 1,2).
+Keine Alarme.
+Feeds: Lime lieferte in 94 % der Läufe (rund 9 Stunden aus, nicht erreichbar); die übrigen 2 durchgehend.
+ÖPNV: 83,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 103 (27,5 %), 102 (25,1 %), S8 (23,1 %).
+Anschlüsse: 12,2 % von 14.966 gezählten Umstiegen geplatzt; am häufigsten an Mühlheimer Str. (Bst. 1) -&gt; Kettelerstr./Aldi oder Rohrmühle (20,2 %), OF Ledermuseum (18,5 %), Kaiserstr. (Bst. 1) -&gt; Rathaus/Theater Messehallen (16,5 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +16,3 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.
+Wettbewerb (Zellen à 250 m, in denen ein Anbieter mit klarem Abstand die meisten Fahrzeuge hat, letzte 7 Tage gegen die 7 davor): DB Connect 28 (Vorwoche 23), Lime 3 (Vorwoche 3); Führung gewechselt in 1 von 26 Zellen, vor allem von Lime zu DB Connect (1).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:06413000:2026-W50</id>
+    <title>Wochenbericht Offenbach am Main, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 302 (−11 %); je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,4).
+Anbieter: DB Connect 185 (−21 %), Lime 117 (+8 %).
+Fahrten je Fahrzeug und Tag: DB Connect 0,2 (Vorwoche 0,3), Lime 1,2 (Vorwoche 1,1).
+Alarme: 4 (storm 4).
+Feeds: alle 3 Anbieter durchgehend.
+ÖPNV: 80,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,5 % ausgefallen; am unpünktlichsten 103 (29,3 %), 102 (28,2 %), S8 (24,5 %).
+Anschlüsse: 9,5 % von 1.792 gezählten Umstiegen geplatzt; am häufigsten an OF Ledermuseum (16,3 %), Offenbach(Main)Ost (14,1 %), Hauptbahnhof OF (Bst. 1) -&gt; Justizzentrum/Tulpenhofstr. (11,3 %).
+Fahrplanwechsel am 13.12.: werktags 2.301 statt 2.298 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:06413000:2026-W49</id>
+    <title>Wochenbericht Offenbach am Main, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 341 (+4 %); je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,4).
+Anbieter: DB Connect 233 (+5 %), Lime 108 (±0 %).
+Keine Alarme.</summary>
+  </entry>
+</feed>

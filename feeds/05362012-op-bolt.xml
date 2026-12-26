@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/05362012-op-bolt.xml</id>
+  <title>Mobility Pulse – Brühl: Bolt</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-26T18:46:01Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/05362012-op-bolt.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05362012&amp;op=Bolt#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05362012:Bolt:1798310761710</id>
+    <title>Bolt: offener Feed nicht erreichbar</title>
+    <updated>2026-12-26T18:46:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05362012&amp;op=Bolt#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_e-scooter-sharing-nrw:source-bolt-koeln-bonn meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 19 weitere Gemeinden (4 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:05362012:Bolt:1798227513804</id>
+    <title>Bolt: Feed eingefroren</title>
+    <updated>2026-12-25T19:38:33Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05362012&amp;op=Bolt#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bolt-koeln-bonn:source-bolt-koeln-bonn liefert seit 24 Stunden dieselben 2.104 Fahrzeuge an denselben Stellen, obwohl der Zeitstempel frisch ist – vermutlich an der Quelle eingefroren. Bis sich der Inhalt wieder ändert, zählen sie nicht (Bestand, Fahrten, Prognose). Gleichzeitig 4 weitere Gemeinden (1 Feeds) – Störung bei Bolt, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05362012:Bolt:2026-W51</id>
+    <title>Bolt in Brühl, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05362012&amp;op=Bolt#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 953 (−54 %), Anteil 71 % aller Fahrten in Brühl (Rang 1 von 2).
+Feed: lieferte in 40 % der Läufe (rund 99 Stunden aus: 40 nicht erreichbar, 59 veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 2,2 (Vorwoche 2,3), Rang 1 von 2; Flotte im Mittel ≈ 62 Fahrzeuge (Vorwoche 128).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05362012:Bolt:2026-W50</id>
+    <title>Bolt in Brühl, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05362012&amp;op=Bolt#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.054 (−6 %), Anteil 84 % aller Fahrten in Brühl (Rang 1 von 2).
+Feed: lieferte in 98 % der Läufe (rund 2 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 2,3 (Vorwoche 2,4), Rang 1 von 2; Flotte im Mittel ≈ 128 Fahrzeuge (Vorwoche 132).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:05362012:Bolt:2026-W49</id>
+    <title>Bolt in Brühl, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=05362012&amp;op=Bolt#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 2.190, Anteil 84 % aller Fahrten in Brühl (Rang 1 von 2).</summary>
+  </entry>
+</feed>

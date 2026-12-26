@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96338392-woche.xml</id>
+  <title>Mobility Pulse – Belfort: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:55Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96338392-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96338392#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96338392:2026-W51</id>
+    <title>Wochenbericht Belfort, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96338392#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.969; je verfügbares Fahrzeug und Tag 2,6 (Vorwoche 1,9).
+Anbieter: Optymo 3.424, Optymo Auto libre-service 545.
+Fahrten je Fahrzeug und Tag: Optymo 2,4 (Vorwoche 1,7), Optymo Auto libre-service 3,9 (Vorwoche 4,5).
+Keine Alarme.
+Feeds: alle 2 Anbieter durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96338392:2026-W50</id>
+    <title>Wochenbericht Belfort, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96338392#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.447; je verfügbares Fahrzeug und Tag 2,3 (Vorwoche 1,9).
+Anbieter: Optymo 2.905, Optymo Auto libre-service 542.
+Fahrten je Fahrzeug und Tag: Optymo 2,1 (Vorwoche 1,8), Optymo Auto libre-service 4,5 (Vorwoche 4,0).
+Keine Alarme.
+Feeds: alle 2 Anbieter durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96338392:2026-W49</id>
+    <title>Wochenbericht Belfort, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96338392#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 3.856; je verfügbares Fahrzeug und Tag 2,5 (Vorwoche 1,9).
+Anbieter: Optymo 3.281, Optymo Auto libre-service 575.
+Alarme: 2 (Flotte 2).</summary>
+  </entry>
+</feed>
