@@ -423,6 +423,9 @@ button.tbl-cut{display:inline-flex;align-items:center;margin:var(--s2) 0 0;min-h
 .pal-l{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pal-h{flex:none;font-size:.75rem;color:var(--muted)}
 #pal-list li.pal-none{color:var(--muted);cursor:default;white-space:normal}
+/* Sprungziel aus der Suche kurz umranden */
+.pal-hit{border-radius:8px;animation:pal-hit 4s ease-out forwards}
+@keyframes pal-hit{0%,60%{outline:2px solid var(--accent);outline-offset:2px}100%{outline:2px solid transparent;outline-offset:2px}}
 .pal-foot{margin:0;padding:var(--s2) var(--s4);border-top:1px solid var(--line);font-size:.75rem;color:var(--muted)}
 @media (min-width:821px){main :is(p,div.sub,div.note,div.fv-sub):not(.empty):not(td *):not(.tile *):not(.answer *){max-width:110ch}}
 @media (min-width:2000px){main{max-width:1760px}}
@@ -942,6 +945,6 @@ label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{f
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=my1nm2su"></script>
+<script type="module" src="app.js?v=my69ttfw"></script>
 </body>
 </html>

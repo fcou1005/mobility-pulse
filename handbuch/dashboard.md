@@ -95,10 +95,13 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
   - Sobald die Sprungleiste aus dem Bild scrollt, steht in der Kopfleiste „Auf dieser Seite:“ mit dem aktuellen Abschnitt mit Liste aller Abschnitte (`secMenu`).
     Der Eintrag folgt dem Scrollen; Pfeiltasten, Enter und Esc bedienen die Liste. Passt das Menü nicht in die Zeile, entfällt erst das Etikett,
     dann das Menü.
-  - Strg K (Mac ⌘ K), „/“ außerhalb von Eingabefeldern oder die Lupe in der Kopfleiste öffnen eine Suche über alle Ansichten, die Abschnitte der
-    offenen Seite, Gemeinden ab zwei Buchstaben und Aktionen (Hell/Dunkel, Link kopieren, Live abrufen, Kundenansicht, Sprache). Ohne Eingabe
-    stehen die Abschnitte der Seite oben. Die Suche ignoriert Groß- und Kleinschreibung und Akzente (`web/palette.js`, eigener Wörterbuch-Bereich
-    `pal`, erst beim ersten Öffnen geladen).
+  - Strg K (Mac ⌘ K), „/“ außerhalb von Eingabefeldern oder die Lupe in der Kopfleiste (am Handy die Lupe neben den Filtern) öffnen die Suche: alle
+    Ansichten, ab drei Buchstaben die Abschnitte **aller** Ansichten (27.12.2026, auch mit Alltagswörtern wie „Spots erkennen“), Gemeinden ab
+    zwei Buchstaben und Aktionen (Hell/Dunkel, Link kopieren, Live abrufen, Kundenansicht, Sprache). Ohne Eingabe stehen die Abschnitte der
+    offenen Seite oben. Ein Treffer wechselt die Ansicht, öffnet zugeklappte Abschnitte, scrollt hin und hebt die Stelle kurz hervor; fehlt
+    noch eine Wahl (Gemeinde, Haltestelle, Linie), sagt eine Meldung, was zu tun ist. Verzeichnis: `web/search-index.js` (neue Überschrift dort
+    eintragen, Wörter dazu unter `pal.k.<Schlüssel>` in `web/i18n-*-12.js`; `test/suche.test.mjs` und `test/browser-suche.mjs` prüfen die
+    Vollständigkeit), Sprung: `web/search-jump.js`.
   - Fließtext ist ab 821 px auf 110 Zeichen je Zeile begrenzt; Tabellen, Kacheln und Antwortkarten bleiben breit. Ab 2000 px wächst der Inhalt bis
     1760 px statt bis 1440 px.
   - Tab in die Kopf- oder Seitenleiste schob die Seite jedes Mal um eine halbe Bildschirmhöhe nach oben (`scroll-padding-top` am Dokument galt

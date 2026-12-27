@@ -68,6 +68,10 @@ const libUsed = new Set();
 for (const f of (await readdir(path.join(ROOT, 'web'))).filter(f => /\.(js|html)$/.test(f) && !/^i18n-(de|en)-\d+\.js$|^i18n-dict\.js$/.test(f))) {
   for (const m of (await readFile(path.join(ROOT, 'web', f), 'utf8')).matchAll(/['"`](lib\.[\w$-]+)['"`]/g)) libUsed.add(m[1]);
 }
+// Suche „Springen“ (27.12.2026): die Überschriften aller Ansichten liegen zusätzlich im Bereich „pal“, damit die Suche sie kennt, ohne die
+// Ansichten geöffnet zu haben
+const { SECTIONS, ALT_KEYS } = await import(path.join(ROOT, 'web', 'search-index.js'));
+const palKeys = Object.values(SECTIONS).flat().flatMap(k => [k, ...(ALT_KEYS[k] || [])]);
 const sizes = {};
 for (const [l, D] of [['de', DE], ['en', EN]]) {
   const by = Object.fromEntries(['core', ...Object.keys(AREAS)].map(a => [a, {}]));
@@ -75,6 +79,7 @@ for (const [l, D] of [['de', DE], ['en', EN]]) {
   // Runde AJ: tx() erkennt deutsche lib-Texte am deutschen Wortlaut; in anderen Sprachen ist das deutsche Wörterbuch nicht geladen. Darum steht
   // der deutsche Wortlaut fester lib-Texte (ohne Platzhalter) unter „libde.<Name>“ im Kernbereich der Sprache (nur Browser; Node hat beide).
   if (l !== 'de') for (const [k, s] of Object.entries(DE)) if (k.startsWith('lib.') && !/\{/.test(s)) by.core[`libde.${k.slice(4)}`] = s;
+  for (const k of palKeys) if (D[k] != null && areaOf(k) !== 'core') by.pal[k] = D[k];
   await mkdir(path.join(out, 'i18n', l), { recursive: true });
   for (const [a, d] of Object.entries(by)) { const j = JSON.stringify(d); await writeFile(path.join(out, 'i18n', l, `${a}.json`), j); sizes[`i18n/${l}/${a}.json`] = gzipSync(j, { level: 9 }).length; }
 }

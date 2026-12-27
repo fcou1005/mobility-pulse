@@ -14,6 +14,7 @@ import { driverChecks } from './browser-fahrer.mjs';
 import { netChecks } from './browser-net.mjs';
 import { bigTextChecks } from './browser-gross.mjs';
 import { tzChecks } from './browser-tz.mjs';
+import { searchChecks } from './browser-suche.mjs';
 import { handyChecks, handyChecks2 } from './browser-handy.mjs';
 
 const PORT = +process.env.BROWSER_PORT || 8766, RUNS = Math.max(1, +process.env.BROWSER_RUNS || 1);
@@ -428,6 +429,7 @@ try {
   if (!ONLY || ONLY.includes('netz')) await netChecks(browser, PORT, fx, fail); // AG: offline, Datenstand nicht erreichbar, Öffnen ohne Netz
   if (!ONLY || ONLY.includes('gross')) await bigTextChecks(browser, PORT, fx, fail); // AL: große Schrift (260/195 px), Tastatur
   if (!ONLY || ONLY.includes('tz')) await tzChecks(browser, PORT, fx, fail); // Zeitzone des Geräts ändert die Anzeige nicht
+  if (!ONLY || ONLY.includes('suche')) await searchChecks(browser, PORT, fx, fail); // Suche „Springen“: jeder Abschnitt auffindbar
   if (!ONLY || ONLY.includes('handy')) await handyChecks(browser, PORT, fx, fail);
   if (!ONLY || ONLY.includes('handy')) await handyChecks2(browser, PORT, fx, fail); // Nacht 2/3: Lupe, Punkte, Startansicht, App-Hinweis, V-1
 } finally { await browser.close(); server.close(); }
