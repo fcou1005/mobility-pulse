@@ -1,0 +1,56 @@
+# Nur über die GitHub-Weboberfläche unter fcou1005 ändern (CLAUDE.md); Vorlage scripts/energie-workflow.yml.
+# Eigener Sammler für Ladestationen und Tankstellen (28.12.2026), ein Auftrag je Land: Deutschland (OCPDB, Ladesäulenregister) und Frankreich (IRVE,
+# Kraftstoffpreise). scripts/energie.mjs veröffentlicht je Land in einen eigenen Branch (energie-de, energie-fr) mit nur einem Commit; der Branch data
+# bleibt unberührt. Solange energie-de frisch ist, lässt der große Sammler seine Phase „laden“ aus, die Quelle wird also nicht doppelt gefragt.
+# Je Land höchstens ein Lauf zugleich, nichts parallel gegen dieselbe Quelle. Weitere Länder: matrix ergänzen und scripts/energie.mjs erweitern.
+name: Energie
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  energie:
+    strategy:
+      fail-fast: false
+      matrix:
+        land: [DE, FR]
+    concurrency:
+      group: energie-${{ matrix.land }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      MP_LAND: ${{ matrix.land }}
+      DATA_DIR: out
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Letzter Stand (eigener Branch, beim ersten Mal der Stand des Sammlers)
+        run: |
+          branch="energie-$(echo "$MP_LAND" | tr A-Z a-z)"; echo "BRANCH=$branch" >> "$GITHUB_ENV"
+          if git clone -q --depth 1 --branch "$branch" "https://github.com/${GITHUB_REPOSITORY}" out; then rm -rf out/.git; exit 0; fi
+          if git ls-remote --exit-code --heads "https://github.com/${GITHUB_REPOSITORY}" "$branch" > /dev/null; then echo "::error::Branch $branch ist da, aber nicht lesbar"; exit 1; fi
+          mkdir -p out/laden
+          if [ "$MP_LAND" = DE ]; then for f in stamm.json.gz profil.json.gz lage.json gemeinden.json; do curl -fsSL --retry 3 -o "out/laden/$f" "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/data/laden/$f" || rm -f "out/laden/$f"; done; fi
+
+      - name: Sammeln
+        run: node scripts/energie.mjs
+
+      - name: Veröffentlichen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out && rm -rf .git && git init -q && git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git checkout -q --orphan "$BRANCH" && git add -A
+          git -c user.name='mobility-pulse-bot' -c user.email='bot@users.noreply.github.com' commit -qm "Energie $MP_LAND $(date -u +%FT%TZ)"
+          git push -f -q origin "$BRANCH:$BRANCH"
