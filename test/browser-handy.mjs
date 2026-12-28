@@ -57,13 +57,13 @@ export async function handyChecks(browser, port, fx, fail) {
       patch: { 'laden/lage.json': (j) => ({ ...j, schemaVersion: '1.2', prog: { ...j.prog, DE: { ac: Array(24).fill(0.1), hpc: Array.from({ length: 24 }, (_, i) => 0.05 + i / 100) } }, betreiber: [['EnBW', 10, 40, 4, 1, 0, 20]] }), 'laden/orte/08.json': (j) => ({ ...j, fertig: false }) } });
     const look = () => page.evaluate(() => ({ ans: document.querySelector('#ans-laden')?.textContent || '', sites: document.querySelectorAll('#lad-sites tbody tr').length, fc: document.querySelectorAll('.lad-chart path').length, ops: document.querySelectorAll('#lad-more table').length, rank: document.querySelectorAll('#lad-rank tbody tr').length, part: !!document.querySelector('#lad-part') }));
     const wait = (/** @type {string} */ n) => page.waitForFunction((x) => document.querySelector('#ans-laden')?.textContent?.includes(x) && document.querySelector('#lad-more')?.children.length, n, { timeout: 30000 }).catch(() => {});
-    await wait('Stuttgart'); const a = await look();
+    await wait('In Stuttgart'); const a = await look();
     await page.waitForTimeout(1500); await page.focus('.lad-map'); await page.keyboard.press('n'); // Tastatur der Karte (web/mapkeys.js) kommt nachgeladen
     const pop = await page.waitForSelector('.leaflet-popup-content', { timeout: 10000 }).then(h => h.textContent()).then(x => x || '').catch(() => '');
     await page.evaluate(() => { /** @type {HTMLElement} */ (document.querySelector('.lad-tog [data-c="hpc"]')).click(); }); const hpc = await page.evaluate(() => [...document.querySelectorAll('#lad-sites tbody tr')].every(x => /HPC/.test(x.textContent || '')));
     const go = (/** @type {string} */ v) => page.evaluate((x) => { const q = /** @type {HTMLInputElement} */ (document.querySelector('#lad-q')); q.value = x; q.dispatchEvent(new Event('change')); }, v);
-    await go('Nirgendwo'); const miss = await page.textContent('#lad-miss'); await go('Tübingen'); await wait('Tübingen'); const b = await look();
-    await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('#lad-de')).click()); await wait('Deutschland'); const d = await look();
+    await go('Nirgendwo'); const miss = await page.textContent('#lad-miss'); await go('Tübingen'); await wait('In Tübingen'); const b = await look();
+    await page.evaluate(() => /** @type {HTMLElement} */ (document.querySelector('#lad-de')).click()); await wait('In Deutschland'); const d = await look();
     const part = await page.evaluate(() => !!document.querySelector('#lad-part')); // Deutschland: Stamm im Fixture vollständig, kein Hinweis
     if (part || !a.part || !/2\.227 von 2\.692/.test(a.ans) || a.sites < 10 || !a.fc || a.ops < 2 || !/Route/.test(pop) || !hpc || !/finde ich nicht/.test(miss || '') || b.fc < 2 || !b.sites || !d.rank || errs.length) fail(`Ansicht Laden: ${JSON.stringify({ a, pop: pop.slice(0, 80), hpc, miss, b, d })} ${errs.join('; ')}`);
     else console.log(`✓ Ansicht Laden: ${a.sites} Standorte, Filter, Karten-Fenster, Ortswahl Tübingen mit Prognose aus dem deutschen Verlauf, Deutschland mit ${d.rank} Städten`);
