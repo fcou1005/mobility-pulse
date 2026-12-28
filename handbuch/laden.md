@@ -44,10 +44,53 @@ Den ganzen Bestand auf einmal liefert der DATEX-Export nicht (`/json/static` bri
   +6 Std. 7,2 (12,8), +12 Std. 7,8 (17,4); Normalladen +1 Std. 1,83 (1,70), +6 Std. 3,4 (4,7). Für die nächste Stunde ist „wie jetzt“ beim
   Normalladen also etwas besser. Der Zeitraum liegt in den Feiertagen; mit normalen Wochen neu prüfen.
 
-## Laderouten
+Nachgeschärft am 28.12.2026 abends: Live lag die Prognose eine Stunde voraus schlechter als „bleibt wie jetzt“ (7,3 gegen 5,2 Punkte).
+Jetzt mischt `outlook` die Belegung von jetzt mit ein (`ORTE.keep`: nach einer Stunde 70 % bei AC und DC, 30 % ab 150 kW, danach rasch
+weniger). Rückblick für Orte ab 60 Ladepunkten, +1 Std.: AC 1,39 statt 1,57 (wie jetzt 1,42), DC 2,19 statt 2,39 (2,28), HPC 3,66 statt 3,76
+(4,01); ab +6 Std. unverändert. Der Vergleich in `treffer` hat eine Fassung (`CHECK.v`), Werte der alten Rechnung zählen nicht mehr mit.
 
-Schnellladen entlang der Autobahnen: HPC-Ladepunkte und ihre Belegung je Abschnitt, Lücken über 50 km, typische Wartezeit je
-Wochenstunde. Strecken aus OpenStreetMap wie im Geo-Lauf.
+## Eigener Sammler je Land
+
+`scripts/energie.mjs` läuft seit 28.12.2026 in `.github/workflows/energie.yml` (Vorlage `scripts/energie-workflow.yml`) alle 30 Minuten, je
+Land ein Auftrag, und veröffentlicht in eigene Branches mit einem Commit: `energie-de`, `energie-fr`. Der große Sammler überspringt seine
+Phase `laden`, solange `energie-de/stand.json` höchstens 3 Stunden alt ist, und springt sonst wieder ein. Die Seite nimmt den Stand aus dem
+eigenen Branch, sonst den aus `data` (`web/laden-data.js`).
+
+| Land | Ladestationen | Register | Tankstellen |
+| --- | --- | --- | --- |
+| Deutschland | OCPDB (51.999 Standorte, 148.439 Ladepunkte) | Ladesäulenregister, wöchentlich geprüft (216.661 Ladepunkte) | keine offene Quelle für Sammelabfragen |
+| Frankreich | IRVE dynamisch und statisch, transport.data.gouv.fr (124.018 mit Live-Meldung) | IRVE statisch (184.000) | `data.economie.gouv.fr`, 9.400 Tankstellen |
+
+Weiteres Land: `matrix.land` im Workflow, Zweig in `scripts/energie.mjs`, Land in `ENERGIE_LANDS` (`web/laden-data.js`).
+
+- Mehrere Aufträge gegen die OCPDB (etwa je Bundesland) sind bewusst nicht vorgesehen: Der Dienst begrenzt Massenabfragen je Gerät, ein
+  Aufteilen würde diese Grenze umgehen. Ein Abruf liefert ohnehin alle Status.
+- Gemeinde im deutschen Register aus Ortsname und Lage (`communeFinder`; Stichprobe an 6.052 Einrichtungen: 97 % gleich mit der OCPDB).
+  In Frankreich fehlt der INSEE-Code bei 49.000 Ladepunkten; dort aus Adresse und Lage (`communeByPlace`, 85 % gleich).
+- IRVE: „belegt“ älter als 2 Tage und „frei“ älter als 30 Tage gelten als unbekannt.
+
+## Strecken, Fahrt und Ausbau
+
+Rechnung in `lib/pulse-laden-plan.js`, Ansicht `web/laden-plan.js` (Teile „Strecke planen“ und „Ausbau“).
+
+- **Strecken:** 47 Autobahn-Strecken in Deutschland, 37 in Frankreich (`data/laderouten.json`, `data/laderouten-FR.json`, einmal aus OSRM).
+  Standorte ab 150 kW bis 2,5 km neben der Strecke; Lücke = längstes Stück ohne Standort mit mindestens 4 Ladepunkten.
+- **Fahrt:** Route vom OSRM-Demoserver, Auswahl der Stopps nach Gesamtzeit aus Laden, Umweg, Halt (5 Min.) und erwarteter Wartezeit
+  (Anteil der Zeit, in der alles belegt ist, mal 20 Min.). Laden bis 80 %, Ankunft mit mindestens 10 %. Höhe, Wetter und Verbrauch des Autos
+  stecken nur in der eingegebenen Reichweite. Die Fahrtrichtung einer Raststätte ist nicht bekannt.
+- **Belegung je Standort:** Ausblick des Landes, eigenes Niveau (`siteLevels`, geschrumpft) und Abweichung von jetzt.
+  „Alles belegt“ aus r^(n^0,55), angepasst an 5.900 Standorte vom 28.12.2026; die Näherung beruht auf einem einzigen Zeitpunkt.
+- **Ausbau:** je Gemeinde und Klasse das Größere aus Abstand zum Median gleich großer Gemeinden und Mehrbedarf, damit die Spitzenstunde auf
+  40 % (AC 50 %) sinkt. Die Zielwerte sind Annahmen, keine amtlichen Vorgaben. Zubau aus den Inbetriebnahmen des Registers.
+
+## Tankstellen
+
+Frankreich: `lib/pulse-tanken.js`, `scripts/energie/tanken-fr.mjs`, Ansicht `web/tanken.js` (nur mit `?land=FR#laden`). Prognose des
+Mittelpreises für 14 Tage: gedämpfte Fortsetzung der mittleren Tagesveränderung. Rückblick März bis Dezember 2026, mittlerer Fehler in Cent
+(in Klammern „Preis bleibt“): Diesel +1 Tag 0,73 (0,88), +3 Tage 1,9 (2,4), +7 Tage 3,9 (4,9); E10 +7 Tage 2,1 (2,8).
+
+Deutschland: Die Preise der Markttransparenzstelle gibt es frei nur über Tankerkönig. Dessen Bedingungen verbieten Sammel- und
+Dauerabfragen und die Weitergabe, neue Schlüssel gibt es derzeit nicht. Ohne Vereinbarung bleibt Deutschland ohne Tankstellen.
 
 ## Stand
 
@@ -81,11 +124,9 @@ Gebaut am 28.12.2026 (LD-1, LD-4 erster Teil):
 
 Offen (Backlog):
 
-- LD-2 Laderouten: Schnellladen entlang der Autobahnen (Strecken aus dem Geo-Lauf), Lücken über 50 km, Belegung je Abschnitt
-  und Wochenstunde, typische Wartezeit.
 - LD-3 (Treffer seit 24.12.2026 gebaut, siehe oben) Feiertage und Ferien als Tagtyp, Kälte als Einfluss.
 - LD-4 (Belegung je Betreiber und Standort seit 28.12.2026 gebaut) Wochenbericht und Alarm „Ladepark voll“ oder „viele gestört“.
-- LD-5 Frankreich über IRVE dynamique (transport.data.gouv.fr), weitere Länder über ihren nationalen Zugangspunkt.
+- LD-5 (Frankreich seit 28.12.2026) weitere Länder über ihren nationalen Zugangspunkt.
 - LD-6 Quellen ohne Lizenzangabe (Eulektro, Midorion, PBW, Heilbronn Neckarbogen, Albwerk, OpenData Swiss) klären; die Anfrage
   schickt Felix.
 - LD-7 `laden/lage.json` je Bundesland teilen, wenn die Datei über 300 KB wächst (Probelauf: 190 KB für 4 758 Gemeinden).

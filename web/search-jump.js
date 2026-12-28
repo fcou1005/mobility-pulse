@@ -48,6 +48,8 @@ export function jumpTo(view, key, name) {
   let arrived = false, told = false, scrolled = false;
   const read = () => { scrolled = true; }; // wer inzwischen selbst scrollt, wird nicht mehr weggezogen
   const end = () => { removeEventListener('wheel', read); removeEventListener('touchmove', read); };
+  // Ansichten mit Teilen (Laden) stellen den passenden Teil ein
+  /** @type {any} */ (globalThis).mpJump = { view, key, at: t0 }; document.dispatchEvent(new CustomEvent('mp-jump', { detail: { view, key } }));
   if (view !== currentView) location.hash = `#${view}`;
   const tick = () => {
     if (id !== run) return end();

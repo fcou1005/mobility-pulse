@@ -99,7 +99,14 @@
      "type": "object",
      "description": "Rückblick der letzten 180 Tage je Sorte und Horizont: n, mae, naiv („Preis bleibt“), p80 (€)"
     },
-    "dep": {
+    "namen": {
+      "type": "object",
+      "description": "Name je Département",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "dep": {
      "type": "object",
      "description": "Mittelpreis je Département und Sorte",
      "additionalProperties": {

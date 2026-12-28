@@ -51,7 +51,7 @@ code{font:13px 'IBM Plex Mono',ui-monospace,monospace}
 <tr><td>Ortssuche und Adressen</td><td><code>nominatim.openstreetmap.org</code></td><td>OpenStreetMap Foundation, Vereinigtes Königreich</td><td>Disposition und Übersicht, wenn Adressen angezeigt werden</td></tr>
 <tr><td>Wege zu Fuß und mit dem Rad</td><td><code>routing.openstreetmap.de</code></td><td>FOSSGIS e.V., Deutschland</td><td>Fahrtrouten und Disposition</td></tr>
 <tr><td>Gehzeiten</td><td><code>valhalla1.openstreetmap.de</code></td><td>FOSSGIS e.V., Deutschland</td><td>Disposition</td></tr>
-<tr><td>Fahrzeiten für Touren</td><td><code>router.project-osrm.org</code></td><td>FOSSGIS e.V., Deutschland (OSRM-Demoserver)</td><td>Disposition</td></tr>
+<tr><td>Fahrzeiten für Touren</td><td><code>router.project-osrm.org</code></td><td>FOSSGIS e.V., Deutschland (OSRM-Demoserver)</td><td>Disposition; Ansicht „Laden“, wenn Sie Ladestopps planen (Koordinaten von Start und Ziel)</td></tr>
 <tr><td>Abstellflächen und Haltestellen aus OpenStreetMap</td><td><code>overpass-api.de</code>; nur wenn dieser nicht antwortet: <code>overpass.kumi.systems</code>, <code>overpass.private.coffee</code></td><td>FOSSGIS e.V., Deutschland; die beiden Ersatz-Spiegel betreiben Dritte</td><td>Disposition</td></tr>
 <tr><td>Amtliche Abstellflächen in Baden-Württemberg</td><td><code>api.mobidata-bw.de</code></td><td>MobiData BW der Nahverkehrsgesellschaft Baden-Württemberg (NVBW), Deutschland</td><td>Disposition in Baden-Württemberg</td></tr>
 <tr><td>Live-Bestand</td><td>Feeds der Sharing-Anbieter und der Verzeichnisse, z. B. <code>api.mobidata-bw.de</code>, <code>api.citybik.es</code>, Hosts wie <code>gbfs.*</code></td><td>die jeweiligen Anbieter, teils außerhalb der EU; die aktuelle Liste steht in <a href="https://github.com/fcou1005/mobility-pulse/blob/main/data/sources.json">data/sources.json</a></td><td>nur in der Ansicht „Live“</td></tr>
@@ -71,6 +71,7 @@ code{font:13px 'IBM Plex Mono',ui-monospace,monospace}
 <tr><td><code>mp-fl-routes-v1</code>, <code>mp-fl-view</code></td><td>Zwischenspeicher für höchstens 300 berechnete Routen, Karte oder Tabelle</td><td>bis Sie ihn löschen; älteste Routen fallen zuerst heraus</td></tr>
 <tr><td><code>mp-scope</code>, <code>mp-recent</code></td><td>zuletzt gewähltes Gebiet (Start ohne Gebiet im Link) und bis zu sechs zuletzt gewählte Gebiete für die Schnellwahl</td><td>bis Sie ihn löschen</td></tr>
 <tr><td><code>mp-rolle</code>, <code>mp-first-done</code>, <code>mp-last-view</code></td><td>Ansicht beim Öffnen, Erstbesuch-Frage beantwortet, zuletzt gezeigte Ansicht (nur bei „Wo ich zuletzt war“)</td><td>bis Sie ihn löschen</td></tr>
+<tr><td><code>mp-lad-fahrt</code></td><td>zuletzt geplante Fahrt mit Ladestopps: Start, Ziel, Reichweite, Akkustand</td><td>bis Sie ihn löschen</td></tr>
 <tr><td><code>mp-save</code></td><td>Datensparen an oder aus</td><td>bis Sie ihn löschen</td></tr>
 <tr><td><code>mp-visits</code>, <code>mp-install-hint</code></td><td>Zahl der Besuche (nur eine Zahl, kein Datum) und ob der Hinweis „Als App installieren“ schon gezeigt wurde</td><td>bis Sie ihn löschen</td></tr>
 <tr><td><code>mp-fold</code></td><td>am Handy auf- oder zugeklappte Abschnitte je Ansicht</td><td>bis Sie ihn löschen</td></tr>

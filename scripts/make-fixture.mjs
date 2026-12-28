@@ -65,6 +65,8 @@ const latest = await rd('latest.json');
 const states = new Set([...KEEP].map(a => latest.municipalities?.[a]?.state).filter(Boolean));
 const evIdx = has('events/index.json') ? await rd('events/index.json') : { days: [] };
 const DAYS = (evIdx.days || []).filter(isDay).sort().slice(-NDAYS), DSET = new Set(DAYS), T0 = Date.parse(`${DAYS[0]}T00:00:00Z`);
+// aus dem Branch energie-de (28.12.2026, Ausschnitt Stuttgart–München), nicht aus data: über das Löschen hinweg behalten
+const PLAN = {}; for (const f of ['schnell', 'strecken', 'ausbau']) PLAN[f] = await readFile(path.join(OUT, 'laden', `${f}.json`), 'utf8').catch(() => null);
 await rm(OUT, { recursive: true, force: true });
 
 // 1. Einzeldateien mit generischem Zuschnitt
@@ -113,7 +115,8 @@ for (const a of KEEP) if (has(`akku/${a}.json`)) await put(`akku/${a}.json`, awa
 if (has('akku/bewertung.json')) await put('akku/bewertung.json', await rd('akku/bewertung.json'));
 // Ladepunkte (22.12.2026): nur die Gemeinden des Fixtures
 if (has('laden/lage.json')) { const ld = await rd('laden/lage.json'), pick = (o) => Object.fromEntries(Object.entries(o || {}).filter(([a]) => KEEP.has(a)));
-  await put('laden/lage.json', { ...ld, g: pick(ld.g), prog: pick(ld.prog) });
+  await put('laden/lage.json', { ...ld, g: pick(ld.g), prog: pick(ld.prog), ...(ld.niveau ? { niveau: pick(ld.niveau) } : {}) });
+  for (const [f, x] of Object.entries(PLAN)) if (x) await put(`laden/${f}.json`, JSON.parse(x));
   if (has('laden/gemeinden.json')) { const gm = await rd('laden/gemeinden.json'); await put('laden/gemeinden.json', { ...gm, g: pick(gm.g) }); }
   for (const land of new Set([...KEEP].map(a => a.slice(0, 2)))) if (has(`laden/orte/${land}.json`)) { const o = await rd(`laden/orte/${land}.json`); await put(`laden/orte/${land}.json`, { ...o, o: o.o.filter(r => KEEP.has(r[4])) }); } }
 // Sprint 8 (Umfeld): echte Geo-Dateien, sonst der synthetische Stand aus scripts/geo-fixture.mjs (test/fixtures/geo-synth)

@@ -1148,6 +1148,7 @@ Version 1.0 · Schema: [schemas/tanken.schema.json](../schemas/tanken.schema.jso
 | `verlauf` | ja | object |
 | `prog` | ja | object – erwartete Änderung des Mittelpreises (€) nach 1 bis 14 Tagen |
 | `treffer` |  | object – Rückblick der letzten 180 Tage je Sorte und Horizont: n, mae, naiv („Preis bleibt“), p80 (€) |
+| `namen` |  | object – Name je Département |
 | `dep` |  | object – Mittelpreis je Département und Sorte |
 
 ### tanken · orte

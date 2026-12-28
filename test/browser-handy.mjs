@@ -1,6 +1,7 @@
 // Nachtrunden 2 und 3 (21.12.2026): Handy-Funktionen mit festem Datenstand – Lupe neben der Filterzeile öffnet die Suche (B1), Punkt an der
 // Leiste bei kritischen Auffälligkeiten (B3), „Beim Öffnen: Wo ich zuletzt war“ (B10), Hinweis „Als App nutzen“ fürs iPhone erst nach dem
 // Scrollen und nur einmal (A2), nachgeladene Ansichten Nutzung und Kalibrierung (V-1), Ladepunkte in Meine Stadt (22.12.).
+import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { openFixturePage } from './browser-lib.mjs';
 const require = createRequire(import.meta.url);
@@ -67,6 +68,21 @@ export async function handyChecks(browser, port, fx, fail) {
     const part = await page.evaluate(() => !!document.querySelector('#lad-part')); // Deutschland: Stamm im Fixture vollständig, kein Hinweis
     if (part || !a.part || !/2\.227 von 2\.692/.test(a.ans) || a.sites < 10 || !a.fc || a.ops < 2 || !/Route/.test(pop) || !hpc || !/finde ich nicht/.test(miss || '') || b.fc < 2 || !b.sites || !d.rank || errs.length) fail(`Ansicht Laden: ${JSON.stringify({ a, pop: pop.slice(0, 80), hpc, miss, b, d })} ${errs.join('; ')}`);
     else console.log(`✓ Ansicht Laden: ${a.sites} Standorte, Filter, Karten-Fenster, Ortswahl Tübingen mit Prognose aus dem deutschen Verlauf, Deutschland mit ${d.rank} Städten`);
+    await close();
+  }
+  { // Laden: Fahrt mit Ladestopps, Strecken, Ausbau (28.12.2026, LD-2); Routendienst nachgestellt mit der Strecke aus dem Fixture
+    const { page, errs, close } = await openFixturePage(browser, { port, fx, scope: '08111000', viewport: { width: 390, height: 844 }, touch: true, hash: 'laden',
+      patch: { 'laden/lage.json': (j) => ({ ...j, prog: { ...j.prog, DE: { hpc: Array(24).fill(0.3) } } }), 'laden/gemeinden.json': (j) => ({ ...j, g: { ...j.g, '09162000': ['München', 48.14, 11.58] } }) } });
+    const R = JSON.parse(await readFile(new URL('./fixtures/web-data/laden/strecken.json', import.meta.url), 'utf8')).r.find((/** @type {any} */ r) => r.id === 'stuttgart-muenchen'), co = []; for (let i = 0; i < R.linie.length; i += 2) co.push([R.linie[i + 1], R.linie[i]]);
+    await page.route('https://router.project-osrm.org/**', r => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, json: { routes: [{ distance: R.km * 1000, duration: R.min * 60, geometry: { coordinates: co } }] } }));
+    await page.click('[data-tab="strecke"]', { timeout: 30000 }).catch(() => {}); await page.waitForSelector('#lad-trip', { timeout: 30000 }).catch(() => {});
+    await page.fill('#lad-a', 'Stuttgart'); await page.fill('#lad-b', 'München'); await page.fill('#lad-r', '180'); await page.click('#lad-trip button[type="submit"]');
+    await page.waitForSelector('.lad-stops li', { timeout: 15000 }).catch(() => {});
+    const trip = await page.evaluate(() => ({ n: document.querySelectorAll('.lad-stops li').length, pins: document.querySelectorAll('.lad-stop').length, txt: document.querySelector('#lad-trip-out')?.textContent || '', lines: document.querySelectorAll('#lad-lines tbody tr').length, wide: document.documentElement.scrollWidth - innerWidth }));
+    await page.click('[data-tab="ausbau"]'); await page.waitForSelector('#lad-need tbody tr', { timeout: 15000 }).catch(() => {});
+    const need = await page.evaluate(() => ({ rows: document.querySelectorAll('#lad-need tbody tr').length, own: /Was in Stuttgart fehlt/.test(document.querySelector('#lad-part2')?.textContent || ''), grow: document.querySelectorAll('#lad-grow rect').length, wide: document.documentElement.scrollWidth - innerWidth }));
+    if (!trip.n || trip.pins !== trip.n || !/219 km/.test(trip.txt) || !/voraussichtlich \d+ % belegt/.test(trip.txt) || trip.lines !== 3 || trip.wide > 0 || need.rows !== 15 || !need.own || need.grow !== 24 || need.wide > 0 || errs.length) fail(`Laden planen: ${JSON.stringify({ trip, need })} ${errs.join('; ')}`);
+    else console.log(`✓ Laden planen: ${trip.n} Ladestopp(s) Stuttgart – München, ${trip.lines} Strecken, Ausbau mit ${need.rows} Gemeinden`);
     await close();
   }
   { // N-12 (24.12.2026): „Push einrichten“ nur mit ?push=1; der Wert für das Secret enthält Thema und gemerkte Strecke

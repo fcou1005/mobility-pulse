@@ -23,11 +23,12 @@ Gebaut: Sammler-Phase `laden`, Kasten in Meine Stadt, eigene Ansicht „Laden“
 
 | Punkt | Warum noch offen |
 | --- | --- |
-| LD-2 Laderouten | groß; Standorte liegen seit 28.12.2026 vor |
+| LD-2 Rest: Fahrtrichtung der Raststätten, Höhe und Wetter in der Reichweite | Strecken, Fahrt und Ausbau seit 28.12.2026 |
 | LD-3 Rest: Feiertage, Kälte | sinnvoll erst mit einigen Wochen Verlauf |
 | LD-4 Rest: Wochenbericht, Alarm | Ansicht „Laden“ zeigt Betreiber und Standorte seit 28.12.2026 |
-| LD-5 Frankreich | eigene Quelle und Einbindung |
-| LD-7 Datei je Bundesland | nicht nötig: `laden/lage.json` 207 KB, Grenze 300 KB |
+| LD-5 weitere Länder | Frankreich seit 28.12.2026 (Branch `energie-fr`) |
+| Tankstellen in Deutschland | Tankerkönig verbietet Sammelabfragen; Anfrage nur durch Felix |
+| LD-7 Datei je Bundesland | `laden/lage.json` 317 KB (ungepackt), teilen wenn die Ansicht spürbar langsamer öffnet |
 | LD-8 Disposition und Live-Karte | Standorte liegen seit 28.12.2026 vor (`laden/orte/`) |
 | LD-10 Vektorkacheln prüfen | offen |
 

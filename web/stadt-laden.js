@@ -5,18 +5,17 @@
 import { t, dateFmt } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
 import { rate, fresh, upcoming, LADEN } from './pulse-laden.js';
+import { loadEnergie } from './laden-data.js';
 import { outlookOf } from './pulse-laden-orte.js';
 
 const ORDER = ['hpc', 'dc', 'ac'];
 const hh = (/** @type {number} */ ms) => dateFmt({ hour: '2-digit', minute: '2-digit', timeZone: ZONE }).format(new Date(ms));
-let doc = /** @type {Promise<any>|null} */ (null);
 
 /**
  * Kasten füllen (box ist zunächst verborgen). @param {any} ctx @param {HTMLElement} box @param {string} ags
  */
 export async function ladenPanel(ctx, box, ags) {
-  doc ||= ctx.getJson(`${ctx.CFG.DATA}laden/lage.json`, { timeout: 30000 }).then((/** @type {any} */ r) => (r?.ok ? r.json : null)).catch(() => null);
-  const L = await doc; if (!L || !fresh(L.at, Date.now()) || ctx.state.scope !== ags || !box.isConnected) return;
+  const L = await loadEnergie(ctx, 'laden/lage.json'); if (!L || !fresh(L.at, Date.now()) || ctx.state.scope !== ags || !box.isConnected) return;
   if (!document.getElementById('ld-css')) { const st = document.createElement('style'); st.id = 'ld-css'; st.textContent = LADEN_CSS; document.head.appendChild(st); }
   const g = L.g?.[ags]; if (!g || !ORDER.some(c => g[c]?.[0])) return;
   const f = ctx.fmt, pct = (/** @type {number|null} */ x) => (x == null ? '–' : `${f(Math.round(x * 100))} %`);

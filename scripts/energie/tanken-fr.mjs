@@ -18,7 +18,7 @@ export async function tankenFr({ dir, now, ua, tz, seed, log }) {
   const sum = T.priceSummary(S), tage = v.tage.slice(-90), p = /** @type {Record<string, number[]>} */ ({}), prog = /** @type {any} */ ({}), treffer = /** @type {any} */ ({});
   for (const k of Object.keys(sum)) { let x = sum[k].mittel; const back = []; for (let i = v.d[k].length - 1; i >= Math.max(0, v.d[k].length - tage.length); i--) { back.push(r3(x)); x -= v.d[k][i]; } p[k] = back.reverse(); prog[k] = T.outlookPrice(v.d[k]); treffer[k] = T.hindcast(v.d[k]); }
   const by = T.byDep(S), dep = Object.fromEntries(Object.entries(by).map(([d, rows]) => [d, Object.fromEntries(T.FUELS.map((k, i) => { const q = rows.map(r => r[T.PUMP.p][i]).filter((/** @type {number} */ x) => x > 0); return [k, q.length >= 3 ? r3(q.reduce((/** @type {number} */ a, /** @type {number} */ b) => a + b, 0) / q.length) : null]; }).filter(([, x]) => x != null))]));
-  await writeFile(path.join(dir, 'lage.json'), JSON.stringify(SV.withSchema('tanken', { at: now, tz, stationen: S.length, sum, verlauf: { tage, p }, prog, treffer, dep })));
+  await writeFile(path.join(dir, 'lage.json'), JSON.stringify(SV.withSchema('tanken', { at: now, tz, stationen: S.length, sum, verlauf: { tage, p }, prog, treffer, dep, namen: Object.fromEntries(S.filter(s => s.dep && s.dn).map(s => [s.dep, s.dn])) })));
   for (const [d, o] of Object.entries(by)) await writeFile(path.join(dir, 'orte', `${d}.json`), JSON.stringify(SV.withSchema('tanken', { at: now, o })));
   log(`Tanken: ${S.length} Tankstellen, Diesel ${sum.gazole?.mittel} €, in 7 Tagen ${prog.gazole?.[6] >= 0 ? '+' : ''}${((prog.gazole?.[6] || 0) * 100).toFixed(1)} Cent`);
 }

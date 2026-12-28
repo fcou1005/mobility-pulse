@@ -102,6 +102,14 @@ Die Vorlagen aus L1 und L3 reichen das Secret schon durch. Das Secret selbst leg
 Prüfung: bei der nächsten Verspätung ab 5 Min. kommt die Meldung bis 45 Min. vor der Abfahrt. Nach Änderungen an den gemerkten
 Verbindungen den Wert neu kopieren und das Secret ersetzen. Rückweg: Secret löschen.
 
+## L7 Neuer Workflow „Energie“ (erledigt am 28.12.2026)
+
+`.github/workflows/energie.yml` aus `scripts/energie-workflow.yml` anlegen, erste Zeile ersetzen durch „Nur über die GitHub-Weboberfläche
+unter fcou1005 ändern …“, committen, dann Actions → Energie → Run workflow.
+
+Prüfung: `node scripts/laptop-check.mjs`; `energie-de/stand.json` und `energie-fr/stand.json` sind höchstens 45 Minuten alt. Rückweg:
+Workflow in Actions deaktivieren; nach 3 Stunden holt der Sammler die Ladestationen wieder selbst.
+
 ## Schluss
 
 `node scripts/laptop-check.mjs` meldet „nichts offen“. Felix sagen, was erledigt ist und was nicht.
