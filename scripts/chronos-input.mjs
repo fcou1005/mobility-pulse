@@ -11,7 +11,7 @@ const list = async (d, n) => (existsSync(d) ? (await readdir(d)).filter(f => /^\
 const docs = []; for (const f of await list(path.join(dir, 'events'), CHRONOS.contextDays + CHRONOS.backDays)) docs.push(JSON.parse(await readFile(f, 'utf8')));
 const weather = []; for (const f of await list(path.join(dir, 'weather'), CHRONOS.contextDays + CHRONOS.backDays + 3)) weather.push(JSON.parse(await readFile(f, 'utf8')));
 const cf = path.join(dir, 'calendar.json'), calendar = existsSync(cf) ? JSON.parse(await readFile(cf, 'utf8')) : null;
-const b = chronosBundle({ docs, calendar, weather, now: process.env.NOW ? Date.parse(process.env.NOW) : Date.now() });
+const b = chronosBundle({ fest: true, docs, calendar, weather, now: process.env.NOW ? Date.parse(process.env.NOW) : Date.now() });
 const inp = b?.runs?.[0];
 if (!inp?.groups?.length) { console.error('keine Gruppen – Datenstand leer?'); process.exit(1); }
 await writeFile(out, JSON.stringify(b));

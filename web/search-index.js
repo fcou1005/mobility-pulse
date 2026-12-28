@@ -11,7 +11,7 @@ export const SECTIONS = Object.freeze(/** @type {Record<string, string[]>} */ ({
   staedte: ['html.cityAndAreaComparison', 'rep.availabilityPerCity', 'rep.historyIn', 'rep.cityRanking', 'rep.wrTitle', 'rep.ptTitle', 'rep.densityVersusUsage'],
   usage: ['html.dailyProfile', 'html.idleTimes', 'html.operatorsComparedForDay', 'html.revenueMetrics', 'html.demandAreas', 'html.stationsAvailabilityRate', 'flows.presumedTripRoutes'],
   ops: ['html.planMap', 'html.runs2', 'col.title', 'html.deploySpots', 'ops.shiftTitle', 'ops.weekShiftTitle', 'ops.driverLinkTitle', 'ops.sollTitle', 'ops.chkTitle', 'ops.akkuTitle', 'html.presumedDeploySpotsOf2', 'ops.method'],
-  prognose: ['fv.chartAhead', 'fv.weekTitle', 'fv.gradeTitle', 'fv.gapsTitle', 'fv.scTitleOp', 'fv.evMainTitle', 'fv.accTitle', 'fv.decTitle', 'fv.liveTitle', 'fv.curveTitle', 'fv.learnedTitle', 'fv.partsTitle', 'fv.raceTitle', 'fv.learnTitle', 'fv.smallTitle'],
+  prognose: ['fv.chartAhead', 'fv.weekTitle', 'fv.gradeTitle', 'fv.gapsTitle', 'fv.scTitleOp', 'fv.evMainTitle', 'fv.accTitle', 'fv.decTitle', 'fv.liveTitle', 'fv.curveTitle', 'fv.whereTitle', 'fv.learnedTitle', 'fv.partsTitle', 'fv.raceTitle', 'fv.learnTitle', 'fv.smallTitle'],
   'prognose-spots': ['fv.spotsTitle'],
   'prognose-basis': ['fv.checksTitle', 'fv.inTitle', 'fv.provTitle', 'fv.modelTitle', 'fv.cTitle', 'fv.envTitle', 'fv.evTitle', 'fv.pmTitle', 'fv.pmCalc', 'fv.opsTitle', 'fv.dlTitle', 'fv.assumeTitle', 'fv.paramTitle', 'fv.notTitle', 'fv.rawTitle'],
   spots: ['spots.title', 'spots.ovTitle'],

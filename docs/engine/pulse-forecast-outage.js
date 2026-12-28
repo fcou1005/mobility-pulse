@@ -144,3 +144,34 @@ export function dataGaps(days, { today, gate = 50, present = null } = /** @type 
   });
   return out.sort((a, b) => b.vh - a.vh).slice(0, GAPS.max).sort((a, b) => a.day.localeCompare(b.day) || b.vh - a.vh);
 }
+
+// Messlöcher (28.12.2026): Stunden, in denen ein Anbieter bundesweit fast keine Fahrtbeginne zählt, die Stunden davor und danach aber schon – Pause des
+// Sammlers oder viele Feeds zugleich ohne Antwort (15.12. 13–14 Uhr: 1.446 statt rund 17.000, 25.12. 18 Uhr: 272 statt 2.600). Die Stunde gilt dem Lauf
+// nach als beobachtet, das Modell lernte daraus „hier fährt niemand“ und bekam sie als Fehler angerechnet. Bezug ist der übliche Anteil der Stunde an
+// ihren Nachbarn (Median der anderen Tage gleicher Tagart, mindestens HOLE.minDays), darum zählen Morgensprung und ruhige Tage nicht als Loch.
+// Rückblick 25.11.–22.12.2026: 30 von 28 × 24 Stunden; an den betroffenen Tagen 3 bis 10 Punkte weniger Abweichung (15.12.: 23,1 → 12,5 %).
+// Wie Ausfallstunden: lernen und zählen in der Selbstprüfung nicht mit; das Ist im Verlauf bleibt.
+export const HOLE = Object.freeze({ factor: 0.55, min: 80, minDays: 5, minNeighbor: 5 });
+/**
+ * Messlöcher der Tage: { masks: { Tag: { Gruppe: Bitmaske } }, list: [[Tag, Stunde, Anbieter, gezählt, erwartet]] }.
+ * @param {any[]} docs events/<Tag>.json
+ */
+export function holeMasks(docs, o = HOLE) {
+  const by = /** @type {Record<string, Record<string, number[]>>} */ ({}), masks = /** @type {Record<string, Record<string, number>>} */ ({}), list = /** @type {any[][]} */ ([]);
+  const days = (docs || []).filter(d => d?.day && d?.groups);
+  for (const d of days) for (const [k, g] of Object.entries(d.groups)) { const s = /** @type {any} */ (g)?.startP ?? /** @type {any} */ (g)?.start; if (!Array.isArray(s)) continue; const op = k.split('|')[1], a = ((by[op] ||= {})[d.day] ||= new Array(24).fill(0)); for (let h = 0; h < 24; h++) a[h] += s[h] || 0; }
+  const bad = /** @type {Record<string, Record<string, number>>} */ ({});
+  for (const [op, D] of Object.entries(by)) for (const [day, s] of Object.entries(D)) {
+    const we = isWeekend(day), ref = Object.entries(D).filter(([d]) => d !== day && isWeekend(d) === we).map(x => x[1]);
+    for (let h = 0; h < 24; h++) {
+      const nb = [h - 1, h + 1].filter(x => x >= 0 && x < 24), mean = (/** @type {number[]} */ a) => nb.reduce((t, x) => t + a[x], 0) / nb.length;
+      const r = ref.filter(a => mean(a) > o.minNeighbor).map(a => a[h] / mean(a)); if (r.length < o.minDays) continue;
+      // der höhere Nachbar zählt mit 80 %: bei zwei Lochstunden in Folge ist der andere Nachbar selbst leer
+      const want = median(r) * Math.max(mean(s), 0.8 * Math.max(...nb.map(x => s[x])));
+      if (want < o.min || s[h] >= o.factor * want) continue;
+      (bad[day] ||= {})[op] = (bad[day][op] || 0) | (1 << h); list.push([day, h, op, Math.round(s[h]), Math.round(want)]);
+    }
+  }
+  for (const d of days) { const b = bad[d.day]; if (b) for (const k of Object.keys(d.groups)) { const m = b[k.split('|')[1]]; if (m) (masks[d.day] ||= {})[k] = m; } }
+  return { masks, list };
+}

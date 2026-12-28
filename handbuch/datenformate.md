@@ -16,7 +16,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [ops](#ops) | 1.8 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
 | [calib](#calib) | 1.0 | `calib.json` |
-| [forecast](#forecast) | 1.29 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
+| [forecast](#forecast) | 1.30 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
 | [auflagen](#auflagen) | 1.13 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
 | [markt](#markt) | 1.3 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.4 | `akku/<AGS>.json`, `akku/bewertung.json` |
@@ -368,7 +368,7 @@ Version 1.0 · Schema: [schemas/calib.schema.json](../schemas/calib.schema.json)
 
 forecast/ – Prognose. latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.
 
-Version 1.29 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
+Version 1.30 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
 
 ### forecast · latest
 
@@ -408,6 +408,7 @@ Version 1.29 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schem
 | `history` |  | array |
 | `gates` |  | object – Seit 1.2: Stand der Freigabe je Korrektur (lib/pulse-forecast-select.js CORR_GATE) |
 | `feedbackE` |  | object – Seit 1.4: Lernstand der Kombination aller Modelle (v, upto, days; all und types\[Art\] = \[Starts, Σ y², Σ x·y je Basismodell, Σ x_i·x_j oberes Dreieck\], groups\[Gruppe\] = \[Starts, Σ y², Σ x·y, Σ x² je Basismodell\], nur Gruppen ab ENS.minGroupY Starts; Halbwertszeit 7 Tage; seit 1.5 Fassung v 2: nur Zeilen, in denen alle Basismodelle echte Werte haben, dazu allR und typesR\[Art\] wie all und types aus Zeilen, in denen nur Chronos fehlt) |
+| `verlauf` |  | object – Seit 1.30 (28.12.2026): Lernkurve über Monate, je geprüftem Tag \[Modell des Plans, Wertung (Mittel aus Gruppe je Tag und Gruppe je Stunde), Wertung „wie gestern“ oder null, Zufallsgrenze oder null, Stunden mit Messloch\]; vorhandene Tage ändern sich nicht |
 | `ptScore` |  | object – Seit 1.2: gezielter Abgleich der Störungskorrektur je Ortstag und Gemeinde \[Ist, Fehler ohne, Fehler mit, Stunden\] |
 | `ptPending` |  | object – Seit 1.2: vorgemerkte Prognosen gestörter Gemeinden für den gezielten Abgleich |
 | `week` |  | object – Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage Seit 1.19: v (2 = gezählt mit korrigiertem countedFactor; ältere Ausgaben zählen nicht) und vh (Fahrzeugstunden je Tag, mit denen der Ausblick rechnete). |

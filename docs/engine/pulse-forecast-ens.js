@@ -16,7 +16,8 @@
 // ohne Unterschied. Zum Vergleich: adaptive 16,4 %, blend 16,2 %, Chronos 15,9 %, mittel 16,5 %.
 // Zur Kontrolle läuft „mittel“ mit (alle fünf gleich gewichtet, nie wählbar): schlägt die gelernte Mischung das einfache Mittel nicht, lernt sie nichts.
 // Wählbar erst ab ENS.activeFrom (Ende der Lernphase) und dann wie Chronos und blend nur mit geprüftem Vorsprung (DM-Test, siehe DM).
-export const ENS = Object.freeze({ v: 2, bases: ['profile', 'pooled', 'pooledWx', 'hybrid', 'chronos'], halfLifeDays: 7, kGroup: 10000, kType: 500, minGroupY: 300, ridge: 1e-4, activeFrom: Date.parse('2026-11-28T10:00:00+01:00') });
+// v 3 (28.12.2026): das Profil geht mit dem Faktor der Einflüsse (Wetter, Umgebung) ein. Rückblick 28.11.–22.12.2026, Kombination ohne KI: 16,8 → 16,3 %.
+export const ENS = Object.freeze({ v: 3, bases: ['profile', 'pooled', 'pooledWx', 'hybrid', 'chronos'], halfLifeDays: 7, kGroup: 10000, kType: 500, minGroupY: 300, ridge: 1e-4, activeFrom: Date.parse('2026-11-28T10:00:00+01:00') });
 /** Kandidaten der Kombination: ens (gelernt, ab activeFrom wählbar) und mittel (gleich gewichtet, nur Vergleich) */
 export const ENSEMBLE = ['ens', 'mittel', 'klassik'];
 const K = ENS.bases.length, NA = (K * (K + 1)) / 2, NF = 2 + K + NA, NG = 2 + 2 * K, FULL = (1 << K) - 1, CHR = 1 << (K - 1), REST = FULL & ~CHR;

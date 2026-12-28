@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.29",
+ "x-version": "1.30",
  "$defs": {
   "latest": {
    "type": "object",
@@ -247,6 +247,15 @@
     "feedbackE": {
      "type": "object",
      "description": "Seit 1.4: Lernstand der Kombination aller Modelle (v, upto, days; all und types[Art] = [Starts, Σ y², Σ x·y je Basismodell, Σ x_i·x_j oberes Dreieck], groups[Gruppe] = [Starts, Σ y², Σ x·y, Σ x² je Basismodell], nur Gruppen ab ENS.minGroupY Starts; Halbwertszeit 7 Tage; seit 1.5 Fassung v 2: nur Zeilen, in denen alle Basismodelle echte Werte haben, dazu allR und typesR[Art] wie all und types aus Zeilen, in denen nur Chronos fehlt)"
+    },
+    "verlauf": {
+     "type": "object",
+     "description": "Seit 1.30 (28.12.2026): Lernkurve über Monate, je geprüftem Tag [Modell des Plans, Wertung (Mittel aus Gruppe je Tag und Gruppe je Stunde), Wertung „wie gestern“ oder null, Zufallsgrenze oder null, Stunden mit Messloch]; vorhandene Tage ändern sich nicht",
+     "additionalProperties": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5
+     }
     },
     "ptScore": {
      "type": "object",

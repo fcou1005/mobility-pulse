@@ -12,6 +12,7 @@ import { mapKeys } from './mapkeys.js';
 import { fj, DEMAND_DAYS, FAM, MODEL_COLOR, MODEL_ORDER, SPOT_ROWS, TZ, accRows, allTag, blendTxt, ensTxt, dayTxt, famNow, head, loadDemand, loadFleet, loadGroups, mature, modelName, n0, n1, pc, raceOf, setFam, setLastRated, sg, sum, tile } from './forecast-data.js';
 import { renderForecastView, scopeLabel, timeTxt } from './forecast-view.js';
 import { HIT } from './tokens.js';
+import { CURVE_CSS, cityHitsHtml, longCurve } from './forecast-curve.js';
 import { chartSpec, tableButton } from './charttip.js';
 
 // ---------- Zeugnis: wie gut ist die Prognose, besser als „wie gestern“? ----------
@@ -218,8 +219,8 @@ export function envHtml(ctx, L, { title = true } = {}) {
 export function curvePanel(ctx, G, L, width) {
   const race = raceOf(G, L), cand = race.filter(r => r.m !== 'naive'), best = cand.length ? Math.min(...cand.map(r => r.sc.v)) : null, maxS = Math.max(0.01, ...race.map(r => r.sc.v));
   const raceHtml = race.length ? `<h3 class="rp-h3" style="margin:var(--s4) 0 var(--s2);font-size:.875rem">${t('fv.raceTitle')}</h3><div class="tbl fv-tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('fv.raceTitle'))}"><table><thead><tr><th>${t('fv.colModel')}</th><th class="n">${t('fv.colScore')}</th><th class="n mh">${t('fv.colGD')}</th><th class="n mh">${t('fv.colGH')}</th><th class="n mh">${t('fv.colBias')}</th><th class="n mh">${t('fv.colCover')}</th><th class="n mh">${t('fv.colDays')}</th></tr></thead><tbody>${race.map(r => `<tr><td>${ctx.esc(modelName(r.m))}${r.m === L?.active ? ` <span class="fv-chip B">${t('fv.activeTag')}</span>` : ''}${r.m !== 'naive' && r.sc.v === best ? ` <span class="fv-chip A">${t('fv.bestTag')}</span>` : ''}</td><td class="n bars"><span class="t">${pc(r.sc.v)}</span><span class="fv-bar${r.m === 'naive' ? ' n' : ''}" style="width:${Math.round(r.sc.v / maxS * 110)}px"></span></td><td class="n mh">${pc(r.gd?.v)}</td><td class="n mh">${pc(r.gh?.v)}</td><td class="n mh">${sg(r.bias?.v, 1)}</td><td class="n mh">${pc(r.cov?.v)}</td><td class="n mh">${r.sc.n}</td></tr>`).join('')}</tbody></table></div><div class="fv-sub">${t('fv.raceNote')}</div>` : '';
-  const svg = curveSvg(ctx, G, L, width), trend = curveTrend(ctx, G, L);
-  return `<div class="panel" id="fv-curve">${head(t('fv.curveTitle'), t('fv.curveSub'), allTag(ctx))}${trend ? `<p class="fv-lead" style="margin-top:var(--s2)">${trend}</p>` : ''}${svg}${raceHtml ? `<details class="fv-data fv-tech"><summary>${t('fv.raceToggle')}</summary>${raceHtml}</details>` : ''}${partsHtml(ctx, G, L)}${learnedHtml(ctx, L)}${envHtml(ctx, L)}</div>`;
+  const long = longCurve(ctx, G, width), svg = curveSvg(ctx, G, L, width), trend = curveTrend(ctx, G, L), old = `${trend ? `<p class="fv-lead" style="margin-top:var(--s2)">${trend}</p>` : ''}${svg}`;
+  return `<div class="panel" id="fv-curve">${head(t('fv.curveTitle'), t('fv.curveSub'), allTag(ctx))}<style>${CURVE_CSS}</style>${long ? `${long}${cityHitsHtml(ctx, G, L)}<details class="fv-data fv-tech"><summary>${t('fv.lcModels')}</summary>${old}</details>` : `${old}${cityHitsHtml(ctx, G, L)}`}${raceHtml ? `<details class="fv-data fv-tech"><summary>${t('fv.raceToggle')}</summary>${raceHtml}</details>` : ''}${partsHtml(ctx, G, L)}${learnedHtml(ctx, L)}${envHtml(ctx, L)}</div>`;
 }
 
 // ---------- Algorithmus herunterladen: Steckbrief (Markdown, aus den aktuellen Daten) und Quellcode der Engine ----------

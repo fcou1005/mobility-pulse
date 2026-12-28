@@ -1,5 +1,7 @@
 // @ts-check
 // Mobility Pulse — Prognose – Grundmodell, Lernen aus Fehlern, Spitzen, Langzeitgedächtnis (aus pulse-forecast.js geschnitten; pulse-forecast.js bleibt die Fassade für alle Importe).
+import { festFactor } from './pulse-forecast-fest.js';
+import { poissonMad } from './pulse-forecast-verlauf.js';
 import { dayOf } from './pulse-track.js';
 import { CTX_KEYS } from './pulse-context.js';
 import { familyOf } from './pulse-core.js';
@@ -21,7 +23,11 @@ export const FORECAST_VERSION = 1;
 // Frost, Schnee, Hitze (23.11.2026) bewusst ohne neue Fassung: ein Neuaufbau kürzte die Selbstprüfung von 17 auf 9 Tage und Chronos von 15 auf 8
 // (die Rückschau reicht nur 8 Tage) – der DM-Test (14 Tage) für chronos/blend/ens hinge dann bis Anfang Dezember. Neue Tage zählen mit den neuen Merkmalen.
 // Andere Fassung im Log → evals und Lernstand neu.
-export const EVAL_VERSION = 8;
+export const EVAL_VERSION = 9;
+/** Wertungen, die eine neue Fassung übernimmt: 9 (28.12.2026: Messlöcher, Weihnachten bis Neujahr) rechnet nur die Tage des Prüffensters neu, ältere aus
+ *  Fassung 8 bleiben – sonst fehlten dem Vorsprung-Test (DM.minDays) zwei Wochen und Chronos und die Kombinationen wären so lange gesperrt.
+ * @param {any} prev log.json */
+export const keepEvals = (prev) => (prev?.evalVersion === EVAL_VERSION || prev?.evalVersion === 8 ? { ...(prev.evals || {}) } : {});
 export const GATES = {
   minTrainDays: 2,        // weniger Tage: keine Prognose
   minEvalDays: 3,         // ausgewertete Tage, ab denen ein Modell zur Wahl steht
@@ -146,25 +152,25 @@ export const classOf = (dt) => CLS[dt] ?? 0;
  * wx(ags, day, h) → [kalt, warm, Regen] | null. Rückgabe: Spaltenfelder für schnelle Schleifen.
  */
 export function buildRows(days, wx = (..._a) => null, { hourMin = GATES.hourMinObserved, ctx = null } = {}) {
-  const keys = [], keyIx = new Map(), cols = { y: [], e: [], g: [], hr: [], cl: [], era: [], w: Array.from({ length: NW }, () => []), hasW: [], day: [] }, cc = CTX_KEYS.map(() => []);
+  const keys = [], keyIx = new Map(), cols = { y: [], e: [], g: [], hr: [], cl: [], era: [], w: Array.from({ length: NW }, () => []), hasW: [], day: [], f: [] }, cc = CTX_KEYS.map(() => []);
   days.forEach((d, di) => {
     for (const [k, g] of Object.entries(d.groups || {})) {
       if (!Array.isArray(g.start) || !Array.isArray(g.vmin)) continue;
-      const ags = k.split('|')[0], c = d.cls(ags);
+      const [ags, , ty] = k.split('|'), c = d.cls(ags);
       let gi = keyIx.get(k); if (gi == null) { gi = keys.length; keyIx.set(k, gi); keys.push(k); }
       for (let h = 0; h < 24; h++) {
         if (!(d.hourMin?.[h] >= (h === 23 ? Math.min(hourMin, GATES.lastHourMin) : hourMin))) continue;
         if (d.out?.[k] && (d.out[k] >> h) & 1) continue; // Ausfallstunde der Quelle (lib/pulse-forecast-outage.js)
         const e = (g.vmin[h] || 0) / 60; if (!(e > 0)) continue;
-        const f = wx(ags, d.day, h);
-        cols.y.push(g.start[h] || 0); cols.e.push(e); cols.g.push(gi); cols.hr.push(h); cols.cl.push(c); cols.era.push(Math.min(d.era || 0, NERA)); cols.day.push(di);
+        const f = wx(ags, d.day, h), ff = festFactor(d.day, h, c, ty); // Weihnachten bis Neujahr: Fahrzeugstunden × Faktor
+        cols.y.push(g.start[h] || 0); cols.e.push(e * ff); cols.f.push(ff); cols.g.push(gi); cols.hr.push(h); cols.cl.push(c); cols.era.push(Math.min(d.era || 0, NERA)); cols.day.push(di);
         for (let k = 0; k < NW; k++) cols.w[k].push(f ? f[k] ?? 0 : 0); cols.hasW.push(f ? 1 : 0);
         const x = ctx ? ctx(ags, d.day, h) : null; for (let k = 0; k < NCTX; k++) cc[k].push(x ? x[k] : 0);
       }
     }
   });
   return { n: cols.y.length, keys, nGroups: keys.length, nDays: days.length, y: Float64Array.from(cols.y), e: Float64Array.from(cols.e), g: Int32Array.from(cols.g), hr: Int8Array.from(cols.hr),
-    cl: Int8Array.from(cols.cl), era: Int8Array.from(cols.era), w: cols.w.map(a => Float64Array.from(a)), hasW: Int8Array.from(cols.hasW), day: Int32Array.from(cols.day), c: cc.map(a => Int8Array.from(a)) };
+    cl: Int8Array.from(cols.cl), era: Int8Array.from(cols.era), w: cols.w.map(a => Float64Array.from(a)), hasW: Int8Array.from(cols.hasW), f: Float64Array.from(cols.f), day: Int32Array.from(cols.day), c: cc.map(a => Int8Array.from(a)) };
 }
 
 // Cholesky-Löser für (H) x = b (H symmetrisch, positiv definit durch die Ridge-Diagonale)
@@ -357,15 +363,15 @@ export function learnSummary(fb, fbw = feedbackWeights(fb)) {
 /** Kennzahlen eines Tages: WAPE je Gruppe-Stunde und Gruppe-Tag, Verzerrung (Σ erwartet ÷ Σ real − 1), Abdeckung des 80-%-Bandes */
 export const SIZE_CLASSES = [['S', 20], ['M', 200], ['L', Infinity]]; // Gruppengröße nach Fahrtbeginnen des Prüftags: < 20, < 200, ab 200
 export function scoreDay(R, sel, mu, phi = 1, { split = false, mask = null, byAgs = false } = {}) {
-  let sy = 0, sabs = 0, smu = 0, inside = 0, n = 0; const gd = new Map();
+  let sy = 0, sabs = 0, smu = 0, inside = 0, n = 0, zh = 0, zd = 0; const gd = new Map();
   sel.forEach((i, j) => {
-    const y = R.y[i], m = mu[j]; sy += y; smu += m; sabs += Math.abs(y - m); n++;
+    const y = R.y[i], m = mu[j]; sy += y; smu += m; sabs += Math.abs(y - m); zh += poissonMad(m); n++;
     if (Math.abs(y - m) <= Z80 * Math.sqrt(phi * m) + 0.5) inside++;
     const t = gd.get(R.g[i]) || [0, 0, 0]; t[0] += y; t[1] += m; t[2] += Math.abs(y - m); gd.set(R.g[i], t);
   });
-  let sabsG = 0; for (const [, t] of gd) sabsG += Math.abs(t[0] - t[1]);
+  let sabsG = 0; for (const [, t] of gd) { sabsG += Math.abs(t[0] - t[1]); zd += poissonMad(t[1]); }
   const q = (x) => (x == null ? null : +x.toFixed(4));
-  const out = { n, groups: gd.size, starts: Math.round(sy), wapeGH: sy > 0 ? q(sabs / sy) : null, wapeGD: sy > 0 ? q(sabsG / sy) : null, bias: sy > 0 ? q(smu / sy - 1) : null, cover80: n ? q(inside / n) : null };
+  const out = { n, groups: gd.size, starts: Math.round(sy), wapeGH: sy > 0 ? q(sabs / sy) : null, wapeGD: sy > 0 ? q(sabsG / sy) : null, bias: sy > 0 ? q(smu / sy - 1) : null, cover80: n ? q(inside / n) : null, rand: sy > 0 ? [q(zh / sy), q(zd / sy)] : null }; // rand: Zufallsgrenze (poissonMad), so weit läge auch eine perfekte Prognose daneben
   // Schattenwertung (Audit MET-03): nur Zeilen, für die „wie gestern“ einen Vortagswert hat (mask[j] = 1) – wie der Live-Abgleich. Wirkt nicht
   // auf die Modellwahl (chooseModel liest wapeGH/wapeGD); ab 28.11. Grundlage einer fairen Selbstprüfung.
   if (mask) { let fy = 0, fa = 0, fm = 0, fn = 0; const fg = new Map();

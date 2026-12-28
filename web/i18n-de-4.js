@@ -486,7 +486,7 @@ export default {
   "fv.dlSub": "Zum Nachlesen, Weitergeben oder Nachrechnen",
   "fv.dlNote": "Der Steckbrief beschreibt Methode, Formel, Wahlregel, alle Parameter, den Lernstand und die Selbstprüfung je Tag mit den aktuellen Zahlen (Markdown in der gewählten Sprache; Plan gegen Ist für die aktuelle Auswahl). Die Engine ist reines JavaScript ohne fremde Pakete (Node ab Version 18 oder Browser) und braucht die vier Hilfsdateien im selben Ordner. Aufruf im Sammler (scripts/collect.mjs): runForecast({ docs, calendar, weather, incidents, curated, prevLog, prevSeries, now }). Alles auch im Repository: {repo}",
   "fv.curveTitle": "Lernt die Prognose dazu?",
-  "fv.curveSub": "Wertung je Tag in der Selbstprüfung: Jeder Tag wird nur mit den Tagen davor vorhergesagt und danach gemessen. Sinkt die Linie, lernt das Modell.",
+  "fv.curveSub": "Wie weit die Prognose danebenlag, seit dem ersten Tag. Sinkt die Linie, wird sie besser.",
   "fv.curveAria": "Lernkurve: Wertung je Tag und Modell",
   "fv.curveOne": "Erst ein geprüfter Tag – die Lernkurve entsteht mit jedem weiteren Tag.",
   "fv.curveTrend": "„{model}“: Wertung {a} am {d1} ({t1} Trainingstage) → {b} am {d2} ({t2} Trainingstage).",

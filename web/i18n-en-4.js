@@ -483,7 +483,7 @@ export default {
   "fv.dlSub": "To read, share or recompute",
   "fv.dlNote": "The fact sheet describes method, formula, selection rule, all parameters, the learning state and the daily self-check with current figures (Markdown in the chosen language; plan against actuals for the current selection). The engine is plain JavaScript without third-party packages (Node 18 or later, or a browser) and needs the four helper files in the same folder. Called by the collector (scripts/collect.mjs): runForecast({ docs, calendar, weather, incidents, curated, prevLog, prevSeries, now }). Everything is also in the repository: {repo}",
   "fv.curveTitle": "Is the forecast learning?",
-  "fv.curveSub": "Score per day in the self-check: each day is predicted using only the days before it and measured afterwards. If the line falls, the model is learning.",
+  "fv.curveSub": "How far off the forecast was, since the first day. If the line falls, it is getting better.",
   "fv.curveAria": "Learning curve: score per day and model",
   "fv.curveOne": "Only one checked day so far – the learning curve grows with every further day.",
   "fv.curveTrend": "“{model}”: score {a} on {d1} ({t1} training days) → {b} on {d2} ({t2} training days).",

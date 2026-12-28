@@ -154,6 +154,8 @@ def main(src, dst):
         "groups": {},
         "back": {},
     }
+    if inp.get("fest"):  # Kontext ohne Feiertagseffekt (lib/pulse-chronos.js withFest rechnet ihn zurück)
+        doc["fest"] = 1
     for run in runs:
         pre = run["tag"] + SEP
         got = {k[len(pre):]: v for k, v in res.items() if k.startswith(pre)}

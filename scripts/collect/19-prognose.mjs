@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import * as FC from '../../lib/pulse-forecast.js';
 import * as OX from '../../lib/pulse-ops-extern.js';
 import * as CX from '../../lib/pulse-context.js';
@@ -24,6 +25,13 @@ const SPORT_OK = process.env.FOOTBALL_URL !== '' && Object.hasOwn(FOOTBALL.leagu
 const WORKS_OK = process.env.WORKS !== '0' && Object.hasOwn(WORKS_LAND, LAND); // Sperrungen in Städten (lib/pulse-works-land.js, Niederlande)
 const WARN_OK = !!process.env.WARN_LAND && !!WARN_LAND.slug[/** @type {keyof typeof WARN_LAND.slug} */ (process.env.WARN_LAND)]; // Länder mit MeteoAlarm
 
+/** Tagesdateien des Trainingsarchivs, defekte übersprungen @param {string} DATA @param {(...a: any[]) => void} log */
+async function trainDocs(DATA, log) {
+  const root = path.join(DATA, 'train'), out = []; if (!existsSync(root)) return out;
+  for (const y of (await readdir(root)).filter(x => /^\d{4}$/.test(x)).sort()) for (const f of (await readdir(path.join(root, y))).filter(x => x.endsWith('.json.gz')).sort()) { try { const d = JSON.parse(gunzipSync(await readFile(path.join(root, y, f))).toString('utf8')); out.push({ day: d.day, fc: d.fc }); } catch { /* defekte Datei */ } }
+  log(`Prognose: Lernkurve aus dem Archiv nachgetragen (${out.length} Tage)`); return out;
+}
+
 export async function run(ctx) {
   const { DATA, ROOT, fetchJson, latest, log, now } = ctx;
   if (process.env.FORECAST !== '0') {
@@ -40,6 +48,9 @@ export async function run(ctx) {
         // Fahrt-Spitzen (lib/pulse-forecast-outage.js spikeMasks, 1.12.2026): Feedfehler eines Anbieters wie Ausfallstunden behandeln
         const spikes = FC.spikeMasks(docs); for (const [d, m] of Object.entries(spikes.masks)) { const o = (outages[d] ||= {}); for (const [k, b] of Object.entries(m)) o[k] = (o[k] || 0) | b; }
         if (spikes.list.length) log(`Prognose: Fahrt-Spitzen ${spikes.list.length} Gruppen-Stunden ausgenommen (${spikes.list.slice(-3).map(x => `${x[2]} ${x[0]} ${x[1]} Uhr: ${x[3]} statt ${x[4]}`).join('; ')})`);
+        // Messlöcher (lib/pulse-forecast-outage.js holeMasks, 28.12.2026): Stunden, in denen ein Anbieter bundesweit fast nichts zählt, wie Ausfallstunden
+        const holes = FC.holeMasks(docs); for (const [d, m] of Object.entries(holes.masks)) { const o = (outages[d] ||= {}); for (const [k, b] of Object.entries(m)) o[k] = (o[k] || 0) | b; }
+        if (holes.list.length) log(`Prognose: Messlöcher ${holes.list.length} Anbieter-Stunden ausgenommen (${holes.list.slice(-3).map(x => `${x[0]} ${x[1]} Uhr ${x[2]}: ${x[3]} statt ${x[4]}`).join('; ')})`);
         const weather = []; for (const f of await list(path.join(DATA, 'weather'), 37)) /* 30 zurück + bis 7 voraus (Wochenausblick) */ weather.push(JSON.parse(await readFile(f, 'utf8')));
         // S2.4: Selbstprüfung mit der damals gesicherten Vorhersage (weather-fc/), nicht mit dem beobachteten Wetter des Prüftags
         // S2.8: Strukturbrüche je Gruppe aus calib.json (letzter Stand) – Tage davor lernen für die Gruppe nicht mit
@@ -75,6 +86,7 @@ export async function run(ctx) {
         const kiOn = (await rd(path.join(ROOT, 'data', 'prognose-optionen.json')))?.ki !== false; if (!kiOn) log('Prognose: KI abgeschaltet (data/prognose-optionen.json) – ohne Chronos-2');
         let chronos = null; const tsfmUrl = kiOn ? process.env.TSFM_URL ?? `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'fcou1005/mobility-pulse'}/tsfm/chronos.json` : '';
         if (tsfmUrl) { const r = await fetchJson(tsfmUrl); if (r.ok && r.json?.version === 1 && r.json.groups) chronos = r.json; else if (r.status !== 404) log(`Chronos: ${r.error || `HTTP ${r.status}`}`); }
+        if (chronos && LAND === 'DE') chronos = CH.withFest(chronos, await rd(path.join(DATA, 'calendar.json'))); // Weihnachten bis Neujahr
         const ext = chronos ? CH.chronosLookup(chronos) : null;
         // je Fahrzeugfamilie ein eigenes Modell (FC.FAMILY_DIR): micro wie bisher in forecast/ (Lernphase unverändert), E-Roller und Carsharing
         // getrennt in forecast/moped/ und forecast/car/; eine Familie ohne Fahrzeugminuten in den Tagesdateien wird übersprungen (keine Dateien)
@@ -106,6 +118,8 @@ export async function run(ctx) {
             if (LAND !== 'DE') res.latest.env = { ...res.latest.env, na: [...FC.DE_ONLY_CTX.filter(k => !(k === 'warn' && WARN_OK) && !(k === 'sport' && SPORT_OK) && !(k === 'works' && WORKS_OK)), ...(process.env.OEPNV === '0' ? ['ptOut', 'ptRisk'] : [])] };
             // Fahrt-Spitzen der Familie (Format 1.16): Zahl, Fahrtbeginne, die letzten 12 als [Tag, Ortsstunde, Gruppe, gezählt, üblich] für Grundlagen & Kontrolle
             { const fl = spikes.list.filter(x => fdocs.some(d => d.groups?.[x[2]])); res.latest.spikes = { groupHours: fl.length, starts: fl.reduce((a, x) => a + x[3], 0), list: fl.slice(-12) }; }
+            // Lernkurve über Monate (lib/pulse-forecast-verlauf.js): beim ersten Mal aus dem Trainingsarchiv, danach je geprüftem Tag eine Zeile
+            { const old = (await rd(fG))?.verlauf ?? (fam === 'micro' ? FC.verlaufFromTrain(await trainDocs(DATA, log)) : null); res.log.verlauf = FC.verlaufUpdate(old, res.log.evals, res.series?.plans, holes.list); }
             if (pauses) { res.latest.pauses = pauses; res.latest.dataGaps = withoutPauses(res.latest.dataGaps, pauses); } // Pausen grau, Lieferlücken ohne Pausenstunden
             if (chronos) CH.chronosSeries(res.series, chronos); // Linie „Chronos-2“ im Verlauf (Feld c)
             if (chronos) res.latest.external = { chronos: { model: chronos.model, package: chronos.package ?? null, at: chronos.at, ranAt: chronos.ranAt ?? null, runSec: chronos.runSec ?? null, from: chronos.from, hours: chronos.hours, groups: Object.keys(chronos.groups).length, minStarts: CH.CHRONOS.minStarts } };

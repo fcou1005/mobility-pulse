@@ -5,7 +5,7 @@ import { seedFrom } from './pulse-forecast-seed.js';
 import * as WA from './pulse-forecast-week.js';
 import * as OUT from './pulse-forecast-outage.js';
 import { CTX_KEYS, ctxLookup } from './pulse-context.js';
-import { BLEND, CONFORMAL, EVAL_VERSION, FEEDBACK, FORECAST_VERSION, GATES, MEMORY, MODELS, NCTX, NOWCAST, PEAK, PTADJ, QBAND_MODELS, SHADOW_ONLY, Z80, bandIx, bandOf80, bandOfQ, buildRows, compactFeedback, compactMemory, conformalUpdate, emptyConformal, emptyFeedback, emptyMemory, envOf, feedbackWeights, fitPooled, learnSummary, memoryAddDays, memoryMerge, memoryPrior, withWxPrior, memoryResize, memorySummary, peakScore, pinball, quantileBands, scoreDay, sum } from './pulse-forecast-model.js';
+import { BLEND, CONFORMAL, EVAL_VERSION, FEEDBACK, FORECAST_VERSION, GATES, MEMORY, MODELS, NCTX, NOWCAST, PEAK, PTADJ, QBAND_MODELS, SHADOW_ONLY, Z80, bandIx, bandOf80, bandOfQ, buildRows, compactFeedback, compactMemory, conformalUpdate, emptyConformal, emptyFeedback, keepEvals, emptyMemory, envOf, feedbackWeights, fitPooled, learnSummary, memoryAddDays, memoryMerge, memoryPrior, withWxPrior, memoryResize, memorySummary, peakScore, pinball, quantileBands, scoreDay, sum } from './pulse-forecast-model.js';
 import { ENSEMBLE, compactEns, emptyEns, ensSummary, klassikLevel, loadEns } from './pulse-forecast-ens.js';
 import { BIAS, DECIDE, DM, MIN_VOLUME, agsFactors, aiFreeChoice, chronosEnvChoice, profileEnvChoice, evalsForChoice, assignEras, biasFactorOf, buildFuture, chooseModel, dayFromDoc, evaluateDays, localToUtcMs, nowcastApply, nowcastRatios, nowcastWindow, portableModel, ptApply, ptFactors, ptScoreAdd, corrGate, CORR_GATE, ptUnits, nowcastUnits, predictAll, predictLag, predictNaive, shiftDay, typeFactors, volumeOf, wxLookup } from './pulse-forecast-select.js';
 import { ZONE } from './pulse-zone.js';
@@ -211,7 +211,7 @@ export function runForecast({ docs, present = null, calendar = null, weather = [
   const prev = prevLog?.version === FORECAST_VERSION ? prevLog : null;
   // andere Fassung der Selbstprüfung (EVAL_VERSION): Auswertungen und Lernstand neu aufbauen; ausgegebene Prognosen, Live-Abgleich und Verlauf bleiben
   const evalSame = prev?.evalVersion === EVAL_VERSION;
-  const log = { version: FORECAST_VERSION, evalVersion: EVAL_VERSION, evals: evalSame ? { ...(prev?.evals || {}) } : {}, issued: { ...(prev?.issued || {}) }, live: { ...(prev?.live || {}) }, liveDropped: prev?.liveDropped || 0, history: [...(prev?.history || [])], activeSince: prev?.activeSince ?? null,
+  const log = { version: FORECAST_VERSION, evalVersion: EVAL_VERSION, evals: keepEvals(prev), issued: { ...(prev?.issued || {}) }, live: { ...(prev?.live || {}) }, liveDropped: prev?.liveDropped || 0, history: [...(prev?.history || [])], activeSince: prev?.activeSince ?? null,
     ptPending: { ...(prev?.ptPending || {}) }, ptScore: { ...(prev?.ptScore || {}) }, einPending: { ...(prev?.einPending || {}) }, einScore: { ...(prev?.einScore || {}) }, gates: { ...(prev?.gates || {}) }, week: { ...(prev?.week || {}) } };
   const ctx = ctxLookup(incidents, curated, { ptRisk }), R = buildRows(days, wx, { ctx });
   const trainDays = new Set(Array.from(R.day)).size;
@@ -472,7 +472,7 @@ export function runForecast({ docs, present = null, calendar = null, weather = [
       if (!out.week.DE.every(Number.isFinite)) throw new Error('Wochenausblick ohne Zahlen');
       // Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js): Morgenstand je Tag festhalten, gegen vollständige Tage prüfen
       // Fahrzeugstunden, mit denen der Ausblick rechnet (je volle Stunde), und die beobachteten: Tage mit Datenausfall zählen nicht (WEEK_ACC.fleetTol)
-      const vhW = new Array(WEEK.days).fill(0), keySet = new Set(R.keys); selW.forEach(i => { vhW[Math.floor(FW.fh[i] / 24)] += FW.e[i]; });
+      const vhW = new Array(WEEK.days).fill(0), keySet = new Set(R.keys); selW.forEach(i => { vhW[Math.floor(FW.fh[i] / 24)] += FW.e[i] / FW.f[i]; }); // Fahrzeugstunden ohne Feiertagsfaktor
       const vhOf = (/** @type {any} */ doc) => { let v = 0; const okH = Array.from({ length: 24 }, (_, h) => doc.hourMin?.[h] >= GATES.hourMinObserved), nH = okH.filter(Boolean).length; for (const [k, g] of Object.entries(doc.groups || {})) { if (!keySet.has(k) || !Array.isArray(g?.vmin)) continue; for (let h = 0; h < 24; h++) if (okH[h]) v += (g.vmin[h] || 0) / 60; } return nH ? v * 24 / nH : 0; }; // auf 24 Stunden hochgerechnet
       log.week = WA.weekRecord(prev?.week, out.week, today, hourOf(now), vhW.map(x => Math.round(x))); const dayAt = new Map(days.map(d => [d.day, d]));
       out.week.acc = WA.weekAccuracy(log.week, (d) => { const doc = dayAt.get(d); return doc?.complete ? WA.dayTotals(actualOfDay(doc), vhOf(doc)) : null; }, today);
