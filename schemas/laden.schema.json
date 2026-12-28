@@ -2,8 +2,8 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/laden.schema.json",
  "title": "Ladepunkte – Belegung je Gemeinde (22.12.2026)",
- "description": "laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).",
- "x-version": "1.2",
+ "description": "laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt). Seit 1.3 (28.12.2026) auch Frankreich (Gemeindeschlüssel INSEE, 5 Stellen; Base nationale IRVE, Licence Ouverte 2.0) und aus einem eigenen Sammler (scripts/energie.mjs, Branches energie-de und energie-fr).",
+ "x-version": "1.3",
  "$defs": {
   "lage": {
    "type": "object",
@@ -110,7 +110,7 @@
     "g": {
      "type": "object",
      "propertyNames": {
-      "pattern": "^\\d{8}$"
+      "pattern": "^(\\d{8}|\\d{5}|2[AB]\\d{3})$"
      },
      "additionalProperties": {
       "type": "object",
@@ -137,7 +137,7 @@
     "prog": {
      "type": "object",
      "propertyNames": {
-      "pattern": "^\\d{8}$"
+      "pattern": "^(DE|\\d{8}|\\d{5}|2[AB]\\d{3})$"
      },
      "additionalProperties": {
       "type": "object",
@@ -189,6 +189,31 @@
       "type": "array",
       "minItems": 7,
       "maxItems": 7
+     }
+    },
+    "woche": {
+     "type": "object",
+     "description": "Seit 1.3: typische Belegungsquote des Landes je Klasse und Wochenstunde (0 = Montag 0 Uhr)",
+     "additionalProperties": {
+      "type": "array",
+      "minItems": 168,
+      "maxItems": 168,
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      }
+     }
+    },
+    "niveau": {
+     "type": "object",
+     "description": "Seit 1.3: Abstand der Gemeinde zum Landesmittel je Klasse, geschrumpft (nur Gemeinden mit eigenem Profil)",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
      }
     }
    }
@@ -259,6 +284,264 @@
       "type": "array",
       "minItems": 3,
       "maxItems": 3
+     }
+    }
+   }
+  },
+  "schnell": {
+   "type": "object",
+   "description": "Seit 1.3: laden/schnell.json, alle Schnelllade-Standorte (DC und HPC) aus Register und Echtzeit für Strecken und Fahrtplanung",
+   "required": [
+    "schemaVersion",
+    "at",
+    "op",
+    "o"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt des Stands (ms)"
+    },
+    "stand": {
+     "type": "string",
+     "description": "Stand des Registers (JJJJ-MM-TT)"
+    },
+    "op": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "o": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12
+     },
+     "description": "[Breite, Länge, Adresse, Index in op, Gemeinde, HPC, DC, kW, gemeldet, belegt, Niveau gegenüber dem Land, Anteil der Stunden 7–21 Uhr mit allen Ladepunkten belegt (null unter 24 Stunden)]"
+    }
+   }
+  },
+  "strecken": {
+   "type": "object",
+   "description": "Seit 1.3: laden/strecken.json, Autobahn-Strecken mit Schnelllade-Standorten ab 150 kW bis 2,5 km neben der Strecke",
+   "required": [
+    "schemaVersion",
+    "at",
+    "r"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt des Stands (ms)"
+    },
+    "stand": {
+     "type": "string",
+     "description": "Stand des Registers (JJJJ-MM-TT)"
+    },
+    "r": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "von",
+       "nach",
+       "km",
+       "min",
+       "orte",
+       "punkte",
+       "luecke",
+       "abschnitte",
+       "linie"
+      ],
+      "properties": {
+       "id": {
+        "type": "string"
+       },
+       "von": {
+        "type": "string"
+       },
+       "nach": {
+        "type": "string"
+       },
+       "km": {
+        "type": "number"
+       },
+       "min": {
+        "type": "number"
+       },
+       "bab": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "orte": {
+        "type": "integer"
+       },
+       "punkte": {
+        "type": "integer"
+       },
+       "luecke": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "größte Lücke zwischen Standorten mit mindestens 4 HPC-Ladepunkten [von km, bis km]"
+       },
+       "abschnitte": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "minItems": 7,
+         "maxItems": 7
+        },
+        "description": "[von km, bis km, Standorte, HPC, gemeldet, belegt, Niveau]"
+       },
+       "linie": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "description": "[Breite, Länge, …], auf 150 m vereinfacht"
+       }
+      }
+     }
+    }
+   }
+  },
+  "ausbau": {
+   "type": "object",
+   "description": "Seit 1.3: laden/ausbau.json, Bestand aus dem Register und fehlende Ladepunkte je Gemeinde (lib/pulse-laden-plan.js needs)",
+   "required": [
+    "schemaVersion",
+    "at",
+    "g",
+    "median",
+    "groessen",
+    "ziel",
+    "bestand"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt des Stands (ms)"
+    },
+    "stand": {
+     "type": "string",
+     "description": "Stand des Registers (JJJJ-MM-TT)"
+    },
+    "quelle": {
+     "type": "string"
+    },
+    "bestand": {
+     "type": "array",
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "median": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "description": "Ladepunkte je 10.000 Einwohner [AC, DC, HPC] je Einwohner-Klasse"
+    },
+    "groessen": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     }
+    },
+    "ziel": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "Belegung in der Spitzenstunde, ab der eine Klasse als knapp gilt"
+    },
+    "zubau": {
+     "type": "object",
+     "description": "Inbetriebnahmen je Monat (24 Monate, die letzten zwei fehlen), letzte und vorletzte 12 Monate, Bestand in 12 Monaten beim selben Tempo"
+    },
+    "g": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12
+     },
+     "description": "[Gemeinde, Name, Einwohner, AC, DC, HPC, Spitze AC, Spitze DC, Spitze HPC, fehlt AC, fehlt DC, fehlt HPC]"
+    }
+   }
+  },
+  "verlauf": {
+   "type": "object",
+   "description": "Seit 1.3: laden/verlauf.json, Belegung des Landes je Stunde in Promille, höchstens 60 Tage",
+   "required": [
+    "schemaVersion",
+    "at",
+    "ab",
+    "ac",
+    "dc",
+    "hpc"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt des Stands (ms)"
+    },
+    "ab": {
+     "type": "integer",
+     "description": "Stunde (ms ÷ 3.600.000) des ersten Werts"
+    },
+    "ac": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "dc": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    },
+    "hpc": {
+     "type": "array",
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
      }
     }
    }

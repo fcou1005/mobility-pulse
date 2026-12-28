@@ -1,0 +1,144 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/fcou1005/mobility-pulse/schemas/tanken.schema.json",
+ "title": "Tankstellen in Frankreich (28.12.2026)",
+ "description": "tanken/ im Branch energie-fr: Kraftstoffpreise aller Tankstellen in Frankreich (data.economie.gouv.fr, Prix des carburants – flux instantané v2, Licence Ouverte 2.0), alle 30 Minuten (scripts/energie/tanken-fr.mjs), und Preisprognose für 14 Tage (lib/pulse-tanken.js). Sorten: gazole, e10, sp98, sp95, e85, gplc.",
+ "x-version": "1.0",
+ "$defs": {
+  "lage": {
+   "type": "object",
+   "required": [
+    "schemaVersion",
+    "at",
+    "sum",
+    "verlauf",
+    "prog"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt des Stands (ms)"
+    },
+    "tz": {
+     "type": "string"
+    },
+    "stationen": {
+     "type": "integer"
+    },
+    "sum": {
+     "type": "object",
+     "description": "je Sorte Stationen, Mittel, 10 % günstigste und teuerste, Stationen ohne Kraftstoff",
+     "additionalProperties": {
+      "type": "object",
+      "required": [
+       "n",
+       "mittel"
+      ],
+      "properties": {
+       "n": {
+        "type": "integer"
+       },
+       "mittel": {
+        "type": "number"
+       },
+       "p10": {
+        "type": "number"
+       },
+       "p90": {
+        "type": "number"
+       },
+       "leer": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    "verlauf": {
+     "type": "object",
+     "required": [
+      "tage",
+      "p"
+     ],
+     "properties": {
+      "tage": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "p": {
+       "type": "object",
+       "description": "Mittelpreis je Sorte und Tag (€), aus den Tagesveränderungen derselben Tankstellen zurückgerechnet",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        }
+       }
+      }
+     }
+    },
+    "prog": {
+     "type": "object",
+     "description": "erwartete Änderung des Mittelpreises (€) nach 1 bis 14 Tagen",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 14,
+      "maxItems": 14
+     }
+    },
+    "treffer": {
+     "type": "object",
+     "description": "Rückblick der letzten 180 Tage je Sorte und Horizont: n, mae, naiv („Preis bleibt“), p80 (€)"
+    },
+    "dep": {
+     "type": "object",
+     "description": "Mittelpreis je Département und Sorte",
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "orte": {
+   "type": "object",
+   "description": "tanken/orte/<Département>.json",
+   "required": [
+    "schemaVersion",
+    "at",
+    "o"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt des Stands (ms)"
+    },
+    "o": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7
+     },
+     "description": "[Breite, Länge, Adresse, Ort, Autobahn 0/1, [Preis je Sorte; 0 = führt sie nicht, −1 = leer], Zeit der letzten Preismeldung in Minuten seit 1970]"
+    }
+   }
+  }
+ }
+}

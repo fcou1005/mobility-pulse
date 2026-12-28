@@ -3,7 +3,7 @@
 //   Stamm  (Ladepunkt → Gemeinde, Klasse): Standorte der Echtzeit-Quellen mit offener Lizenz; solange er aufgebaut wird, je Lauf BUILD_MS
 //          nur dafür (ohne Lage), danach einmal am Tag nur geänderte (modified_since, STAMM_BUDGET_MS). Privat: laden/stamm.json.gz.
 //   Lage   je Stunde: ein Abruf aller Status (DATEX II, rund 5 MB gepackt; 15 s); frei = Bestand − belegt − gestört − unbekannt.
-//   Profil je Gemeinde, Klasse, Wochenstunde (laden/profil.json.gz) und Prognose der nächsten 12 Stunden (lib/pulse-laden-orte.js).
+//   Profil, Prognose und alle Dateien: scripts/energie/laden-stand.mjs.
 // Seit 28.12.2026 kennt der Stamm auch die Standorte (v 3); ein fertiger v2-Stamm liefert weiter die Lage, während die Standorte dazukommen.
 // Veröffentlicht: laden/lage.json, laden/orte/<Land>.json, laden/gemeinden.json (Datenvertrag „laden“, schemas/laden.schema.json). LADEN_URL='' schaltet die Phase ab (Tests).
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -12,14 +12,22 @@ import path from 'node:path';
 import { gzipSync, gunzipSync } from 'node:zlib';
 import * as LD from '../../lib/pulse-laden.js';
 import * as LO from '../../lib/pulse-laden-orte.js';
-import * as SV from '../../lib/pulse-schema.js';
+import { publishLaden } from '../energie/laden-stand.mjs';
 import { LAND, ZONE } from '../../lib/pulse-zone.js';
 
-const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), PAGE_PAUSE_MS = +(process.env.LADEN_PAGE_PAUSE_MS ?? process.env.LADEN_PAUSE_MS ?? 12000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, EVERY_BUILD_MS = 15 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
+const ENERGIE_STAND = 'https://raw.githubusercontent.com/fcou1005/mobility-pulse/energie-de/stand.json';
+const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), PAGE_PAUSE_MS = +(process.env.LADEN_PAGE_PAUSE_MS ?? process.env.LADEN_PAUSE_MS ?? 12000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = (process.env.ENERGIE ? 25 : 55) * 60e3, EVERY_BUILD_MS = 15 * 60e3, REFRESH_MS = 24 * 3600e3;
 
-export async function run(ctx) {
+/** hat der eigene Sammler in den letzten 3 Stunden veröffentlicht? */
+async function energieFresh(/** @type {number} */ now, /** @type {string} */ UA) {
+  try { const r = await fetch(ENERGIE_STAND, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(15000) }); return r.ok && now - (+(await r.json()).at || 0) < 3 * 3600e3; } catch { return false; }
+}
+/** @param {any} ctx @param {{ gem?: any, routen?: any[] }} [plan] Einwohner und Strecken für die Planung (nur scripts/energie.mjs) */
+export async function run(ctx, plan = {}) {
   const { DATA, now, log, UA } = ctx, base = process.env.LADEN_URL ?? LD.LADEN.base;
   if (!base || LAND !== 'DE') return;
+  // Seit 28.12.2026 übernimmt der eigene Sammler (Branch energie-de, scripts/energie.mjs); solange der läuft, fragt dieser Lauf nichts ab
+  if (!process.env.ENERGIE && process.env.LADEN_URL == null && await energieFresh(now, UA)) return;
   const dir = path.join(DATA, 'laden'), stFile = path.join(dir, 'stamm.json.gz'), prFile = path.join(dir, 'profil.json.gz'), outFile = path.join(dir, 'lage.json');
   let prev = null; try { prev = existsSync(outFile) ? JSON.parse(await readFile(outFile, 'utf8')) : null; } catch { prev = null; }
   // höchstens ein Versuch je Stunde, auch wenn der letzte nichts veröffentlicht hat (laden/versuch.json)
@@ -91,35 +99,6 @@ export async function run(ctx) {
     const json = await get(`${LD.LADEN.export}?source_uids=${encodeURIComponent(sources.map(s => s.uid).join(','))}&limit=1000000`, 120000);
     const entries = json ? LD.statusEntries(json) : null;
     if (!entries) { log(`Laden: Lage nicht erreichbar (${lastErr || 'unerwartete Antwort'})`); return; }
-    const { g: T, matched, total } = LD.tally(st, entries), known = Object.keys(st.evse).length;
-    if (matched < LD.LADEN.minMatch * known) { log(`Laden: Lage unvollständig, nicht veröffentlicht (${matched} von ${known} Ladepunkten im Export zugeordnet)`); return; }
-    let pr = null; try { pr = existsSync(prFile) ? JSON.parse(gunzipSync(await readFile(prFile)).toString('utf8')) : null; } catch { pr = null; }
-    // Profil nur für die Gemeinden mit den meisten Ladepunkten (Dateigröße), dazu alle, die schon eins haben
-    const size = Object.entries(T).map(([a, g]) => /** @type {[string, number]} */ ([a, Object.values(g).reduce((x, r) => x + r[0], 0)]));
-    const big = new Set(size.sort((a, b) => b[1] - a[1]).slice(0, PROG_TOP).map(([a]) => a));
-    for (const a of Object.keys(pr?.g || {})) big.add(a);
-    big.delete('DE'); const held = pr?.check, SUM = LD.summary(T); pr = LO.seedNational(pr); // deutscher Verlauf läuft als „Gemeinde“ DE mit
-    pr = { ...LD.updateProfile(pr, { ...Object.fromEntries(Object.entries(T).filter(([a]) => big.has(a))), DE: /** @type {any} */ (SUM) }, now, ZONE), check: held };
-    /** @type {Record<string, Record<string, Array<number|null>>>} */
-    const prog = {};
-    for (const a of ['DE', ...big]) for (const cls of LD.LADEN.classes) {
-      const cur = LD.rate(a === 'DE' ? SUM[cls] : T[a]?.[cls]); if (cur == null) continue;
-      const F = LO.outlook(pr, a, cls, now, ZONE, cur, a === 'DE' ? LO.ORTE.hours : PROG_H); if (F.some(f => f != null)) (prog[a] ||= {})[cls] = F;
-    }
-    // LD-3 (24.12.2026): Vorhersagen für +1 und +6 Std. merken und erreichte Stunden vergleichen (nur die größten Gemeinden)
-    const top = new Set(size.slice(0, LD.CHECK.top).map(([a]) => a));
-    const check = LD.checkForecast(pr.check, T, Object.fromEntries(Object.entries(prog).filter(([a]) => top.has(a))), now);
-    pr.check = check; await writeFile(prFile, gzipSync(JSON.stringify(pr)));
-    const treffer = LD.checkScore(check);
-    let weeks = 0; for (const g of Object.values(pr.g || {})) for (const arr of Object.values(/** @type {any} */ (g))) for (const c of arr) if (c && c[1] > weeks) weeks = c[1];
-    const out = /** @type {any} */ (SV.withSchema('laden', { at: now, tz: ZONE, quellen: sources.map(s => ({ uid: s.uid, name: s.name, lizenz: s.license, von: s.by })),
-      stamm: { ladepunkte: Object.keys(st.evse).length, quellenFertig: done, quellen: sources.length }, sum: SUM, g: T, prog, profilWochen: weeks, ...(Object.keys(treffer).length ? { treffer } : {}) }));
-    // Standorte je Bundesland mit Stand jetzt; Namen und Lage der Gemeinden nur, wenn sich der Stamm geändert hat
-    const byLand = LO.sitesByLand(st, entries); if (Object.keys(byLand).length) out.betreiber = LO.operatorsAll(byLand);
-    await writeFile(outFile, JSON.stringify(out));
-    const oDir = path.join(dir, 'orte'), sites = Object.values(byLand).reduce((n, x) => n + x.o.length, 0); await mkdir(oDir, { recursive: true });
-    for (const [land, x] of Object.entries(byLand)) await writeFile(path.join(oDir, `${land}.json`), JSON.stringify(SV.withSchema('laden', { at: now, fertig: !partial, op: x.op, o: x.o })));
-    const pFile = path.join(dir, 'gemeinden.json'); if (sites && (changed || !existsSync(pFile))) await writeFile(pFile, JSON.stringify(SV.withSchema('laden', { at: now, g: LO.places(st) })));
-    log(`Laden: ${out.stamm.ladepunkte} Ladepunkte im Stamm (${done}/${sources.length} Quellen fertig), ${matched} zugeordnet (${total} Einträge), ${Object.keys(prog).length} Gemeinden mit Prognose, ${sites} Standorte${partial ? ' (Aufbau läuft)' : ''}, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    await publishLaden({ dir, st, entries, sources, partial, done, changed, now, tz: ZONE, log, ...plan });
   } catch (e) { log('Laden: Fehler', /** @type {Error} */ (e).message); }
 }

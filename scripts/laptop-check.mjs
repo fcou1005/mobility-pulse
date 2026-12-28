@@ -16,7 +16,7 @@ export const firstDiff = (/** @type {string} */ a, /** @type {string} */ b) => {
 
 const STEPS = [
   ['L1', 'collect.yml', 'collect'], ['L1', 'waechter.yml', 'waechter'], ['L1', 'chronos.yml', 'chronos'],
-  ['L2', 'geo.yml', 'geo'], ['L3', 'oepnv-live.yml', 'oepnv-live'],
+  ['L2', 'geo.yml', 'geo'], ['L3', 'oepnv-live.yml', 'oepnv-live'], ['L7', 'energie.yml', 'energie'],
 ];
 
 async function main() {

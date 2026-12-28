@@ -17,14 +17,17 @@ const empty = () => new Array(168).fill(null);
 // Ausblick: Verlauf + Niveau + abklingende Abweichung
 { const de = empty().map((_, i) => [i % 24 >= 12 ? 0.4 : 0.2, 3]), city = de.map(x => [x[0] + 0.1, 1]), p = { g: { DE: { ac: de }, '08111000': { ac: city } } };
   const o = LO.offsetOf(p, '08111000', 'ac'); assert(near(o, 0.1 * 168 / 174) && LO.offsetOf(p, '01001000', 'ac') === null, `Niveau der Stadt ${o?.toFixed(3)}`);
-  const f = LO.outlook(p, '08111000', 'ac', mo, TZ, 0.2 + o, 6); assert(f.length === 6 && near(f[0], 0.2 + o) && near(f[1], 0.4 + o) && near(f[5], 0.4 + o), `folgt dem Tagesverlauf: ${f}`);
-  const g = LO.outlook(p, '08111000', 'ac', mo, TZ, 0.2 + o + 0.3, 6); assert(near(g[0] - f[0], 0.24) && near(g[5] - f[5], 0.3 * 0.8 ** 6), 'Abweichung von jetzt klingt ab');
-  const x = LO.outlook(p, '01001000', 'ac', mo, TZ, 0.4, 3); assert(near(x[0], 0.2 + 0.1 + 0.08) && x.every(v => v >= 0 && v <= 1), 'Gemeinde ohne Profil: halbe Abweichung gilt als Niveau');
-  assert(JSON.stringify(LO.outlookFrom(LO.outlook(p, 'DE', 'ac', mo, TZ, 0.2, 3), 0.2, 0.4)) === JSON.stringify(x), 'im Browser dasselbe aus dem deutschen Ausblick');
+  const f = LO.outlook(p, '08111000', 'hpc', mo, TZ, null, 6); assert(f.every(v => v === null), 'Klasse ohne Verlauf: keine Zahl');
+  const mix = (m, now, i, c = 'ac') => { const k = LO.ORTE.keep[c] ** i; return (1 - k) * m + k * now; }; // „wie jetzt“ verliert von Stunde zu Stunde an Gewicht
+  const u = LO.outlook(p, '08111000', 'ac', mo, TZ, 0.2 + o, 6); assert(u.length === 6 && near(u[0], 0.2 + o) && near(u[1], mix(0.4 + o, 0.2 + o, 2)) && near(u[5], mix(0.4 + o, 0.2 + o, 6)), `folgt dem Tagesverlauf: ${u}`);
+  const g = LO.outlook(p, '08111000', 'ac', mo, TZ, 0.2 + o + 0.3, 6); assert(near(g[0], mix(0.2 + o + 0.24, 0.5 + o, 1)) && near(g[5], mix(0.4 + o + 0.3 * 0.8 ** 6, 0.5 + o, 6)), 'Abweichung von jetzt klingt ab');
+  assert(Math.abs(g[0] - (0.5 + o)) < 0.02 && g[5] < g[1], 'eine Stunde voraus nah an jetzt (28.12.2026: sonst schlechter als „wie jetzt“)');
+  const x = LO.outlook(p, '01001000', 'ac', mo, TZ, 0.4, 3); assert(near(x[0], mix(0.2 + 0.1 + 0.08, 0.4, 1)) && x.every(v => v >= 0 && v <= 1), 'Gemeinde ohne Profil: halbe Abweichung gilt als Niveau');
+  const raw = [0.2, 0.4, 0.4]; assert(LO.outlookFrom(raw, 0.2, 0.4, 'ac').every((v, i) => near(v, x[i])), 'im Browser dasselbe aus dem deutschen Ausblick');
   assert(LO.outlook({ g: {} }, '01001000', 'ac', mo, TZ, 0.4, 2).join() === ',', 'ohne deutschen Verlauf keine Zahl');
   const own = { g: { DE: { ac: de }, a: { ac: de.map(() => [0.9, 8]) } } }; assert(LO.outlook(own, 'a', 'ac', mo, TZ, 0.9, 1)[0] > 0.85, 'viele eigene Messungen setzen sich durch');
   const L = { sum: { ac: [100, 20, 0, 0] }, g: { a: { ac: [10, 4, 0, 0] }, b: { ac: [2, 1, 0, 0] }, c: { ac: [10, 1, 0, 0] } }, prog: { DE: { ac: [0.2, 0.4, 0.4] }, c: { ac: [0.11] } } };
-  assert(JSON.stringify(LO.outlookOf(L, 'a', 'ac')) === JSON.stringify(x) && LO.outlookOf(L, 'b', 'ac') === undefined && LO.outlookOf(L, 'c', 'ac')[0] === 0.11 && LO.outlookOf(L, 'zz', 'ac') === undefined, 'outlookOf: eigene Prognose, sonst abgeleitet, zu kleine Orte keine'); }
+  assert(LO.outlookOf(L, 'a', 'ac').every((v, i) => near(v, x[i])) && LO.outlookOf(L, 'b', 'ac') === undefined && LO.outlookOf(L, 'c', 'ac')[0] === 0.11 && LO.outlookOf(L, 'zz', 'ac') === undefined, 'outlookOf: eigene Prognose, sonst abgeleitet, zu kleine Orte keine'); }
 
 // Anlauf: deutscher Verlauf aus vorhandenen Gemeinde-Profilen
 { const g = Object.fromEntries(Array.from({ length: 25 }, (_, i) => [`a${i}`, { ac: empty().map((_, h) => (h === 3 ? [i < 5 ? 0.6 : 0.1, 1] : null)) }])), s = LO.seedNational({ g });

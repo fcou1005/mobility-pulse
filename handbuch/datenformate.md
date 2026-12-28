@@ -25,7 +25,8 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
-| [laden](#laden) | 1.2 | `laden/lage.json` |
+| [laden](#laden) | 1.3 | `laden/lage.json` |
+| [tanken](#tanken) | 1.0 | `tanken/lage.json` |
 
 ## status
 
@@ -1032,9 +1033,9 @@ Version 1.4 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 
 ## laden
 
-Ladepunkte – Belegung je Gemeinde (22.12.2026). laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).
+Ladepunkte – Belegung je Gemeinde (22.12.2026). laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt). Seit 1.3 (28.12.2026) auch Frankreich (Gemeindeschlüssel INSEE, 5 Stellen; Base nationale IRVE, Licence Ouverte 2.0) und aus einem eigenen Sammler (scripts/energie.mjs, Branches energie-de und energie-fr).
 
-Version 1.2 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
+Version 1.3 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 
 ### laden · lage
 
@@ -1051,6 +1052,8 @@ Version 1.2 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 | `treffer` |  | object – LD-3 (ab 1.1): Treffer der Prognose je Horizont in Stunden ("1", "6"), erst ab 100 Vergleichen: n Vergleiche, mae mittlerer Abstand der Quote, naiv derselbe Abstand bei „wie jetzt“ |
 | `profilWochen` | ja | integer – höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf) |
 | `betreiber` |  | array von array – Seit 1.2 (28.12.2026): die 60 größten Betreiber \[Name, Standorte, Ladepunkte, belegt, gestört, ohne Meldung, davon HPC\] |
+| `woche` |  | object – Seit 1.3: typische Belegungsquote des Landes je Klasse und Wochenstunde (0 = Montag 0 Uhr) |
+| `niveau` |  | object – Seit 1.3: Abstand der Gemeinde zum Landesmittel je Klasse, geschrumpft (nur Gemeinden mit eigenem Profil) |
 
 ### laden · orte
 
@@ -1073,3 +1076,86 @@ Seit 1.2 (28.12.2026): laden/gemeinden.json, Name und Mittelpunkt der Ladestando
 | `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
 | `at` | ja | number |
 | `g` | ja | object – \[AGS\] = \[Name, Breite, Länge\] |
+
+### laden · schnell
+
+Seit 1.3: laden/schnell.json, alle Schnelllade-Standorte (DC und HPC) aus Register und Echtzeit für Strecken und Fahrtplanung
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `stand` |  | string – Stand des Registers (JJJJ-MM-TT) |
+| `op` | ja | array von string |
+| `o` | ja | array von array – \[Breite, Länge, Adresse, Index in op, Gemeinde, HPC, DC, kW, gemeldet, belegt, Niveau gegenüber dem Land, Anteil der Stunden 7–21 Uhr mit allen Ladepunkten belegt (null unter 24 Stunden)\] |
+
+### laden · strecken
+
+Seit 1.3: laden/strecken.json, Autobahn-Strecken mit Schnelllade-Standorten ab 150 kW bis 2,5 km neben der Strecke
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `stand` |  | string – Stand des Registers (JJJJ-MM-TT) |
+| `r` | ja | array von object |
+
+### laden · ausbau
+
+Seit 1.3: laden/ausbau.json, Bestand aus dem Register und fehlende Ladepunkte je Gemeinde (lib/pulse-laden-plan.js needs)
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `stand` |  | string – Stand des Registers (JJJJ-MM-TT) |
+| `quelle` |  | string |
+| `bestand` | ja | array |
+| `median` | ja | array von array – Ladepunkte je 10.000 Einwohner \[AC, DC, HPC\] je Einwohner-Klasse |
+| `groessen` | ja | array von number |
+| `ziel` | ja | object – Belegung in der Spitzenstunde, ab der eine Klasse als knapp gilt |
+| `zubau` |  | object – Inbetriebnahmen je Monat (24 Monate, die letzten zwei fehlen), letzte und vorletzte 12 Monate, Bestand in 12 Monaten beim selben Tempo |
+| `g` | ja | array von array – \[Gemeinde, Name, Einwohner, AC, DC, HPC, Spitze AC, Spitze DC, Spitze HPC, fehlt AC, fehlt DC, fehlt HPC\] |
+
+### laden · verlauf
+
+Seit 1.3: laden/verlauf.json, Belegung des Landes je Stunde in Promille, höchstens 60 Tage
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `ab` | ja | integer – Stunde (ms ÷ 3.600.000) des ersten Werts |
+| `ac` | ja | array von number / null |
+| `dc` | ja | array von number / null |
+| `hpc` | ja | array von number / null |
+
+## tanken
+
+Tankstellen in Frankreich (28.12.2026). tanken/ im Branch energie-fr: Kraftstoffpreise aller Tankstellen in Frankreich (data.economie.gouv.fr, Prix des carburants – flux instantané v2, Licence Ouverte 2.0), alle 30 Minuten (scripts/energie/tanken-fr.mjs), und Preisprognose für 14 Tage (lib/pulse-tanken.js). Sorten: gazole, e10, sp98, sp95, e85, gplc.
+
+Version 1.0 · Schema: [schemas/tanken.schema.json](../schemas/tanken.schema.json)
+
+### tanken · lage
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `tz` |  | string |
+| `stationen` |  | integer |
+| `sum` | ja | object – je Sorte Stationen, Mittel, 10 % günstigste und teuerste, Stationen ohne Kraftstoff |
+| `verlauf` | ja | object |
+| `prog` | ja | object – erwartete Änderung des Mittelpreises (€) nach 1 bis 14 Tagen |
+| `treffer` |  | object – Rückblick der letzten 180 Tage je Sorte und Horizont: n, mae, naiv („Preis bleibt“), p80 (€) |
+| `dep` |  | object – Mittelpreis je Département und Sorte |
+
+### tanken · orte
+
+tanken/orte/&lt;Département&gt;.json
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `o` | ja | array von array – \[Breite, Länge, Adresse, Ort, Autobahn 0/1, \[Preis je Sorte; 0 = führt sie nicht, −1 = leer\], Zeit der letzten Preismeldung in Minuten seit 1970\] |
