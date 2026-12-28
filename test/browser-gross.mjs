@@ -4,7 +4,7 @@
 // Taste „Suchen“ ohne Großschreibung und Autokorrektur (web/app-tidy.js keyboards).
 import { openFixturePage } from './browser-lib.mjs';
 
-const WIDE = ['live', 'stadt', 'oepnv', 'signals', 'ops', 'spots', 'zonen', 'prognose-spots', 'vergleich', 'laender', 'bericht', 'auflagen', 'sources', 'usage', 'staedte', 'prognose-basis'];
+const WIDE = ['live', 'stadt', 'oepnv', 'laden', 'signals', 'ops', 'spots', 'zonen', 'prognose-spots', 'vergleich', 'laender', 'bericht', 'auflagen', 'sources', 'usage', 'staedte', 'prognose-basis'];
 const NARROW = ['live', 'stadt', 'ops', 'zonen', 'bericht', 'auflagen', 'sources', 'usage', 'prognose-basis'];
 
 /** @param {import('playwright').Page} page @param {(v: string) => void} setCur @param {string} v */

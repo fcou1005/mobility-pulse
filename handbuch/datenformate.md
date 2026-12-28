@@ -25,7 +25,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
-| [laden](#laden) | 1.1 | `laden/lage.json` |
+| [laden](#laden) | 1.2 | `laden/lage.json` |
 
 ## status
 
@@ -1034,7 +1034,7 @@ Version 1.4 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 
 Ladepunkte – Belegung je Gemeinde (22.12.2026). laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).
 
-Version 1.1 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
+Version 1.2 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 
 ### laden · lage
 
@@ -1047,6 +1047,29 @@ Version 1.1 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 | `stamm` | ja | object |
 | `sum` | ja |  – Summen über alle Gemeinden |
 | `g` | ja | object – je Gemeinde (AGS) und Klasse |
-| `prog` | ja | object – Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn) |
+| `prog` | ja | object – Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn) Seit 1.2 (28.12.2026): aus dem deutschen Tagesverlauf, dem Niveau der Gemeinde und der Belegung jetzt (lib/pulse-laden-orte.js); Schlüssel DE = Deutschland, 24 Stunden. Gemeinden ohne Eintrag leitet die Seite aus DE ab. |
 | `treffer` |  | object – LD-3 (ab 1.1): Treffer der Prognose je Horizont in Stunden ("1", "6"), erst ab 100 Vergleichen: n Vergleiche, mae mittlerer Abstand der Quote, naiv derselbe Abstand bei „wie jetzt“ |
 | `profilWochen` | ja | integer – höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf) |
+| `betreiber` |  | array von array – Seit 1.2 (28.12.2026): die 60 größten Betreiber \[Name, Standorte, Ladepunkte, belegt, gestört, ohne Meldung, davon HPC\] |
+
+### laden · orte
+
+Seit 1.2 (28.12.2026): laden/orte/&lt;Land&gt;.json, Standorte eines Bundeslands (erste zwei Stellen des Gemeindeschlüssels) mit Stand jetzt, stündlich.
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `fertig` | ja | boolean – alle Quellen eingelesen; false: Aufbau läuft, Standorte fehlen noch |
+| `op` | ja | array von string – Betreiber |
+| `o` | ja | array von array – je Standort \[Breite, Länge, Adresse, Index in op, AGS, AC, AC belegt, DC, DC belegt, HPC, HPC belegt, gestört, ohne Meldung\] |
+
+### laden · gemeinden
+
+Seit 1.2 (28.12.2026): laden/gemeinden.json, Name und Mittelpunkt der Ladestandorte je Gemeinde; nur neu, wenn sich der Stamm ändert.
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `at` | ja | number |
+| `g` | ja | object – \[AGS\] = \[Name, Breite, Länge\] |

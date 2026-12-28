@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/laden.schema.json",
  "title": "Ladepunkte – Belegung je Gemeinde (22.12.2026)",
  "description": "laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt).",
- "x-version": "1.1",
+ "x-version": "1.2",
  "$defs": {
   "lage": {
    "type": "object",
@@ -153,7 +153,7 @@
        }
       }
      },
-     "description": "Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn)"
+     "description": "Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn) Seit 1.2 (28.12.2026): aus dem deutschen Tagesverlauf, dem Niveau der Gemeinde und der Belegung jetzt (lib/pulse-laden-orte.js); Schlüssel DE = Deutschland, 24 Stunden. Gemeinden ohne Eintrag leitet die Seite aus DE ab."
     },
     "treffer": {
      "type": "object",
@@ -181,6 +181,85 @@
     "profilWochen": {
      "type": "integer",
      "description": "höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf)"
+    },
+    "betreiber": {
+     "type": "array",
+     "description": "Seit 1.2 (28.12.2026): die 60 größten Betreiber [Name, Standorte, Ladepunkte, belegt, gestört, ohne Meldung, davon HPC]",
+     "items": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7
+     }
+    }
+   }
+  },
+  "orte": {
+   "type": "object",
+   "description": "Seit 1.2 (28.12.2026): laden/orte/<Land>.json, Standorte eines Bundeslands (erste zwei Stellen des Gemeindeschlüssels) mit Stand jetzt, stündlich.",
+   "required": [
+    "schemaVersion",
+    "at",
+    "fertig",
+    "op",
+    "o"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number",
+     "description": "Zeitpunkt des Stands (ms)"
+    },
+    "fertig": {
+     "type": "boolean",
+     "description": "alle Quellen eingelesen; false: Aufbau läuft, Standorte fehlen noch"
+    },
+    "op": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Betreiber"
+    },
+    "o": {
+     "type": "array",
+     "description": "je Standort [Breite, Länge, Adresse, Index in op, AGS, AC, AC belegt, DC, DC belegt, HPC, HPC belegt, gestört, ohne Meldung]",
+     "items": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13
+     }
+    }
+   }
+  },
+  "gemeinden": {
+   "type": "object",
+   "description": "Seit 1.2 (28.12.2026): laden/gemeinden.json, Name und Mittelpunkt der Ladestandorte je Gemeinde; nur neu, wenn sich der Stamm ändert.",
+   "required": [
+    "schemaVersion",
+    "at",
+    "g"
+   ],
+   "properties": {
+    "schemaVersion": {
+     "type": "string",
+     "pattern": "^1\\.\\d+$",
+     "description": "Formatversion MAJOR.MINOR"
+    },
+    "at": {
+     "type": "number"
+    },
+    "g": {
+     "type": "object",
+     "description": "[AGS] = [Name, Breite, Länge]",
+     "additionalProperties": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3
+     }
     }
    }
   }

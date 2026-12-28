@@ -72,15 +72,17 @@ export async function run(ctx) {
     // ---------- S7.5 Grafik der Woche ----------
     const wd = (new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7, lastWeek = K.isoWeek(addDays(today, -wd - 1));
     const gDir = path.join(DATA, 'grafik'), gList = (await rd(path.join(gDir, 'index.json'))) || { weeks: [] };
-    if (!gList.weeks.some(w => w.week === lastWeek)) {
-      const days = K.weekDays(lastWeek), a = await merged([...new Set(days.map(d => d.slice(0, 7)).flatMap(m => [K.prevMonth(m), m]))]);
+    const newest = gList.weeks.map(w => w.week).sort().pop() || '';
+    // auch bis zu vier ausgelassene Wochen nachholen (28.12.2026: KW 49 bis 51 fehlten, weil zu wenige Tage als voll galten)
+    for (const wk of [4, 3, 2, 1, 0].map(b => K.isoWeek(addDays(today, -wd - 1 - 7 * b)))) if (!gList.weeks.some(w => w.week === wk) && (wk === lastWeek || (newest && wk > newest))) {
+      const days = K.weekDays(wk), a = await merged([...new Set(days.map(d => d.slice(0, 7)).flatMap(m => [K.prevMonth(m), m]))]);
       const F = Object.fromEntries((a.fields || []).map((f, i) => [f, i])), full = days.filter(d => Object.values(a.days[d] || {}).some(r => K.fullDay(r, F))).length;
       if (full >= 5) {
-        const g = +lastWeek.slice(-2) % 3 === 0 && (regen?.rows || []).filter(r => r.effect < 0).length >= K.REGEN.minCities ? K.regenGraphic(regen, lastWeek) : K.weekGraphic(a, lastWeek, { names });
-        await mkdir(gDir, { recursive: true }); await writeFile(path.join(gDir, `${lastWeek}.svg`), g.svg);
-        gList.weeks = [{ week: lastWeek, theme: g.theme, title: g.title, file: `${lastWeek}.svg`, days: full, at: now }, ...gList.weeks].slice(0, 260);
+        const g = wk === lastWeek && +wk.slice(-2) % 3 === 0 && (regen?.rows || []).filter(r => r.effect < 0).length >= K.REGEN.minCities ? K.regenGraphic(regen, lastWeek) : K.weekGraphic(a, wk, { names });
+        await mkdir(gDir, { recursive: true }); await writeFile(path.join(gDir, `${wk}.svg`), g.svg);
+        gList.weeks = [{ week: wk, theme: g.theme, title: g.title, file: `${wk}.svg`, days: full, at: now }, ...gList.weeks].slice(0, 260);
         await writeFile(path.join(gDir, 'index.json'), JSON.stringify(SV.withSchema('markt', gList)));
-        notes.push(`Grafik der Woche ${lastWeek}`);
+        notes.push(`Grafik der Woche ${wk}`);
       }
     }
 

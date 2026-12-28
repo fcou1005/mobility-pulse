@@ -37,7 +37,7 @@ const E = LD.statusEntries(dx([['s', 'a', 'outOfOrder'], ['s', 'b', 'charging']]
 assert(E.length === 2 && E[0].site === 's' && E[0].ref === 'a' && E[0].status === 'OUTOFORDER' && E[1].status === 'CHARGING', 'DATEX: Einträge mit Kennungen, Status großgeschrieben');
 assert(LD.statusEntries({}) === null && LD.statusEntries(null) === null, 'fremde Antwort → null');
 
-const at = (/** @type {string} */ ars, /** @type {string} */ site, /** @type {any[]} */ evses) => ({ official_region_code: ars, original_id: site, evses });
+const at = (/** @type {string} */ ars, /** @type {string} */ site, /** @type {any[]} */ evses) => ({ official_region_code: ars, original_id: site, evses, city: 'Ort', address: `Weg ${site}`, coordinates: { lat: 48.7, lon: 9.1 } });
 const m = LD.addLocations(null, [at('081110000000', 'siteA', [{ uid: 1, original_uid: 'x1', evse_id: 'DE*A*1', ...ac }, { uid: 2, original_uid: 'x2', ...ac }, { uid: 3, original_uid: 'DE*A*3', evse_id: 'DE*A*3', ...ac },
   { uid: 4, original_uid: 'x4', ...ac }, { uid: 5, original_uid: 'x5', ...ac }, { uid: 6, original_uid: 'x6', ...hpc }, { uid: 7, original_uid: 'x7', ...ac }, { uid: 8, original_uid: 'x8', ...ac }])]);
 const st1 = (/** @type {string} */ site, /** @type {string} */ ref, /** @type {string} */ status) => ({ site, ref, status });
@@ -62,13 +62,6 @@ P = LD.updateProfile(P, { x: { ac: [20, 15, 0, 0] } }, mon10 + 7 * 864e5, TZ);
 assert(P.g.x.ac[10].join() === '0.5,2', 'zweite Messung: Mittelwert');
 P = LD.updateProfile(P, { x: { ac: [20, 15, 0, 0] } }, mon10 + 14 * 864e5, TZ);
 assert(Math.abs(P.g.x.ac[10][0] - 0.583) < 1e-9 && P.g.x.ac[10][1] === 3, 'dann gleitend (Gewicht max(alpha, 1/n))');
-
-// Prognose um Mo 9:30: Profil der Stunden 9–11 belastbar, aktuelle Quote liegt 0,2 über dem Profil der Stunde 9
-const arr = new Array(168).fill(null); arr[9] = [0.3, 5]; arr[10] = [0.3, 5]; arr[11] = [0.4, 5]; arr[12] = [0.5, 1];
-const F = LD.forecast({ g: { x: { ac: arr } } }, 'x', 'ac', Date.UTC(2026, 11, 21, 8, 30), TZ, 0.5, 3), near = (a, b) => Math.abs(a - b) < 1e-9;
-assert(near(F[0].rate, 0.4) && near(F[1].rate, 0.45) && F[0].at === Date.UTC(2026, 11, 21, 9), 'Prognose: Profil plus abklingende Abweichung, ab der nächsten vollen Stunde');
-assert(F[2].rate === null && F[2].n === 1, 'zu wenige Messungen → keine Prognose');
-assert(LD.forecast(null, 'x', 'ac', mon10, TZ, 0.5, 2).every(f => f.rate === null), 'ohne Profil keine Prognose');
 
 // LD-3 (24.12.2026): Treffer der Prognose – Vorhersage für +1 und +6 Std. merken, beim Erreichen der Stunde mit der Messung vergleichen
 {
@@ -117,12 +110,16 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
   await run(ctx);
   const out = JSON.parse(await readFile(path.join(DATA, 'laden/lage.json'), 'utf8'));
   const stm = JSON.parse(gunzipSync(await readFile(path.join(DATA, 'laden/stamm.json.gz'))).toString('utf8'));
-  assert(stm.v === 2 && asked.filter(p => p.endsWith('/locations')).length === 2, `Phase: alter Stamm wird vollständig neu eingelesen (${logs.join(' | ')})`);
+  assert(stm.v === 3 && stm.ready === true && asked.filter(p => p.endsWith('/locations')).length === 2, `Phase: alter Stamm wird vollständig neu eingelesen (${logs.join(' | ')})`);
   // 24.12.2026: Seiten zu 1000 brauchten in Actions rund 70 s je Seite und liefen in die Drosselung; wenige große Seiten statt vieler kleiner
   assert(limits.length === 2 && limits.every(n => n >= 5000), `Phase: Stamm in großen Seiten (${limits.join()})`);
-  assert(out.schemaVersion === '1.1' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
+  assert(out.schemaVersion === '1.2' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
   assert(out.g['08111000'].ac.join() === '5,2,0,0' && out.g['08111000'].hpc.join() === '1,0,1,0', `Phase: Lage je Klasse (${JSON.stringify(out.g)})`);
   assert(asked.filter(p => p.endsWith('/realtime')).length === 1 && !asked.some(p => p.endsWith('/evses')), 'Phase: ein Status-Abruf, kein Blättern');
+  // Standorte (28.12.2026): je Bundesland mit Stand jetzt, Gemeindenamen; Koordinaten kommen aus der Standortliste
+  const orte = JSON.parse(await readFile(path.join(DATA, 'laden/orte/08.json'), 'utf8')), gem = JSON.parse(await readFile(path.join(DATA, 'laden/gemeinden.json'), 'utf8'));
+  assert(orte.schemaVersion === '1.2' && orte.fertig === true && orte.at === now && orte.o.length === 2 && orte.o.map(r => r.slice(4).join()).sort().join(' | ') === '08111000,0,0,0,0,1,0,1,0 | 08111000,5,2,0,0,0,0,0,0' && gem.g['08111000'][0] === 'Ort', `Phase: Standorte je Bundesland (${JSON.stringify(orte.o)})`);
+  assert(out.prog.DE === undefined || Array.isArray(out.prog.DE.ac), 'Phase: deutscher Ausblick läuft mit');
   const h0 = hits; await run({ ...ctx, now: now + 30 * 60e3 });
   assert(hits === h0, 'Phase: höchstens ein Versuch je Stunde');
   full = false; await run({ ...ctx, now: now + 61 * 60e3 });
@@ -139,6 +136,16 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
     await run({ ...c2, now: now + 60 * 60e3 }); const h4 = hits; await run({ ...c2, now: now + 80 * 60e3 });
     assert(h2 === h1 && h3 > h2 && done.stamm.quellenFertig === 1 && h4 === hits, `Phase: im Aufbau nach 20 Minuten weiter, danach wieder höchstens stündlich (${h1}/${h2}/${h3})`);
     await rm(D2, { recursive: true, force: true });
+  }
+  // fertiger Stamm der Fassung 2 (ohne Standorte): die Lage bleibt aktuell, auch solange die Standorte noch fehlen
+  {
+    const D3 = await mkdtemp(path.join(os.tmpdir(), 'laden-')), c3 = { ...ctx, DATA: D3 }, evse = Object.fromEntries([1, 2, 3, 4, 5].map(i => [`DEA${i}`, ['08111000', 'ac', LD.refOf('S1', `o${i}`)]]));
+    await mkdir(path.join(D3, 'laden'), { recursive: true }); await writeFile(path.join(D3, 'laden/stamm.json.gz'), gzipSync(JSON.stringify({ v: 2, evse, src: { datex2_x: { offset: 2, done: true, since: null, full: now - 3600e3 } } })));
+    brokenLoc = true; await run(c3); const l3 = JSON.parse(await readFile(path.join(D3, 'laden/lage.json'), 'utf8')), v3 = JSON.parse(await readFile(path.join(D3, 'laden/versuch.json'), 'utf8'));
+    assert(l3.g['08111000'].ac.join() === '5,2,0,0' && v3.aufbau === true, 'Phase: Umstieg von Fassung 2 ohne Lücke in der Lage, Aufbau geht beim nächsten Lauf weiter');
+    brokenLoc = false; await run({ ...c3, now: now + 20 * 60e3 });
+    assert(JSON.parse(await readFile(path.join(D3, 'laden/orte/08.json'), 'utf8')).o.length === 2, 'Phase: danach mit Standorten');
+    await rm(D3, { recursive: true, force: true });
   }
   srv.close(); await rm(DATA, { recursive: true, force: true });
 }

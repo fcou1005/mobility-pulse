@@ -573,11 +573,11 @@ export default {
   "app.resetFilters": "Reset filters",
   "news.title": "What’s new",
   "news.close": "Close",
-  "news.holidays": "Forecast: the next 3 hours at a glance, plus notes for Christmas Eve, New Year’s Eve, public and school holidays.",
+  "news.holidays": "Forecast: the next 3 hours at a glance, plus notes for Christmas Eve, New Year’s Eve, public and school holidays. Forecast: public holidays and the days between Christmas and New Year have their own values. “Is the forecast learning?” shows the error per day since the start.",
   "news.ops": "Operations: share a tour with the driver, add the shift to your calendar with a reminder, a warning when data is old, holidays without a commuter peak.",
   "news.city": "My city: small trend lines next to the figures and a “since yesterday” line.",
   "news.maps": "Every map opens full screen and moves with one finger.",
-  "news.laden": "“Chargers now”: how many public chargers in the city are busy, with a forecast.",
+  "news.laden": "New: the “Charging” view with all reporting charging stations in Germany on a map, a 12-hour forecast, free fast chargers and operators. Also in “My city”.",
   "news.app": "Add to the home screen, search with the magnifier, driver mode keeps the screen on and shares a summary, data saver.",
   "news.oepnv": "Public transport: departures “in 4 min” that update themselves, and sharing nearby when delayed.",
 };

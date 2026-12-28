@@ -10,7 +10,7 @@ let ok = 0, bad = 0;
 const assert = (c, m) => { if (c) { ok++; console.log(`ok: ${m}`); } else { bad++; console.log(`FEHLER: ${m}`); } };
 await I.ensureI18n(['gl']);
 const src = readdirSync(new URL('../web/', import.meta.url)).filter(f => f.endsWith('.js') && !/^i18n-(de|en)-/.test(f)).map(f => readFileSync(new URL(`../web/${f}`, import.meta.url), 'utf8')).join('\n');
-const views = new Set(['live', 'stadt', 'prognose', 'oepnv', 'signals', 'ops', 'spots', 'zonen', 'prognose-spots', 'usage', 'lab', 'staedte', 'vergleich', 'laender', 'bericht', 'marktindex', 'auflagen', 'sources', 'status', 'prognose-basis', 'begriffe']);
+const views = new Set(['live', 'stadt', 'prognose', 'oepnv', 'laden', 'signals', 'ops', 'spots', 'zonen', 'prognose-spots', 'usage', 'lab', 'staedte', 'vergleich', 'laender', 'bericht', 'marktindex', 'auflagen', 'sources', 'status', 'prognose-basis', 'begriffe']);
 for (const [lg, D] of [['de', DE], ['en', EN]]) {
   const vals = new Set(Object.entries(D).filter(([k]) => !k.startsWith('gl.')).map(([, s]) => s.replace(/[▲▼↑↓→←]/g, '').trim()));
   const miss = [], noDef = [], unused = [];

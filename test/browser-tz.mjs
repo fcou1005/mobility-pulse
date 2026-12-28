@@ -3,7 +3,7 @@
 // und Quellen („Läufe heute“, Tagesmarken im Verlauf) mit der Uhr des Geräts; alle anderen Tests laufen fest in Europe/Berlin.
 import { openFixturePage, settledText } from './browser-lib.mjs';
 
-const VIEWS = ['live', 'stadt', 'ops', 'sources', 'oepnv'];
+const VIEWS = ['live', 'stadt', 'ops', 'sources', 'oepnv', 'laden'];
 
 /** @param {import('playwright').Browser} browser @param {number} port @param {{ at: number }} fx @param {(m: string) => void} fail */
 export async function tzChecks(browser, port, fx, fail) {

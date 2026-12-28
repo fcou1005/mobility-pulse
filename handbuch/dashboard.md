@@ -295,6 +295,9 @@ Alle Karten sind per Tastatur bedienbar (`web/mapkeys.js`): Pfeiltasten verschie
     für den nächsten Schritt. Anleitung: [Am Handy](handy.md).
   - ÖPNV (24.12.2026): „Haltestelle in meiner Nähe“ – nächste Station mit Gehzeit (Luftlinie mal 1,3 bei 4,8 km/h) und Abfahrtstafel.
   - Länder am Handy (24.12.2026): Ländername oben in der Zeile, Fahrzeugarten breiter.
+  - Laden (28.12.2026): eigene Ansicht `#laden` unter „Heute“ ([Ladestationen](laden.md)), verlinkt aus dem Kasten in Meine Stadt.
+  - Ohne gewählte Gemeinde (28.12.2026): Meine Stadt, Datenauflagen und Zonen bieten die zwölf Städte mit dem größten Bestand an
+    (`web/pick-city.js`; vorher blieb die Liste leer, weil sie ein weggefallenes Feld las).
   - Tests: `test/browser-handy.mjs` (`VIEWS=handy`).
 
 ## Sprache

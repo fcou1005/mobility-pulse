@@ -36,6 +36,12 @@ const at = (h) => Date.parse(`2026-11-01T${String(h - 1).padStart(2, '0')}:30:00
 const runs = [[at(8), null], [at(8) + 20 * 60e3, 20 * 60e3], [at(8) + 40 * 60e3, 20 * 60e3], [at(9) + 0, 20 * 60e3]];
 const obs = E.observedMinutes(runs);
 // S1.1: Fenster anteilig je Ortsstunde (08:30–08:50 → 8; 08:50–09:10 → je 10 Min. in 8 und 9; 09:10–09:30 → 9), nicht ganz in der Endstunde
+{ // Archiv (28.12.2026): Läufe alle 22 Minuten ohne Lücke → alle Stunden voll, obwohl die Zählung nach der Endstunde weniger ergibt
+  const t0 = Date.UTC(2026, 11, 16, 23, 5), rs = Array.from({ length: 65 }, (_, i) => [t0 + i * 22 * 60e3, 22 * 60e3, 1]), end = E.observedMinutesEnd(rs).filter(m => m >= 50).length;
+  assert(E.fullHoursOf(rs) >= 23 && end < 20, `Archiv: volle Stunden anteilig (${E.fullHoursOf(rs)} statt ${end})`);
+  const doc = { fields: ['fahrten', 'stunden_voll'], days: { a: { x: [5, 16], y: [6, 16] }, b: { x: [1, 24] }, c: { x: [1] } } };
+  assert(E.repairFullHours(doc, { a: 24, b: 24, c: 24 }) === 1 && doc.days.a.y[1] === 24 && doc.days.a.x[0] === 5 && doc.days.c.x.length === 1, 'Archiv: alte Tage berichtigt, ältere Zeilen ohne Feld bleiben');
+}
 const o10 = E.observedMinutes([[at(10), 40 * 60e3, 1]]);
 assert(obs[8] === 30 && obs[9] === 30 && o10[9] === 10 && o10[10] === 30, `beobachtete Minuten je Stunde anteilig (8: ${obs[8]}, 9: ${obs[9]}; Fenster 09:50–10:30 → 10 + 30)`);
 { // S1.1 Abnahme: vollständiger Tag im 18–20-Minuten-Takt → jede Stunde 60 ± 1 Minuten (bisher 40–80 je nach Zahl der Läufe); die letzte Stunde

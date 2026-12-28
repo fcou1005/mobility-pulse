@@ -10,6 +10,7 @@ import { clearAnswer, putAnswer } from './answer.js';
 import { ZONE, LAND } from './pulse-zone.js';
 import { smallBars } from './bars-small.js';
 import { vehicleCoverage } from './pulse-lizenz.js';
+import { pickCity } from './pick-city.js';
 import { spark, availDays, sinceHtml } from './stadt-week.js';
 
 const TZ = ZONE, DAY = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
@@ -38,12 +39,6 @@ function css() {
 @media print{body.sd-printing .app>:not(main),body.sd-printing .topbar,body.sd-printing .filters,body.sd-printing #notice,body.sd-printing .view:not(.active),body.sd-printing .sd-noprint,body.sd-printing .toc{display:none!important}}`;
   document.head.appendChild(s);
 }
-const pickCity = (el, ctx, key) => {
-  const munis = Object.entries(ctx.state.latest?.municipalities || {}).filter(([, m]) => m.available).sort((a, b) => b[1].available - a[1].available).slice(0, 12);
-  el.innerHTML = `<div class="empty"><b>${t(key)}</b>${munis.map(([ags, m]) => `<button type="button" class="chip" data-ags="${ctx.esc(ags)}">${ctx.esc(m.name || ags)}</button>`).join(' ')}</div>`;
-  el.querySelectorAll('button[data-ags]').forEach(b => b.addEventListener('click', () => ctx.setScope?.(b.dataset.ags)));
-};
-
 // ---------- S5.7 Stadt-Startseite: Antwort zuerst – Bestand gegen Obergrenze, Feed-Verfügbarkeit, Standzeiten über 72 h, offene Alarme ----------
 export async function renderStadt(el, ctx) {
   if (!el) return; css();

@@ -13,7 +13,7 @@ import * as TR from '../../lib/pulse-train.js';
 import * as SV from '../../lib/pulse-schema.js';
 import * as SP from '../../lib/pulse-split.js';
 import * as AU from '../../lib/pulse-auflagen.js';
-import { gzipSync } from 'node:zlib';
+import { gzipSync, gunzipSync } from 'node:zlib';
 import { venueHours } from './orte-stunden.mjs';
 import { standzeitRun } from './standzeit.mjs';
 import { wettbewerbRun } from './wettbewerb.mjs';
@@ -109,7 +109,7 @@ export async function run(ctx) {
           // Mittel über die Läufe mit Wert nur bei ausreichender Präsenz (≥ 50 % der zählenden Läufe), sonst keine Tagesflotte (lib/pulse-report.js MIN_PRESENCE)
           const fleet = vminOk && obsMin > 0 && s(g.vminTot) > 0 ? s(g.vminTot) / obsMin : hs.length && hs.length >= R.MIN_PRESENCE * countedRuns ? hs.reduce((a, b) => a + b, 0) / hs.length : null;
           const avail = vminOk && obsMin > 0 && Array.isArray(g.vmin) ? +(s(g.vmin) / obsMin).toFixed(1) : null;
-          rows[k] = [fleet == null ? null : +fleet.toFixed(1), s(g.start), s(g.end), s(g.rot), s(g.reloc), s(g.swap), s(g.pickup), s(g.disOn), Math.round(obsMin), avail, obsH.filter(m => m >= 50).length];
+          rows[k] = [fleet == null ? null : +fleet.toFixed(1), s(g.start), s(g.end), s(g.rot), s(g.reloc), s(g.swap), s(g.pickup), s(g.disOn), Math.round(obsMin), avail, E.fullHoursOf(doc.runs)];
         }
         return rows;
       };
@@ -128,7 +128,17 @@ export async function run(ctx) {
       const months = (await readdir(arDir)).filter(f => /^\d{4}-\d{2}\.json$/.test(f)).map(f => f.slice(0, 7)).sort();
       const allDays = []; for (const m of months) { const d = m === month ? ar : JSON.parse(await readFile(path.join(arDir, `${m}.json`), 'utf8')); allDays.push(...Object.keys(d.days || {})); }
       allDays.sort();
-      await writeFile(path.join(arDir, 'index.json'), JSON.stringify({ months, fields: ar.fields, days: allDays.length, firstDay: allDays[0] || null, updatedAt: now }));
+      // einmalig (28.12.2026): volle Stunden der bisherigen Tage aus dem Trainingsarchiv nachrechnen (E.repairFullHours)
+      const arIx = path.join(arDir, 'index.json'); let vollV = 0; try { vollV = JSON.parse(await readFile(arIx, 'utf8')).vollV || 0; } catch { vollV = 0; }
+      if (vollV < 1) {
+        let fixed = 0; for (const m of months) {
+          const hours = /** @type {Record<string, number>} */ ({}), f = path.join(arDir, `${m}.json`), doc = JSON.parse(await readFile(f, 'utf8'));
+          for (const d of Object.keys(doc.days || {})) { const tf = path.join(DATA, TR.trainPath(d)); if (existsSync(tf)) try { hours[d] = E.fullHoursOf(JSON.parse(gunzipSync(await readFile(tf)).toString('utf8')).runs); } catch { /* defekte Datei: Tag bleibt */ } }
+          const n = E.repairFullHours(doc, hours); if (n) { await writeFile(f, JSON.stringify(doc)); fixed += n; }
+        }
+        log(`Archiv: volle Stunden für ${fixed} Tage neu gezählt (anteilig)`);
+      }
+      await writeFile(arIx, JSON.stringify({ months, fields: ar.fields, days: allDays.length, firstDay: allDays[0] || null, updatedAt: now, vollV: 1 }));
     }
     markE('archiv');
     // Zellen (M-11 Datenschutz): mit TRACK_DIR liegt der laufende Tag privat (cells-work.json.gz) und wird je Bundesland beim Wechsel des

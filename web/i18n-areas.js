@@ -15,6 +15,7 @@ export const AREAS = Object.freeze({
   markt: ['mk'],
   umfeld: ['geo'],
   oepnv: ['pt'],
+  laden: ['lad'],
   lizenz: ['lz'],
   welt: ['wl', 'tk'],
   pal: ['pal'],

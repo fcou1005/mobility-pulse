@@ -35,8 +35,13 @@ Den ganzen Bestand auf einmal liefert der DATEX-Export nicht (`/json/static` bri
 ## Auswertung und Prognose
 
 - Belegungsquote je Gemeinde und Klasse: belegt ÷ (frei + belegt); gestörte Ladepunkte gesondert.
-- Profil je Wochenstunde (gleitender Mittelwert), Prognose der nächsten Stunden aus dem Profil plus Abweichung der letzten Stunde
-  (wie bei der ÖPNV-Prognose). Belastbar erst nach etwa zwei Wochen Verlauf.
+- Prognose (seit 28.12.2026, `lib/pulse-laden-orte.js`): Verlauf aller Ladepunkte in Deutschland je Wochenstunde, dazu das übliche Niveau
+  der Gemeinde und die Abweichung von jetzt, die von Stunde zu Stunde abklingt. Eigene Messungen der Gemeinde zählen mit, sobald es für
+  die Wochenstunde genug gibt. Vorher brauchte jede Gemeinde für jede Wochenstunde eigene Werte, deshalb erschien die Prognose nirgends.
+- Gemeinden ohne eigenes Profil (alle außer den 400 größten) rechnet die Seite selbst aus dem deutschen Ausblick (`outlookFrom`).
+- Rückrechnung mit den Daten vom 22. bis 27.12.2026 (Prozentpunkte daneben, in Klammern „bleibt wie jetzt“): ab 150 kW +1 Std. 5,8 (6,2),
+  +6 Std. 7,2 (12,8), +12 Std. 7,8 (17,4); Normalladen +1 Std. 1,83 (1,70), +6 Std. 3,4 (4,7). Für die nächste Stunde ist „wie jetzt“ beim
+  Normalladen also etwas besser. Der Zeitraum liegt in den Feiertagen; mit normalen Wochen neu prüfen.
 
 ## Laderouten
 
@@ -64,13 +69,21 @@ Gebaut am 22.12.2026:
 - Meine Stadt: Kasten „Ladepunkte jetzt“ mit Belegung je Klasse, gestörten Ladepunkten, Prognose der nächsten 6 Stunden und
   Namensnennung (`web/stadt-laden.js`). Läuft ohne neuen Workflow im bestehenden Sammler.
 
+Gebaut am 28.12.2026 (LD-1, LD-4 erster Teil):
+
+- Ansicht „Laden“ (`web/laden.js`, `#laden`): eigene Ortswahl über alle Gemeinden mit Meldung, Karte der Standorte (frei, belegt, gestört,
+  ohne Meldung; Form und Farbe), Filter nach Art und „nur mit freiem Ladepunkt“, Prognose der nächsten 12 Stunden, Liste der freien
+  Ladestationen mit Route, Betreiber. Deutschlandweit: Karte je Gemeinde, Städte im Vergleich, die 60 größten Betreiber.
+- Stamm in Version 3 mit Standorten (Lage, Adresse, Betreiber). Solange er neu eingelesen wird, bleibt die Lage je Gemeinde aktuell.
+- Neue Dateien: `laden/orte/<Land>.json` (Standorte mit Stand jetzt, je Bundesland) und `laden/gemeinden.json` (Name und Mittelpunkt);
+  `laden/lage.json` trägt zusätzlich den deutschen Ausblick (`prog.DE`) und `betreiber` (Datenvertrag 1.2).
+
 Offen (Backlog):
 
-- LD-1 Eigene Ansicht „Laden“: Karte der Standorte mit Status, Liste der Schnellladeparks, Filter nach Klasse und Betreiber.
 - LD-2 Laderouten: Schnellladen entlang der Autobahnen (Strecken aus dem Geo-Lauf), Lücken über 50 km, Belegung je Abschnitt
   und Wochenstunde, typische Wartezeit.
 - LD-3 (Treffer seit 24.12.2026 gebaut, siehe oben) Feiertage und Ferien als Tagtyp, Kälte als Einfluss.
-- LD-4 Belegung je Betreiber und je Ladepark, Wochenbericht und Alarm „Ladepark voll“ oder „viele gestört“.
+- LD-4 (Belegung je Betreiber und Standort seit 28.12.2026 gebaut) Wochenbericht und Alarm „Ladepark voll“ oder „viele gestört“.
 - LD-5 Frankreich über IRVE dynamique (transport.data.gouv.fr), weitere Länder über ihren nationalen Zugangspunkt.
 - LD-6 Quellen ohne Lizenzangabe (Eulektro, Midorion, PBW, Heilbronn Neckarbogen, Albwerk, OpenData Swiss) klären; die Anfrage
   schickt Felix.

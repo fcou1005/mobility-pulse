@@ -50,7 +50,7 @@ const CHECKS = {
 const VIEWS = Object.keys(CHECKS).filter(v => !ONLY || ONLY.includes(v));
 // S4.1: Ansichten mit Antwort-Komponente – genau eine Antwort vor dem ersten Diagramm, drei Kennzahlen, Antwortwert = Tabellenwert,
 // auf dem Handy (390 × 844) die Kennzahlen im ersten Bildschirm
-const ANSWER_VIEWS = ['live', 'usage', 'ops', 'prognose', 'bericht', 'spots', 'vergleich', 'sources', 'stadt', 'auflagen', 'ausschreibungen', 'zonen', 'marktindex', 'umfeld', 'oepnv'];
+const ANSWER_VIEWS = ['live', 'usage', 'ops', 'prognose', 'bericht', 'spots', 'vergleich', 'sources', 'stadt', 'auflagen', 'ausschreibungen', 'zonen', 'marktindex', 'umfeld', 'oepnv', 'laden'];
 /** @param {import('playwright').Page} page @param {string} v @param {boolean} mobile */
 async function answerProblems(page, v, mobile) {
   return page.evaluate(([x, mob]) => {

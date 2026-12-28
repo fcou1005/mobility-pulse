@@ -10,6 +10,7 @@ import { t, dateFmt } from './i18n.js';
 import { clearAnswer, putAnswer } from './answer.js';
 import { NEUTRAL } from './tokens.js';
 import { ZONE } from './pulse-zone.js';
+import { pickCity } from './pick-city.js';
 
 const cache = new Map(), S = { map: null, layers: null, run: 0, res: null, zones: null, spots: [], own: [], reasons: null, ags: null, op: null };
 const load = (ctx, url, timeout = 60000) => { if (!cache.has(url)) cache.set(url, ctx.getJson(url, { timeout }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
@@ -32,7 +33,7 @@ const osmQ = (p) => `?mlat=${p[1].toFixed(5)}&mlon=${p[0].toFixed(5)}#map=19/${p
 export async function renderZonen(el, ctx) {
   css();
   const ags = ctx.state.scope, run = ++S.run;
-  if (!ags || ags === 'DE') { clearAnswer(el); el.innerHTML = `<div class="panel"><div class="empty">${t('zw.pickCity')}</div></div>`; return; }
+  if (!ags || ags === 'DE') { clearAnswer(el); pickCity(el, ctx, 'zw.pickCity'); return; }
   el.innerHTML = `<div class="panel"><p class="muted">${t('zw.loading')}</p></div>`;
   const idx = await load(ctx, `${ctx.CFG.DATA}zones/index.json`); if (run !== S.run) return;
   const mine = (idx?.zones || []).filter(z => (z.municipalities || []).includes(ags)), ops = [...new Set(mine.map(z => z.operator))].sort();

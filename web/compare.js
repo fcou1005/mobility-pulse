@@ -47,7 +47,7 @@ const STYLE = `
 .cmp-kpi[data-grp="fleet"] :is(.g-st,.g-area),.cmp-kpi[data-grp="stations"] :is(.g-fleet,.g-area),.cmp-kpi[data-grp="area"] :is(.g-fleet,.g-st),.cmp-kpi:not([data-grp="all"]) .cmp-grp{display:none}
 @media print{.cmp-kpi :is(.g-fleet,.g-st,.g-area){display:table-cell!important}.cmp-kpi .cmp-grp{display:table-row!important}}
 .cmp-op{display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}.cmp-op i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
-.cmp-mx td.v{text-align:right;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--accent) var(--a),transparent)}
+.cmp-mx td.v{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--accent) var(--a),transparent)}
 .cmp-mx td.self{color:var(--muted);text-align:center}
 .cmp-root tr.cmp-sum td{font-weight:600}
 .cmp-grp th{font-size:.75rem;color:var(--muted);border-bottom:0}

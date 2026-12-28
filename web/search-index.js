@@ -30,6 +30,7 @@ export const SECTIONS = Object.freeze(/** @type {Record<string, string[]>} */ ({
   zonen: ['zw.title', 'zw.exportTitle', 'zw.historyTitle'],
   marktindex: ['mk.indexTitle', 'mk.weekTitle', 'mk.openTitle', 'mk.rnTitle', 'mk.evTitle', 'mk.prTitle', 'mk.scTitle', 'mk.opgTitle'],
   umfeld: ['geo.verTitle', 'geo.lowCells', 'geo.verTop', 'geo.unfTitle', 'geo.hotTitle', 'geo.zubTitle', 'geo.umwTitle', 'geo.planTitle'],
+  laden: ['lad.mapTitle', 'lad.fcTitle', 'lad.sitesTitle', 'lad.rankTitle', 'lad.opTitle'],
   oepnv: ['pt.mapTitle', 'pt.nowTitle', 'pt.pgTitle', 'pt.pgLines', 'pt.einTitle', 'pt.myTitle', 'pt.boardTitle', 'pt.ansTitle', 'pt.ausTitle', 'pt.lineTitle', 'pt.asTitle', 'pt.dashTitle', 'pt.hoursTitle', 'pt.stTitle', 'pt.lnTitle',
     'pt.segTitle', 'pt.umsTitle', 'pt.fpwTitle', 'pt.lueTitle', 'pt.effTitle', 'pt.pfTitle', 'pt.lmTitle', 'pt.hubTitle', 'pt.dlTitle', 'pt.listTitle'],
   laender: ['wl.ovTitle', 'tk.title', 'tk.mapTitle', 'tk.dayTitle', 'tk.chartBikes', 'tk.chartOut', 'tk.chartEmpty', 'tk.vsTitle'],

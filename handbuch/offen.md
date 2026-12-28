@@ -19,17 +19,16 @@ Die übrigen Ideen der 150er-Liste (ohne ★) waren nicht Teil des Go und sind o
 
 ## Ladestationen (Idee vom 22.12.2026)
 
-Gebaut: Sammler-Phase `laden`, Kasten in Meine Stadt, Messung der Prognose-Treffer (LD-3, erster Teil). Offen ([laden.md](laden.md#stand)):
+Gebaut: Sammler-Phase `laden`, Kasten in Meine Stadt, eigene Ansicht „Laden“, Messung der Prognose-Treffer (LD-3, erster Teil). Offen ([laden.md](laden.md#stand)):
 
 | Punkt | Warum noch offen |
 | --- | --- |
-| LD-1 eigene Ansicht mit Karte | braucht Status je Standort im veröffentlichten Stand (heute nur je Gemeinde) |
-| LD-2 Laderouten | groß, baut auf den Standorten aus LD-1 auf |
+| LD-2 Laderouten | groß; Standorte liegen seit 28.12.2026 vor |
 | LD-3 Rest: Feiertage, Kälte | sinnvoll erst mit einigen Wochen Verlauf |
-| LD-4 je Betreiber und Ladepark | der Stamm merkt sich den Betreiber nicht; Umbau heißt, ihn neu aufzubauen (ein paar Stunden ohne Lage) |
+| LD-4 Rest: Wochenbericht, Alarm | Ansicht „Laden“ zeigt Betreiber und Standorte seit 28.12.2026 |
 | LD-5 Frankreich | eigene Quelle und Einbindung |
 | LD-7 Datei je Bundesland | nicht nötig: `laden/lage.json` 207 KB, Grenze 300 KB |
-| LD-8 Disposition und Live-Karte | braucht die Standorte aus LD-1 |
+| LD-8 Disposition und Live-Karte | Standorte liegen seit 28.12.2026 vor (`laden/orte/`) |
 | LD-10 Vektorkacheln prüfen | offen |
 
 ## Braucht Felix

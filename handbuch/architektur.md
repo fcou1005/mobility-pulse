@@ -53,7 +53,7 @@ Innerhalb der längsten Phasen misst das Protokoll je Teil: „ÖPNV-Zeiten der 
 | `kalibrierung`, `grenzen` | Kalibrierung, Gemeindegrenzen |
 | `gebiet` | Dateien je Gemeinde für die Disposition (`scripts/gebiet.mjs`): `latest-core.json`, `ops-input/cells`, `ops-input/area`, `ops-input/zones` |
 | `alarme` | Alarme je Gemeinde (Obergrenze, Quelle aus, Zonen, Preise, Flottensprung, ÖPNV gestört, Nachfrage weicht ab, liefert kaum Fahrzeuge) → `auflagen/alarme.json`, Atom-Feeds `feeds/<AGS>.xml`; montags Wochenbericht → `auflagen/wochenbericht.json` (`wochenbericht.mjs`) |
-| `laden` | Belegung öffentlicher Ladepunkte je Gemeinde, einmal je Stunde (`lib/pulse-laden.js`, [Ladestationen](laden.md)) → `laden/lage.json` |
+| `laden` | Belegung öffentlicher Ladepunkte je Gemeinde, einmal je Stunde (`lib/pulse-laden.js`, [Ladestationen](laden.md)) → `laden/lage.json`, `laden/orte/<Land>.json`, `laden/gemeinden.json` |
 | `datenvertraege`, `abschluss` | Formatversion, Lizenzen und `status.json` |
 
 Die Umgebung der Disposition (`context/<AGS>.json`, Abstellflächen und Haltepunkte aus Overpass) hat ein festes Zeitbudget je Lauf
