@@ -88,12 +88,13 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
 {
   const http = await import('node:http'), { mkdtemp, readFile, writeFile, mkdir, rm } = await import('node:fs/promises'), os = await import('node:os'), path = await import('node:path');
   const { gzipSync, gunzipSync } = await import('node:zlib');
-  let n429 = 1, hits = 0, full = true, brokenLoc = false; const asked = /** @type {string[]} */ ([]), limits = /** @type {number[]} */ ([]);
+  let n429 = 1, hits = 0, full = true, brokenLoc = false, throttled = 0; const asked = /** @type {string[]} */ ([]), limits = /** @type {number[]} */ ([]);
   const L = [at('081110000000', 'S1', [1, 2, 3, 4, 5].map(i => ({ uid: i, original_uid: `o${i}`, evse_id: `DE*A*${i}`, ...ac }))), at('081110000000', 'S2', [{ uid: 6, original_uid: 'o6', evse_id: 'DE*A*6', ...hpc }])];
   const status = dx([['S1', 'o1', 'charging'], ['S1', 'o2', 'charging'], ['S1', 'o3', 'available'], ['S1', 'o4', 'available'], ['S1', 'o5', 'available'], ['S2', 'o6', 'outOfOrder']]);
   const srv = http.createServer((req, res) => {
     hits++; const u = new URL(req.url, 'http://x'), off = +(u.searchParams.get('offset') || 0); asked.push(u.pathname);
     if (u.pathname.endsWith('/sources')) { if (n429-- > 0) { res.writeHead(429); res.end('{}'); return; } res.end(JSON.stringify({ items: [{ uid: 'datex2_x', name: 'X', realtime_status: 'ACTIVE', attribution_license: 'cc-by/4.0', attribution_contributor: 'X AG' }, { uid: 'y', name: 'Y', realtime_status: 'ACTIVE', attribution_license: null }] })); return; }
+    if (u.pathname.endsWith('/locations') && throttled) { throttled++; res.writeHead(429); res.end('{}'); return; }
     if (u.pathname.endsWith('/locations') && brokenLoc) { res.writeHead(500); res.end('{}'); return; }
     if (u.pathname.endsWith('/locations')) { limits.push(+(u.searchParams.get('limit') || 0)); const items = L.slice(off, off + 1); res.end(JSON.stringify({ items, total_count: L.length, next_path: off + 1 < L.length ? 'x' : null })); return; }
     if (u.pathname === '/datex/v3.5/json/realtime' && u.searchParams.get('source_uids') === 'datex2_x') { res.end(JSON.stringify(full ? status : dx([['S1', 'o1', 'charging']]))); return; }
@@ -143,7 +144,10 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
     await mkdir(path.join(D3, 'laden'), { recursive: true }); await writeFile(path.join(D3, 'laden/stamm.json.gz'), gzipSync(JSON.stringify({ v: 2, evse, src: { datex2_x: { offset: 2, done: true, since: null, full: now - 3600e3 } } })));
     brokenLoc = true; await run(c3); const l3 = JSON.parse(await readFile(path.join(D3, 'laden/lage.json'), 'utf8')), v3 = JSON.parse(await readFile(path.join(D3, 'laden/versuch.json'), 'utf8'));
     assert(l3.g['08111000'].ac.join() === '5,2,0,0' && v3.aufbau === true, 'Phase: Umstieg von Fassung 2 ohne Lücke in der Lage, Aufbau geht beim nächsten Lauf weiter');
-    brokenLoc = false; await run({ ...c3, now: now + 20 * 60e3 });
+    // Drosselung (28.12.2026): zwei Ablehnungen, dann Schluss mit dem Stamm; die Lage kommt trotzdem
+    brokenLoc = false; throttled = 1; await run({ ...c3, now: now + 18 * 60e3 });
+    assert(throttled === 3 && JSON.parse(await readFile(path.join(D3, 'laden/lage.json'), 'utf8')).at === now + 18 * 60e3, `Phase: gedrosselt höchstens zwei Versuche (${throttled - 1}), Lage trotzdem frisch`);
+    throttled = 0; await run({ ...c3, now: now + 36 * 60e3 });
     assert(JSON.parse(await readFile(path.join(D3, 'laden/orte/08.json'), 'utf8')).o.length === 2, 'Phase: danach mit Standorten');
     await rm(D3, { recursive: true, force: true });
   }

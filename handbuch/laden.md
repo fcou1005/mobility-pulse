@@ -18,7 +18,8 @@ keinen Status. Quellen ohne Lizenzangabe (z. B. Eulektro, Midorion, PBW) bleiben
 ## Abruf
 
 Rücksicht auf den öffentlichen Dienst: Anfragen mit `offset` oder `limit` ab 500 drosselt er je Gerät (HTTP 429). Zwischen zwei
-Anfragen liegen 5 s, bei 429 wartet die Phase 20 bis 60 s.
+Anfragen liegen 5 s, zwischen zwei Seiten des Stamms 12 s (seit 28.12.2026). Bei 429 wartet die Phase bis zu 60 s; lehnt der Dienst eine
+Seite zweimal ab, macht erst der nächste Lauf weiter.
 
 - **Stamm** (Ladepunkt → Gemeinde, Leistungsklasse, Kennung): Standorte der Echtzeit-Quellen aus `/v1/locations`, einmal voll, danach
   nur geänderte (`modified_since`). Gemeinde aus dem Regionalschlüssel (`official_region_code`, 12 Stellen → AGS 8 Stellen).

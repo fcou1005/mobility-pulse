@@ -15,7 +15,7 @@ import * as LO from '../../lib/pulse-laden-orte.js';
 import * as SV from '../../lib/pulse-schema.js';
 import { LAND, ZONE } from '../../lib/pulse-zone.js';
 
-const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, EVERY_BUILD_MS = 15 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
+const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), PAGE_PAUSE_MS = +(process.env.LADEN_PAGE_PAUSE_MS ?? process.env.LADEN_PAUSE_MS ?? 12000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = 55 * 60e3, EVERY_BUILD_MS = 15 * 60e3, REFRESH_MS = 24 * 3600e3, PROG_H = 12, PROG_TOP = 400;
 
 export async function run(ctx) {
   const { DATA, now, log, UA } = ctx, base = process.env.LADEN_URL ?? LD.LADEN.base;
@@ -38,12 +38,16 @@ export async function run(ctx) {
   // nacheinander mit PAUSE_MS Abstand, bei 429 bis zu dreimal länger warten
   const sleep = (/** @type {number} */ ms) => new Promise(r => setTimeout(r, ms));
   let lastAt = 0;
-  const get = async (/** @type {string} */ rel, /** @type {number|undefined} */ ms = undefined) => {
-    for (let i = 0; i < 4; i++) {
+  // Seiten des Stamms (tries 2, 28.12.2026): der Dienst zählt Massenabfragen je Minute; nach einer Ablehnung eine Minute Ruhe, nach der zweiten hört
+  // der Lauf mit dem Stamm auf (halt) und macht beim nächsten weiter, statt jede Quelle neu zu versuchen und den Sammler aufzuhalten
+  let halt = false;
+  const get = async (/** @type {string} */ rel, /** @type {number|undefined} */ ms = undefined, { tries = 4, pause = PAUSE_MS } = {}) => {
+    for (let i = 0; i < tries; i++) {
       if (Date.now() > deadline) { lastErr = 'Zeitbudget erreicht'; return null; } // den Sammler je Schritt höchstens das Budget aufhalten
-      const wait = lastAt + PAUSE_MS - Date.now(); if (wait > 0) await sleep(wait);
+      const wait = lastAt + pause - Date.now(); if (wait > 0) await sleep(wait);
       const j = await get1(rel, ms); lastAt = Date.now(); if (j) return j;
-      await sleep(lastErr === 'HTTP 429' ? RETRY_MS * (i + 1) : RETRY_MS / 6);
+      if (tries < 4 && i === tries - 1) { halt = lastErr === 'HTTP 429'; break; }
+      await sleep(lastErr === 'HTTP 429' ? RETRY_MS * (tries < 4 ? 3 : i + 1) : RETRY_MS / 6);
     }
     return null;
   };
@@ -69,14 +73,15 @@ export async function run(ctx) {
       if (q.done) { q.since = new Date(q.full).toISOString().slice(0, 19) + 'Z'; q.offset = 0; q.done = false; q.full = null; }
       if (q.offset === 0 && !q.started) q.started = now;
       while (Date.now() - t0 < stammMs) {
-        const page = await get(`locations?source_uid=${encodeURIComponent(s.uid)}&limit=${LD.LADEN.page}&offset=${q.offset}${q.since ? `&modified_since=${q.since}` : ''}`, 120000);
+        const page = await get(`locations?source_uid=${encodeURIComponent(s.uid)}&limit=${LD.LADEN.page}&offset=${q.offset}${q.since ? `&modified_since=${q.since}` : ''}`, 120000, { tries: 2, pause: PAGE_PAUSE_MS });
         if (!page) break;
         Object.assign(st, LD.addLocations(st, page.items || []), LO.addSites(st, page.items || [])); changed = true;
         q.offset += (page.items || []).length;
         if (!page.next_path || !(page.items || []).length) { q.done = true; q.full = q.started || now; q.started = null; break; }
       }
-      if (Date.now() - t0 >= stammMs) break;
+      if (halt || Date.now() - t0 >= stammMs) break;
     }
+    if (halt) log('Laden: Dienst drosselt (429), Standorte im nächsten Lauf weiter');
     const done = sources.filter(s => st.src[s.uid]?.full).length; if (done === sources.length) st.ready = true;
     if (changed || !existsSync(stFile)) await writeFile(stFile, gzipSync(JSON.stringify(st))); // 4 MB, nur bei neuen Standorten schreiben
     const partial = building && done < sources.length; if (partial) await writeFile(tryFile, JSON.stringify({ at: now, aufbau: true }));
