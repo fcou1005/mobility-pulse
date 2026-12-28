@@ -163,17 +163,24 @@ export function predictEns(/** @type {Float64Array[] & { ok?: Uint8Array }} */ X
  * (Selbstprüfung offline, Mittel aus Gruppe-Tag und Gruppe-Stunde): ohne KI 15,90 → mit Niveau 15,22; ens mit Chronos 13,73, Chronos allein 13,89.
  * Niveau je Stadt 15,27, je Gruppe 15,30, global 15,27; beta 1 oder 2–3 Vortage nicht besser. Bei Chronos und ens schadet das Niveau
  * (Chronos 13,63 → 14,04): Chronos kennt die letzten Tage schon. Vorwoche und „wie gestern“ als weitere Basismodelle: 15,74, nicht genommen.
+ * Seit 28.12.2026 nur zwischen gleichartigen Tagen (Werktag → Werktag, Wochenende → Wochenende): die Stimmung eines Sonntags sagt nichts über den Montag.
+ * Rückblick 25.11.–26.12.2026: an vier Montagen im Mittel 1,8 Punkte schlechter mit Niveau (21.12.: 28,2 statt 21,1 %), an den übrigen Tagen 0,1 besser.
  */
 export const KLASSIK = Object.freeze({ beta: 0.5, k: 50 });
 /** Basismodelle ohne Chronos (Bit für Chronos gelöscht: Gewichte wie für Zeilen ohne Chronos) */
 export const ensRest = (/** @type {Float64Array[] & { ok?: Uint8Array }} */ X) => Object.assign([...X], { ok: Uint8Array.from(X.ok || new Uint8Array(X[0].length).fill(FULL), (o) => o & ~CHR) });
 /** Niveau je Fahrzeugart aus scoreDay byType des Vortags ([Gruppe-Tag, Gruppe-Stunde, Starts, erwartet]) */
-export function klassikLevel(/** @type {Record<string, number[]> | null | undefined} */ byType, o = KLASSIK) {
-  const m = new Map(); for (const [ty, a] of Object.entries(byType || {})) if (Array.isArray(a) && a[2] >= 0 && a[3] >= 0) m.set(ty, ((a[2] + o.k) / (a[3] + o.k)) ** o.beta);
+export function klassikLevel(/** @type {Record<string, number[]> | null | undefined} */ byType, o = KLASSIK, day = /** @type {string | null} */ (null)) {
+  const m = /** @type {Map<string, number> & { day?: string | null }} */ (new Map()); m.day = day; for (const [ty, a] of Object.entries(byType || {})) if (Array.isArray(a) && a[2] >= 0 && a[3] >= 0) m.set(ty, ((a[2] + o.k) / (a[3] + o.k)) ** o.beta);
   return m;
 }
-/** Mischung × Niveau der Fahrzeugart der Zeile (ohne Eintrag 1) */
-export const applyLevel = (/** @type {ArrayLike<number>} */ mu, /** @type {(j: number) => string} */ keyOf, /** @type {Map<string, number> | null} */ lv) => Float64Array.from(mu, (x, j) => x * (lv?.get(typeOf(keyOf(j))) ?? 1));
+const weekend = (/** @type {string} */ d) => { const w = new Date(`${d}T12:00:00Z`).getUTCDay(); return w === 0 || w === 6; };
+/** Mischung × Niveau der Fahrzeugart der Zeile (ohne Eintrag 1; Tag der Zeile von anderer Art als der geprüfte Tag: 1) */
+export const applyLevel = (/** @type {ArrayLike<number>} */ mu, /** @type {(j: number) => string} */ keyOf, /** @type {(Map<string, number> & { day?: string | null }) | null} */ lv, /** @type {((j: number) => string | null) | null} */ dayAt = null) => {
+  const from = lv?.day ? weekend(lv.day) : null, memo = new Map();
+  const ok = (/** @type {number} */ j) => { const d = from == null ? null : dayAt?.(j); if (!d) return true; let r = memo.get(d); if (r === undefined) memo.set(d, r = weekend(d) === from); return r; };
+  return Float64Array.from(mu, (x, j) => (ok(j) ? x * (lv?.get(typeOf(keyOf(j))) ?? 1) : x));
+};
 /** Kontrolle: alle Basismodelle mit echtem Wert gleich gewichtet */
 export const predictMean = (/** @type {Float64Array[] & { ok?: Uint8Array }} */ X) => Float64Array.from(X[0], (_, j) => { const w = equalW(X.ok ? X.ok[j] : FULL); let s = 0; for (let k = 0; k < K; k++) s += w[k] * X[k][j]; return s; });
 

@@ -99,7 +99,7 @@ export function evaluateDays(R, evalIdx, { weatherEnabled = true, fb = null, day
         // Kombination ohne KI (KLASSIK): ensK ohne, klassik mit Niveau des Vortags (Wertung ensK des Vortags, aus diesem Lauf oder log.json)
         const muK = predictEns(ensRest(X), keyOf, WE), pk = out[d - 1]?.models?.ensK?.byType ?? evalsBefore?.[dayName(d - 1)]?.models?.ensK?.byType;
         res.models.ensK = scoreDay(R, test, muK, m1.phi, { split: true, mask });
-        res.models.klassik = scoreDay(R, test, applyLevel(muK, keyOf, klassikLevel(pk)), m1.phi, { split: true, mask, byAgs: true });
+        res.models.klassik = scoreDay(R, test, applyLevel(muK, keyOf, klassikLevel(pk, undefined, dayName(d - 1)), () => day), m1.phi, { split: true, mask, byAgs: true });
         ensUpdate(fbE, day, keyOf, test.map(i => R.y[i]), X);
       }
       if (last) { const alt = {}; for (const mode of ['class', 'mean']) { const lx = lastExposure(days, d, { target: days[d].cls, mode }); let se = 0, sa = 0; for (const i of test) { const v = lx.get(R.keys[R.g[i]])?.[R.hr[i]] ?? 0; se += R.e[i]; sa += Math.abs(v * R.f[i] - R.e[i]); } alt[mode] = se > 0 ? +(sa / se).toFixed(4) : null; } res.expoErrAlt = alt; }
@@ -370,7 +370,7 @@ export function predictAll(R, days, before, trainSel, F, sel, want, { envFit = {
     const WE = ensWeights(fbE), keyOf = (/** @type {number} */ j) => String(R.keys[F.g[sel[j]]]);
     if (want.has('ens')) out.set('ens', predictEns(X, keyOf, WE));
     if (want.has('mittel')) out.set('mittel', predictMean(X));
-    if (want.has('klassik')) out.set('klassik', applyLevel(predictEns(ensRest(X), keyOf, WE), keyOf, klassikLv)); // ohne KI, Niveau des letzten geprüften Tags
+    if (want.has('klassik')) out.set('klassik', applyLevel(predictEns(ensRest(X), keyOf, WE), keyOf, klassikLv, (j) => dayOfRow(sel[j]))); // ohne KI, Niveau des letzten geprüften Tags
   }
   for (const k of ['naive', 'week']) if (want.has(k)) { const b = predictBaseline(R, days, before, F, sel, k, dayOfRow), fill = out.get('hybrid'); out.set(k, Float64Array.from(b, (x, j) => (Number.isFinite(x) ? x : fill[j]))); }
   // Überstreuung je Modell für das 80-%-Band: gepoolt aus seinem Fit, Profil 1, sonst aus dem Modell mit Umgebung

@@ -23,11 +23,12 @@ export const FORECAST_VERSION = 1;
 // Frost, Schnee, Hitze (23.11.2026) bewusst ohne neue Fassung: ein Neuaufbau kürzte die Selbstprüfung von 17 auf 9 Tage und Chronos von 15 auf 8
 // (die Rückschau reicht nur 8 Tage) – der DM-Test (14 Tage) für chronos/blend/ens hinge dann bis Anfang Dezember. Neue Tage zählen mit den neuen Merkmalen.
 // Andere Fassung im Log → evals und Lernstand neu.
-export const EVAL_VERSION = 9;
-/** Wertungen, die eine neue Fassung übernimmt: 9 (28.12.2026: Messlöcher, Weihnachten bis Neujahr) rechnet nur die Tage des Prüffensters neu, ältere aus
+// 10 (28.12.2026 abends) = Lochstunden zählen nicht mehr als Fahrzeugbestand des nächsten Tags, bundesweite Löcher, Niveau nur zwischen gleichartigen Tagen.
+export const EVAL_VERSION = 10;
+/** Wertungen, die eine neue Fassung übernimmt: 9 und 10 (28.12.2026: Messlöcher, Weihnachten bis Neujahr) rechnen nur die Tage des Prüffensters neu, ältere aus
  *  Fassung 8 bleiben – sonst fehlten dem Vorsprung-Test (DM.minDays) zwei Wochen und Chronos und die Kombinationen wären so lange gesperrt.
  * @param {any} prev log.json */
-export const keepEvals = (prev) => (prev?.evalVersion === EVAL_VERSION || prev?.evalVersion === 8 ? { ...(prev.evals || {}) } : {});
+export const keepEvals = (prev) => ([8, 9, EVAL_VERSION].includes(prev?.evalVersion) ? { ...(prev.evals || {}) } : {});
 export const GATES = {
   minTrainDays: 2,        // weniger Tage: keine Prognose
   minEvalDays: 3,         // ausgewertete Tage, ab denen ein Modell zur Wahl steht

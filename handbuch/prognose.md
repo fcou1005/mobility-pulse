@@ -26,6 +26,15 @@ Ein selbstprüfendes Modell für **Fahrtbeginne je Stunde über alle Anbieter un
   Fahrtbeginne; 25.12. 18 Uhr: 272 statt 2.600). Das Modell lernte daraus „hier fährt niemand“ und bekam die Stunde als Fehler angerechnet. Loch = unter
   55 % dessen, was die Nachbarstunden erwarten lassen (üblicher Anteil der Stunde, Median der anderen Tage gleicher Tagart). Behandelt wie
   Ausfallstunden; das Ist im Verlauf bleibt.
+- **Nachgeschärft am 28.12.2026 abends** (Fassung 10, Rückrechnung ohne KI-Modell, Woche 15.–22.12.: 17,9 → 15,6 %, 9.–14.12.: 16,0 → 16,2 %):
+  - Eine Lochstunde senkte den angenommenen Fahrzeugbestand derselben Stunde am nächsten Tag (16.12. 13 Uhr: rund 2.000 Fahrten erwartet, 9.700 gezählt).
+    `lastExposure` nimmt dafür jetzt den Tag davor.
+  - Fehlt eine Stunde bundesweit (unter 65 % der Erwartung), gilt sie für alle Anbieter als Loch, auch für kleine.
+  - Chronos bekommt Lochstunden und Fahrt-Spitzen als fehlende Werte.
+  - Die Niveau-Korrektur vom Vortag gilt nur zwischen gleichartigen Tagen. Vom Sonntag auf den Montag kostete sie im Mittel 1,8 Punkte.
+  - Geprüft und verworfen: 42 statt 21 Lerntage (0,0 bis 0,2 Punkte), Wetterwirkung je Fahrzeugart, Tageszeit und Wochenende (0,0; auch mit dem
+    gemessenen Wetter wird es nicht besser), geglätteter Fahrzeugbestand (unter 0,1).
+  - Zerlegung des Rests (klassik, 9.–22.12.): rund 7 Punkte Zufall, rund 2 Punkte gemeinsame Tagesschwankung aller Städte, der Rest je Stadt.
 - **Weihnachten bis Neujahr (28.12.2026, `lib/pulse-forecast-fest.js`, `EVAL_VERSION` 9):** Vom 23.12. bis 6.1. bekommt jede Stunde einen Faktor je
   Tagtyp, Tageszeit und Fahrzeugart auf die Fahrzeugstunden (`R.f`, `F.f`). Quelle: Raddauerzählstellen München (dl-de/by-2-0, 16 Winter 2008–2025 ohne
   2020/21, bereinigt um Zählstelle, Tagtyp, Temperatur und Regen) und die eigenen Fahrten vom 23. bis 27.12.2026; beide passen bei Leihrädern zusammen

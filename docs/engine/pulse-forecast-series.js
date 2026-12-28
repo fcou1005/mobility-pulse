@@ -86,7 +86,8 @@ export function lastExposure(days, beforeIdx = days.length, { target = null, mod
     for (const [k, g] of Object.entries(d.groups)) {
       if (!Array.isArray(g.vmin)) continue; let a = hist.get(k); if (!a) hist.set(k, a = Array.from({ length: 24 }, () => []));
       const c = byClass ? d.cls(k.split('|')[0]) : 0;
-      for (let h = 0; h < 24; h++) if (d.hourMin[h] >= (h === 23 ? GATES.lastHourMin : GATES.hourMinObserved) && (g.vmin[h] || 0) > 0) { a[h].push([g.vmin[h] / 60, c]); seenAt.set(k, di); }
+      const out = d.out?.[k] || 0; // Ausfall- und Lochstunden (28.12.2026): ihre halben Fahrzeugminuten halbierten sonst dieselbe Stunde am nächsten Tag
+      for (let h = 0; h < 24; h++) if (!((out >> h) & 1) && d.hourMin[h] >= (h === 23 ? GATES.lastHourMin : GATES.hourMinObserved) && (g.vmin[h] || 0) > 0) { a[h].push([g.vmin[h] / 60, c]); seenAt.set(k, di); }
     }
   }
   const last = new Map(), upto = Math.min(beforeIdx, days.length);
@@ -109,7 +110,7 @@ export function lastExposure(days, beforeIdx = days.length, { target = null, mod
  * Modellwahl wie im Betrieb: chooseModel über die Auswertungen der Tage < Tag. Rückgabe { model, trainDays, scopes } oder null (zu wenige Tage).
  */
 /** Niveau der Kombination ohne KI aus dem jüngsten geprüften Tag vor before (Wertung ensK, KLASSIK) */
-const klassikLvOf = (/** @type {any} */ evals, before = '9999') => { const d = Object.keys(evals || {}).sort().reverse().find(x => x < before && evals[x]?.models?.ensK?.byType); return klassikLevel(d ? evals[d].models.ensK.byType : null); };
+const klassikLvOf = (/** @type {any} */ evals, before = '9999') => { const d = Object.keys(evals || {}).sort().reverse().find(x => x < before && evals[x]?.models?.ensK?.byType); return klassikLevel(d ? evals[d].models.ensK.byType : null, undefined, d ?? null); };
 export function planDay(R, days, di, day, wx, calendar, evals, fb = null, { mem = null, prior: memPrior = null, ctx = null, live = null, ext = null, fbC = null, fbE = null } = {}) {
   const trainSel = []; for (let i = 0; i < R.n; i++) if (R.day[i] < di) trainSel.push(i);
   const trainDays = new Set(trainSel.map(i => R.day[i])).size;

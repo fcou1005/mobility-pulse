@@ -60,8 +60,8 @@ assert(JSON.stringify(Object.keys(FC.keepEvals({ evalVersion: 8, evals: { a: 1 }
   assert(FC.holeMasks(docs).list.length === 0, 'ohne Einbruch keine Löcher, auch nicht am Morgensprung');
   for (const k of Object.keys(docs[7].groups)) docs[7].groups[k].startP[13] = 2;
   const m = FC.holeMasks(docs);
-  assert(m.masks['2026-12-14']['08111000|Voi|scooter'] === 1 << 13 && m.masks['2026-12-14']['05315000|Voi|scooter'] === 1 << 13 && !m.masks['2026-12-14']['08111000|Klein|bike'], 'Loch um 13 Uhr bei Voi in allen Gemeinden, kleine Anbieter nicht');
-  assert(m.list.length === 1 && m.list[0][0] === '2026-12-14' && m.list[0][1] === 13 && m.list[0][2] === 'Voi', `Liste: ${JSON.stringify(m.list)}`);
+  assert(m.masks['2026-12-14']['08111000|Voi|scooter'] === 1 << 13 && m.masks['2026-12-14']['05315000|Voi|scooter'] === 1 << 13 && m.masks['2026-12-14']['08111000|Klein|bike'] === 1 << 13, 'Loch um 13 Uhr bundesweit: gilt in allen Gemeinden auch für kleine Anbieter');
+  assert(m.list.length === 2 && m.list.every(x => x[0] === '2026-12-14' && x[1] === 13) && m.list.map(x => x[2]).join() === 'Voi,*', `Liste: ${JSON.stringify(m.list)}`);
   // zwei Stunden hintereinander (15.12.2026, 13 und 14 Uhr)
   for (const k of Object.keys(docs[7].groups)) docs[7].groups[k].startP[14] = 1;
   assert(FC.holeMasks(docs).masks['2026-12-14']['08111000|Voi|scooter'] === ((1 << 13) | (1 << 14)), 'zwei Stunden in Folge');
