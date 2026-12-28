@@ -177,6 +177,7 @@ export default {
   "lad.nUnknown": "{n} ohne Meldung",
   "lad.route": "Route",
   "lad.building": "Die Standorte werden gerade eingelesen und erscheinen in den nächsten Stunden. Die Zahlen oben stimmen schon.",
+  "lad.partial": "Standorte werden noch eingelesen, bisher sind nicht alle dabei. Karte, Liste und Betreiber füllen sich in den nächsten Stunden, die Zahlen ganz oben sind vollständig.",
   "lad.noSites": "Hier meldet kein Standort seinen Stand.",
   "lad.fcTitle": "Belegung in den nächsten 12 Stunden",
   "lad.fcSub": "{name}, Anteil der belegten Ladepunkte",

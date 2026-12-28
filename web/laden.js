@@ -115,6 +115,7 @@ async function cityParts(el, ctx, L, G, ags, run) {
   };
   el.querySelector('#lad-keys').innerHTML = ['free', 'full', 'broken', 'unknown'].map(k => `<span><i class="${k}" style="--c:${st[k]}"></i>${t(`lad.st_${k}`)}</span>`).join('') + `<span>${t('lad.sizeNote')}</span>`;
   const O = byOperator(rows, ops);
+  if (!D.fertig) el.querySelector('#lad-ctl').insertAdjacentHTML('beforebegin', `<p class="warn-text small" id="lad-part">${t('lad.partial')}</p>`);
   more.innerHTML = `<div class="panel"><div class="panel-head"><div><h2 data-i18n="lad.sitesTitle">${t('lad.sitesTitle')}</h2><div class="sub">${t('lad.sitesSub')}</div></div></div><div id="lad-sites"></div></div>${operatorsPanel(ctx, O.map(o => [o.op, o.sites, o.n, o.busy, o.broken, o.unknown, o.hpc]))}${rankPanel()}`; const rank = () => ranking(el, more.querySelector('#lad-rank'), ctx, () => cityRows(ctx, L, G), ags); rank();
   controls(el, ctx, () => { S.more = S.rank = 15; draw(false); rank(); }, true); draw(true);
 }
@@ -160,7 +161,7 @@ function deParts(el, ctx, L, G) {
     ranking(el, more.querySelector('#lad-rank'), ctx, list);
   };
   el.querySelector('#lad-keys').innerHTML = OPAC.map((o, i) => `<span><i class="sq" style="background:color-mix(in srgb,var(--accent) ${Math.round(o * 100)}%,transparent)"></i>${i === 0 ? t('lad.lvUnder', { p: pc(LEVEL[0]) }) : i === LEVEL.length ? t('lad.lvOver', { p: pc(LEVEL[i - 1]) }) : `${f(LEVEL[i - 1] * 100, 0)}–${pc(LEVEL[i])}`}</span>`).join('') + `<span>${t('lad.lvNote')}</span>`;
-  more.innerHTML = `${rankPanel()}${operatorsPanel(ctx, L.betreiber)}`;
+  const st = L.stamm, part = st && st.quellenFertig < st.quellen; more.innerHTML = `${rankPanel()}${part ? `<p class="warn-text small">${t('lad.partial')}</p>` : ''}${operatorsPanel(ctx, L.betreiber)}`;
   controls(el, ctx, () => { S.more = S.rank = 15; draw(false); }, false); draw(true);
 }
 

@@ -177,6 +177,7 @@ export default {
   "lad.nUnknown": "{n} not reporting",
   "lad.route": "Directions",
   "lad.building": "The sites are being read in and will appear within the next hours. The figures above are already correct.",
+  "lad.partial": "Sites are still being read in, so some are missing. Map, list and operators fill up over the next hours; the figures at the top are complete.",
   "lad.noSites": "No site reports its status here.",
   "lad.fcTitle": "Occupancy over the next 12 hours",
   "lad.fcSub": "{name}, share of charging points in use",
