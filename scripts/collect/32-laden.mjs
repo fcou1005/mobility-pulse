@@ -16,7 +16,7 @@ import { publishLaden } from '../energie/laden-stand.mjs';
 import { LAND, ZONE } from '../../lib/pulse-zone.js';
 
 const ENERGIE_STAND = 'https://raw.githubusercontent.com/fcou1005/mobility-pulse/energie-de/stand.json';
-const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), PAGE_PAUSE_MS = +(process.env.LADEN_PAGE_PAUSE_MS ?? process.env.LADEN_PAUSE_MS ?? 12000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = (process.env.ENERGIE ? 25 : 55) * 60e3, EVERY_BUILD_MS = 15 * 60e3, REFRESH_MS = 24 * 3600e3;
+const PAUSE_MS = +(process.env.LADEN_PAUSE_MS ?? 5000), PAGE_PAUSE_MS = +(process.env.LADEN_PAGE_PAUSE_MS ?? process.env.LADEN_PAUSE_MS ?? 12000), BUDGET_MS = +process.env.LADEN_BUDGET_MS || 240000, BUILD_MS = +process.env.LADEN_BUILD_MS || 240000, RETRY_MS = +(process.env.LADEN_RETRY_MS ?? 20000), STAMM_BUDGET_MS = +process.env.LADEN_STAMM_MS || 60000, EVERY_MS = (process.env.ENERGIE ? 18 : 55) * 60e3, EVERY_BUILD_MS = 15 * 60e3, REFRESH_MS = 24 * 3600e3;
 
 /** hat der eigene Sammler in den letzten 3 Stunden veröffentlicht? */
 async function energieFresh(/** @type {number} */ now, /** @type {string} */ UA) {

@@ -35,6 +35,7 @@ const run = (cmd, scenario) => {
 };
 const disp = (r, wf) => r.api.filter(l => l === `POST /actions/workflows/${wf}/dispatches`).length;
 { const r = run('sammler', 'ok'); assert(r.code === 0 && disp(r, 'collect.yml') === 1 && disp(r, 'waechter.yml') === 0 && /Takt 20 Min.*warte 900 s/.test(r.out) && /Partnerkette waechter.yml: aktiv/.test(r.out), `Sammler normal: ein Anstoß, Wächter aktiv (${r.out.split('\n').filter(Boolean).slice(-3).join(' | ')})`); }
+{ const r = run('sammler', 'neben'); assert(r.code === 0 && disp(r, 'energie.yml') === 1 && disp(r, 'oepnv-live.yml') === 0 && disp(r, 'collect.yml') === 1, 'Nebenläufe: Energie angestoßen, laufendes „ÖPNV live“ nicht doppelt, Sammler-Kette unverändert'); }
 { const r = run('sammler', 'fehlstart'); assert(r.code === 0 && disp(r, 'collect.yml') === 2 && /collect.yml: fehlstart/.test(r.out), `Fehlstart erst nach 2 Min. erkannt → zweiter Anstoß (${disp(r, 'collect.yml')})`); }
 { const r = run('sammler', 'haengt'); assert(r.code === 0 && disp(r, 'collect.yml') === 2 && r.api.some(l => /^POST \/actions\/runs\/\d+\/cancel$/.test(l)) && /collect.yml: haengt/.test(r.out), 'hängender neuer Lauf: abbrechen, neu anstoßen'); }
 { const r = run('sammler', 'wdeadhang'); assert(r.code === 0 && disp(r, 'waechter.yml') === 1 && r.api.includes('POST /actions/runs/300/cancel') && /Partnerkette waechter.yml: hängt/.test(r.out), 'Wächter hängt seit Stunden in der Warteschlange: Sammler bricht ihn ab und stößt einen neuen an'); }

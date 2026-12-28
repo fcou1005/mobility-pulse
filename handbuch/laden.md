@@ -52,7 +52,8 @@ weniger). Rückblick für Orte ab 60 Ladepunkten, +1 Std.: AC 1,39 statt 1,57 (w
 ## Eigener Sammler je Land
 
 `scripts/energie.mjs` läuft seit 28.12.2026 in `.github/workflows/energie.yml` (Vorlage `scripts/energie-workflow.yml`) alle 30 Minuten, je
-Land ein Auftrag, und veröffentlicht in eigene Branches mit einem Commit: `energie-de`, `energie-fr`. Der große Sammler überspringt seine
+Land ein Auftrag, und veröffentlicht in eigene Branches mit einem Commit: `energie-de`, `energie-fr`. Weil GitHub Zeitpläne oft um Stunden
+verschiebt, stößt der große Sammler ihn nach jedem Lauf mit an (`KETTE.neben`, `scripts/kette.mjs`). Der große Sammler überspringt seine
 Phase `laden`, solange `energie-de/stand.json` höchstens 3 Stunden alt ist, und springt sonst wieder ein. Die Seite nimmt den Stand aus dem
 eigenen Branch, sonst den aus `data` (`web/laden-data.js`).
 

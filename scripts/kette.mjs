@@ -63,6 +63,14 @@ async function partner(wf, deadline) {
     if (n.kick) await kick(wf, null, deadline);
   } catch (e) { warn(`Partnerkette ${wf}: ${/** @type {any} */ (e).message}`); }
 }
+/** Nebenläufe anstoßen (Energie, ÖPNV live), ohne auf den Start zu warten; ein Fehler hält die Kette nicht auf */
+async function neben() {
+  for (const [wf, min] of Object.entries(KETTE.neben)) try {
+    const s = chainState(await runs(wf), { now: clock() }), alt = (clock() - s.lastCreated) / 60e3; for (const r of s.stuck) await cancel(r.id);
+    if (s.active.length || alt < min) { log(`Nebenlauf ${wf}: ${s.active.length ? 'aktiv' : `vor ${Math.round(alt)} Min.`}`); continue; }
+    await gh('POST', `/actions/workflows/${wf}/dispatches`, { ref: 'main' }); log(`Nebenlauf ${wf} angestoßen`);
+  } catch (e) { log(`Nebenlauf ${wf}: ${/** @type {any} */ (e).message}`); }
+}
 /** Ausfall-Issue (Label „ausfall“), höchstens eins offen @param {string} title @param {string} body */
 async function issue(title, body) {
   try {
@@ -73,6 +81,7 @@ async function issue(title, body) {
 }
 
 async function sammler() {
+  await neben();
   const start = clock(), deadline = start + 30 * 60e3; // Job-Grenze 40 Min., der Sammler braucht davor bis zu 10
   const others = async () => { const s = chainState(await runs('collect.yml'), { now: clock(), self: ME }); for (const r of s.stuck) await cancel(r.id); return s.active.length; };
   if (await others()) { log('Ein anderer Lauf ist aktiv oder wartet, keine zweite Kette'); await partner('waechter.yml', deadline); return true; }

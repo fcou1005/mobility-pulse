@@ -7,7 +7,8 @@ let t = T0, nextId = 1000;
 const sc = process.env.KETTE_SCENARIO || 'ok', LOG = process.env.KETTE_FAKE_LOG;
 const iso = (/** @type {number} */ x) => new Date(x).toISOString();
 /** @type {Record<string, any[]>} */
-const runs = { 'collect.yml': [], 'waechter.yml': [] };
+const runs = { 'collect.yml': [], 'waechter.yml': [], 'energie.yml': [], 'oepnv-live.yml': [] };
+if (sc === 'neben') runs['oepnv-live.yml'].push({ id: 480, status: 'in_progress', conclusion: null, created_at: iso(T0 - 600e3), run_started_at: iso(T0 - 590e3) });
 // Ausgangslage: der eigene Lauf (GITHUB_RUN_ID 500) und je Szenario hängende oder alte Läufe
 runs['collect.yml'].push({ id: 500, status: 'in_progress', conclusion: null, created_at: iso(T0 - 600e3), run_started_at: iso(T0 - 590e3) });
 if (sc === 'wdeadhang') runs['waechter.yml'].push({ id: 300, status: 'queued', conclusion: null, created_at: iso(T0 - 7200e3), run_started_at: null });
