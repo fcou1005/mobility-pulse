@@ -19,7 +19,7 @@ const FILES = {
   markt: ['index/<JJJJ-MM>.json', 'index/laufend.json', 'index/index.json', 'markt/wirkung.json', 'markt/scout.json', 'markt/regen.json', 'grafik/index.json', 'offen/index.json'],
   akku: ['akku/<AGS>.json', 'akku/bewertung.json'],
   oepnv: ['oepnv/<AGS>.json', 'oepnv/live/<AGS>.json', 'oepnv/wirkung.json', 'oepnv/index.json'],
-  geo: ['versorgung/<AGS>.json', 'versorgung/index.json', 'zubringer/index.json', 'abstell/<AGS>.json', 'unfall/<AGS>.json', 'unfall/index.json', 'umweg/<AGS>.json', 'umweg/index.json', 'pop/index.json'],
+  geo: ['versorgung/<AGS>.json', 'versorgung/index.json', 'zubringer/index.json', 'namen/<AGS>.json', 'abstell/<AGS>.json', 'unfall/<AGS>.json', 'unfall/index.json', 'umweg/<AGS>.json', 'umweg/index.json', 'pop/index.json'],
   tokio: ['tokio/index.json', 'tokio/stationen.json', 'tokio/stand.json', 'tokio/<Tag>.json'],
   welt: ['welt/index.json'],
   land: ['laender/<Land>/land.json', 'laender/<Land>/schluessel.json'],

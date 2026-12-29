@@ -144,6 +144,13 @@ export async function run(ctx) {
         if (doc.cells.rows.length || doc.prev?.rows.length) await writeFile(path.join(adir, `${ags}.json`), JSON.stringify(doc));
       }
     }
+    // ---------- Ortsnamen (29.12.2026): Haltestellen je Gemeinde, damit Tabellen „nahe Charlottenplatz“ statt Koordinaten zeigen (web/nah.js) ----------
+    const nDir = path.join(DATA, 'namen'); await mkdir(nDir, { recursive: true });
+    for (const ags of active) {
+      const f = path.join(nDir, `${ags}.json`), bl = gtfsDocs[stateOf(ags)]?.ags?.[ags]; if (!bl?.length || (!fresh && existsSync(f))) continue;
+      await writeFile(f, JSON.stringify({ schemaVersion: SV.SCHEMA.geo, ags, attribution: G.GTFS.attribution, fields: ['lat', 'lon', 'name'], rows: G.stopNames(bl) }));
+    }
+    for (const f of (await readdir(nDir)).filter(x => !active.includes(x.replace('.json', ''))).slice(0, 50)) await rm(path.join(nDir, f), { force: true });
     // ---------- Kopien aus geo: Unfälle, Umwegfaktor, Zensus-Abgleich ----------
     if (fresh || !existsSync(path.join(DATA, 'unfall', 'index.json')) || (existsSync(path.join(cacheDir, 'wege', 'index.json')) && !existsSync(path.join(DATA, 'wege', 'index.json')))) {
       for (const sub of ['unfall', 'umweg', 'wege']) {

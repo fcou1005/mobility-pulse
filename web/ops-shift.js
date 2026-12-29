@@ -1,5 +1,6 @@
 // @ts-check
 // Disposition, Sprint 6: Schichtplaner (S6.4), Soll je Tageszeit (S6.3), Tour als Link/QR-Code für den Fahrermodus (S6.2)
+import { nahSpan } from './nah.js';
 import * as O from './pulse-ops.js';
 import { encodeTour, makeTour } from './pulse-fahrer.js';
 import { t, lang } from './i18n.js';
@@ -203,6 +204,6 @@ export function renderSoll() {
   const need = rows.reduce((a, c) => a + Math.max(0, c.soll - ex(c.cell)), 0), have = rows.reduce((a, c) => a + Math.min(c.soll, ex(c.cell)), 0), dr = $('#ops-drift');
   if (dr) dr.textContent = D.hours ? t('ops.driftSum', { from: f(O.BANDS[b].from), h: f(D.hours), have: f(have), soll: f(sp.sum), need: f(need) }) : t('ops.driftRunning');
   sub.textContent = t('ops.sollSub', { sum: f(sp.sum), fleet: f(sp.fleet), cells: f(rows.length), storage: f(sp.storageExcluded), blocked: f(sp.notAllowed), days: f(sp.days), cens: f(sp.daysCensored) });
-  body.innerHTML = rows.slice(0, 40).map(c => `<tr><td><a href="https://www.openstreetmap.org/?mlat=${c.lat.toFixed(5)}&mlon=${c.lon.toFixed(5)}#map=17/${c.lat.toFixed(5)}/${c.lon.toFixed(5)}" target="_blank" rel="noopener">${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}</a></td><td class="n">${f(c.soll)}</td><td class="n">${f(c.rate, 2)}</td><td class="n">${c.rateRaw == null ? '–' : f(c.rateRaw, 2)}</td><td class="n">${f(c.supplyH, 1)}</td><td class="n">${f(c.starts)}</td><td class="n">${f(D.now.get(c.cell) || 0)}</td><td class="n">${f(ex(c.cell))}${ex(c.cell) < c.soll ? ` <span class="muted">(−${f(c.soll - ex(c.cell))})</span>` : ''}</td></tr>`).join('')
+  body.innerHTML = rows.slice(0, 40).map(c => `<tr><td><a href="https://www.openstreetmap.org/?mlat=${c.lat.toFixed(5)}&mlon=${c.lon.toFixed(5)}#map=17/${c.lat.toFixed(5)}/${c.lon.toFixed(5)}" target="_blank" rel="noopener">${nahSpan(c.lat, c.lon, S.plan?.ags)}</a></td><td class="n">${f(c.soll)}</td><td class="n">${f(c.rate, 2)}</td><td class="n">${c.rateRaw == null ? '–' : f(c.rateRaw, 2)}</td><td class="n">${f(c.supplyH, 1)}</td><td class="n">${f(c.starts)}</td><td class="n">${f(D.now.get(c.cell) || 0)}</td><td class="n">${f(ex(c.cell))}${ex(c.cell) < c.soll ? ` <span class="muted">(−${f(c.soll - ex(c.cell))})</span>` : ''}</td></tr>`).join('')
     + (rows.length > 40 ? `<tr><td colspan="8" class="muted">${t('ops.sollMore', { n: f(rows.length - 40) })}</td></tr>` : '');
 }

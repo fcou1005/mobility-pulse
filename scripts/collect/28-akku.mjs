@@ -34,7 +34,8 @@ export async function run(ctx) {
     const ev = L.evaluateForecast(st, cur, now, { floors });
     if (ev) { st.nights = [...(st.nights || []), ev].slice(-L.LEARN.keepNights); log(ev.late ? `Akku-Prognose ${ev.day}: Prüfung verpasst (kein Lauf bis ${L.LEARN.evalUntilHour} Uhr)` : `Akku-Prognose ${ev.day}: ${ev.tp} von ${ev.tp + ev.fp} Vorhersagen getroffen, ${ev.fn} übersehen (getauscht ${ev.swapped}, unbekannt ${ev.unknown}); am Ort ${ev.stay.tp}/${ev.stay.tp + ev.stay.fp} getroffen, ${ev.stay.fn} übersehen, gefahren ${ev.moved.tp + ev.moved.fn} darunter`); }
     const M = L.modelsOf(st);
-    const fc = L.storeForecast(st, cur, now, M); if (fc) log(`Akku-Prognose für ${new Date(fc.target).toISOString()} abgelegt: ${Object.keys(fc.items).length} Fahrzeuge mit 20–49 %`);
+    const cuts = L.eveningCuts(st.nights); if (Object.keys(cuts).length) log(`Akku-Abendgrenze: ${Object.entries(cuts).map(([o, x]) => `${o} ${x} %`).join(', ')}`);
+    const fc = L.storeForecast(st, cur, now, M, { cuts }); if (fc) log(`Akku-Prognose für ${new Date(fc.target).toISOString()} abgelegt: ${Object.keys(fc.items).length} Fahrzeuge mit 20–49 %`);
     // je Gemeinde: Modell und Zonen aus dem aktuellen Bestand (dieselbe Rechnung wie die Disposition)
     const byAgs = new Map();
     for (const v of dv.vehicles) { const bat = v.batteryDerived || !Number.isFinite(v.batteryPct) ? null : Math.round(v.batteryPct); if (bat == null || !v.ags) continue; let a = byAgs.get(v.ags); if (!a) byAgs.set(v.ags, a = []); a.push({ lat: v.lat, lon: v.lon, operator: v.operator, type: v.type || 'unknown', battery: bat, disabled: !!v.disabled, reserved: !!v.reserved }); }
@@ -47,6 +48,7 @@ export async function run(ctx) {
       const ops = [...new Set(veh.map(v => v.operator))], lk = Object.fromEntries(ops.filter(o => locks[o]?.pct != null || floors[o] != null).map(o => [o, [locks[o]?.pct ?? null, floors[o] ?? null]]));
       const doc = { schemaVersion: SV.SCHEMA.akku, ags, at: now, low: A.AKKU.low, targetHour: A.AKKU.targetHour, target, groupFields: A.AKKU_FIELDS, groups };
       if (Object.keys(lk).length) doc.locks = lk; // Akku-Schwelle je Anbieter (S-6)
+      const cu = Object.fromEntries(ops.filter(o => cuts[o] != null).map(o => [o, cuts[o]])); if (Object.keys(cu).length) doc.cuts = cu;
       const ff = A.fleetForecast(veh, doc, now, { cellOf });
       doc.zones = { fields: ['zelle', 'lat', 'lon', 'anbieter', 'art', 'jetzt_unter', 'bis_ziel', 'ab'], rows: ff.zones.map(z => [z.cell, r4(z.lat), r4(z.lon), z.op, z.type, z.nowLow, z.morning, z.cross]) };
       doc.totals = { known: ff.known, nowLow: ff.nowLow, morning: ff.morning };
@@ -68,8 +70,8 @@ export async function run(ctx) {
       log(`Akku-Rückblick (goldene Tage, ${bt.runs} Läufe): ${bt.total.nights} Nächte, Treffer ${bt.total.precision == null ? '–' : `${(bt.total.precision * 100).toFixed(1)} %`}, Abdeckung ${bt.total.recall == null ? '–' : `${(bt.total.recall * 100).toFixed(1)} %`} (am Ort ${bt.total.stay.recall == null ? '–' : `${(bt.total.stay.recall * 100).toFixed(1)} %`}, übersehen am Ort ${bt.total.stay.fn}, gefahren ${bt.total.moved.fn})`);
     }
     const models = Object.fromEntries(Object.entries(st.g).map(([k, a]) => [k, [a[1] > 0 ? r4(a[0] / a[1]) : null, a[3] > 0 ? r4(a[2] / a[3]) : null, Math.round(a[1]), Math.round(a[3])]]));
-    const evDoc = { schemaVersion: SV.SCHEMA.akku, at: now, method: A.AKKU_METHOD, low: A.AKKU.low, targetHour: A.AKKU.targetHour, eveningHour: A.AKKU.eveningHour, pCut: A.AKKU.pCut,
-      rule: `Vorhersage „unter ${A.AKKU.low} % bis ${A.AKKU.targetHour} Uhr“ im ersten Lauf ab ${A.AKKU.eveningHour} Uhr für Fahrzeuge mit ${A.AKKU.low}–${L.LEARN.keepBelow - 1} %, geprüft im ersten Lauf ab ${A.AKKU.targetHour} Uhr; Treffer = getroffen ÷ vorhergesagt, Abdeckung = getroffen ÷ tatsächlich unter ${A.AKKU.low} %; getauscht (≥ ${L.LEARN.swapUp} Punkte mehr) und unbekannt (verschwunden über der Ausblend-Grenze) zählen nicht; Vergleich: Regel „heute Abend unter ${L.LEARN.baseRule} %“`,
+    const evDoc = { schemaVersion: SV.SCHEMA.akku, at: now, method: A.AKKU_METHOD, low: A.AKKU.low, targetHour: A.AKKU.targetHour, eveningHour: A.AKKU.eveningHour, pCut: A.AKKU.pCut, cuts,
+      rule: `Vorhersage „unter ${A.AKKU.low} % bis ${A.AKKU.targetHour} Uhr“ im ersten Lauf ab ${A.AKKU.eveningHour} Uhr (seit 29.12.2026 mit gelernter Abendgrenze je Anbieter, wo sie besser trifft als das Modell; „modell“ = ohne sie) für Fahrzeuge mit ${A.AKKU.low}–${L.LEARN.keepBelow - 1} %, geprüft im ersten Lauf ab ${A.AKKU.targetHour} Uhr; Treffer = getroffen ÷ vorhergesagt, Abdeckung = getroffen ÷ tatsächlich unter ${A.AKKU.low} %; getauscht (≥ ${L.LEARN.swapUp} Punkte mehr) und unbekannt (verschwunden über der Ausblend-Grenze) zählen nicht; Vergleich: Regel „heute Abend unter ${L.LEARN.baseRule} %“`,
       nights: (st.nights || []).map(n => (n.late ? { day: n.day, late: true } : n)), total: L.totalOf(st.nights), backtest: st.backtest || null,
       modelFields: ['drain_je_h', 'verbrauch_je_fahrt', 'standstunden', 'fahrten'], models, open: st.fc ? { day: st.fc.day, target: st.fc.target, n: Object.keys(st.fc.items).length } : null };
     await writeFile(path.join(dir, 'bewertung.json'), JSON.stringify(evDoc));

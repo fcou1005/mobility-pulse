@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/akku.schema.json",
  "title": "Akku-Prognose – Modell und Zonen je Gemeinde, Trefferquote (S6.5)",
  "description": "akku/<AGS>.json (Modell je Anbieter und Fahrzeugart, Zonen mit Fahrzeugen, die bis zum nächsten Morgen 8 Uhr unter 20 % fallen) und akku/bewertung.json (Selbstprüfung je Nacht, Rückblick auf die goldenen Tage). Keine Fahrzeugkennungen.",
- "x-version": "1.4",
+ "x-version": "1.5",
  "$defs": {
   "ags": {
    "type": "object",
@@ -54,7 +54,11 @@
     "locks": {
      "type": "object",
      "description": "Seit 1.4 (11.12.2026, S-6): Akku-Schwelle je Anbieter der Gemeinde → [gesperrt bis % (lib/pulse-akku-schwelle.js: obere Grenze der höchsten 5-%-Stufe, bis zu der jede Stufe überwiegend gesperrt ist; null = sperrt nicht nach Ladestand), Untergrenze der Ausblendung % (latest sources batteryFloor, null = blendet nicht aus)]. Aus allen Fahrzeugen des Anbieters bundesweit.",
-     "additionalProperties": { "type": "array", "minItems": 2, "maxItems": 2 }
+     "additionalProperties": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2
+     }
     },
     "groups": {
      "type": "object",
@@ -108,6 +112,13 @@
        "type": "integer"
       }
      }
+    },
+    "cuts": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "Seit 1.5 (29.12.2026): Abendgrenze je Anbieter, höchster Ladestand um 20 Uhr, der bis 8 Uhr voraussichtlich unter 20 % fällt (nur wo besser als das Modell)"
     }
    }
   },
@@ -160,6 +171,14 @@
     "bins": {
      "type": "object",
      "description": "ab 1.1: je Anbieter und Abend-Ladestand [am Ort, davon unter 20 %, gefahren, davon unter 20 %]"
+    },
+    "modell": {
+     "type": "object",
+     "description": "Seit 1.5: Zählwerte derselben Nacht nur nach dem Modell, ohne Abendgrenze"
+    },
+    "byOpM": {
+     "type": "object",
+     "description": "Seit 1.5: wie byOp, nur nach dem Modell"
     }
    }
   },
@@ -213,6 +232,13 @@
       "null"
      ],
      "description": "abgelegte, noch nicht geprüfte Prognose: day, target, n"
+    },
+    "cuts": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "Seit 1.5 (29.12.2026): Abendgrenze je Anbieter, höchster Ladestand um 20 Uhr, der bis 8 Uhr voraussichtlich unter 20 % fällt (nur wo besser als das Modell)"
     }
    }
   }

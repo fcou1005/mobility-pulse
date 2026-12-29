@@ -15,7 +15,7 @@ let cssDone = false;
 function css() {
   if (cssDone) return; cssDone = true;
   const s = document.createElement('style'); s.textContent = `
-.mk-chart img,.mk-week img{display:block;width:100%;max-width:760px;height:auto;border-radius:var(--r-sm);background:white;margin:var(--s3) 0}
+.mk-chart img,.mk-week img{display:block;width:100%;max-width:760px;height:auto;border-radius:var(--r-sm);background:white;margin:var(--s3) 0}@media screen and (max-width:640px){.mk-chart,.mk-week{overflow-x:auto}.mk-chart img,.mk-week img{width:640px;max-width:none}}
 .mk-v.up{color:var(--ok)}.mk-v.down{color:var(--bad)}.mk-pkg{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}@media (max-width:640px){#mk-opg .mh{display:none}}.mk-files{display:flex;flex-wrap:wrap;gap:var(--s2)}
 @media print{body.mk-printing .app>:not(main),body.mk-printing .topbar,body.mk-printing .filters,body.mk-printing #notice,body.mk-printing .view:not(.active),body.mk-printing .mk-noprint,body.mk-printing .toc{display:none!important}}`;
   document.head.appendChild(s);

@@ -1,5 +1,6 @@
 // Dashboard: Kalibrierung, Archiv, Tagesgang-Diagramm, Matrix, Zellen und Stationsquote – Ansichten (V-1, 21.12.2026: aus web/app-calib.js,
 // nachgeladen über mod('ca')). Konstanten, Lader und kleine Helfer stehen weiter in web/app-calib.js (Startpaket).
+import { nahSpan } from './nah.js';
 import * as E from './pulse-econ.js';
 import * as K from './pulse-calib.js';
 import * as UI from './ui-shared.js';
@@ -140,7 +141,7 @@ export async function renderCellsTable(day) {
   // Präsenz (fast immer 100 %) entfällt; Lage als Straße/Stadtteil (Nominatim, nur die gezeigten Top 20)
   const rows = Object.entries(cells).map(([cell, v]) => ({ cell, start: v[0], end: v[1], present: v[2], reloc: v[3], net: v[1] - v[0] })).filter(r => r.start + r.end + r.reloc > 0).sort((a, b) => b.start - a.start).slice(0, 20);
   const pts = rows.map(r => { const [lat, lon] = cellCenterOf(r.cell); return { ...r, lat, lon, k: geoKey(lat, lon) }; });
-  tb.innerHTML = pts.map(r => `<tr><td><a href="#live" class="pick-cell" data-lat="${r.lat}" data-lon="${r.lon}"><span translate="no" data-geo="${r.k}">${esc(GEO.get(r.k) || t('app.cell'))}</span></a><div class="sub-line mono">${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}</div></td><td class="n">${fmt(r.start)}</td><td class="n">${fmt(r.end)}</td><td class="n" style="color:var(--${r.net > 0 ? 'ok' : r.net < 0 ? 'bad' : 'muted'})">${r.net > 0 ? '+' : ''}${fmt(r.net)}</td><td class="n">${fmt(r.reloc)}</td></tr>`).join('') || emptyRow(5, t('app.noMovementsInThisArea'), t('app.chooseAnotherDay'));
+  tb.innerHTML = pts.map(r => `<tr><td><a href="#live" class="pick-cell" data-lat="${r.lat}" data-lon="${r.lon}"><span translate="no" data-geo="${r.k}">${GEO.get(r.k) ? esc(GEO.get(r.k)) : nahSpan(r.lat, r.lon, state.scope, esc(t('app.cell')))}</span></a><div class="sub-line mono">${r.lat.toFixed(4)}, ${r.lon.toFixed(4)}</div></td><td class="n">${fmt(r.start)}</td><td class="n">${fmt(r.end)}</td><td class="n" style="color:var(--${r.net > 0 ? 'ok' : r.net < 0 ? 'bad' : 'muted'})">${r.net > 0 ? '+' : ''}${fmt(r.net)}</td><td class="n">${fmt(r.reloc)}</td></tr>`).join('') || emptyRow(5, t('app.noMovementsInThisArea'), t('app.chooseAnotherDay'));
   queueGeo(pts);
 }
 export async function renderQuota() {
@@ -148,8 +149,8 @@ export async function renderQuota() {
   if (!q) { tb.innerHTML = `<tr><td colspan="5" class="empty">${t('app.noStationDataRateIsBuiltFrom')}</td></tr>`; return; }
   // virtuelle Stationen (Abstellzonen ohne Dock, Feld „virtual“) sind kein Versorgungsmangel, wenn leer → nicht in der Leer-Quote
   const vi = (q.fields || []).indexOf('virtual');
-  let rows = q.stations.filter(s => (state.scope === 'DE' || s[0] === state.scope) && (state.operator === 'all' || s[1] === state.operator) && s[5] >= 3 && !(vi >= 0 && s[vi]));
+  const here = q.stations.filter(s => (state.scope === 'DE' || s[0] === state.scope) && (state.operator === 'all' || s[1] === state.operator) && s[5] >= 3); let rows = here.filter(s => !(vi >= 0 && s[vi]));
   rows.sort((a, b) => (b[6] / b[5]) - (a[6] / a[5]) || b[5] - a[5]);
   rows = rows.slice(0, 25);
-  tb.innerHTML = rows.map(s => `<tr><td translate="no">${esc(s[2] || t('app.station'))}${state.scope === 'DE' ? `<div class="sub-line">${esc(muniName(s[0]))}</div>` : ''}</td><td>${esc(s[1])}</td><td class="n">${fmt(s[5])}</td><td class="n"><span style="color:var(--${s[6] / s[5] >= 0.5 ? 'bad' : s[6] / s[5] >= 0.25 ? 'warn' : 'fg'})">${pctf(s[6], s[5])}</span></td><td class="n">${pctf(s[7], s[5])}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">${t('app.noStationsWithEnoughRunsIn')}</td></tr>`;
+  tb.innerHTML = rows.map(s => `<tr><td translate="no">${esc(s[2] || t('app.station'))}${state.scope === 'DE' ? `<div class="sub-line">${esc(muniName(s[0]))}</div>` : ''}</td><td>${esc(s[1])}</td><td class="n">${fmt(s[5])}</td><td class="n"><span style="color:var(--${s[6] / s[5] >= 0.5 ? 'bad' : s[6] / s[5] >= 0.25 ? 'warn' : 'fg'})">${pctf(s[6], s[5])}</span></td><td class="n">${pctf(s[7], s[5])}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">${here.length ? t('app.onlyVirtualStations', { n: fmt(here.length) }) : t('app.noStationsWithEnoughRunsIn')}</td></tr>`;
 }

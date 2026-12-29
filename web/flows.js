@@ -3,6 +3,7 @@
 // Gemessen: nur Anbieter mit stabilen Kennungen (flows/). Geschätzt: Anbieter mit rotierenden Kennungen, erwartete Fahrten je ≈ 500-m-Zellenpaar
 // (flows-est/, lib/pulse-flowest.js, keine Einzelverknüpfung). Nur Zellenpaare mit ≥ 2 Fahrten am Tag; ein Tag erscheint erst nach Tagesende.
 // Eigenständig: renderFlows(el, ctx), ctx = { state, CFG, esc, fmt, getJson, opColor, muniName, loadUsageIndex }; Leaflet (L) global.
+import { nahSpan } from './nah.js';
 import { VEHICLE_TYPE_LABEL } from './pulse-core.js';
 import { t, tMap, lang, dateFmt, decimalSep } from './i18n.js';
 import { mapKeys } from './mapkeys.js';
@@ -457,7 +458,7 @@ function table(S) {
   S.q('tbody').innerHTML = (S.flows || []).map((f, i) => {
     const ops = [...f.ops.keys()], one = ops.length === 1 && ops[0] != null;
     const opCell = one ? `<span class="op"><i style="background:${esc(ctx.opColor(ops[0]))}"></i>${esc(ops[0])}</span>` : `<span class="op"><i style="background:${NEUTRAL}"></i>${t('flows.several')}</span><div class="sub-line">${esc(opsText(S, f).replace(new RegExp(`^${t('flows.severalOperators', { v0: '' }).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').trim()} ?`), ''))}</div>`;
-    return `<tr><td class="n">${i + 1}</td><td><span class="fl-cell" title="${t('flows.cell', { from: esc(f.from) })}">${esc(coordText(S, f.from))}</span></td><td><span class="fl-cell" title="${t('flows.cell2', { to: esc(f.to) })}">${esc(coordText(S, f.to))}</span></td><td>${opCell}</td><td class="n">${esc(nf(S, f.n))}</td><td class="n">${esc(durText(ctx, avgDur(f)))}</td><td class="n">${esc(kmText(ctx, f.dist / f.n))}</td><td class="n" data-fl-route="${esc(f.key)}">${esc(routeCell(S, f))}</td></tr>`;
+    return `<tr><td class="n">${i + 1}</td><td><span class="fl-cell" title="${t('flows.cell', { from: esc(f.from) })}">${nahSpan(cellCenter(S, f.from)[0], cellCenter(S, f.from)[1], S.sel?.ags, esc(coordText(S, f.from)))}</span></td><td><span class="fl-cell" title="${t('flows.cell2', { to: esc(f.to) })}">${nahSpan(cellCenter(S, f.to)[0], cellCenter(S, f.to)[1], S.sel?.ags, esc(coordText(S, f.to)))}</span></td><td>${opCell}</td><td class="n">${esc(nf(S, f.n))}</td><td class="n">${esc(durText(ctx, avgDur(f)))}</td><td class="n">${esc(kmText(ctx, f.dist / f.n))}</td><td class="n" data-fl-route="${esc(f.key)}">${esc(routeCell(S, f))}</td></tr>`;
   }).join('');
 }
 function exportCsv(S) {

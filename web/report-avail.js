@@ -72,6 +72,7 @@ tr.rp-sel td{background:color-mix(in srgb,var(--accent) 11%,transparent)}tr.rp-s
 .rp-keys{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:.75rem;color:var(--fg-2);margin:0 0 var(--s2)}
 .rp-key{display:inline-block;width:14px;height:2px;border-radius:1px;vertical-align:middle;margin-right:6px;background:var(--c)}
 svg.rp-line{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+@media screen and (max-width:640px){.rp-chart:has(>svg.rp-line){overflow-x:auto}.rp-chart>svg.rp-line{min-width:680px;touch-action:pan-x pan-y}}
 svg.rp-line text{font-family:var(--sans);font-size:10.5px;fill:var(--muted);font-variant-numeric:tabular-nums}svg.rp-line text.lab{font-family:var(--sans);font-size:11.5px;fill:var(--fg-2)}
 svg.rp-line .grid{stroke:var(--line);stroke-width:1}svg.rp-line .base{stroke:var(--line-2);stroke-width:1}
 svg.rp-line .xh{stroke:var(--fg-2);stroke-width:1}svg.rp-line:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}

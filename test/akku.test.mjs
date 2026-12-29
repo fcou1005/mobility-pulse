@@ -152,6 +152,21 @@ if (process.env.AKKU_PHASE !== "0") // ---------- Sammler-Phase: Zustand privat,
   assert(st.version === L.AKKU_STATE_V && Object.keys(st.g).length >= 1, 'Zustand privat im Track-Verzeichnis');
 }
 
+// Abendgrenze je Anbieter (29.12.2026): aus den geprüften Nächten gelernt, nur wo sie besser trifft als das Modell
+{
+  const night = (i, o = {}) => ({ day: `2026-12-${String(i + 1).padStart(2, '0')}`, byOp: { D: { tp: 20, fp: 2, fn: 40, tn: 900 }, G: { tp: 60, fp: 0, fn: 0, tn: 900 } }, bins: { D: { 20: [20, 19, 0, 0], 21: [20, 16, 0, 0], 22: [20, 13, 0, 0], 23: [20, 10, 1, 1], 24: [20, 2, 0, 0], 30: [40, 0, 0, 0] }, G: { 20: [60, 60, 0, 0], 21: [30, 0, 0, 0] } }, ...o });
+  const N = Array.from({ length: 12 }, (_, i) => night(i)), c = L.eveningCuts(N);
+  assert(c.D === 23 && c.G == null && !Object.keys(L.eveningCuts(N.slice(0, 5))).length, `Grenze ${JSON.stringify(c)}: D bis 23 %, G bleibt beim Modell, zu wenige Nächte: keine`);
+  const at = Date.parse('2026-12-20T20:05:00+01:00'), st = L.emptyAkkuState(), v = (bat, op = 'D') => ({ lat: 48.78, lon: 9.18, bat, dis: false, res: false, missing: false, ty: 'scooter', op, ags: '08111000' });
+  L.storeForecast(st, new Map([['a', v(23)], ['b', v(24)], ['c', v(23, 'X')]]), at, L.modelsOf(st), { cuts: { D: 23 } });
+  assert(st.fc.items.a[6] === 1 && st.fc.items.b[6] === 0 && st.fc.items.c.length === 6, 'Abend: Vorhersage nach der Grenze, ohne Grenze nach dem Modell');
+  const e = L.evaluateForecast(st, new Map([['a', v(18)], ['b', v(22)], ['c', v(22, 'X')]]), Date.parse('2026-12-21T08:05:00+01:00'));
+  assert(e.byOp.D.tp === 1 && e.byOp.D.fp === 0 && e.modell.tp === 1 && e.byOpM.D.tn === 1, 'Morgen: Grenze und Modell werden getrennt gezählt');
+  const g = { drain: 0, trip: 0, basisDrain: 0, basisTrip: 0 }, doc = { cuts: { D: 24 }, groups: { 'D|scooter': [0, 0, 0, 0, ...new Array(24).fill(0)] } }, veh = (b) => ({ lat: 48.78, lon: 9.18, operator: 'D', type: 'scooter', battery: b, disabled: false, reserved: false });
+  const n = (iso) => A.fleetForecast([veh(20), veh(22), veh(24), veh(26)], doc, Date.parse(iso)).morning;
+  assert(n('2026-12-20T20:00:00+01:00') === 3 && n('2026-12-21T02:00:00+01:00') === 2 && n('2026-12-20T14:00:00+01:00') === 0, `Disposition: Grenze sinkt bis 8 Uhr auf 20 %, tagsüber gilt das Modell (${[n('2026-12-20T20:00:00+01:00'), n('2026-12-21T02:00:00+01:00'), n('2026-12-20T14:00:00+01:00')]})`);
+}
+
 // Akku-Schwelle je Anbieter (11.12.2026, S-6, lib/pulse-akku-schwelle.js): ab welchem Ladestand der Feed sperrt
 {
   const AS = await import('../lib/pulse-akku-schwelle.js'), veh = [], add = (op, bat, dis, n, ty = 'scooter') => { for (let i = 0; i < n; i++) veh.push({ op, bat, dis, ty }); };

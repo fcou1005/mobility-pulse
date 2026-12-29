@@ -40,6 +40,7 @@ export default {
   "ops.akkuTitle": "Akku bis morgen {hour} Uhr",
   "ops.akkuSub": "Bis {when} Uhr fallen voraussichtlich {morning} von {known} verfügbaren Fahrzeugen mit Ladestand unter {low} %, {now} sind schon darunter.",
   "ops.akkuModel": "{op}: {drain} Prozentpunkte je Stunde Standzeit ({basis}).",
+  "ops.akkuCuts": "Ab 20 Uhr zählt je Anbieter, was die letzten Nächte gezeigt haben: Bis zu diesem Akkustand am Abend sind die meisten morgens leer ({list}).",
   "ops.akkuStays": "Gerechnet für Fahrzeuge, die stehen bleiben; wer fährt, steht morgen woanders.",
   "ops.akkuBasis.gruppe": "gelernt aus diesem Anbieter",
   "ops.akkuBasis.art": "gelernt aus allen Anbietern dieser Fahrzeugart",

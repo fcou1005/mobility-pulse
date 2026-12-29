@@ -120,7 +120,7 @@ if (has('laden/lage.json')) { const ld = await rd('laden/lage.json'), pick = (o)
   if (has('laden/gemeinden.json')) { const gm = await rd('laden/gemeinden.json'); await put('laden/gemeinden.json', { ...gm, g: pick(gm.g) }); }
   for (const land of new Set([...KEEP].map(a => a.slice(0, 2)))) if (has(`laden/orte/${land}.json`)) { const o = await rd(`laden/orte/${land}.json`); await put(`laden/orte/${land}.json`, { ...o, o: o.o.filter(r => KEEP.has(r[4])) }); } }
 // Sprint 8 (Umfeld): echte Geo-Dateien, sonst der synthetische Stand aus scripts/geo-fixture.mjs (test/fixtures/geo-synth)
-const GEO_DIRS = ['versorgung', 'unfall', 'umweg', 'abstell'], geoReal = has('versorgung/index.json');
+const GEO_DIRS = ['versorgung', 'unfall', 'umweg', 'abstell', 'namen'], geoReal = has('versorgung/index.json');
 if (geoReal) {
   for (const d of GEO_DIRS) for (const a of KEEP) if (has(`${d}/${a}.json`)) await put(`${d}/${a}.json`, await rd(`${d}/${a}.json`));
   for (const f of ['versorgung/index.json', 'unfall/index.json', 'umweg/index.json', 'zubringer/index.json', 'pop/index.json']) if (has(f)) await put(f, trim(await rd(f)));

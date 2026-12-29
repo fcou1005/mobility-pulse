@@ -1,5 +1,5 @@
 // Mobility Pulse — Bericht (Ansicht) – Laden, Kalibrierung, Stil, Bausteine, Kommunal-Bericht (aus report.js geschnitten; report.js bleibt die Fassade für alle Importe).
-import * as R from './pulse-report.js';
+import * as R from './pulse-report.js'; import { nahSpan } from './nah.js';
 import * as K from './pulse-calib.js';
 import { liveSummary } from './pulse-forecast.js';
 import { VEHICLE_TYPE_LABEL } from './pulse-core.js';
@@ -408,7 +408,7 @@ function dailyTable(ctx, rep, k = null, limits = null, cal = null) {
   }).join('');
   return `<div class="tbl"><table><thead><tr><th>${t('rep.day')}</th><th class="n">${t('rep.observed2')}</th><th class="n">${t('rep.runs')}</th><th class="n">${t('rep.gapRuns')}</th><th class="n">${t('rep.avgFleetPerOperator')}</th>${client ? '' : `<th class="n">${t('rep.tripsMeasured')}</th>`}<th class="n">${t('rep.tripsDayExtrapolated')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
-const cellLink = (c) => `<a href="#live" class="pick-cell" data-lat="${c.lat.toFixed(5)}" data-lon="${c.lon.toFixed(5)}">${c.lat.toFixed(4)}, ${c.lon.toFixed(4)}</a>`;
+const cellLink = (c, ags) => `<a href="#live" class="pick-cell" data-lat="${c.lat.toFixed(5)}" data-lon="${c.lon.toFixed(5)}">${nahSpan(c.lat, c.lon, ags)}</a>`;
 // Zellkarte: mit Leaflet eine echte Karte (OSM-Kacheln, Zellen als halbtransparente Rechtecke, mountCellMaps); ohne Leaflet das Raster als SVG
 function cellMap(ctx, cs, key, title) {
   if (!cs.grid.length) return '';
@@ -432,8 +432,8 @@ function cellsSection(ctx, rep, s) {
   const cs = rep.cells; const { fmt } = ctx;
   if (!cs.n) return `<section class="rp-sec"><h3>${t('rep.places')}</h3>${emptyBox(t('rep.noCellsForPeriod'), t('rep.cellFilesAreMissingForThese'))}</section>`;
   const filt = ctx.state.operator !== 'all' || ctx.state.type !== 'all';
-  const strong = cs.strong.map((c, i) => `<tr><td class="n">${i + 1}</td><td>${cellLink(c)}</td><td class="n">${cnt(ctx, c.start)}</td><td class="n">${cnt(ctx, c.end)}</td><td class="n">${num(ctx, c.presAvg, 1)}</td></tr>`).join('');
-  const weak = cs.weak.map((c, i) => `<tr><td class="n">${i + 1}</td><td>${cellLink(c)}</td><td class="n">${num(ctx, c.presAvg, 1)}</td><td class="n">${cnt(ctx, c.start)}</td><td class="n">${R.suppressed(c.start) ? '—' : num(ctx, c.perVehicle, 2)}</td></tr>`).join('');
+  const strong = cs.strong.map((c, i) => `<tr><td class="n">${i + 1}</td><td>${cellLink(c, ctx.state.scope)}</td><td class="n">${cnt(ctx, c.start)}</td><td class="n">${cnt(ctx, c.end)}</td><td class="n">${num(ctx, c.presAvg, 1)}</td></tr>`).join('');
+  const weak = cs.weak.map((c, i) => `<tr><td class="n">${i + 1}</td><td>${cellLink(c, ctx.state.scope)}</td><td class="n">${num(ctx, c.presAvg, 1)}</td><td class="n">${cnt(ctx, c.start)}</td><td class="n">${R.suppressed(c.start) ? '—' : num(ctx, c.perVehicle, 2)}</td></tr>`).join('');
   const k5 = R.heatClassFloor(5, cs.max);
   const top = [...cs.grid].sort((a, b) => (b.start + b.end) - (a.start + a.end)).slice(0, 30);
   const live = hasLeaflet();
@@ -443,7 +443,7 @@ function cellsSection(ctx, rep, s) {
     <div class="rp-maps" data-rp="cellmaps">${cellMap(ctx, cs, 'start', t('rep.tripStarts'))}${cellMap(ctx, cs, 'end', t('rep.tripEnds'))}</div>
     <div class="rp-legend"><span>${t('rep.tripsPerCell')}</span><span class="rp-ramp"><em>${R.MIN_COUNT}</em>${rampSpans()}<em>${num(ctx, cs.max)}</em></span><span class="muted">${t('rep.compressedMiddleOfScale', { ctx: num(ctx, k5) })}</span><span><i class="rp-sw rp-s0"></i>${t('rep.fleetFewerThanTrips', { MIN_COUNT: R.MIN_COUNT })}</span>${live ? `<span class="muted">${t('rep.mapsLinkedTapOrHoverCellFor')}</span>` : ''}
       <button type="button" class="rp-noprint" data-rp="cellscsv" title="${t('rep.allCellsCountsBelowAs', { MIN_COUNT: R.MIN_COUNT })}">${t('rep.placesCsv')}</button><button type="button" class="rp-noprint" data-rp="toggle" data-k="cells" aria-expanded="${s.show.cells ? 'true' : 'false'}">${s.show.cells ? t('rep.hideTable') : t('rep.asTable')}</button></div>
-    <div class="tbl" data-rp-view="cells"${s.show.cells ? '' : ' hidden'} style="margin-top:var(--s2)"><table><thead><tr><th>${t('rep.cellCentre')}</th><th class="n">${t('rep.tripStarts')}</th><th class="n">${t('rep.tripEnds')}</th><th class="n">${t('rep.avgAvailablePerRun')}</th><th class="n">${t('rep.rebalancing')}</th></tr></thead><tbody>${top.map(c => `<tr><td>${cellLink(c)}</td><td class="n">${cnt(ctx, c.start)}</td><td class="n">${cnt(ctx, c.end)}</td><td class="n">${num(ctx, c.presAvg, 1)}</td><td class="n">${cnt(ctx, c.reloc)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tbl" data-rp-view="cells"${s.show.cells ? '' : ' hidden'} style="margin-top:var(--s2)"><table><thead><tr><th>${t('rep.cellCentre')}</th><th class="n">${t('rep.tripStarts')}</th><th class="n">${t('rep.tripEnds')}</th><th class="n">${t('rep.avgAvailablePerRun')}</th><th class="n">${t('rep.rebalancing')}</th></tr></thead><tbody>${top.map(c => `<tr><td>${cellLink(c, ctx.state.scope)}</td><td class="n">${cnt(ctx, c.start)}</td><td class="n">${cnt(ctx, c.end)}</td><td class="n">${num(ctx, c.presAvg, 1)}</td><td class="n">${cnt(ctx, c.reloc)}</td></tr>`).join('')}</tbody></table></div>
     <div class="rp-grid2" style="margin-top:var(--s4)">
       <div><h3 style="font-size:.875rem;margin:0 0 var(--s1)">${t('rep.strongestPlaces')}</h3><div class="sub small muted" style="margin-bottom:var(--s1)">${t('rep.mostTripStarts')}</div><div class="tbl"><table><thead><tr><th class="n">#</th><th>${t('rep.cell')}</th><th class="n">${t('rep.starts')}</th><th class="n">${t('rep.destinations')}</th><th class="n">${t('rep.avgAvailable')}</th></tr></thead><tbody>${strong}</tbody></table></div></div>
       <div><h3 style="font-size:.875rem;margin:0 0 var(--s1)">${t('rep.weakestPlaces')}</h3><div class="sub small muted" style="margin-bottom:var(--s1)">${t('rep.fleetAvailableVehiclesPerRun', { WEAK_MIN_PRESENT: R.WEAK_MIN_PRESENT })}</div><div class="tbl"><table><thead><tr><th class="n">#</th><th>${t('rep.cell')}</th><th class="n">${t('rep.avgAvailable')}</th><th class="n">${t('rep.starts')}</th><th class="n">${t('rep.perVehicle')}</th></tr></thead><tbody>${weak || `<tr><td colspan="5" class="empty">${t('rep.noCellWithEnoughFleet')}</td></tr>`}</tbody></table></div></div>

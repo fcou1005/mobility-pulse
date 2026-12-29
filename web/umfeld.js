@@ -2,6 +2,7 @@
 // Mobility Pulse — Umfeld (Sprint 8): Versorgung der Einwohner (S8.2), Unfälle (S8.3), ÖPNV-Zubringer (S8.5), Umwegfaktor (S8.6),
 // Abstellflächen-Planer (S8.4) und der Zensus-Abgleich (S8.1). renderUmfeld(el, ctx), ctx = rpCtx(). Daten aus dem Sammler (Phase „geo“):
 // versorgung/, unfall/, zubringer/index.json, umweg/, abstell/<AGS>.json, pop/index.json. Der Planer lädt OSM (Overpass) erst auf Knopfdruck.
+import { nahSpan } from './nah.js';
 import * as PL from './pulse-geo-plan.js';
 import * as Z from './pulse-zones.js';
 import { t, dateFmt } from './i18n.js';
@@ -11,7 +12,7 @@ import { putAnswer } from './answer.js';
 const cache = new Map(), S = { run: 0, plan: null, planFor: null };
 const load = (ctx, url) => { if (!cache.has(url)) cache.set(url, ctx.getJson(url, { timeout: 30000 }).then(r => (r?.ok ? r.json : null)).catch(() => null)); return cache.get(url); };
 const pct = (ctx, x, d = 0) => (x == null ? '–' : `${ctx.fmt(x * 100, d)} %`);
-const osm = (lat, lon) => `<a href="https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=17/${lat.toFixed(5)}/${lon.toFixed(5)}" target="_blank" rel="noopener">${lat.toFixed(4)}, ${lon.toFixed(4)}</a>`;
+const osm = (lat, lon, ags = '') => `<a href="https://www.openstreetmap.org/?mlat=${lat.toFixed(5)}&mlon=${lon.toFixed(5)}#map=17/${lat.toFixed(5)}/${lon.toFixed(5)}" target="_blank" rel="noopener">${nahSpan(lat, lon, ags)}</a>`;
 const cellLL = (c) => { const i = c.indexOf(':'); return [+c.slice(0, i) * 0.0025, +c.slice(i + 1) * 0.0035]; };
 const dayTxt = (d) => (d ? dateFmt({ day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`)) : '');
 const monthTxt = (m) => (m ? dateFmt({ month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${m}-15T12:00:00Z`)) : '');
@@ -50,7 +51,7 @@ export async function renderUmfeld(el, ctx) {
       <p class="small">${t('geo.subCheck', { d: f(cur.diffPP ?? 0, 2), n: runsTxt(cur.runsDay3 || 0) })}</p>
       ${ver.missingOps?.length ? `<p class="small warn-text">${t('geo.missingOps', { ops: ctx.esc(ver.missingOps.join(', ')) })}</p>` : ''}
       ${ver.cells?.rows?.length ? `<h3>${t('geo.lowCells')}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.lowCells'))}"><table><thead><tr><th>${t('geo.cell')}</th><th class="n">${t('geo.pop')}</th>${radii.map(r => `<th class="n">${t('geo.within', { r })}</th>`).join('')}</tr></thead><tbody>
-        ${ver.cells.rows.filter(r => r[1] >= 50).sort((a, b) => (a[3] ?? 1) - (b[3] ?? 1) || b[1] - a[1]).slice(0, 15).map(r => `<tr><td>${osm(...cellLL(r[0]))}</td><td class="n">${f(r[1])}</td>${r.slice(2).map(x => `<td class="n">${pct(ctx, x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
+        ${ver.cells.rows.filter(r => r[1] >= 50).sort((a, b) => (a[3] ?? 1) - (b[3] ?? 1) || b[1] - a[1]).slice(0, 15).map(r => `<tr><td>${osm(...cellLL(r[0]), ags)}</td><td class="n">${f(r[1])}</td>${r.slice(2).map(x => `<td class="n">${pct(ctx, x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
       <p class="muted small">${t(de ? 'geo.verNote' : 'geo.verNoteLand')}</p></div>`
     : `<div class="panel"><div class="empty">${t('geo.verNone', { name })}</div></div>`)
     : `<div class="panel"><div class="panel-head"><div><h2>${t('geo.verTop')}</h2><div class="sub">${t('geo.verTopSub')}</div></div></div>${Object.keys(vi).length ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.verTop'))}"><table><thead><tr><th>${t('geo.city')}</th><th class="n">${t('geo.pop')}</th>${radii.map(r => `<th class="n">${t('geo.within', { r })}</th>`).join('')}<th class="n">${t('geo.kGini')}</th></tr></thead><tbody>
@@ -61,7 +62,7 @@ export async function renderUmfeld(el, ctx) {
       ${unf ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.unfYears'))}"><table><thead><tr><th>${t('geo.year')}</th>${['alle', 'rad', 'fuss', 'krad', 'sonst', 'schwer'].map(k => `<th class="n">${t(`geo.cat.${k}`)}</th>`).join('')}</tr></thead><tbody>
         ${Object.entries(unf.sums || {}).filter(([y]) => years.includes(+y)).sort().map(([y, s]) => `<tr><td>${y}</td>${['alle', 'rad', 'fuss', 'krad', 'sonst', 'schwer'].map(k => `<td class="n">${f(s[k] || 0)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
         <h3>${t('geo.hotTitle')}</h3><div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.hotTitle'))}"><table id="geo-hot"><thead><tr><th>${t('geo.cell')}</th><th class="n">${t('geo.cat.alle')}</th><th class="n">${t('geo.cat.rad')}</th><th class="n">${t('geo.cat.schwer')}</th><th class="n">${t('geo.ebRate')}</th><th class="n">Gi*</th></tr></thead><tbody>
-        ${unf.rows.filter(r => r.at(-1) === 1).slice(0, 15).map(r => `<tr><td>${osm(...cellLL(r[0]))}</td><td class="n">${f(r[1])}</td><td class="n">${f(r[2])}</td><td class="n">${f(r[6])}</td><td class="n">${f(r[7], 2)}</td><td class="n">${f(r[8], 1)}</td></tr>`).join('') || `<tr><td colspan="6" class="muted">${t('geo.noHot')}</td></tr>`}</tbody></table></div>
+        ${unf.rows.filter(r => r.at(-1) === 1).slice(0, 15).map(r => `<tr><td>${osm(...cellLL(r[0]), ags)}</td><td class="n">${f(r[1])}</td><td class="n">${f(r[2])}</td><td class="n">${f(r[6])}</td><td class="n">${f(r[7], 2)}</td><td class="n">${f(r[8], 1)}</td></tr>`).join('') || `<tr><td colspan="6" class="muted">${t('geo.noHot')}</td></tr>`}</tbody></table></div>
         <p class="small">${t('geo.overlap', { o: unf.overlap == null ? '–' : pct(ctx, unf.overlap), a: (unf.halves?.[0] || []).join('–'), b: (unf.halves?.[1] || []).join('–') })}${ui ? ` ${t('geo.sumCheck', { a: f(ui.cellSum), b: f(ui.srcSum) })}` : ''}</p>
         <p class="muted small">${t('geo.unfNote')}${uIdx?.missingYears?.length ? ` ${t('geo.missingYears', { y: uIdx.missingYears.join(', ') })}` : ''}${landGap.length ? ` ${t('geo.unfLandGap', { y: landGap.join(', ') })}` : ''}</p>` : `<div class="empty">${t('geo.unfNone')}</div>`}</div>` : '';
   // ---------- Zubringer ----------
@@ -73,7 +74,7 @@ export async function renderUmfeld(el, ctx) {
   const wi = city ? wIdx?.cities?.[ags] : null;
   const umwPanel = city ? `<div class="panel"><div class="panel-head"><div><h2>${t('geo.umwTitle', { name })}</h2><div class="sub">${t('geo.umwSub')}</div></div></div>
     ${umw ? `<p>${t('geo.umwMe', { m: f(umw.median ?? 0, 2), p90: f(umw.p90 ?? 0, 2), o: pct(ctx, umw.over15) })}</p>${(umw.samples || wi?.samples || []).length ? `<p class="small">${t('geo.umwSamples', { list: (umw.samples || wi.samples).map(s => `${f(s.ours)} m / ${f(s.router)} m (${s.dev >= 0 ? '+' : '−'}${f(Math.abs(s.dev) * 100, 0)} %)`).join('; ') })}</p>` : ''}
-      <div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.umwWorst'))}"><table><thead><tr><th>${t('geo.cell')}</th><th class="n">${t('geo.umwFactor')}</th></tr></thead><tbody>${umw.rows.filter(r => r[2] != null).sort((a, b) => b[2] - a[2]).slice(0, 10).map(r => `<tr><td>${osm(r[0], r[1])}</td><td class="n">${f(r[2], 2)}</td></tr>`).join('')}</tbody></table></div><p class="muted small">${t('geo.umwNote')}</p>` : `<div class="empty">${t('geo.umwNone')}</div>`}</div>` : '';
+      <div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.umwWorst'))}"><table><thead><tr><th>${t('geo.cell')}</th><th class="n">${t('geo.umwFactor')}</th></tr></thead><tbody>${umw.rows.filter(r => r[2] != null).sort((a, b) => b[2] - a[2]).slice(0, 10).map(r => `<tr><td>${osm(r[0], r[1], ags)}</td><td class="n">${f(r[2], 2)}</td></tr>`).join('')}</tbody></table></div><p class="muted small">${t('geo.umwNote')}</p>` : `<div class="empty">${t('geo.umwNone')}</div>`}</div>` : '';
   // ---------- Planer ----------
   const demand = PL.demandFromDoc(abs);
   const planPanel = city ? `<div class="panel"><div class="panel-head"><div><h2>${t('geo.planTitle')}</h2><div class="sub">${abs ? t('geo.planSub', { n: f(demand.length), month: monthTxt(abs.month) }) : ''}</div></div>
@@ -106,5 +107,5 @@ async function runPlan(el, ctx, ags, demand) {
   S.plan = res; /** @type {HTMLButtonElement} */ (el.querySelector('#geo-plan-csv')).disabled = !res.picks.length;
   const f = ctx.fmt;
   st.textContent = t('geo.planDone', { k: f(res.picks.length), c: f(res.covered), tot: f(res.total), cand: f(res.usable), np: f(res.excluded.noPark), s: f(res.excluded.stop), x: f(res.excluded.cross), near: share == null ? '–' : `${f(share * 100, 0)} %`, ex: f(o.existing.length), isl: f(isl.length), zones: f(bans.length) });
-  out.innerHTML = `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.planTitle'))}"><table id="geo-plan"><thead><tr><th class="n">#</th><th>${t('geo.planSpot')}</th><th class="n">${t('geo.planCovered')}</th><th>${t('geo.planNear')}</th></tr></thead><tbody>${res.picks.map((p, i) => `<tr><td class="n">${i + 1}</td><td>${osm(p.lat, p.lon)}</td><td class="n">${f(p.covered)}</td><td>${p.near ? t('geo.yes') : t('geo.no')}</td></tr>`).join('')}</tbody></table></div>`;
+  out.innerHTML = `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('geo.planTitle'))}"><table id="geo-plan"><thead><tr><th class="n">#</th><th>${t('geo.planSpot')}</th><th class="n">${t('geo.planCovered')}</th><th>${t('geo.planNear')}</th></tr></thead><tbody>${res.picks.map((p, i) => `<tr><td class="n">${i + 1}</td><td>${osm(p.lat, p.lon, ags)}</td><td class="n">${f(p.covered)}</td><td>${p.near ? t('geo.yes') : t('geo.no')}</td></tr>`).join('')}</tbody></table></div>`;
 }

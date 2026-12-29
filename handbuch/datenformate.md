@@ -19,8 +19,8 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [forecast](#forecast) | 1.30 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
 | [auflagen](#auflagen) | 1.13 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
 | [markt](#markt) | 1.3 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
-| [akku](#akku) | 1.4 | `akku/<AGS>.json`, `akku/bewertung.json` |
-| [geo](#geo) | 1.3 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
+| [akku](#akku) | 1.5 | `akku/<AGS>.json`, `akku/bewertung.json` |
+| [geo](#geo) | 1.4 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `namen/<AGS>.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
 | [oepnv](#oepnv) | 1.25 | `oepnv/<AGS>.json`, `oepnv/live/<AGS>.json`, `oepnv/wirkung.json`, `oepnv/index.json` |
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
@@ -592,7 +592,7 @@ Seit 1.3 (13.12.2026, U-1): Weiße Flecken je Anbieter – Gemeinden, in denen W
 
 Akku-Prognose – Modell und Zonen je Gemeinde, Trefferquote (S6.5). akku/&lt;AGS&gt;.json (Modell je Anbieter und Fahrzeugart, Zonen mit Fahrzeugen, die bis zum nächsten Morgen 8 Uhr unter 20 % fallen) und akku/bewertung.json (Selbstprüfung je Nacht, Rückblick auf die goldenen Tage). Keine Fahrzeugkennungen.
 
-Version 1.4 · Schema: [schemas/akku.schema.json](../schemas/akku.schema.json)
+Version 1.5 · Schema: [schemas/akku.schema.json](../schemas/akku.schema.json)
 
 ### akku · ags
 
@@ -611,6 +611,7 @@ Gemeinden mit mindestens 20 Fahrzeugen mit absolutem Ladestand; je Lauf neu
 | `groups` | ja | object – 'Anbieter\|Art' → \[drain (Prozentpunkte je Stunde Standzeit), trip (Prozentpunkte je Fahrt), Herkunft drain, Herkunft trip ('gruppe' \| 'art' \| 'startwert'), Fahrten je verfügbarer Fahrzeugstunde für die Ortsstunden 0–23, ab 1.2 Entladung je Ortsstunde 0–23 (Prozentpunkte je Stunde, zum Mittel geglättet), ab 1.3 drei Faktoren auf diese Entladung nach Ladestand (unter 30 %, 30–49 %, ab 50 %)\] |
 | `zones` | ja | object |
 | `totals` | ja | object |
+| `cuts` |  | object – Seit 1.5 (29.12.2026): Abendgrenze je Anbieter, höchster Ladestand um 20 Uhr, der bis 8 Uhr voraussichtlich unter 20 % fällt (nur wo besser als das Modell) |
 
 ### akku · night
 
@@ -629,6 +630,8 @@ Ergebnis einer Nacht: Zählwerte (getroffen tp, falsch fp, übersehen fn, richti
 | `stay` |  | object – ab 1.1: dieselben Zählwerte nur für Fahrzeuge, die am Morgen weniger als 200 m vom Abendort stehen (dazu ausgeblendete), mit precision, recall, base |
 | `moved` |  | object – ab 1.1: Zählwerte für gefahrene oder umgesetzte Fahrzeuge (≥ 200 m vom Abendort) |
 | `bins` |  | object – ab 1.1: je Anbieter und Abend-Ladestand \[am Ort, davon unter 20 %, gefahren, davon unter 20 %\] |
+| `modell` |  | object – Seit 1.5: Zählwerte derselben Nacht nur nach dem Modell, ohne Abendgrenze |
+| `byOpM` |  | object – Seit 1.5: wie byOp, nur nach dem Modell |
 
 ### akku · bewertung
 
@@ -642,12 +645,13 @@ Ergebnis einer Nacht: Zählwerte (getroffen tp, falsch fp, übersehen fn, richti
 | `backtest` |  | object / null – Rückblick auf die goldenen Tage (private Rohstände weniger Gruppen), einmal am Tag: nights, total, floors, groups, from, to |
 | `models` | ja | object – 'Anbieter\|Art' → \[drain je Stunde, Verbrauch je Fahrt, Standstunden, Fahrten\] (gelernte Summen, Halbwertszeit 7 Tage) |
 | `open` |  | object / null – abgelegte, noch nicht geprüfte Prognose: day, target, n |
+| `cuts` |  | object – Seit 1.5 (29.12.2026): Abendgrenze je Anbieter, höchster Ladestand um 20 Uhr, der bis 8 Uhr voraussichtlich unter 20 % fällt (nur wo besser als das Modell) |
 
 ## geo
 
 Geo – Versorgung, Zubringer, Abstellorte, Unfälle, Umwegfaktor, Zensus-Abgleich (Sprint 8). Vom Sammler (Phase geo) aus dem Branch geo (Workflow „Geo“) und den privaten Positionen eines Laufs. Keine Fahrzeugkennungen, Fahrtenden je 50-m-Zelle erst ab 3.
 
-Version 1.3 · Schema: [schemas/geo.schema.json](../schemas/geo.schema.json)
+Version 1.4 · Schema: [schemas/geo.schema.json](../schemas/geo.schema.json)
 
 ### geo · versorgung
 
@@ -779,6 +783,18 @@ Seit 1.3: Übersicht der Streckenverläufe je Stadt (Verbindungen, mit Verlauf, 
 | --- | --- | --- |
 | `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
 | `cities` | ja | object |
+
+### geo · namen
+
+Seit 1.4 (29.12.2026): namen/&lt;AGS&gt;.json, Haltestellen der Gemeinde als Ortsnamen für Tabellen (Fahrplan gtfs.de, CC BY 4.0)
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `ags` | ja | string |
+| `attribution` |  | string |
+| `fields` |  | array von string |
+| `rows` | ja | array von array – \[Breite, Länge, Name\] |
 
 ## oepnv
 

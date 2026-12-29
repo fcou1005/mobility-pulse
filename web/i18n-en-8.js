@@ -40,6 +40,7 @@ export default {
   "ops.akkuTitle": "Battery by {hour} am tomorrow",
   "ops.akkuSub": "By {when}, {morning} of {known} available vehicles with a charge level will probably drop below {low} %; {now} are already below.",
   "ops.akkuModel": "{op}: {drain} percentage points per idle hour ({basis}).",
+  "ops.akkuCuts": "From 8 pm, what the last nights showed counts per operator: up to this evening charge most are empty in the morning ({list}).",
   "ops.akkuStays": "Calculated for vehicles that stay where they are; a vehicle that is ridden will be somewhere else tomorrow.",
   "ops.akkuBasis.gruppe": "learned from this operator",
   "ops.akkuBasis.art": "learned from all operators of this vehicle type",

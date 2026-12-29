@@ -49,6 +49,7 @@ assert(existsSync(path.join(DATA, 'unfall', '08111000.json')) && !JSON.parse(awa
 { const wd = JSON.parse(await readFile(path.join(DATA, 'wege', '08111000.json'), 'utf8')), wi = JSON.parse(await readFile(path.join(DATA, 'wege', 'index.json'), 'utf8'));
   assert(Object.keys(wd.segs).length === 1 && /^1\.\d+$/.test(wd.schemaVersion) && wi.cities['08111000'] && !wi.cities['09162000'], 'Streckenverläufe aus geo kopiert, nur aktive Städte'); }
 assert(existsSync(path.join(TRACK, 'geo-state.json.gz')) && !JSON.stringify(v).includes('Dott:v'), 'Zustand privat, keine Kennungen veröffentlicht');
+{ const { stopNames } = await import('../lib/pulse-geo-gtfs.js'); const n = stopNames([[48.77641, 9.18291, 5, 'Charlottenplatz, Gleis 1'], [48.7765, 9.183, 9, 'Charlottenplatz'], [48.5, 9.05, 3, 'Tü, Neckarbrücke']]); assert(n.length === 2 && n[0].join() === '48.7765,9.183,Charlottenplatz' && n[1][2] === 'Neckarbrücke', 'Ortsnamen: ohne Gleis und Ortskürzel, je Name die größte Haltestelle'); }
 { // Länder (29.11.2026): GEO_BASE auf geo/laender/<Land>/, Region aus den Grenzen, Einwohner aus GHS-POP, keine deutschen Genehmigungen
   const GL = path.join(T, 'geo-land'), DL = path.join(T, 'data-land'), TL = path.join(T, 'track-land'); await mkdir(path.join(GL, 'pop'), { recursive: true }); await mkdir(DL, { recursive: true }); await mkdir(TL, { recursive: true });
   const ac = Z.popAccumulator(() => '90941512'); for (let i = 0; i < 20; i++) for (let j = 0; j < 20; j++) ac.add({ lat: 60.44 + i * 0.0009, lon: 22.24 + j * 0.0018, ew: 10 });

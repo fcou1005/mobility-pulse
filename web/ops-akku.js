@@ -1,7 +1,9 @@
 // @ts-check
 // Disposition, S6.5 Akku-Prognose: welche Fahrzeuge bis morgen 8 Uhr unter 20 % fallen, je Zone mit Zeitpunkt, und Tauschtouren mit dem
 // Ladestand um 8 Uhr. Modell je Anbieter und Art aus akku/<AGS>.json (Sammler, Phase „akku“), gerechnet mit dem Bestand dieser Seite.
+import { nahSpan } from './nah.js';
 import * as AK from './pulse-akku.js';
+import { totalOf } from './pulse-akku-learn.js';
 import { cellOf } from './pulse-track-rules.js';
 import { t, lang } from './i18n.js';
 import { $, S, X, download, slug } from './ops-data.js';
@@ -41,7 +43,8 @@ function ensurePanel() {
 
 const pct = (x) => (x == null ? '–' : `${X.fmt(x * 100, 0)} %`);
 function hitsText(ev) {
-  const tot = ev?.total, bt = ev?.backtest?.total;
+  // letzte 14 Nächte statt aller seit November: das Modell wurde seither mehrfach verbessert (29.12.2026)
+  const tot = ev?.nights?.length ? totalOf(ev.nights.filter((/** @type {any} */ n) => !n.late).slice(-14)) : ev?.total, bt = ev?.backtest?.total;
   const parts = [];
   const nightsText = (n) => (n === 1 ? t('ops.akkuNightOne') : t('ops.akkuNightMany', { n: X.fmt(n) }));
   if (tot?.nights) parts.push(t('ops.akkuHits', { p: pct(tot.precision), n: X.fmt(tot.tp + tot.fp), nights: nightsText(tot.nights), r: pct(tot.recall), pb: pct(tot.base?.precision) }));
@@ -59,18 +62,19 @@ function zonesCsv(ff) {
 export async function renderAkku() {
   const p = S.plan; if (!p || !ensurePanel()) return;
   const sub = $('#ops-akku-sub'), body = $('#ops-akku tbody'), csv = /** @type {HTMLButtonElement} */ ($('#ops-akku-csv'));
+  const tbl = /** @type {HTMLElement} */ (body.closest('.tbl')); // ohne Ladestand keine leere Tabelle mit „Wird geladen …“ (29.12.2026)
   const doc = await loadAkku(p.ags); if (S.plan !== p) return;
   $('#ops-akku-hits').textContent = hitsText(AKS.eval);
-  if (!doc) { sub.textContent = t('ops.akkuNoData', { min: 20 }); body.innerHTML = ''; $('#ops-akku-model').textContent = ''; csv.disabled = true; AKS.last = null; return; }
+  if (!doc) { sub.textContent = t('ops.akkuNoData', { min: 20 }); body.innerHTML = ''; tbl.hidden = true; $('#ops-akku-model').textContent = ''; csv.disabled = true; AKS.last = null; return; }
   const ff = AK.fleetForecast(p.fleet.vehicles, doc, Date.now(), { cellOf }); AKS.last = ff;
-  if (!ff.known) { sub.textContent = t('ops.akkuNoBattery'); body.innerHTML = ''; $('#ops-akku-model').textContent = ''; csv.disabled = true; return; }
-  const f = X.fmt;
+  if (!ff.known) { sub.textContent = t('ops.akkuNoBattery'); body.innerHTML = ''; tbl.hidden = true; $('#ops-akku-model').textContent = ''; csv.disabled = true; return; }
+  const f = X.fmt; tbl.hidden = false;
   sub.textContent = t('ops.akkuSub', { when: HM.format(ff.target), morning: f(ff.morning), known: f(ff.known), low: AK.AKKU.low, now: f(ff.nowLow) });
   const ops = [...new Set(p.fleet.vehicles.filter(v => v.battery != null).map(v => `${v.operator}|${v.type}`))].map(k => [k, AK.groupModel(doc, ...k.split('|'))]).filter(([, g]) => g);
-  $('#ops-akku-model').textContent = ops.slice(0, 4).map(([k, g]) => t('ops.akkuModel', { op: `${k.split('|')[0]} (${X.TYPE[k.split('|')[1]] || k.split('|')[1]})`, drain: f(g.drain, 2), basis: t(`ops.akkuBasis.${g.basisDrain}`) })).join(' ') + ' ' + t('ops.akkuStays');
+  $('#ops-akku-model').textContent = ops.slice(0, 4).map(([k, g]) => t('ops.akkuModel', { op: `${k.split('|')[0]} (${X.TYPE[k.split('|')[1]] || k.split('|')[1]})`, drain: f(g.drain, 2), basis: t(`ops.akkuBasis.${g.basisDrain}`) })).join(' ') + ' ' + t('ops.akkuStays') + (doc.cuts ? ` ${t('ops.akkuCuts', { list: Object.entries(doc.cuts).map(([o, x]) => `${o} ${f(x)} %`).join(', ') })}` : '');
   csv.disabled = !ff.zones.length;
   const rows = ff.zones.slice(0, 30);
-  body.innerHTML = rows.map(z => `<tr><td><a href="https://www.openstreetmap.org/?mlat=${z.lat.toFixed(5)}&mlon=${z.lon.toFixed(5)}#map=17/${z.lat.toFixed(5)}/${z.lon.toFixed(5)}" target="_blank" rel="noopener">${z.lat.toFixed(4)}, ${z.lon.toFixed(4)}</a>${ops.length > 1 ? ` <span class="muted">${X.esc(z.op)}</span>` : ''}</td><td class="n">${f(z.nowLow)}</td><td class="n">${f(z.morning)}</td><td class="n">${z.cross == null ? '–' : HM.format(z.cross)}</td></tr>`).join('')
+  body.innerHTML = rows.map(z => `<tr><td><a href="https://www.openstreetmap.org/?mlat=${z.lat.toFixed(5)}&mlon=${z.lon.toFixed(5)}#map=17/${z.lat.toFixed(5)}/${z.lon.toFixed(5)}" target="_blank" rel="noopener">${nahSpan(z.lat, z.lon, p.ags)}</a>${ops.length > 1 ? ` <span class="muted">${X.esc(z.op)}</span>` : ''}</td><td class="n">${f(z.nowLow)}</td><td class="n">${f(z.morning)}</td><td class="n">${z.cross == null ? '–' : HM.format(z.cross)}</td></tr>`).join('')
     + (ff.zones.length > rows.length ? `<tr><td colspan="4" class="muted">${t('ops.akkuMore', { n: f(ff.zones.length - rows.length) })}</td></tr>` : '');
   if (AKS.on && !p.akkuApplied) { p.akkuApplied = true; import('./ops-plan.js').then(m => m.replanRuns()); }
 }

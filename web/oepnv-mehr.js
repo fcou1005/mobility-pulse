@@ -1,6 +1,7 @@
 // @ts-check
 // Mobility Pulse — Reiter ÖPNV, weitere Tafeln: Linien nach Zuverlässigkeit und Tagesgang ÖPNV gegen Sharing (Nachtnetz-Lücke).
 // Daten: oepnv/<AGS>.json (lines, profile; seit Format 1.1), Störungskorrektur aus forecast/dispo.json. Texte unter pt.* (Bereich oepnv).
+import { nahSpan } from './nah.js';
 import { t, dateFmt } from './i18n.js';
 import { modeTxt as artTxt } from './oepnv-karte.js';
 import * as TF from './pulse-oepnv-tafel.js';
@@ -41,7 +42,7 @@ export function lastMilePanel(ctx, ver, name) {
     <div class="panel-actions"><button class="chip" type="button" id="pt-lm-csv"${rows.length ? '' : ' disabled'}>${t('pt.csv')}</button></div></div>
     <p>${t('pt.lmLead', { name, far: `<b>${f(M.farPop)}</b>`, p: pct(ctx, M.farShare), stop: f(M.stopM), served: pct(ctx, M.servedShare, 0), veh: f(M.vehM), gap: `<b>${f(M.gapPop)}</b>` })}</p>
     ${rows.length ? `<div class="tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('pt.lmTitle'))}"><table id="pt-lm"><thead><tr><th>${t('pt.colCell')}</th><th class="n">${t('pt.colFar')}</th><th class="n">${t('pt.colWithVeh')}</th><th class="n">${t('pt.colGap')}</th></tr></thead><tbody>
-    ${rows.map((/** @type {any[]} */ r) => { const [la, lo] = mid(r[0]); return `<tr><td><a href="https://www.openstreetmap.org/?mlat=${la.toFixed(5)}&mlon=${lo.toFixed(5)}#map=16/${la.toFixed(5)}/${lo.toFixed(5)}" target="_blank" rel="noopener">${la.toFixed(4).replace('.', ',')} N, ${lo.toFixed(4).replace('.', ',')} O</a></td><td class="n">${f(r[1])}</td><td class="n">${pct(ctx, r[2], 0)}</td><td class="n">${f(Math.round(r[1] * (1 - (r[2] ?? 0))))}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
+    ${rows.map((/** @type {any[]} */ r) => { const [la, lo] = mid(r[0]); return `<tr><td><a href="https://www.openstreetmap.org/?mlat=${la.toFixed(5)}&mlon=${lo.toFixed(5)}#map=16/${la.toFixed(5)}/${lo.toFixed(5)}" target="_blank" rel="noopener">${nahSpan(la, lo, ctx.state.scope)}</a></td><td class="n">${f(r[1])}</td><td class="n">${pct(ctx, r[2], 0)}</td><td class="n">${f(Math.round(r[1] * (1 - (r[2] ?? 0))))}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
     <p class="muted small">${t('pt.lmNote', { runs: f(M.runs) })}</p></div>`;
 }
 /** Linien mit dem höchsten Anteil ausgefallener oder verspäteter Halte (ab 40 Halten in der Summe) */
