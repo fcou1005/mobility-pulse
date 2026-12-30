@@ -32,8 +32,12 @@ auch diese Fahrzeuge (`lastVehicles`, latest 1.5) zählen bei der Fahrzeug-Schwe
 Fahrzeuge, wird der Lauf weiter rot (16.12.2026: ein wackelndes NRW-Portal färbte jeden zweiten Lauf rot; 17.12.2026: 120 NRW-Quellen
 drei Stunden weg, neun rote Läufe nur wegen der Fahrzeugzahl). Seit 21.12.2026 zählen auch Quellen desselben Servers mit Fehler oder
 veraltetem Stand zum Portal (`portalOutage` in `lib/pulse-portal.js`; 18.–20.12.: das NRW-Portal war halb weg, sechs rote Läufe), und die
-entschuldigten Fahrzeuge sind die, die eine Quelle nach Dubletten beitrug (`keptVehicles`, latest 1.6). Die Seite sagt dann in der Antwort
-„… Quellen fehlen, weil das Portal MOBIDROM NRW gestört ist“.
+entschuldigten Fahrzeuge sind die, die eine Quelle nach Dubletten beitrug (`keptVehicles`, latest 1.6).
+
+Die Seite zählt dabei nur, was wirklich fehlt (`portalGaps`, 30.12.2026): Doppeleinträge eines laufenden oder schon gezählten Feeds und
+Sammeleinträge ohne eigene Gemeinde sind kein Ausfall und stehen nicht im Nenner der Quellenzahlen. Die Antwort nennt Anbieter, Region und
+seit wann, z. B. „keine neuen Daten aus dem Portal MOBIDROM NRW für Bolt (Köln-Bonn; seit 22.12.)“. Anlass: „84 Quellen fehlen“, davon
+liefen 55 über einen gleichnamigen Feed.
 
 ## Lokal
 

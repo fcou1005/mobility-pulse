@@ -233,7 +233,7 @@ export default {
   "ans.nowEmpty": "{n} Quellen ohne Angebot (Feed antwortet leer, z. B. Winterpause)",
   "ans.nowGap1": "1 Anbieter ohne Daten (Datenlücke)",
   "ans.nowGaps": "{n} Anbieter ohne Daten (Datenlücken)",
-  "ans.nowNotCounted": "{n} von {all} geprüften Quellen (Dubletten, verschwunden, Ausland)",
+  "ans.nowNotCounted": "{n} von {all} geprüften Quellen (Dubletten, Doppeleinträge, verschwunden, Ausland)",
   "ans.nowInventory": "{n} Fahrzeuge aus Bestandslisten ohne Live-Verfügbarkeit",
   "ans.nowTail": "Einzelheiten unter Prüfen › Quellen.",
   "ans.nowTailClient": "Die Anbieter-Tabelle unten zeigt, wo Daten fehlen.",

@@ -11,7 +11,7 @@ import { computeSignals, sigCard } from './app-signals.js';
 import { populateOperators, populateScope, renderFilterSum } from './app.js';
 import { LAND, ZONE } from './pulse-zone.js';
 import { netUi } from './app-net.js';
-import { portalOutage } from './pulse-portal.js';
+import { portalGaps } from './pulse-portal.js';
 
 // ---------- Sprache (DE | EN) ----------
 // Umschalter in der Kopfleiste (auch Kundenansicht). Wechsel ohne Neuladen der Daten: statische Texte (data-i18n), Kopf, Hinweise,
@@ -94,6 +94,17 @@ function navDots(/** @type {any} */ h) {
     /** @type {HTMLElement} */ (d).dataset.kind = a.dataset.group || ''; d.innerHTML = `<span class="vh">${esc(txt)}</span>`;
   }
 }
+/** „Bolt (Köln-Bonn; seit 22.12.), cambio (7 Regionen, teils seit 20.12.)“: ab vier Regionen nur die Zahl, ab vier Anbietern der Rest als Zahl
+ * @param {{ operator: string, regions: string[], since: number|null, partly: boolean }[]} operators */
+function gapList(operators) {
+  const day = dateFmt({ day: '2-digit', month: '2-digit', timeZone: ZONE });
+  const one = (/** @type {typeof operators[number]} */ o) => {
+    const where = o.regions.length > 3 ? t('app.gapRegions', { n: fmt(o.regions.length) }) : o.regions.join(', ');
+    const since = o.since == null ? '' : `; ${t(o.partly ? 'app.gapSincePartly' : 'app.gapSince', { d: day.format(new Date(o.since)) })}`;
+    return `${o.operator} (${where}${since})`;
+  };
+  return [...operators.slice(0, 3).map(one), operators.length > 3 ? t('app.more', { rest: operators.length - 3 }) : null].filter(Boolean).join(', ');
+}
 // Ampel zur Datenlage im Gebiet: nicht erreichbare Quellen und geprüfte Kandidaten ohne Feed zählen nicht als Fehler; ebenso Dubletten
 // (gleiches System über eine zweite Adresse) und länger als 14 Tage verschwundene Quellen (retired)
 export const NOT_COUNTED = new Set(['gone', 'foreign', 'duplicate', 'retired']);
@@ -108,21 +119,22 @@ export function dataHealth({ ags } = {}) {
   // zählt nicht in den Nenner – vorher stand Deutschland dadurch dauerhaft auf „eingeschränkt“ (30 leere Feeds, davon 23 Zeus). Bricht ein
   // Feed unerwartet weg, melden das die Datenlücken (gaps) des Sammlers.
   const empty = eff.filter((e, i) => e.status === 'empty' && !NOT_COUNTED.has(e.status)).length;
-  const counted = eff.filter((e, i) => { const r = recs[i]; return e.status !== 'empty' && !NOT_COUNTED.has(e.status) && !(r.candidate && !['live', 'delayed', 'stale', 'unknown'].includes(e.status)); });
+  // Portal-Störung (30.12.2026): Doppeleinträge eines laufenden oder schon gezählten Feeds sind kein Ausfall und zählen nicht in den Nenner
+  const ids = new Set(recs.map((r) => r.id)), gaps = portalGaps(all, state.latest?.at, (r) => ids.has(r.id));
+  const counted = eff.filter((e, i) => { const r = recs[i]; return !gaps.covered.has(r.id) && e.status !== 'empty' && !NOT_COUNTED.has(e.status) && !(r.candidate && !['live', 'delayed', 'stale', 'unknown'].includes(e.status)); });
   const fresh = counted.filter(e => e.status === 'live').length, delayed = counted.filter(e => e.status === 'delayed').length, stale = counted.filter(e => e.status === 'stale').length;
   const usable = counted.filter(e => USABLE.has(e.status)).length;
-  // I3 (21.12.2026): Quellen, die fehlen, weil ein Portal gestört ist (Verzeichnis weg oder derselbe Server antwortet nicht) – sonst stand nur
-  // „Daten teils verzögert“ da, ohne zu sagen, dass es am Portal liegt und nicht an Mobility Pulse
-  const { isPortal } = portalOutage(all), pRecs = recs.filter((r, i) => isPortal(r) && counted.includes(eff[i]));
-  const pDirs = new Map(); for (const r of pRecs) { const d = r.directories?.[0]; if (d) pDirs.set(d, (pDirs.get(d) || 0) + 1); }
-  const pDir = [...pDirs].sort((a, b) => b[1] - a[1])[0]?.[0], portal = pRecs.length ? { n: pRecs.length, dir: pDir ? (DIRS[pDir] || pDir) : null } : null;
+  // I3 (21.12.2026): fehlt etwas, weil ein Portal gestört ist, sagen, dass es am Portal liegt und nicht an Mobility Pulse – seit 30.12.2026
+  // nur, was wirklich fehlt, mit Anbieter, Region und „seit“ (portalGaps)
+  const pDirs = new Map(); for (const r of gaps.missing) { const d = r.directories?.[0]; if (d) pDirs.set(d, (pDirs.get(d) || 0) + 1); }
+  const pDir = [...pDirs].sort((a, b) => b[1] - a[1])[0]?.[0], portal = gaps.operators.length ? { n: gaps.missing.length, dir: pDir ? (DIRS[pDir] || pDir) : null, list: gapList(gaps.operators) } : null;
   const staleRun = !DEMO && !!state.latest && !(state.mode === 'live' && state.live) && Date.now() - state.latest.at > 45 * 60e3;
   const ratio = counted.length ? usable / counted.length : 0;
   let level = !counted.length ? 'none' : ratio >= 0.8 ? 'ok' : ratio >= 0.5 ? 'warn' : 'bad';
-  if (staleRun && level === 'ok') level = 'warn';
+  if ((staleRun || portal) && level === 'ok') level = 'warn';
   const label = { ok: t('app.dataCoverageGood'), warn: t('app.dataCoverageLimited'), bad: t('app.dataCoverageWeak'), none: state.latest ? cl(t('app.noSourcesInArea'), t('app.noDataInArea')) : cl(t('app.noCollectorSnapshotYet'), t('app.noDataYet')) }[level];
   const detail = t('app.sourcesInAreaCurrentDataAge', { length: recs.length, v1: Object.entries(by).map(([k, v]) => `${v} ${STATUS[k] || k}`).join(', '), v2: state.live ? `, ${t('app.liveDuplicatesRemoved', { duplicates: state.live.dedupe.duplicates })}` : '' });
-  return { level, label, fresh, delayed, stale, usable, empty, counted: counted.length, staleRun, portal, detail: portal ? `${detail} ${t('app.portalDown', { n: fmt(portal.n), dir: portal.dir || '?' })}.` : detail };
+  return { level, label, fresh, delayed, stale, usable, empty, counted: counted.length, staleRun, portal, detail: portal ? `${detail} ${t('app.portalGaps', { dir: portal.dir || '?', list: portal.list })}.` : detail };
 }
 // Namensnennung: Anbieter/Attribution und Lizenzen der Quellen im Gebiet (Vertrag 2), Verzeichnisse und BKG – kompakt für Karte und Fußzeile
 export const LIC_SHORT = (l) => { if (!l) return null; const s = String(l); const m = s.match(/creativecommons\.org\/licenses\/([a-z-]+)\/(\d\.\d)/i); if (m) return `CC ${m[1].toUpperCase()} ${m[2]}`; if (/publicdomain\/zero|CC0/i.test(s)) return 'CC0'; if (/dl-de\/by-2-0|DL-DE.?BY.?2/i.test(s)) return 'dl-de/by-2-0'; if (/odbl/i.test(s)) return 'ODbL'; if (/^https?:/.test(s)) { try { return new URL(s).hostname.replace(/^www\./, ''); } catch { return s; } } return s.length > 24 ? `${s.slice(0, 22)}…` : s; };
@@ -178,7 +190,7 @@ export function renderLede() {
   const place = state.scope === 'DE' ? t('app.germany') : muniName(state.scope);
   const filt = [state.operator !== 'all' ? state.operator : null, state.type !== 'all' ? TYPE[state.type] : null].filter(Boolean).join(', ');
   const dataTxt = h.level === 'ok' ? t('app.dataCurrent') : h.staleRun ? t('app.old', { v0: cl(t('app.collectorSnapshot'), t('app.data2')), v1: ageText(Date.now() - state.latest.at) }) : h.level === 'warn' ? t('app.dataPartlyDelayed') : h.level === 'bad' ? t('app.dataIncomplete') : cl(t('app.noSources'), t('app.noData2'));
-  const portalTxt = h.portal && h.level !== 'ok' && !h.staleRun && !isClient() ? `: ${t('app.portalDown', { n: fmt(h.portal.n), dir: esc(h.portal.dir || '?') })}` : '';
+  const portalTxt = h.portal && !h.staleRun && !isClient() ? `: ${t('app.portalGaps', { dir: esc(h.portal.dir || '?'), list: esc(h.portal.list) })}` : '';
   const sigTxt = state.scope === 'DE' ? t(sig === 0 ? 'app.anomalyCrit0' : sig === 1 ? 'app.anomalyCrit1' : 'app.anomaliesCrit', { n: fmt(sig) }) : `${fmt(sig)} ${sig === 1 ? t('app.anomaly') : t('app.anomalies')}`;
   // AH-1: „ohne Auffälligkeiten“ statt „dazu 0 Auffälligkeiten“
   const sentence = t(sig === 0 && state.scope !== 'DE' ? 'ans.liveCalm' : 'ans.live', { available: `<strong>${fmt(st.available)}</strong>`, place: `<b>${esc(place)}</b>`, filt: filt ? ` (${esc(filt)})` : '', sig: isClient() ? sigTxt : `<a href="#signals">${sigTxt}</a>` })

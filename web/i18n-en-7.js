@@ -230,7 +230,7 @@ export default {
   "ans.nowEmpty": "{n} sources without vehicles (feed answers empty, e.g. winter break)",
   "ans.nowGap1": "1 operator without data (data gap)",
   "ans.nowGaps": "{n} operators without data (data gaps)",
-  "ans.nowNotCounted": "{n} of {all} checked sources (duplicates, gone, abroad)",
+  "ans.nowNotCounted": "{n} of {all} checked sources (duplicates, double entries, gone, abroad)",
   "ans.nowInventory": "{n} vehicles from inventory lists without live availability",
   "ans.nowTail": "Details under Check › Sources.",
   "ans.nowTailClient": "The operator table below shows where data is missing.",
