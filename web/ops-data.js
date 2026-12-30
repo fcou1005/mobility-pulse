@@ -5,14 +5,14 @@ import { cellsExpand, boxInside } from './pulse-split.js';
 import { parseJsonSafe } from './pulse-core.js';
 import { t, tMap, lang, fmtLocale, dateFmt } from './i18n.js';
 import { locateControl, mapKeys } from './mapkeys.js';
-import { POP, SPOT_COLS, computePlan, drawLayers, drawMap, drawRoutes, fitAll, focusRun, legend, markFocus, openShared, planStatus, renderRuns, renderSpots, renderTiles, replanRuns, spotHead } from './ops-plan.js';
+import { POP, SPOT_COLS, computePlan, drawCharging, drawLayers, drawMap, drawRoutes, fitAll, focusRun, legend, markFocus, openShared, planStatus, renderRuns, renderSpots, renderTiles, replanRuns, spotHead } from './ops-plan.js';
 import { drawViol, groupsEmpty, initCollect, initGroupsUi, renderCollect, renderGroups, renderMethod, routeRuns } from './ops-extra.js';
 import { IDLE, NEUTRAL, RUN, themed } from './tokens.js';
 import { ZONE } from './pulse-zone.js';
 
 export let X; // Kontext aus app.js: state, CFG, getJson, esc, fmt, opColor, muniName, notice, clearNotice, loadBoundaries, loadUsageIndex, loadCells, loadOnce, loadGroups, TYPE
 export const $ = (s, el = document) => el.querySelector(s);
-export const S = { map: null, layers: {}, canvas: {}, spotMarkers: [], ops: {}, fleetAgs: {}, osm: {}, wfs: {}, zones: {}, depot: {}, pickDepot: false, plan: null, routed: {}, show: { demand: true, official: true, fleet: false, spots: true, groups: true, collect: false, rebalance: true, swap: false, workshop: false, station: true }, busy: false, retry: false, pending: null, again: false, rescore: null, stale: false, routing: null, op: null, focus: null, prioLevel: urlPrio(),
+export const S = { map: null, layers: {}, canvas: {}, spotMarkers: [], ops: {}, fleetAgs: {}, osm: {}, wfs: {}, zones: {}, depot: {}, pickDepot: false, plan: null, routed: {}, show: { laden: false, demand: true, official: true, fleet: false, spots: true, groups: true, collect: false, rebalance: true, swap: false, workshop: false, station: true }, busy: false, retry: false, pending: null, again: false, rescore: null, stale: false, routing: null, op: null, focus: null, prioLevel: urlPrio(),
   // Gruppen-Monatsdateien (groups/<JJJJ-MM>.json) und Ströme (flows/<Tag>.json): fertige Monate/Tage bleiben gecacht; index und laufender Monat werden bei neuem Stand neu geladen
   gidx: undefined, gdocs: {}, flowsIdx: undefined, flowDocs: {}, gf: null, area: {} };
 // Farben je Thema: hell die dunkleren Stufen (≥ 3:1 auf Weiß und entsättigtem Kartengrund), dunkel die hellen; Ebenen aus den Themen-Tokens
@@ -96,6 +96,7 @@ export function initOps(ctx) {
   document.addEventListener('click', (e) => { const j = e.target.closest('[data-ops-jump]'); if (!j) return; e.preventDefault(); const el = $(`#${j.dataset.opsJump}`)?.closest('.panel') || $(`#${j.dataset.opsJump}`); if (!el) return; el.tabIndex = -1; el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' }); });
   $('#ops-layers').addEventListener('change', (e) => {
     const b = e.target.closest('input[data-l]'); if (!b || !S.plan) return; const k = b.dataset.l; S.show[k] = b.checked; legend();
+    if (k === 'laden') { drawCharging(); return; }
     if (k === 'viol') drawViol(); else if (RUN_COLOR[k]) drawRoutes(); else drawLayers([k]); // nur die umgeschaltete Ebene neu, alle anderen Marker bleiben stehen
   });
   // Klick auf Tourkarte oder „Auf Karte“: nur diese Tour zeichnen und einpassen; Links bleiben Links
@@ -159,7 +160,7 @@ export function ensureMap() {
   S.tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, ...tileSaving(), attribution: t('ops.openstreetmapContributors') }).addTo(S.map);
   // Eigener Canvas je Ebene: Routen neu zeichnen zeichnet nicht die (bis > 5.000) Fahrzeugpunkte und Zellen mit
   for (const k of ['demand', 'fleet', 'runs']) S.canvas[k] = L.canvas({ padding: 0.5 });
-  for (const k of ['demand', 'official', 'fleet', 'spots', 'groups', 'collect', ...RUN_KINDS, 'depot']) S.layers[k] = L.featureGroup().addTo(S.map);
+  for (const k of ['laden', 'demand', 'official', 'fleet', 'spots', 'groups', 'collect', ...RUN_KINDS, 'depot']) S.layers[k] = L.featureGroup().addTo(S.map);
   for (const k of ['demand', 'fleet']) S.layers[k].on('click', openShared); // Klicks der Canvas-Marker steigen zur Gruppe auf
   S.map.on('click', (e) => { if (!S.pickDepot || !S.plan) return; S.depot[S.plan.ags] = { lat: e.latlng.lat, lon: e.latlng.lng }; syncDepotUrl(S.depot[S.plan.ags]); S.pickDepot = false; $('#ops-depot').classList.remove('primary'); computePlan(); });
   // Tastatur (web/mapkeys.js): N/P zeigt auch das gemeinsame Popup der Canvas-Ebenen; im Depot-Modus setzt Enter das Depot in die Kartenmitte

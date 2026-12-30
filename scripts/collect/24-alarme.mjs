@@ -17,10 +17,22 @@ const latin1 = (/** @type {string} */ t) => String(t).replace(/[–—]/g, '-').
 import * as CX from '../../lib/pulse-context.js';
 import { dayOf, hourOf } from '../../lib/pulse-track.js';
 import * as SV from '../../lib/pulse-schema.js';
-import { ZONE } from '../../lib/pulse-zone.js';
+import { LAND, ZONE } from '../../lib/pulse-zone.js';
 
 const BASE = 'https://fcou1005.github.io/mobility-pulse/', DATA_BASE = 'https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/';
 const FEED_DROP_MAX = 600;
+const ENERGIE_LAGE = 'https://raw.githubusercontent.com/fcou1005/mobility-pulse/energie-de/laden/lage.json';
+
+/** Störungsliste der Ladestationen (höchstens 3 Stunden alt): aus dem Branch des Energie-Sammlers, sonst aus dem eigenen Datenstand; null = nichts Aktuelles.
+ * ENERGIE_URL='' oder gesetztes LADEN_URL (Tests): kein Abruf. */
+async function ladenFaults(/** @type {string} */ DATA, /** @type {number} */ now, /** @type {string} */ UA) {
+  if (LAND !== 'DE') return null;
+  const url = process.env.ENERGIE_URL ?? (process.env.LADEN_URL == null ? ENERGIE_LAGE : ''), ok = (/** @type {any} */ L) => !!L && now - (+L.at || 0) < 3 * 3600e3;
+  let L = null; if (url) try { const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) }); if (r.ok) L = await r.json(); } catch { L = null; }
+  // ohne Abruf (Tests) aus dem eigenen Datenstand; der Ersatzstand im Branch data hat einen eigenen Üblich-Wert und würde Störungen doppelt melden
+  if (!url) try { L = JSON.parse(await readFile(path.join(DATA, 'laden', 'lage.json'), 'utf8')); } catch { L = null; }
+  return ok(L) ? L.stoer ?? null : null;
+}
 
 export async function run(ctx) {
   const { DATA, latest, log, now } = ctx;
@@ -30,7 +42,8 @@ export async function run(ctx) {
     const prev = await rd(logFile).catch(() => null);
     const pricing = await rd(path.join(DATA, 'pricing.json')).catch(() => null);
     const munis = latest?.municipalities || {};
-    const name = (ags) => munis[ags]?.name || ags;
+    const laden = await ladenFaults(DATA, now, ctx.UA);
+    const name = (ags) => munis[ags]?.name || laden?.find((/** @type {any} */ x) => x.ags === ags)?.name || ags;
     // Nachfrage gegen Plan (lib/pulse-alarme.js DEMAND): nur mit aktiver Prognose der Mikromobilität
     const fcL = await rd(path.join(DATA, 'forecast', 'latest.json')).catch(() => null), fcS = fcL?.status === 'active' ? await rd(path.join(DATA, 'forecast', 'series.json')).catch(() => null) : null;
     // Veranstaltungen in den nächsten 2,5 h mit gemessener Wirkung: Bedarf gegen Fahrzeuge ≤ 500 m (8.12.2026, event-supply.mjs; auch für die Disposition)
@@ -38,7 +51,7 @@ export async function run(ctx) {
     // Einmalig (bis 15.12.2026): die Einträge „ÖPNV eingeschränkt“ des ersten Laufs verglichen über den Fahrplanwechsel am 13.12. hinweg (104 Städte „heute weniger“)
     // – aus Protokoll und Feeds nehmen und mit dem behobenen Vergleich neu bewerten (gemeldete Tage vergessen)
     const einFix = !!prev && !prev.einFix && now < Date.parse('2026-12-15T00:00:00Z'); if (einFix && prev.state) delete prev.state.ein;
-    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now), events: ctx.eventSupply, storm: ctx.storm || null, ein: ctx.einNext || null });
+    const cur = AL.snapshot({ latest, caps: ctx.caps || null, pricing, pt: ctx.ptNow || null, dem: fcS ? AL.demandNow(fcS, hourOf(now)) : null, gaps: fcL?.dataGaps || null, today: dayOf(now), hour: hourOf(now), events: ctx.eventSupply, laden, storm: ctx.storm || null, ein: ctx.einNext || null });
     const fresh0 = AL.detect(prev?.state || null, cur, { now, muniName: name });
     // Ziele festhalten (mit Alarm-Kennung), Ergebnisse gemeldeter Termine als Nachtrag (8.12.2026, follow: nicht als Alarm gezählt, Push leise)
     const results = await recordTargets(ctx, ctx.eventSupply, { alarmed: new Set(fresh0.filter(x => x.kind === 'event' && x.ref).map(x => /** @type {string} */ (x.ref))) });

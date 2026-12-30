@@ -16,8 +16,8 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [ops](#ops) | 1.8 | `ops/<Land>.json`, `ops-input/<AGS>.json`, `ops-input/index.json`, `ops-input/fleet/<AGS>.json`, `ops-input/fleet/index.json` |
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
 | [calib](#calib) | 1.0 | `calib.json` |
-| [forecast](#forecast) | 1.30 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
-| [auflagen](#auflagen) | 1.13 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
+| [forecast](#forecast) | 1.31 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
+| [auflagen](#auflagen) | 1.14 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
 | [markt](#markt) | 1.3 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.5 | `akku/<AGS>.json`, `akku/bewertung.json` |
 | [geo](#geo) | 1.4 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `namen/<AGS>.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
@@ -25,7 +25,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [tokio](#tokio) | 1.0 | `tokio/index.json`, `tokio/stationen.json`, `tokio/stand.json`, `tokio/<Tag>.json` |
 | [welt](#welt) | 1.5 | `welt/index.json` |
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
-| [laden](#laden) | 1.3 | `laden/lage.json` |
+| [laden](#laden) | 1.4 | `laden/lage.json` |
 | [tanken](#tanken) | 1.0 | `tanken/lage.json` |
 
 ## status
@@ -369,7 +369,7 @@ Version 1.0 · Schema: [schemas/calib.schema.json](../schemas/calib.schema.json)
 
 forecast/ – Prognose. latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.
 
-Version 1.30 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
+Version 1.31 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schema.json)
 
 ### forecast · latest
 
@@ -412,7 +412,7 @@ Version 1.30 · Schema: [schemas/forecast.schema.json](../schemas/forecast.schem
 | `verlauf` |  | object – Seit 1.30 (28.12.2026): Lernkurve über Monate, je geprüftem Tag \[Modell des Plans, Wertung (Mittel aus Gruppe je Tag und Gruppe je Stunde), Wertung „wie gestern“ oder null, Zufallsgrenze oder null, Stunden mit Messloch\]; vorhandene Tage ändern sich nicht |
 | `ptScore` |  | object – Seit 1.2: gezielter Abgleich der Störungskorrektur je Ortstag und Gemeinde \[Ist, Fehler ohne, Fehler mit, Stunden\] |
 | `ptPending` |  | object – Seit 1.2: vorgemerkte Prognosen gestörter Gemeinden für den gezielten Abgleich |
-| `week` |  | object – Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage Seit 1.19: v (2 = gezählt mit korrigiertem countedFactor; ältere Ausgaben zählen nicht) und vh (Fahrzeugstunden je Tag, mit denen der Ausblick rechnete). |
+| `week` |  | object – Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage Seit 1.19: v (2 = gezählt mit korrigiertem countedFactor; ältere Ausgaben zählen nicht) und vh (Fahrzeugstunden je Tag, mit denen der Ausblick rechnete). Seit 1.31: Trefferquote je Stadt in latest.week.acc.ags\[AGS\] = \[Vergleiche, Abweichung, Verzerrung\]; die dafür gemerkten Stadtwerte liegen in forecast/week-cities.json (nur für den Sammler). |
 
 ### forecast · series
 
@@ -465,7 +465,7 @@ Seit 1.8: Wo laut Prognose Fahrzeuge fehlen (lib/pulse-fehlbestand.js, Spot-Bewe
 
 auflagen/ – Datenauflagen-Check und Alarme. Jahresbuch der Feed-Verfügbarkeit je Quelle (auflagen/verfuegbarkeit-&lt;Jahr&gt;.json, S5.1) und Alarmprotokoll je Gemeinde (auflagen/alarme.json, S5.2; daraus die Atom-Feeds feeds/&lt;AGS&gt;.xml).
 
-Version 1.13 · Schema: [schemas/auflagen.schema.json](../schemas/auflagen.schema.json)
+Version 1.14 · Schema: [schemas/auflagen.schema.json](../schemas/auflagen.schema.json)
 
 ### auflagen · ledger
 
@@ -1051,7 +1051,7 @@ Version 1.4 · Schema: [schemas/land.schema.json](../schemas/land.schema.json)
 
 Ladepunkte – Belegung je Gemeinde (22.12.2026). laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt). Seit 1.3 (28.12.2026) auch Frankreich (Gemeindeschlüssel INSEE, 5 Stellen; Base nationale IRVE, Licence Ouverte 2.0) und aus einem eigenen Sammler (scripts/energie.mjs, Branches energie-de und energie-fr).
 
-Version 1.3 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
+Version 1.4 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 
 ### laden · lage
 
@@ -1066,6 +1066,7 @@ Version 1.3 · Schema: [schemas/laden.schema.json](../schemas/laden.schema.json)
 | `g` | ja | object – je Gemeinde (AGS) und Klasse |
 | `prog` | ja | object – Prognose der Belegungsquote für die nächsten 12 vollen Stunden ab at (null: Profil noch zu dünn) Seit 1.2 (28.12.2026): aus dem deutschen Tagesverlauf, dem Niveau der Gemeinde und der Belegung jetzt (lib/pulse-laden-orte.js); Schlüssel DE = Deutschland, 24 Stunden. Gemeinden ohne Eintrag leitet die Seite aus DE ab. |
 | `treffer` |  | object – LD-3 (ab 1.1): Treffer der Prognose je Horizont in Stunden ("1", "6"), erst ab 100 Vergleichen: n Vergleiche, mae mittlerer Abstand der Quote, naiv derselbe Abstand bei „wie jetzt“ |
+| `stoer` |  | array von object – seit 1.4: Gemeinden, in denen gerade deutlich mehr Ladepunkte gestört sind als dort üblich |
 | `profilWochen` | ja | integer – höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf) |
 | `betreiber` |  | array von array – Seit 1.2 (28.12.2026): die 60 größten Betreiber \[Name, Standorte, Ladepunkte, belegt, gestört, ohne Meldung, davon HPC\] |
 | `woche` |  | object – Seit 1.3: typische Belegungsquote des Landes je Klasse und Wochenstunde (0 = Montag 0 Uhr) |

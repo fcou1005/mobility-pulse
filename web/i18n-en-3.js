@@ -183,6 +183,7 @@ export default {
   "ops.noPlan": "<b>No plan.</b> {why}",
   "ops.noRuns": "<b>No runs.</b>{why}",
   "ops.fleet": "Fleet",
+  "ops.charging": "Charging stations",
   "ops.availableReportedDisabled": "available / reported, {disabled} disabled, share of recorded vehicles {v1} %",
   "ops.demand": "Demand",
   "ops.dailyMean": "daily mean",

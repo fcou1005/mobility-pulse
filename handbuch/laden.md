@@ -84,6 +84,14 @@ Rechnung in `lib/pulse-laden-plan.js`, Ansicht `web/laden-plan.js` (Teile „Str
 - **Ausbau:** je Gemeinde und Klasse das Größere aus Abstand zum Median gleich großer Gemeinden und Mehrbedarf, damit die Spitzenstunde auf
   40 % (AC 50 %) sinkt. Die Zielwerte sind Annahmen, keine amtlichen Vorgaben. Zubau aus den Inbetriebnahmen des Registers.
 
+## Störungen
+
+Seit 30.12.2026 (`lib/pulse-laden-stoer.js`): Viele Gemeinden haben dauerhaft viele gestörte Ladepunkte (31 von 668 Gemeinden ab 40 Ladepunkten bei
+mindestens 15 %). Gemeldet wird deshalb nur ein Anstieg gegenüber dem Üblichen der Gemeinde (Mittel je Stunde, rund drei Tage): mindestens 40
+Ladepunkte, 10 gestörte, 15 % und 10 Punkte über dem Üblichen, frühestens nach 24 Stunden Beobachtung. Die Störung endet unter Üblich + 5 Punkte;
+dauert sie an, wird sie in etwa zwei Wochen zum Üblichen. Ergebnis in `laden/lage.json` (`stoer`), Kasten in der Ansicht „Laden“, einmalige Meldung
+im Feed der Gemeinde (Thema `laden`, nur Gemeinden mit Sharing-Feed) und im Alarm-Protokoll. Zustand: `laden/stoer.json.gz`.
+
 ## Tankstellen
 
 Frankreich: `lib/pulse-tanken.js`, `scripts/energie/tanken-fr.mjs`, Ansicht `web/tanken.js` (nur mit `?land=FR#laden`). Prognose des
@@ -126,10 +134,11 @@ Gebaut am 28.12.2026 (LD-1, LD-4 erster Teil):
 Offen (Backlog):
 
 - LD-3 (Treffer seit 24.12.2026 gebaut, siehe oben) Feiertage und Ferien als Tagtyp, Kälte als Einfluss.
-- LD-4 (Belegung je Betreiber und Standort seit 28.12.2026 gebaut) Wochenbericht und Alarm „Ladepark voll“ oder „viele gestört“.
+- LD-4 (Belegung je Betreiber und Standort seit 28.12.2026, Alarm „viele gestört“ seit 30.12.2026) Wochenbericht und Alarm „Ladepark voll“.
 - LD-5 (Frankreich seit 28.12.2026) weitere Länder über ihren nationalen Zugangspunkt.
 - LD-6 Quellen ohne Lizenzangabe (Eulektro, Midorion, PBW, Heilbronn Neckarbogen, Albwerk, OpenData Swiss) klären; die Anfrage
   schickt Felix.
 - LD-7 `laden/lage.json` je Bundesland teilen, wenn die Datei über 300 KB wächst (Probelauf: 190 KB für 4 758 Gemeinden).
-- LD-8 Ladepunkte in der Disposition (E-Mopeds und Carsharing laden) und auf der Live-Karte als Ebene.
+- LD-8 (seit 30.12.2026 gebaut, `web/laden-map.js`) Ladestationen als zuschaltbare Ebene auf der Live-Karte und in der Disposition, je Gebiet
+  (Deutschland und Frankreich); noch ohne Auswahl nach Ladefahrt einzelner Fahrzeuge.
 - LD-10 Vektorkacheln der OCPDB (`/tiles/{z}/{x}/{y}.mvt`, Zählung je Standort: frei, belegt, unbekannt) als leichterer Abruf prüfen.

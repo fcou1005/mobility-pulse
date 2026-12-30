@@ -363,6 +363,9 @@ const docs = days12.map(d => makeDoc(d)), WX = wxDocs(addDays(DAY0, -1), addDays
   { const Wk = L.week, sumS = (a) => a.reduce((x, y) => x + y, 0), mL = r.series?.days?.[Wk?.days?.[0]]?.DE?.l;
     assert(Wk && Wk.days.length === 7 && Wk.DE.length === 7 && Wk.DE.every(x => x > 0) && Object.keys(Wk.ty).length > 0 && Wk.cls.length === 7 && (!mL || Math.abs(Wk.DE[0] - sumS(mL.filter(Number.isFinite))) <= 0.02 * Wk.DE[0]),
       `Wochenausblick: ${Wk?.days?.[0]}…${Wk?.days?.[6]} ${JSON.stringify(Wk?.DE)} (${Wk?.model}), morgen wie Live (${mL ? sumS(mL.filter(Number.isFinite)).toFixed(0) : '–'}, ${Wk?.days?.length}, ${Wk?.cls})`);
+    // Stadtwerte für die Trefferquote je Stadt: in weekCities, nicht in log.week
+    const day0 = Object.keys(r.log.week)[0], wc = r.weekCities?.[day0];
+    assert(wc && Object.keys(wc.ags).length > 0 && Object.keys(wc.va).join() === Object.keys(wc.ags).join() && !r.log.week[day0].ags && !r.log.week[day0].va, `Wochenausblick je Stadt: ${Object.keys(wc?.ags || {}).length} Gemeinden in weekCities gemerkt`);
     // gezählt wie die Kopfzahl „Morgen erwartet“ (series l): letzter Tag mit 18-Minuten-Fenstern → Faktor 1,2 je Stunde (Fehler vom 1.12.2026: −11 %)
     const dC = docs.map((d, i) => (i === docs.length - 1 ? { ...d, runs: d.runs.map(x => [x[0], 1080e3, ...x.slice(2)]) } : d)), rC = F.runForecast({ docs: dC, calendar: null, weather: WX, prevLog: null, now: NOW });
     const WC = rC.latest.week, lC = rC.series?.days?.[WC?.days?.[0]]?.DE?.l?.filter(Number.isFinite) || [];

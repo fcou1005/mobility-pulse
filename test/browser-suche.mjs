@@ -10,7 +10,8 @@ import { SECTIONS, ALT_KEYS, NEEDS, NOT_SECTIONS, TARGET, headingPattern, labelO
 
 /** Einträge, deren Abschnitt der feste Datenstand in Stuttgart nicht zeigt (mit neueren Daten oder anderer Auswahl sichtbar): die Suche
  *  muss dann zum Ausweichziel springen oder sagen, worauf sie wartet */
-export const NOT_IN_FIXTURE = ['rep.wrTitle', 'rep.ptTitle', 'ops.weekShiftTitle', 'fv.weekTitle', 'fv.gapsTitle', 'sd.kind_woche', 'mk.opgTitle', 'pt.segTitle', 'pt.umsTitle', 'pt.fpwTitle', 'pt.lueTitle', 'fv.whereTitle'];
+export const NOT_IN_FIXTURE = ['rep.wrTitle', 'rep.ptTitle', 'ops.weekShiftTitle', 'fv.weekTitle', 'fv.gapsTitle', 'sd.kind_woche', 'mk.opgTitle', 'pt.segTitle', 'pt.umsTitle', 'pt.fpwTitle', 'pt.lueTitle', 'fv.whereTitle',
+  'lad.faultTitle']; // nur in der Deutschland-Ansicht und nur bei auffällig vielen Störungen
 // Überschriften, die kein Abschnitt sind (z. B. der Name der Gemeinde im Bericht)
 const SKIP = NOT_SECTIONS.map(k => headingPattern(k)).filter(p => p && p.source.length > 12).map(p => new RegExp(p.source.replace('^', '')));
 

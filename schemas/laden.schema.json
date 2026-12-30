@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/laden.schema.json",
  "title": "Ladepunkte – Belegung je Gemeinde (22.12.2026)",
  "description": "laden/lage.json: Belegung öffentlicher Ladepunkte je Gemeinde aus der OCPDB von MobiData BW (api.mobidata-bw.de/ocpdb, offen; Echtzeit der Betreiber aus der Mobilithek, AFIR). Nur Quellen mit Echtzeit und Lizenz CC0 oder CC BY 4.0. Einmal je Stunde (scripts/collect/32-laden.mjs). Klassen: ac (Normalladen), dc (unter 150 kW), hpc (ab 150 kW). Belegungsquote = belegt ÷ (Bestand − gestört − unbekannt). Seit 1.3 (28.12.2026) auch Frankreich (Gemeindeschlüssel INSEE, 5 Stellen; Base nationale IRVE, Licence Ouverte 2.0) und aus einem eigenen Sammler (scripts/energie.mjs, Branches energie-de und energie-fr).",
- "x-version": "1.3",
+ "x-version": "1.4",
  "$defs": {
   "lage": {
    "type": "object",
@@ -178,7 +178,7 @@
       }
      }
     },
-    "profilWochen": {
+    "stoer": {"type": "array", "description": "seit 1.4: Gemeinden, in denen gerade deutlich mehr Ladepunkte gestört sind als dort üblich", "items": {"type": "object", "required": ["ags", "name", "broken", "points", "usual", "since"], "properties": {"ags": {"type": "string"}, "name": {"type": "string"}, "broken": {"type": "integer", "minimum": 0, "description": "gestörte Ladepunkte jetzt"}, "points": {"type": "integer", "minimum": 0, "description": "Ladepunkte der Gemeinde"}, "usual": {"type": "number", "description": "üblicher Anteil gestörter Ladepunkte (0–1)"}, "since": {"type": "number", "description": "Beginn (ms)"}, "op": {"type": ["array", "null"], "description": "[Betreiber mit den meisten Störungen, Zahl]"}}}}, "profilWochen": {
      "type": "integer",
      "description": "höchste Zahl an Messungen einer Wochenstunde (≈ Wochen Verlauf)"
     },

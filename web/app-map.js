@@ -7,7 +7,7 @@ import { t, lang } from './i18n.js';
 import { idleClassText } from './pulse-idle.js';
 import { $, CFG, DISABLED_COL, homeView, TYPE, ageText, bgColor, cl, esc, fmt, isClient, isDark, opColor, state, timeText, tok } from './app-core.js';
 import { boundariesReq, cached, clearNotice, getJson, hasCenters, loadBoundaries, notice } from './app-load.js';
-import { scopeGroups, scopeLabel } from './app-scope.js';
+import { muniName, scopeGroups, scopeLabel } from './app-scope.js';
 import { currentView, dirty } from './app-router.js';
 import { rangeOnly } from './app-energy.js';
 import { groupInScope, loadCells, loadOnce, loadUsageIndex, scopeState } from './app-usage.js';
@@ -21,7 +21,7 @@ export function initMap() {
   const map = L.map('map', { preferCanvas: true, zoomControl: true, zoomAnimation: !REDUCED(), fadeAnimation: !REDUCED(), markerZoomAnimation: !REDUCED() }).setView([51.1, 10.4], 6);
   state.tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, ...tileSaving(), attribution: t('app.openstreetmapContributors') }).addTo(map);
   state.map = map; mapKeys(map); locateControl(map); // AE-5: Mein Standort; Tastatur: N/P durch die Objekte im Ausschnitt, Enter wie Klick (web/mapkeys.js)
-  state.layers = { vehicles: L.layerGroup().addTo(map), stations: L.layerGroup().addTo(map), muni: L.layerGroup().addTo(map), wfs: L.layerGroup().addTo(map), supply: L.layerGroup().addTo(map), events: L.layerGroup().addTo(map), bubbles: L.layerGroup().addTo(map), grid: L.layerGroup().addTo(map), zones: L.layerGroup().addTo(map) };
+  state.layers = { vehicles: L.layerGroup().addTo(map), stations: L.layerGroup().addTo(map), muni: L.layerGroup().addTo(map), wfs: L.layerGroup().addTo(map), supply: L.layerGroup().addTo(map), events: L.layerGroup().addTo(map), laden: L.layerGroup().addTo(map), bubbles: L.layerGroup().addTo(map), grid: L.layerGroup().addTo(map), zones: L.layerGroup().addTo(map) };
   map.on('moveend', () => { if ($('#chk-wfs').checked) loadWfs(); });
 }
 export function livePoints() {
@@ -56,6 +56,20 @@ export function renderEvents(/** @type {any[]|null} */ vehicles) {
   if (!$('#chk-events')?.checked) { state.layers?.events?.clearLayers(); $('#map-legend [data-ev]')?.remove(); return; }
   import('./map-events.js').then(m => m.renderEventLayer({ vehicles })).catch(() => {});
 }
+// Ladestationen der gewählten Stadt (30.12.2026): eigener Teil (web/laden-map.js), erst geladen, wenn „Ladestationen“ angehakt ist
+let chargeSeq = 0;
+export function renderCharging() {
+  const my = ++chargeSeq, key = () => $('#map-legend')?.querySelectorAll('[data-lad]').forEach(e => e.remove());
+  if (!$('#chk-laden')?.checked) { state.layers?.laden?.clearLayers(); key(); return; }
+  const current = () => my === chargeSeq && !!$('#chk-laden')?.checked;
+  import('./laden-map.js').then(async m => {
+    const html = await m.chargeLayer({ Lf: L, layer: state.layers.laden, ctx: { state, getJson, CFG, esc, fmt, muniName }, current });
+    if (html === null || !current()) return;
+    key(); if (!html) return;
+    const box = document.createElement('div'); box.innerHTML = html;
+    for (const el of [...box.children]) { /** @type {HTMLElement} */ (el).dataset.lad = '1'; $('#map-legend')?.appendChild(el); }
+  }).catch(() => {});
+}
 // F33 Zeitraffer: eigener Teil, erst bei Wahl der Ebene geladen (Zeitgeber stoppt bei jedem Neuzeichnen)
 let ZT = /** @type {any} */ (null);
 export function renderMap() {
@@ -73,7 +87,7 @@ export function renderMap() {
     if (layerMode === 'timelapse') import('./map-zeitraffer.js').then(m => { ZT = m; return m.renderTimelapse({ state, $, fmt, tok, notice, clearNotice, loadUsageIndex, loadCells, scopeState, CELL_LAT, CELL_LON, cellCenterOf, muniName: (/** @type {string} */ a) => state.latest?.municipalities?.[a]?.name || a }); }).catch(() => notice(() => t('app.noCellDataYet'), '', 'flow'));
     else (layerMode === 'flow' ? renderFlowLayer : layerMode === 'served' ? renderServedLayer : renderIdleLayer)();
     renderOpLegend([]);
-    renderEvents(null);
+    renderEvents(null); renderCharging();
     return;
   }
   clearNotice('flow');
@@ -143,6 +157,7 @@ export function renderMap() {
   $('#map-legend').innerHTML = legend.join('');
   renderOpLegend(vehicles);
   renderEvents(src ? vehicles : null);
+  renderCharging();
   $('#map-sub').textContent = src ? t('app.vehiclesStations', { length: fmt(vehicles.length), length2: fmt(stations.length), v2: src === live ? `Live ${timeText(state.live.at)}` : `${cl(t('app.collectorSnapshot'), t('app.asOf2'))} ${timeText(coll.at)}` }) : t('app.vehiclesAndStations');
   fitMap();
   if ($('#chk-wfs').checked) loadWfs();

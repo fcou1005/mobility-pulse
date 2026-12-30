@@ -114,12 +114,12 @@ assert(LD.upcoming([0.1, 0.2], t0, t0, 6).map(u => u.at).join() === [Date.UTC(20
   assert(stm.v === 3 && stm.ready === true && asked.filter(p => p.endsWith('/locations')).length === 2, `Phase: alter Stamm wird vollständig neu eingelesen (${logs.join(' | ')})`);
   // 24.12.2026: Seiten zu 1000 brauchten in Actions rund 70 s je Seite und liefen in die Drosselung; wenige große Seiten statt vieler kleiner
   assert(limits.length === 2 && limits.every(n => n >= 5000), `Phase: Stamm in großen Seiten (${limits.join()})`);
-  assert(out.schemaVersion === '1.3' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
+  assert(out.schemaVersion === '1.4' && out.stamm.ladepunkte === 6 && out.stamm.quellenFertig === 1 && out.quellen.map(q => q.uid).join() === 'datex2_x', 'Phase: Stamm aus zwei Seiten, nur offene Quelle');
   assert(out.g['08111000'].ac.join() === '5,2,0,0' && out.g['08111000'].hpc.join() === '1,0,1,0', `Phase: Lage je Klasse (${JSON.stringify(out.g)})`);
   assert(asked.filter(p => p.endsWith('/realtime')).length === 1 && !asked.some(p => p.endsWith('/evses')), 'Phase: ein Status-Abruf, kein Blättern');
   // Standorte (28.12.2026): je Bundesland mit Stand jetzt, Gemeindenamen; Koordinaten kommen aus der Standortliste
   const orte = JSON.parse(await readFile(path.join(DATA, 'laden/orte/08.json'), 'utf8')), gem = JSON.parse(await readFile(path.join(DATA, 'laden/gemeinden.json'), 'utf8'));
-  assert(orte.schemaVersion === '1.3' && orte.fertig === true && orte.at === now && orte.o.length === 2 && orte.o.map(r => r.slice(4).join()).sort().join(' | ') === '08111000,0,0,0,0,1,0,1,0 | 08111000,5,2,0,0,0,0,0,0' && gem.g['08111000'][0] === 'Ort', `Phase: Standorte je Bundesland (${JSON.stringify(orte.o)})`);
+  assert(orte.schemaVersion === '1.4' && orte.fertig === true && orte.at === now && orte.o.length === 2 && orte.o.map(r => r.slice(4).join()).sort().join(' | ') === '08111000,0,0,0,0,1,0,1,0 | 08111000,5,2,0,0,0,0,0,0' && gem.g['08111000'][0] === 'Ort', `Phase: Standorte je Bundesland (${JSON.stringify(orte.o)})`);
   assert(out.prog.DE === undefined || Array.isArray(out.prog.DE.ac), 'Phase: deutscher Ausblick läuft mit');
   const h0 = hits; await run({ ...ctx, now: now + 30 * 60e3 });
   assert(hits === h0, 'Phase: höchstens ein Versuch je Stunde');

@@ -7,6 +7,7 @@ import { LAND, ZONE } from './pulse-zone.js';
 import { LADEN, fresh, rate, upcoming } from './pulse-laden.js';
 import { ENERGIE_LANDS, loadEnergie } from './laden-data.js';
 import { SITE, byOperator, outlookOf, siteNow } from './pulse-laden-orte.js';
+import { addSites, css, route, scopeAgs, siteFile, stateKeys } from './laden-map.js';
 import { putAnswer } from './answer.js';
 import { chartSpec, tableButton } from './charttip.js';
 import { seriesColor } from './tokens.js';
@@ -20,11 +21,6 @@ const color = (c) => seriesColor(c === 'hpc' ? 1 : c === 'dc' ? 0 : 3);
 /** Stufen der Belegung auf der Deutschlandkarte: eine Farbe, heller bis kräftiger */
 const LEVEL = [0.05, 0.1, 0.15, 0.25], levelOf = (q) => { let i = 0; while (i < LEVEL.length && q >= LEVEL[i]) i++; return i; }, OPAC = [0.15, 0.32, 0.5, 0.7, 0.92];
 
-/** gewähltes Gebiet als Schlüssel der Ladestationen; in Frankreich heißen die Gemeinden dort nach INSEE, im Datenstand nicht: Abgleich über den Namen */
-function scopeAgs(ctx, L, G) {
-  const s = ctx.state.scope; if (!s || s === 'DE') return 'DE'; if (LAND === 'DE' || L.g?.[s]) return s;
-  const n = String(ctx.muniName(s)).toLowerCase(), hit = Object.entries(G?.g || {}).filter(([, x]) => x[0].toLowerCase() === n).sort((a, b) => sumOf(L.g?.[b[0]])[0] - sumOf(L.g?.[a[0]])[0])[0]; return hit ? hit[0] : 'DE';
-}
 /** Teil, in dem ein Abschnitt steht (Suche „Springen“, web/search-jump.js) */
 const TAB_OF = { 'lad.tripTitle': 'strecke', 'lad.linesTitle': 'strecke', 'lad.needTitle': 'ausbau', 'lad.gapTitle': 'ausbau', 'lad.fullTitle': 'ausbau', 'lad.growTitle': 'ausbau', 'lad.tkTitle': 'tanken', 'lad.tkNear': 'tanken' };
 export async function renderLaden(el, ctx) {
@@ -49,12 +45,17 @@ export async function renderLaden(el, ctx) {
   const names = Object.entries(G?.g || {}).filter(([a]) => L.g?.[a]).map(([a, x]) => [x[0], a]).sort((a, b) => a[0].localeCompare(b[0], 'de'));
   const src = LAND === 'FR' ? t('lad.sourceFr') : `${t('lad.source')}${by ? ` ${t('lad.by', { by })}` : ''} ${t('lad.srcNote')}`;
   const pickHtml = `<div class="panel lad-pick"><label for="lad-q">${t('lad.place')}</label><input id="lad-q" list="lad-dl" autocomplete="off" placeholder="${esc(t(LAND === 'FR' ? 'lad.placePhFr' : 'lad.placePh', { n: f(names.length || Object.keys(L.g || {}).length) }))}" value="${city ? esc(name) : ''}"><datalist id="lad-dl"></datalist>${city ? `<button type="button" class="chip" id="lad-de">${t('lad.showDe')}</button>` : ''}<span class="muted small" id="lad-miss" role="status"></span></div>`;
-  el.innerHTML = `<div class="lad-ctl lad-tabs"><div class="lad-tog" role="group" aria-label="${esc(t('lad.tabsAria'))}">${TABS.map(k => `<button type="button" data-tab="${k}" aria-pressed="${S.tab === k}">${t(`lad.tab_${k}`)}</button>`).join('')}</div></div>${S.tab === 'strecke' ? '' : pickHtml}${S.tab !== 'orte' ? '<div id="lad-part2"></div>' : `
+  // Störungen (30.12.2026, lib/pulse-laden-stoer.js): Gemeinden, in denen gerade deutlich mehr gestört ist als dort üblich
+  const faults = stale ? [] : L.stoer || [], here = faults.find(x => x.ags === ags), faultOf = (x) => t('lad.faultRow', { n: f(x.broken), all: f(x.points), usual: f(x.usual * 100, 0) }) + (x.op ? ` ${t('lad.faultOp', { op: esc(x.op[0]), n: f(x.op[1]) })}` : '');
+  const faultHtml = S.tab !== 'orte' ? '' : here ? `<div class="note warn lad-fault">${t('lad.faultHere', { name: esc(name) })} ${faultOf(here)}</div>`
+    : !city && faults.length ? `<div class="panel lad-fault"><div class="panel-head"><div><h2 data-i18n="lad.faultTitle">${t('lad.faultTitle')}</h2><div class="sub">${t('lad.faultSub')}</div></div></div><ul class="lad-list">${faults.slice(0, 8).map(x => `<li><button type="button" class="chip" data-fault="${esc(x.ags)}">${esc(x.name)}</button> ${faultOf(x)}</li>`).join('')}</ul></div>` : '';
+  el.innerHTML = `<div class="lad-ctl lad-tabs"><div class="lad-tog" role="group" aria-label="${esc(t('lad.tabsAria'))}">${TABS.map(k => `<button type="button" data-tab="${k}" aria-pressed="${S.tab === k}">${t(`lad.tab_${k}`)}</button>`).join('')}</div></div>${S.tab === 'strecke' ? '' : pickHtml}${faultHtml}${S.tab !== 'orte' ? '<div id="lad-part2"></div>' : `
     <div class="panel" id="lad-map-p"><div class="panel-head"><div><h2 data-i18n="lad.mapTitle">${t('lad.mapTitle')}</h2><div class="sub">${t(city ? 'lad.mapSubCity' : 'lad.mapSubDe')}</div></div></div><div id="lad-ctl"></div><div class="lad-map" role="region" aria-label="${esc(t('lad.mapTitle'))}"></div><div class="lad-keys" id="lad-keys"></div></div>
     <div class="panel" id="lad-fc"></div><div class="panel" id="lad-week"></div><div id="lad-more"></div>`}
     ${S.tab === 'tanken' ? '' : `<p class="muted small">${src}</p>`}`;
   el.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { S.tab = b.dataset.tab; renderLaden(el, ctx).then(() => el.querySelector(`[data-tab="${S.tab}"]`)?.focus()); }));
   if (S.tab !== 'strecke') bindPlace(el, ctx, names, city);
+  el.querySelectorAll('[data-fault]').forEach(b => b.addEventListener('click', () => pick(el, ctx, b.dataset.fault)));
   if (S.tab !== 'orte') {
     const box = el.querySelector('#lad-part2'), isNow = () => run === S.run;
     if (S.tab === 'tanken') await import('./tanken.js').then(m => m.renderTanken(box, el, ctx, G, ags, name, isNow));
@@ -124,25 +125,17 @@ function makeMap(el) {
   import('./mapkeys.js').then(m => { m.mapKeys(map); m.locateControl(map); }).catch(() => {});
   return { Lf, map, layer: Lf.layerGroup().addTo(map) };
 }
-const route = (r) => `https://www.google.com/maps/dir/?api=1&destination=${r[SITE.lat]},${r[SITE.lon]}`;
-const partsTxt = (r, f) => CLS.filter(c => r[SITE[c]]).map(c => t('lad.part', { cls: t(`lad.cls_${c}`), busy: f(r[SITE[c] + 1]), n: f(r[SITE[c]]) })).join('<br>');
-const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-
 async function cityParts(el, ctx, L, G, ags, run) {
-  const { esc, fmt: f } = ctx, D = await load(ctx, `orte/${/^97/.test(ags) ? ags.slice(0, 3) : ags.slice(0, 2)}.json`); if (run !== S.run) return;
+  const { esc, fmt: f } = ctx, D = await loadEnergie(ctx, siteFile(ags)); if (run !== S.run) return;
   const rows = (D?.o || []).filter(r => r[SITE.ags] === ags), more = el.querySelector('#lad-more');
   if (!rows.length) { el.querySelector('#lad-map-p').innerHTML = `<div class="panel-head"><div><h2>${t('lad.mapTitle')}</h2></div></div><div class="empty">${t(D && !D.fertig ? 'lad.building' : L.g?.[ags] ? 'lad.building' : 'lad.noSites')}</div>`; return; }
-  const M = makeMap(el), ops = D.op, st = { free: css('--ok'), full: css('--warn'), broken: css('--bad'), unknown: css('--muted') };
+  const M = makeMap(el), ops = D.op;
   const draw = (fit) => {
-    if (M) { M.layer.clearLayers(); const pts = /** @type {any} */ ([]);
-      for (const r of [...rows].sort((a, b) => siteNow(b).n - siteNow(a).n)) { if (!shown(r)) continue; const x = siteNow(r), c = st[x.state];
-        M.Lf.circleMarker([r[0], r[1]], { radius: 4 + Math.min(9, Math.sqrt(x.n) * 1.6), color: c, weight: x.state === 'free' ? 1.5 : 3, dashArray: x.state === 'broken' ? '3 3' : null, fillColor: x.state === 'free' ? c : css('--panel'), fillOpacity: x.state === 'free' ? 0.75 : 0.6 }).addTo(M.layer)
-          .bindPopup(`<b>${esc(r[SITE.name] || ops[r[SITE.op]])}</b><br>${esc(ops[r[SITE.op]])}<br>${partsTxt(r, f)}${x.broken ? `<br>${t('lad.nBroken', { n: f(x.broken) })}` : ''}${x.unknown ? `<br>${t('lad.nUnknown', { n: f(x.unknown) })}` : ''}<br><a href="${route(r)}" target="_blank" rel="noopener">${t('lad.route')}</a>`);
-        pts.push([r[0], r[1]]); }
+    if (M) { M.layer.clearLayers(); const pts = addSites(M.Lf, M.layer, rows, ops, { esc, fmt: f, shown });
       if (fit && pts.length) M.map.fitBounds(pts, { padding: [24, 24], maxZoom: 15 }); else if (fit) M.map.setView([rows[0][0], rows[0][1]], 12); }
     const box = more.querySelector('#lad-sites'); if (box) sitesTable(box, ctx, rows, ops, () => draw(false));
   };
-  el.querySelector('#lad-keys').innerHTML = ['free', 'full', 'broken', 'unknown'].map(k => `<span><i class="${k}" style="--c:${st[k]}"></i>${t(`lad.st_${k}`)}</span>`).join('') + `<span>${t('lad.sizeNote')}</span>`;
+  el.querySelector('#lad-keys').innerHTML = stateKeys() + `<span>${t('lad.sizeNote')}</span>`;
   const O = byOperator(rows, ops);
   if (!D.fertig) el.querySelector('#lad-ctl').insertAdjacentHTML('beforebegin', `<p class="warn-text small" id="lad-part">${t('lad.partial')}</p>`);
   more.innerHTML = `<div class="panel"><div class="panel-head"><div><h2 data-i18n="lad.sitesTitle">${t('lad.sitesTitle')}</h2><div class="sub">${t('lad.sitesSub')}</div></div></div><div id="lad-sites"></div></div>${operatorsPanel(ctx, O.map(o => [o.op, o.sites, o.n, o.busy, o.broken, o.unknown, o.hpc]))}${rankPanel()}`; const rank = () => ranking(el, more.querySelector('#lad-rank'), ctx, () => cityRows(ctx, L, G), ags); rank();
@@ -194,11 +187,11 @@ function deParts(el, ctx, L, G) {
   controls(el, ctx, () => { S.more = S.rank = 15; draw(false); }, false); draw(true);
 }
 
-const LAD_CSS = `.lad-tabs{margin-top:0}#lad-part2{margin:var(--s4) 0}#lad-part2>.panel+.panel{margin-top:var(--s4)}@media (max-width:640px){#lad-part2 .mh{display:none}}.lad-form button{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}.lad-lead{margin:var(--s2) 0 var(--s3)}.lad-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:var(--s3);align-items:end;margin-bottom:var(--s3)}.lad-form label{display:grid;gap:4px;font-weight:600;font-size:.875rem;min-width:0}.lad-form input,.lad-form select{min-height:44px;width:100%;min-width:0;padding:0 var(--s3);font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line-2,var(--line));border-radius:var(--r-sm)}.lad-form button{min-height:44px}.lad-num{display:flex;align-items:center;gap:6px;font-weight:400}
+const LAD_CSS = `.lad-fault{margin:var(--s4) 0}.lad-fault .lad-list button{margin-right:6px}.lad-tabs{margin-top:0}#lad-part2{margin:var(--s4) 0}#lad-part2>.panel+.panel{margin-top:var(--s4)}@media (max-width:640px){#lad-part2 .mh{display:none}}.lad-form button{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}.lad-lead{margin:var(--s2) 0 var(--s3)}.lad-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));gap:var(--s3);align-items:end;margin-bottom:var(--s3)}.lad-form label{display:grid;gap:4px;font-weight:600;font-size:.875rem;min-width:0}.lad-form input,.lad-form select{min-height:44px;width:100%;min-width:0;padding:0 var(--s3);font:inherit;font-weight:400;color:var(--fg);background:var(--bg);border:1px solid var(--line-2,var(--line));border-radius:var(--r-sm)}.lad-form button{min-height:44px}.lad-num{display:flex;align-items:center;gap:6px;font-weight:400}
 .lad-stops{margin:0 0 var(--s4);padding-left:1.4rem}.lad-stops li{padding:var(--s2) 0;border-bottom:1px solid var(--line)}.lad-stops li:last-child{border:0}.lad-stop{display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:600 .8125rem var(--sans);border:2px solid var(--panel)}.lad-list{margin:0;padding-left:1.2rem}.lad-list li{padding:3px 0}.lad-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--s4)}
 .lad-wk{display:grid;grid-template-columns:2.2rem repeat(24,minmax(0,1fr));gap:2px;max-width:900px}.lad-wk i{display:block;aspect-ratio:1;min-height:12px;max-height:26px;width:100%;border-radius:2px;background:var(--bg-2)}.lad-wk .d,.lad-wk .h{font-size:.6875rem;color:var(--fg-2)}.lad-wk .h{white-space:nowrap}#lad-rank tr.own td{background:color-mix(in srgb,var(--accent) 12%,transparent)}@media (max-width:360px){#laden-panel td.n{white-space:normal}}#lad-more{margin:var(--s4) 0}#lad-more:empty{display:none}.lad-pick{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center}.lad-pick label{font-weight:600}.lad-pick input{flex:1 1 16rem;min-width:0;width:100%;max-width:26rem;min-height:40px;padding:0 var(--s3);font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line-2,var(--line));border-radius:var(--r-sm)}
 .lad-map{height:460px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-2);isolation:isolate}@media (max-width:640px){.lad-map{height:360px}}
 .lad-ctl{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;margin:var(--s2) 0 var(--s3)}.lad-tog{display:flex;flex-wrap:wrap;gap:var(--s1)}.lad-tog button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent}.lad-free{display:inline-flex;align-items:center;gap:6px;min-height:32px}
-.lad-keys{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:.8125rem;color:var(--fg-2);margin:var(--s2) 0}.lad-keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:3px solid var(--c);box-sizing:border-box}.lad-keys i.free{background:var(--c)}.lad-keys i.broken{border-style:dashed;border-width:2px}.lad-keys i.sq{border:1px solid var(--accent);border-radius:3px}.lad-keys i.ln{width:20px;height:0;border:0;border-top:3px solid;border-radius:0;vertical-align:middle}.lad-keys i.ln.da{border-top-style:dashed}
+.lad-keys{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:.8125rem;color:var(--fg-2);margin:var(--s2) 0}.lad-keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-sizing:border-box}.lad-keys i.sq{border:1px solid var(--accent);border-radius:3px}.lad-keys i.ln{width:20px;height:0;border:0;border-top:3px solid;border-radius:0;vertical-align:middle}.lad-keys i.ln.da{border-top-style:dashed}
 .lad-chart svg{display:block;width:100%;height:auto;max-width:1100px}.lad-chart text{fill:var(--fg-2);font-size:11px;font-family:var(--sans)}.lad-chart .gl{stroke:var(--line)}.lad-chart path{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.lad-det{margin-top:var(--s3)}`;
 function ensureCss() { if (document.getElementById('lad-css')) return; const s = document.createElement('style'); s.id = 'lad-css'; s.textContent = LAD_CSS; document.head.appendChild(s); }

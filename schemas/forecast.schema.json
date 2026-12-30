@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/forecast.schema.json",
  "title": "forecast/ – Prognose",
  "description": "latest.json (nächste 24 Stunden, Güte, Entscheidung), log.json (Selbstprüfung, Live-Abgleich), series.json (Stundenreihen fürs Dashboard); gleiche Dateien je Fahrzeugfamilie in forecast/moped/ und forecast/car/.",
- "x-version": "1.30",
+ "x-version": "1.31",
  "$defs": {
   "latest": {
    "type": "object",
@@ -267,7 +267,7 @@
     },
     "week": {
      "type": "object",
-     "description": "Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage Seit 1.19: v (2 = gezählt mit korrigiertem countedFactor; ältere Ausgaben zählen nicht) und vh (Fahrzeugstunden je Tag, mit denen der Ausblick rechnete)."
+     "description": "Seit 1.18: Wochenausblick je Ausgabetag (Morgenstand bis WEEK_ACC.freezeHour Ortszeit) { days, DE, ty } für die Treffsicherheit je Vorlauf (lib/pulse-forecast-week.js), 35 Tage Seit 1.19: v (2 = gezählt mit korrigiertem countedFactor; ältere Ausgaben zählen nicht) und vh (Fahrzeugstunden je Tag, mit denen der Ausblick rechnete). Seit 1.31: Trefferquote je Stadt in latest.week.acc.ags[AGS] = [Vergleiche, Abweichung, Verzerrung]; die dafür gemerkten Stadtwerte liegen in forecast/week-cities.json (nur für den Sammler)."
     }
    }
   },

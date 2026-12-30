@@ -185,6 +185,7 @@ export default {
   "ops.noPlan": "<b>Kein Plan.</b> {why}",
   "ops.noRuns": "<b>Keine Touren.</b>{why}",
   "ops.fleet": "Flotte",
+  "ops.charging": "Ladestationen",
   "ops.availableReportedDisabled": "verfügbar / gemeldet, {disabled} gesperrt, Anteil an erfassten Fahrzeugen {v1} %",
   "ops.demand": "Nachfrage",
   "ops.dailyMean": "im Tagesmittel",

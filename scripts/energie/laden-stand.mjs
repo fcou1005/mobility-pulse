@@ -8,6 +8,7 @@ import { gzipSync, gunzipSync } from 'node:zlib';
 import * as LD from '../../lib/pulse-laden.js';
 import * as LO from '../../lib/pulse-laden-orte.js';
 import * as LP from '../../lib/pulse-laden-plan.js';
+import * as ST from '../../lib/pulse-laden-stoer.js';
 import * as RG from '../../lib/pulse-register.js';
 import * as SV from '../../lib/pulse-schema.js';
 
@@ -57,6 +58,12 @@ export async function publishLaden({ dir, st, entries, sources, partial = false,
   out.niveau = Object.fromEntries([...big].map(a => [a, Object.fromEntries(LD.LADEN.classes.map(c => [c, LO.offsetOf(pr, a, c)]).filter(([, v]) => v != null).map(([c, v]) => [c, Math.round(/** @type {number} */ (v) * 1000) / 1000]))]).filter(([, x]) => Object.keys(/** @type {any} */ (x)).length));
   // Standorte je Bundesland (Département) mit Stand jetzt; Namen und Lage der Gemeinden nur, wenn sich der Stamm geändert hat
   const byLand = LO.sitesByLand(st, entries); if (Object.keys(byLand).length) out.betreiber = LO.operatorsAll(byLand);
+  // Störungen (30.12.2026, lib/pulse-laden-stoer.js): nur bei vollständigem Stamm, sonst verschiebt jede neue Quelle den Üblich-Wert
+  if (!partial) {
+    const sFile = path.join(dir, 'stoer.json.gz'), S = ST.updateFaults(await readGz(sFile), T, now), F = ST.faults(S, T); await writeGz(sFile, S);
+    const P = F.length ? namen || LO.places(st) : {}; // leere Liste = berechnet, nichts auffällig; Feld fehlt = nicht berechnet
+    out.stoer = F.map(x => ({ ...x, name: P[x.ags]?.[0] || x.ags, op: ST.topBroken(byLand, x.ags) })); if (F.length) log(`Laden: ${F.length} Gemeinden mit auffällig vielen Störungen`);
+  }
   await put(path.join(dir, 'lage.json'), out);
   const oDir = path.join(dir, 'orte'), sites = Object.values(byLand).reduce((n, x) => n + x.o.length, 0); await mkdir(oDir, { recursive: true });
   for (const [land, x] of Object.entries(byLand)) await put(path.join(oDir, `${land}.json`), { at: now, fertig: !partial, op: x.op, o: x.o });

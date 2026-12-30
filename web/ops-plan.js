@@ -321,7 +321,7 @@ function layerToggles() {
   const opc = X.opColor(S.plan.op);
   const tog = (k, label, color) => `<label class="tog"><input type="checkbox" data-l="${k}"${S.show[k] ? ' checked' : ''}> ${color ? `<i class="dot" style="background:${color};margin-right:0"></i>` : ''}<span>${label}</span></label>`;
   $('#ops-layers').innerHTML = tog('demand', t('ops.netOutflow'), 'var(--accent)') + tog('fleet', t('ops.fleet'), opc) + tog('spots', t('ops.spots'), 'var(--accent)') + '<span class="sep" aria-hidden="true"></span>'
-    + tog('groups', t('ops.operatorSpots'), opc) + tog('collect', t('ops.pickupPlaces'), opc) + violToggle() + (S.plan.official?.noPark.length ? tog('official', t('ops.officialZones'), 'var(--bad)') : '') + '<span class="sep" aria-hidden="true"></span>'
+    + tog('laden', t('ops.charging'), '') + tog('groups', t('ops.operatorSpots'), opc) + tog('collect', t('ops.pickupPlaces'), opc) + violToggle() + (S.plan.official?.noPark.length ? tog('official', t('ops.officialZones'), 'var(--bad)') : '') + '<span class="sep" aria-hidden="true"></span>'
     + tog('rebalance', t('ops.rebalance'), RUN_COLOR.rebalance) + (S.plan?.station ? tog('station', t('ops.stations'), RUN_COLOR.station) : '') + tog('swap', t('ops.batterySwap'), RUN_COLOR.swap) + tog('workshop', t('ops.workshop'), RUN_COLOR.workshop);
 }
 export function legend() {
@@ -332,7 +332,7 @@ export function legend() {
     + (S.show.collect && gv('collect').length ? `<span>${t('ops.pickupPlaceObservation', { v0: groupSvg('collect', opc, 12), v1: mixed ? t('ops.colourOperator') : '' })}</span>` : '')
     + (S.show.official && S.plan.official?.noPark.length ? `<span><i class="sq ops-hatch-key" aria-hidden="true"></i>${t('ops.noParkingZonePerCity', { v0: S.plan.official.sources.filter(x => x.ref.kind === 'noPark').map(x => refCite(x.ref)).join(', ') })}</span>` : '')
     + RUN_KINDS.filter(k => S.show[k] && allRuns().some(r => r.kind === k)).map(k => `<span><svg width="26" height="8" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="4" x2="25" y2="4" stroke="${RUN_COLOR[k]}" stroke-width="3"${RUN_DASH[k] ? ` stroke-dasharray="${RUN_DASH[k]}"` : ''}/></svg>${RUN_LABEL[k]}</span>`).join('')
-    + (S.plan.official?.points.length ? `<span class="muted">${t('ops.parkingAreas', { v0: S.plan.official.sources.filter(x => x.ref.kind !== 'noPark').map(x => refCite(x.ref)).join(', ') })}</span>` : '') + violLegend();
+    + (S.plan.official?.points.length ? `<span class="muted">${t('ops.parkingAreas', { v0: S.plan.official.sources.filter(x => x.ref.kind !== 'noPark').map(x => refCite(x.ref)).join(', ') })}</span>` : '') + violLegend() + (S.show.laden ? S.chargeKey || '' : '');
 }
 // Raute = Ausbringung, gestricheltes Sechseck = Einsammeln; Umriss in der Anbieterfarbe
 function groupSvg(kind, color, size, css = 'display:inline-block;vertical-align:-1px;margin-right:6px;') {
@@ -359,8 +359,20 @@ export const RUN_DASH = { rebalance: null, swap: '9 5', workshop: '2 5', station
 // Ganze Karte: Grundebenen, Routen, optional einpassen
 export function drawMap(fit) {
   if (!S.plan) return;
-  legend(); drawLayers(BASE_LAYERS); drawRoutes();
+  legend(); drawLayers(BASE_LAYERS); drawRoutes(); drawCharging();
   if (fit) fitAll();
+}
+// Ladestationen der Gemeinde (30.12.2026), z. B. zum Laden des Transporters: Zeichnen in web/laden-map.js, erst bei gesetztem Haken geladen
+let chargeSeq = 0;
+export function drawCharging() {
+  const my = ++chargeSeq, ags = S.plan?.ags, current = () => my === chargeSeq && S.show.laden && S.plan?.ags === ags;
+  S.layers.laden.clearLayers(); S.chargeKey = '';
+  if (!ags || !S.show.laden) return;
+  import('./laden-map.js').then(async m => {
+    const html = await m.chargeLayer({ Lf: L, layer: S.layers.laden, ctx: { ...X, state: { scope: ags } }, current });
+    if (html === null || !current()) return;
+    S.chargeKey = html; legend();
+  }).catch(() => {});
 }
 // Nur die genannten Grundebenen neu zeichnen (Ebenen-Chip, Neubewertung nach Overpass); Popups erst beim Öffnen. Routen: drawRoutes().
 export function drawLayers(keys) {
