@@ -1,5 +1,6 @@
 // Mobility Pulse — Disposition (Ansicht) – vermutete Deploy-Spots, Straßenkilometer (OSRM), Einsammelliste (aus ops.js geschnitten; ops.js bleibt die Fassade für alle Importe).
 import * as O from './pulse-ops.js';
+import { geoQueue } from './pulse-geocode.js';
 import { t, lang, fmtLocale, ensureI18n } from './i18n.js';
 import { ZONE } from './pulse-zone.js';
 import { $, AHP_L, DAY_BERLIN, S, X, allRuns, ascii, download, idleCls, slug, status, tick, tok, zoneSource } from './ops-data.js';
@@ -119,34 +120,16 @@ export function renderGroups() {
   queueGeo(rows.slice(0, GROUP_GEO_TOP));
 }
 const dayStr = (ms) => DAY_BERLIN.format(ms);
-// Straße/Stadtteil für die Top-Spots per Nominatim (OSM): im Hintergrund, höchstens 1 Anfrage/s, Cache im Speicher
+// Straße/Stadtteil für die Top-Spots (lib/pulse-geocode.js): Cache im Speicher
 export const GEO = new Map(), GEO_TOP = 20;
- const geoQueue = [];
- let geoBusy = false;
 export const geoKey = (lat, lon) => `${lat.toFixed(4)},${lon.toFixed(4)}`;
-function geoText(j) {
-  const a = j?.address || {};
-  const street = a.road || a.pedestrian || a.footway || a.square || a.path || a.cycleway || a.place || j?.name || null;
-  const area = a.suburb || a.city_district || a.quarter || a.neighbourhood || a.village || a.town || null;
-  return [street, area].filter(Boolean).join(', ') || null;
+function showGeo(k, text) {
+  document.querySelectorAll(`[data-geo="${k}"]`).forEach(el => { el.textContent = text || el.dataset.fallback || t('ops.cellCentre'); if (!text) el.closest('td')?.querySelector('.geo-place')?.setAttribute('hidden', ''); }); // Y-4: ohne Adresse steht der Ort schon oben
+  for (const [s, m] of S.spotMarkers) if (geoKey(s.lat, s.lon) === k) m.getElement()?.setAttribute('title', spotTitle(s));
 }
-export function queueGeo(spots) {
-  for (const s of spots) { const k = geoKey(s.lat, s.lon); if (!GEO.has(k) && !geoQueue.some(q => q.k === k)) geoQueue.push({ k, lat: s.lat, lon: s.lon }); }
-  pumpGeo();
-}
-async function pumpGeo() {
-  if (geoBusy) return; geoBusy = true;
-  try {
-    while (geoQueue.length) {
-      const q = geoQueue.shift(); if (GEO.has(q.k)) continue;
-      const r = await X.getJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&lat=${q.lat.toFixed(6)}&lon=${q.lon.toFixed(6)}&accept-language=de`, { timeout: 15000 });
-      GEO.set(q.k, r.ok ? geoText(r.json) : null);
-      document.querySelectorAll(`[data-geo="${q.k}"]`).forEach(el => { const tq = GEO.get(q.k); el.textContent = tq || el.dataset.fallback || t('ops.cellCentre'); if (!tq) el.closest('td')?.querySelector('.geo-place')?.setAttribute('hidden', ''); }); // Y-4: ohne Adresse steht der Ort schon oben
-      for (const [s, m] of S.spotMarkers) if (geoKey(s.lat, s.lon) === q.k) m.getElement()?.setAttribute('title', spotTitle(s));
-      if (geoQueue.length) await new Promise(res => setTimeout(res, 1100)); // Nominatim-Nutzungsregel: höchstens 1 Anfrage je Sekunde
-    }
-  } finally { geoBusy = false; }
-}
+const askGeo = geoQueue({ getJson: (...a) => X.getJson(...a), cache: GEO, done: showGeo,
+  unavailable: (k) => document.querySelectorAll(`[data-geo="${k}"]`).forEach(el => { el.textContent = t('ops.addressUnavailable'); }) });
+export function queueGeo(spots) { askGeo(spots.map(s => ({ k: geoKey(s.lat, s.lon), lat: s.lat, lon: s.lon }))); }
 // ---------- Straßenkilometer (OSRM-Demo-Server) ----------
 // Matrix je Tour über /table (Strecke und Fahrzeit; bis OSRM_MAX Punkte je Anfrage, größere Touren in Blöcken zu je OSRM_MAX/2 Punkten),
 // Linie und Fahrzeit über /route. Höflich: alle Anfragen nacheinander mit ≥ 1,2 s Abstand; Ergebnisse je Punktpaar bzw. Punktfolge im

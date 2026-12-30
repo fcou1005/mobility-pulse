@@ -8,6 +8,7 @@ import { getJson, getJsonShared } from './app-load.js';
 import { muniName } from './app-scope.js';
 import { loadCells, scopeState } from './app-usage.js';
 import { ZONE } from './pulse-zone.js';
+import { geoQueue } from './pulse-geocode.js';
 import { mod } from './app-router.js';
 
 // Korrekturfaktoren je Anbieter, lokal im Browser (localStorage, fehlertolerant)
@@ -74,28 +75,15 @@ export async function cellsForScope(day) {
   const st = scopeState(); if (!st) return null;
   const doc = await loadCells(day, st); return doc?.munis?.[state.scope] || null;
 }
-// Straße/Stadtteil per Nominatim wie in der Disposition: höchstens 1 Anfrage je Sekunde, Cache (Sitzung), nur gezeigte Zeilen (≤ 20)
+// Straße/Stadtteil wie in der Disposition (lib/pulse-geocode.js): Cache für die Sitzung, nur gezeigte Zeilen (≤ 20)
 export const GEO = new Map();
- export const geoQueue = [];
- export let geoBusy = false;
 export const geoKey = (lat, lon) => `${lat.toFixed(4)},${lon.toFixed(4)}`;
 try { for (const [k, v] of Object.entries(JSON.parse(sessionStorage.getItem('mp-geo') || '{}'))) GEO.set(k, v); } catch { /* ohne Sitzungsspeicher */ }
-export function geoText(j) { const a = j?.address || {}; const street = a.road || a.pedestrian || a.footway || a.square || a.path || a.cycleway || a.place || j?.name || null; const area = a.suburb || a.city_district || a.quarter || a.neighbourhood || a.village || a.town || null; return [street, area].filter(Boolean).join(', ') || null; }
-export function queueGeo(points) { for (const p of points.slice(0, 20)) if (!GEO.has(p.k) && !geoQueue.some(q => q.k === p.k)) geoQueue.push({ k: p.k, lat: p.lat, lon: p.lon }); pumpGeo(); }
-export async function pumpGeo() {
-  if (geoBusy) return; geoBusy = true;
-  try {
-    while (geoQueue.length) {
-      const q = geoQueue.shift(); if (GEO.has(q.k)) continue;
-      const r = await getJson(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&lat=${q.lat.toFixed(6)}&lon=${q.lon.toFixed(6)}&accept-language=de`, { timeout: 15000 });
-      if (!r.status) { geoQueue.length = 0; break; } // Dienst nicht erreichbar: nicht weiter anfragen (nächster Aufruf versucht es erneut)
-      GEO.set(q.k, r.ok ? geoText(r.json) : null);
-      try { sessionStorage.setItem('mp-geo', JSON.stringify(Object.fromEntries(GEO))); } catch { /* voll/privat */ }
-      $$(`[data-geo="${q.k}"]`).forEach(el => { const tq = GEO.get(q.k); if (tq) el.textContent = tq; });
-      if (geoQueue.length) await new Promise(res => setTimeout(res, 1100)); // Nominatim-Nutzungsregel: höchstens 1 Anfrage je Sekunde
-    }
-  } finally { geoBusy = false; }
-}
+const askGeo = geoQueue({ getJson, cache: GEO, done: (k, text) => {
+  try { sessionStorage.setItem('mp-geo', JSON.stringify(Object.fromEntries(GEO))); } catch { /* voll/privat */ }
+  if (text) $$(`[data-geo="${k}"]`).forEach(el => { el.textContent = text; });
+} });
+export function queueGeo(points) { askGeo(points.slice(0, 20)); }
 export const CELL_LAT = 0.0025, CELL_LON = 0.0035;
 export function cellCenterOf(cell) { const [a, b] = cell.split(':').map(Number); return [a * CELL_LAT, b * CELL_LON]; }
 // V-1 (21.12.2026): Kalibrierung, Archiv, Tagesgang-Diagramm, Matrix, Zellen und Stationsquote liegen in web/calib-view.js (nachgeladen)

@@ -420,6 +420,7 @@ export default {
   "ops.otherOperatorsSetOperator": "Other operators: {length} {v1} (set the “Operator” filter to “All operators”).",
   "ops.noObservedForYetAppearsAs": "No {noun} observed for {where} yet – appears as soon as at least {GROUP_MIN} of the operator's vehicles {v3} together.{v4}",
   "ops.addressNotFound": "Address not found",
+  "ops.addressUnavailable": "Address lookup unavailable",
   "ops.first": "first {v0}",
   "ops.withinSpotRadius": "within the spot radius",
   "ops.spotM": "Spot {rank}, {v1} m{v2}",

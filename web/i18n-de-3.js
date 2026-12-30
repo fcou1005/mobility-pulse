@@ -423,6 +423,7 @@ export default {
   "ops.otherOperatorsSetOperator": "Andere Anbieter: {length} {v1} (Filter „Anbieter“ auf „Alle Anbieter“).",
   "ops.noObservedForYetAppearsAs": "Für {where} noch keine {noun} beobachtet – entsteht, sobald mindestens {GROUP_MIN} Fahrzeuge des Anbieters zusammen {v3}; geprüft wird bei jedem Lauf des Sammlers (etwa alle 18 Minuten).{v4}",
   "ops.addressNotFound": "Adresse nicht gefunden",
+  "ops.addressUnavailable": "Adresse gerade nicht abrufbar",
   "ops.first": "erstmals {v0}",
   "ops.withinSpotRadius": "im Spot-Radius",
   "ops.spotM": "Spot {rank}, {v1} m{v2}",
