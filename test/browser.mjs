@@ -163,10 +163,11 @@ try {
   // auch nach dem Wechsel in Ansichten, die latest.json nachladen
   if (!ONLY) {
     const seq = ['ops', 'live', 'sources', 'staedte'], got = {};
+    const age = (s) => s.replace(/\b\d+ Min\./g, 'x Min.'); // Spalte „Alter“ läuft mit der Uhr weiter: die beiden Aufrufe können eine Minutengrenze kreuzen
     for (const [tag, missing] of /** @type {Array<[string, string[]]>} */ ([['voll', ['latest-core.json']], ['lite', []]])) {
       byteView = tag;
       const { page, errs, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1440, height: 900 }, hash: 'ops', missing });
-      got[tag] = {}; for (const v of seq) { if (v !== 'ops') await page.evaluate((x) => { location.hash = x; }, v); got[tag][v] = createHash('sha1').update(mask(await settledText(page, v))).digest('hex').slice(0, 10); }
+      got[tag] = {}; for (const v of seq) { if (v !== 'ops') await page.evaluate((x) => { location.hash = x; }, v); got[tag][v] = createHash('sha1').update(age(mask(await settledText(page, v)))).digest('hex').slice(0, 10); }
       await close(); byteView = null; if (errs.length) fail(`Start in der Disposition (${tag}): Skriptfehler ${errs.slice(0, 3).join('; ')}`);
     }
     const files = Object.keys(viewBytes.lite || {}), diff = seq.filter(v => got.lite[v] !== got.voll[v]);

@@ -366,15 +366,16 @@ export function scopePanel(ctx, S0, sel, G, L) {
   // Gruppen ohne eigene Prognose und mit kaum gezählten Fahrten: eine Zeile statt Tabellenzeilen voller Striche
   const quiet = R.rows.filter(r => r.exp == null && r.y < XP.enough), shown = R.rows.filter(r => !quiet.includes(r));
   const better = (r) => (r.eP == null || r.eQ == null || r.y < XP.enough ? '' : ` ${jChipTxt(Math.abs(r.eP - r.eQ) <= 0.05 * r.eQ ? 'eq' : r.eP < r.eQ ? 'own' : 'all')}`);
+  const few = (r) => r.exp != null && r.exp < XP.enough; // Dott Stuttgart, 7 Fahrten am Tag: 97 % gegen 125 % ist Zufall, kein „besser“
   const rows = shown.map(r => `<tr><td class="wrap">${label(r.k)}</td>`
     + `<td class="n">${r.exp == null ? '–' : n0(r.exp)}${r.perVeh != null ? `<div class="sub-line">${t('fv.scPerVeh', { v: n1(r.perVeh) })}</div>` : ''}</td>`
     + `<td class="n mh">${n0(r.y)}<div class="sub-line">${xpChip(r.y)}</div></td>`
     + `<td class="n mh">${r.y >= XP.enough ? `${pc(r.eP)}, ${pc(r.eQ)}${better(r)}` : '–'}</td>`
     + `<td>${r.w == null ? `<span class="muted">${t('fv.scLearnAll', { w: pc(R.w0) })}</span>` : `${splitBar(r.w)} <span class="fv-sub" style="display:inline">${t('fv.scOwnPct', { w: pc(r.w) })}</span>${r.y < XP.enough ? `<div class="sub-line">${t('fv.scLearnShrunk')}</div>` : ''}`}</td>`
-    + `<td class="n">${r.plan ? `${pc(r.plan.a)}, ${pc(r.plan.b)} ${jChip(judge(r.plan.a, r.plan.b))}` : '<span class="muted">–</span>'}</td></tr>`).join('');
+    + `<td class="n">${r.plan ? `${pc(r.plan.a)}, ${pc(r.plan.b)} ${few(r) ? `<span class="fv-chip D">${t('fv.scFewTrips')}</span>` : jChip(judge(r.plan.a, r.plan.b))}` : '<span class="muted">–</span>'}</td></tr>`).join('');
   const tbl = `<div class="tbl fv-tbl full" tabindex="0" role="region" aria-label="${esc(title)}"><table><thead><tr><th>${city ? t('fv.scColGroup') : t('fv.scColGroupCity')}</th><th class="n">${t('fv.scColExp')}</th><th class="n mh">${t('fv.scColXp')}</th><th class="n mh">${t('fv.scColHit')}</th><th>${t('fv.scColLearn')}</th><th class="n">${t('fv.scColPlan')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const quietHtml = quiet.length ? `<div class="fv-sub">${t(quiet.length === 1 ? 'fv.scQuiet1' : 'fv.scQuiet', { n: n0(quiet.length), ok: XP.enough, list: quiet.map(r => label(r.k)).join('; ') })}</div>` : '';
-  return `<div class="panel" id="fv-scope">${head(title, t('fv.scSub'))}<p class="fv-lead" style="margin-top:var(--s2)">${lead}</p>${shown.length ? tbl : ''}${quietHtml}`
+  return `<div class="panel" id="fv-scope">${head(title, t('fv.scSub'))}<p class="fv-lead" style="margin-top:var(--s2)">${lead}</p>${shown.length ? `<div class="fv-sub">${t('fv.scPctNote')}</div>` : ''}${shown.length ? tbl : ''}${quietHtml}`
     + `${R.more ? `<div class="fv-sub">${t('fv.scMore', { n: n0(R.more) })}</div>` : ''}<div class="fv-sub">${esc(activeHow(L))}</div><div class="fv-sub">${t('fv.scHowCols', { much: XP.much, ok: XP.enough })}</div></div>`;
 }
 const jChipTxt = (k) => `<span class="fv-chip${k === 'own' ? ' A' : k === 'all' ? ' B' : ' D'}">${t(`fv.scBetter.${k}`)}</span>`;

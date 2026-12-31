@@ -837,6 +837,23 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
     && scopeGroups({ scope: '08416041', operator: 'all', type: 'bike' }, null, G, L).rows.length === 0,
   'Prognose je Stadt/Anbieter: Gruppen gefiltert (Stadt, Anbieter, Art), nach erwarteten Fahrten sortiert, Treffer und Lernanteil je Gruppe, bundesweit gekappt');
 }
+// Tabelle „Prognose je Anbieter“ (31.12.2026, Felix: „zu geringe Prozentzahlen“): die Werte sind Abweichungen, keine Trefferquoten
+{
+  const { scopePanel } = await import('../web/forecast-data.js');
+  const flat = (v) => Array(24).fill(v), k = (o) => `08111000|${o}|scooter`;
+  const dayRows = (p, a) => ({ [`g:${k('Voi')}`]: { p: flat(p), a: flat(a) }, [`g:${k('Dott')}`]: { p: flat(p), a: flat(a) } });
+  const S0 = { today: '2026-11-11', days: { '2026-11-09': dayRows(10, 14), '2026-11-10': dayRows(11, 10) } };
+  const G = { feedback: { groups: { [k('Voi')]: [3200, 0, 0, 480, 512], [k('Dott')]: [1200, 0, 0, 590, 576] } } };
+  const L = { groups: { [k('Voi')]: { start: [1955], perVeh: 1.4 }, [k('Dott')]: { start: [7], perVeh: 1.6 } } };
+  const ctx = { state: { scope: '08111000', operator: 'all', type: 'all' }, esc: (x) => String(x), muniName: () => 'Stuttgart' };
+  const html = scopePanel(ctx, S0, { keys: ['ags:08111000'] }, G, L);
+  const row = (o) => html.split('<tr>').find((r) => r.includes(`>${o}, `)) || '';
+  const planCell = (o) => row(o).split('<td class="n">').pop();
+  assert(html.includes('Abweichung eigen, alle') && html.includes('Abweichung Plan, wie gestern') && html.includes('kleiner ist besser') && !html.includes('Treffer'),
+    'Prognose je Anbieter: Spalten heißen Abweichung (kleiner ist besser), nicht Treffer');
+  assert(planCell('Voi').includes('besser') && !planCell('Dott').includes('besser') && planCell('Dott').includes('zu wenig Fahrten'),
+    'Prognose je Anbieter: unter 30 erwarteten Fahrten kein Urteil „besser/schlechter“');
+}
 // Audit MET-08: eine Quelle für die Live-Abweichung (Ansicht und Bericht), Modell und „wie gestern“ über dieselben Stunden, 7 Tage
 {
   const now = Date.parse('2026-11-11T20:00:00Z'), d = 86400e3;
