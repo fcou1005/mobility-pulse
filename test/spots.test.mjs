@@ -153,6 +153,13 @@ assert(S.analyzeSpots({ vehicles: [], stations: [] }, { ags: A }).rows.length ==
     const v = rows.find(x => x.op === 'Voi');
     assert(v && v.missing === Math.round(r.total.missing) && v.spotsMissing === r.total.spotsMissing && v.top.length >= 1 && v.top[0].missing === Math.round(r.items[0].missing * 10) / 10 && rows[0] === v && FB.shortageRows({ groups: { [`${A}|Voi|scooter`]: { start: fc.day24 } }, landOf: () => null, fleetOf: () => fleet, demandOf: () => demand, placesOf: () => grp }).length === 0,
       `Fehlbestand je Gemeinde × Anbieter wie rateSpots (fehlen ${v?.missing}, ${v?.spotsMissing} Spots), Scooter und E-Bike zusammen, ohne Land nichts`); }
+  // Abgezogene Flotte (31.12.2026, Dott Stuttgart: 5 Fahrzeuge, 99 Spots, „190 fehlen“): weniger als 1 Fahrzeug je 10 Spots → keine Zeile
+  { const FB = await import('../lib/pulse-fehlbestand.js');
+    const many = { ...fleet, stations: [...fleet.stations, ...Array.from({ length: 40 }, (_, i) => st('Voi', `Alt ${i}`, 48.79 + i * 1e-5, 9.2))], vehicles: [vh('Voi', 48.70, 9.10), vh('Voi', 48.70, 9.11)] };
+    const run = (f) => FB.shortageRows({ groups: { [`${A}|Voi|scooter`]: { start: fc.day24 } }, landOf: () => 'BW', fleetOf: () => f, demandOf: () => demand, placesOf: () => null });
+    const n = S.rateSpots(many, { ags: A, op: 'Voi', demand, fc }).total.spots;
+    assert(n >= 30 && run(many).length === 0 && run({ ...many, vehicles: Array.from({ length: Math.ceil(n / 10) }, () => vh('Voi', 48.79, 9.2)) }).length === 1,
+      `Abgezogene Flotte: ${n} Spots, 2 Fahrzeuge → keine Fehlbestands-Zeile; ab 1 je 10 Spots wieder`); }
   // ohne Nachfragemodell: keine Klassen außer D, kein Fehler
   const nd = S.rateSpots(fleet, { ags: A, op: 'Voi', demand: null, groups: grp, quota, fc });
   assert(nd.items.length > 0 && nd.items.every(x => x.cls === 'D' && x.missing === 0) && nd.hours === 0, 'Ohne Nachfragemodell: alle Orte Klasse D, kein Fehler');

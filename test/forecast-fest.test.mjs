@@ -14,6 +14,11 @@ assert(FC.festFactor('2026-12-25', 16, H, 'moped') === 1 && FC.festFactor('2026-
 assert(FC.festFactor('2026-12-29', 8, F, 'bike') === FC.festFactor('2026-12-29', 8, W, 'bike') && FC.festFactor('2026-12-29', 8, W, 'bike') < FC.festFactor('2026-12-29', 13, W, 'bike'), 'zwischen den Jahren: Berufsverkehr fehlt, Ferien wie Werktag');
 assert(FC.festFactor('2027-01-01', 2, H, 'bike') > 1 && FC.festFactor('2027-01-01', 8, H, 'bike') < 0.5, 'Neujahr: Nacht über, Morgen weit unter einem Sonntag');
 assert(FC.festFactor('2027-12-25', 16, H, 'bike') === FC.festFactor('2026-12-25', 16, H, 'bike'), 'gilt jedes Jahr');
+// Ende der Tabelle (31.12.2026): am 5.1. halbe Rad-Fahrten, am 6.1. plötzlich volle → Ausblick sprang von 100.000 auf 141.000 und 157.000
+{ const f = (d, c) => FC.festFactor(d, 8, c, 'bike'), ref = f('2027-01-05', F);
+  assert(ref < 0.5 && f('2027-01-06', F) === ref && f('2027-01-06', W) === ref && f('2027-01-06', H) !== ref, '6.1.: Werktag ohne Feiertag wie der 5.1., Dreikönig wie bisher');
+  assert(f('2027-01-07', F) === ref && f('2027-01-08', F) === ref && f('2027-01-07', W) === 1 && f('2027-01-08', W) === 1 && f('2027-01-11', F) === 1,
+    '7./8.1.: nur wo noch Ferien sind; wer wieder Schule hat, zählt voll'); }
 assert(FC.festFactor('2026-12-25', 16, H, 'bike', 'JP') === 1, 'nur Deutschland (Zählstellen München, eigene Zahlen 2026)');
 
 // im Modell: gleiche Nachfrage, am 25.12. um den Faktor kleiner → der Tag verzieht das Gelernte nicht, und die Prognose trifft ihn

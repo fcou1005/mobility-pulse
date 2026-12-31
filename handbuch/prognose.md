@@ -35,12 +35,12 @@ Ein selbstprüfendes Modell für **Fahrtbeginne je Stunde über alle Anbieter un
   - Geprüft und verworfen: 42 statt 21 Lerntage (0,0 bis 0,2 Punkte), Wetterwirkung je Fahrzeugart, Tageszeit und Wochenende (0,0; auch mit dem
     gemessenen Wetter wird es nicht besser), geglätteter Fahrzeugbestand (unter 0,1).
   - Zerlegung des Rests (klassik, 9.–22.12.): rund 7 Punkte Zufall, rund 2 Punkte gemeinsame Tagesschwankung aller Städte, der Rest je Stadt.
-- **Weihnachten bis Neujahr (28.12.2026, `lib/pulse-forecast-fest.js`, `EVAL_VERSION` 9):** Vom 23.12. bis 6.1. bekommt jede Stunde einen Faktor je
+- **Weihnachten bis Neujahr (28.12.2026, `lib/pulse-forecast-fest.js`, `EVAL_VERSION` 9):** Vom 23.12. bis 6.1. (Ferienwerktage bis 8.1.) bekommt jede Stunde einen Faktor je
   Tagtyp, Tageszeit und Fahrzeugart auf die Fahrzeugstunden (`R.f`, `F.f`). Quelle: Raddauerzählstellen München (dl-de/by-2-0, 16 Winter 2008–2025 ohne
   2020/21, bereinigt um Zählstelle, Tagtyp, Temperatur und Regen) und die eigenen Fahrten vom 23. bis 27.12.2026; beide passen bei Leihrädern zusammen
   (24.12. 0,51 gegen 0,50, 25.12. 0,40 gegen 0,39, 26.12. 0,46 gegen 0,57). Roller fallen im Berufsverkehr fast so stark, abends kaum. Weil der Faktor auch im
   Training gilt, verziehen die ruhigen Tage im Januar nichts. Chronos bekommt den Kontext ohne Feiertagseffekt (`chronosInput` mit `fest`), `withFest`
-  rechnet ihn in die Ausgabe zurück. Nur Deutschland. Eigene Werte für Silvester bis 6.1. gibt es noch nicht: Anfang Januar 2027 nachprüfen.
+  rechnet ihn in die Ausgabe zurück. Nur Deutschland. Eigene Werte für Silvester bis 8.1. gibt es noch nicht (6.–8.1. vom 5.1. übernommen): Anfang Januar 2027 nachprüfen.
 - **Rückblick zu beiden und zum Profil mit Einflüssen in der Kombination (`ENS.v` 3)**, Tage 9.–27.12.2026, je Tag nur mit den Tagen davor, Wertung der
   Kombination ohne KI (`klassik`), alt → neu: 9.–14.12. 17,4 → 16,2 %, 15.–22.12. 20,2 → 17,9 %, 23.–27.12. 31,0 → 22,6 %. Der letzte Wert ist zu
   günstig, weil die Faktoren zum Teil aus denselben Tagen stammen. Geprüft und verworfen: Niveau aus mehreren Vortagen oder je Gruppe (kein Gewinn).

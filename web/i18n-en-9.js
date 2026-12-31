@@ -235,7 +235,7 @@ export default {
   "fv.gapsMore": "{n} more",
   "fv.gapsNone": "According to the forecast no vehicles are missing at known spots in this selection right now.",
   "fv.gapsNoName": "unnamed spot",
-  "fv.gapsNote": "Target per spot: expected trip starts of the next hours in its cell (the cell's share of the municipality's measured demand × the operator's forecast) plus measured outflow. Actual: the operator's available vehicles nearby. Sorted by gaps at important spots; micromobility only, all of the operator's vehicle types. Spots come from operator deployments and the open feeds.",
+  "fv.gapsNote": "Target per spot: expected trip starts of the next hours in its cell (the cell's share of the municipality's measured demand × the operator's forecast) plus measured outflow. Actual: the operator's available vehicles nearby. Sorted by gaps at important spots; micromobility only, all of the operator's vehicle types. Spots come from operator deployments and the open feeds. Operators with practically no vehicles left in a municipality (fewer than 1 per 10 spots) are omitted.",
   "fv.gapsAsOf": "As of {time}.",
   "fv.gapsMapAria": "Map: where the forecast is short of vehicles",
   "fv.gapsKeyDE": "Circle area: missing vehicles at important spots per municipality; tap a circle for the operators",

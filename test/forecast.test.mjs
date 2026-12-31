@@ -847,12 +847,15 @@ function T_hourOf(ms) { return +new Intl.DateTimeFormat('en-GB', { hour: '2-digi
   const L = { groups: { [k('Voi')]: { start: [1955], perVeh: 1.4 }, [k('Dott')]: { start: [7], perVeh: 1.6 } } };
   const ctx = { state: { scope: '08111000', operator: 'all', type: 'all' }, esc: (x) => String(x), muniName: () => 'Stuttgart' };
   const html = scopePanel(ctx, S0, { keys: ['ags:08111000'] }, G, L);
-  const row = (o) => html.split('<tr>').find((r) => r.includes(`>${o}, `)) || '';
+  const row = (o) => (html.split('<tr>').find((r) => r.includes(`>${o}, `)) || '').split('</tr>')[0]; // ohne den Erklärsatz unter der Tabelle
   const planCell = (o) => row(o).split('<td class="n">').pop();
   assert(html.includes('Abweichung eigen, alle') && html.includes('Abweichung Plan, wie gestern') && html.includes('kleiner ist besser') && !html.includes('Treffer'),
     'Prognose je Anbieter: Spalten heißen Abweichung (kleiner ist besser), nicht Treffer');
   assert(planCell('Voi').includes('besser') && !planCell('Dott').includes('besser') && planCell('Dott').includes('zu wenig Fahrten'),
     'Prognose je Anbieter: unter 30 erwarteten Fahrten kein Urteil „besser/schlechter“');
+  assert(/53\s%\seigen, 47\s%\salle/.test(row('Voi')) && html.includes('Rund 50 % heißt: beide treffen gleich gut'),
+    'Prognose je Anbieter: „Lernt von“ als Mischung beider Anteile, 50 % erklärt (31.12.2026: als hängender Wert gelesen)');
+  assert((await import('../web/i18n.js')).t('fv.kErr').includes('heute'), 'Kachel Plan-Abweichung sagt, dass sie nur für heute gilt');
 }
 // Audit MET-08: eine Quelle für die Live-Abweichung (Ansicht und Bericht), Modell und „wie gestern“ über dieselben Stunden, 7 Tage
 {

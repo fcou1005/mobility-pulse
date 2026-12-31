@@ -235,7 +235,7 @@ export default {
   "fv.gapsMore": "{n} weitere",
   "fv.gapsNone": "Laut Prognose fehlen in dieser Auswahl gerade keine Fahrzeuge an bekannten Spots.",
   "fv.gapsNoName": "Spot ohne Namen",
-  "fv.gapsNote": "Soll je Spot: erwartete Fahrtbeginne der nächsten Stunden in seiner Zelle (Anteil der Zelle an der gemessenen Nachfrage der Gemeinde × Prognose des Anbieters) plus gemessener Abfluss. Ist: verfügbare Fahrzeuge des Anbieters im Umkreis. Sortiert nach Lücken an wichtigen Spots; nur Mikromobilität, alle Fahrzeugarten des Anbieters. Spots kennt die Seite aus den Einsätzen der Anbieter und den offenen Feeds.",
+  "fv.gapsNote": "Soll je Spot: erwartete Fahrtbeginne der nächsten Stunden in seiner Zelle (Anteil der Zelle an der gemessenen Nachfrage der Gemeinde × Prognose des Anbieters) plus gemessener Abfluss. Ist: verfügbare Fahrzeuge des Anbieters im Umkreis. Sortiert nach Lücken an wichtigen Spots; nur Mikromobilität, alle Fahrzeugarten des Anbieters. Spots kennt die Seite aus den Einsätzen der Anbieter und den offenen Feeds. Ausgelassen sind Anbieter, die in der Gemeinde praktisch keine Fahrzeuge mehr haben (weniger als 1 je 10 Spots).",
   "fv.gapsAsOf": "Stand: {time}.",
   "fv.gapsMapAria": "Karte: wo laut Prognose Fahrzeuge fehlen",
   "fv.gapsKeyDE": "Kreisfläche: fehlende Fahrzeuge an wichtigen Spots je Gemeinde; Tipp auf einen Kreis zeigt die Anbieter",
