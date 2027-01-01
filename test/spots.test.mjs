@@ -160,6 +160,16 @@ assert(S.analyzeSpots({ vehicles: [], stations: [] }, { ags: A }).rows.length ==
     const n = S.rateSpots(many, { ags: A, op: 'Voi', demand, fc }).total.spots;
     assert(n >= 30 && run(many).length === 0 && run({ ...many, vehicles: Array.from({ length: Math.ceil(n / 10) }, () => vh('Voi', 48.79, 9.2)) }).length === 1,
       `Abgezogene Flotte: ${n} Spots, 2 Fahrzeuge → keine Fehlbestands-Zeile; ab 1 je 10 Spots wieder`); }
+  // 01.01.2027: „abgezogen“ zählt alle Fahrzeuge des Anbieters in der Gemeinde, nicht nur die an Spots; dieselbe Regel nutzt Prognose › Spots
+  { const FB = await import('../lib/pulse-fehlbestand.js');
+    const stations = [...fleet.stations, ...Array.from({ length: 40 }, (_, i) => st('Voi', `Alt ${i}`, 48.79 + i * 1e-5, 9.2))];
+    const gone = S.rateSpots({ ...fleet, stations, vehicles: [vh('Voi', 48.70, 9.10)] }, { ags: A, op: 'Voi', demand, fc });
+    const roaming = { ...fleet, stations, vehicles: Array.from({ length: 30 }, (_, i) => vh('Voi', 48.70, 9.10 + i * 1e-3)) };
+    const r2 = S.rateSpots(roaming, { ags: A, op: 'Voi', demand, fc });
+    assert(gone.total.fleet === 1 && FB.isWithdrawn(gone.total) && r2.total.fleet === 30 && r2.total.have === 0 && !FB.isWithdrawn(r2.total) && !FB.isWithdrawn({ spots: 0, fleet: 0 }),
+      `Abgezogen: 1 Fahrzeug an ${gone.total.spots} Spots ja; 30 Fahrzeuge abseits der Spots nein`);
+    assert(FB.shortageRows({ groups: { [`${A}|Voi|scooter`]: { start: fc.day24 } }, landOf: () => 'BW', fleetOf: () => roaming, demandOf: () => demand, placesOf: () => null }).length === 1,
+      'Flotte abseits der Spots bleibt in „Wo Fahrzeuge fehlen“'); }
   // ohne Nachfragemodell: keine Klassen außer D, kein Fehler
   const nd = S.rateSpots(fleet, { ags: A, op: 'Voi', demand: null, groups: grp, quota, fc });
   assert(nd.items.length > 0 && nd.items.every(x => x.cls === 'D' && x.missing === 0) && nd.hours === 0, 'Ohne Nachfragemodell: alle Orte Klasse D, kein Fehler');

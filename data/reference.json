@@ -1039,7 +1039,8 @@
       "quelle2": "Stadt Aachen, Niederschrift Mobilitätsausschuss 04.09.2025",
       "status": "geplant",
       "statusText": "Leitlinien beschlossen 04.09.2025; Zonenwerte (Anlage 3) nicht gelesen"
-    }
+    },
+    {"ags": "08118048", "ort": "Ludwigsburg", "type": "scooter", "art": "Höchstzahl (Auswahlverfahren ab 2027)", "artEn": "maximum number (tender from 2027)", "gesamt": 400, "jeAnbieter": 200, "zonen": [], "anbieterZahl": 2, "anbieter": ["Lime", "Voi"], "seit": "2027-01", "stand": "2026-11-16", "quelle": "Stadt Ludwigsburg, 16.11.2026", "url": "https://www.ludwigsburg.de/start/rathaus+und+service/neue+anbieter+fuer+e-scooter-sharing+ab+2027.html", "hinweis": "Ab 1. Januar 2027 Lime und Voi statt Dott und ZEUS; höchstens 400 E-Scooter im Stadtgebiet, 200 je Anbieter. Eine Laufzeit nennt die Seite nicht.", "status": "amtlich"}
   ],
   "gebuehren": [
     {

@@ -2,6 +2,7 @@
 import * as FC from './pulse-forecast.js';
 import * as CX from './pulse-context.js';
 import * as SP from './pulse-spots.js';
+import { isWithdrawn } from './pulse-fehlbestand.js';
 import { groupPlaces, DEFAULTS as OPS } from './pulse-ops.js';
 import { VEHICLE_TYPE_LABEL, familyOf } from './pulse-core.js';
 import { toCsv } from './pulse-report.js';
@@ -354,8 +355,15 @@ export async function paintSpots(el, ctx, s, S0, L, sel) {
   const ty = ctx.state.type !== 'all' ? ctx.state.type : null, day24 = new Array(24).fill(0); let hasFc = false;
   for (const [k, g] of Object.entries(L.groups || {})) { const [a, o, y] = k.split('|'); if (a === ags && o === op && (!ty || y === ty)) { hasFc = true; g.start.forEach((v, h) => { day24[h] += v; }); } }
   const R = SP.rateSpots(fleet, { ags, op, demand: dem?.model, groups: gp, quota, fc: hasFc ? { day24 } : null, type: ty || 'all' });
-  s.rated = R; s.ratedAgs = ags; setLastRated({ ags, op, R }); if (csvB) csvB.disabled = !R.items.length;
   const T = R.total, opSel = ctx.state.operator !== 'all' ? '' : `<label>${t('fv.operator')} <select id="fv-op">${ops.map(o => `<option value="${ctx.esc(o)}"${o === op ? ' selected' : ''}>${ctx.esc(o)}</option>`).join('')}</select></label>`;
+  const bindOp = () => box.querySelector('#fv-op')?.addEventListener('change', (e) => { s.op = e.target.value; s.rows = SPOT_ROWS; paintSpots(el, ctx, s, S0, L, sel); });
+  // abgezogene Flotte (01.01.2027, Dott Stuttgart und Ludwigsburg): weder Fehlbestand noch Karte oder CSV, Anbieterwahl bleibt
+  if (isWithdrawn(T)) {
+    setLastRated(null);
+    box.innerHTML = `${opSel ? `<div class="fv-ctl">${opSel}</div>` : ''}<p class="fv-lead">${t('fv.spotsGone', { op: ctx.esc(op), n: n0(T.fleet), spots: n0(T.spots) })}</p>`;
+    bindOp(); return;
+  }
+  s.rated = R; s.ratedAgs = ags; setLastRated({ ags, op, R }); if (csvB) csvB.disabled = !R.items.length;
   const lead = !R.items.length ? t('fv.spotsNone', { op: ctx.esc(op) })
     : `<p class="fv-lead">${t('fv.spotsLead', { spots: `<b>${n0(T.spots)}</b>`, miss: `<b>${n0(T.missing)}</b>`, nMiss: `<b>${n0(T.spotsMissing)}</b>`, imp: `<b>${n0(T.missingAB)}</b>`, op: ctx.esc(op) })}</p>`;
   const tiles = R.items.length ? `<div class="tiles">${tile(t('fv.tSpots'), n0(T.spots), t('fv.tSpotsSub', { d: T.deploy, p: T.park, b: T.both }))}${tile(t('fv.tClasses'), `${T.byCls.A}, ${T.byCls.B}, ${T.byCls.C}`, t('fv.tClassesSub', { d: T.byCls.D }))}${tile(t('fv.tTarget'), n0(T.target), t('fv.tTargetSub', { have: n0(T.have) }), T.missing ? 'warn' : 'ok')}${tile(t('fv.tMissing'), n0(T.missing), t('fv.tMissingSub', { n: T.spotsMissing, ab: T.importantMissing }), T.missing ? 'warn' : 'ok')}</div>` : '';
@@ -365,7 +373,7 @@ export async function paintSpots(el, ctx, s, S0, L, sel) {
   const tbl = R.items.length ? `<div class="tbl fv-tbl" tabindex="0" role="region" aria-label="${ctx.esc(t('fv.spotsTitle'))}"><table><thead><tr><th class="n">#</th><th>${t('fv.colSpot')}</th><th>${t('fv.colClass')}</th><th class="n">${t('fv.colImp')}</th><th class="n">${t('fv.colExp')}</th><th class="n">${t('fv.colTarget')}</th><th class="n">${t('fv.colHave')}</th><th class="n">${t('fv.colMissing')}</th><th>${t('fv.colInfo')}</th></tr></thead><tbody>${rows.map(x => `<tr data-i="${x.rank - 1}"><td class="n">${x.rank}</td><td><button class="fv-link" data-i="${x.rank - 1}">${x.label || !ctx.geo ? ctx.esc(x.label || `${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}`) : `<span data-geo="${ctx.geo.geoKey(x.lat, x.lon)}">${ctx.esc(ctx.geo.GEO.get(ctx.geo.geoKey(x.lat, x.lon)) || `${x.lat.toFixed(4)}, ${x.lon.toFixed(4)}`)}</span>`}</button> <span class="fv-chip">${kindTxt(x)}</span></td><td><span class="fv-chip ${x.cls}">${x.cls}</span></td><td class="n bars"><span class="t">${x.cls === 'D' ? '–' : pc(x.importance)}</span><span class="fv-bar" style="width:${Math.round(x.importance / maxI * 80)}px"></span></td><td class="n">${x.expected24 == null ? '–' : n0(x.expected24)}</td><td class="n">${x.cls === 'D' ? '–' : n0(x.targetFc)}</td><td class="n">${n0(x.have)}</td><td class="n"><span class="fv-miss${x.missing ? '' : ' z'}">${x.missing ? n0(x.missing) : '0'}</span></td><td class="sub-line" style="white-space:normal;min-width:18ch">${ctx.esc(info(x))}</td></tr>`).join('')}</tbody></table></div>${R.items.length > rows.length ? `<p><button class="chip" id="fv-more">${t('fv.more', { n: R.items.length - rows.length })}</button></p>` : ''}` : '';
   const notes = [R.prelim ? t('fv.nPrelim', { h: n0(R.hours) }) : '', !R.fc ? t('fv.nNoFc') : '', !dem?.model ? t('fv.nNoDemand') : '', ops.length > 1 ? '' : ''].filter(Boolean).join(' ');
   box.innerHTML = `${opSel ? `<div class="fv-ctl">${opSel}</div>` : ''}${lead}${tiles}${R.items.length ? `<div class="fv-map" id="fv-map" role="region" aria-label="${ctx.esc(t('fv.mapAria'))}"></div><div class="fv-keys"><span><i style="background:${COLORS.miss}"></i>${t('fv.keyMiss')}</span><span><i style="background:transparent;box-shadow:inset 0 0 0 2px ${COLORS.ok}"></i>${t('fv.keyOk')}</span><span><i style="background:${COLORS.over}"></i>${t('fv.keyOver')}</span><span><i style="background:${COLORS.none}"></i>${t('fv.keyNone')}</span><span>${t('fv.keySize')}</span></div>` : ''}${tbl}<div class="fv-sub">${t('fv.spotsNote', { r: R.radiusM, h: R.horizonH })} ${ctx.esc(notes)}</div>`;
-  box.querySelector('#fv-op')?.addEventListener('change', (e) => { s.op = e.target.value; s.rows = SPOT_ROWS; paintSpots(el, ctx, s, S0, L, sel); });
+  bindOp();
   // Spots ohne Namen im Feed: Straße und Stadtteil wie in der Disposition (Nominatim, höchstens 1 Anfrage je Sekunde, Sitzungs-Cache)
   ctx.geo?.queueGeo(rows.filter(x => !x.label).slice(0, 20).map(x => ({ k: ctx.geo.geoKey(x.lat, x.lon), lat: x.lat, lon: x.lon })));
   box.querySelector('#fv-more')?.addEventListener('click', () => { s.rows += 50; paintSpots(el, ctx, s, S0, L, sel); });

@@ -86,21 +86,24 @@ assert(wc.length === 2 && wc.some(e => e.von.startsWith('2027-09-26')) && wc.som
 
 // Ganzer Lauf: Testserver mit vier Seiten und nachgebildetem Sprachmodell
 {
-  const nextYear = new Date(now).getUTCFullYear() + 1, y = new Date().getUTCFullYear() + 1, calls = [];
+  // Termine relativ zu heute: „nächstes Jahr“ lag ab 01.01.2027 hinter den 450 Tagen Vorausschau (TERMINE.aheadDays)
+  const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const inDays = (n) => { const d = new Date(Date.now() + n * 864e5), iso = d.toISOString().slice(0, 10), [y, m, t] = iso.split('-'); return { iso, y, dm: `${t}.${m}.`, long: `${+t}. ${MON[+m - 1]} ${y}` }; };
+  const vorv = inDays(10), messe = inDays(40), messeEnde = inDays(42), stadt = inDays(80), stadtEnde = inDays(82), lauf = inDays(110), rhein = inDays(130), erf = inDays(131), calls = [];
   const pages = {
     '/robots.txt': 'User-agent: *\nDisallow: /geheim\n',
-    '/volksfest': `<html><body><h1>Großes Stadtfest</h1><p>Das Stadtfest ${y} feiern wir vom 12.06. – 14.06.${y} in der Innenstadt.</p></body></html>`,
-    '/messe': `<html><head><script type="application/ld+json">[{"@type":"Event","name":"Testmesse","startDate":"${y}-02-03","endDate":"${y}-02-05"}]</script></head><body>Messen</body></html>`,
-    '/geheim': '<p>12.06.2027</p>',
-    '/js': `<html><body><h1>Lauf</h1><div id="d"></div><script>document.getElementById('d').textContent = 'Großer Stadtlauf am 18.04.${y}';</script></body></html>`,
-    '/fest': `<html><body><div>Rhein in Lichtern</div><p>Am Samstag, 8. Mai ${y} ab 18 Uhr leuchtet das Ufer.</p><p>Vorverkauf ab 1. März ${y}.</p></body></html>`,
+    '/volksfest': `<html><body><h1>Großes Stadtfest</h1><p>Das Stadtfest ${stadt.y} feiern wir vom ${stadt.dm}${stadt.y === stadtEnde.y ? '' : stadt.y} – ${stadtEnde.dm}${stadtEnde.y} in der Innenstadt.</p></body></html>`,
+    '/messe': `<html><head><script type="application/ld+json">[{"@type":"Event","name":"Testmesse","startDate":"${messe.iso}","endDate":"${messeEnde.iso}"}]</script></head><body>Messen</body></html>`,
+    '/geheim': `<p>${stadt.dm}${stadt.y}</p>`,
+    '/js': `<html><body><h1>Lauf</h1><div id="d"></div><script>document.getElementById('d').textContent = 'Großer Stadtlauf am ${lauf.dm}${lauf.y}';</script></body></html>`,
+    '/fest': `<html><body><div>Rhein in Lichtern</div><p>Am Samstag, ${rhein.long} ab 18 Uhr leuchtet das Ufer.</p><p>Vorverkauf ab ${vorv.long}.</p></body></html>`,
   };
   const srv = http.createServer((req, res) => {
     if (req.url === '/v1/chat/completions') {
       let b = ''; req.on('data', d => (b += d)).on('end', () => {
         const j = JSON.parse(b); calls.push(j); const txt = j.messages[1].content;
-        const termine = txt.includes('Rhein in Lichtern') ? [{ titel: 'Rhein in Lichtern', datumText: `Samstag, 8. Mai ${y}`, beginn: `${y}-05-08`, ende: `${y}-05-08`, uhrVon: '18:00', uhrBis: '', abgesagt: false },
-          { titel: 'Erfunden', datumText: `9. Mai ${y}`, beginn: `${y}-05-09`, ende: `${y}-05-09`, uhrVon: '', uhrBis: '', abgesagt: false }] : [];
+        const termine = txt.includes('Rhein in Lichtern') ? [{ titel: 'Rhein in Lichtern', datumText: `Samstag, ${rhein.long}`, beginn: rhein.iso, ende: rhein.iso, uhrVon: '18:00', uhrBis: '', abgesagt: false },
+          { titel: 'Erfunden', datumText: erf.long, beginn: erf.iso, ende: erf.iso, uhrVon: '', uhrBis: '', abgesagt: false }] : [];
         const content = JSON.stringify({ termine });
         if (!j.stream) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content } }] })); return; }
         // wie llama-server mit stream: true – Stücke als Server-Sent Events, zuletzt [DONE]
@@ -120,9 +123,9 @@ assert(wc.length === 2 && wc.some(e => e.von.startsWith('2027-09-26')) && wc.som
   await run({ LLM_URL: base });
   const o = JSON.parse(await readFile(path.join(dir, 'out.json'), 'utf8')), S = Object.fromEntries(o.quellen.map(x => [x.name, x]));
   const byT = (t) => o.termine.filter(e => e.titel === t);
-  assert(S.Testmesse?.via === 'regel' && byT('Testmesse').length === 3 && byT('Testmesse')[0].von === `${y}-02-03T10:00`, 'Lauf: Messe aus schema.org (3 Tage), ohne Modell');
+  assert(S.Testmesse?.via === 'regel' && byT('Testmesse').length === 3 && byT('Testmesse')[0].von === `${messe.iso}T10:00`, 'Lauf: Messe aus schema.org (3 Tage), ohne Modell');
   assert(S['Gesperrt']?.status === 'fehler' && /robots/.test(S['Gesperrt'].fehler), 'Lauf: robots.txt-Sperre beachtet');
-  assert(S['Rhein in Lichtern']?.via === 'modell' && byT('Rhein in Lichtern').length === 1 && byT('Rhein in Lichtern')[0].von === `${y}-05-08T17:00` && byT('Erfunden').length === 0 && S['Rhein in Lichtern'].verworfen?.['Datum nicht im Text'] === 1 && S['Rhein in Lichtern'].beispiele?.[0]?.beginn === `${y}-05-09` && S['Rhein in Lichtern'].antworten === 2,
+  assert(S['Rhein in Lichtern']?.via === 'modell' && byT('Rhein in Lichtern').length === 1 && byT('Rhein in Lichtern')[0].von === `${rhein.iso}T17:00` && byT('Erfunden').length === 0 && S['Rhein in Lichtern'].verworfen?.['Datum nicht im Text'] === 1 && S['Rhein in Lichtern'].beispiele?.[0]?.beginn === erf.iso && S['Rhein in Lichtern'].antworten === 2,
     'Lauf: Modell liest die Festseite; erfundener Termin (Datum nicht im Text) fällt weg');
   assert(S['Großes Stadtfest']?.via === 'modell' && S['Großes Stadtfest'].termine === 0, 'Lauf: Modell ohne Treffer → keine Termine (Textregel nur ohne Modell)');
   assert(calls.length >= 2 && calls.every(c => c.response_format?.type === 'json_schema' && c.temperature === 0 && c.stream === true), 'Lauf: Modell mit JSON-Schema, Temperatur 0, Antwort gestreamt');
@@ -141,7 +144,7 @@ assert(wc.length === 2 && wc.some(e => e.von.startsWith('2027-09-26')) && wc.som
   await writeFile(path.join(dir, 'q3.json'), JSON.stringify({ quellen: [{ name: 'Großer Stadtlauf', url: `${base}/js`, ags: '08416041', art: 'lauf', stichwort: 'Stadtlauf' }] }));
   await new Promise(r => spawn('node', ['scripts/termine.mjs', path.join(dir, 'q3.json'), '-', path.join(dir, 'out3.json')], { stdio: 'inherit', env: { ...process.env, TERMINE_FAKE: '1', RENDER: '1' } }).on('exit', r));
   const o3 = JSON.parse(await readFile(path.join(dir, 'out3.json'), 'utf8'));
-  assert(o3.quellen[0]?.dargestellt === true && o3.termine.length === 1 && o3.termine[0].von === `${y}-04-18T10:00`, 'Seite lädt Termin per JavaScript: ohne Datum im Abruf → Chromium, Termin gefunden');
+  assert(o3.quellen[0]?.dargestellt === true && o3.termine.length === 1 && o3.termine[0].von === `${lauf.iso}T10:00`, 'Seite lädt Termin per JavaScript: ohne Datum im Abruf → Chromium, Termin gefunden');
   }
-  srv.close(); void nextYear;
+  srv.close();
 }

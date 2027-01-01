@@ -373,6 +373,7 @@ export default {
   "fv.spotsNoFleet": "Keine Flottendaten für das Bundesland",
   "fv.spotsNoFleetHint": "Die Flottendatei des Bundeslands unter ops/ fehlt oder ist nicht lesbar.",
   "fv.spotsNoOp": "In dieser Gemeinde sind keine Fahrzeuge oder Stationen erfasst.",
+  "fv.spotsGone": "{op} hat hier zurzeit nur {n} Fahrzeuge für {spots} bekannte Spots. Die Flotte ist abgezogen, deshalb rechnet die Ansicht nichts als fehlend.",
   "fv.spotsNone": "Für {op} sind in dieser Gemeinde keine Deploy- oder Parkspots bekannt.",
   "fv.spotsLead": "{op}: {spots} bekannte Spots; nach Prognose fehlen insgesamt {miss} Fahrzeuge, verteilt auf {nMiss} Spots, davon {imp} an wichtigen Spots (Klasse A und B). Rechnet über 24 Stunden und alle bekannten Spots; die Disposition plant nur die gewählte Tageszeit und ihre stärksten Spots, deshalb ist ihr Fehlbestand kleiner.",
   "fv.operator": "Anbieter",

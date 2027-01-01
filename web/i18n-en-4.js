@@ -370,6 +370,7 @@ export default {
   "fv.spotsNoFleet": "No fleet data for the federal state",
   "fv.spotsNoFleetHint": "The fleet file of the federal state under ops/ is missing or unreadable.",
   "fv.spotsNoOp": "No vehicles or stations are recorded in this municipality.",
+  "fv.spotsGone": "{op} currently has only {n} vehicles here for {spots} known spots. The fleet has been withdrawn, so this view counts nothing as missing.",
   "fv.spotsNone": "No deploy or parking spots are known for {op} in this municipality.",
   "fv.spotsLead": "{op}: {spots} known spots; according to the forecast {miss} vehicles are missing in total, spread over {nMiss} spots, {imp} of them at important spots (class A and B). Calculated over 24 hours and all known spots; the dispatch plans only the selected time of day and its strongest spots, so its shortfall is smaller.",
   "fv.operator": "Operator",
