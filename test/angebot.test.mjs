@@ -99,3 +99,16 @@ console.log('ok: Liste fasst je Tag, Art und Anbieter zusammen, Neues zuerst, Ä
 if (show(A.groupItems(items, { day: '2027-01-06', scope: '1' })) !== '2027-01-05 weg Dott 1; 2027-01-05 neu Lime 1') throw new Error('Filter Gebiet');
 if (show(A.groupItems(items, { day: '2027-01-06', op: 'Lime' })) !== '2027-01-05 neu Lime 1') throw new Error('Filter Anbieter');
 console.log('ok: Gebiet und Anbieter filtern die Liste');
+
+// Gefunden beim ersten echten Lauf (1.01.2027): Bundessummen der Historie sind keine Gemeinde, und eine Quelle zählt auch ohne Fahrzeuge
+const seeded = A.seedFromDaily({ series: { 'DE||scooter': { '2026-12-01': [1, 500], '2026-12-02': [1, 500], '2026-12-03': [1, 500] } } });
+if (Object.keys(seeded).length) throw new Error(`Bundessumme als Gemeinde: ${Object.keys(seeded)}`);
+const cleaned = A.update({ since: '2027-01-01', pairs: { 'DE|': { s: 'da', r: 9, ok: '2027-01-01', l: 0, src: [] } }, items: [] }, { day: '2027-01-02', now: 0, current: {}, healthy: () => false });
+if ('DE|' in cleaned.state.pairs) throw new Error('alter Summeneintrag bleibt im Stand');
+const quiet = A.currentPairs({ groups: {}, sources: [{ id: 'dott_s', operator: 'Dott', status: 'stale', municipalities: ['08111000'] }], municipalities: {} });
+if (quiet['08111000|Dott']?.n !== 0 || quiet['08111000|Dott'].src.join() !== 'dott_s') throw new Error(`Quelle ohne Fahrzeuge: ${JSON.stringify(quiet)}`);
+const base = A.update(null, { day: '2027-01-01', now: 0, current: quiet, history: { '08111000|Dott': { n: 764, last: '2026-12-26' } }, healthy: () => false });
+if (base.state.pairs['08111000|Dott'].src.join() !== 'dott_s') throw new Error('Ausgangsstand ohne Quelle');
+const only = A.update(base.state, { day: '2027-01-02', now: 0, current: { '1|Neu': { n: 0, types: {}, src: ['x'], shown: false } }, healthy: () => false });
+if ('1|Neu' in only.state.pairs) throw new Error('leerer Eintrag ohne Vorgeschichte bleibt');
+console.log('ok: Bundessummen zählen nicht; Quellen ohne Fahrzeuge werden gemerkt');
