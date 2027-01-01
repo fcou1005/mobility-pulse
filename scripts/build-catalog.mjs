@@ -10,6 +10,7 @@ import { fetchLimited } from '../lib/pulse-core.js';
 import { SCHEMA } from '../lib/pulse-schema.js';
 import { AGGREGATORS, operatorName } from '../lib/pulse-welt.js';
 import { DIRECT, citySlugs } from '../lib/pulse-land.js';
+import * as PR from '../lib/pulse-probe.js';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const CACHE = process.env.CATALOG_CACHE || path.join(ROOT, 'data', 'cache');
@@ -255,6 +256,35 @@ for (const [key, cfg] of Object.entries(DE ? manual.direct_candidates || {} : {}
   }
 }
 
+// 5b) Deutschland: Direktfeeds neuer Städte selbst suchen (1.01.2027, lib/pulse-probe.js) – je Lauf eine kleine Portion, Zeiger und Treffer stehen im
+// Katalog; braucht die Gemeindegrenzen (BOUNDARIES, sonst cache/boundaries.json); CATALOG_PROBE=0 schaltet ab
+let probeState = prevCatalog?.probe || null;
+const BOUND = process.env.BOUNDARIES || path.join(ROOT, 'cache', 'boundaries.json');
+if (DE && process.env.CATALOG_PROBE !== '0' && existsSync(BOUND)) {
+  try {
+    const features = JSON.parse(await readFile(BOUND, 'utf8')).features;
+    // schon abgedeckt: laut letztem Datenstand hat der Anbieter dort Fahrzeuge
+    let have = {}; try { have = JSON.parse(await readFile(path.join(ROOT, 'out', 'latest.json'), 'utf8')).municipalities || {}; } catch { have = {}; }
+    const known = new Set([...sources.values()].flatMap((x) => [x.url, ...(x.altUrls || [])]).map(normUrl));
+    const { todo, cursor } = PR.nextProbes(PR.probeList(features, DIRECT), {
+      cursor: probeState?.cursor || 0, hits: probeState?.hits || [],
+      covered: (op, ags) => (have[ags]?.operators?.[op]?.total || 0) >= PR.PROBE.minHave, known: (url) => known.has(normUrl(url)),
+    });
+    let i = 0;
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      for (let x = todo[i++]; x; x = todo[i++]) x.status = await PR.probeOne(x.url, (u) => fetchLimited(u, { timeout: 6000, max: 5e6, headers: { 'user-agent': 'mobility-pulse/1.0 (+github.com/fcou1005/mobility-pulse)' } }));
+    }));
+    const hits = PR.mergeHits(probeState?.hits || [], todo);
+    const fresh = hits.filter((h) => !(probeState?.hits || []).some((p) => p.url === h.url));
+    probeState = { cursor, hits };
+    log(`Direktfeed-Suche: ${todo.length} geprüft, ${hits.length} Treffer${fresh.length ? ` (neu: ${fresh.map((h) => `${h.k} ${h.c}`).join(', ')})` : ''}`);
+  } catch (e) { log(`Direktfeed-Suche: ${e.message}`); }
+}
+for (const h of DE ? probeState?.hits || [] : []) {
+  if (!DIRECT[h.k] || [...sources.values()].some((x) => normUrl(x.url) === normUrl(h.url) || (x.altUrls || []).some((u) => normUrl(u) === normUrl(h.url)))) continue;
+  add({ id: `${h.k}-probe-${h.c}`, name: `${DIRECT[h.k].operator} ${h.c}`, operator: DIRECT[h.k].operator, api: 'gbfs', url: h.url, versions: ['2.3'], auth: null, directories: [`${h.k}_direct`] });
+}
+
 // 6) Quellen mit persönlichem Zugang (nur wenn Secrets gesetzt)
 for (const [key, cfg] of Object.entries(DE ? manual.auth_sources || {} : {})) {
   if (key.startsWith('_')) continue;
@@ -281,6 +311,7 @@ const out = {
   generatedAt: new Date().toISOString(),
   count: list.length,
   ...(catalogFallback.length ? { catalogFallback } : {}),
+  ...(DE && probeState ? { probe: probeState } : {}),
   directories: { mobilitydata: 'https://github.com/MobilityData/gbfs/blob/master/systems.csv', mobidata_bw: 'https://api.mobidata-bw.de/sharing/gbfs', mobidrom_nrw: 'https://www.mobilitaetsdaten.nrw/api/ckan/organization/angemeldet', citybikes: 'https://api.citybik.es/v2/networks', dott_direct: 'https://gbfs.api.ridedott.com/public/v2/', lime_direct: 'https://data.lime.bike/api/partners/v2/gbfs/', zeus_direct: 'https://zeus.city/api/v1/mds/gbfs/', bird_direct: 'https://mds.bird.co/gbfs/v2/public/', db_api: 'https://developers.deutschebahn.com/db-api-marketplace/apis/product/shared-mobility-gbfs' },
   auth_sources: Object.fromEntries(Object.entries(manual.auth_sources || {}).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k, { host: v.host, headers: v.headers, env: v.env }])),
   parking_reference: manual.parking_reference,

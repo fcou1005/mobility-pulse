@@ -500,6 +500,7 @@ export default {
   "sd.kind_fahrplan": "Timetable change",
   "sd.kind_laden": "Charging stations faulty",
   "sd.kind_lizenz": "Licence changed",
+  "sd.kind_angebot": "Operator new or gone",
   "sd.kind_einschr": "Public transport reduced",
   "ops.labelStoer": "{name} (disrupted)",
   "ops.labelGap": "{name} (service gap {from}–{to})",

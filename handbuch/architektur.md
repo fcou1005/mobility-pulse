@@ -48,6 +48,7 @@ Innerhalb der längsten Phasen misst das Protokoll je Teil: „ÖPNV-Zeiten der 
 | `kalender-wetter`, `verkehr`, `baustellen`, `oepnv` | Umgebung der Prognose |
 | `meine` | Push zu den gemerkten Verbindungen des Betreibers aus den Live-Dateien (nur mit Secret `NTFY_MEINE`, [ÖPNV](oepnv.md)) |
 | `verfolgung`, `abdeckung`, `ereignisse` | Fahrten, Umsetzungen, Zellen, Ströme, Bestand je Land und Gemeinde, Daten nach Gebiet, Umgebung aus OpenStreetMap (`context/`) |
+| `angebot` | Anbieter neu, neue Stadt, abgezogen, wieder da (`lib/pulse-angebot.js`) → `angebot.json`, Liste „Neu und abgezogen“ in der Abdeckung; die Wechsel gehen an `alarme` |
 | `woche` | Wochenblick je Gemeinde für „Meine Stadt“ (E-Scooter je Tag, Standzeiten, Vergleich mit gestern) → `history/week.json` (`lib/pulse-week.js`) |
 | `sport-termine`, `streiks`, `prognose`, `training` | Termine, Streiks, Prognose, Trainingsarchiv; in `sport-termine` einmal je Tag die Wirkung je Veranstaltungsort (`venue-effect.mjs`, `lib/pulse-event-places.js`) |
 | `kalibrierung`, `grenzen` | Kalibrierung, Gemeindegrenzen |
@@ -112,6 +113,7 @@ liefert die Teile mit. `pulse-event-places.js` reicht seit 11.12.2026 die Verans
 | `pulse-schema.js` | Formatversion je Dateifamilie |
 | `pulse-split.js` | Daten nach Gebiet (Ereignisse je Land, Stundensummen, `ops-input`, Ausschnitte je Gemeinde, `latest-core.json`) |
 | `pulse-coverage.js`, `pulse-compare.js`, `pulse-spots.js` | Abdeckung (Anbieter-Website gegen Feeds), Anbieter-Vergleich, Spot-Abgleich |
+| `pulse-angebot.js`, `pulse-probe.js` | Angebotswechsel erkennen; neue Betreiber-Direktfeeds deutscher Städte portionsweise suchen (`build-catalog`) |
 | `pulse-welt.js` | Länder außerhalb Deutschlands: Verzeichnis je Land, Feiertagsquellen, Sammelfeeds (Phasen `welt-start`/`welt`, Überblick `welt/index.json`, `web/welt.js`) |
 | `pulse-land.js` | Länder-Datenstände `laender/<CC>/` (`scripts/land.mjs`): geoBoundaries-Ebene wählen, Gemeinden ins Format der deutschen Grenzen, stabile Schlüssel `9…`, Regionen-Kürzel, `calendar.json` je Land, Aufräumen alter Tage |
 | `pulse-zone.js` | Land und Zeitzone des Datenstands (`?land=` auf der Seite, `MP_LAND` im Sammler), `LAND_ZONES`, Ortszeit → UTC für jede Zone (`offsetsAround`) |

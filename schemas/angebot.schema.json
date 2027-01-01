@@ -1,0 +1,124 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/fcou1005/mobility-pulse/schemas/angebot.schema.json",
+ "title": "angebot.json – Anbieter neu, abgezogen, wieder da",
+ "description": "Sammler, Phase angebot (lib/pulse-angebot.js): je Gemeinde und Anbieter, was je gesehen wurde, und die Wechsel der letzten 90 Tage. Neu erst an zwei Tagen ab 10 Fahrzeugen; abgezogen nach drei vollen Tagen bei laufendem Feed; bei gestörtem Feed nach 21 Tagen „keine Daten mehr“.",
+ "x-version": "1.0",
+ "type": "object",
+ "required": [
+  "schemaVersion",
+  "since",
+  "at",
+  "pairs",
+  "items"
+ ],
+ "properties": {
+  "schemaVersion": {
+   "type": "string",
+   "pattern": "^1\\.\\d+$",
+   "description": "Formatversion MAJOR.MINOR"
+  },
+  "since": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+   "description": "erster Tag der Beobachtung (Ausgangsstand ohne Meldungen)"
+  },
+  "at": {
+   "type": "number",
+   "description": "Zeitpunkt des Stands (ms)"
+  },
+  "pairs": {
+   "type": "object",
+   "description": "Schlüssel „AGS|Anbieter“: Zustand für den Vergleich",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "s",
+     "r"
+    ],
+    "properties": {
+     "s": {
+      "enum": [
+       "warte",
+       "da",
+       "weg"
+      ]
+     },
+     "r": {
+      "type": "number",
+      "description": "übliche Flotte"
+     },
+     "ok": {
+      "type": "string"
+     },
+     "src": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "items": {
+   "type": "array",
+   "description": "Wechsel, neueste zuerst",
+   "items": {
+    "type": "object",
+    "required": [
+     "t",
+     "ags",
+     "op",
+     "name",
+     "day",
+     "n"
+    ],
+    "properties": {
+     "t": {
+      "enum": [
+       "stadt",
+       "neu",
+       "weg",
+       "still",
+       "zurueck"
+      ]
+     },
+     "ags": {
+      "type": "string"
+     },
+     "op": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string",
+      "description": "Gemeinde"
+     },
+     "day": {
+      "type": "string"
+     },
+     "at": {
+      "type": "number"
+     },
+     "n": {
+      "type": "number",
+      "description": "Fahrzeuge beim Wechsel"
+     },
+     "r": {
+      "type": "number",
+      "description": "übliche Flotte davor (weg, still)"
+     },
+     "since": {
+      "type": "string",
+      "description": "letzter Tag mit normaler Flotte (weg, still)"
+     },
+     "types": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -11,6 +11,13 @@
 | Direktfeeds Dott, Lime, Zeus, Bird | `data/sources-manual.json` → `direct_candidates` | offen, Kandidaten werden je Lauf geprüft |
 | [DB API Marketplace](https://developers.deutschebahn.com/db-api-marketplace/apis/) | Call a Bike, StadtRAD Hamburg (GBFS) | kostenlose Registrierung, Secrets `DB_CLIENT_ID`/`DB_API_KEY` |
 
+## Neue Anbieter und neue Städte (seit 1.01.2027)
+
+- Neue Einträge in den Verzeichnissen übernimmt der Katalog bei jedem Lauf von selbst.
+- Dott, Lime und Bird haben je Stadt eine eigene Adresse, die in keinem Verzeichnis stehen muss. Der Katalog prüft je Lauf eine kleine Portion (Gemeinden ab 20.000 Einwohnern, `lib/pulse-probe.js`); in ein bis zwei Tagen ist alles einmal durch. Ein Treffer braucht Fahrzeuge oder Stationen. Abschalten: `CATALOG_PROBE=0`.
+- Die Phase `angebot` vergleicht jeden Lauf mit allem bisher Gesehenen und meldet Wechsel in der Abdeckung, in den Feeds und per Push ([Architektur](architektur.md)).
+- Nicht automatisch: Anbieter ohne offenen Feed oder mit Zugangsdaten, Städtenamen, die in der Feed-Adresse anders geschrieben werden, und amtliche Obergrenzen.
+
 ## Länder (Filter Land)
 
 Seit 28.11.2026 (Abend) hat jedes Land Europas und Japan denselben Datenstand wie Deutschland: Bestand, Fahrten, Prognose, Kalibrierung, Disposition, Bericht, Markt und Status. Auf der Seite wählt der Filter „Land“ (links neben „Gebiet“, Adresse `?land=FR`) das Land für alle Ansichten; „Gebiet“ listet dann dessen Gemeinden, gruppiert nach Region. Die Ansicht Auswerten › Länder zeigt alle Länder nebeneinander (`welt/index.json`) mit Sprung ins Land.

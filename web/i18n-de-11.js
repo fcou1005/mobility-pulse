@@ -500,6 +500,7 @@ export default {
   "sd.kind_fahrplan": "Fahrplanwechsel",
   "sd.kind_laden": "Ladestationen gestört",
   "sd.kind_lizenz": "Lizenz geändert",
+  "sd.kind_angebot": "Anbieter neu oder weg",
   "sd.kind_einschr": "ÖPNV eingeschränkt",
   "ops.labelStoer": "{name} (gestört)",
   "ops.labelGap": "{name} (Taktlücke {from}–{to})",

@@ -9,7 +9,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | --- | --- | --- |
 | [status](#status) | 2.0 | `status.json` |
 | [latest](#latest) | 1.6 | `latest.json` |
-| [sources](#sources) | 1.0 | `sources.json` |
+| [sources](#sources) | 1.1 | `sources.json` |
 | [history](#history) | 1.1 | `history/index.json`, `history/<Tag>.json` |
 | [events](#events) | 1.2 | `events/index.json`, `events/<Tag>.json`, `events/<Tag>/<Land>.json`, `events/hour-totals.json`, `events/daily-summary.json` |
 | [cells](#cells) | 1.1 | `cells/<Tag>/<Land>.json` |
@@ -17,7 +17,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [boundaries](#boundaries) | 1.2 | `boundaries/index.json`, `boundaries/<Land>.json` |
 | [calib](#calib) | 1.0 | `calib.json` |
 | [forecast](#forecast) | 1.31 | `forecast/latest.json`, `forecast/log.json`, `forecast/series.json`, `forecast/dispo.json`, `forecast/fehlbestand.json`, `forecast/moped/…`, `forecast/car/…` |
-| [auflagen](#auflagen) | 1.14 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
+| [auflagen](#auflagen) | 1.15 | `auflagen/verfuegbarkeit-<Jahr>.json`, `auflagen/alarme.json` |
 | [markt](#markt) | 1.3 | `index/<JJJJ-MM>.json`, `index/laufend.json`, `index/index.json`, `markt/wirkung.json`, `markt/scout.json`, `markt/regen.json`, `grafik/index.json`, `offen/index.json` |
 | [akku](#akku) | 1.5 | `akku/<AGS>.json`, `akku/bewertung.json` |
 | [geo](#geo) | 1.4 | `versorgung/<AGS>.json`, `versorgung/index.json`, `zubringer/index.json`, `namen/<AGS>.json`, `abstell/<AGS>.json`, `unfall/<AGS>.json`, `unfall/index.json`, `umweg/<AGS>.json`, `umweg/index.json`, `pop/index.json` |
@@ -27,6 +27,7 @@ MAJOR-Version nicht zur Seite, zeigt das Dashboard einen Hinweis. Geprüft wird 
 | [land](#land) | 1.4 | `laender/<Land>/land.json`, `laender/<Land>/schluessel.json` |
 | [laden](#laden) | 1.4 | `laden/lage.json` |
 | [tanken](#tanken) | 1.0 | `tanken/lage.json` |
+| [angebot](#angebot) | 1.0 | `angebot.json` |
 
 ## status
 
@@ -75,7 +76,7 @@ Version 1.6 · Schema: [schemas/latest.schema.json](../schemas/latest.schema.jso
 
 sources.json – Quellenkatalog. Von scripts/build-catalog.mjs aus den Verzeichnissen gebaut; je Quelle Kennung, Anbieter, API und Adresse.
 
-Version 1.0 · Schema: [schemas/sources.schema.json](../schemas/sources.schema.json)
+Version 1.1 · Schema: [schemas/sources.schema.json](../schemas/sources.schema.json)
 
 | Feld | Pflicht | Typ |
 | --- | --- | --- |
@@ -83,6 +84,7 @@ Version 1.0 · Schema: [schemas/sources.schema.json](../schemas/sources.schema.j
 | `generatedAt` | ja | string (Muster `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}`) |
 | `count` | ja | integer |
 | `directories` |  | object |
+| `probe` |  | object – seit 1.1 (1.01.2027): Suche nach Betreiber-Direktfeeds deutscher Städte (lib/pulse-probe.js) – Zeiger in der Kandidatenliste und Treffer |
 | `sources` | ja | array von object |
 
 ## history
@@ -465,7 +467,7 @@ Seit 1.8: Wo laut Prognose Fahrzeuge fehlen (lib/pulse-fehlbestand.js, Spot-Bewe
 
 auflagen/ – Datenauflagen-Check und Alarme. Jahresbuch der Feed-Verfügbarkeit je Quelle (auflagen/verfuegbarkeit-&lt;Jahr&gt;.json, S5.1) und Alarmprotokoll je Gemeinde (auflagen/alarme.json, S5.2; daraus die Atom-Feeds feeds/&lt;AGS&gt;.xml).
 
-Version 1.14 · Schema: [schemas/auflagen.schema.json](../schemas/auflagen.schema.json)
+Version 1.15 · Schema: [schemas/auflagen.schema.json](../schemas/auflagen.schema.json)
 
 ### auflagen · ledger
 
@@ -1177,3 +1179,17 @@ tanken/orte/&lt;Département&gt;.json
 | `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
 | `at` | ja | number – Zeitpunkt des Stands (ms) |
 | `o` | ja | array von array – \[Breite, Länge, Adresse, Ort, Autobahn 0/1, \[Preis je Sorte; 0 = führt sie nicht, −1 = leer\], Zeit der letzten Preismeldung in Minuten seit 1970\] |
+
+## angebot
+
+angebot.json – Anbieter neu, abgezogen, wieder da. Sammler, Phase angebot (lib/pulse-angebot.js): je Gemeinde und Anbieter, was je gesehen wurde, und die Wechsel der letzten 90 Tage. Neu erst an zwei Tagen ab 10 Fahrzeugen; abgezogen nach drei vollen Tagen bei laufendem Feed; bei gestörtem Feed nach 21 Tagen „keine Daten mehr“.
+
+Version 1.0 · Schema: [schemas/angebot.schema.json](../schemas/angebot.schema.json)
+
+| Feld | Pflicht | Typ |
+| --- | --- | --- |
+| `schemaVersion` | ja | string (Muster `^1\.\d+$`) – Formatversion MAJOR.MINOR |
+| `since` | ja | string (Muster `^\d{4}-\d{2}-\d{2}$`) – erster Tag der Beobachtung (Ausgangsstand ohne Meldungen) |
+| `at` | ja | number – Zeitpunkt des Stands (ms) |
+| `pairs` | ja | object – Schlüssel „AGS\|Anbieter“: Zustand für den Vergleich |
+| `items` | ja | array von object – Wechsel, neueste zuerst |

@@ -24,6 +24,7 @@ const FILES = {
   welt: ['welt/index.json'],
   land: ['laender/<Land>/land.json', 'laender/<Land>/schluessel.json'],
   laden: ['laden/lage.json'], tanken: ['tanken/lage.json'],
+  angebot: ['angebot.json'],
 };
 
 // Fließtext aus den Schemas: <Tag>, [i] außerhalb von `Code` maskieren (sonst HTML bzw. Verweis in Markdown)

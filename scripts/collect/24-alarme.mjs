@@ -12,6 +12,7 @@ import { feedTrendAlarms } from '../../lib/pulse-weekly.js';
 import { fpwAlarms } from '../../lib/pulse-oepnv-fpw.js';
 import { upcomingSupply, recordTargets } from './event-supply.mjs';
 import { licenceRun } from './lizenz-waechter.mjs';
+import { alarmItems as angebotItems } from '../../lib/pulse-angebot.js';
 // HTTP-Kopfzeilen nur Latin-1: „–“ in Titeln (Heim – Gast) ließ fetch scheitern, der Push fiel still aus (8.12.2026)
 const latin1 = (/** @type {string} */ t) => String(t).replace(/[–—]/g, '-').replace(/[„“”]/g, '"').replace(/[‚‘’]/g, "'").replace(/[^\x20-\xff]/g, '');
 import * as CX from '../../lib/pulse-context.js';
@@ -65,7 +66,9 @@ export async function run(ctx) {
     const fpw = fpwAlarms(ctx.fpwAll || null, { now, today: dayOf(now), seen: new Set((prev?.items || []).filter((/** @type {any} */ x) => !(fpwFix && x.kind === 'fahrplan')).map((/** @type {any} */ x) => x.id)), name, veh });
     // Lizenz-Wächter (12.12.2026, T-1): geänderte Lizenzangaben, stabil über 3 Läufe
     const lz = await licenceRun(ctx, { name }).catch((e) => { log(`Lizenz-Wächter: ${e.message}`); return { items: [], pushes: [] }; });
-    const fresh = [...fresh0, ...(results || []), ...trend, ...fpw, ...lz.items];
+    // Anbieter neu, abgezogen, wieder da (1.01.2027, Phase angebot)
+    const ang = angebotItems(ctx.angebot || [], now);
+    const fresh = [...fresh0, ...(results || []), ...trend, ...fpw, ...lz.items, ...ang];
     AL.carryPriceSeen(prev?.state || null, cur, now);
     const doc = SV.withSchema('auflagen', AL.updateLog(prev, fresh, { now, state: cur }));
     if (einFix) { const n0 = doc.items.length; doc.items = doc.items.filter((/** @type {any} */ x) => !(x.kind === 'einschr' && x.at < now)); log(`Alarme: ${n0 - doc.items.length} Einträge „ÖPNV eingeschränkt“ des ersten Laufs entfernt, neu bewertet`); }

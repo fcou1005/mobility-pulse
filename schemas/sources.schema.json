@@ -3,7 +3,7 @@
  "$id": "https://github.com/fcou1005/mobility-pulse/schemas/sources.schema.json",
  "title": "sources.json – Quellenkatalog",
  "description": "Von scripts/build-catalog.mjs aus den Verzeichnissen gebaut; je Quelle Kennung, Anbieter, API und Adresse.",
- "x-version": "1.0",
+ "x-version": "1.1",
  "type": "object",
  "required": [
   "schemaVersion",
@@ -26,6 +26,32 @@
   },
   "directories": {
    "type": "object"
+  },
+  "probe": {
+   "type": "object",
+   "description": "seit 1.1 (1.01.2027): Suche nach Betreiber-Direktfeeds deutscher Städte (lib/pulse-probe.js) – Zeiger in der Kandidatenliste und Treffer",
+   "properties": {
+    "cursor": {
+     "type": "integer"
+    },
+    "hits": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "k": {
+        "type": "string"
+       },
+       "c": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
   },
   "sources": {
    "type": "array",

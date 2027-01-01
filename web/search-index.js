@@ -16,7 +16,7 @@ export const SECTIONS = Object.freeze(/** @type {Record<string, string[]>} */ ({
   'prognose-basis': ['fv.checksTitle', 'fv.inTitle', 'fv.provTitle', 'fv.modelTitle', 'fv.cTitle', 'fv.envTitle', 'fv.evTitle', 'fv.pmTitle', 'fv.pmCalc', 'fv.opsTitle', 'fv.dlTitle', 'fv.assumeTitle', 'fv.paramTitle', 'fv.notTitle', 'fv.rawTitle'],
   spots: ['spots.title', 'spots.ovTitle'],
   signals: ['html.fleetStability'],
-  coverage: ['html.operatorsByPlace', 'html.knownDataGaps'],
+  coverage: ['cov.angTitle', 'html.operatorsByPlace', 'html.knownDataGaps'],
   vergleich: ['cmp.title', 'cmp.mapTitle', 'cmp.mxTitle', 'cmp.stTitle'],
   bericht: ['rep.municipalReport2', 'rep.metrics', 'rep.perOperatorAndVehicleType', 'rep.contextPublicReferenceValues', 'rep.places', 'rep.placesStartAndDestination', 'rep.strongestPlaces', 'rep.weakestPlaces',
     'fc.title', 'fc.tableTitle', 'fc.topMunis', 'fc.topHigh', 'fc.topLow', 'rep.regulationProfile', 'rep.fleetCapMonitor', 'rep.zwTitle', 'rep.violationsInLast30Days',

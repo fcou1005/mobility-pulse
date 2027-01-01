@@ -17,7 +17,7 @@ import { renderTerms } from './app-terms.js';
 import { TYPE_FILTER, populateOperators, populateScope, renderFilterSum, scheduleToc } from './app.js';
 
 // ---------- Ansichtsmodule bei Bedarf laden (S3.4): Modul und sein Wörterbuchbereich zusammen; M[k] = geladenes Modul ----------
-export const LAZY = { ops: [() => import('./ops.js'), 'ops'], us: [() => import('./usage-view.js'), 'core'], ca: [() => import('./calib-view.js'), 'core'], rp: [() => import('./report.js'), 'report'], fl: [() => import('./flows.js'), 'flows'], cov: [() => import('./coverage.js'), 'coverage'],
+export const LAZY = { ops: [() => import('./ops.js'), 'ops'], us: [() => import('./usage-view.js'), 'core'], ca: [() => import('./calib-view.js'), 'core'], rp: [() => import('./report.js'), 'report'], fl: [() => import('./flows.js'), 'flows'], cov: [() => import('./coverage.js'), 'coverage'], ag: [() => import('./angebot-view.js'), 'coverage'],
   cmp: [() => import('./compare.js'), 'compare'], sp: [() => import('./spots.js'), 'spots'], fv: [() => import('./forecast.js'), 'forecast'], st: [() => import('./status.js'), 'status'],
   sd: [() => import('./stadt.js'), 'stadt'], zw: [() => import('./zonen.js'), 'zonen'], mk: [() => import('./markt.js'), 'markt'], uf: [() => import('./umfeld.js'), 'umfeld'], pt: [() => import('./oepnv.js'), 'oepnv'], lz: [() => import('./lizenz.js'), 'lizenz'], wl: [() => import('./welt.js'), 'welt'], ld: [() => import('./laden.js'), 'laden'] }; // S5: Stadt-Startseite, Datenauflagen, Ausschreibungen; S6.1 Zonen-Werkbank
 export const M = {}, MP = {};
@@ -104,7 +104,7 @@ export function setView(name) {
 // ---------- Ansichten zeichnen: nur die sichtbare ----------
 // Hook für weitere Module (z. B. web/report.js): VIEW_RENDER[name] = [fn, …] ergänzen; renderAll() markiert alle Ansichten als veraltet
 // und zeichnet die aktive, setView() zeichnet eine veraltete Ansicht beim Öffnen.
-export const VIEW_RENDER = { live: [() => renderLive()], lab: [() => renderLab(), () => SRCM().then(m => m.renderPricing()), () => SRCM().then(m => m.renderShareChart())], usage: [() => renderUsage()], ops: [() => renderOps()], signals: [() => renderSignals()], coverage: [() => SRCM().then(m => m.renderCoverage())], sources: [() => SRCM().then(m => m.renderSources())], status: [() => mod('st').then(m => m.renderStatus($('#st-panel'), { state, CFG, esc, fmt, getJson: getJsonShared }))] };
+export const VIEW_RENDER = { live: [() => renderLive()], lab: [() => renderLab(), () => SRCM().then(m => m.renderPricing()), () => SRCM().then(m => m.renderShareChart())], usage: [() => renderUsage()], ops: [() => renderOps()], signals: [() => renderSignals()], coverage: [() => SRCM().then(m => m.renderCoverage()), () => rp('ag', 'renderAngebot', 'ang-panel')()], sources: [() => SRCM().then(m => m.renderSources())], status: [() => mod('st').then(m => m.renderStatus($('#st-panel'), { state, CFG, esc, fmt, getJson: getJsonShared }))] };
 export const dirty = new Set(VIEWS);
  export let dataReady = false;
 // Ein fehlerhaftes Panel darf die übrigen nicht mitreißen
