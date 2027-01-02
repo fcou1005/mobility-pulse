@@ -512,7 +512,7 @@ function reportHtml(ctx, rep, meta, ref) {
     <section class="rp-sec"><h3>${t('rep.dailyValues')}</h3><div class="sub">${t('rep.fleetPerDayObservationAnd')}</div>${dailyTable(ctx, rep, k, meta.calib?.limits, meta.cal)}</section>
     ${q.source === 'archiv' ? '' : cellsSection(ctx, rep, meta.s)}
     ${referenceRows(ctx, ref, rep, meta.cal)}
-    <footer class="rp-sec small muted"><h3>${t('rep.method')}</h3><p style="margin:0 0 var(--s1)">${t('rep.basisIsOperatorsOpenLive')}</p><p style="margin:0">${t('rep.tripsPerDayAreMeasuredTrips', { calMethod, v1: esc(ctx.CFG.REPO || '') })}</p></footer></div>
+    <footer class="rp-sec small muted"><h3>${t('rep.method')}</h3><p style="margin:0 0 var(--s1)">${t('rep.basisIsOperatorsOpenLive')}</p><p style="margin:0">${t('rep.tripsPerDayAreMeasuredTrips', { calMethod, v1: ctx.CFG.REPO ? `<a href="${esc(ctx.CFG.REPO)}" target="_blank" rel="noopener">${esc(ctx.CFG.REPO.replace(/^https?:\/\//, ''))}</a>` : '' })}</p></footer></div>
   </article>`;
 }
 function reportControls(ctx, s, days, archDays = []) {

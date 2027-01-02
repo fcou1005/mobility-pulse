@@ -83,7 +83,7 @@ async function answerProblems(page, v, mobile) {
 }
 /** Diagramme aller Ansichten (2.1.2027): keine in eine Form verschachtelten Formen (nicht geschlossenes Tag – im Sammler-Verlauf war nur ein
  * Punkt von 464 zu sehen) und keine Beschriftung, die links oder rechts aus dem SVG ragt @param {import('playwright').Page} page @param {string} v */
-async function chartProblems(page, v) {
+async function viewProblems(page, v) {
   return page.evaluate((x) => {
     const view = document.getElementById(`view-${x}`), out = [];
     const nested = view.querySelectorAll('svg :is(circle, rect, line, path, polyline) > :not(title, desc, animate, animateTransform)');
@@ -94,6 +94,14 @@ async function chartProblems(page, v) {
       const cut = [...svg.querySelectorAll('text')].filter(t => { const b = t.getBoundingClientRect(); return b.width && (b.left < r.left - 2 || b.right > r.right + 2); });
       if (cut.length) out.push(`${cut.length} Beschriftungen abgeschnitten („${(cut[0].textContent || '').slice(0, 40)}“)`);
     }
+    // 2.1.2027: lange Web-Adressen gehören hinter einen kurzen Linktext, nicht als Text in Tabelle oder Fließtext
+    const walk = document.createTreeWalker(view, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const m = /https?:\/\/\S{30,}/.exec(n.textContent || ''), el = n.parentElement;
+      if (m && el && !el.closest('pre, code, textarea, input, option, [hidden]') && el.getClientRects().length) { out.push(`rohe Web-Adresse im Text („${m[0].slice(0, 60)}…“ in #${el.closest('[id]')?.id} ${el.tagName.toLowerCase()})`); break; }
+    }
+    const doubled = [...view.querySelectorAll('a[href]')].find(a => /^https?:\/\/[^?#]*https?:\/\//.test(a.getAttribute('href') || ''));
+    if (doubled) out.push(`kaputter Link, Adresse doppelt („${doubled.getAttribute('href').slice(0, 60)}…“)`);
     return out;
   }, v);
 }
@@ -135,7 +143,7 @@ async function pass(run, { scope, viewport, checks, tag, lang = null, query = ''
     // S4.8: jeder Leerzustand nennt eine Handlung (Knopf, Link, Auswahl) oder eine Zeitangabe
     if (!lang) for (const p of await page.evaluate((x) => [...document.querySelectorAll(`#view-${x} div.empty, #view-${x} p.empty, #view-${x} td.empty[colspan]`)].filter(e => /** @type {HTMLElement} */ (e).offsetParent !== null && !e.querySelector('a, button, select')
       && !/\d+ ?(Min|Minuten|Stunden?|Std|Tagen?|h)\b|nächste[nmr]? (Lauf|Läufen)|morgen|ab \d|um \d\d:\d\d|seit |mit (dem|den) (nächsten|kommenden)/i.test(e.textContent || '')).map(e => (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90)), v)) res.push(`Leerzustand ohne Handlung/Zeit: „${p}“`);
-    for (const p of await chartProblems(page, v)) res.push(`Diagramm: ${p}`);
+    for (const p of await viewProblems(page, v)) res.push(`Darstellung: ${p}`);
     if (ANSWER_VIEWS.includes(v) && !lang) for (const p of await answerProblems(page, v, viewport.width < 500)) res.push(`Antwort: ${p}`);
     if (run === 0) { if (res.length) fail(`${tag} ${v}: ${res.join('; ')}`); else console.log(`✓ ${tag} ${v.padEnd(15)} ${String(txt.length).padStart(6)} Zeichen${checks ? `, ${CHECKS[v].length} Prüfungen` : ''}`); }
     else if (res.length) fail(`${tag} ${v} (Lauf ${run + 1}): ${res.join('; ')}`);

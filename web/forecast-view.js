@@ -224,7 +224,7 @@ function renderBasisPart(el, ctx, s, S0, L, G) {
   const wg = L.weather?.gate || {}, evKeys = Object.keys(G?.evals || {}).sort();
   const files = ['latest', 'log', 'series'].map(f => `<a class="chip" href="${esc(`${ctx.CFG.DATA}${famFile(FAM, f)}`)}" target="_blank" rel="noopener">${esc(famFile(FAM, f))}</a>`).join('')
     + (L?.env?.sources?.days ? `<a class="chip" href="${esc(`${ctx.CFG.DATA}incidents/${FC.dayOfLocal(Date.now())}.json`)}" target="_blank" rel="noopener">incidents/${esc(FC.dayOfLocal(Date.now()))}.json</a>` : '')
-    + (ctx.CFG?.REPO ? `<a class="chip" href="${esc(`https://github.com/${ctx.CFG.REPO}/blob/main/data/ereignisse.json`)}" target="_blank" rel="noopener">data/ereignisse.json</a>` : '');
+    + (ctx.CFG?.REPO ? `<a class="chip" href="${esc(`${ctx.CFG.REPO}/blob/main/data/ereignisse.json`)}" target="_blank" rel="noopener">data/ereignisse.json</a>` : '');
   // Panel 1: Kontrollen
   const p1 = `<div class="panel">${head(t('fv.checksTitle'), t('fv.checksSub'))}${checks}</div>`;
   // Panel 2: Eingangsdaten und Herkunft der Pläne
@@ -311,7 +311,7 @@ export const pmRate = (M, ty, T, level, h) => Math.exp(level + M.hour[h] + M.day
 async function fillPortable(box, ctx, sel) {
   if (!box) return;
   const M = await fj(ctx, famFile(FAM, 'model')); if (!box.isConnected) return;
-  const esc = ctx.esc, repo = ctx.CFG?.REPO || 'fcou1005/mobility-pulse';
+  const esc = ctx.esc, repo = ctx.CFG?.REPO || 'https://github.com/fcou1005/mobility-pulse';
   if (M?.kind !== 'mobility-pulse/portable-model') { box.innerHTML = `<p class="fv-sub">${t('fv.pmNone')}</p>`; return; }
   const types = Object.entries(M.types).filter(([, x]) => x.vehicleHours >= 10000).map(([k]) => k), tl = tMap('type', VEHICLE_TYPE_LABEL);
   const opSel = ctx.state.operator && ctx.state.operator !== 'all' ? ctx.state.operator : null, tySel = ctx.state.type && types.includes(ctx.state.type) ? ctx.state.type : types[0];
@@ -320,7 +320,7 @@ async function fillPortable(box, ctx, sel) {
   const st = { ty: tySel, fleet: 100, day: days[0], q: 'p50' };
   box.innerHTML = `<p class="fv-lead" style="margin-top:var(--s2)">${t('fv.pmLead', { at: esc(timeTxt(M.trainedAt)), n: M.trainDays ?? '–', types: types.map(x => esc(tl[x] || x)).join(', '), ops: Object.keys(M.operators || {}).length, cities: Object.keys(M.city || {}).length })}</p>`
     + `<div class="fv-links" style="margin:var(--s2) 0 var(--s3)"><button type="button" class="chip" data-pm="json">${t('fv.pmJson')}</button><button type="button" class="chip" data-pm="csv">${t('fv.pmCsv')}</button>`
-    + `<a class="chip" href="https://raw.githubusercontent.com/${esc(repo)}/main/tools/prognose-modell.mjs" target="_blank" rel="noopener">${t('fv.pmScript')}</a><a class="chip" href="https://github.com/${esc(repo)}/blob/main/tools/MODELL.md" target="_blank" rel="noopener">${t('fv.pmGuide')}</a></div>`
+    + `<a class="chip" href="${esc(repo.replace('github.com', 'raw.githubusercontent.com'))}/main/tools/prognose-modell.mjs" target="_blank" rel="noopener">${t('fv.pmScript')}</a><a class="chip" href="${esc(repo)}/blob/main/tools/MODELL.md" target="_blank" rel="noopener">${t('fv.pmGuide')}</a></div>`
     + `<h3 class="rp-h3" style="margin:var(--s3) 0 var(--s2);font-size:.875rem">${t('fv.pmCalc')}</h3><div class="fv-ctl">`
     + `<label>${t('fv.pmType')} <select data-pmi="ty">${types.map(x => `<option value="${esc(x)}"${x === tySel ? ' selected' : ''}>${esc(tl[x] || x)}</option>`).join('')}</select></label>`
     + `<label>${t('fv.pmFleet')} <input data-pmi="fleet" type="number" min="1" max="100000" step="1" value="${st.fleet}" style="width:7em"></label>`
