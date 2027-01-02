@@ -124,9 +124,9 @@ async function renderVerlauf(el, ctx, s, tok, S0, L, G) {
   const answer = noSeries ? putAnswer(el, { id: 'prognose', sentence: `<b>${esc(noTitle)}</b> ${esc(noHint)}${nearHtml}`, kpis: [], note: specialHtml(bn.day, { land, calendar: ctx.state.calendar || null, esc }) }) : putAnswer(el, { id: 'prognose', note,
     sentence: `${t('ans.fc', { n: `<strong>${n0(expectDay)}</strong>`, scope: `<b>${esc(scopeLabel(ctx, sel, true))}</b>` })} <span class="fv-verdict-in ${g.lvl}"><i aria-hidden="true">${gIco}</i> ${esc(verdictMain(g))}</span> <a href="#fv-grade" class="fv-gdet">${t('fv.gDetails')}</a>`,
     kpis: [
-      { label: t('fv.kSoFar'), value: n0(doneIst), n: Math.round(doneIst), cmp: stT ? t('ans.kPlanSame', { plan: n0(stT.plan), d: sg(stT.bias, 1) }) : t('fv.kNoPlan') },
+      { label: t('fv.kSoFar'), value: n0(doneIst), n: Math.round(doneIst), cmp: stT ? t('ans.kPlanSame', { plan: n0(stT.plan), d: sg(stT.plan > 0 ? doneIst / stT.plan - 1 : null, 1) }) : t('fv.kNoPlan') },
       { label: t('fv.kErr'), value: stT ? pc(stT.wape) : '–', cmp: stT ? (stT.naive != null ? t('ans.kNaive', { naive: pc(stT.naive) }) : t('fv.kErrSub1', { n: stT.n })) : t('fv.kNoPlan') },
-      { label: t('fv.kDay'), value: n0(expectDay), n: Math.round(expectDay), cmp: planDay != null ? t('ans.kPlanDay', { plan: n0(planDay), d: sg(expectDay > 0 ? planDay / expectDay - 1 : null, 1) }) : t('fv.kNoPlan') }, // wie „Plan derselben Stunden“: Plan gegen den Wert der Kachel
+      { label: t('fv.kDay'), value: n0(expectDay), n: Math.round(expectDay), cmp: planDay != null ? t('ans.kPlanDay', { plan: n0(planDay), d: sg(planDay > 0 ? expectDay / planDay - 1 : null, 1) }) : t('fv.kNoPlan') }, // wie „Plan derselben Stunden“: Wert der Kachel gegen den Plan (2.1.2027: vorher umgekehrt, „+40 %“ las sich als „über Plan“)
     ],
     how: `${esc(t('ans.fcHow'))} ${esc(verdictMore(g))}`, asOf: S0.generatedAt ? dateFmt({ dateStyle: 'short', timeStyle: 'short', timeZone: TZ }).format(new Date(S0.generatedAt)) : '' });
   const tiles = noSeries ? '' : '<div class="tiles">'
