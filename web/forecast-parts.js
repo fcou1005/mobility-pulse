@@ -435,14 +435,14 @@ function drawGaps(mapEl, ctx, rows, single, go) {
 export function topBar(ctx, sel, extra = '') {
   const { esc } = ctx, S1 = ctx.state, ty = tMap('type', VEHICLE_TYPE_LABEL);
   const a = !!sel.ags && sel.ags !== 'DE', o = S1.operator !== 'all', y = S1.type !== 'all', ign = !!sel.ignored;
-  const pill = (kind, label, val, on, off) => `<span class="fv-pill${on ? '' : ' dim'}${off ? ' ign' : ''}"${off ? ` title="${esc(t('fv.nIgnored'))}"` : ''}>${label}: <b>${esc(val)}</b>${on ? `<button type="button" data-fv-clear="${kind}" aria-label="${esc(t('fv.clearFilter', { f: label }))}">×</button>` : ''}</span>`;
+  const pill = (kind, label, val, off) => `<span class="fv-pill${off ? ' ign' : ''}"${off ? ` title="${esc(t('fv.nIgnored'))}"` : ''}>${label}: <b>${esc(val)}</b><button type="button" data-fv-clear="${kind}" aria-label="${esc(t('fv.clearFilter', { f: label }))}">×</button></span>`;
   const fam = famNow(ctx), famTog = `<div class="fv-tog fv-fam" role="group" aria-label="${esc(t('fv.famAria'))}">${FC.FAMILIES.map(f => `<button type="button" data-fv-fam="${f}" aria-pressed="${f === fam}">${t(`fv.fam.${f}`)}</button>`).join('')}</div>`;
-  return `<div class="fv-top" role="group" aria-label="${esc(t('fv.topAria'))}">${famTog}<span class="lbl">${t('fv.filter')}</span>`
-    + pill('scope', t('fv.fArea'), a ? (ctx.muniName?.(sel.ags) || sel.ags) : t('fc.scopeDE'), a, false)
-    + pill('op', t('fv.fOp'), o ? S1.operator : t('fv.fAll'), o, ign && o)
-    + pill('type', t('fv.fType'), y ? (ty[S1.type] || S1.type) : t('fv.fAll'), y, ign && y)
-    + (a || o || y ? `<button type="button" class="chip" data-fv-clear="all">${t('fv.resetAll')}</button>` : '')
-    + `<span class="sp"></span>${extra}<span class="hint">${t('fv.filterHint')}</span></div>`;
+  // 2.1.2027: nur gesetzte Filter zeigen; „alle zurücksetzen“ erst, wenn es mehr als einen gibt
+  const pills = (a ? pill('scope', t('fv.fArea'), ctx.muniName?.(sel.ags) || sel.ags, false) : '')
+    + (o ? pill('op', t('fv.fOp'), S1.operator, ign) : '') + (y ? pill('type', t('fv.fType'), ty[S1.type] || S1.type, ign) : '');
+  return `<div class="fv-top" role="group" aria-label="${esc(t('fv.topAria'))}">${famTog}${pills ? `<span class="lbl">${t('fv.filter')}</span>${pills}` : ''}`
+    + (+a + +o + +y > 1 ? `<button type="button" class="chip" data-fv-clear="all">${t('fv.resetAll')}</button>` : '')
+    + `<span class="sp"></span>${extra}</div>`;
 }
 export function bindTop(el, ctx) {
   // Familie wechseln: passt die gewählte Fahrzeugart nicht, wird sie aufgehoben (das rendert alle Ansichten neu), sonst nur dieses Segment

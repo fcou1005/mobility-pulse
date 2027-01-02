@@ -97,7 +97,7 @@ details.fv-data{margin-top:var(--s3)}details.fv-data summary{cursor:pointer;font
 .fv-top .sp{flex:1 1 auto}.fv-top .hint{font-size:.75rem;color:var(--muted)}
 .fv-pill{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 4px 0 11px;border:1px solid var(--line-2);border-radius:999px;font-size:.75rem;background:var(--panel);color:var(--fg-2)}
 .fv-pill b{font-weight:600;color:var(--fg)}
-.fv-pill.dim{padding-right:11px;border-style:dashed;color:var(--muted)}.fv-pill.dim b{font-weight:500;color:var(--fg-2)}
+
 .fv-pill.ign b{text-decoration:line-through}
 .fv-pill button{all:unset;cursor:pointer;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:var(--fg-2);font-size:.875rem;line-height:1}
 .fv-pill button:hover{background:var(--line)}.fv-pill button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}

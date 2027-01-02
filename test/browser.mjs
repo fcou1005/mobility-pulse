@@ -367,6 +367,15 @@ try {
     if (!raw.length && links.some(l => l === `bolt.eu ↗ ${LIC}`)) console.log('✓ Datenauflagen: lange Lizenzadresse als kurzer Link'); else fail(`Datenauflagen Lizenz: ${raw.join('; ')} · Links ${links.slice(0, 2).join(', ') || 'keine'}`);
     await close();
   }
+  // 2.1.2027: Die Prognose-Kopfzeile zeigt nur gesetzte Filter (die Auswahl selbst steht in der Filterleiste oben)
+  if (!ONLY || ONLY.includes('prognose')) {
+    const { page, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1440, height: 900 }, hash: 'prognose' });
+    await page.waitForSelector('#view-prognose .fv-top', { timeout: 30000 });
+    const bar = () => page.evaluate(() => { const x = document.querySelector('#view-prognose .fv-top'); return { dim: x?.querySelectorAll('.fv-pill.dim').length, pills: [...(x?.querySelectorAll('.fv-pill') || [])].map(p => p.textContent), all: !!x?.querySelector('[data-fv-clear="all"]'), hint: !!x?.querySelector('.hint') }; });
+    const b = await bar();
+    if (b.dim === 0 && b.pills.length === 1 && /Stuttgart/.test(b.pills[0] || '') && !b.all && !b.hint) console.log('✓ Prognose-Kopfzeile: nur gesetzte Filter'); else fail(`Prognose-Kopfzeile: ${JSON.stringify(b)}`);
+    await close();
+  }
   // F33: Zeitraffer der Bestandsdichte – Ebene wählen, Band wechselt beim Abspielen, GIF entsteht (GIF89a, mehrere Bilder)
   if (!ONLY || ONLY.includes('live')) {
     const { page, errs, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1280, height: 900 }, hash: 'live' });
