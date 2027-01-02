@@ -29,6 +29,15 @@ const names = { '08111000': 'Stuttgart', '08416041': 'Tübingen', '08888888': 'K
   const svg = K.indexSvg(nov, { type: 'scooter' }), city = K.citySvg(nov, s);
   assert(svg.startsWith('<svg') && svg.includes('Stuttgart') && svg.includes('November 2026') && !svg.includes('<script') && city.includes('Fahrten je Tag') && (city.match(/<rect /g) || []).length === 31, 'S7.1: Grafik des Monats und je Stadt (SVG, 30 Säulen)');
 }
+// ---------- Monatsanfang (2.1.2027): erst ab 7 vollen Messtagen gilt der laufende Monat als Vorgabe ----------
+{
+  const run = (n) => ({ rows: [{ days: 1 }, { days: n }] }), done = ['2026-12', '2026-11'];
+  assert(K.defaultMonth(done, run(1)) === '2026-12' && K.defaultMonth(done, run(6)) === '2026-12', 'Markt: am Monatsanfang ist der letzte ganze Monat vorgewählt');
+  assert(K.defaultMonth(done, run(7)) === 'laufend', 'Markt: ab 7 vollen Messtagen der laufende Monat');
+  assert(K.defaultMonth([], run(1)) === 'laufend' && K.defaultMonth(done, null) === '2026-12' && K.defaultMonth(done, { rows: [] }) === '2026-12', 'Markt: ohne ganzen Monat der laufende, ohne laufende Daten der letzte ganze');
+  const two = K.seriesSvg([3000], ['1.'], { title: 'x' }), bar = /<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/.exec(two);
+  assert(bar && +bar[2] <= 32, `Markt: ein einzelner Tag wird keine Fläche über die ganze Breite (Balken ${bar?.[2]} px)`);
+}
 // ---------- S7.5 ----------
 {
   assert(K.isoWeek('2026-11-14') === '2026-W46' && K.isoWeek('2027-01-01') === '2026-W53' && K.isoWeek('2026-01-01') === '2026-W01' && K.isoWeek('2026-12-28') === '2026-W53', 'S7.5: Kalenderwoche nach ISO 8601');

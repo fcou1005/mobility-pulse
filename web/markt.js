@@ -31,7 +31,8 @@ export async function renderMarkt(el, ctx) {
   el.innerHTML = `<div class="panel"><p class="muted">${t('mk.loading')}</p></div>`;
   const [list, wirk, scout, gList, oList, regen, opg] = await Promise.all(['index/index.json', 'markt/wirkung.json', 'markt/scout.json', 'grafik/index.json', 'offen/index.json', 'markt/regen.json', 'markt/anbieter.json'].map(f => (LAND !== 'DE' && /^(grafik|offen)\//.test(f) ? null : load(ctx, `${D}${f}`)))); // Grafik der Woche und offene Pakete nur in Deutschland
   const months = (list?.months || []).filter(m => m.complete).map(m => m.month);
-  const want = S.month && (S.month === 'laufend' || months.includes(S.month)) ? S.month : 'laufend';
+  const chosen = S.month && (S.month === 'laufend' || months.includes(S.month)) ? S.month : null;
+  const want = chosen || K.defaultMonth(months, months.length ? await load(ctx, `${D}index/laufend.json`) : null);
   let index = await load(ctx, `${D}index/${want}.json`); if (!index && want !== 'laufend') index = await load(ctx, `${D}index/laufend.json`);
   if ((!index || !index.rows?.length) && months.length) index = await load(ctx, `${D}index/${months[0]}.json`); // laufender Monat noch ohne vollen Tag: letzter abgeschlossener
   const types = index ? [...new Set(index.rows.map(r => r.type))].sort((a, b) => (index.de[b]?.tripsDay || 0) - (index.de[a]?.tripsDay || 0)) : [];
@@ -49,7 +50,7 @@ export async function renderMarkt(el, ctx) {
 
   const top = index ? index.rows.filter(r => r.type === type).slice(0, 30) : [];
   const pk = (oList?.packages || []).find(p => p.month === index?.month);
-  el.innerHTML = `<div class="panel"><div class="panel-head"><div><h2>${t('mk.indexTitle', { month: mTxt })}</h2><div class="sub">${t('mk.indexSub')}</div></div>
+  el.innerHTML = `<div class="panel"><div class="panel-head"><div><h2>${t('mk.indexTitle', { month: mTxt })}</h2><div class="sub">${!chosen && want !== 'laufend' ? `${t('mk.shortMonth', { n: K.MONTH_MIN_DAYS })} ` : ''}${t('mk.indexSub')}</div></div>
       <div class="inline-form mk-noprint"><label>${t('mk.month')}<select id="mk-month"><option value="laufend"${want === 'laufend' ? ' selected' : ''}>${t('mk.current')}</option>${months.map(m => `<option value="${m}"${m === want ? ' selected' : ''}>${K.monthText(m)}</option>`).join('')}</select></label>
       <label>${t('mk.type')}<select id="mk-type">${types.map(ty => `<option value="${ty}"${ty === type ? ' selected' : ''}>${ctx.esc(TY[ty] || ty)}</option>`).join('')}</select></label>
       <button type="button" id="mk-svg"${index ? '' : ' disabled'}>${t('mk.svg')}</button><button type="button" id="mk-print">${t('mk.print')}</button><a href="https://github.com/fcou1005/mobility-pulse/blob/main/handbuch/kennzahlen.md#deutschland-index" target="_blank" rel="noopener">${t('mk.method')} ↗</a></div></div>

@@ -177,6 +177,7 @@ export default {
   "mk.indexTitle": "Germany index {month}",
   "mk.indexSub": "Cities with at least 10 vehicles, sorted by trips per day; chart per city and vehicle type to download.",
   "mk.month": "Month",
+  "mk.shortMonth": "The current month has fewer than {n} full measuring days yet, so the last full month is shown.",
   "mk.current": "current month",
   "mk.type": "Vehicle type",
   "mk.svg": "Chart (SVG)",

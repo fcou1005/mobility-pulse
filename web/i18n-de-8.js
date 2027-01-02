@@ -177,6 +177,7 @@ export default {
   "mk.indexTitle": "Deutschland-Index {month}",
   "mk.indexSub": "Städte ab 10 Fahrzeugen, sortiert nach Fahrten je Tag; Grafik je Stadt und Fahrzeugart zum Herunterladen.",
   "mk.month": "Monat",
+  "mk.shortMonth": "Der laufende Monat hat noch keine {n} vollen Messtage, deshalb steht hier der letzte ganze Monat.",
   "mk.current": "laufender Monat",
   "mk.type": "Fahrzeugart",
   "mk.svg": "Grafik (SVG)",
