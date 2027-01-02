@@ -19,12 +19,8 @@ function tile(l, v, s, cls = '') { return `<div class="tile ${cls}"><div class="
 function phaseBars(ctx, phases) {
   const rows = phases.slice().sort((a, b) => b[1] - a[1]).filter(([, ms]) => ms >= 100), max = Math.max(1, ...rows.map(([, ms]) => ms));
   if (!rows.length) return `<p class="muted small">${t('st.noPhases')}</p>`;
-  const W = 470, rowH = 22, lw = 150, H = rows.length * rowH + 6;
-  const bars = rows.map(([n, ms], i) => { const w = Math.max(2, (W - lw - 52) * ms / max), y = i * rowH + 4;
-    return `<text x="${lw - 8}" y="${y + 13}" text-anchor="end" font-size="12" fill="currentColor">${ctx.esc(phaseName(n))}</text>`
-      + `<rect x="${lw}" y="${y + 3}" width="${w.toFixed(1)}" height="14" rx="3" style="fill:var(--accent)"/>`
-      + `<text x="${(lw + w + 6).toFixed(1)}" y="${y + 13}" font-size="12" fill="currentColor" opacity=".8">${ctx.fmt(ms / 1000, ms < 10e3 ? 1 : 0)} s</text>`; }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;max-width:${W}px" role="img" aria-label="${ctx.esc(t('st.phasesAria', { n: rows.length }))}">${bars}</svg>`;
+  // HTML statt SVG (2.1.2027): lange Schrittnamen brechen um, statt links abgeschnitten zu werden, und bleiben am Handy lesbar
+  return `<ul class="hbars" aria-label="${ctx.esc(t('st.phasesAria', { n: rows.length }))}">${rows.map(([n, ms]) => `<li><span class="hb-l">${ctx.esc(phaseName(n))}</span><span class="hb-t"><span class="hb-b" style="width:calc((100% - 5em) * ${(ms / max).toFixed(3)})"></span><span class="hb-v">${ctx.fmt(ms / 1000, ms < 10e3 ? 1 : 0)} s</span></span></li>`).join('')}</ul>`;
 }
 
 /** Ausfallzeiten (8.12.2026): Minuten ohne Lauf je Ortstag aus den Laufbeginnen der letzten 7 Tage (Pausen über 30 Min., abzüglich 20-Min.-Takt), längste Pausen */
@@ -45,7 +41,7 @@ function runChart(ctx, runs) {
   if (runs.length < 2) return `<p class="muted small">${t('st.noRuns')}</p>`;
   const W = 480, H = 200, pl = 34, pr = 8, pt = 10, pb = 22, x0 = runs[0][0], x1 = runs.at(-1)[0];
   const yMax = Math.max(BUDGET.failS * 1.05, ...runs.map(r => r[1] / 1000)), X = (t0) => pl + (W - pl - pr) * (t0 - x0) / Math.max(1, x1 - x0), Y = (s) => H - pb - (H - pt - pb) * s / yMax;
-  const dots = runs.map(r => { const s = r[1] / 1000, l = levelOf(r[1]); return `<circle cx="${X(r[0]).toFixed(1)}" cy="${Y(s).toFixed(1)}" r="2.2" style="fill:var(--${l === 'ok' ? 'accent' : lvlCls[l]})">/>`; }).join('');
+  const dots = runs.map(r => { const s = r[1] / 1000, l = levelOf(r[1]); return `<circle cx="${X(r[0]).toFixed(1)}" cy="${Y(s).toFixed(1)}" r="2.2" style="fill:var(--${l === 'ok' ? 'accent' : lvlCls[l]})"/>`; }).join('');
   const line = (s, cls, label) => `<line x1="${pl}" x2="${W - pr}" y1="${Y(s).toFixed(1)}" y2="${Y(s).toFixed(1)}" style="stroke:var(--${cls})" stroke-dasharray="4 4" stroke-width="1"/><text x="${W - pr}" y="${(Y(s) - 4).toFixed(1)}" text-anchor="end" font-size="11" fill="currentColor" opacity=".75">${label}</text>`;
   const ticks = [0, 200, 400, 600].filter(v => v <= yMax).map(v => `<text x="${pl - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${v}</text>`).join('');
   const days = []; for (let d = new Date(x0); d.getTime() <= x1; d.setUTCDate(d.getUTCDate() + 1)) days.push(d.getTime());

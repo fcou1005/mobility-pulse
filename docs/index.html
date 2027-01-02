@@ -206,6 +206,12 @@ section.view{display:none;flex-direction:column;gap:var(--s4)}section.view.activ
 .tile.warn .v{color:var(--warn)}.tile.bad .v{color:var(--bad)}.tile.ok .v{color:var(--ok)}
 .panel .tiles .tile{background:var(--panel-2)}
 .tiles.prelim .tile .v{font-size:1.25rem}
+.hbars{list-style:none;margin:0;padding:0;font-size:.75rem}
+.hbars li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px;align-items:center;padding:2px 0}
+.hb-l{text-align:right;overflow-wrap:anywhere;line-height:1.25}
+.hb-t{display:flex;align-items:center;gap:6px}
+.hb-b{height:14px;min-width:2px;border-radius:3px;background:var(--accent)}
+.hb-v{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 .excl{margin:var(--s2) 0 var(--s3);font-size:.75rem;color:var(--fg-2)}.excl:empty{display:none}
 
 /* Karte */
@@ -954,6 +960,6 @@ label:has(>input:is([type=checkbox],[type=radio]):first-child):not(.chk)>input{f
 <button type="button" class="to-top" id="to-top" hidden data-i18n-aria-label="ux.toTop" data-i18n-title="ux.toTop" aria-label="Nach oben" title="Nach oben"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <script src="vendor/leaflet/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="></script>
-<script type="module" src="app.js?v=myd2r3nn"></script>
+<script type="module" src="app.js?v=myeijxky"></script>
 </body>
 </html>

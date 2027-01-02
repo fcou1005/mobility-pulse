@@ -81,6 +81,22 @@ async function answerProblems(page, v, mobile) {
     return out;
   }, [v, mobile]);
 }
+/** Diagramme aller Ansichten (2.1.2027): keine in eine Form verschachtelten Formen (nicht geschlossenes Tag – im Sammler-Verlauf war nur ein
+ * Punkt von 464 zu sehen) und keine Beschriftung, die links oder rechts aus dem SVG ragt @param {import('playwright').Page} page @param {string} v */
+async function chartProblems(page, v) {
+  return page.evaluate((x) => {
+    const view = document.getElementById(`view-${x}`), out = [];
+    const nested = view.querySelectorAll('svg :is(circle, rect, line, path, polyline) > :not(title, desc, animate, animateTransform)');
+    if (nested.length) out.push(`${nested.length} Formen stecken in einer anderen Form (Tag nicht geschlossen)`);
+    for (const svg of view.querySelectorAll('svg[viewBox]')) {
+      if (svg.closest('.leaflet-container')) continue;
+      const r = svg.getBoundingClientRect(); if (!r.width || !r.height || getComputedStyle(svg).overflow === 'visible') continue;
+      const cut = [...svg.querySelectorAll('text')].filter(t => { const b = t.getBoundingClientRect(); return b.width && (b.left < r.left - 2 || b.right > r.right + 2); });
+      if (cut.length) out.push(`${cut.length} Beschriftungen abgeschnitten („${(cut[0].textContent || '').slice(0, 40)}“)`);
+    }
+    return out;
+  }, v);
+}
 const BAD_TEXT = /nicht ladbar|konnte nicht geladen|Fehler beim Laden/i;
 
 const missing = new Set(); // Dateien, die die Seite anfragt und das Fixture nicht hat (Hinweis; optionale Dateien wie incidents/<heute> fehlen erlaubt)
@@ -119,6 +135,7 @@ async function pass(run, { scope, viewport, checks, tag, lang = null, query = ''
     // S4.8: jeder Leerzustand nennt eine Handlung (Knopf, Link, Auswahl) oder eine Zeitangabe
     if (!lang) for (const p of await page.evaluate((x) => [...document.querySelectorAll(`#view-${x} div.empty, #view-${x} p.empty, #view-${x} td.empty[colspan]`)].filter(e => /** @type {HTMLElement} */ (e).offsetParent !== null && !e.querySelector('a, button, select')
       && !/\d+ ?(Min|Minuten|Stunden?|Std|Tagen?|h)\b|nächste[nmr]? (Lauf|Läufen)|morgen|ab \d|um \d\d:\d\d|seit |mit (dem|den) (nächsten|kommenden)/i.test(e.textContent || '')).map(e => (e.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90)), v)) res.push(`Leerzustand ohne Handlung/Zeit: „${p}“`);
+    for (const p of await chartProblems(page, v)) res.push(`Diagramm: ${p}`);
     if (ANSWER_VIEWS.includes(v) && !lang) for (const p of await answerProblems(page, v, viewport.width < 500)) res.push(`Antwort: ${p}`);
     if (run === 0) { if (res.length) fail(`${tag} ${v}: ${res.join('; ')}`); else console.log(`✓ ${tag} ${v.padEnd(15)} ${String(txt.length).padStart(6)} Zeichen${checks ? `, ${CHECKS[v].length} Prüfungen` : ''}`); }
     else if (res.length) fail(`${tag} ${v} (Lauf ${run + 1}): ${res.join('; ')}`);
