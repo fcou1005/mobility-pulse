@@ -75,8 +75,8 @@ export function renderHeader() {
   // Veralteter Stand: keine Abdeckungszahlen („0 von 290 nutzbar“ wäre nur das Alter in anderer Form), sondern eine klare Aussage; ab 6 Std. rot
   const lvl = h.staleRun ? (Date.now() - state.latest.at > 6 * 36e5 ? 'bad' : 'warn') : h.level, head = h.staleRun ? t('ux.dataStale') : h.label;
   const age = showAge ? `, ${t(isClient() ? 'app.dataOld' : 'app.collectorRunOld', { v0: ageText(Date.now() - state.latest.at) })}` : '';
-  const counts = !isClient() && !h.staleRun && h.counted ? `<span class="hc-l">, ${t('app.ofReachableSourcesCurrent', { usable: fmt(h.usable), fresh: fmt(h.fresh), counted: fmt(h.counted) })}</span><span class="hc-s"> · ${t('app.srcShort', { usable: fmt(h.usable), counted: fmt(h.counted) })}</span>` : ''; // X-2: am Handy kurz
-  el.innerHTML = `<span class="health ${lvl}"><i></i>${head}${counts}${age}</span>`;
+  const counts = !isClient() && !h.staleRun && h.counted ? `<span class="hc-l">, ${t(h.lagging ? 'app.ofReachableSourcesLagging' : 'app.ofReachableSourcesCurrent', { usable: fmt(h.usable), fresh: fmt(h.fresh), counted: fmt(h.counted) })}</span><span class="hc-s"> · ${t('app.srcShort', { usable: fmt(h.usable), counted: fmt(h.counted) })}</span>` : ''; // X-2: am Handy kurz
+  el.innerHTML = `<span class="health ${lvl}"><i></i><span>${head}${counts}${age}</span></span>`; // ein Flex-Kind: sonst stand vor dem Komma eine Lücke
   el.title = isClient() ? gl('fresh') : h.detail;
   renderAttribution(); renderFilterSum(); navDots(h);
 }
@@ -134,7 +134,9 @@ export function dataHealth({ ags } = {}) {
   if ((staleRun || portal) && level === 'ok') level = 'warn';
   const label = { ok: t('app.dataCoverageGood'), warn: t('app.dataCoverageLimited'), bad: t('app.dataCoverageWeak'), none: state.latest ? cl(t('app.noSourcesInArea'), t('app.noDataInArea')) : cl(t('app.noCollectorSnapshotYet'), t('app.noDataYet')) }[level];
   const detail = t('app.sourcesInAreaCurrentDataAge', { length: recs.length, v1: Object.entries(by).map(([k, v]) => `${v} ${STATUS[k] || k}`).join(', '), v2: state.live ? `, ${t('app.liveDuplicatesRemoved', { duplicates: state.live.dedupe.duplicates })}` : '' });
-  return { level, label, fresh, delayed, stale, usable, empty, counted: counted.length, staleRun, portal, detail: portal ? `${detail} ${t('app.portalGaps', { dir: portal.dir || '?', list: portal.list })}.` : detail };
+  // 2.1.2027: nutzbar heißt aktuell oder verzögert – sind die meisten verzögert, sagen Kopfzeile und Antwort das dazu
+  const lagging = usable > 0 && fresh * 2 < usable;
+  return { level, label, lagging, fresh, delayed, stale, usable, empty, counted: counted.length, staleRun, portal, detail: portal ? `${detail} ${t('app.portalGaps', { dir: portal.dir || '?', list: portal.list })}.` : detail };
 }
 // Namensnennung: Anbieter/Attribution und Lizenzen der Quellen im Gebiet (Vertrag 2), Verzeichnisse und BKG – kompakt für Karte und Fußzeile
 export const LIC_SHORT = (l) => { if (!l) return null; const s = String(l); const m = s.match(/creativecommons\.org\/licenses\/([a-z-]+)\/(\d\.\d)/i); if (m) return `CC ${m[1].toUpperCase()} ${m[2]}`; if (/publicdomain\/zero|CC0/i.test(s)) return 'CC0'; if (/dl-de\/by-2-0|DL-DE.?BY.?2/i.test(s)) return 'dl-de/by-2-0'; if (/odbl/i.test(s)) return 'ODbL'; if (/^https?:/.test(s)) { try { return new URL(s).hostname.replace(/^www\./, ''); } catch { return s; } } return s.length > 24 ? `${s.slice(0, 22)}…` : s; };
@@ -189,7 +191,7 @@ export function renderLede() {
   const sig = computeSignals().filter(s => (state.scope === 'DE' ? s.sev === 'bad' : s.sev !== 'info')).length;
   const place = state.scope === 'DE' ? t('app.germany') : muniName(state.scope);
   const filt = [state.operator !== 'all' ? state.operator : null, state.type !== 'all' ? TYPE[state.type] : null].filter(Boolean).join(', ');
-  const dataTxt = h.level === 'ok' ? t('app.dataCurrent') : h.staleRun ? t('app.old', { v0: cl(t('app.collectorSnapshot'), t('app.data2')), v1: ageText(Date.now() - state.latest.at) }) : h.level === 'warn' ? t('app.dataPartlyDelayed') : h.level === 'bad' ? t('app.dataIncomplete') : cl(t('app.noSources'), t('app.noData2'));
+  const dataTxt = h.level === 'ok' ? t(h.lagging ? 'app.dataSlightlyDelayed' : 'app.dataCurrent') : h.staleRun ? t('app.old', { v0: cl(t('app.collectorSnapshot'), t('app.data2')), v1: ageText(Date.now() - state.latest.at) }) : h.level === 'warn' ? t('app.dataPartlyDelayed') : h.level === 'bad' ? t('app.dataIncomplete') : cl(t('app.noSources'), t('app.noData2'));
   const portalTxt = h.portal && !h.staleRun && !isClient() ? `: ${t('app.portalGaps', { dir: esc(h.portal.dir || '?'), list: esc(h.portal.list) })}` : '';
   const sigTxt = state.scope === 'DE' ? t(sig === 0 ? 'app.anomalyCrit0' : sig === 1 ? 'app.anomalyCrit1' : 'app.anomaliesCrit', { n: fmt(sig) }) : `${fmt(sig)} ${sig === 1 ? t('app.anomaly') : t('app.anomalies')}`;
   // AH-1: „ohne Auffälligkeiten“ statt „dazu 0 Auffälligkeiten“

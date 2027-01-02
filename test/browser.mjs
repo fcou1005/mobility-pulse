@@ -341,6 +341,14 @@ try {
     if (ok) console.log('✓ Hinweis bei abweichender Formatversion (status.json 9.0)'); else fail('kein Hinweis bei abweichender Formatversion (status.json 9.0)');
     await close();
   }
+  // 2.1.2027: sind die nutzbaren Quellen überwiegend älter als 30 Min., sagen Kopfzeile und Antwort das – vorher „Datenlage gut … 0 davon aktuell“
+  if (!ONLY || ONLY.includes('live')) {
+    const { page, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1280, height: 900 }, patch: { 'latest.json': (d) => ({ ...d, sources: d.sources.map(r => (r.feedAgeMs == null ? r : { ...r, feedAgeMs: r.feedAgeMs + 35 * 60e3 })) }) } });
+    await page.waitForSelector('#view-live .answer .health', { state: 'attached', timeout: 30000 });
+    const head = await page.evaluate(() => document.getElementById('filter-count')?.textContent || ''), answer = await page.evaluate(() => document.querySelector('#view-live .answer .health')?.textContent || '');
+    if (/leicht verzögert/.test(head) && !/0 davon aktuell/.test(head) && /Daten leicht verzögert/.test(answer)) console.log('✓ Verzögerte Quellen: Kopfzeile und Antwort sagen es'); else fail(`Verzögerte Quellen: Kopfzeile „${head}“, Antwort „${answer}“`);
+    await close();
+  }
   // F33: Zeitraffer der Bestandsdichte – Ebene wählen, Band wechselt beim Abspielen, GIF entsteht (GIF89a, mehrere Bilder)
   if (!ONLY || ONLY.includes('live')) {
     const { page, errs, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1280, height: 900 }, hash: 'live' });
