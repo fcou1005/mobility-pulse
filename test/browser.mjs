@@ -357,6 +357,16 @@ try {
     if (/leicht verzögert/.test(head) && !/0 davon aktuell/.test(head) && /Daten leicht verzögert/.test(answer)) console.log('✓ Verzögerte Quellen: Kopfzeile und Antwort sagen es'); else fail(`Verzögerte Quellen: Kopfzeile „${head}“, Antwort „${answer}“`);
     await close();
   }
+  // 2.1.2027: Lizenz als lange Adresse (Bolt) steht in den Datenauflagen als kurzer Link
+  if (!ONLY || ONLY.includes('auflagen')) {
+    const LIC = 'https://bolt.eu/en/legal/security-gbfs-license/?category=micromobility';
+    const patch = { 'latest.json': (j) => { for (const s of j.sources || []) s.license = LIC; return j; } };
+    const { page, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1440, height: 900 }, hash: 'auflagen', patch });
+    await page.waitForSelector('#auflagen-panel td', { timeout: 30000 });
+    const raw = await viewProblems(page, 'auflagen'), links = await page.evaluate(() => [...document.querySelectorAll('#auflagen-panel td a')].map(a => `${a.textContent} ${a.getAttribute('href')}`));
+    if (!raw.length && links.some(l => l === `bolt.eu ↗ ${LIC}`)) console.log('✓ Datenauflagen: lange Lizenzadresse als kurzer Link'); else fail(`Datenauflagen Lizenz: ${raw.join('; ')} · Links ${links.slice(0, 2).join(', ') || 'keine'}`);
+    await close();
+  }
   // F33: Zeitraffer der Bestandsdichte – Ebene wählen, Band wechselt beim Abspielen, GIF entsteht (GIF89a, mehrere Bilder)
   if (!ONLY || ONLY.includes('live')) {
     const { page, errs, close } = await openFixturePage(browser, { port: PORT, fx, scope: '08111000', viewport: { width: 1280, height: 900 }, hash: 'live' });

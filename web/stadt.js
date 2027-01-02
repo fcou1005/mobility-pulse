@@ -12,6 +12,7 @@ import { smallBars } from './bars-small.js';
 import { vehicleCoverage } from './pulse-lizenz.js';
 import { pickCity } from './pick-city.js';
 import { spark, availDays, sinceHtml } from './stadt-week.js';
+import { LIC_SHORT } from './app-lang.js';
 
 const TZ = ZONE, DAY = new Intl.DateTimeFormat('en-CA', { timeZone: TZ });
 const cache = new Map();
@@ -114,6 +115,8 @@ export async function renderStadt(el, ctx) {
 }
 
 // ---------- S5.1 Datenauflagen-Check: je Anbieter Feed, Datenalter, Verfügbarkeit im Kalenderjahr (Ampel gegen 96 %), Zonen, Preise, Lizenz, GBFS ----------
+// Lizenz als Adresse (z. B. Bolt) steht als kurzer Link, sonst wie geliefert
+const licCell = (ctx, l) => (/^https?:\/\//i.test(l || '') ? `<a href="${ctx.esc(l)}" target="_blank" rel="noopener">${ctx.esc(LIC_SHORT(l))} ↗</a>` : ctx.esc(l || '–'));
 export async function renderAuflagen(el, ctx) {
   if (!el) return; css();
   const ags = ctx.state.scope && ctx.state.scope !== 'DE' ? ctx.state.scope : null;
@@ -143,7 +146,7 @@ export async function renderAuflagen(el, ctx) {
   const body = rows.map(r => { const m = r.sources.map(id => AU.monthAvailability(ledger, id, month)).filter(Boolean).reduce((a, x) => ({ runs: a.runs + x.runs, ok: a.ok + x.ok }), { runs: 0, ok: 0 });
     return `<tr><td><b>${ctx.esc(r.op)}</b><div class="sub-line mono">${r.sources.map(ctx.esc).join(', ')}</div></td><td>${yes(r.feed)}</td><td class="n">${age(r.ageMs)}</td>
       <td class="n">${r.avail == null ? '–' : lvlChip(r.level, pct(ctx, r.avail, 1))}<div class="sub-line">${t('aufl.runs', { n: ctx.fmt(r.runs) })}</div></td><td class="n">${m.runs ? pct(ctx, m.ok / m.runs, 1) : '–'}${wk(r.op)}</td>
-      <td>${yes(r.zones)}</td><td>${yes(r.prices)}</td><td>${ctx.esc(r.license || '–')}</td><td>${ctx.esc(r.version ? `${(r.api || 'gbfs').toUpperCase()} ${r.version}` : (r.api || '–').toUpperCase())}</td></tr>`; }).join('');
+      <td>${yes(r.zones)}</td><td>${yes(r.prices)}</td><td>${licCell(ctx, r.license)}</td><td>${ctx.esc(r.version ? `${(r.api || 'gbfs').toUpperCase()} ${r.version}` : (r.api || '–').toUpperCase())}</td></tr>`; }).join('');
   el.innerHTML = `<div class="panel-head"><div><h2>${t('aufl.title', { name: ctx.esc(name) })}</h2><div class="sub">${t('aufl.sub', { year: ledger?.year ?? yearNow(), from: dayTxt(from) })}</div></div>
     <div class="sd-noprint"><button type="button" data-sd-print>${t('aufl.print', { month: dateFmt({ month: 'long', year: 'numeric', timeZone: TZ }).format(new Date()) })}</button></div></div>
     ${rows.length ? `<div class="tbl sd-auf" tabindex="0" role="region" aria-label="${t('aufl.title', { name: ctx.esc(name) })}"><table><thead><tr><th>${t('aufl.colOp')}</th><th>${t('aufl.colFeed')}</th><th class="n">${t('aufl.colAge')}</th><th class="n">${t('aufl.colYear', { year: ledger?.year ?? yearNow() })}</th><th class="n">${t('aufl.colMonth')}</th><th>${t('aufl.colZones')}</th><th>${t('aufl.colPrices')}</th><th>${t('aufl.colLicense')}</th><th>${t('aufl.colVersion')}</th></tr></thead><tbody>${body}</tbody></table></div>`
