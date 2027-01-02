@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92860546-woche.xml</id>
+  <title>Mobility Pulse – Land van Cuijk: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92860546-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92860546#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92860546:2026-W52</id>
+    <title>Wochenbericht Land van Cuijk, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92860546#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 422; je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 1,4).
+Alarme: 2 (Quelle 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 91,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 568 (31,8 %), 238 (30,1 %), 231 (23,6 %); Verspätung entsteht vor allem zwischen Grave, Busstation und Grave, Stoofweg (351, +0,7 min je Fahrt) und zwischen Boxmeer, Graafseweg und Boxmeer, Station (232, +3,1 min je Fahrt). Echtzeit gab es nur für 39,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,2 % von 3.299 gezählten Umstiegen geplatzt; am häufigsten an Velp, Binckhof (25,7 %), Grave, Generaal de Bonsweg (21,3 %), Boxmeer, Hoogendijk (20,1 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92860546:2026-W51</id>
+    <title>Wochenbericht Land van Cuijk, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92860546#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 178; je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 0,3).
+Alarme: 1 (Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 84,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 231 (35,6 %), 568 (30,9 %), 238 (30,1 %); Verspätung entsteht vor allem zwischen Grave, Busstation und Grave, Stoofweg (351, +0,9 min je Fahrt) und zwischen Boxmeer, Graafseweg und Boxmeer, Station (232, +2,9 min je Fahrt). Echtzeit gab es nur für 35,0 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 20 % weniger Fahrten.
+Anschlüsse: 15,0 % von 2.819 gezählten Umstiegen geplatzt; am häufigsten an Velp, Binckhof (26,3 %), Grave, Generaal de Bonsweg (21,6 %), Mill, Fitland (18,1 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92860546:2026-W50</id>
+    <title>Wochenbericht Land van Cuijk, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92860546#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 124; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 2,1).
+Alarme: 1 (Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 84,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 238 (30,1 %), 568 (29,9 %), 82 (25,2 %); Verspätung entsteht vor allem zwischen Grave, Tijmlaan und Grave, Stoofweg (568, +0,7 min je Fahrt) und zwischen Sint Anthonis, Breestraat und Sint Anthonis, Kol. Silvertoplaan (23, +1,0 min je Fahrt). Echtzeit gab es nur für 23,8 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 680 statt 600 Fahrten; neu: 351, 352, 151, 232; entfallen: 91, 96, 238, 255.</summary>
+  </entry>
+</feed>

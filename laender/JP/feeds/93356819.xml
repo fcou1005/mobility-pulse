@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93356819.xml</id>
+  <title>Mobility Pulse – Okazaki</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-09T11:06:19Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93356819.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93356819#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93356819:HELLO%20CYCLING:1796814379306</id>
+    <title>HELLO CYCLING: Flotte gewachsen in Okazaki</title>
+    <updated>2026-12-09T11:06:19Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93356819#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">75 statt 0 Fahrzeuge im Feed seit dem vorigen Lauf (+75).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:93356819:HELLO%20CYCLING:1796813100410</id>
+    <title>HELLO CYCLING: Flotte geschrumpft in Okazaki</title>
+    <updated>2026-12-09T10:45:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93356819#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">0 statt 70 Fahrzeuge im Feed seit dem vorigen Lauf (−70).</summary>
+  </entry>
+</feed>

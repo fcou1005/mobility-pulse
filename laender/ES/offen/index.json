@@ -1,0 +1,1 @@
+{"schemaVersion":"1.3","packages":[{"month":"2026-12","at":1798759288378,"files":["tage.csv","monat.csv","datapackage.json","README.md"],"rows":{"tage":4326,"monat":81}},{"month":"2026-11","at":1798455938039,"files":["tage.csv","monat.csv","datapackage.json","README.md"],"rows":{"tage":306,"monat":80}}]}

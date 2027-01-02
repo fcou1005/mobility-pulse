@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94056951-fleet.xml</id>
+  <title>Mobility Pulse – gmina Władysławowo: Flottensprung</title>
+  <subtitle>Alarme zum Thema Flottensprung aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:48:18Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94056951-fleet.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94056951#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94056951:MEVO:1797227298711</id>
+    <title>MEVO: Flotte geschrumpft in gmina Władysławowo</title>
+    <updated>2026-12-14T05:48:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94056951#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">8 statt 46 Fahrzeuge im Feed seit dem vorigen Lauf (−38).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:94056951:MEVO:1797226070800</id>
+    <title>MEVO: Flotte gewachsen in gmina Władysławowo</title>
+    <updated>2026-12-14T05:27:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94056951#stadt"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">46 statt 8 Fahrzeuge im Feed seit dem vorigen Lauf (+38).</summary>
+  </entry>
+</feed>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92943913-woche.xml</id>
+  <title>Mobility Pulse – &apos;s-Hertogenbosch: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92943913-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92943913:2026-W52</id>
+    <title>Wochenbericht &apos;s-Hertogenbosch, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.145; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,5).
+Alarme: 39 (Flotte 36, Quelle 2, ÖPNV eingeschränkt 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 89,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,7 % ausgefallen; am unpünktlichsten 340 (23,7 %), 150 (23,3 %), 330 (22,3 %); Verspätung entsteht vor allem zwischen &apos;s-Hertogenbosch, Koningsweg und &apos;s-Hertogenbosch, Centraal Station (8, +3,1 min je Fahrt) und zwischen &apos;s-Hertogenbosch, Orthenseweg und &apos;s-Hertogenbosch, Centraal Station (4, +2,2 min je Fahrt). Echtzeit gab es nur für 38,9 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 17,9 % von 149.756 gezählten Umstiegen geplatzt; am häufigsten an &apos;s-Hertogenbosch, Maastrichtseweg (25,4 %), &apos;s-Hertogenbosch, Goudenregenstraat (24,2 %), Rosmalen, Groote Wielenlaan (23,3 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92943913:2026-W51</id>
+    <title>Wochenbericht &apos;s-Hertogenbosch, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 641; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5).
+Alarme: 18 (Flotte 16, ÖPNV eingeschränkt 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 82,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 2,2 % ausgefallen; am unpünktlichsten 150 (34,2 %), 330 (32,8 %), 340 (32,8 %); Verspätung entsteht vor allem zwischen &apos;s-Hertogenbosch, Koningsweg und &apos;s-Hertogenbosch, Centraal Station (8, +2,9 min je Fahrt) und zwischen &apos;s-Hertogenbosch, Orthenseweg und &apos;s-Hertogenbosch, Centraal Station (4, +2,1 min je Fahrt). Echtzeit gab es nur für 39,7 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 8 % weniger Fahrten.
+Anschlüsse: 19,8 % von 138.015 gezählten Umstiegen geplatzt; am häufigsten an Rosmalen, Groote Wielenlaan (28,3 %), Nuland, Rijksweg (24,2 %), &apos;s-Hertogenbosch, Goudenregenstraat (23,4 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92943913:2026-W50</id>
+    <title>Wochenbericht &apos;s-Hertogenbosch, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92943913#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 814; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,6).
+Alarme: 15 (Flotte 11, ÖPNV 2, fahrplan 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 82,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,3 % ausgefallen; am unpünktlichsten 154 (25,2 %), 11 (20,9 %), 181 (19,4 %); Verspätung entsteht vor allem zwischen &apos;s-Hertogenbosch, Koningsweg und &apos;s-Hertogenbosch, Centraal Station (8, +2,3 min je Fahrt) und zwischen &apos;s-Hertogenbosch, Chr. Huygensweg und &apos;s-Hertogenbosch, Centraal Station (4, +2,1 min je Fahrt). Echtzeit gab es nur für 28,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 17,9 % von 15.780 gezählten Umstiegen geplatzt; am häufigsten an &apos;s-Hertogenbosch, De Harendonkweg (23,1 %), &apos;s-Hertogenbosch, Orthenstraat (22,6 %), &apos;s-Hertogenbosch, Hertog Hendriksingel (22,5 %).
+Fahrplanwechsel am 13.12.: werktags 2.771 statt 2.320 Fahrten; neu: 330, 340, S65, S66; entfallen: Intercity, Sprinter, 306, 300.</summary>
+  </entry>
+</feed>

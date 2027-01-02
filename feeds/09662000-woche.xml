@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/09662000-woche.xml</id>
+  <title>Mobility Pulse – Schweinfurt: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:03Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/09662000-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09662000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09662000:2026-W52</id>
+    <title>Wochenbericht Schweinfurt, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09662000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 172 (−34 %); je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,6).
+Auffällig: Zeus 0,4 statt 0,6 Fahrten je Fahrzeug und Tag (−30 %) bei gleicher Flotte (≈ 56 Fahrzeuge) – mehr Fahrzeuge als Nachfrage oder ungünstig verteilt.
+Alarme: 1 (Fahrplan 1).
+Feeds: Zeus lieferte in 73 % der Läufe (rund 45 Stunden aus, nicht erreichbar); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: Zeus (KW 51: 78 %, KW 52: 73 %).
+ÖPNV: 85,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 223 (19,3 %), RB40 (15,4 %), RB50 (12,6 %). Echtzeit gab es nur für 34,8 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 14,3 % von 1.703 gezählten Umstiegen geplatzt; am häufigsten an Schweinfurt Gunnar-Wester-Str. (15,7 %), Hauptbahnhof (15,0 %), Schweinfurt Stadt (9,8 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09662000:2026-W51</id>
+    <title>Wochenbericht Schweinfurt, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09662000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 259 (−6 %); je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,5).
+Alarme: 1 (Fahrplan 1).
+Feeds: Zeus lieferte in 78 % der Läufe (rund 35 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 83,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 223 (21,2 %), RB40 (18,8 %), RB50 (17,4 %). Echtzeit gab es nur für 30,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 14,8 % von 1.308 gezählten Umstiegen geplatzt; am häufigsten an Hauptbahnhof (15,8 %), Schweinfurt Stadt (6,7 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach −3,6 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09662000:2026-W50</id>
+    <title>Wochenbericht Schweinfurt, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09662000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 275 (+10 %); je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,6).
+Alarme: 2 (fahrplan 2).
+Feeds: Zeus lieferte in 97 % der Läufe (rund 5 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 77,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,3 % ausgefallen; am unpünktlichsten 223 (20,9 %), RB40 (19,8 %), RB50 (18,9 %). Echtzeit gab es nur für 26,9 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 1.179 statt 959 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:09662000:2026-W49</id>
+    <title>Wochenbericht Schweinfurt, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=09662000#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 249 (+4 %); je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 0,4).
+Keine Alarme.</summary>
+  </entry>
+</feed>

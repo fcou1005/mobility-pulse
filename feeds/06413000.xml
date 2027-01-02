@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/06413000.xml</id>
+  <title>Mobility Pulse – Offenbach am Main</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2027-01-02T11:57:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/06413000.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:06413000:-:1798891028020</id>
+    <title>Unwetter in Offenbach am Main: GLÄTTE ab Sa., 18:00</title>
+    <updated>2027-01-02T11:57:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 18:00 bis So., 10:00 (Stufe 1 von 4). Im Stadtgebiet stehen 111 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:06413000:-:1798831397755</id>
+    <title>Unwetter in Offenbach am Main: GLÄTTE ab Sa., 00:00</title>
+    <updated>2027-01-01T19:23:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung GLÄTTE von Sa., 00:00 bis Sa., 09:00 (Stufe 1 von 4). Im Stadtgebiet stehen 110 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:storm:06413000:-:1798819652899</id>
+    <title>Unwetter in Offenbach am Main: STURMBÖEN ab Sa., 00:00</title>
+    <updated>2027-01-01T16:07:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=06413000#stadt"/>
+    <category term="storm" label="Unwetter"/>
+    <summary type="text">DWD-Warnung STURMBÖEN von Sa., 00:00 bis Sa., 08:00 (Stufe 2 von 4). Im Stadtgebiet stehen 108 verfügbare Fahrzeuge – vorher einsammeln oder sicher abstellen; die Disposition nennt die Ladenhüter zuerst.</summary>
+  </entry>
+</feed>

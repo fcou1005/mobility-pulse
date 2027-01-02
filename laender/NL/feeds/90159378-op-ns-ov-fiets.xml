@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90159378-op-ns-ov-fiets.xml</id>
+  <title>Mobility Pulse – Groningen: NS OV Fiets</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2027-01-02T14:42:57Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90159378-op-ns-ov-fiets.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798900977911</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2027-01-02T14:42:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">429 statt 895 Fahrzeuge im Feed seit dem vorigen Lauf (−466).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798899595327</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2027-01-02T14:19:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">895 statt 436 Fahrzeuge im Feed seit dem vorigen Lauf (+459).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798828849893</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2027-01-01T18:40:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">404 statt 891 Fahrzeuge im Feed seit dem vorigen Lauf (−487).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798827536174</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2027-01-01T18:18:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">891 statt 387 Fahrzeuge im Feed seit dem vorigen Lauf (+504).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798806258581</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2027-01-01T12:24:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">120 statt 881 Fahrzeuge im Feed seit dem vorigen Lauf (−761).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798804917419</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2027-01-01T12:01:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">881 statt 101 Fahrzeuge im Feed seit dem vorigen Lauf (+780).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798757866810</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-31T22:57:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">2 statt 876 Fahrzeuge im Feed seit dem vorigen Lauf (−874).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798756520293</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-31T22:35:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">876 statt 2 Fahrzeuge im Feed seit dem vorigen Lauf (+874).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:90159378:NS%20OV%20Fiets:1798736803374</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-31T17:06:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 14 Uhr weniger als die Hälfte der üblichen Fahrzeuge (79 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798729817210</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-31T15:10:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">73 statt 137 Fahrzeuge im Feed seit dem vorigen Lauf (−64).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798714121171</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-31T10:48:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">405 statt 893 Fahrzeuge im Feed seit dem vorigen Lauf (−488).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798712726107</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-31T10:25:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">893 statt 420 Fahrzeuge im Feed seit dem vorigen Lauf (+473).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798695294527</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-31T05:34:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">452 statt 899 Fahrzeuge im Feed seit dem vorigen Lauf (−447).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798693929624</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-31T05:12:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">899 statt 452 Fahrzeuge im Feed seit dem vorigen Lauf (+447).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798662812918</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-30T20:33:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">437 statt 899 Fahrzeuge im Feed seit dem vorigen Lauf (−462).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798661486654</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-30T20:11:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">899 statt 435 Fahrzeuge im Feed seit dem vorigen Lauf (+464).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798656391126</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-30T18:46:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">449 statt 899 Fahrzeuge im Feed seit dem vorigen Lauf (−450).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798655156164</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-30T18:25:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">899 statt 464 Fahrzeuge im Feed seit dem vorigen Lauf (+435).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798653765845</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-30T18:02:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">464 statt 899 Fahrzeuge im Feed seit dem vorigen Lauf (−435).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798652478385</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-30T17:41:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">899 statt 467 Fahrzeuge im Feed seit dem vorigen Lauf (+432).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798581787180</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-29T22:03:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">457 statt 903 Fahrzeuge im Feed seit dem vorigen Lauf (−446).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798580522944</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-29T21:42:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">903 statt 445 Fahrzeuge im Feed seit dem vorigen Lauf (+458).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798567429926</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-29T18:03:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">445 statt 932 Fahrzeuge im Feed seit dem vorigen Lauf (−487).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798566138141</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-29T17:42:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">932 statt 448 Fahrzeuge im Feed seit dem vorigen Lauf (+484).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798558371654</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-29T15:32:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">431 statt 916 Fahrzeuge im Feed seit dem vorigen Lauf (−485).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798557081008</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-29T15:11:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">916 statt 418 Fahrzeuge im Feed seit dem vorigen Lauf (+498).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798546691440</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-29T12:18:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">426 statt 912 Fahrzeuge im Feed seit dem vorigen Lauf (−486).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798545357280</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-29T11:55:57Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">912 statt 427 Fahrzeuge im Feed seit dem vorigen Lauf (+485).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798528701586</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-29T07:18:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">474 statt 928 Fahrzeuge im Feed seit dem vorigen Lauf (−454).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798527435182</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-29T06:57:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">928 statt 501 Fahrzeuge im Feed seit dem vorigen Lauf (+427).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798507951778</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-29T01:32:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">520 statt 939 Fahrzeuge im Feed seit dem vorigen Lauf (−419).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798506664825</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-29T01:11:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">939 statt 520 Fahrzeuge im Feed seit dem vorigen Lauf (+419).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798482820536</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-28T18:33:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">483 statt 937 Fahrzeuge im Feed seit dem vorigen Lauf (−454).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798481496561</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-28T18:11:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">937 statt 474 Fahrzeuge im Feed seit dem vorigen Lauf (+463).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798480156395</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-28T17:49:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">474 statt 898 Fahrzeuge im Feed seit dem vorigen Lauf (−424).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798478813986</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-28T17:26:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">898 statt 477 Fahrzeuge im Feed seit dem vorigen Lauf (+421).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90159378:NS%20OV%20Fiets:2026-W52</id>
+    <title>NS OV Fiets in Groningen, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.091, Anteil 36 % aller Fahrten in Groningen (Rang 2 von 2).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,7), Rang 2 von 2; Flotte im Mittel ≈ 512 Fahrzeuge (Vorwoche 256).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798406328904</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-27T21:18:48Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">531 statt 892 Fahrzeuge im Feed seit dem vorigen Lauf (−361).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798405009219</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-27T20:56:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">892 statt 519 Fahrzeuge im Feed seit dem vorigen Lauf (+373).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798403771712</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-27T20:36:11Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">519 statt 891 Fahrzeuge im Feed seit dem vorigen Lauf (−372).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798402397465</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-27T20:13:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">891 statt 515 Fahrzeuge im Feed seit dem vorigen Lauf (+376).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798378412853</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-27T13:33:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">516 statt 934 Fahrzeuge im Feed seit dem vorigen Lauf (−418).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798377041781</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-27T13:10:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">934 statt 525 Fahrzeuge im Feed seit dem vorigen Lauf (+409).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798282970388</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-26T11:02:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">583 statt 899 Fahrzeuge im Feed seit dem vorigen Lauf (−316).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798281726000</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-26T10:42:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">899 statt 587 Fahrzeuge im Feed seit dem vorigen Lauf (+312).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798274155417</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-26T08:35:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">581 statt 899 Fahrzeuge im Feed seit dem vorigen Lauf (−318).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798272809683</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-26T08:13:29Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">899 statt 581 Fahrzeuge im Feed seit dem vorigen Lauf (+318).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798253447355</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-26T02:50:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">576 statt 898 Fahrzeuge im Feed seit dem vorigen Lauf (−322).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798252027153</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-26T02:27:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">898 statt 576 Fahrzeuge im Feed seit dem vorigen Lauf (+322).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798182219611</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-25T07:03:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">529 statt 938 Fahrzeuge im Feed seit dem vorigen Lauf (−409).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798180862663</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-25T06:41:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">938 statt 530 Fahrzeuge im Feed seit dem vorigen Lauf (+408).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798162410305</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-25T01:33:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">531 statt 897 Fahrzeuge im Feed seit dem vorigen Lauf (−366).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798161132389</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-25T01:12:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">897 statt 530 Fahrzeuge im Feed seit dem vorigen Lauf (+367).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798142611804</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-24T20:03:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">507 statt 929 Fahrzeuge im Feed seit dem vorigen Lauf (−422).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798141310738</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-24T19:41:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">929 statt 512 Fahrzeuge im Feed seit dem vorigen Lauf (+417).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798111154856</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-24T11:19:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">476 statt 932 Fahrzeuge im Feed seit dem vorigen Lauf (−456).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798109854834</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-24T10:57:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">932 statt 474 Fahrzeuge im Feed seit dem vorigen Lauf (+458).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798087745667</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-24T04:49:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">529 statt 900 Fahrzeuge im Feed seit dem vorigen Lauf (−371).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798086461850</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-24T04:27:41Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">900 statt 529 Fahrzeuge im Feed seit dem vorigen Lauf (+371).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798062459783</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-23T21:47:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">519 statt 902 Fahrzeuge im Feed seit dem vorigen Lauf (−383).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798061202843</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-23T21:26:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">902 statt 509 Fahrzeuge im Feed seit dem vorigen Lauf (+393).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798014254073</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-23T08:24:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">463 statt 892 Fahrzeuge im Feed seit dem vorigen Lauf (−429).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1798012664025</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-23T07:57:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">892 statt 475 Fahrzeuge im Feed seit dem vorigen Lauf (+417).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797992971620</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-23T02:29:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">514 statt 944 Fahrzeuge im Feed seit dem vorigen Lauf (−430).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797990061097</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-23T01:41:01Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">944 statt 514 Fahrzeuge im Feed seit dem vorigen Lauf (+430).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797928375873</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-22T08:32:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">385 statt 889 Fahrzeuge im Feed seit dem vorigen Lauf (−504).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797927091994</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-22T08:11:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">889 statt 413 Fahrzeuge im Feed seit dem vorigen Lauf (+476).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797902200662</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-22T01:16:40Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">528 statt 949 Fahrzeuge im Feed seit dem vorigen Lauf (−421).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797900943346</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-22T00:55:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">949 statt 526 Fahrzeuge im Feed seit dem vorigen Lauf (+423).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797899543662</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-22T00:32:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">526 statt 949 Fahrzeuge im Feed seit dem vorigen Lauf (−423).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797898263501</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-22T00:11:03Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">949 statt 525 Fahrzeuge im Feed seit dem vorigen Lauf (+424).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797837677911</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-21T07:21:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">448 statt 896 Fahrzeuge im Feed seit dem vorigen Lauf (−448).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797836324368</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-21T06:58:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">896 statt 494 Fahrzeuge im Feed seit dem vorigen Lauf (+402).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:feed-trend:90159378:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets: Feed 2 Wochen in Folge unter 95 %</title>
+    <updated>2026-12-21T05:32:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">NS OV Fiets lieferte in Groningen in KW 50 66 % und in KW 51 56 % der Läufe (KW 50: rund 56 Stunden aus, nicht erreichbar; KW 51: rund 73 Stunden aus, veraltet oder eingefroren). Die übliche Auflage verlangt 96 % im Kalenderjahr.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90159378:NS%20OV%20Fiets:2026-W51</id>
+    <title>NS OV Fiets in Groningen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 929, Anteil 23 % aller Fahrten in Groningen (Rang 2 von 2).
+Feed: lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+Je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5), Rang 2 von 2; Flotte im Mittel ≈ 182 Fahrzeuge (Vorwoche 280).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797706313941</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-19T18:51:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">57 statt 898 Fahrzeuge im Feed seit dem vorigen Lauf (−841).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797704807355</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-19T18:26:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">898 statt 55 Fahrzeuge im Feed seit dem vorigen Lauf (+843).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:90159378:NS%20OV%20Fiets:1797698336263</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-19T16:38:56Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 14 Uhr weniger als die Hälfte der üblichen Fahrzeuge (72 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797690691117</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-19T14:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">71 statt 102 Fahrzeuge im Feed seit dem vorigen Lauf (−31).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797673652784</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-19T09:47:32Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">269 statt 887 Fahrzeuge im Feed seit dem vorigen Lauf (−618).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797672380112</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-19T09:26:20Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">887 statt 270 Fahrzeuge im Feed seit dem vorigen Lauf (+617).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797662057575</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-19T06:34:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">262 statt 917 Fahrzeuge im Feed seit dem vorigen Lauf (−655).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797660678097</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-19T06:11:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">917 statt 259 Fahrzeuge im Feed seit dem vorigen Lauf (+658).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797655638400</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-19T04:47:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">255 statt 886 Fahrzeuge im Feed seit dem vorigen Lauf (−631).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797654447475</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-19T04:27:27Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">886 statt 253 Fahrzeuge im Feed seit dem vorigen Lauf (+633).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797631334376</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-18T22:02:14Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">216 statt 908 Fahrzeuge im Feed seit dem vorigen Lauf (−692).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797630051634</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-18T21:40:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">908 statt 201 Fahrzeuge im Feed seit dem vorigen Lauf (+707).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797613359615</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-18T17:02:39Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">299 statt 917 Fahrzeuge im Feed seit dem vorigen Lauf (−618).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797612081946</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-18T16:41:21Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">917 statt 372 Fahrzeuge im Feed seit dem vorigen Lauf (+545).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797558485218</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-18T01:48:05Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">435 statt 898 Fahrzeuge im Feed seit dem vorigen Lauf (−463).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797557280567</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-18T01:28:00Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">898 statt 435 Fahrzeuge im Feed seit dem vorigen Lauf (+463).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797549655124</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-17T23:20:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">431 statt 898 Fahrzeuge im Feed seit dem vorigen Lauf (−467).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797548245454</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-17T22:57:25Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">898 statt 421 Fahrzeuge im Feed seit dem vorigen Lauf (+477).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1797516304203</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-17T14:05:04Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">212 statt 893 Fahrzeuge im Feed seit dem vorigen Lauf (−681).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:90159378:NS%20OV%20Fiets:1797393106639</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-16T03:51:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 24 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:90159378:NS%20OV%20Fiets:1797264231358</id>
+    <title>NS OV Fiets: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-14T16:03:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 13 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig. Gleichzeitig 23 weitere Gemeinden – Ausfall bei NS OV Fiets, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90159378:NS%20OV%20Fiets:2026-W50</id>
+    <title>NS OV Fiets in Groningen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.074, Anteil 25 % aller Fahrten in Groningen (Rang 2 von 2).
+Feed: lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,4), Rang 2 von 2; Flotte im Mittel ≈ 218 Fahrzeuge (Vorwoche 68).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1796957495558</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-11T02:51:35Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">448 statt 902 Fahrzeuge im Feed seit dem vorigen Lauf (−454).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1796956291808</id>
+    <title>NS OV Fiets: Flotte gewachsen in Groningen</title>
+    <updated>2026-12-11T02:31:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">902 statt 448 Fahrzeuge im Feed seit dem vorigen Lauf (+454).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90159378:NS%20OV%20Fiets:1796929543707</id>
+    <title>NS OV Fiets: Flotte geschrumpft in Groningen</title>
+    <updated>2026-12-10T19:05:43Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90159378&amp;op=NS%20OV%20Fiets#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">357 statt 896 Fahrzeuge im Feed seit dem vorigen Lauf (−539).</summary>
+  </entry>
+</feed>

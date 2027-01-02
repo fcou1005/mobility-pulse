@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96406773-woche.xml</id>
+  <title>Mobility Pulse – Tiel: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96406773-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96406773#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96406773:2026-W52</id>
+    <title>Wochenbericht Tiel, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96406773#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 125; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,5).
+Anbieter: NS OV Fiets 122, Donkey Republic 3.
+Fahrten je Fahrzeug und Tag: NS OV Fiets 0,7 (Vorwoche 0,5), Donkey Republic 0,2 (Vorwoche 0,0).
+Keine Alarme.
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); die übrigen 2 durchgehend.
+ÖPNV: 91,2 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 44 (16,4 %), 248 (15,0 %), 48 (14,7 %); Verspätung entsteht vor allem zwischen Tiel, Papesteeg und Tiel, Station (48, +1,9 min je Fahrt) und zwischen Tiel, Rauwenhof und Tiel, Sportpark Rauwenhof (46, +1,0 min je Fahrt). Echtzeit gab es nur für 20,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 19,7 % von 2.928 gezählten Umstiegen geplatzt; am häufigsten an Tiel, Station (25,3 %), Tiel, Predikbroedersweg (17,5 %), Tiel, Veemarkt (15,9 %).</summary>
+  </entry>
+</feed>

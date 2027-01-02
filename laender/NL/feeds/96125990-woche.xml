@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/96125990-woche.xml</id>
+  <title>Mobility Pulse – Hengelo (O): Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/96125990-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96125990#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96125990:2026-W52</id>
+    <title>Wochenbericht Hengelo (O), KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96125990#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 277; je verfügbares Fahrzeug und Tag 1,4 (Vorwoche 0,9).
+Alarme: 3 (Quelle 2, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 98,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 51 (8,7 %), 65 (4,1 %), 53 (3,1 %); Verspätung entsteht vor allem zwischen Hengelo, Centraal Station und Hengelo, Grundellaan (9, +0,5 min je Fahrt) und zwischen Hengelo, Schothorsthoek und Hengelo, Wkc Hasselo (11, +0,6 min je Fahrt). Echtzeit gab es nur für 18,1 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,3 % von 19.199 gezählten Umstiegen geplatzt; am häufigsten an Hengelo, Grundellaan (16,4 %), Hengelo, Gerardus Majella (15,2 %), Hengelo, Centraal Station (12,4 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96125990:2026-W51</id>
+    <title>Wochenbericht Hengelo (O), KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96125990#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 141; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 0,6).
+Alarme: 1 (Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 96,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 51 (12,7 %), 65 (5,8 %), 53 (5,0 %); Verspätung entsteht vor allem zwischen Hengelo, Centraal Station und Hengelo, Grundellaan (9, +0,6 min je Fahrt) und zwischen Beckum, Bellersweg und Hengelo, Platinastraat (53, +0,7 min je Fahrt). Echtzeit gab es nur für 19,0 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 10,8 % von 17.109 gezählten Umstiegen geplatzt; am häufigsten an Hengelo, Gerardus Majella (16,4 %), Hengelo, Grundellaan (12,4 %), Hengelo, De Brink (11,4 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:96125990:2026-W50</id>
+    <title>Wochenbericht Hengelo (O), KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=96125990#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 118; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,7).
+Alarme: 1 (Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 93,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 51 (16,9 %), 53 (7,0 %), 65 (5,2 %); Verspätung entsteht vor allem zwischen Hengelo, Grundellaan und Hengelo, Haverweg (9, +0,4 min je Fahrt) und zwischen Beckum, Bellersweg und Hengelo, Platinastraat (53, +0,7 min je Fahrt). Echtzeit gab es nur für 17,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 10,4 % von 2.647 gezählten Umstiegen geplatzt; am häufigsten an Hengelo, De Brink (14,4 %), Hengelo, Centraal Station (10,5 %), Hengelo, Grundellaan (8,5 %).
+Fahrplanwechsel am 13.12.: werktags 1.011 statt 1.008 Fahrten; neu: 15, S70, 54; entfallen: Intercity, Sprinter.</summary>
+  </entry>
+</feed>

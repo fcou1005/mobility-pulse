@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90269066-woche.xml</id>
+  <title>Mobility Pulse – Stichtse Vecht: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90269066-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90269066#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90269066:2026-W52</id>
+    <title>Wochenbericht Stichtse Vecht, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90269066#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 671; je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 1,4).
+Alarme: 7 (Flotte 5, Quelle 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 93,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,5 % ausgefallen; am unpünktlichsten 48 (14,2 %), 121 (13,2 %), 73 (10,2 %); Verspätung entsteht vor allem zwischen Maarssenbroek, Antilopespoor und Maarssenbroek, Station Maarssen (A) (27, +3,6 min je Fahrt) und zwischen Maarssenbroek, Kamelenspoor und Maarssenbroek, Zebraspoor (73, +0,5 min je Fahrt). Echtzeit gab es nur für 4,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 11,3 % von 9.840 gezählten Umstiegen geplatzt; am häufigsten an Maarssenbroek, Het Kwadrant (19,8 %), Utrecht, Computerweg (17,5 %), Maarssen, Parkweg (16,8 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90269066:2026-W51</id>
+    <title>Wochenbericht Stichtse Vecht, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90269066#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 263; je verfügbares Fahrzeug und Tag 1,4 (Vorwoche 0,4).
+Alarme: 1 (Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 89,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 120 (15,1 %), 48 (13,6 %), 121 (12,0 %); Verspätung entsteht vor allem zwischen Maarssenbroek, Antilopespoor und Maarssenbroek, Station Maarssen (A) (27, +3,0 min je Fahrt) und zwischen Breukelen, Station und Breukelen, Engel de Ruijterstraat (120, +0,6 min je Fahrt). Echtzeit gab es nur für 5,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,7 % von 9.490 gezählten Umstiegen geplatzt; am häufigsten an Maarssenbroek, Het Kwadrant (21,0 %), Loenersloot, Amsterdam Rijnkanaal (20,2 %), Maarssen, Op Buuren (19,7 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90269066:2026-W50</id>
+    <title>Wochenbericht Stichtse Vecht, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90269066#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 219; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 3,1).
+Alarme: 2 (fahrplan 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 83,2 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,4 % ausgefallen; am unpünktlichsten 120 (15,6 %), 121 (15,5 %), 73 (12,3 %); Verspätung entsteht vor allem zwischen Breukelen, Station und Breukelen, Engel de Ruijterstraat (120, +1,1 min je Fahrt) und zwischen Maarssenbroek, Kamelenspoor und Maarssenbroek, Zebraspoor (73, +0,5 min je Fahrt). Echtzeit gab es nur für 6,7 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 8,5 % von 752 gezählten Umstiegen geplatzt; am häufigsten an Maarssen, Maarsseveensevaart (8,2 %), Maarssenbroek, Station Maarssen (A) (6,7 %), Vinkeveen, Groenlandsekade (6,5 %).
+Fahrplanwechsel am 13.12.: werktags 5.145 statt 1.172 Fahrten; neu: Flex, 27, 820, S75; entfallen: Sprinter, N20.</summary>
+  </entry>
+</feed>

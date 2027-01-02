@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94663130-woche.xml</id>
+  <title>Mobility Pulse – Hoorn: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94663130-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94663130:2026-W52</id>
+    <title>Wochenbericht Hoorn, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 512; je verfügbares Fahrzeug und Tag 2,1 (Vorwoche 1,9).
+Alarme: 19 (Flotte 17, Quelle 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 94,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 136 (15,6 %), 132 (12,1 %), 139 (7,5 %); Verspätung entsteht vor allem zwischen Hoorn, Station und Hoorn, van Dedemstraat (133, +1,1 min je Fahrt) und zwischen Hoorn, Station und Hoorn, van Dedemstraat (135, +1,7 min je Fahrt). Echtzeit gab es nur für 19,7 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 8,5 % von 7.040 gezählten Umstiegen geplatzt; am häufigsten an Hoorn, Berkhouterweg (20,0 %), Hoorn, Station Hoorn (17,4 %), Hoorn, Wabenstraat (16,5 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94663130:2026-W51</id>
+    <title>Wochenbericht Hoorn, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 207; je verfügbares Fahrzeug und Tag 1,5 (Vorwoche 0,5).
+Alarme: 4 (Lieferlücke 3, Flotte 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 94,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 136 (17,7 %), 132 (14,5 %), 131 (9,1 %); Verspätung entsteht vor allem zwischen Hoorn, Station und Hoorn, van Dedemstraat (133, +1,3 min je Fahrt) und zwischen Hoorn, Station und Hoorn, van Dedemstraat (135, +1,7 min je Fahrt). Echtzeit gab es nur für 21,7 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 7,9 % von 6.653 gezählten Umstiegen geplatzt; am häufigsten an Hoorn, Station Hoorn (21,1 %), Hoorn, Berkhouterweg (19,3 %), Hoorn, Wabenstraat (18,9 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94663130:2026-W50</id>
+    <title>Wochenbericht Hoorn, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94663130#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 153; je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 3,5).
+Alarme: 2 (Flotte 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 92,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 132 (18,8 %), 136 (15,9 %), 131 (11,3 %); Verspätung entsteht vor allem zwischen Hoorn, Station und Hoorn, van Dedemstraat (133, +1,6 min je Fahrt) und zwischen Hoorn, Station Hoorn und Hoorn, Zuiderkruisstraat (314, +0,8 min je Fahrt). Echtzeit gab es nur für 18,3 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 6,7 % von 937 gezählten Umstiegen geplatzt; am häufigsten an Hoorn, Station (6,5 %).
+Fahrplanwechsel am 13.12.: werktags 766 statt 856 Fahrten; neu: S41, S48; entfallen: Sprinter, Intercity.</summary>
+  </entry>
+</feed>

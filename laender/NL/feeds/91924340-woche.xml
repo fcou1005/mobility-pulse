@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91924340-woche.xml</id>
+  <title>Mobility Pulse – Woerden: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91924340-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91924340:2026-W52</id>
+    <title>Wochenbericht Woerden, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 411; je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 1,6).
+Alarme: 13 (Flotte 8, ÖPNV eingeschränkt 3, Quelle 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 96,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 724 (10,7 %), 101 (10,2 %), 102 (4,8 %); Verspätung entsteht vor allem zwischen Woerden, Station und Woerden, Oudelandseweg (123, +1,5 min je Fahrt) und zwischen Woerden, Oudelandseweg und Woerden, Station (123, +1,7 min je Fahrt). Echtzeit gab es nur für 8,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 8,1 % von 1.976 gezählten Umstiegen geplatzt; am häufigsten an Woerden, Oudelandseweg (21,1 %), Woerden, De Kruipin (9,8 %), Woerden, Station (7,7 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91924340:2026-W51</id>
+    <title>Wochenbericht Woerden, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 238; je verfügbares Fahrzeug und Tag 1,5 (Vorwoche 0,8).
+Alarme: 5 (Lieferlücke 3, Fahrplan 1, ÖPNV eingeschränkt 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 94,3 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 101 (18,5 %), 724 (14,3 %), 123 (6,6 %); Verspätung entsteht vor allem zwischen Woerden, Station und Woerden, Oudelandseweg (123, +1,8 min je Fahrt) und zwischen Woerden, Station und Woerden, Hertenkamp (102, +0,7 min je Fahrt). Echtzeit gab es nur für 11,4 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: Do 24.12. rund 27 % weniger Fahrten, So 27.12. rund 32 % weniger Fahrten.
+Anschlüsse: 8,5 % von 1.714 gezählten Umstiegen geplatzt; am häufigsten an Woerden, Oudelandseweg (15,8 %), Woerden, De Kruipin (12,9 %), Woerden, Station (8,3 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91924340:2026-W50</id>
+    <title>Wochenbericht Woerden, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91924340#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 236; je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 2,2).
+Alarme: 2 (fahrplan 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 87,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,2 % ausgefallen; am unpünktlichsten 101 (24,9 %), 724 (14,2 %), 524 (9,2 %); Verspätung entsteht vor allem zwischen Woerden, Station und Woerden, Oudelandseweg (123, +1,8 min je Fahrt) und zwischen Woerden, Station und Woerden, Hertenkamp (102, +0,7 min je Fahrt). Echtzeit gab es nur für 9,2 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 702 statt 710 Fahrten; neu: S75, S79, S69, S78; entfallen: Sprinter, N2.</summary>
+  </entry>
+</feed>

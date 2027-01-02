@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/97391693-woche.xml</id>
+  <title>Mobility Pulse – Utrechtse Heuvelrug: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/97391693-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97391693#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97391693:2026-W52</id>
+    <title>Wochenbericht Utrechtse Heuvelrug, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97391693#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 539; je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,5).
+Alarme: 9 (Flotte 3, Quelle 3, ÖPNV eingeschränkt 2, ÖPNV 1).
+Feeds: Donkey Republic lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: Donkey Republic (KW 51: 0 %, KW 52: 0 %), OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 93,8 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 56 (13,1 %), 350 (8,5 %), 74 (6,6 %); Verspätung entsteht vor allem zwischen Doorn, Het Zonnehuis und Doorn, Centrum (350, +1,6 min je Fahrt) und zwischen Driebergen, Loolaan/A12 und Driebergen, Station Driebergen-Zeist (350, +0,9 min je Fahrt). Echtzeit gab es nur für 21,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 10,6 % von 3.581 gezählten Umstiegen geplatzt; am häufigsten an Driebergen, Van Oosthuyselaan (21,0 %), Driebergen, Sportlaan (20,0 %), Doorn, Centrum (11,4 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97391693:2026-W51</id>
+    <title>Wochenbericht Utrechtse Heuvelrug, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97391693#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 431; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,3).
+Alarme: 5 (Flotte 2, Lieferlücke 2, ÖPNV eingeschränkt 1).
+Feeds: Donkey Republic lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: Donkey Republic (KW 50: 0 %, KW 51: 0 %), OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 90,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,4 % ausgefallen; am unpünktlichsten 56 (17,3 %), 350 (11,1 %), 74 (8,1 %); Verspätung entsteht vor allem zwischen Doorn, Het Zonnehuis und Doorn, Centrum (350, +1,6 min je Fahrt) und zwischen Doorn, Centrum und Doorn, Het Zonnehuis (350, +1,0 min je Fahrt). Echtzeit gab es nur für 22,8 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: Do 24.12. rund 32 % weniger Fahrten, So 27.12. rund 13 % weniger Fahrten.
+Anschlüsse: 12,3 % von 2.951 gezählten Umstiegen geplatzt; am häufigsten an Driebergen, Sportlaan (21,3 %), Doorn, Centrum (14,3 %), Doorn, Berkenweg (14,0 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:97391693:2026-W50</id>
+    <title>Wochenbericht Utrechtse Heuvelrug, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=97391693#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 423; je verfügbares Fahrzeug und Tag 0,7 (Vorwoche 0,7).
+Alarme: 6 (Flotte 5, fahrplan 1).
+Feeds: Donkey Republic lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar), OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 83,0 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,6 % ausgefallen; am unpünktlichsten 56 (18,4 %), 350 (12,2 %), 575 (9,3 %); Verspätung entsteht vor allem zwischen Doorn, Het Zonnehuis und Doorn, Centrum (350, +1,6 min je Fahrt) und zwischen Doorn, Centrum und Doorn, Het Zonnehuis (350, +0,9 min je Fahrt). Echtzeit gab es nur für 21,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,7 % von 346 gezählten Umstiegen geplatzt; am häufigsten an Driebergen, Station Driebergen-Zeist (13,4 %), Doorn, Centrum (10,8 %).
+Fahrplanwechsel am 13.12.: werktags 919 statt 847 Fahrten; neu: Flex, S73, S74; entfallen: Sprinter, Intercity.</summary>
+  </entry>
+</feed>

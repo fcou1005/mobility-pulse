@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94708500-briefing.xml</id>
+  <title>Mobility Pulse – Kampen: Tagesbriefing</title>
+  <subtitle>Tagesbriefing aus offenen Sharing-Daten</subtitle>
+  <updated>2027-01-02T05:19:06Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94708500-briefing.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94708500#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:briefing:94708500:2027-01-02</id>
+    <title>Briefing Kampen, 02.01.2027</title>
+    <updated>2027-01-02T05:19:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94708500#stadt"/>
+    <category term="briefing" label="Tagesbriefing"/>
+    <summary type="text">Prognose: 15 Fahrtbeginne, Spitze 22–23 Uhr (3).
+ÖPNV: gestern 100 % pünktlich; nächste 3 Stunden erwartet 2,5 % verspätet, 0,0 % ausgefallen (am stärksten: 143, 141, 11).</summary>
+  </entry>
+</feed>

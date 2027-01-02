@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/01058043-woche.xml</id>
+  <title>Mobility Pulse – Eckernförde: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-21T05:09:54Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/01058043-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01058043#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:01058043:2026-W51</id>
+    <title>Wochenbericht Eckernförde, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:54Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01058043#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 136 (+11 %); je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,3).
+Keine Alarme.
+Feed Donkey: durchgehend.
+ÖPNV: 84,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 4 (37,9 %), 3 (34,5 %), 721 (24,9 %). Echtzeit gab es nur für 50,0 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 14,2 % von 2.870 gezählten Umstiegen geplatzt; am häufigsten an Eckernförde, Mühlenberg, Mast 1r (21,5 %), Eckernförde, Kreiskrankenhaus, Mast 1r (21,0 %), Eckernförde, Gaehtjestraße, Mast 1r (16,6 %).
+Fahrplanwechsel am 13.12.: Sharing-Fahrten in der Woche danach +2,6 % gegenüber der Woche davor, bereinigt um die Entwicklung in ganz Deutschland.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:01058043:2026-W50</id>
+    <title>Wochenbericht Eckernförde, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:52Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01058043#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 122 (+3 %); je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,3).
+Alarme: 4 (storm 4).
+Feed Donkey: durchgehend.
+ÖPNV: 86,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 4 (30,8 %), 3 (30,2 %), 721 (26,3 %). Echtzeit gab es nur für 46,8 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Fahrplanwechsel am 13.12.: werktags 530 statt 531 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:01058043:2026-W49</id>
+    <title>Wochenbericht Eckernförde, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:36Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=01058043#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 118 (−33 %); je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,4).
+Keine Alarme.</summary>
+  </entry>
+</feed>

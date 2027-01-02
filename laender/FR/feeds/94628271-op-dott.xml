@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94628271-op-dott.xml</id>
+  <title>Mobility Pulse – Floirac: Dott</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-31T19:18:09Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94628271-op-dott.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Dott#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:94628271:Dott:1798744689559</id>
+    <title>Dott: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-31T19:18:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Dott#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 17 Uhr weniger als die Hälfte der üblichen Fahrzeuge (74 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:Dott:2026-W52</id>
+    <title>Dott in Floirac, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Dott#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 190, Anteil 37 % aller Fahrten in Floirac (Rang 2 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,3), Rang 2 von 4; Flotte im Mittel ≈ 53 Fahrzeuge (Vorwoche 62).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:Dott:2026-W51</id>
+    <title>Dott in Floirac, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Dott#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 334, Anteil 35 % aller Fahrten in Floirac (Rang 1 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 1,0), Rang 4 von 4; Flotte im Mittel ≈ 58 Fahrzeuge (Vorwoche 44).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:Dott:2026-W50</id>
+    <title>Dott in Floirac, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:02:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Dott#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 311, Anteil 30 % aller Fahrten in Floirac (Rang 2 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 1,0), Rang 4 von 4; Flotte im Mittel ≈ 40 Fahrzeuge (Vorwoche 55).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94628271:Dott:2026-W49</id>
+    <title>Dott in Floirac, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:52:38Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94628271&amp;op=Dott#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 354, Anteil 33 % aller Fahrten in Floirac (Rang 2 von 4).</summary>
+  </entry>
+</feed>

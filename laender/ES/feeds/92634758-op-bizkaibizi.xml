@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92634758-op-bizkaibizi.xml</id>
+  <title>Mobility Pulse – Bilbao: Bizkaibizi</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-21T05:10:42Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92634758-op-bizkaibizi.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758&amp;op=Bizkaibizi#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92634758:Bizkaibizi:2026-W51</id>
+    <title>Bizkaibizi in Bilbao, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:10:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758&amp;op=Bizkaibizi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 4, Anteil 0 % aller Fahrten in Bilbao (Rang 3 von 3).
+Je verfügbares Fahrzeug und Tag 0,1 (Vorwoche 0,0), Rang 3 von 3; Flotte im Mittel ≈ 8 Fahrzeuge (Vorwoche 45).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:92634758:Bizkaibizi:1797302415879</id>
+    <title>Bizkaibizi: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-15T02:40:15Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758&amp;op=Bizkaibizi#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 00 Uhr weniger als die Hälfte der üblichen Fahrzeuge (100 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92634758:Bizkaibizi:2026-W49</id>
+    <title>Bizkaibizi in Bilbao, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92634758&amp;op=Bizkaibizi#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 15, Anteil 0 % aller Fahrten in Bilbao (Rang 3 von 3).</summary>
+  </entry>
+</feed>

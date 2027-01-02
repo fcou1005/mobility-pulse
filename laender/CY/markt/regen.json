@@ -1,0 +1,1 @@
+{"schemaVersion":"1.3","version":1,"rule":{"wetMm":0.5,"hours":[7,22],"minWetHours":8,"minWetDays":3,"minTripsDay":50,"level":0.9},"days":34,"first":"2026-11-28","last":"2026-12-31","rows":[{"ags":"92582189","name":"Lemesos","type":"ebike","effect":-0.265,"lo":-0.462,"hi":-0.16,"wetHours":20,"wetDays":4,"tripsDay":68}],"de":[],"day":"2027-01-02","at":1798840840090}

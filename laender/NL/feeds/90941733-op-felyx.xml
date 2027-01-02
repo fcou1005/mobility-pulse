@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90941733-op-felyx.xml</id>
+  <title>Mobility Pulse – Delft: Felyx</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2027-01-01T04:24:44Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90941733-op-felyx.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733&amp;op=Felyx#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:Felyx:1798777484409</id>
+    <title>Felyx: Flotte gewachsen in Delft</title>
+    <updated>2027-01-01T04:24:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733&amp;op=Felyx#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">87 statt 1 Fahrzeuge im Feed seit dem vorigen Lauf (+86).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:fleet:90941733:Felyx:1798755302433</id>
+    <title>Felyx: Winterpause in Delft?</title>
+    <updated>2026-12-31T22:15:02Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733&amp;op=Felyx#live"/>
+    <category term="fleet" label="Flottensprung"/>
+    <summary type="text">1 statt 91 Fahrzeuge im Feed seit dem vorigen Lauf, der Feed läuft weiter. In den Wintermonaten ist das meist eine geplante Pause des Anbieters, kein Ausfall.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90941733:Felyx:2026-W52</id>
+    <title>Felyx in Delft, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733&amp;op=Felyx#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 273, Anteil 19 % aller Fahrten in Delft (Rang 3 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 0,5 (Vorwoche 0,6), Rang 2 von 4; Flotte im Mittel ≈ 78 Fahrzeuge (Vorwoche 67).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90941733:Felyx:2026-W51</id>
+    <title>Felyx in Delft, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733&amp;op=Felyx#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 485, Anteil 21 % aller Fahrten in Delft (Rang 4 von 4).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,0 (Vorwoche 1,0), Rang 3 von 4; Flotte im Mittel ≈ 71 Fahrzeuge (Vorwoche 55).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90941733:Felyx:2026-W50</id>
+    <title>Felyx in Delft, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733&amp;op=Felyx#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 587, Anteil 20 % aller Fahrten in Delft (Rang 4 von 5).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,2 (Vorwoche 0,7), Rang 4 von 5; Flotte im Mittel ≈ 72 Fahrzeuge (Vorwoche 94).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90941733:Felyx:2026-W49</id>
+    <title>Felyx in Delft, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90941733&amp;op=Felyx#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 519, Anteil 17 % aller Fahrten in Delft (Rang 4 von 4).</summary>
+  </entry>
+</feed>

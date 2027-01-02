@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/91411258-woche.xml</id>
+  <title>Mobility Pulse – Zeist: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/91411258-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91411258#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91411258:2026-W52</id>
+    <title>Wochenbericht Zeist, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91411258#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 272; je verfügbares Fahrzeug und Tag 3,8 (Vorwoche 3,0).
+Alarme: 2 (Quelle 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 90,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,7 % ausgefallen; am unpünktlichsten 56 (14,5 %), 74 (13,8 %), 73 (11,7 %); Verspätung entsteht vor allem zwischen Zeist, Nieuw Beerschoten und Driebergen, Station Driebergen-Zeist (350, +0,9 min je Fahrt) und zwischen Zeist, Busstation (A) und Zeist, Steynlaan (73, +0,9 min je Fahrt). Echtzeit gab es nur für 13,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 12,7 % von 12.040 gezählten Umstiegen geplatzt; am häufigsten an Zeist, Busstation (A) (16,1 %), Zeist, L-Flat (15,6 %), Zeist, Gunninglaan (15,5 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91411258:2026-W51</id>
+    <title>Wochenbericht Zeist, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91411258#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 115; je verfügbares Fahrzeug und Tag 2,8 (Vorwoche 0,0).
+Keine Alarme.
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 87,6 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,7 % ausgefallen; am unpünktlichsten 56 (17,7 %), 74 (16,1 %), 73 (13,7 %); Verspätung entsteht vor allem zwischen Zeist, Busstation (A) und Zeist, Steynlaan (73, +1,0 min je Fahrt) und zwischen Zeist, Molenweg und Zeist, Het Rond (350, +0,7 min je Fahrt). Echtzeit gab es nur für 15,4 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 13,3 % von 9.807 gezählten Umstiegen geplatzt; am häufigsten an Zeist, Busstation (A) (19,2 %), Huis ter Heide, Sterrenberg (16,7 %), Zeist, De Dreef/Panweg (16,3 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:91411258:2026-W50</id>
+    <title>Wochenbericht Zeist, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=91411258#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 101; je verfügbares Fahrzeug und Tag 2,0 (Vorwoche 3,5).
+Alarme: 1 (Flotte 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 82,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 1,1 % ausgefallen; am unpünktlichsten 56 (18,7 %), 74 (17,6 %), 73 (16,1 %); Verspätung entsteht vor allem zwischen Zeist, Busstation (A) und Zeist, Steynlaan (73, +1,0 min je Fahrt) und zwischen Zeist, Godfried van Seijstlaan und Zeist, Griffensteijnselaan (74, +0,7 min je Fahrt). Echtzeit gab es nur für 15,6 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 15,1 % von 1.667 gezählten Umstiegen geplatzt; am häufigsten an Huis ter Heide, Sterrenberg (29,0 %), Huis ter Heide, Dolderseweg (26,5 %), Soesterberg, Soesterberg-West (24,6 %).
+Fahrplanwechsel am 13.12.: werktags 2.042 statt 1.028 Fahrten; neu: Flex, S56, S55; entfallen: Sprinter.</summary>
+  </entry>
+</feed>

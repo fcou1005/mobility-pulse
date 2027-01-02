@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94085678-woche.xml</id>
+  <title>Mobility Pulse – Arendal: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-14T05:03:09Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94085678-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94085678:2026-W50</id>
+    <title>Wochenbericht Arendal, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:09Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 314; je verfügbares Fahrzeug und Tag 1,1 (Vorwoche 2,0).
+Alarme: 21 (Flotte 14, ÖPNV 4, Lieferlücke 3).
+Feeds: Getaround lieferte in 0 % der Läufe (rund 168 Stunden aus, nicht erreichbar); der übrige durchgehend.
+ÖPNV: 76,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,0 % ausgefallen; am unpünktlichsten 151 (38,3 %), 158 (34,5 %), 101 (28,7 %); Verspätung entsteht vor allem zwischen His und Tangen (100, +0,9 min je Fahrt) und zwischen Engene kirke und Vessøyveien (101, +1,1 min je Fahrt).
+Anschlüsse: 8,1 % von 984 gezählten Umstiegen geplatzt; am häufigsten an Tinghuset (13,8 %), Strømsbukrysset (7,9 %), Arendal bussterminal (2,9 %).
+Fahrplanwechsel am 13.12.: werktags 712 statt 721 Fahrten.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94085678:2026-W49</id>
+    <title>Wochenbericht Arendal, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:53:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94085678#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.011; je verfügbares Fahrzeug und Tag 2,0 (Vorwoche 0,4).
+Alarme: 14 (Flotte 14).</summary>
+  </entry>
+</feed>

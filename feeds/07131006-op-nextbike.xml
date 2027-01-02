@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/07131006-op-nextbike.xml</id>
+  <title>Mobility Pulse – Bad Breisig: nextbike</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2027-01-02T15:04:45Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/07131006-op-nextbike.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798902285989</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-02T15:04:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (17 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798898191824</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-02T13:56:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 82 weitere Gemeinden (16 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798877788244</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-02T08:16:28Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 70 weitere Gemeinden (12 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798872490949</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-02T06:48:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (13 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798863225326</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-02T04:13:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (17 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798856610447</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-02T02:23:30Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 70 weitere Gemeinden (12 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798844767654</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-01T23:06:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_bikesharing-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (23 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798844767654</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-01T23:06:07Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (23 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798836825528</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-01T20:53:45Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (14 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798821042021</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-01T16:30:42Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 70 weitere Gemeinden (12 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798814384359</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-01T14:39:44Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (21 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:source:07131006:nextbike:1798810326653</id>
+    <title>nextbike: offener Feed nicht erreichbar</title>
+    <updated>2027-01-01T13:32:06Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=07131006&amp;op=nextbike#live"/>
+    <category term="source" label="Quelle aus"/>
+    <summary type="text">Quelle mobidrom_nextbike-nrw:source-nextbike-aw-bike meldet seit 2 Läufen „error“. Bis sie wieder läuft, fehlen die Fahrzeuge dieses Feeds in allen Zahlen. Gleichzeitig 84 weitere Gemeinden (13 Feeds) – Störung bei nextbike, nicht nur hier.</summary>
+  </entry>
+</feed>

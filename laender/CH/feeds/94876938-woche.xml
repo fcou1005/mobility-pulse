@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/94876938-woche.xml</id>
+  <title>Mobility Pulse – Reinach (BL): Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:24Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/94876938-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94876938#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94876938:2026-W52</id>
+    <title>Wochenbericht Reinach (BL), KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:24Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94876938#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 160; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,6).
+Anbieter: sharedmobility.ch 113, PickeBike 47.
+Fahrten je Fahrzeug und Tag: sharedmobility.ch 0,7 (Vorwoche 0,6), PickeBike 0,9 (Vorwoche 0,5).
+Alarme: 3 (Quelle 2, Lieferlücke 1).
+Feeds: PickeBike lieferte in 18 % der Läufe (rund 137 Stunden aus, veraltet oder eingefroren), Voi lieferte in 31 % der Läufe (rund 115 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:94876938:2026-W49</id>
+    <title>Wochenbericht Reinach (BL), KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:53Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=94876938#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 163; je verfügbares Fahrzeug und Tag 0,6 (Vorwoche 1,2).
+Anbieter: sharedmobility.ch 110, PickeBike 53.
+Keine Alarme.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/92247828-op-graoulib.xml</id>
+  <title>Mobility Pulse – Montigny-lès-Metz: GraouLib&apos;</title>
+  <subtitle>Alarme aus offenen Sharing-Daten: Obergrenze, Quelle aus, Zonen, Preise, Flottensprung</subtitle>
+  <updated>2026-12-28T10:42:51Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/92247828-op-graoulib.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92247828&amp;op=GraouLib&apos;#live"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:gap:92247828:GraouLib&apos;:1798454571126</id>
+    <title>GraouLib&apos;: liefert kaum Fahrzeuge</title>
+    <updated>2026-12-28T10:42:51Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92247828&amp;op=GraouLib&apos;#live"/>
+    <category term="gap" label="Liefert kaum Fahrzeuge"/>
+    <summary type="text">Seit 07 Uhr weniger als die Hälfte der üblichen Fahrzeuge (55 % fehlen). Die Quelle meldet keinen Fehler – Feed leer oder Flotte abgezogen; bis dahin sind die Zahlen dieser Gemeinde zu niedrig.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92247828:GraouLib&apos;:2026-W52</id>
+    <title>GraouLib&apos; in Montigny-lès-Metz, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:47Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92247828&amp;op=GraouLib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 421, Anteil 100 % aller Fahrten in Montigny-lès-Metz (Rang 1 von 1).
+Feed: durchgehend geliefert.
+Je verfügbares Fahrzeug und Tag 1,8 (Vorwoche 1,8), Rang 1 von 1; Flotte im Mittel ≈ 33 Fahrzeuge (Vorwoche 35).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:92247828:GraouLib&apos;:2026-W51</id>
+    <title>GraouLib&apos; in Montigny-lès-Metz, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:09:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=92247828&amp;op=GraouLib&apos;#live"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 311, Anteil 56 % aller Fahrten in Montigny-lès-Metz (Rang 1 von 2).
+Feed: lieferte in 59 % der Läufe (rund 68 Stunden aus, nicht erreichbar).
+Je verfügbares Fahrzeug und Tag 1,9, Rang 1 von 2; Flotte im Mittel ≈ 23 Fahrzeuge.</summary>
+  </entry>
+</feed>

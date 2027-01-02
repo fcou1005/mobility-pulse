@@ -1,0 +1,1 @@
+{"schemaVersion":"1.8","version":1,"ags":"09679124","at":1798907602621,"zonesAt":1798899590108,"econ":null,"groups":{"months":["2026-11","2026-12","2027-01"],"fields":["at","art","anbieter","gemeinde","lat","lon","anzahl","arten"],"events":[[1795554799018,"deploy","Zeus","09679124",49.73479,9.99186,7,{"scooter":7}]]},"zones":{},"parking":{}}

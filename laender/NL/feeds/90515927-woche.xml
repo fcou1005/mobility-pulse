@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/90515927-woche.xml</id>
+  <title>Mobility Pulse – Assen: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/90515927-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90515927#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90515927:2026-W52</id>
+    <title>Wochenbericht Assen, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90515927#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 291; je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,2).
+Alarme: 15 (Flotte 11, ÖPNV eingeschränkt 2, Quelle 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %).
+ÖPNV: 94,5 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,8 % ausgefallen; am unpünktlichsten 51 (10,8 %), 309 (9,3 %), 50 (8,7 %); Verspätung entsteht vor allem zwischen Assen, Busstation Marsdijk (Perron A) und Assen, Peelerpark (309, +0,6 min je Fahrt) und zwischen Assen, Busstation Marsdijk (Perron A) und Assen, Noorderstaete (309, +0,6 min je Fahrt). Echtzeit gab es nur für 32,3 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 9,2 % von 19.611 gezählten Umstiegen geplatzt; am häufigsten an Assen, Witterstraat (15,4 %), Assen, Peelerpark (13,8 %), Assen, W.A. Scholtenstraat (13,0 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90515927:2026-W51</id>
+    <title>Wochenbericht Assen, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90515927#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 234; je verfügbares Fahrzeug und Tag 0,4 (Vorwoche 0,2).
+Alarme: 4 (Flotte 2, ÖPNV eingeschränkt 1, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %).
+ÖPNV: 92,4 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,5 % ausgefallen; am unpünktlichsten 51 (15,7 %), 309 (10,8 %), 50 (10,5 %); Verspätung entsteht vor allem zwischen Ubbena, Vriezerhoek und Glimmen, Rijksstraatweg 136 (50, +2,1 min je Fahrt) und zwischen Assen, Busstation Marsdijk (Perron A) und Assen, Noorderstaete (309, +0,7 min je Fahrt). Echtzeit gab es nur für 36,6 % der laufenden Fahrten; die Werte gelten für diesen Teil. Angekündigt: So 27.12. rund 6 % weniger Fahrten.
+Anschlüsse: 9,6 % von 21.594 gezählten Umstiegen geplatzt; am häufigsten an Assen, Domeinpad (14,5 %), Assen, Peelerpark (12,9 %), Assen, Caro van Eyckrotonde (12,8 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:90515927:2026-W50</id>
+    <title>Wochenbericht Assen, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=90515927#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 231; je verfügbares Fahrzeug und Tag 0,3 (Vorwoche 0,4).
+Alarme: 6 (Flotte 4, fahrplan 2).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar).
+ÖPNV: 89,7 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,7 % ausgefallen; am unpünktlichsten 51 (17,9 %), 110 (15,1 %), 50 (13,1 %); Verspätung entsteht vor allem zwischen Ubbena, Vriezerhoek und Glimmen, Rijksstraatweg 136 (50, +2,8 min je Fahrt) und zwischen Assen, Busstation Marsdijk (Perron A) und Assen, Noorderstaete (309, +0,6 min je Fahrt). Echtzeit gab es nur für 39,9 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 11,2 % von 2.706 gezählten Umstiegen geplatzt; am häufigsten an Assen, Balkenweg (17,1 %), Assen, Port Natalweg (13,8 %), Assen, Mandemaat (13,4 %).
+Fahrplanwechsel am 13.12.: werktags 926 statt 964 Fahrten; neu: S61; entfallen: Sprinter.</summary>
+  </entry>
+</feed>

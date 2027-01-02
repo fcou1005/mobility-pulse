@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <id>tag:fcou1005.github.io,2026:feeds/93151435-woche.xml</id>
+  <title>Mobility Pulse – Ede: Wochenbericht</title>
+  <subtitle>Wochenbericht aus offenen Sharing-Daten</subtitle>
+  <updated>2026-12-28T05:12:08Z</updated>
+  <author><name>Mobility Pulse</name><uri>https://fcou1005.github.io/mobility-pulse/</uri></author>
+  <link rel="self" type="application/atom+xml" href="https://raw.githubusercontent.com/fcou1005/mobility-pulse/data/feeds/93151435-woche.xml"/>
+  <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93151435#stadt"/>
+  <generator uri="https://github.com/fcou1005/mobility-pulse">Mobility Pulse</generator>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93151435:2026-W52</id>
+    <title>Wochenbericht Ede, KW 52 (21.12. bis 27.12.)</title>
+    <updated>2026-12-28T05:12:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93151435#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 1.124; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 0,7).
+Alarme: 10 (Flotte 7, Quelle 3).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), Cykl lieferte in 72 % der Läufe (rund 47 Stunden aus, nicht erreichbar); der übrige durchgehend.
+2 Wochen in Folge unter 95 %: OV-fiets (KW 51: 0 %, KW 52: 0 %), Cykl (KW 51: 70 %, KW 52: 72 %).
+ÖPNV: 95,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,1 % ausgefallen; am unpünktlichsten 106 (17,0 %), 505 (11,9 %), 3 (7,6 %); Verspätung entsteht vor allem zwischen Ede, Horalaan und Bennekom, Halderbrink (303, +0,9 min je Fahrt) und zwischen Ede, Einsteinstraat und Ede, Zkh Gelderse Vallei (1, +1,8 min je Fahrt). Echtzeit gab es nur für 24,3 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 9,5 % von 16.458 gezählten Umstiegen geplatzt; am häufigsten an Veenendaal, Station De Klomp - B (17,2 %), Ede, Zkh Gelderse Vallei (12,6 %), Ede, Ericalaan (11,6 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93151435:2026-W51</id>
+    <title>Wochenbericht Ede, KW 51 (14.12. bis 20.12.)</title>
+    <updated>2026-12-21T05:11:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93151435#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 643; je verfügbares Fahrzeug und Tag 0,9 (Vorwoche 0,3).
+Alarme: 5 (Flotte 4, Lieferlücke 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 56 % der Läufe (rund 73 Stunden aus, veraltet oder eingefroren), Cykl lieferte in 70 % der Läufe (rund 50 Stunden aus, nicht erreichbar).
+2 Wochen in Folge unter 95 %: OV-fiets (KW 50: 0 %, KW 51: 0 %), NS OV Fiets (KW 50: 66 %, KW 51: 56 %), Cykl (KW 50: 89 %, KW 51: 70 %).
+ÖPNV: 90,9 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 505 (11,5 %), 3 (11,1 %), 4 (10,0 %); Verspätung entsteht vor allem zwischen Ede, Horalaan und Bennekom, Halderbrink (303, +1,0 min je Fahrt) und zwischen Ede, Einsteinstraat und Ede, Zkh Gelderse Vallei (1, +1,9 min je Fahrt). Echtzeit gab es nur für 24,8 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 10,3 % von 14.093 gezählten Umstiegen geplatzt; am häufigsten an Veenendaal, Station De Klomp - B (19,8 %), Ede, Zkh Gelderse Vallei (13,3 %), Ede, Dennenlaan (12,8 %).</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93151435:2026-W50</id>
+    <title>Wochenbericht Ede, KW 50 (07.12. bis 13.12.)</title>
+    <updated>2026-12-14T05:03:23Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93151435#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 579; je verfügbares Fahrzeug und Tag 0,8 (Vorwoche 1,0).
+Alarme: 4 (Flotte 3, fahrplan 1).
+Feeds: OV-fiets lieferte in 0 % der Läufe (rund 168 Stunden aus, veraltet oder eingefroren), NS OV Fiets lieferte in 66 % der Läufe (rund 56 Stunden aus, nicht erreichbar), Cykl lieferte in 89 % der Läufe (rund 17 Stunden aus, nicht erreichbar).
+ÖPNV: 91,1 % der Halte pünktlich (unter 5 Minuten Verspätung), 0,2 % ausgefallen; am unpünktlichsten 303 (10,2 %), 505 (9,9 %), 103 (9,6 %); Verspätung entsteht vor allem zwischen Ede, Horalaan und Bennekom, Halderbrink (303, +0,8 min je Fahrt) und zwischen Ede, Einsteinstraat und Ede, Zkh Gelderse Vallei (1, +1,7 min je Fahrt). Echtzeit gab es nur für 23,7 % der laufenden Fahrten; die Werte gelten für diesen Teil.
+Anschlüsse: 10,9 % von 2.686 gezählten Umstiegen geplatzt; am häufigsten an Ede, Zkh Gelderse Vallei (14,2 %), Ede, Station Ede-Wageningen-A (12,8 %), Ede, Horalaan (11,8 %).
+Fahrplanwechsel am 13.12.: werktags 1.250 statt 1.364 Fahrten; neu: S72; entfallen: Intercity, Sprinter.</summary>
+  </entry>
+  <entry>
+    <id>tag:fcou1005.github.io,2026:woche:93151435:2026-W49</id>
+    <title>Wochenbericht Ede, KW 49 (30.11. bis 06.12.)</title>
+    <updated>2026-12-07T23:54:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://fcou1005.github.io/mobility-pulse/?scope=93151435#stadt"/>
+    <category term="woche" label="Wochenbericht"/>
+    <summary type="text">Fahrten: 937; je verfügbares Fahrzeug und Tag 1,3 (Vorwoche 0,7).
+Alarme: 12 (Flotte 12).</summary>
+  </entry>
+</feed>
