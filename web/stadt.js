@@ -162,7 +162,7 @@ export async function renderTenders(el, ctx) {
   const list = (doc?.verfahren || []).slice().sort((a, b) => String(a.frist || '9999').localeCompare(String(b.frist || '9999')));
   const today = DAY.format(new Date()), next = list.filter(x => x.frist && x.frist >= today), past = list.filter(x => !x.frist || x.frist < today);
   putAnswer(el, { id: 'ausschreibungen',
-    sentence: next.length ? t('ans.tenders', { n: `<strong>${ctx.fmt(next.length)}</strong>`, first: `<b>${ctx.esc(next[0].stadt)}</b>`, date: dayTxt(next[0].frist) }) : t('ans.tendersNone', { n: ctx.fmt(list.length) }),
+    sentence: next.length ? t(next.length === 1 ? 'ans.tenders1' : 'ans.tenders', { n: `<strong>${ctx.fmt(next.length)}</strong>`, first: `<b>${ctx.esc(next[0].stadt)}</b>`, date: dayTxt(next[0].frist) }) : t('ans.tendersNone', { n: ctx.fmt(list.length) }),
     kpis: [
       { label: t('aus.kOpen'), value: ctx.fmt(next.length), n: next.length, cmp: t('aus.kOpenCmp', { n: ctx.fmt(list.length) }) },
       { label: t('aus.kNext'), value: next.length ? dayShort(next[0].frist) : '–', cmp: next.length ? next[0].stadt : t('aus.noNext') },
