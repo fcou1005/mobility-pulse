@@ -1,0 +1,33 @@
+{
+ "schemaVersion": "1.0",
+ "parts": {
+  "zensus": {
+   "at": 1794677598802,
+   "ok": true
+  },
+  "unfall": {
+   "at": 1794677598802,
+   "ok": true,
+   "missing": []
+  },
+  "gtfs": {
+   "at": 1798881586358,
+   "ok": true
+  },
+  "umweg": {
+   "at": 1798881586358,
+   "ok": true
+  },
+  "wege": {
+   "at": 1798881586358,
+   "ok": true
+  },
+  "laender": {
+   "at": 1795966440431,
+   "ok": true,
+   "lastError": "ghspop.py: r n in zipfile.ZipFile(tmp).namelist() if n.lower().endswith(\".tif\")), None)\n                              ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/zipfile/__init__.py\", line 1365, in __init__\n    self._RealGetContents()\n  File \"/usr/lib/python3.12/zipfile/__init__.py\", line 1432, in _RealGetContents\n    raise BadZipFile(\"File is not a zip file\")\nzipfile.BadZipFile: File is not a zip file\n",
+   "errorAt": 1798881586358
+  }
+ },
+ "at": 1798881586358
+}
